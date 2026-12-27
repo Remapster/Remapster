@@ -112,6 +112,13 @@ impl Player {
         self.g.worker.pins()
     }
 
+    /// What is drawn from the sheet of the full map with this name or text, by its colours.
+    fn colours(&self, name: &str) -> Vec<u32> {
+        let (_, Tex::Sheet(of)) = of_full(&self.g.wanted) else { panic!("no sheet") };
+        let all = shapes(&self.g.list, &self.g.wanted, of).into_iter();
+        all.filter(|(shape, ..)| shape == name).map(|(.., colour)| colour).collect()
+    }
+
     /// The middles of the pins that show, and whether all of them are upright.
     fn shown(&self) -> (Vec<[f32; 2]>, bool) {
         let of = |b: &rm_core::draw::Batch| &self.g.list.vertices[b.first as usize..(b.first + b.count) as usize];
@@ -252,6 +259,67 @@ fn a_new_pin_waits_for_its_name() {
     let edit = p.menu(OTHER)[0];
     p.press(edit);
     assert!(p.is_open() && !p.g.core.types());
+}
+
+/// A menu that was open first stays, and the name is typed over it. The map lies under it, but the window does not.
+#[test]
+fn a_name_can_be_typed_over_a_menu_of_the_game() {
+    let mut p = Player::new(vec![pin(OTHER, "Old")], true);
+    p.act(Action::TogglePin); // or the menu would hide the map
+    p.now.menu_open = true;
+    p.frame();
+    assert!(p.g.list.over.is_empty());
+    p.add(EMPTY);
+    p.write("Test pin");
+    p.wait();
+    assert!(p.g.core.types() && p.hits.typing && p.is_open());
+    assert!(!p.g.core.on_top(&p.now), "the map stays under the menu");
+    // Nothing but the window is in the part that lies over it.
+    let done = p.hits.buttons.iter().find(|b| b.does == Action::PinDone).unwrap().area.middle;
+    let over = p.g.list.batches[p.g.list.over.clone()].iter();
+    let all: Vec<_> = over.flat_map(|b| &p.g.list.vertices[b.first as usize..(b.first + b.count) as usize]).collect();
+    let [x, y] = [|v: &Vertex| v.x, |v: &Vertex| v.y].map(|f| {
+        let values = all.iter().map(|v| f(v));
+        [values.clone().fold(f32::MAX, f32::min), values.fold(f32::MIN, f32::max)]
+    });
+    assert!(x[0] < done[0] && done[0] < x[1] && y[0] < done[1] && done[1] < y[1], "{x:?} {y:?} {done:?}");
+    assert!(x[1] - x[0] < 400.0 && y[1] - y[0] < 400.0, "{x:?} {y:?}");
+    assert_eq!(p.g.list.over.end, p.g.list.batches.len());
+    p.g.core.typed(Typed::Enter);
+    p.frame();
+    assert!(!p.g.core.types() && p.is_open(), "the keys are the menu's again");
+    p.press(Action::PinDone);
+    assert!(!p.is_open() && p.g.list.over.is_empty());
+    // The name of an older pin too.
+    let edit = p.menu(OTHER)[0];
+    p.press(edit);
+    p.press(Action::PinName);
+    p.write("er");
+    // The game closes its menu, and later another one asks for something.
+    p.now.menu_open = false;
+    p.wait();
+    assert!(p.g.core.types());
+    p.now.menu_open = true;
+    p.frame();
+    assert!(!p.is_open() && !p.g.core.types());
+    assert_eq!(p.file().iter().map(|pin| &*pin.name).collect::<Vec<_>>(), ["Older", "Test pin"]);
+}
+
+/// In ink, as always, and on a dark map in the colour of the map's own names.
+#[test]
+fn a_name_can_be_read_on_every_map() {
+    let of = |look: &str| {
+        let mut p = Player::new(vec![pin(OTHER, "Zq")], true);
+        p.g = Game::new(look);
+        p.g.worker.start = vec![pin(OTHER, "Zq")];
+        p.wait();
+        p.act(Action::ToggleFull);
+        p.wait();
+        [p.colours("Z"), p.colours("q")].concat()
+    };
+    assert_eq!(of(PAPER), [0xFF33261B; 2]);
+    let dark = "[colours]\npaper = \"#161b33\"\nname = \"#dbe4f8\"\n";
+    assert_eq!(of(&format!("{PAPER}{MAP_LOOK}{dark}")), [0xFFDBE4F8; 2]);
 }
 
 #[test]

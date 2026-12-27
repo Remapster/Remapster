@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "964cd5b7643655e2bafbf02c948b9cd12ef569d7",
+    "edges.geojson": "4fa840b880e5cfff0c8389811a74de59935c1d99",
+    "features.geojson": "18fba6cc9c56671ae3cff6f64c8b265ee4b7cc05",
+    "frame.json": "75ce729fb1bdb91446a4359086442c8c1916ff33",
+    "trim.json": "00bde1199ff47ad712df81868d1df22f98e559c4",
+    "walkable.geojson": "da49174405a0641c037e1a05c4c336e09a86ad7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg is empty on purpose. The game map draws no water, landmark or decoration here. The ways climb as ramps without steps, so there are no stairs. The two stone gates near px (928, 896) and (896, 1120) and the low lava humps in the hall are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     848,
+     788,
+     1052,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrows",
+   "text": "Both exit anchors were moved from the zone lines to the ends of the drawn way, so that the arrows start there (E-05). The arrow to Bhaflau Thickets points south as on the game map, not south-west as in the exit data.",
+   "applies_to": {
+    "box": [
+     660,
+     700,
+     1125,
+     1335
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "964cd5b7643655e2bafbf02c948b9cd12ef569d7",
+    "edges.geojson": "4fa840b880e5cfff0c8389811a74de59935c1d99",
+    "features.geojson": "18fba6cc9c56671ae3cff6f64c8b265ee4b7cc05",
+    "frame.json": "75ce729fb1bdb91446a4359086442c8c1916ff33",
+    "trim.json": "00bde1199ff47ad712df81868d1df22f98e559c4",
+    "walkable.geojson": "da49174405a0641c037e1a05c4c336e09a86ad7f"
+   },
+   "outputs": {
+    "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "labels.json": "587f43aa5b0eb94f7fcdd52ed026f6468185465b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.988, lower 0.988, lava 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trims",
+   "text": "Draw from the trim halls. The trim lower is the same map without its upper walks: take from it only the low ways named below. The trim lava shows the lava sheets for the cover: take nothing from it that halls does not have too. A wall line that several trims have is stored once, under one of them, and names the others in data-also: a wall that seems to be missing in halls may stand under lower or lava with halls in its data-also.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-sheets",
+   "text": "The orange rectangles are flat sheets of lava. In the data they run on under the rock floor and outside the cave walls. Their straight edges are no walls, and the lines traced along them go, such as those at (336,240), (408,232) and (368,256). The lava people see ends at the rock. The data counts the sheets as floor that players reach; they stay in the count. Tried in the game on 2026-12-27: nobody can walk on the lava.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-hall-north",
+   "text": "The gold parts on the game map are this lava, on both sides of the walk that crosses the hall.",
+   "applies_to": {
+    "box": [
+     232,
+     112,
+     280,
+     160
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-hall-east",
+   "text": "The gold parts on the game map are this lava, on both sides of the walk that crosses the hall.",
+   "applies_to": {
+    "box": [
+     360,
+     208,
+     408,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chasm-east",
+   "text": "Two storeys of walks run along both sides, with bridges across, over lava at -41. halls shows the upper walks, lower the low ones (about -14 to -8).",
+   "applies_to": {
+    "box": [
+     327,
+     144,
+     345,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chasm-west",
+   "text": "Two storeys of walks run along both sides, with bridges across, over lava at -41. halls shows the upper walks, lower the low ones (about -14 to -5).",
+   "applies_to": {
+    "box": [
+     279,
+     224,
+     297,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-crossing-north",
+   "text": "Two tunnels cross: the upper at about 9 is in halls, the lower at about -10 in lower. They do not meet.",
+   "applies_to": {
+    "box": [
+     317,
+     175,
+     329,
+     185
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-crossing-south",
+   "text": "Two tunnels cross: the upper at about 30 is in halls, the lower at about 10 in lower. They do not meet.",
+   "applies_to": {
+    "box": [
+     300,
+     215,
+     308,
+     233
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-loose-ends",
+   "text": "In the trim lower three upper tunnels stop short, at (322,184), (309,218) and (343,200). The trim cut them there; they go on in halls and have no wall across.",
+   "applies_to": {
+    "box": [
+     300,
+     175,
+     346,
+     233
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-on-rock",
+   "text": "The bridge stands on solid rock, with no way under it. The cover lists 68 m.u.2 of floor at -13.9 that no picture shows: it is a flat sheet inside and under that rock.",
+   "applies_to": {
+    "box": [
+     327,
+     248,
+     345,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pipes",
+   "text": "Metal pipes cross some ways overhead, for instance near (232,296) and (246,296). The dark bars across the ways there are where the trims cut them. They are no walls, and the way runs on under them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b"
+   }
+  }
+ ]
+}

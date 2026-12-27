@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the one cave way from Bhaflau Thickets to Mount Zhayolm, its roof off",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roof, and the beams of the two gates, over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.4,
+      223.6,
+      234.6,
+      224.6
+     ],
+     "h": [
+      2.5,
+      6.6
+     ],
+     "why": "top of the beam and arch of the north gate, 5 to 6 yalms over the way; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223.6,
+      277.4,
+      224.6,
+      282.6
+     ],
+     "h": [
+      2.5,
+      6.6
+     ],
+     "why": "top of the beam and arch of the south gate, 5 to 6 yalms over the way; nobody gets up there"
+    }
+   ]
+  }
+ ]
+}

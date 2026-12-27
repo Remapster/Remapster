@@ -1534,6 +1534,14 @@ static void test_typing() {
     Sleep(600), frame();
     CHECK(tap(A) == GAMES && tap(ENTER) == GAMES && typed(""), "also later");
 
+    state.menu_open = true, frame(), frame();
+    CHECK(tap(A) == GAMES && typed(""), "a menu of the game is open and gets the keys");
+    begin_to_type();
+    const bool kept_from_menu = !tap(A) && !tap(LEFT) && !tap(ENTER);
+    CHECK(kept_from_menu && typed("Letter('a') Left Enter "), "a name is typed over it: the menu gets nothing");
+    CHECK(tap(LEFT) == GAMES && tap(ENTER) == GAMES && typed(""), "and afterwards every key again");
+    state.menu_open = false, frame(), frame();
+
     begin_to_type();
     CHECK(tap(ESCAPE) == 0 && typed("Escape ") && tap(A) == GAMES, "Escape ends it too");
     begin_to_type();

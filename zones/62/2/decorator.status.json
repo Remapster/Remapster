@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "90ba3eae7924e9872244485a200086392ddb0033",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "85e76ebef5925d1f07e04784a949e25b071ea7e7",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "throne-barrier-front",
+   "text": "The line in the southern hall is a tall barrier in front of the raised throne floor. People go up round both its ends, by slopes without steps, so there are no stairs. The game map leaves this hall out.",
+   "applies_to": {
+    "box": [
+     1346,
+     1430,
+     1406,
+     1466
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-stays-ochre",
+   "text": "decor.svg has no water: the map has only lava, which the cartographer drew as pits and compose fills (W-12, M-04).",
+   "applies_to": {
+    "box": [
+     700,
+     704,
+     1504,
+     1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "90ba3eae7924e9872244485a200086392ddb0033",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "decor.svg": "6e2c00dcd654bea88858f9f18685d2ae09959aaf",
+    "labels.json": "01bd86952aa253c64a47f3ee1b4932b07b16143c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "85e76ebef5925d1f07e04784a949e25b071ea7e7",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "decor.svg": "03c02544605d2e31c77ff8d09114bf7c9f6afa9d",
+    "labels.json": "36070265c3475e935c589d2ee106c2addd7caed7"
+   }
+  }
+ ]
+}

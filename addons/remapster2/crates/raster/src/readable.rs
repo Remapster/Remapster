@@ -56,17 +56,17 @@ impl Notes {
                         *worst = now;
                     }
                 };
-                hard("walls", contrast(look.colour(MapTint::Wall), ground));
-                let mut names = contrast(look.colour(MapTint::Name), ground);
+                hard("walls", look.colour(MapTint::Wall).contrast(ground));
+                let mut names = look.colour(MapTint::Name).contrast(ground);
                 if on == "paper" {
-                    names = names.min(contrast(look.colour(MapTint::NameWater), ground)); // those of the seas
+                    names = names.min(look.colour(MapTint::NameWater).contrast(ground)); // those of the seas
                 }
                 hard("names", names);
                 if on == "floor" {
                     // A dot has a ring around it, and one of the two is enough.
                     let dots = [Tint::Party, Tint::Alliance, Tint::Pet, Tint::Player, Tint::Npc, Tint::Monster];
-                    let seen = dots.map(|dot| contrast(theme.colour(dot), ground));
-                    let ring = contrast(theme.colour(Tint::Ring), ground);
+                    let seen = dots.map(|dot| theme.colour(dot).contrast(ground));
+                    let ring = theme.colour(Tint::Ring).contrast(ground);
                     hard("dots", seen.into_iter().fold(f32::INFINITY, f32::min).max(ring));
                 }
             }
@@ -103,32 +103,9 @@ impl Notes {
     }
 }
 
-/// As WCAG counts it, when `over` is laid over `ground`.
-fn contrast(over: Colour, ground: Colour) -> f32 {
-    let strength = f32::from(over.0[3]) / 255.0;
-    let light = |of: &dyn Fn(usize) -> f32| {
-        let linear = [0, 1, 2].map(|n| {
-            let v = of(n) / 255.0;
-            if v <= 0.04045 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
-        });
-        0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2] + 0.05
-    };
-    let below = |n: usize| f32::from(ground.0[n]);
-    let (a, b) = (light(&|n| below(n) + (f32::from(over.0[n]) - below(n)) * strength), light(&below));
-    a.max(b) / a.min(b)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn contrast_is_as_wcag_counts_it() {
-        let of = |a, b| contrast(Colour::new(a).unwrap(), Colour::new(b).unwrap());
-        assert!((of("#000000", "#ffffff") - 21.0).abs() < 0.01 && of("#123456", "#123456") == 1.0);
-        assert!((of("#777777", "#ffffff") - 4.48).abs() < 0.01);
-        assert!(of("#00000000", "#ffffff") == 1.0 && of("#00000080", "#ffffff") < 5.0);
-    }
 
     #[test]
     fn there_is_nothing_to_say_about_ours() {

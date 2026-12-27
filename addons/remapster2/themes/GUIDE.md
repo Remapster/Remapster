@@ -140,7 +140,7 @@ A colour is `#` and six characters, as a paint program shows it. All colours tha
 
 The pictures use the same colours. If you change `ink`, every dark line in every icon changes with it.
 
-For a dark theme leave `ink` dark. Give the pictures on the buttons a light colour of their own, `on-button`, such as `button = "#22303a"` with `on-button = "#e4ecf2"`. The rim around all dots is `ring`: dark on light maps and light on dark ones is easy to see.
+For a dark theme leave `ink` dark, also when the maps are dark: the names of pins are in `ink`, and where `name` of `map.toml` stands out more from the paper, they have that colour. Give the pictures on the buttons a light colour of their own, `on-button`, such as `button = "#22303a"` with `on-button = "#e4ecf2"`. The rim around all dots is `ring`: dark on light maps and light on dark ones is easy to see.
 
 The dots of other players cannot be hidden: a dot that is too small or too faint to see is a mistake, and the map says so.
 
@@ -175,7 +175,7 @@ The maps are green now, and the rocks are gone from them. What you leave out is 
 | `way-out`, `way-home` | the arrows at the ways to other maps and to the Residential Area, and the names there when they have no plate |
 | `shadow`, `light` | the darkest and the lightest shade of the ground |
 | `grid` | the lines between the cells. On a dark paper they make everything lighter, on a light one darker, so walls show through them |
-| `name`, `name-water` | the names of places, and those of seas, lakes and rivers |
+| `name`, `name-water` | the names of places, and those of seas, lakes and rivers. On dark maps the names of pins have the colour `name` too |
 | `ruler`, `on-ruler`, `bar-dark`, `bar-light` | the strips with letters and numbers along the edges of the full map, what is written there, and the bar in two colours beside them |
 | `cone`, `cone-edge` | what the camera sees |
 

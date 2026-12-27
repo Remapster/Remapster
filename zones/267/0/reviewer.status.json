@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ea74daaef2c458fa815042903cc3b1ab37fd2aed",
+      "drawing.svg": "b3de8bf4baeb86b9459ad6b90a3ac2789be55996",
+      "labels.json": "c9871e4b1e471f1f06c062d9974372f197304940",
+      "map.svg": "9b86d67008a31c1d97157a3300e32613871c5230"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "K-7/a4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The tallest ice spires have no crystal"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-11/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the passage z7f2 stops short, with no sides and no fade"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+      "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+      "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+     },
+     "cartographer": {
+      "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+      "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+      "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+      "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+      "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+     },
+     "decorator": {
+      "drawing.svg": "b3de8bf4baeb86b9459ad6b90a3ac2789be55996",
+      "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+      "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+      "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+      "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+      "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

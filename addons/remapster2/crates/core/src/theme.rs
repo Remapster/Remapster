@@ -505,6 +505,12 @@ impl Theme {
         self
     }
 
+    /// Of the names of pins, whose rim is the paper: `ink`, or on dark maps, where nobody could read that, the colour of the map's own names.
+    pub fn pin_names(&self) -> Colour {
+        let [ink, name, paper] = [Tint::Ink, Tint::Name, Tint::Paper].map(|tint| self.colour(tint));
+        if name.contrast(paper) > ink.contrast(paper) { name } else { ink }
+    }
+
     /// Whether the pins and their names look the same in another theme, if their pictures and fonts are the same.
     pub fn pins_as(&self, other: &Self) -> bool {
         let sizes = |t: &Self| (t.sizes.pins, t.text.size.menu, t.text.size.weight, t.names.size.glow);
@@ -572,6 +578,25 @@ fn lines(value: &DeValue) -> Result<Vec<Line>, String> {
 mod tests {
     use super::*;
     use crate::parts::{Edge, Place};
+
+    /// On all of our maps ink is easier to read than the colour of their names, and on a dark one nobody could read it.
+    #[test]
+    fn the_names_of_pins_can_be_read_on_light_and_dark_maps() {
+        let ours = Theme::ours(Widget::Fullmap);
+        for look in MapLook::all_ours() {
+            let theme = ours.clone().on(look);
+            assert_eq!(theme.pin_names(), theme.colour(Tint::Ink));
+        }
+        // Paper, ink and name of `night` and `blueprint` in `tests/themes`.
+        for [paper, ink, name] in [["#161b33", "#10152b", "#dbe4f8"], ["#0f3f82", "#0a2f66", "#f2f7ff"]] {
+            let mut theme = ours.clone();
+            for (tint, text) in [(Tint::Paper, paper), (Tint::Ink, ink), (Tint::Name, name)] {
+                theme.colours[tint as usize] = Colour::new(text).unwrap();
+            }
+            assert_eq!(theme.pin_names(), Colour::new(name).unwrap());
+            assert!(theme.pin_names().contrast(theme.colour(Tint::Paper)) > 7.0);
+        }
+    }
 
     /// What only the compass has is not that of the maps.
     #[test]

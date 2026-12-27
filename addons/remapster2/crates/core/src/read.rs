@@ -387,6 +387,21 @@ impl Colour {
         let by_alpha = |c: u8| ((u32::from(c) * u32::from(a) + 127) / 255) as u8;
         Argb::from_be_bytes([a, by_alpha(r), by_alpha(g), by_alpha(b)])
     }
+
+    /// How well it can be told from `ground` when it lies over it, as WCAG counts it: 1 for the same colour, 21 for black on white.
+    pub fn contrast(self, ground: Self) -> f32 {
+        let strength = f32::from(self.0[3]) / 255.0;
+        let light = |of: &dyn Fn(usize) -> f32| {
+            let linear = [0, 1, 2].map(|n| {
+                let v = of(n) / 255.0;
+                if v <= 0.04045 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+            });
+            0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2] + 0.05
+        };
+        let below = |n: usize| f32::from(ground.0[n]);
+        let (a, b) = (light(&|n| below(n) + (f32::from(self.0[n]) - below(n)) * strength), light(&below));
+        a.max(b) / a.min(b)
+    }
 }
 
 impl std::fmt::Display for Colour {
@@ -526,6 +541,14 @@ fn unreadable(text: &str, at: usize, message: &str) -> Mistake {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn contrast_is_as_wcag_counts_it() {
+        let of = |a, b| Colour::new(a).unwrap().contrast(Colour::new(b).unwrap());
+        assert!((of("#000000", "#ffffff") - 21.0).abs() < 0.01 && of("#123456", "#123456") == 1.0);
+        assert!((of("#777777", "#ffffff") - 4.48).abs() < 0.01);
+        assert!(of("#00000000", "#ffffff") == 1.0 && of("#00000080", "#ffffff") < 5.0);
+    }
 
     fn read(text: &str) -> Vec<Mistake> {
         let mut r = Reader::new(text);

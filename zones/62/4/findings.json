@@ -1,0 +1,59 @@
+{
+ "format": "remapster-findings/2",
+ "map": "62/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:46Z",
+   "reviewed": {
+    "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "drawing.svg": "964cd5b7643655e2bafbf02c948b9cd12ef569d7",
+    "labels.json": "587f43aa5b0eb94f7fcdd52ed026f6468185465b",
+    "map.svg": "78585874df17b7c89f3f43522166d1afbe19474c"
+   },
+   "coverage": {
+    "G-6": "the way runs past the zone line and fades open as on the game map; both walls follow the data; the arrow starts at the end of the way, the name is clear beside it. The drops listed near (872, 796) to (922, 803) are the rim of the dead end left out on purpose",
+    "G-7": "both walls follow the data and the game map, the bulge at d1 is there; no wall at the north gate, rightly. The drops listed near (933, 880) and (939, 858) are the rough foot of the drawn wall",
+    "H-7": "the way bends south-east as in the data, walls whole and even in width",
+    "G-8": "the way runs from the hall to the south-west with whole, smooth walls that follow the data",
+    "H-8": "the round hall has its true shape and is open to both ways; the low humps in it are rightly left out; its tone is the same as on the ramps, see the new finding for compose",
+    "G-9": "the way fades open to the south a little past the game map's end and holds the marker zone_1; no wall at the south gate, rightly; the arrow starts at the end of the way and points south as on the game map. The drops listed near (865, 1132), (857, 1168) and (872, 1158) are the rough foot of the cave wall along the drawn sides, those from y 1181 down belong to the dead end left out on purpose"
+   },
+   "summary": "The one cave way from Bhaflau Thickets to Mount Zhayolm is drawn whole, open at both ends and true to the data, with both exits named as on the game map. Nothing would lead a player wrong. One blemish for compose: the two long ramps show no height steps."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/b2",
+   "box": [
+    854,
+    829,
+    1050,
+    1137
+   ],
+   "ids": [
+    "tone.L0.b0"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the long ramps have one flat tone instead of going shade by shade",
+   "text": "The hall lies at about -20 yalms and both ways climb from it to about +10 at the zone lines and on to about +20, as the height map shows. The finished map lays one single tone, tone.L0.b0, over the whole of floor-1, so the climb cannot be seen. H-02 asks that a long ramp goes from shade to shade along its length: the hall in the plain or darker shade, each way lighter in steps toward its exit. The cartographer reports in the handoff flat-tone that setting the three heights only made the whole area darker, so it looks like compose does not divide this one area. Also in: G-7, H-7, G-8, G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "all caves and halls of the map, roofs open",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roofs and hall ceilings over the floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "mag_camid"
+     ],
+     "why": "flat lava sheets under the cave ground, running on under the rock past the walls; the game map paints the lava gold, not as a way"
+    }
+   ]
+  }
+ ]
+}

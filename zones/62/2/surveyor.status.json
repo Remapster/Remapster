@@ -1,0 +1,238 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (main 0.991, lower 0.987; all floor 0.990); marked not floor, in none of these shares: 13420.9 m.u.² of reached floor: main.ops[1] 12737.2 (the lava: one flat sheet per 16 by 16 square, running on under the rock and past the cave walls, below steep banks; the floor is the rock above it); main.ops[2] 95.8 (rock shelves on the canyon wall, high over the walkway; no way leads to them); main.ops[3] 14.1 (rock shelves on the canyon wall, high over the walkway; no way leads to them); main.ops[4] 6.2 (rock shelves on the canyon wall, high over the walkway; no way leads to them); main.ops[5] 91.2 (rock shelves on the canyon wall, high over the walkway; no way leads to them); main.ops[6] 50.8 (rock shelves on the canyon wall, high over the walkway; no way leads to them); main.ops[7] 20.6 (rock shelves on the canyon wall, high over the walkway; no way leads to them); main.ops[8] 4.9 (the top edge of an arch over the tunnel, a strip under 1 yalm wide; the floor is below it); main.ops[9] 0.4 (the top edge of an arch over the tunnel, a strip under 1 yalm wide; the floor is below it); main.ops[10] 0.4 (the top edge of an arch over the tunnel, a strip under 1 yalm wide; the floor is below it); main.ops[11] 0.4 (the top edge of an arch over the tunnel, a strip under 1 yalm wide; the floor is below it); main.ops[12] 771.9 (the bed of the lava pools under the hall floor); main.ops[13] 114.4 (the bed of the lava pools under the hall floor); main.ops[14] 114.3 (the bed of the lava pools under the hall floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-is-no-floor",
+   "text": "The flat orange squares are lava (mesh mag_camid), one sheet per 16 by 16 map units that runs on under the rock and past the cave walls. Its straight outer edges are no walls: cut the straight wall lines there, and take the cave's rim as the wall. The data counts the lava as reached floor; it lies below steep banks, so the trims mark it as not floor.",
+   "applies_to": {
+    "box": [
+     160,
+     160,
+     384,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canyon-outlines",
+   "text": "The game map draws both canyons as closed long shapes. Their walkways end before the canyons do, so the preview has no line round the ends. The rim shows as a dark band in the main trim: north to south from v 176 to 304, west to east from u 225 to 352.",
+   "applies_to": {
+    "box": [
+     176,
+     176,
+     192,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canyon-outline-east",
+   "text": "The same for the canyon that runs west to east, see canyon-outlines.",
+   "applies_to": {
+    "box": [
+     225,
+     241,
+     352,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-way-west-canyon",
+   "text": "Two ways lie one over the other here. Upper, at 16 to 20 yalm: the caves at (172,212) and (192,200), the bridge at v 200, and the ledges south of it to v 229 on the west side and v 214 on the east side. Lower, at -4 to 2: the walkways on both sides, the bridges at v 232 and v 264. main shows the upper way, lower the one below.",
+   "applies_to": {
+    "box": [
+     176,
+     190,
+     192,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sloping-bridge",
+   "text": "A sloping way climbs from the north walkway at about (270,247) to the ledge at (299 to 309, 253), 6 to 8 yalm high, and on into the cave at (300,256). The south walkway at -14 runs on under that ledge: see the lower trim.",
+   "applies_to": {
+    "box": [
+     264,
+     244,
+     312,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-tunnel",
+   "text": "A tunnel at -10 goes from the canyon at (317,255) south to a chamber at (313,280), under the corridors at +10. It is only in the lower trim; in main a corner of it looks out beside the corridor.",
+   "applies_to": {
+    "box": [
+     303,
+     254,
+     320,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-tunnel",
+   "text": "The tunnel from the bridge at v 200 climbs to about 50 yalm and ends over the north edge of the hall, from (200,214) to (231,219). The hall runs on under it: see the lower trim. It holds the way to Mount Zhayolm.",
+   "applies_to": {
+    "box": [
+     197,
+     197,
+     232,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-is-partial",
+   "text": "Use the lower trim only in its four targets: F-6 and F-7, the north edge of the hall in G-7, the ledge in I-8 and J-8, and the low tunnel in J-9. Elsewhere its caves are cut open or missing, because the cut follows the nearest target floor; take those from main.",
+   "applies_to": {
+    "box": [
+     173,
+     190,
+     326,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-alcoves",
+   "text": "The dark lobes beside the pools of three halls are the rock bed of the pools behind the wall, no floor and no way: here, and at (246,276), (249,299), (280,213), (281,236).",
+   "applies_to": {
+    "box": [
+     194,
+     243,
+     222,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-cavern",
+   "text": "The great cavern and the boss hall south of it are in the data; the game map only hints at the cavern with loose lines and leaves the hall out. One causeway crosses the lava from v 286 to v 344. The rings are rock pillars cut through.",
+   "applies_to": {
+    "box": [
+     306,
+     272,
+     384,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shelves",
+   "text": "Rock shelves high on both canyon walls are cut away where they stand more than 2 yalm over the walkway. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     176,
+     188,
+     340,
+     290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f"
+   }
+  }
+ ]
+}
