@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5b0c460a2ef49c8b1413e489bdce53e982796aaf",
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "one-way-size",
-   "text": "The two red arrows have the stencil's own size, 112 px long with a head about 29 px wide, in tunnels only 10 to 14 px wide. So each head lies over the tunnel walls on both sides. They point straight south, along the tunnels, so that tail and tip stay on the floor; square to the ledges (southeast and southwest) both ends would lie on rock.",
+   "text": "The two red arrows have the stencil's own size, 112 px long with a head about 29 px wide, in tunnels only 10 to 14 px wide. So each head lies over the tunnel walls on both sides, and the bowed shaft over parts of the wall on its east side (F001). They point straight south, along the tunnels, so that tail and tip stay on the floor; square to the ledges (southeast and southwest) both ends would lie on rock.",
    "applies_to": {
     "box": [
      974,
@@ -88,6 +106,23 @@
    },
    "outputs": {
     "decor.svg": "ea44e9caad095b193956a741d949b9a755d46260",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5b0c460a2ef49c8b1413e489bdce53e982796aaf",
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   },
+   "outputs": {
+    "decor.svg": "13cf9deac2ef3fc4f95aee1f7d5dd73dd856b81a",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
