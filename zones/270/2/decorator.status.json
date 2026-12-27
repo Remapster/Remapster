@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+    "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave: no landmark, no water, no name but the zone's title, which mapgen adds. The brief lists no exits.",
+   "applies_to": {
+    "box": [
+     780,
+     735,
+     1260,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-crystals",
+   "text": "The two warps, at (988, 764) and (922, 1210), are small crystals standing on the floor. The game map does not show them and signs for warps are not built yet (P-01), so they are not drawn.",
+   "applies_to": {
+    "box": [
+     910,
+     755,
+     1000,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-patches-plain",
+   "text": "The dark patches in this tunnel are grey rock in the floor, seen in 3D: no water and no pit. The floor dips about 2 yalm here without steps, so it stays plain.",
+   "applies_to": {
+    "box": [
+     1040,
+     936,
+     1160,
+     976
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+    "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   },
+   "outputs": {
+    "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
