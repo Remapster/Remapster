@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/2",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -35,6 +35,39 @@
     "G-11": "end of the south dead end closed and in place"
    },
    "summary": "A clean cave map: the tunnels, chambers, dead ends and all seven door openings match the data and the game map, and it adds the walkable floor the game map leaves out. The five ledges stand on real drops. What is left concerns the two red one-way arrows, which are large for these narrow tunnels and grey the walls round them, and some small blemishes."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:11Z",
+   "reviewed": {
+    "decor.svg": "13cf9deac2ef3fc4f95aee1f7d5dd73dd856b81a",
+    "drawing.svg": "5b0c460a2ef49c8b1413e489bdce53e982796aaf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "51cb085374f4bb2590565a2d992f295e37a436fc"
+   },
+   "coverage": {
+    "I-5": "walls bend out a little at door _1t0 and both jambs show; chamber, dead end and ledge-3 as before",
+    "J-5": "tunnel bend matches the data, clean; same tone as the low floor (F006)",
+    "H-6": "tunnel bend follows the data, clean",
+    "I-6": "floor-2 runs on west from the open mouth, its walls go on and all fades out; both jambs of _1t0 show",
+    "H-7": "both jambs of _1t8 show; the west arrow's tail is on the floor now, its shaft lies over the wall corner east of ledge-1",
+    "I-7": "both jambs of _1t7 show; the east arrow's tail is on the floor now, its glow still greys the walls",
+    "J-6": "chamber and climb follow the data; still one tone along the climb (F006)",
+    "G-8": "loop round wall-4 follows the data, clean",
+    "H-8": "both jambs of _1t9 show and the way is open; the head of the west arrow covers the east wall",
+    "G-9": "two dead ends closed and in place",
+    "H-9": "tunnels and junctions follow the data, all open",
+    "I-8": "chambers and ledge-4 right; the tip of the east arrow lies between the walls, its head still covers the east one",
+    "I-9": "tunnel bend and dead end follow the data, clean",
+    "E-10": "round chamber and its tunnel follow the data, clean",
+    "F-10": "hall and dead ends follow the data, door _1tc open",
+    "F-11": "ends of the two south dead ends closed and in place",
+    "G-10": "door _1tb open, chamber and tunnels follow the data",
+    "H-10": "door _1ta open, ledge-5 on its drop with the ramp open",
+    "G-11": "end of the south dead end closed and in place"
+   },
+   "summary": "The cave map is clean: walls, chambers, dead ends and doors match the data and the game map. The open tunnel end in the northeast now runs on and fades out, both jambs show at every door that lacked one, and the tails of the red arrows start on the floor. What is left is for compose and the data: the arrows are too large for the narrow tunnels and grey the walls, and the high north has no lighter tone."
   }
  ],
  "findings": [
@@ -70,6 +103,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The glow still greys walls and ledges, now also wall-5 and wall-2 beside the west arrow. Since the arrows moved for F002, their shafts also cover wall corners: at about (999, 916) and (1000, 950) in the west and (1126, 945) in the east. That comes from the size of the stencil, not from the place: no place in these tunnels keeps tail, shaft and head clear of the walls. It needs a smaller arrow for narrow ways and a halo that leaves lines alone."
     }
    ]
   },
@@ -89,7 +129,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tails of both one-way arrows start on the wall",
@@ -112,6 +152,13 @@
       "one-way.west",
       "one-way.east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both tails start on the upper floor, between the walls, and both tips lie on the lower floor. The shaft over the wall corners is carried on in F001."
     }
    ]
   },
@@ -135,7 +182,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three doors show only one jamb",
@@ -168,6 +215,13 @@
       "wall-15",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both jambs stand out at _1t0, _1t7, _1t8 and _1t9, and the openings measure about 6 px between them, as wide as the door. The bends of 1 to 2 px in the walls do not show as a fault."
     }
    ]
   },
@@ -186,7 +240,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Darker edge across the open tunnel mouth",
@@ -198,6 +252,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "With floor-2 behind it the mouth has no darker band: the floor's tone is even across x = 1152."
     }
    ]
   },
@@ -225,6 +286,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The marker is still at (1127, 678), off the floor. Nobody has answered yet; it is for the editors."
     }
    ]
   },
@@ -243,7 +311,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The high north has the same tone as the low tunnels",
@@ -262,6 +330,13 @@
      "by": "cartographer",
      "reply": "partly",
      "text": "I set the main floor to -45.4 and the highest point to -15. The program allows it, and one step of tone is now 7.6 yalm in place of 15. The floor still comes out in one tone: compose gives each area between walls one tone, and the whole cave is one connected area. As a trial I split the floor into four pieces along the climb, also in groups of their own. compose still gave them one tone, so I took the split out again. Only a wall across the way would part the areas, and that would be wrong. This needs a change in compose; the points are ready for it."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The cartographer set the main floor and the highest point, and the floor still has one tone everywhere (#eac883 in the north, the middle and the west). A wall across the way to part the areas would be wrong, so there is nothing more for the cartographer to do. The fault goes on as a new finding for compose."
     }
    ]
   },
@@ -291,6 +366,13 @@
      "changed": [
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 goes on west from the mouth for 34 px, as wide as the way and without a seam. Its walls go on, and all of it fades out. No name and no arrow."
     }
    ],
    "role": "cartographer",
@@ -309,7 +391,37 @@
    "category": "missing",
    "title": "The way out at the west side is cut off square, with no short piece past it",
    "text": "The floor and both walls stop at x 1152 between y 730 and 742, in a straight edge. This is where the data ends and the way leads on. On 65/1 and 65/3 every such end has a short piece in `context` that fades out, as on 65/1 at (864, 736) and (928, 736). E-02 and E-03 ask for it. Right: a floor in `context` of at least 32 px going on west from (1152, 730) to (1152, 742), straight, as wide as the way. compose adds its walls and the fade. No name and no arrow (E-04).",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "J-6/b2",
+   "box": [
+    1140,
+    652,
+    1264,
+    812
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The long climb to the north gets no change of tone",
+   "text": "The north chambers lie at about -21 yalm and the main floor at -45.4, but the floor has one tone (#eac883) all over, also with the tone points set to -45.4 and -15, one step for each 7.6 yalm. The cartographer reports that compose gives each area between walls one tone and that the cave is one connected area. A long ramp should go from shade to shade along its length (H-02), and higher floor should be lighter (H-01). Right: the climb through J-6 gets lighter step by step, and the chambers in I-5 and I-6 are the lightest. This carries on F006. Also in: I-5, J-5, I-6.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
