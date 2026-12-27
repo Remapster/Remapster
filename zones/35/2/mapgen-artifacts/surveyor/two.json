@@ -1,0 +1,91 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and corridors of the garden and its five towers, ceilings away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceilings and door heads over the halls and corridors"
+    }
+   ]
+  },
+  {
+   "name": "galleries",
+   "why": "the two bridges and the upper galleries, 6 yalms up, that lie over the halls' floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      200,
+      264,
+      312,
+      296
+     ],
+     "h": [
+      5.9,
+      6.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      232,
+      312,
+      280,
+      328
+     ],
+     "h": [
+      5.9,
+      6.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      200,
+      264,
+      312,
+      296
+     ],
+     "h": [
+      5.9,
+      6.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      232,
+      312,
+      280,
+      328
+     ],
+     "h": [
+      5.9,
+      6.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceilings and walls over the bridges and galleries"
+    }
+   ]
+  }
+ ]
+}
