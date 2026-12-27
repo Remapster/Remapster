@@ -1,23 +1,18 @@
 alternate 99/3 of 151/3, layout 1
-drawing.svg   from 6cc3fa24e8c4030cb716ac0160ced582b837679f gives 7dd08f3a3b05e8568a47852a3e38e1689433cdd3
-decor.svg     from 1b7da13691f6736045515b4417e016cda5c4b7f4 gives a4e6f858bd9cc740f73e102152c64a57315d22e2
+drawing.svg   from 7a6a033a692698d24aafd8a924ab35ebd43ac786 gives 28fbdf845d6eedc5cf1aaa8b62b38e385c760494
+decor.svg     from 711cbd007f1a4405a3c6ed6df809fae7b126348e gives 0472fc0ae692ab97419aa972aa110b1919827bae
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 --- 151/3/drawing.svg
 +++ 99/3/drawing.svg
-@@ -28,10 +28,10 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" d="
+@@ -28,7 +28,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" d="
  L832,1126
  Z
  "/>
 -<path id="floor-2" data-layer="context" class="rm-f-floor_built" d="
 +<path id="floor-2" data-layer="context" class="rm-f-floor_built" data-covered="yes" d="
  M832,1114
--L812,1114
--L812,1126
-+L800,1114
-+L800,1126
- L832,1126
- Z
- "/>
+ L800,1114
+ L800,1126
 @@ -102,6 +102,14 @@ <path id="floor-3" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
  A15,15 0 1 0 1039,1152
  A15,15 0 1 0 1009,1152
@@ -50,19 +45,14 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 +A7,7 0 1 0 1048,1127
 +Z
  "/>
- <circle id="wall-1" data-layer="walls" class="rm-s-wall_built" cx="1024" cy="1152" r="15"/>
  </g>
-@@ -172,10 +192,10 @@ <path id="floor-4" data-layer="floor-L0" class="rm-f-floor_built" d="
+ <g id="south-passage" data-name="South Passage">
+@@ -171,7 +191,7 @@ <path id="floor-4" data-layer="floor-L0" class="rm-f-floor_built" d="
  L1050,1235
  Z
  "/>
 -<path id="floor-5" data-layer="context" class="rm-f-floor_built" d="
 +<path id="floor-5" data-layer="context" class="rm-f-floor_built" data-covered="yes" d="
  M1024,1370
--L1004,1370
--L1004,1382
-+L992,1370
-+L992,1382
- L1024,1382
- Z
- "/>
+ L992,1370
+ L992,1382
