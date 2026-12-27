@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/2",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -148,6 +148,76 @@
      "text": "The drawing of the halls has not changed: the floor of west hall 2 is still darker than that of the halls north and south of it, and east hall 1 is unchanged. It is for compose and does not hold the map up."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-8/a2",
+   "box": [
+    1114,
+    729,
+    1322,
+    1256
+   ],
+   "ids": [
+    "floor-2",
+    "floor-26",
+    "floor-27",
+    "floor-28"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Four passages have solid sides, on the other maps dashed ones",
+   "text": "Each of these passages is a tunnel with a door and rock over it, and the map on the other side shows its sides dashed. Here they are solid, so one passage looks open on one map and covered on the other (E-02, Z-01). Put data-covered=\"yes\" on the floor of the way past: floor-2 (to 56/1), floor-26 and floor-27 (to 56/3) and floor-28 (to 56/5). floor-30 (to 56/6) is dashed already.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F018",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8/b4",
+   "box": [
+    884,
+    756,
+    1132,
+    1388
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _1kx at 992,1088, _1kz at 1120,1088, _jk1 at 1120,768, _jk3 at 896,1376.",
+   "status": "open"
   }
  ]
 }
