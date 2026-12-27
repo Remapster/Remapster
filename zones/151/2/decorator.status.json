@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,28 @@
     "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
     "walkable.geojson": "f0e3f7241725653dfbe40bae43ef8d0c49945c1b"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "007461e1a3a7a3df98503215d9e4a972b27dc2ce",
+    "edges.geojson": "01da87dd08afbdabd0e67c326d12d85580c8edbb",
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game's map prints no name inside the plan, only the title, and the brief lists no exits. No water either: the game's map draws none and the map has no water picture.",
    "applies_to": {
     "box": [
      672,
@@ -47,6 +63,8 @@
      1344
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game's map prints no name inside the plan, only the title, and the brief lists no exits. No water either: the game's map draws none and the map has no water picture.",
    "for": [
     "reviewer"
    ],
@@ -55,8 +73,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "idol",
-   "text": "The dot in the Idol Room is the dark metal idol on its raised platform, measured on the texture map at (1124, 992). The game's map does not draw it; it explains the open ring round it.",
    "applies_to": {
     "box": [
      1104,
@@ -65,6 +81,8 @@
      1008
     ]
    },
+   "id": "idol",
+   "text": "The dot in the Idol Room is the dark metal idol on its raised platform, measured on the texture map at (1124, 992). The game's map does not draw it; it explains the open ring round it.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +91,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "braziers",
-   "text": "The two small rings at the closed end of the south hall are standing braziers, at (1116.7, 1241.2) and (1116.7, 1254.3). The game's map does not draw them. The small stand between them at the east wall is left out: it is too close to the wall to read.",
    "applies_to": {
     "box": [
      1085,
@@ -83,6 +99,8 @@
      1261
     ]
    },
+   "id": "braziers",
+   "text": "The two small rings at the closed end of the south hall are standing braziers, at (1116.7, 1241.2) and (1116.7, 1254.3). The game's map does not draw them. The small stand between them at the east wall is left out: it is too close to the wall to read.",
    "for": [
     "reviewer"
    ],
@@ -91,8 +109,7 @@
    "at": "2026-12-22"
   },
   {
-   "id": "ring-drops-unmarked",
-   "text": "The two openings inside the ring are drops to a hall on another map of the zone. They carry no one-way mark: the data here does not show whether players can jump down, and the game's map marks nothing.",
+   "id": "ring-holes",
    "applies_to": {
     "box": [
      920,
@@ -101,12 +118,68 @@
      1128
     ]
    },
+   "text": "The two openings inside the ring are holes. They carry no one-way arrow and no decor of mine, by W-11, W-12 and E-09; compose fills them. This replaces my earlier ring-drops-unmarked.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-whole-climbs",
+   "applies_to": {
+    "box": [
+     728,
+     728,
+     1320,
+     1128
+    ]
+   },
+   "text": "New by F-08: twelve flights. The cartographer's handoff names only the dark bands, but in 3D the treads run on over the plain brown floor between them, so each flight is drawn over its whole climb in the height map. The east passage, (1306-1318, 998-1018) and (1282-1306, 986-998), has treads too. The lines are 4 to 6 px apart and stand for the treads; the real treads are closer.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-landings",
+   "applies_to": {
+    "box": [
+     984,
+     728,
+     1128,
+     894
+    ]
+   },
+   "text": "compose adds one stair line of its own in the middle of each short landing between two flights (ids ending in .half0 to .half4 in map.svg, such as (1120, 834) and (1120, 772)). The floor there is level and decor.svg has no line on it. A blemish, and compose's: the landings read as stairs.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-ledge-no-arrow",
+   "applies_to": {
+    "box": [
+     984,
+     760,
+     1000,
+     788
+    ]
+   },
+   "text": "No one-way arrow at the closed end of the north corridor. The surveyor found a ledge about 6 yalm high there, with the corridor of 151/4 open on top, but nothing in the data proves that people can jump down. If it is known that they can, E-09 asks for an arrow pointing north across (992, 782).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -124,6 +197,23 @@
    },
    "outputs": {
     "decor.svg": "19af8afd34a30075435eaaf0c164668de9630a14",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "007461e1a3a7a3df98503215d9e4a972b27dc2ce",
+    "edges.geojson": "01da87dd08afbdabd0e67c326d12d85580c8edbb",
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+   },
+   "outputs": {
+    "decor.svg": "21406fc5e61a78d3648f6a716fa582fdd79cb84f",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

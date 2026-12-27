@@ -1,13 +1,19 @@
-# 151/2, round 2
+# 151/2, round r0 (regeneration for the style guide)
 
-No notes and no findings to answer. The floorplan changed in two places (the north corridor is closed at its end, the stone door in the south hall moved 2 px west). Neither touches the decor, so it is as in round 1.
+No remarks and no open findings for the decorator, so there are no replies.
 
-- Water: none. The game's map draws none and there is no water picture.
-- Landmarks: the idol at (1124, 992), a filled dot. The game's map has no landmarks of its own.
-- Decorations: two braziers in the closed end of the south hall. The two thin stands beside the idol and the stand at the hall's east wall are left out, too small to read.
-- Labels: none. The game's map prints only the title, and there are no exits.
+Changed:
+- Stairs (F-08): twelve flights drawn, seven in the North Passage, three in the West Passage, two in the East Passage. Found in the height map and checked in 3D; the level landings and corners are left plain.
+- Braziers in the south hall: now filled with the paper colour (R-05) and on whole px (M-02).
+- The style block in decor.svg is the one of today's tokens.css.
+
+Kept:
+- Idol at (1124, 992), a filled dot. A paper fill with an outline does not fit inside the platform's ring, about 9 px wide.
+- Labels: none. The game map prints only the title, and the map has no exits. Nothing on a map says where a passage leads (E-04).
+- Water: none, as on the game map.
+- The ring's two holes: no arrow and no decor (W-11, W-12, E-09).
 
 Unsure:
-- Whether the ring's two openings can be jumped into. If so, they want a one-way mark.
-- Whether the four open corridor ends should say which map they lead to. No file here says which.
-- Whether the braziers help: they are not on the game's map.
+- Whether people can jump down from 151/4 at the closed end of the north corridor (992, 782). Not proven by the data, so there is no arrow.
+- compose adds a stair line on each short landing. It is not in decor.svg.
+- Whether the braziers help: the game map does not draw them, nor the idol.
