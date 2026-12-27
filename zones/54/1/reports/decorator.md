@@ -1,6 +1,10 @@
-# Decorator, map 54/1 Arrapago Reef, round r0
+# Decorator, map 54/1 Arrapago Reef, round r1
 
-There were no remarks and no findings.
+## This round
+- **F002**: fixed. The sea runs on under the wreck that leads to map 54/10, and the coast line goes on along the south side of the way.
+- The ways past both exits end straight now, so both arrows start at those ends, and the eastern name moved 18 px west with its arrow.
+- The middle bay stays clear of the new rock on the islet at (1150, 879).
+- The shelf west of ledge-42 is open now; the note on it is gone.
 
 ## Drawn
 - **Water**: the sea in the north-west with the channel down the west side, the middle bay, the bay round the south wrecks and the creek in the south-west. All in the one sea colour. The rocks in the water stay clear of it.
@@ -16,5 +20,4 @@ There were no remarks and no findings.
 ## Unsure
 - West of about x 630 the data of map 54/10 has land where this game map shows open water. The sea follows the game map.
 - The sea's edge north of the north-east strip, from (1088, 408) on, is a guess: the data ends there.
-- The shelf at (1070, 1195), west of ledge-42, may be reached only by dropping in. It has no arrow.
 - The raised decks of the wrecks end in a drop of about 3.5 yalm that the floorplan does not show.

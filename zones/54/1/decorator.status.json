@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d6c2d54c69fde5ccb9941866f3b24594f54325b4",
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -95,25 +113,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
-  },
-  {
-   "id": "shelf-drop",
-   "text": "The shelf west of ledge-42 is closed on all sides, and svgq reach says people can only drop into it. The heights along y 1195 rise from 5.4 to 9.8 yalm without a step over 1 yalm, so the ledge may not close all of it. No one-way arrow is drawn: the way down is not certain, and the arrow is larger than the shelf.",
-   "applies_to": {
-    "box": [
-     1058,
-     1177,
-     1082,
-     1212
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -132,6 +131,23 @@
    "outputs": {
     "decor.svg": "68441271ddca7883066a909eb9cda70188085af4",
     "labels.json": "ae0a923ab6a99f4f0cc16fbd3fea1d9b4e3e5143"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d6c2d54c69fde5ccb9941866f3b24594f54325b4",
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   },
+   "outputs": {
+    "decor.svg": "8fdda1e98923390153c31edfe03a496edf2e1f25",
+    "labels.json": "bbf00daafc281834c52dcd71f521d0d9745b9444"
    }
   }
  ]
