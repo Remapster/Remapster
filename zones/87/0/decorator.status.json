@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0c40a4c2a8efc81022090be03ca72847dabc1333",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -79,7 +97,7 @@
   },
   {
    "id": "landmarks-over-walls",
-   "text": "The chimneys and the two trestles lie over the wall of the Metalworks and the cliff line on purpose, as on the game map. decor-check lists them.",
+   "text": "The chimneys and the two trestles lie over the wall of the Metalworks and the cliff line on purpose, as on the game map. The strip south of the crossing (crossing-south-strip) shares its edge with the terrace wall. decor-check lists all of them.",
    "applies_to": {
     "box": [
      484,
@@ -104,24 +122,6 @@
      780,
      1740,
      840
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "goldsmiths-leader",
-   "text": "The leader of Goldsmiths' Guild crosses two ledges and two flights of stairs besides the street edges: the shop lies in the middle of the town, and this way keeps clear of the shops, the tents and the cranes.",
-   "applies_to": {
-    "box": [
-     1040,
-     1015,
-     1440,
-     1500
     ]
    },
    "for": [
@@ -166,6 +166,23 @@
    "outputs": {
     "decor.svg": "0f52eaf8d8da0d1a01bee451c5d3720547dd046e",
     "labels.json": "cfc84026e05af0caa4b50a1cf9e571dc06fe21a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0c40a4c2a8efc81022090be03ca72847dabc1333",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   },
+   "outputs": {
+    "decor.svg": "76ebfcbc8923d3a7057218925aa2a4f47a5d6bee",
+    "labels.json": "b9ea72cc39501e9dc249471936af6c466389333f"
    }
   }
  ]
