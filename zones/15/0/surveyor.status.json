@@ -61,6 +61,123 @@
     ],
     "outputs": "1973006b056facee"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (highlands 0.981; all floor 0.981); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e87ca0e46115caaf0558c264fc2b5d7ee1817788",
+    "frame.json": "fbaaa700be749a0857000a8385b87cea6c69e43a",
+    "walkable.geojson": "97eeeed9dc5d1edcfd04e6a837c5117eeaa54789"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "hilltops-count-as-floor",
+   "text": "The walk data now treats every surface as reached (frame.json: reach is off). So floor-L0 is one piece that runs over the valley, the rock slopes and the hilltops alike. It does not show where players can go, and the full cover does not either. Do not draw floor from its outline: it ends at the square edge of the terrain. The real floor is the green valley and the winding ways of the pass, inside the foot of the grey rock. The tops of the free-standing hills at (180, 241), (235, 212), (312, 165) and (352, 180), of the rim and of the hills in the south are no floor, though the data counts them.",
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliffs-have-two-lines",
+   "text": "The natural lines are traced now and follow the cliffs. Because hilltops count as floor, most cliffs have two lines: one at the foot, one at the top. The one at the foot, beside the green ground, is the edge of the floor. The long straight lines with square corners in the pass, around (192 to 304, 290 to 390), are seams or backs of terrain tiles: cut them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-fits",
+   "text": "The brief finds no shift for the game map. By eye its roads, hills and outline lie on the texture without any shift, to within a few map units. This was compared by eye, not measured.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "green-behind-the-hills",
+   "text": "Green ground with straight edges between the hills in the south and east is the back of terrain tiles, not a way: the game map draws nothing there. The clearest piece is this one. The ways of the pass are the winding green strips the game map also draws.",
+   "applies_to": {
+    "box": [
+     264,
+     352,
+     278,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pass-trees-removed",
+   "text": "The trim removes 20 trees over the narrow ways of the pass and at its west mouth, since their crowns hid the ground. The game map draws no trees there. All other trees are still in the picture as dark spots: they are trees, not holes or rocks.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hidden-floor-left",
+   "text": "The floor no picture shows is left hidden on purpose. It lies under the rock of hills, where one terrain tile or a rock cap covers another. The data says players reach it, but only because it treats every surface as reached. The game map draws no way at these places.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-caps",
+   "text": "The two rock caps at (181, 241) and (290, 266) are tops of hills nobody walks on. The second stands out over the edge of the terrain, which gives it a ragged outline there: the empty land beside it is outside the map.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "level-1-is-no-bridge",
+   "text": "The upper-level pieces the brief lists (P82, P77 and so on, also P155, which it says crosses the floor) are overlapping terrain tiles, rock caps and boulders. I found no bridge or arch among them, and the game map draws none. Do not draw them as bars, and draw no hidden walls under them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e87ca0e46115caaf0558c264fc2b5d7ee1817788",
+    "frame.json": "fbaaa700be749a0857000a8385b87cea6c69e43a",
+    "walkable.geojson": "97eeeed9dc5d1edcfd04e6a837c5117eeaa54789"
+   },
+   "outputs": {
+    "trim.json": "99d5f1aa6a9e9ccaef48fa456e12d05ae0d54734"
+   }
   }
  ]
 }
