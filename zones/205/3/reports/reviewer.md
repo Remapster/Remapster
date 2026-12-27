@@ -1,18 +1,19 @@
-# Review r0 of 205/3, Ifrit's Cauldron
+# Review of 205/3, Ifrit's Cauldron, after the zone review
 
-All 32 cells looked at. No findings.
+All 30 cells of this review looked at. F001 is fixed. No new findings.
+
+In my first review I accepted the shelf fronts without a line. That was wrong: they are drops of 3 to 4 yalm, and W-05 asks for a ledge.
 
 ## Checks
 
-- lint, reach, labels, leaders and decor-check: nothing to raise. There are no labels and no decor, and the game map has none.
-- doors: `_5p4` at (1088, 1728) lies about 60 yalm under this map and outside its floor. Nothing is missing.
-- drops: 69 beside walked floor have no line. By their places they are the shelf fronts along the walls, the hollows in the floor and rock at the walls. I did not look at each one singly. See below.
-- South passage: the heights climb about 4 yalm smoothly, with no steps, so plain floor is right.
+- Ledges: I measured the height across every ledge. They stand on the drop. Five of the stretches left open, measured too, are slopes or, near (826, 1236), too close to the wall to show.
+- lint: 14 loose ends, all of them ledge ends that run to a point where the front eases into a slope. They are meant.
+- reach: all four passages are reached. The two closed shelves, at (965, 770) and (710, 1155), are steep along their whole front, so closed is right.
+- doors: `_5p4` lies about 60 yalm under this map. Nothing is missing.
+- drops: 48 beside walked floor still have no line. The tallest are the edges of the hollows in the floor. I did not look at each one singly.
 
 ## What I am unsure of
 
-- **Hollows in the floor.** The pictures show them up to about 3 yalm deep, much like the big pit, and in 3D the one at (806, 1180) has steep sides. They have no line. I left it so because the game map draws none and the floor data runs across them, no lower than about -4.5. The largest is at (806, 1180), about 9 by 6 yalm. If the editors want them shown, that one comes first.
-- **Shelf fronts.** The shelves at the foot of the chamber walls stand 3 to 4 yalm over the floor. The floor data goes over them without a break and the game map has one wall line, so I accept the single line.
-- **The two pits.** The data has an unseen surface over each, so people may walk across them. They are drawn as pits because the game map shows them brown.
-- **The small pit and the wall** at (847, 992) are only about 5 px apart. The height map has the rock that close, and the way round the west side is open. The game map shows more room there.
-- **The pillar** at (1085, 797) is not on the game map. The height map has it, so it is right to draw.
+- **Map 5.** F001 asks for ledges as on map 5. That map is not in this folder, so the zone review has to compare the two.
+- **Hollows in the floor.** The height map shows drops of 2 to 3 yalm at their edges, and they have no line. I left it so because the game map draws none and the cartographer found the walked floor there only about 1 yalm lower. As I misjudged the shelves on similar grounds, an editor or the zone review should look at this too. The largest is at (806, 1180), about 9 by 6 yalm. Compare with map 5 here as well.
+- **No red arrows.** The two closed shelves can only be dropped off. Nobody gets up there from this map, so I agree that an arrow would help no one. If map 5 has arrows at its ledges, this map should match.
