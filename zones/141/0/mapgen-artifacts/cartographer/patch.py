@@ -1,0 +1,8 @@
+s=open('scratch/build.py').read()
+s=s.replace('''cov("952,1188 978,1191","952,1199 973,1200 978,1203")''','''el('covered-ways','floor-L0','rm-f-paper',P("952,1188 982,1191 982,1204 973,1200 952,1199 952,1188"))
+el('covered-ways','walls','rm-s-trail',P("952,1188 984,1193")); el('covered-ways','walls','rm-s-trail',P("952,1199 973,1200"))
+el('covered-ways','walls-hidden','rm-s-trail',P("984,1193 994,1200 1004,1205 1022,1207")); el('covered-ways','walls-hidden','rm-s-trail',P("973,1200 988,1208 1002,1216 1022,1218"))
+over=south.intersection(Polygon(P("960,1185 984,1185 996,1198 1024,1204 1024,1221 1000,1219 960,1206")))
+el('covered-ways','floor-L1','rm-f-floor_field',d=ds(over),extra=' data-name="terrace over the tunnel"')''')
+s=s.replace("interpolate(t,True)","interpolate(t,normalized=True)")
+open('scratch/build.py','w').write(s)
