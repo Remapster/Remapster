@@ -108,6 +108,47 @@
     "L-12": "square hall, north door open, piers as in the data"
    },
    "summary": "The map matches the game map and the data: all halls, corridor rings, doors and the lift shaft are there, walls join and every way is open. Left are small stray tone patches on the twelve ramps to the diamond halls, a faint Elevator label on the dark shaft, and a shallow recess in the west hall that is drawn straight."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:36Z",
+   "reviewed": {
+    "decor.svg": "0a2ac3200227a51b4c48d0db069d355e41114a11",
+    "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+    "labels.json": "8c79359d416020245c17a800441a55c558a0d123",
+    "map.svg": "c318d38f96bb6611325d9d0ee026908d52f5fd13"
+   },
+   "coverage": {
+    "H-8": "the label in the shaft is gone; shaft filled to its line, north and west platforms open at 12 px, so _pmh and _pme are fine",
+    "I-8": "label for the east platform reads well above its corridor; stray darker patch at c3-d3 still there (F001); _pmf open, fine",
+    "H-9": "label for the south platform clear of the corridor wall; stray darker patch at c3-c4 still there (F001)",
+    "I-9": "end of the south label on plain paper, shaft corner clean",
+    "H-6": "diamond hall unchanged, clean",
+    "I-6": "stray darker patch on the ramp at c3-d3 still there (F001)",
+    "H-7": "label for the north platform clear of the corridor wall; stray darker patch at c3-c4 still there (F001)",
+    "I-7": "end of the north label on plain paper, clear of the bent corridor",
+    "F-8": "diamond hall unchanged, clean",
+    "G-8": "label for the west platform clear of the hall's wall and the corridor; stray darker patch at c3-d3 still there (F001)",
+    "F-9": "stray darker patch at the ramp's bend in c3 still there (F001)",
+    "G-9": "bare paper, right",
+    "J-8": "end of the east label well clear of the hall's wall; hall unchanged",
+    "K-8": "east tip of the diamond hall unchanged, clean",
+    "J-9": "stray darker patch at the ramp's bend in c3 still there (F001)",
+    "K-9": "bare paper, right",
+    "G-6": "stray darker patch on the ramp at c3-d3 still there (F001); east door open",
+    "F-7": "stray darker patch at the ramp's bend in c3-d3 still there (F001); west door open",
+    "G-7": "south door open, corridor unchanged, clean",
+    "J-6": "north door and dividing wall unchanged, clean",
+    "J-7": "stray darker patch at the ramp's bend in c3-d3 still there (F001); west door open",
+    "K-7": "south door open, corridor unchanged, clean",
+    "D-8": "the recess round the hall's west door is still drawn straight (F003); door open",
+    "G-10": "stray darker patch on the ramp at c3-d3 still there (F001); both doors open",
+    "H-10": "diamond hall unchanged, clean; the south label keeps well above it",
+    "I-10": "stray darker patch on the ramp at c3-d3 still there (F001)",
+    "J-10": "dividing wall with its door gap, north and east doors open, unchanged"
+   },
+   "summary": "The four Elevator labels now stand on the paper, one beside the way to each lift platform, and read well. Nothing else changed. Two low findings stay: the stray tone patches on the ramps to the diamond halls, for compose, and the recess in the west hall, for the cartographer."
   }
  ],
  "findings": [
@@ -135,6 +176,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose drew the same patches again: all twelve ramps still show them"
     }
    ]
   },
@@ -153,7 +201,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Elevator is faint on the brown shaft",
@@ -165,6 +213,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the label on the brown shaft is gone; its four successors stand on plain paper and read well"
     }
    ]
   },
@@ -196,6 +251,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the wall still runs straight at x 521; the cartographer has not run since"
     }
    ]
   },
@@ -228,6 +290,13 @@
       "lift.elevator.south",
       "lift.elevator.west"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "four labels of the type door, one beside the way to each platform, about 8 px or more from the walls and clear of the grid lines; the 3 px shift of the north and south ones is right"
     }
    ],
    "role": "decorator",
@@ -245,7 +314,7 @@
    "category": "readability",
    "title": "One faint Elevator label in the shaft, where 274/1 names each platform",
    "text": "The lift shaft is the same on both maps, with four platforms. 274/1 has an \"Elevator\" label on the paper beside each platform's way. 274/2 has a single one in the middle of the dark shaft, where it is hard to read and seems to name the shaft, not the platforms (E-10, Z-01). Right is as on 274/1: four labels of the type door on the paper, one beside each way. There is room centred at about (1109, 941), (1178, 1020), (1109, 1150) and (926, 1020), clear of the grid lines at y 960 and 1088.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

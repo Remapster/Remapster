@@ -1,6 +1,8 @@
-# Review r0 of 274/2
+# Review of 274/2 after the zone review
 
-All 92 cells looked at. No way is blocked and no hall or corridor is missing. Three findings: two for compose, one low one for the cartographer.
+The 27 cells asked for are looked at. F002 and F004 are fixed: four Elevator labels on the paper in place of the faint one in the shaft. F001 (compose) and F003 (cartographer) stay open, both low. Nothing new.
+
+274/1 is not in this folder, so I could not compare the labels with it, only with the places F004 gives.
 
 Unsure of:
 
@@ -8,4 +10,3 @@ Unsure of:
 - **West recess (D-8).** The data and the game map show it, but its floor is not walkable. So it is low.
 - **Dividing walls in the four inner halls (F-6, J-6, F-10, J-10).** The game map leaves them out. I took the roles' word that they are real walls with one door each; the wall lines and doors in the data agree.
 - **Diamond crosses.** The drops the check names there have no line. That is right if people walk over them, as the walkable floor says; the picture shows a pit.
-- **Elevator.** One label for four lifts reads well enough to me. The game map prints no name there.
