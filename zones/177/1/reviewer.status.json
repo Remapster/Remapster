@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -89,8 +89,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
+      "drawing.svg": "9e6b292efa0ed1d5083e9f4e89378c25379a93c6",
+      "labels.json": "155391540908f8de21d78305ce2afa4167d115c0",
+      "map.svg": "991d671f7f5b3e0f8ff4a6c4ecd5698eea0c20f1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "C-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The shadow under the western and eastern stairs has nearly gone"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+      "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+      "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+     },
+     "cartographer": {
+      "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+      "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+      "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+      "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+      "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+     },
+     "decorator": {
+      "drawing.svg": "9e6b292efa0ed1d5083e9f4e89378c25379a93c6",
+      "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+      "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+      "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+      "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+      "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -108,6 +158,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r2: no open medium+"
   }
  ]
 }

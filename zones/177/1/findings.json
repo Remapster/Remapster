@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "177/1",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -156,6 +156,53 @@
     "L-13": "corridor and oval room as before"
    },
    "summary": "The three findings of the last review are fixed: the corridors run open into their halls, the two northern passages fade out, and the exit names stand clear of the round rooms. One fault is left: at six exits the stairs end open onto floor 24 yalms below and read as a way down, where the game map draws a line."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-27T12:38Z",
+   "reviewed": {
+    "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
+    "drawing.svg": "9e6b292efa0ed1d5083e9f4e89378c25379a93c6",
+    "labels.json": "155391540908f8de21d78305ce2afa4167d115c0",
+    "map.svg": "991d671f7f5b3e0f8ff4a6c4ecd5698eea0c20f1"
+   },
+   "coverage": {
+    "F-3": "stairs and hidden hall edge right",
+    "G-3": "hall, corridor and oval room as before",
+    "F-4": "the stairs end at a whole wall now, the corridor below stays open to the hall",
+    "G-4": "foot of the hall, clean",
+    "E-3": "corridor and arrow as before",
+    "E-4": "passage fades, round room and corridor as before",
+    "I-3": "oval room, corridor and hall as before",
+    "I-4": "foot of the hall, clean",
+    "J-3": "stairs and hidden hall edge right",
+    "J-4": "the stairs end at a whole wall now, the corridor below stays open to the hall",
+    "K-3": "corridor and arrow as before",
+    "K-4": "passage fades, round room and corridor as before",
+    "C-7": "deck, oval room and corridor as before",
+    "C-8": "the stairs end at a line now and the corridor's mouth is open; the shadow along the stairs is nearly gone, see the finding",
+    "D-8": "east lobe and arrow as before",
+    "M-7": "deck, oval room and corridor as before",
+    "L-8": "west lobe and arrow as before",
+    "M-8": "the stairs end at a line now, the corridor's mouth is open; the shadow along them is gone, see the finding at C-8",
+    "B-9": "foot of the stairs unchanged, clean",
+    "C-9": "round room and corridor as before",
+    "M-9": "round room and corridor as before",
+    "N-9": "foot of the stairs unchanged, clean",
+    "H-12": "head of the south hall as before",
+    "G-13": "the stairs end at a line over the hall now, shadow beside them right",
+    "H-13": "hall's foot and corridors as before",
+    "F-13": "oval room, corridor and hall as before",
+    "F-14": "foot of the hall, clean",
+    "G-14": "stairs over the corridor as before, its mouths and dashes show",
+    "H-14": "round rooms and loop corridors as before",
+    "I-13": "the stairs end at a line over the hall now, shadow beside them right",
+    "I-14": "stairs over the corridor as before, its mouths and dashes show",
+    "J-13": "oval room, corridor and hall as before",
+    "J-14": "foot of the hall, clean"
+   },
+   "summary": "The map is right and easy to read: the stairs end at a line above the halls, the corridors run open, and the passages fade out. Nothing is left for the three roles. One blemish goes to compose: the shadow beside the western and eastern stairs has nearly gone."
   }
  ],
  "findings": [
@@ -388,7 +435,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Six exit stairs open onto the floor far below them",
@@ -415,6 +462,46 @@
       "wall-109",
       "wall-110"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six stairs end at one straight line from side wall to side wall, and none reads as a way down any more. The corridors and halls beside them are as open as before."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "C-8/c3",
+   "box": [
+    362,
+    1010,
+    412,
+    1048
+   ],
+   "ids": [
+    "wall-8",
+    "wall-105",
+    "wall-25",
+    "wall-106"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "The shadow under the western and eastern stairs has nearly gone",
+   "text": "The hall floor along wall-8 lies up to 24 yalms below the stairs, so its foot should have the full shadow (H-06). It had a clear one in the last review; since the line across the end of the stairs, wall-105, was added, only a faint trace is left. The same drop beside the northern stairs (F-4) and the southern ones (G-13) still has a strong shadow, so the three pairs of stairs no longer look alike. The walls are right and need no change; right is the shadow as it was. Also in: M-8, wall-25 with wall-106.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

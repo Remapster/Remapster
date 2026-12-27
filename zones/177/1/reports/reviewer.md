@@ -1,21 +1,22 @@
-# Review r1, map 177/1 (Ve'Lugannon Palace)
+# Review r2, map 177/1 (Ve'Lugannon Palace)
 
-The 50 cells asked for are looked at. F001, F002 and F003 are fixed. One new finding:
+The 33 cells asked for are looked at. F004 is fixed: all six exit stairs end at a line, and the corridors and halls are as open as before. Nothing is left for the surveyor, cartographer or decorator.
 
-- **medium, cartographer** (F-4, J-4, C-8, M-8, G-13, I-13): the exit stairs end open onto the hall or corridor 24 yalms below, and read as a way down into it. The game map draws a line across these ends. In D-12 and L-12 the corridor's wall closes the same end already.
+One new finding, for the editors:
 
-I should have raised the ends in C-8, M-8, G-13 and I-13 in r0; there I only named them in the report. The one in F-4 and J-4 came with this round's change.
+- **low, compose** (C-8, M-8): the shadow on the hall floor beside the stairs has nearly gone since the line across their end was added. The same drop in F-4, J-4, G-13 and I-13 still has a strong one. The drawing is right there; I do not know why compose treats these two differently.
 
 ## What I am unsure of
 
-- **E-01 against W-05.** E-01 wants the wall open at every exit, W-05 a line at every drop. I judged that the line wins here, since what lies past the end is the drop, and the game map draws it so. If the editors see it the other way, the finding falls, and D-12 and L-12 would have to open again.
-- **The stairs in D-3 and L-3** end cut off square, with no fading piece. There is no room for one beside the passage, so I accepted it.
-- **The four lone round rooms** and **the shared exit names in the south**: accepted as in r0. Whether players are ever moved into the rooms is still not checked.
+- **E-01 against W-05.** Eight exit stairs now end at a line or a corridor's wall, because what lies past their end is a drop of 24 yalms, and the game map draws most of them so. E-01, read strictly, wants every exit open. The editors may want to settle it.
+- **The stairs in D-3 and L-3** end cut off square, with no fading piece, as there is no room for one beside the passage.
+- **The four lone round rooms** stay with pale lines. Whether players are ever moved into them is not checked.
+- **Shared exit names in the south:** one name serves two arrows, as on the game map.
 
 ## Checks
 
 - reach: every exit and passage is reached; the four islands are the lone rooms.
-- lint: the 4 loose ends are the open stairs in C-8, M-8, G-13 and I-13, part of the new finding.
+- lint: nothing found.
 - doors: the same 25 as in r0, none closed.
-- drops: the list has 598 lines beside walked floor; I did not go through them one by one.
+- drops: 592 beside walked floor with no line are listed; I did not go through them one by one.
 - labels, leaders, decor: nothing to fix.
