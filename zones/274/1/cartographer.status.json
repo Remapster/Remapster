@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "shaft-pit",
-   "text": "The open shaft is marked as a pit: this map has no floor in it. The four diamond platforms are floor, level with the ways, and most likely lifts to other maps of the zone (markers map_to_g to map_to_j). They are drawn open to the ways. The gates between way and platform are not drawn.",
+   "text": "The open shaft is marked as a pit: this map has no floor in it. The four diamond platforms are floor, level with the ways, and most likely lifts (markers map_to_g to map_to_j, which lead to zone 274 itself). They are drawn open to the ways. The gates between way and platform are not drawn.",
    "applies_to": {
     "box": [
      1046,
@@ -62,7 +79,7 @@
   },
   {
    "id": "broken-floors",
-   "text": "Six chambers have a small hole broken in the floor, drawn as a hole people drop through (markers drop_a to drop_f). The game map does not show them. The holes are drawn about 2 px wider than the open part, so that the fill shows. Places: (928,420), (1312,356), (672,1060), (1504,1060), (800,1252), (1440,1316).",
+   "text": "Six chambers have a small hole broken in the floor, drawn as a hole people drop through. The hand-set markers drop_a to drop_f lie at them, one each, and features.geojson gives zone 274, this zone, as where each leads; the landing place itself is not in my data. The game map does not show them. The holes are drawn about 2 px wider than the open part, so that the fill shows. Places: (928,420), (1312,356), (672,1060), (1504,1060), (800,1252), (1440,1316).",
    "applies_to": {
     "box": [
      920,
@@ -81,7 +98,7 @@
   },
   {
    "id": "east-gate",
-   "text": "The brief lists no exit, but marker 'zone' lies just outside this gate. The wall is open there and a short way runs on past it. It has no exit label in exits.json. The niches at the same place in the north and south halls are closed.",
+   "text": "The brief lists no exit, but the hand-set marker 'zone' lies just outside this gate, and features.geojson gives zone 267 as where it leads. So the wall is open there and a short way runs on past it. exits.json has no label for it yet (F003). The niches at the same place in the north and south halls are closed.",
    "applies_to": {
     "box": [
      1790,
@@ -156,7 +173,7 @@
   },
   {
    "id": "strips-left-out",
-   "text": "The pieces the brief lists as floor behind a door are edges of the floor slab behind the corridor walls, as the surveyor says. No rooms are drawn. All corridors have one width, 14 px between the wall lines.",
+   "text": "The pieces the brief lists as floor behind a door are edges of the floor slab behind the corridor walls. No rooms are drawn. Corridors are 14 px between the wall lines, as the walls stand; the texture shows the slab 18 px wide, as it sticks out about 2.5 px behind each wall (F006).",
    "for": [
     "reviewer"
    ],
@@ -189,6 +206,21 @@
    },
    "outputs": {
     "drawing.svg": "836b8813c3b2bf4d91a16b7bdc8674c28bb522cc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   },
+   "outputs": {
+    "drawing.svg": "0b8097cda6b12df401dff6cfea3496a0c4e29510"
    }
   }
  ]
