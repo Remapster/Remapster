@@ -1,9 +1,9 @@
-# Report, 175/2, round r0
+# Report, 175/2, round r1
 
-No remarks and no findings were open.
+No remarks and no findings were open for me.
 
-- Exits: all six labels now stand on one line at the place the game map prints them, and each arrow starts at the end of its drawn road. `svgq labels` finds all six clear.
-- Decor: unchanged from the original. I compared it with the texture map: stairs and one-way arrows fit. The game map shows no water, no landmark and no other name.
-- For the cartographer: the way west at L-13 is closed by rock here, but is drawn open. The table of differences does not list it. See `handoff.json`, `closed-way-L-13`.
+- The drawing changed only at L-13: the way west now ends at a wall (`wall-90`). None of my decor or labels touches it, and nothing of mine lies west of the wall.
+- Decor and labels are unchanged since r0. All six exit labels are clear, on one line where the game map prints them, each arrow from the end of its drawn road.
+- Handoff: I took out `closed-way-L-13`, which is fixed, and `island-K-12`, which the cartographer's `l12-pocket` answers.
 
-Unsure: how people get into the part round L-12 and L-13 once that way is closed (`island-K-12`).
+Unsure: nothing new. That people fall into the part round L-12 and L-13 from above is the cartographer's reading; I did not check it again.

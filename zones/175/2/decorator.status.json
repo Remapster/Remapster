@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,46 +20,22 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1ae78a0ed8f327e5d4d502e56e052ddb23cbfeb4",
+    "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+    "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+    "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+   }
   }
  ],
  "handoff": [
-  {
-   "id": "closed-way-L-13",
-   "text": "The way west out of the chamber at L-13 is closed by rock on this map, but the drawing leaves it open and fades it out, as on the original. mg view (yaw 270 and 90, map 2 alone and the whole zone) shows a rock face from floor to ceiling across the way at about x 1487, y 1624 to 1641, and nothing beyond the end of the floor at x 1472. The game map draws the chamber closed there, and the brief lists only the passage to 175/3, while original.json has a way to 195/14 at (1472, 1632). E-08: end it with a natural wall at about x 1487 that joins wall-t305a0 and wall-tde76e, and take out floor-13, the floor west of the wall and both wall ends there. The table of differences does not list this place. I have no decor there to take out.",
-   "applies_to": {
-    "box": [
-     1436,
-     1618,
-     1492,
-     1646
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "island-K-12",
-   "text": "svgq reach reports the floor round L-12 and L-13 as an island. The two arms of the spiral at L-12 do not join: mg view shows rock between them, and the game map draws a wall there. With the way at L-13 gone, no way on foot into this part is left in the data I have; people can only drop out of it at ledge-5. I did not find how people get in (perhaps a fall from another map), so this is not marked as meant.",
-   "applies_to": {
-    "box": [
-     1421,
-     1476,
-     1525,
-     1655
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "id": "exit-names-S",
    "text": "The game map prints Batallia Downs without [S]. The labels follow exits.json, Batallia Downs [S], and stand on one line where the game map prints them, moved by at most about 20 px to keep clear of grid lines and arrows.",
