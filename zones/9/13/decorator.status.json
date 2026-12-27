@@ -25,44 +25,62 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "828874fa68df75ee694a199c37571180425ba870",
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "755ceb5600f3535d4717a0a3c5789c652fc7418e",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "drops-added",
-   "text": "The red square and triangle round each of the four floor holes mark one-way drops. The game's map does not draw the holes; they are in the data and in 3D (markers drop_t to drop_w). The triangle means down through the hole, not a way south.",
+   "id": "lift-labels",
+   "applies_to": {
+    "box": [
+     840,
+     790,
+     1210,
+     916
+    ]
+   },
+   "text": "The label Elevator (E-10) stands above each hall with a leader: at 26 px, the smallest type, it is about 88 px wide and does not fit between the platform and the hall's wall. The leader crosses two lines, the platform's own edge and the hall's wall. svgq.py leaders reports this; I read N-11 as allowing it (its own shape and one line more). The game's map draws no lift and prints no name but its title.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "decor-empty",
    "applies_to": {
     "box": [
      774,
      838,
      1274,
-     954
+     1082
     ]
    },
+   "text": "decor.svg has no shapes on purpose. The game's map shows no water, landmarks or decorations here. The old circle and cross on each lift are gone, as a lift is a plain platform (E-10). The four floor holes have no red arrow (E-09, W-11); compose fills them. The floor has no stairs.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "lifts-added",
-   "text": "The game's map draws no lift and prints no name on this map but its title. The platform and the label Lift in each round hall are added from the brief (lifts @096 and @095). The ring round each platform is a wall line of the drawing.",
-   "applies_to": {
-    "box": [
-     902,
-     838,
-     1146,
-     954
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -98,6 +116,23 @@
    "outputs": {
     "decor.svg": "0712961711e7c08bde1f9b3b27ef6da821c42c1c",
     "labels.json": "2842eb70a053b770402b33c7e7461be189e6741f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "828874fa68df75ee694a199c37571180425ba870",
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "755ceb5600f3535d4717a0a3c5789c652fc7418e",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   },
+   "outputs": {
+    "decor.svg": "cb5b8b5d03eabcc7cd4ec07a0e4edb4869ec1e1e",
+    "labels.json": "ef80728cbb4b393441bd59ad52923da41f6f1696"
    }
   }
  ]
