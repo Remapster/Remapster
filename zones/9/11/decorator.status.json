@@ -39,12 +39,31 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ea9c5cff84e477cdb4ea4318ab8aa90ace6b9542",
+    "drawing.svg": "9197f0f0a25fe8995a1e0a0578bfbfa9f2c117cc",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "c0d15b5cd57a609d640fd62028ebb5ad29edaebc",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "no-decor-no-labels",
-   "text": "decor.svg and labels.json are empty on purpose. Note north-rooms-only takes away the round hall and the label Beaucedine Glacier, and asks for no label or mark saying which map a passage leads to. What is left has no water, landmark or printed name.",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. Remark north-rooms-only takes away the round hall and the label Beaucedine Glacier, and asks for no label or mark saying which map a passage leads to. What is left has no water, stairs or landmark in the data, and the game map prints no name there.",
    "applies_to": {
     "box": [
      964,
@@ -58,7 +77,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -94,6 +113,24 @@
    },
    "outputs": {
     "decor.svg": "cd0a1528fdc88052a8862fd24beea43df0ae53dd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ea9c5cff84e477cdb4ea4318ab8aa90ace6b9542",
+    "drawing.svg": "9197f0f0a25fe8995a1e0a0578bfbfa9f2c117cc",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "trim.json": "c0d15b5cd57a609d640fd62028ebb5ad29edaebc",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "decor.svg": "f35060161fd00749d7fee368ebe6c38520a0d373",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
