@@ -1,0 +1,763 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "all caves, tunnels and ramps, with the bridges over the two chambers",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -27,
+     "why": "rock roof over the highest ways, floor -30; it holds for the whole map, the boxes below cut deeper"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      279,
+      176,
+      330,
+      208
+     ],
+     "why": "rock roof, floor -40: north-east cave"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      295,
+      208,
+      330,
+      240
+     ],
+     "why": "rock roof, floor -40: way south from the north-east cave"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      263,
+      228,
+      295,
+      240
+     ],
+     "why": "rock roof, floor -40: north end of the east chamber and the way to it"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      180,
+      240,
+      215,
+      272
+     ],
+     "why": "rock roof, floor -40: west end of the west chamber and the way south of it"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      231,
+      240,
+      247,
+      272
+     ],
+     "why": "rock roof, floor -40: ways east of the west chamber"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      247,
+      256,
+      330,
+      272
+     ],
+     "why": "rock roof, floor -40: ways south of the east chamber"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      231,
+      272,
+      330,
+      288
+     ],
+     "why": "rock roof, floor -40: ways of the middle south"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      180,
+      288,
+      330,
+      330
+     ],
+     "why": "rock roof, floor -40: the south and the south-west cave"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      279,
+      272,
+      330,
+      288
+     ],
+     "why": "rock roof, floor -50: way to the south-east cave"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      247,
+      288,
+      330,
+      330
+     ],
+     "why": "rock roof, floor -50: south-east cave and the ways to it"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      247,
+      245,
+      251.5,
+      256
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 254,248; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      247,
+      248.2,
+      253.3,
+      256
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 254,248; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      247,
+      250.2,
+      258,
+      256
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 254,248; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      220,
+      283.5,
+      231,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 223,280; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      223.2,
+      281.7,
+      231,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 223,280; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      225.2,
+      277,
+      231,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 223,280; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      268,
+      283.5,
+      279,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -50) at the crossing 271,280; the upper bend beside it is at -40"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      271.2,
+      281.7,
+      279,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -50) at the crossing 271,280; the upper bend beside it is at -40"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      273.2,
+      277,
+      279,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -50) at the crossing 271,280; the upper bend beside it is at -40"
+    },
+    {
+     "op": "cut",
+     "h": -29.5,
+     "box": [
+      282.5,
+      208,
+      292,
+      219
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 285,213, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -33,
+     "box": [
+      285,
+      208,
+      292,
+      219
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 285,213, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      283,
+      208,
+      292,
+      211.5
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 285,213, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -29.5,
+     "box": [
+      202,
+      272,
+      211.5,
+      283
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 209,277, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -33,
+     "box": [
+      202,
+      272,
+      209,
+      283
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 209,277, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      202,
+      272,
+      211,
+      275.5
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 209,277, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -29.5,
+     "box": [
+      298.5,
+      245,
+      308,
+      256
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 301,251, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -33,
+     "box": [
+      301,
+      245,
+      308,
+      256
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 301,251, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      299,
+      252.5,
+      308,
+      256
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 301,251, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -39.8,
+     "box": [
+      236,
+      306,
+      247,
+      315
+     ],
+     "why": "rock roof over the ramp from -40 to -50 at 240,309, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -42,
+     "box": [
+      236,
+      308,
+      247,
+      315
+     ],
+     "why": "rock roof over the ramp from -40 to -50 at 240,309, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -45,
+     "box": [
+      244,
+      308,
+      247,
+      315
+     ],
+     "why": "rock roof over the ramp from -40 to -50 at 240,309, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -29,
+     "box": [
+      215,
+      247,
+      231,
+      265
+     ],
+     "why": "rock vault over the west chamber: ledges and bridge at -31 to -33 stay"
+    },
+    {
+     "op": "cut",
+     "h": -29,
+     "box": [
+      270,
+      240,
+      288,
+      256
+     ],
+     "why": "rock vault over the east chamber: ledges and bridge at -31 to -33 stay"
+    }
+   ]
+  },
+  {
+   "name": "under-bridges",
+   "why": "the same with the two bridges and their ledges removed: the chamber floors that run through under them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -27,
+     "why": "rock roof over the highest ways, floor -30; it holds for the whole map, the boxes below cut deeper"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      279,
+      176,
+      330,
+      208
+     ],
+     "why": "rock roof, floor -40: north-east cave"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      295,
+      208,
+      330,
+      240
+     ],
+     "why": "rock roof, floor -40: way south from the north-east cave"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      263,
+      228,
+      295,
+      240
+     ],
+     "why": "rock roof, floor -40: north end of the east chamber and the way to it"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      180,
+      240,
+      215,
+      272
+     ],
+     "why": "rock roof, floor -40: west end of the west chamber and the way south of it"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      231,
+      240,
+      247,
+      272
+     ],
+     "why": "rock roof, floor -40: ways east of the west chamber"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      247,
+      256,
+      330,
+      272
+     ],
+     "why": "rock roof, floor -40: ways south of the east chamber"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      231,
+      272,
+      330,
+      288
+     ],
+     "why": "rock roof, floor -40: ways of the middle south"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      180,
+      288,
+      330,
+      330
+     ],
+     "why": "rock roof, floor -40: the south and the south-west cave"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      279,
+      272,
+      330,
+      288
+     ],
+     "why": "rock roof, floor -50: way to the south-east cave"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      247,
+      288,
+      330,
+      330
+     ],
+     "why": "rock roof, floor -50: south-east cave and the ways to it"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      247,
+      245,
+      251.5,
+      256
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 254,248; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      247,
+      248.2,
+      253.3,
+      256
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 254,248; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      247,
+      250.2,
+      258,
+      256
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 254,248; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      220,
+      283.5,
+      231,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 223,280; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      223.2,
+      281.7,
+      231,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 223,280; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      225.2,
+      277,
+      231,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -40) at the crossing 223,280; the upper bend beside it is at -30"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      268,
+      283.5,
+      279,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -50) at the crossing 271,280; the upper bend beside it is at -40"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      271.2,
+      281.7,
+      279,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -50) at the crossing 271,280; the upper bend beside it is at -40"
+    },
+    {
+     "op": "cut",
+     "h": -47,
+     "box": [
+      273.2,
+      277,
+      279,
+      288
+     ],
+     "why": "rock roof over the lower bend (floor -50) at the crossing 271,280; the upper bend beside it is at -40"
+    },
+    {
+     "op": "cut",
+     "h": -29.5,
+     "box": [
+      282.5,
+      208,
+      292,
+      219
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 285,213, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -33,
+     "box": [
+      285,
+      208,
+      292,
+      219
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 285,213, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      283,
+      208,
+      292,
+      211.5
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 285,213, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -29.5,
+     "box": [
+      202,
+      272,
+      211.5,
+      283
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 209,277, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -33,
+     "box": [
+      202,
+      272,
+      209,
+      283
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 209,277, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      202,
+      272,
+      211,
+      275.5
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 209,277, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -29.5,
+     "box": [
+      298.5,
+      245,
+      308,
+      256
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 301,251, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -33,
+     "box": [
+      301,
+      245,
+      308,
+      256
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 301,251, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      299,
+      252.5,
+      308,
+      256
+     ],
+     "why": "rock roof over the ramp from -30 to -40 at 301,251, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -39.8,
+     "box": [
+      236,
+      306,
+      247,
+      315
+     ],
+     "why": "rock roof over the ramp from -40 to -50 at 240,309, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -42,
+     "box": [
+      236,
+      308,
+      247,
+      315
+     ],
+     "why": "rock roof over the ramp from -40 to -50 at 240,309, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -45,
+     "box": [
+      244,
+      308,
+      247,
+      315
+     ],
+     "why": "rock roof over the ramp from -40 to -50 at 240,309, in steps down the slope"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      215,
+      247,
+      231,
+      265
+     ],
+     "why": "vault, ledges and bridge of the west chamber, to show the floor (-40) under the bridge"
+    },
+    {
+     "op": "cut",
+     "h": -37,
+     "box": [
+      270,
+      240,
+      288,
+      256
+     ],
+     "why": "vault, ledges and bridge of the east chamber, to show the floor (-40) under the bridge"
+    }
+   ]
+  }
+ ]
+}

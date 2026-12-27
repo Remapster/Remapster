@@ -1,0 +1,5 @@
+s=open('scratch/grid.py').read()
+s=s.replace("want=sys","from PIL import Image\nim=Image.open('views/none-tex-0-0-512.png').convert('L')\ndrawn=lambda u,v: im.getpixel((round(34+u*2.3438),round(34+v*2.3438)))<190\nwant=sys")
+s=s.replace("for u in range(b[0],b[2],s)]\n    a=","for u in range(b[0],b[2],s) if drawn(u,v)]\n    print(n,len(pts),flush=True)\n    a=")
+s=s.replace("(lo[0],","(lo[0],").replace("print(v,' '.join(","print(v,' '.join(").replace("for u,(r,lo,h) in row))","for u,(r,lo,h) in row),flush=True)")
+open('scratch/grid.py','w').write(s)

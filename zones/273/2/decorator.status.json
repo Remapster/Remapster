@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-printed",
+   "text": "The game map prints no name, landmark or water inside the cave, and the data lists no exit, so labels.json is empty on purpose. Ways with a change of height are smooth in the texture: ramps, no stairs.",
+   "applies_to": {
+    "box": [
+     760,
+     730,
+     1280,
+     1316
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-crystal-north",
+   "text": "The crystal is not on the game map. The texture and the 3D view show it at (1087, 798); the stencil is centred near there so that it clears the walls. The closed round end is meant.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1064,
+     776,
+     1103,
+     820
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-crystal-south",
+   "text": "The crystal is not on the game map. The texture and the 3D view show it at (1022, 1181); the stencil is centred there. The closed round end is meant.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     998,
+     1159,
+     1040,
+     1206
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-size",
+   "text": "The three one-way arrows of F001 stand in their own size (112 px) and run north to south. The ways are only about 21 px wide, as wide as the head, so there is no room round it as E-09 asks: beside wall-24 about 2 px are free, beside wall-25 under 1 px, and at wall-26 the head just touches the line of the wall. The soft border of the arrows also pales the walls beside them. For the editors to decide: at 60 % of the size each head would have about 3 px free on both sides.",
+   "applies_to": {
+    "box": [
+     1008,
+     976,
+     1102,
+     1164
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drops-not-rock",
+   "text": "This corrects the cartographer's bends-that-touch: at wall-24, wall-25 and wall-26 the upper floor ends at an open edge, seen in the 3D view and the height map, and people can drop about 10 yalm to the lower way. The three lines are right and stay, as nobody can climb back.",
+   "applies_to": {
+    "box": [
+     880,
+     980,
+     1098,
+     1134
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   },
+   "outputs": {
+    "decor.svg": "8b9a9b28028072cf5cc58d138c641ed319c14fc9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   },
+   "outputs": {
+    "decor.svg": "91d3cbb6350788f2d7a886ff55b83402dae15e88",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
