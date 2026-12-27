@@ -19,12 +19,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ec0b0db3ad5fb9643578264e036d12c3a77fd425",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+    "trim.json": "ee5ca2d8ee6d965a501284daf2661bff5f1ea413",
+    "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-pillars",
-   "text": "The six small closed outlines in the great hall are rock drawn on purpose: four pillars at (976,1010), (960,1056), (1003,1055), (1036,1030) and two lower rocks at (944,1018), (958,1098), about 3 yalm high. The game's map leaves them out, but people have to walk round them. The rounded bumps of the hall wall beside the west arch, at (1034,980) and at (1002,1096) are pillars that stand against the wall. The thin fire stands are not drawn.",
    "applies_to": {
     "box": [
      900,
@@ -33,17 +48,17 @@
      1145
     ]
    },
+   "id": "hall-pillars",
+   "text": "The six small closed outlines in the great hall are rock drawn on purpose, no holes or pits: four pillars at (976,1010), (960,1056), (1003,1055), (1036,1030) and two lower rocks at (944,1018), (958,1098), about 3 yalm high. The floor is now left out inside them, so the paper shows there. The game's map leaves them out, but people have to walk round them. The rounded bumps of the hall wall beside the west arch, at (1034,980) and at (1002,1096) are pillars that stand against the wall. The thin fire stands are not drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "statue-platform",
-   "text": "A rock platform with a statue lies just inside the middle west arch, the way in. It rises gently from the arch to 2 yalm over the hall and slopes off at its sides and front. It has no line, because one would look like a wall across the entrance. A landmark for the statue at (930,1056) would explain the place.",
    "applies_to": {
     "box": [
      908,
@@ -52,17 +67,17 @@
      1076
     ]
    },
+   "id": "statue-platform",
+   "text": "A rock platform with a statue lies just inside the middle west arch, the way in. It rises gently from the arch to 2 yalm over the hall. People can walk down its sides (about 30 to 35 degrees); its front is steeper, 2 yalm down over about 2 yalm. It has no line, because one would look like a wall across the entrance. A landmark for the statue at (930,1056) would explain the place.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "statue-room",
-   "text": "The round room at the end of the short way south of the hall holds a statue on a raised stone at (1056,1123). No line is drawn for it; it wants a landmark.",
    "applies_to": {
     "box": [
      1038,
@@ -71,35 +86,35 @@
      1138
     ]
    },
+   "id": "statue-room",
+   "text": "The small room at the end of the short way south of the hall holds a statue on a raised stone at (1056,1123). No line is drawn for it; it wants a landmark.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "ways-on",
-   "text": "Three corridors end open on purpose, where this map's data stops: west at (896,864), east at (1280,992) and south-east at (1152,1312). They lead on to other maps of the castle and are not zone exits.",
    "applies_to": {
     "box": [
-     880,
+     860,
      840,
-     1300,
+     1316,
      1330
     ]
    },
+   "id": "ways-on",
+   "text": "Three corridors lead on to other maps of the castle and are not zone exits: west at (896,864) to 151/6, east at (1280,992) to 151/2 and south-east at (1152,1312) to 151/5. Each now runs 32 px past the edge of this map's data in context, and compose fades it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "entrance-bend",
-   "text": "West of the zone line at x 765 the entrance corridor is drawn as the way beyond the exit. It bends south at x 690, as the geometry does; the game's map draws it straight and fades it at about x 700.",
    "applies_to": {
     "box": [
      660,
@@ -108,13 +123,90 @@
      1092
     ]
    },
+   "id": "entrance-way",
+   "text": "West of the zone line at x 765 the way beyond the exit is drawn straight to x 690 and fades there, as on the game's map. The geometry bends south after that; the bend is left out on purpose, and it lay where the exit's arrow goes. The way is marked as not covered, so that its walls are solid like those of the other corridors and as on the game's map.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-stairs",
+   "applies_to": {
+    "box": [
+     1218,
+     984,
+     1274,
+     1000
+    ]
+   },
+   "text": "One flight of stairs fills the east corridor from x 1220 to 1272, wall to wall, and climbs east from -0.2 to 7.8 yalm. The floor there is plain, for the decorator to draw the stairs on.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "octagon-rooms",
+   "applies_to": {
+    "box": [
+     1036,
+     972,
+     1216,
+     1204
+    ]
+   },
+   "text": "The three small rooms at (1184,992), (1120,1184) and (1056,1120) are drawn as straight-sided octagons on purpose: square stone rooms with rock columns across the corners. The game's map draws them round.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-door",
+   "applies_to": {
+    "box": [
+     1174,
+     1036,
+     1196,
+     1050
+    ]
+   },
+   "text": "The wall is drawn in by 2 px on both sides at (1184,1043): the door there is 8 px wide, narrower than the corridor. The trap door just south of it is plain floor (R-07), no hole.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-grounds",
+   "applies_to": {
+    "box": [
+     908,
+     970,
+     1076,
+     1140
+    ]
+   },
+   "text": "The great hall is natural ground, earth with grass between rock walls. The corridors and small rooms are laid floor, because their walls are of set stones. The change of colour at the hall's arches is meant.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -131,6 +223,21 @@
    },
    "outputs": {
     "drawing.svg": "4beb6dc644bfc49eaf5b017fcc7212f2a60c0596"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ec0b0db3ad5fb9643578264e036d12c3a77fd425",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+    "trim.json": "ee5ca2d8ee6d965a501284daf2661bff5f1ea413",
+    "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+   },
+   "outputs": {
+    "drawing.svg": "34c4c3903c1f5254f1d15154de3782600a89a3f4"
    }
   }
  ]
