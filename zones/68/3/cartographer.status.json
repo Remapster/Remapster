@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledges",
+   "text": "Lines across the tunnels are banks 2 to 3.5 yalms high, measured in the height map, not stray walls. Full width: (1052,1118), (1378,1055), (928,668), (1053,744); the game map draws the first two. Half width, with a way past beside them: (1111,1178), (1303,1061). People can probably only drop down the full-width ones: high side north-east at (1052,1118), south-east at (1378,1055), north-east at (928,668) and at (1053,744). E-09 may ask for a red arrow there; that they work one way only is judged from the height, not tested in the game.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond",
+   "text": "The east half of the end chamber is left without floor on purpose: in 3D it shows a level waterline on the rock, lily pads and reeds, so it reads as a pond (about 182 yalm2, ground 2 to 3 yalms under the bank). The surveyor calls it a pit. Water belongs between the bank ledge-t504f0 and the outer wall. If the reviewer finds it dry, it becomes a pit instead.",
+   "applies_to": {
+    "box": [
+     1050,
+     1286,
+     1082,
+     1326
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shrine-drawn",
+   "text": "Laid floor: a stairway climbs west from x 914 to a narrow platform in front of a solid round tower. The chamber's wall ends on the tower's front, so the chamber is about 10 px shorter in the west than on the game map. The platform is drawn some 3 px wider than it is, so that it stays open between its lines. Stairs run from about x 884 to 918, y 1274 to 1286; the tower stands west of x 874 and may be a landmark.",
+   "applies_to": {
+    "box": [
+     860,
+     1256,
+     920,
+     1304
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "columns-drawn",
+   "text": "The five closed rings in the great chamber are thick stone columns, about 5 yalms across, not holes. The game map has none of them. The thinner ones (at the foot of the stairway, in the north-east round hall) are left out as too small.",
+   "applies_to": {
+    "box": [
+     944,
+     1210,
+     990,
+     1354
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-hollows",
+   "text": "Not drawn in the great chamber: the low mounds either side of the stairway, whose edges are about 1 yalm, the dark shallow hollows with a few lily pads, and the fallen trunks and roots, which svgq reports as tall drops.",
+   "applies_to": {
+    "box": [
+     880,
+     1180,
+     1002,
+     1380
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-exit",
+   "text": "The way past the exit at (928,768) bends east, because the lower tunnel lies 24 px north of the cut. The game's data has nothing past the cut; the bend is chosen to stay clear and to point where the game map's arrow points.",
+   "applies_to": {
+    "box": [
+     918,
+     748,
+     970,
+     770
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-corner",
+   "text": "The way past the passage at (1055,736) is approximate: on 68/5 the floor there is a strip along the edge of a large hall.",
+   "applies_to": {
+    "box": [
+     1040,
+     698,
+     1074,
+     750
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   },
+   "outputs": {
+    "drawing.svg": "99097195efddde001aa90cd7d7a391f38c89dcdd"
+   }
+  }
+ ]
+}
