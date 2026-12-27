@@ -31,6 +31,7 @@ mod pins;
 mod ship;
 mod svg;
 mod themes;
+mod whole;
 pub mod zip;
 
 /// Free memory that must be there before a piece of work, in one block. Rust ends the program when memory runs out, so this

@@ -4,7 +4,7 @@
 //! Each file has its own last good contents. While the map runs, one with a mistake changes nothing; at the start there is nothing
 //! to go on with, so what is right in it counts. A mistake is told when two looks in a row find the same file, as a program may
 //! still be writing it at the first.
-use crate::{look::Look, themes::Themes};
+use crate::{look::Look, themes::Themes, whole};
 use rm_core::{
     read::Mistake,
     settings::{self, Settings},
@@ -15,8 +15,7 @@ use rm_core::{
 };
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
-    fs,
-    io::{self, Write},
+    fs, io,
     path::{Path, PathBuf},
     sync::Arc,
     time::{Duration, Instant, SystemTime},
@@ -503,15 +502,10 @@ impl Files {
         let write = || -> io::Result<()> {
             let keep = || if wrong { fs::copy(path, &copy).map(|_| ()) } else { Ok(()) };
             let Some(text) = settings.write() else { return keep().and_then(|()| fs::remove_file(path)) };
-            fs::create_dir_all(&self.settings)?;
-            // Another file first, so that there is always a whole one, whatever happens to the game.
-            let new = path.with_extension("new");
-            let mut file = fs::File::create(&new)?;
-            file.write_all(text.as_bytes())?;
-            file.sync_all()?;
-            drop(file);
-            keep()?;
-            fs::rename(&new, path)
+            whole::write(path, text.as_bytes(), |new| {
+                keep()?;
+                whole::replace(new, path)
+            })
         };
         if let Err(e) = write() {
             if wrong {

@@ -1,7 +1,10 @@
 //! The file of the pins, `pins.toml` beside the settings. The pins are the players' own work, so it is looked after with more care than
 //! the settings: every change goes on the file as it is at that moment, with a lock, as another game may write it too. One that
 //! cannot be read is never written over; what was changed waits until somebody has put it right.
-use crate::files::{Stamp, beside, bytes, stamp};
+use crate::{
+    files::{Stamp, beside, bytes, stamp},
+    whole,
+};
 use rm_core::{
     pins::{self, Change, FILE, Pin},
     read::Mistake,
@@ -10,7 +13,7 @@ use rm_core::{
 use std::{
     collections::{BTreeMap, VecDeque},
     fs::{self, File, TryLockError},
-    io::{self, Write},
+    io,
     path::PathBuf,
     sync::Arc,
     time::{Duration, Instant},
@@ -42,8 +45,6 @@ pub struct PinFile {
     first: Option<Instant>,
     /// What is in the file of these changes, by their numbers: what they made of the pin by then.
     done: Vec<(u32, Option<Pin>)>,
-    /// The copy of the file with these mistakes, until it is written new: every try would make another.
-    copied: Option<(Option<Stamp>, PathBuf)>,
     /// The file was kept as it was before this session changed it.
     kept: bool,
     cannot_write: bool,
@@ -80,7 +81,6 @@ impl PinFile {
             last: None,
             first: None,
             done: Vec::new(),
-            copied: None,
             kept: false,
             cannot_write: false,
             out: VecDeque::new(),
@@ -263,13 +263,11 @@ impl PinFile {
         }
         fs::create_dir_all(&self.folder)?;
         let lock = File::options().create(true).truncate(false).write(true).open(self.folder.join("pins.lock"))?;
-        let mut next = "pins.new".to_string();
         match lock.try_lock() {
             Ok(()) => {}
             Err(TryLockError::WouldBlock) => return Err(Not::Now),
-            // A folder on a network drive may know no locks. Writing without one is better than not at all, but not into the same
-            // new file as another game.
-            Err(TryLockError::Error(_)) => next = format!("pins {}.new", std::process::id()),
+            // A folder on a network drive may know no locks. Writing without one is better than not at all.
+            Err(TryLockError::Error(_)) => {}
         }
         let path = self.path();
         let there = path.try_exists()?;
@@ -279,25 +277,20 @@ impl PinFile {
         }
         let mut new = now.pins;
         left.iter().for_each(|change| change.apply(&mut new));
-        if there && !now.mistakes.is_empty() {
-            let stamp = stamp(&path);
-            if self.copied.as_ref().is_none_or(|(of, _)| *of != stamp) {
-                let copy = beside(&path, " with mistakes");
-                fs::copy(&path, &copy)?;
-                self.copied = Some((stamp, copy));
-            }
-        } else if there && !self.kept {
+        let copy = if there && !now.mistakes.is_empty() {
+            Some(beside(&path, " with mistakes"))
+        } else {
             // For somebody who deletes the wrong pin.
-            fs::copy(&path, self.folder.join("pins before.toml"))?;
-        }
-        // Another file first, so that there is always a whole one, whatever happens to the game.
-        let next = self.folder.join(next);
-        let mut file = File::create(&next)?;
-        file.write_all(pins::write(&new, zones).as_bytes())?;
-        file.sync_all()?;
-        drop(file);
-        fs::rename(&next, &path)?;
-        if let Some((_, copy)) = self.copied.take() {
+            (there && !self.kept).then(|| self.folder.join("pins before.toml"))
+        };
+        whole::write(&path, pins::write(&new, zones).as_bytes(), |new| {
+            copy.iter().try_for_each(|copy| fs::copy(&path, copy).map(|_| ()))?;
+            // The next try makes another one.
+            whole::replace(new, &path).inspect_err(|_| {
+                copy.iter().filter(|_| !now.mistakes.is_empty()).for_each(|copy| _ = fs::remove_file(copy));
+            })
+        })?;
+        if let Some(copy) = copy.filter(|_| !now.mistakes.is_empty()) {
             let copy = self.shown(&copy.file_name().unwrap_or_default().to_string_lossy());
             self.say(format!("{} is written new. The one with the mistakes is now {copy}.", self.shown("pins.toml")));
         }
@@ -546,14 +539,16 @@ mod tests {
     #[test]
     fn the_end_of_a_session_waits_for_somebody_who_holds_the_file() {
         let folder = folder("held");
-        fs::create_dir_all(folder.join("pins.new")).unwrap(); // in the way of the new file
+        fs::create_dir_all(&folder).unwrap();
+        fs::write(folder.join("pins.toml"), "pins = []\n").unwrap();
+        let release = whole::held(&folder.join("pins.toml"));
         let mut a = Game::new(&folder);
         a.rest();
         a.change(None, Some(1));
         std::thread::scope(|s| {
             s.spawn(|| {
                 std::thread::sleep(Duration::from_millis(60));
-                fs::remove_dir(folder.join("pins.new")).unwrap();
+                release();
             });
             a.file.finish(&a.changes.clone(), &BTreeMap::new());
         });
@@ -574,9 +569,9 @@ mod tests {
         assert_eq!((a.rest(), there(&folder)), (vec![1, 3], vec![1, 3]));
         assert_eq!(fs::read_to_string(folder.join("pins with mistakes.toml")).unwrap(), bad);
         assert!(a.said.len() == 2 && a.said[1].contains("pins with mistakes.toml"));
-        // While it cannot be written, one copy is enough, and nobody says that it was written.
+        // While it cannot be written there is no other copy, and nobody says that it was written.
         fs::write(folder.join("pins.toml"), bad).unwrap();
-        fs::create_dir(folder.join("pins.new")).unwrap();
+        let release = whole::held(&folder.join("pins.toml"));
         a.change(None, Some(3));
         (0..5).for_each(|_| drop(a.rest()));
         let copies = || {
@@ -586,8 +581,8 @@ mod tests {
                 .filter(|e| e.file_name().to_string_lossy().contains("mistakes"))
                 .count()
         };
-        assert_eq!((copies(), a.said.iter().filter(|s| s.contains("written new")).count()), (2, 1), "{:?}", a.said);
-        fs::remove_dir(folder.join("pins.new")).unwrap();
+        assert_eq!((copies(), a.said.iter().filter(|s| s.contains("written new")).count()), (1, 1), "{:?}", a.said);
+        release();
         assert_eq!((a.rest(), copies()), (vec![1, 3], 2));
         assert_eq!(a.said.iter().filter(|s| s.contains("written new")).count(), 2);
         // What the file was before a session changed it is there to go back to.
