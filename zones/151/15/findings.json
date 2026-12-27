@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "151/15",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -34,6 +34,37 @@
     "J-11": "second bend joins and leads to the open end"
    },
    "summary": "The map follows the game's map and the data closely: every way is open, walls join, and the exit to the Altar Room is clear. The pool, the shrine, the one-way drop and the trapdoor room are extra to the game's map and hold up against the data. One small blemish: the shrine statue is about 3 px off."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:40Z",
+   "reviewed": {
+    "decor.svg": "9438f20a7e1d9a76b0b69b49b21eb7188f31a813",
+    "drawing.svg": "43ceddecc0b6c401324df776cb21e070025b5209",
+    "labels.json": "46b9ed0f11626409dd0318a113927a70ec45a3a4",
+    "map.svg": "52de7f7cd6386afb7382920e5f4eaba101147f33"
+   },
+   "coverage": {
+    "G-5": "built corridor and small room with cut corners as on the game map; walls joined, floor even",
+    "H-5": "corridor turns south, five and five stair lines, walls meet at the corner",
+    "G-6": "passage to 151/6 is open and fades out past y 704",
+    "H-6": "stairs in three flights with plain landings, turn east then south; walls joined, no gap",
+    "H-7": "last stair flight, then plain corridor down to the ring; both walls run through",
+    "G-8": "ring corner, narrow part and small room with cut corners match the game map; walls joined",
+    "H-8": "north corridor opens into the ring; the hall's wavy wall is meant and as on the game map; pool and posts sit clear",
+    "I-8": "ring corner joined; the drop arrow's border bleaches the walls beside it; trapdoor room is closed on purpose (_47d is in its floor, handoff holds), the corridor below is dashed under it",
+    "I-9": "one-way drop is right in place and direction, but its line at y 1100 is nearly gone under the arrow's pale border; east corridor stairs clean, ramp left plain",
+    "G-9": "ring's west side and the square block match the game map; walls closed at every corner",
+    "H-9": "hall, shrine room and south room open where the doors stand; _47z, _47y, _m70, _m71, _47u are small boxes 1 px wide at the door sides, no ways; statue and dais now in place",
+    "G-10": "way to the Altar Room open at x 887, solid sides, fades to x 839 as E-02 asks",
+    "H-10": "narrow parts and the way up to the small room match the game map; walls joined",
+    "I-10": "ring's south-east corner joined; east corridor with one flight and a plain landing, clean",
+    "J-10": "passage to 151/5 is open and fades out north of y 1344",
+    "I-11": "corridor turns east, stairs on both sides of the corner, walls meet",
+    "J-11": "corridor turns north to the passage, stairs clear, outer corner closed"
+   },
+   "summary": "The map follows the game map and the data, and has the looks of today's style guide: straight built walls, laid floor with height tones, thin stairs, open ends that fade, the pool as a pond, one exit label with its arrow at the road's end. It has no hole or pit to fill. One fault is left, for compose: the pale border of the one-way arrow washes out the walls and the ledge in the narrow east corridor."
   }
  ],
  "findings": [
@@ -53,7 +84,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "shrine statue stands 3 px too far north on its dais",
@@ -76,6 +107,46 @@
       "shrine-statue",
       "shrine-dais"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The statue stands at (1056, 1190), on the dark statue in the texture. The dais closes at y 1194; 1 px short of what was asked is right, as it keeps clear of the wall at y 1197."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-9/a1",
+   "box": [
+    1108,
+    1032,
+    1134,
+    1136
+   ],
+   "ids": [
+    "drop-arrow",
+    "ledge-t4cca5",
+    "wall-t0d3a7",
+    "wall-t9d629"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "the one-way arrow's pale border washes out the ledge and the corridor walls",
+   "text": "The light border in the stencil rm-one-way is laid over the walls with a screen blend. In this corridor, 12 px wide, it turns the ledge at y 1100 and parts of both walls, from about y 1055 to 1135, from dark brown to a pale grey-brown, so the walls look rubbed out and the drop itself is hard to see. The arrow's place and direction are right, and the decorator cannot avoid this with a stencil of fixed size. Right: the border lightens the floor only and leaves wall and ledge lines at full strength, as L-06 asks of the halo round symbols (no line is taken away); E-09 asks only for a soft light border. Also in: I-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
