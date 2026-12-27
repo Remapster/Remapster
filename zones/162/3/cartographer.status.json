@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -119,17 +136,59 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-stubs",
-   "text": "Nine short strips of floor in the data, sticking out of the three small halls, are left out and the wall is closed there. I looked at all nine from inside: the wall runs unbroken. The game map has none. Their traced side lines are left out too.",
+   "id": "sealed-ends-sw",
+   "text": "The three short corridor ends at the south-west hall are islands on purpose: floor nobody reaches, with paler side walls (F-03), behind the hall's unbroken wall. Their outer ends are open because the data stops there. They are no passages: no name and no arrow.",
    "applies_to": {
     "box": [
-     832,
-     832,
-     1216,
-     1280
+     831,
+     1173,
+     961,
+     1281
     ]
    },
+   "meant": true,
    "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-ends-se",
+   "text": "The three short corridor ends at the south-east hall are islands on purpose: floor nobody reaches, with paler side walls (F-03), behind the hall's unbroken wall. Their outer ends are open because the data stops there. They are no passages: no name and no arrow.",
+   "applies_to": {
+    "box": [
+     1109,
+     1087,
+     1217,
+     1217
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-ends-ne",
+   "text": "The three short corridor ends at the north-east hall are islands on purpose: floor nobody reaches, with paler side walls (F-03), behind the hall's unbroken wall. Their outer ends are open because the data stops there. They are no passages: no name and no arrow.",
+   "applies_to": {
+    "box": [
+     1023,
+     831,
+     1153,
+     939
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -138,7 +197,7 @@
   },
   {
    "id": "pillars-stones",
-   "text": "Pillars, rock heaps and the five teleporter stones (1 to 1.6 yalms high) have no line; the drops the check lists are these. The game map draws none.",
+   "text": "Pillars, rock heaps and the five teleporter stones (1 to 1.6 yalms high) have no wall or ledge from me; the drops the check lists are these. The game map draws none. The stones are for the decorator to draw.",
    "applies_to": {
     "box": [
      918,
@@ -206,6 +265,21 @@
    },
    "outputs": {
     "drawing.svg": "a2763fd8d329d843b4152fafa7c452cb6b0cd5a0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   },
+   "outputs": {
+    "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d"
    }
   }
  ]
