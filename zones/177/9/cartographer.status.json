@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f3d997127594742b05744f70889348fc63a50c77",
+    "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+    "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+    "trim.json": "30971ae377da7a901611326e87de449c16dfa9a5",
+    "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -60,7 +77,7 @@
   },
   {
    "id": "stairs-flight",
-   "text": "One long flight of steps fills this whole U, plain floor in the drawing: lowest (-16 yalm) at the north end of the east leg (1024, 1216), highest (0) at the passage to 177/1 (896, 1216). The treads run across the way and fan out round both corners. In r1 the walls here became uneven and moved by up to about 4 px: the ends of the stair lines have to meet wall-1 and wall-17 again.",
+   "text": "One long flight of steps fills this whole U, plain floor in the drawing: lowest (-16 yalm) at the north end of the east leg (1024, 1216), highest (0) at the passage to 177/1 (896, 1216). The treads run across the way and fan out round both corners. In r2 the walls here are straight again, exactly as in r0, and moved by up to about 4 px from r1: the ends of the stair lines have to meet wall-1 and wall-17 again.",
    "applies_to": {
     "box": [
      881,
@@ -97,7 +114,7 @@
   },
   {
    "id": "smooth-walls",
-   "text": "All ground is bare rock, so floor and walls are natural since r1. The corridor walls follow the bays only loosely, with one soft bend at each rib, and the half columns in the halls are left out: the halls are round, as on the game map.",
+   "text": "Floor and walls are built, as on the other maps of the palace. Ribs, bays and half columns are left out: corridors are straight, halls are circles of radius 55 px, as on the game map. Walls run about 1 px behind the ribs, so the bays reach a few px past them.",
    "applies_to": {
     "box": [
      836,
@@ -115,13 +132,13 @@
   },
   {
    "id": "hall-door",
-   "text": "The way narrows at the rock neck by door _mx2, to 20 px between the wall lines; the door is 18.7 px wide. The game map draws it as wide as the corridor.",
+   "text": "The two short walls are the pillars of door _mx2; the opening between them is 18 px, as wide as the door. The game map draws the way as wide as the corridor. lint calls them gaps; they are meant.",
    "applies_to": {
     "box": [
      1134,
-     814,
+     826,
      1170,
-     850
+     838
     ]
    },
    "for": [
@@ -153,7 +170,7 @@
   },
   {
    "id": "columns-grating",
-   "text": "Not drawn: the free columns at (960, 832), (1088, 1088), (1152, 742), (1128, 780) and (1176, 780), each too small for a wall (W-08). The three 1.1 yalm drops that finish lists are at the foot of the columns. The disc of hexagonal slabs in the north-east hall (floor-3) is the one laid floor of the map, so it is lighter than the rock round it. It lies about 0.4 yalm lower and is walked on: no hole, and no line round it.",
+   "text": "Not drawn: the free columns at (960, 832), (1088, 1088), (1152, 742), (1128, 780) and (1176, 780), each too small for a wall (W-08), and the disc of hexagonal slabs in the north-east hall, about 0.4 yalm lower and walked on. It is no hole, and has the colour of the floor round it. The three 1.1 yalm drops that finish lists are at the foot of the columns.",
    "applies_to": {
     "box": [
      952,
@@ -218,6 +235,21 @@
    },
    "outputs": {
     "drawing.svg": "abbaab0fe450b761184e33b906879fad0fff3584"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f3d997127594742b05744f70889348fc63a50c77",
+    "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+    "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+    "trim.json": "30971ae377da7a901611326e87de449c16dfa9a5",
+    "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+   },
+   "outputs": {
+    "drawing.svg": "562634ba16235cc3d53c1763a3b994bb2f4e5f36"
    }
   }
  ]

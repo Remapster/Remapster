@@ -1,22 +1,23 @@
-# Report: 177/9, Ve'Lugannon Palace, r1
+# Report: 177/9, Ve'Lugannon Palace, r2
 
-No remarks were open. Two findings were.
+No remarks were open. One finding was.
 
 ## Findings
-- F002, fixed: floor and walls are natural now, as the ground is bare rock. The tiled disc in the north-east hall is laid floor. The hall's door narrows at the rock neck instead of between two short straight walls.
-- F001, refused: the stairs keep one tone. compose gives each area between walls one tone, and the stairs are open to the halls. Neither `mg tone` nor a floor piece of their own changed the preview. This needs a change in compose.
+- F004, fixed: floor and walls are built again, as on the other maps of the palace. The drawing is the same as in r0. This takes back F002, which F004 calls wrong.
+- F001, settled in r1: the stairs keep one tone, as compose gives each area between walls one tone.
 
 ## Moved or left out on purpose
-- All walls are drawn by hand. They follow the ribs and bays of the traced lines loosely. The half columns in the halls are left out, as on the game map.
+- All walls are drawn by hand. The traced lines follow every rib, bay and half column; the game map draws straight corridors and circles.
 - South stairs: the walls stand on the crease the surveyor describes, 4 to 8 px inside the edge of the data's floor. The stray traced lines there are left out.
 - Nothing is drawn for level 1: it is the outside of the vaults.
-- The free columns are left out as too small.
+- The free columns and the tiled disc in the north-east hall have no shape of their own.
 - The heights of the floor colours are as mapgen sets them.
 
 ## Left in the checks
-- drops: three of 1.1 yalm at the free columns, two just outside the walls of the stairs.
+- lint: two gaps at (1143, 832) and (1161, 832), the pillars of door _mx2.
+- drops: three of 1.1 yalm at the free columns, seven just outside the walls of the stairs.
 
 ## Unsure
-- 177/6 is not in this folder, so I could not compare how far its walls are simplified.
+- 177/2 is not in this folder, so I could not compare the small rooms and the hall door with it.
 - The four small rooms have doors, but the game does not list them as rooms. They are floor with walls; R-01 could also make them room outlines.
 - The slanted corners of the stairs are read by eye, to about 3 px.
