@@ -100,6 +100,47 @@
     "I-12": "The way past exit z1i0 runs straight south and its arrow goes on in line. Clean."
    },
    "summary": "All eight findings of the last review are fixed, and I found nothing new. The map follows the game map and the data, all ways, both exits and all four doors are open, and the ledges now show where people can climb and where they cannot."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:28Z",
+   "reviewed": {
+    "decor.svg": "7738e180778e3e7d0096f6d87e01502569e23f42",
+    "drawing.svg": "7638c688f086a96ae877c50163447b5c595c4c54",
+    "labels.json": "bbf00daafc281834c52dcd71f521d0d9745b9444",
+    "map.svg": "bc3b9c1b223313629fb4b4b60a928f60f3360c39"
+   },
+   "coverage": {
+    "F-4": "As before: head of the north-west islet clean.",
+    "F-5": "As before: islet and its peak clean.",
+    "G-5": "Shore, rocks and the bow of the north wreck; its new ledge starts at the hull. Clean.",
+    "G-4": "As before: pale strip clean.",
+    "H-4": "As before: pale strip clean.",
+    "H-5": "As before: shore lined on both sides, clean.",
+    "I-5": "As before: tunnel and chamber clean.",
+    "I-6": "As before: tunnel and shore clean.",
+    "F-6": "As before: arch feet and ridge clean.",
+    "G-6": "The four new ledges on the north wreck lie on the raised lines of the height map, open at the stairs and at both planks. Clean.",
+    "F-7": "As before: ridge and shore clean.",
+    "G-7": "As before: shore clean.",
+    "H-6": "Stern of the north wreck with its two ledges, open at the plank to the south. The rest as before, clean.",
+    "I-7": "As before: islet-b with its two rocks and the shore clean.",
+    "G-9": "As before: islet and pillars clean.",
+    "H-9": "As before: shelf open, ledges on their drops. Clean.",
+    "G-10": "As before: shore and rock clean.",
+    "H-10": "Six new ledges on the middle and the south wreck, on the raised lines of the height map, open at stairs and planks. The hull moved with floor and water, no gap. Clean.",
+    "I-9": "As before: ledges and ways to map 54/4 clean.",
+    "J-9": "As before: way past door _1ie clean.",
+    "I-10": "The south wreck's stern has its ledge-113, which ends on the hull. The rest as before, clean.",
+    "J-10": "As before: closed boulder, door open. Clean.",
+    "F-10": "As before: west bank and way on clean.",
+    "F-11": "The south-west reef and its way on have pale lines, floor and shape unchanged. Clean.",
+    "G-11": "As before: shore end clean, at full strength.",
+    "H-11": "As before: ledges and cave clean.",
+    "I-11": "As before: tunnel to the exit clean."
+   },
+   "summary": "Both findings of the zone review are fixed: the south-west reef nobody can reach has pale lines, and the three wrecks show the edges of their raised decks. Nothing new is wrong. All ways, both exits and all four doors are open."
   }
  ],
  "findings": [
@@ -522,6 +563,13 @@
      "changed": [
       "wall-t29aa4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t29aa4 is pale all round and so are the sides of the way on; floor and way stay, and the reached shore east of the rock keeps its full lines."
     }
    ],
    "role": "cartographer",
@@ -539,7 +587,7 @@
    "category": "wrong",
    "title": "The south-west reef is drawn as if people could reach it",
    "text": "The reef at the south-west end has walls at full strength and an open way off to the west. The way leads to map 54/10 at (1344, 1572), where the same reef has pale lines, as a part nobody can reach. 54/10 is right: a rock of about 15 to 20 yalms at (775-820, 1353-1378) stands between this reef and the rest of map 54/1 (height map and 3D view from 790,1330), and on 54/10 the strip ends in water and rock. Give wall-t29aa4 data-unreached=\"1\" (F-03). Its floor and the way on stay. The main reef east of the rock and the land with the plank bridge at (815-835, 1320) are reached and keep their lines.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F010",
@@ -578,6 +626,13 @@
       "wall-8",
       "floor-74"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each raised deck has a built ledge along both long sides, on the edges the height map shows. All stay open at the stairs and the planks. The middle wreck's broken west end has no raised deck, so it rightly has none."
     }
    ],
    "role": "cartographer",
@@ -600,7 +655,7 @@
    "category": "missing",
    "title": "The wrecks lack the edges of their raised decks",
    "text": "The wrecks of maps 54/1, 54/10 and 54/11 are built alike: a raised deck at bow and stern, about 10 yalms high, with side decks and hull several yalms lower beside it. 54/10 draws these edges (its ledge-1 to ledge-4), 54/11 draws them at the stern, and 54/1 has only the hull, so the same kind of ship looks flat here. Right is a built ledge along both long sides of each raised deck, inside the hull, open where the stairs come up and at the planks (W-05, Z-01); see 54/10 at (670, 865). The height map shows the edges as thin raised lines. Also in: H-10, the two wrecks at (1053, 1230) and (1060, 1290).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
