@@ -8,8 +8,8 @@ with git. It needs rsvg-convert and the fonts of the maps, and neither the game 
 page has, a Host of this server and, where there is one, its Origin. A map is one of the list of finished maps, never a path. What it
 serves besides are the pictures of our own maps in build/edit/, the fonts and the sheets of paper (Editor.assets). So never img/maps, the game's art or a ref/ folder.
 
-**What it writes.** On save the files of a map (editdoc.save); build/edit/ (drafts, open.json, server.json, pictures). `compose` and
-`picture` run as commands of their own (Jobs), which write map.svg and renders/map.webp.
+**What it writes.** On save the files of a map (editdoc.save); build/edit/ (drafts, open.json, server.json, pictures). Compose runs as a
+process of its own (Jobs, `compose`), which writes map.svg and renders/map.webp.
 """
 import argparse
 import base64
@@ -81,9 +81,9 @@ def changed(repo='.'):
 # ---- compose ----------------------------------------------------------------------------------------------------------------
 
 def said(output):
-    """The end of what a command that failed printed, without the lines of Python's that say where."""
-    lines = [x for x in output.replace('\r', '').split('\n') if x.strip() and not x.startswith(('  ', 'Traceback'))]
-    return '\n'.join(lines[-6:]) or 'It ended without a word.'
+    """The end of what a process that failed printed; of a crash of Python only what it was, not where."""
+    lines = [x.strip() for x in output.rpartition('Traceback (most recent call last):')[2].splitlines() if x.strip()]
+    return '\n'.join(lines[-1:] if 'Traceback (' in output else lines[-6:]) or 'It ended without a word.'
 
 
 class Jobs:
@@ -147,17 +147,28 @@ class Jobs:
             atomic_write(os.path.join(folder, 'before.webp'), before)
             with self.lock:
                 job['before'] = f'/pic/{b.map}/{name}/before.webp'
-        out = ''
-        for command in ('compose', 'picture'):
-            p = subprocess.run([sys.executable, '-m', 'tools.mapgen', command, b.map], cwd=self.repo, stdin=subprocess.DEVNULL,
-                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, 'PYTHONUTF8': '1'})
-            text = p.stdout.decode('utf-8', 'replace')
-            if p.returncode:
-                log.warning('%s %s failed:\n%s', command, b.map, text)
-                raise Refused(500, said(text))
-            out += text
+        p = subprocess.run([sys.executable, '-m', 'tools.mapgen', 'edit', '--compose', b.map], cwd=self.repo, stdin=subprocess.DEVNULL,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, 'PYTHONUTF8': '1'})
+        text = p.stdout.decode('utf-8', 'replace')
+        if p.returncode:
+            log.warning('composing %s failed:\n%s', b.map, text)
+            raise Refused(500, said(text))
         shutil.copyfile(picture.path(b), os.path.join(folder, 'after.webp'))
-        return {'said': out.strip(), 'after': f'/pic/{b.map}/{name}/after.webp'}
+        return {'said': text.strip(), 'after': f'/pic/{b.map}/{name}/after.webp'}
+
+
+def compose(bundle):
+    """What the process of a job does: `mapgen compose` and `mapgen picture`. Not those commands themselves, for a compose that fails
+    there sends the roles back to work, in the map's status file, and here a person mends it. Returns what compose has to say."""
+    from . import compose as C
+    from . import review
+    from .cli import addon_line
+    if not C.build(bundle, bundle.repo):
+        raise SystemExit(f'{bundle.map} has no drawing.svg')
+    review.passed(bundle, 'compose')
+    review.step_done(bundle, 'compose')
+    picture.build(bundle)
+    return '\n'.join(x.strip() for x in addon_line(bundle).splitlines() if x.strip())
 
 
 def before_of(bundle):
@@ -468,8 +479,12 @@ def main(argv, repo='.'):
     p = argparse.ArgumentParser(prog='mapgen edit', description='Edit the labels, the title and the compass of finished maps in the browser.')
     p.add_argument('maps', nargs='*', help='maps to open: 230, 9/3')
     p.add_argument('--port', type=int, help=f'the port of the page (default: {PORT}, or any free one)')
+    p.add_argument('--compose', metavar='MAP', help=argparse.SUPPRESS)       # the process of a job (Jobs)
     p.add_argument('--no-browser', action='store_true', help='only print the address')
     a = p.parse_args(argv)
+    if a.compose:
+        print(compose(Bundle(a.compose, repo)))
+        return 0
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefmt='%H:%M:%S')
     keys = [zonefile.told(m, repo, build=False) for m in a.maps]
     editor = Editor(repo)

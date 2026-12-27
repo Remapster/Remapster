@@ -190,15 +190,14 @@ class Jobs(Repo):
         def run(cmd, **kw):
             if cmd[0] == 'git':
                 return real(cmd, **kw)
-            what, key = cmd[-2:]
+            key = cmd[-1]
             with self.lock:
                 self.assertNotIn(key, self.now)
                 self.now.append(key)
                 self.most = max(self.most, len(self.now))
-                self.ran.append((what, key))
+                self.ran.append(key)
             self.go.wait(10)
-            if what == 'picture':
-                self.picture((9, 9, 9), key)
+            self.picture((9, 9, 9), key)
             with self.lock:
                 self.now.remove(key)
             return types.SimpleNamespace(returncode=self.code, stdout=b'Traceback (most recent call last):\n  File "x"\nzones/x/drawing.svg: not a valid drawing\n')
@@ -220,11 +219,11 @@ class Jobs(Repo):
             time.sleep(0.005)
         self.fail(f'still {job}')
 
-    def test_a_job_runs_compose_and_picture_and_keeps_both_pictures(self):
+    def test_a_job_keeps_the_picture_from_before_and_after(self):
         self.go.set()
         self.picture((200, 0, 0))
         job = self.wait(self.jobs.start(MAP), 'done', 'failed')
-        self.assertEqual((job['state'], self.ran), ('done', [('compose', MAP), ('picture', MAP)]), job)
+        self.assertEqual((job['state'], self.ran), ('done', [MAP]), job)
         for k, red in (('before', 200), ('after', 9)):
             name = re.fullmatch(rf'/pic/{MAP}/(job-\d+)/{k}\.webp', job[k])
             with Image.open(os.path.join(self.jobs.folder(MAP), name[1], f'{k}.webp')) as im:
@@ -257,18 +256,27 @@ class Jobs(Repo):
         self.go.set()
         for i in (first, second, *rest):
             self.assertEqual(self.wait(i, 'done', 'failed')['state'], 'done')
-        self.assertEqual((self.most, self.ran.count(('compose', MAP))), (2, 2))
+        self.assertEqual((self.most, self.ran.count(MAP)), (2, 2))
 
     def test_a_failure_says_the_last_words_and_leaves_the_next_job_be(self):
         self.go.set()
         self.code = 1
         with self.assertLogs('mapgen.edit', 'WARNING'):
             job = self.wait(self.jobs.start(MAP), 'done', 'failed')
-        self.assertEqual((job['state'], job['said'], self.ran), ('failed', 'zones/x/drawing.svg: not a valid drawing', [('compose', MAP)]))
+        self.assertEqual((job['state'], job['said'], self.ran), ('failed', 'zones/x/drawing.svg: not a valid drawing', [MAP]))
         self.code = 0
         self.assertEqual(self.wait(self.jobs.start(MAP), 'done', 'failed')['state'], 'done')
+        self.assertEqual(edit.said('a.svg: not valid:\n  line 5\n'), 'a.svg: not valid:\nline 5')
         with self.assertRaises(edit.Refused):
             self.jobs.get('99')
+
+    def test_a_compose_that_fails_sends_no_role_back_to_work(self):
+        from tools.mapgen import review
+        files = sorted(os.listdir(self.b.zone))
+        with mock.patch('tools.mapgen.compose.build', side_effect=SystemExit('no valid drawing')), mock.patch.object(review, '_save') as saved, \
+                self.assertRaisesRegex(SystemExit, '^no valid drawing$'):
+            edit.main(['--compose', MAP], self.repo)
+        self.assertEqual((saved.called, sorted(os.listdir(self.b.zone))), (False, files))
 
     def test_only_the_last_pictures_of_a_map_are_kept(self):
         self.go.set()
