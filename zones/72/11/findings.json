@@ -1,0 +1,61 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/11",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:24Z",
+   "reviewed": {
+    "decor.svg": "157a93d907643c3f62231c6172c991f8ada4590c",
+    "drawing.svg": "2e9614944b3c30643e3badbbadbd3b5a768d6215",
+    "labels.json": "c5b17268bf0d4806922697829cf1614276d7c48e",
+    "map.svg": "b2d21ccdbdc232fa19ac5e58ee55c8a49678cbd9"
+   },
+   "coverage": {
+    "G-7": "bare paper but for the west tip of the lower hall's wall at the cell's edge; the outer rim beyond the arches and the rocks are rightly left out",
+    "H-7": "the curved north wall, the balcony ledge, the two columns and the balcony platform match the data and the 3D view; whether people can drop to the lower hall is open",
+    "H-8": "hall, teleporter platform, doorway _209 (7 px clear, true width) and stairs are right; the walls join without gaps; the drops listed in the hall are column bases and need no line",
+    "I-7": "bare paper but for the east tip of the lower hall's wall at the cell's edge; the outer rim beyond the arches is rightly left out",
+    "G-9": "the corridor's west wall, its corner and the exit's doorway are right; the way past the exit fades out well",
+    "H-9": "stairs, doorways at (1024, 1120), (992, 1152) and (960, 1184) and both corners fit the data; the drops listed here are column bases and need no line",
+    "G-10": "the exit's arrow on the cell's edge starts just past the faded way and points south, as on the game map",
+    "H-10": "arrow only, clear of every line; the corner piece behind the zone line is rightly left out"
+   },
+   "summary": "The map is clean and true to the game map: the hall, its lower north half, the corridor with four narrow doorways and the exit to Mount Zhayolm are all there, and the way through is open. One question for the editors is left: whether people can drop from the balcony into the lower hall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-7/c4",
+   "box": [
+    960,
+    900,
+    1088,
+    966
+   ],
+   "ids": [
+    "ledge-t87428"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Can people drop from the balcony into the lower hall?",
+   "text": "The map shows the lower hall as ordinary floor behind a ledge, with no sign of whether or how people get there. The 3D view shows a sheer drop of 4.5 yalms, a low rim with no railing, and no stairs in sight; the data does not say whether the game stops people at the edge. Somebody who knows the place, or a look in the game, can settle it. If people can drop down, a red arrow belongs across ledge-t87428 (E-09, the decorator). If nobody can get there, the walls of the lower hall step back to half opacity (F-03, the cartographer). Until then the drawing can stay as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
