@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/4",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -117,6 +117,108 @@
      "text": "hollow-southwest and hollow-east are filled with gold right up to their lines and the cave wall, and stand out from the land outside; their shapes and lines are as they were"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    874,
+    1188,
+    1430,
+    1243
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The two pits in the tunnel corners are not drawn as pits",
+   "text": "At (895,1225) and (1408,1205) the ground drops from about 0 to -3.7 yalms with steep sides and no way on, the same pits as on maps 3, 5 and 17, which draw them as pits (W-12). Here the floor runs on under a gold shape. Right: one closed wall line with data-pit=\"1\" round each, and its floor taken out. The way round the corner stays open. Also in: G-10, K-9.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-9",
+   "box": [
+    874,
+    1188,
+    1430,
+    1243
+   ],
+   "ids": [
+    "hollow-southwest",
+    "hollow-southwest-edge",
+    "hollow-east",
+    "hollow-east-edge"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Two pits are filled with gold like buildings",
+   "text": "Gold is the fill of a building here, and these are pits about 3.7 yalms deep. Maps 3, 5 and 17 show the same pits in the brown of a pit, so a player coming from map 2 or 16 reads two different things (Z-01, W-12). Right: take these four shapes out once the cartographer has marked the pits; compose fills them. Also in: G-10, K-9.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    770,
+    825,
+    1300,
+    1225
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The ledges round the three chambers are missing, map 5 has them",
+   "text": "The chamber floor lies at -4 yalms and a shelf runs round it at about 0. Between them the ground drops by 3 to 4 yalms within 1 to 2 yalms, more than people can climb. Map 5 has the same kind of chamber and draws this ledge inside its wall (its ledge-1 to ledge-12); here the shelf and the chamber are one flat floor without a line (W-05, Z-01). You can see it at (780,900): -0.3 at x 776, -4.0 at x 782. Right: ledge lines at the drop as on map 5, where the shelf is wide enough to show, and open where a tunnel slopes down into the chamber. Also in: F-7, F-8, G-7, I-7, J-7, H-9, I-9, J-9.",
+   "status": "open"
   }
  ]
 }
