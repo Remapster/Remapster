@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b431b36364e7b4d71c7967a084d58243382cacd3",
+    "edges.geojson": "8b726d17c77fea334f1ea42581c1ce36839b304d",
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "trim.json": "d02b77181b3a00a96c5d82103e5d604a110c3a2c",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chambers-by-teleporter",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     676,
+     612,
+     1372,
+     1308
+    ]
+   },
+   "text": "The central way, the north-east chamber and the south-west chamber have no floor link to the exits. Each has teleporter platforms, and the game map draws them closed too.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-half-apart",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1296,
+     408,
+     1756,
+     1630
+    ]
+   },
+   "text": "The east exit's halls have no floor link to the west exit's on this map. The passage in the north-east and the teleporter platforms lead on. The game map draws it the same way.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-ramps",
+   "applies_to": {
+    "box": [
+     556,
+     738,
+     596,
+     790
+    ]
+   },
+   "text": "No stair lines on the 8 teleporter platforms: the way up is a smooth slope in the 3D view, with no lines across it in the texture, so it is a ramp (F-08). The surveyor calls it a ramp too, the cartographer steps. The thin inner circle is the edge of the pale teleporter pad.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-no-arrow",
+   "applies_to": {
+    "box": [
+     582,
+     1455,
+     698,
+     1495
+    ]
+   },
+   "text": "No one-way arrow at the 1.7 yalm drop in the two entrance halls: the ramp in its middle leads both ways, so nobody is cut off by the drop.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b431b36364e7b4d71c7967a084d58243382cacd3",
+    "edges.geojson": "8b726d17c77fea334f1ea42581c1ce36839b304d",
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "trim.json": "d02b77181b3a00a96c5d82103e5d604a110c3a2c",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   },
+   "outputs": {
+    "decor.svg": "c68f6cf60c7f909e75d85528a84bdaef5ab3c729",
+    "labels.json": "453e6d98ba955ca9a2f8f84cb98d8581bd978014"
+   }
+  }
+ ]
+}
