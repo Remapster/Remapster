@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f3d997127594742b05744f70889348fc63a50c77",
+    "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+    "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+    "trim.json": "30971ae377da7a901611326e87de449c16dfa9a5",
+    "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-inside-crease",
+   "text": "The walls of the south stairs stand on the pale crease in the texture, 4 to 8 px inside the edge of the data's floor, which runs on under the walls. The stray traced lines here are left out on purpose. The drops that finish lists beside these walls are the outer faces of the vault.",
+   "applies_to": {
+    "box": [
+     868,
+     1212,
+     1052,
+     1308
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-flight",
+   "text": "One long flight of steps fills this whole U, plain floor in the drawing: lowest (-16 yalm) at the north end of the east leg (1024, 1216), highest (0) at the passage to 177/1 (896, 1216). The treads run across the way and fan out round both corners.",
+   "applies_to": {
+    "box": [
+     881,
+     1216,
+     1039,
+     1294
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-end",
+   "text": "The west corridor ends in a wall here, as on the game map. The faded way below it is the passage to 177/1, 16 yalm higher; the two do not join.",
+   "applies_to": {
+    "box": [
+     876,
+     1110,
+     916,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "smooth-walls",
+   "text": "Ribs, bays and half columns are left out: corridors are straight, halls are circles of radius 55 px, as on the game map. Walls run about 1 px behind the ribs, so the bays reach a few px past them.",
+   "applies_to": {
+    "box": [
+     836,
+     708,
+     1212,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-door",
+   "text": "The two short walls are the pillars of door _mx2; the opening between them is as wide as the door. The game map draws the way as wide as the corridor. lint calls them gaps; they are meant.",
+   "applies_to": {
+    "box": [
+     1134,
+     826,
+     1170,
+     838
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-rooms",
+   "text": "The four small rooms are floor with walls, not room outlines, because the game does not keep them apart (R-02 on the dungeon page). Each is open at its door. They are crosses, as in the data; the game map rounds them.",
+   "applies_to": {
+    "box": [
+     836,
+     844,
+     1212,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "columns-grating",
+   "text": "Not drawn: the free columns at (960, 832), (1088, 1088), (1152, 742), (1128, 780) and (1176, 780), each too small for a wall (W-08), and the disc of hexagonal slabs in the north-east hall, about 0.4 yalm lower and walked on. It is no hole. The three 1.1 yalm drops that finish lists are at the foot of the columns.",
+   "applies_to": {
+    "box": [
+     952,
+     728,
+     1188,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f3d997127594742b05744f70889348fc63a50c77",
+    "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+    "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+    "trim.json": "30971ae377da7a901611326e87de449c16dfa9a5",
+    "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+   },
+   "outputs": {
+    "drawing.svg": "562634ba16235cc3d53c1763a3b994bb2f4e5f36"
+   }
+  }
+ ]
+}
