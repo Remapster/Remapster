@@ -1,11 +1,10 @@
-# Review r0 of 55/7, Ilrusi Atoll
+# Review of 55/7, Ilrusi Atoll, after the zone review
 
-All 21 cells were looked at against heights, texture and the game map. One finding, low.
+The 14 cells asked for were looked at. F001 and F002 are fixed. One new finding, low: the sea ends in a faint straight edge at K-7/a4. It was there in the last review and was missed then.
 
 Unsure of:
 
-- The stern platform of the wreck is 1.5 yalm high but only about 17 px wide. With its two short ledges the deck may look crowded; leaving them out would be acceptable too.
-- Reach lists eight ways to 55/8 with no floor. All are at height -0.9, which is sea floor; I agree with the cartographer that they need no opening.
-- The five doors reported as shut are open on the map. Their boxes reach into the rocks or the tunnel's sides.
-- The small sea rock stands at the data's place, about 30 px from the game map's ring. I took the data's place as right (M-03).
-- The remaining drops without a line were read from the list, not each looked at closely. They are short pieces at shores, cliff feet, rocks, bridges and floating timber.
+- A third rock stands in the east mouth to 55/8 in the geometry of the whole zone. The cartographer takes it for door _1jr and leaves the way open. I agree, as the brief lists that door at this passage and door _1jo is drawn the same way, but no picture proves that the rock ever opens.
+- The two rocks at that mouth are in the data of 55/8 only. The brief's points at (1408,857) and (1408,847) now have no floor; they lie under the north rock.
+- East of the coast line, south of the mouth, the zone has land that belongs to 55/8. It stays bare paper here.
+- The other lines of reach, doors, lint and drops are the ones judged in the last review.

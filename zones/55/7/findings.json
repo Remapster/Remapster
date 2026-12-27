@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/7",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -37,6 +37,34 @@
     "F-11": "Only the way past the wreck's stern, fading out over the sea; clean."
    },
    "summary": "The map is clear and true to the data: beaches, caves, rocks, plank bridges and the wreck are at their place, every way across is open, and all passages to the other maps run on and fade. It has no names because the game map prints none. One small ledge is missing on the wreck's stern."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:15Z",
+   "reviewed": {
+    "decor.svg": "0fba73b7b9d2f7c1e4895b86bad92094bea048de",
+    "drawing.svg": "b20cf930aad741b20c8e7fdf14869bcf3ad87277",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "56c9553249f4ee1cc2a447fd9a8538730c7f01b5"
+   },
+   "coverage": {
+    "J-6": "Beach, both rocks and the inlet as before; clean.",
+    "K-6": "East beach and tunnel mouth as before; the wall runs on without a break into the changed part in K-7.",
+    "J-7": "Shores, bridges and rock as before; ways open.",
+    "K-7": "The mouth to 55/8 is now the 13 px gap between the two rocks of the zone's geometry, open and fading. The third rock in it is a door's, so leaving it out is right, as at _1jo. The sea has a faint straight edge south of the coast line, see the new finding.",
+    "K-5": "Dead end of the north-east tunnel unchanged to the eye; clean.",
+    "I-7": "Beach, rock, bridge and islet as before; the way across is open.",
+    "J-8": "Foot of the rock and open sea, which fades softly to the east here; clean.",
+    "E-9": "West caves and the way to 55/6 as before; clean.",
+    "F-9": "Tunnel cave, shore and rocks as before; gaps open.",
+    "E-10": "Coast line west of the beach as before; its free end is meant.",
+    "G-9": "Shores and both bridges as before, all open; clean.",
+    "G-10": "Islet, its bridge and the way south to 55/8 as before; clean.",
+    "F-10": "Two short ledges now stand at the stern platform with a small flight between them; the way up is open and the deck still reads well.",
+    "F-11": "The way past the wreck's stern fades out over the sea; clean."
+   },
+   "summary": "Both open findings are fixed: the wreck's stern platform has its ledges, and the east mouth to 55/8 is as narrow as the gap between the two rocks. Every way is open and nothing else changed for the worse. What is left is a faint straight edge of the sea south of the east coast line, low."
   }
  ],
  "findings": [
@@ -55,7 +83,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised stern platform of the wreck has no ledge",
@@ -78,6 +106,13 @@
       "ledge-4",
       "ledge-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-4 and ledge-5 run from the hull along the 1.5 yalm step and leave the way up between them open, with two stair lines where the texture shows the steps."
     }
    ]
   },
@@ -110,6 +145,13 @@
       "wall-27",
       "wall-30"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The mouth is 13 px wide, y 865 to 878, and the strip past it keeps that width. The 3D view of the whole zone shows the north rock's west foot and the south rock's top where the new walls run."
     }
    ],
    "role": "cartographer",
@@ -127,7 +169,37 @@
    "category": "correctness",
    "title": "The east passage to 55/8 is twice as wide as on 55/8",
    "text": "Map 7 leaves the mouth about 32 px high (y 844 to 877). On 55/8 the same mouth is a gap of about 13 px between two rocks (its px y 609 to 622 at x 1212), which is y 865 to 878 at x 1404 here. The height map of 55/8 shows both rocks, and the 3D view of the whole zone shows rock in the mouth; the data of map 7 alone does not have it. Right: the way narrows to that gap, and the strip past it (floor-12) goes on at that width.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "K-7/a4",
+   "box": [
+    1356,
+    920,
+    1376,
+    968
+   ],
+   "ids": [
+    "water.sea"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The sea ends in a faint straight edge south of the east coast line",
+   "text": "From the free end of coast.east at (1359,926) the edge of water.sea runs straight south-east to about (1370,960), and the colour stops at it at once: water on the west, bare paper on the east. S-05 wants no hard edge where the sea ends. It was there in the last review too, and I did not raise it then. Right: the fill reaches farther east below the end of the coast line, so that only the soft fade ends it. The coast line itself can stay.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
