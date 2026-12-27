@@ -52,6 +52,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "I set the lowest height to -37 and the main floor to -8.8. mg tone uses -38.8 for the lowest, as it keeps 30 yalm on each side, and one step below the main floor is now 7.5 yalm. The tone in the preview does not change: compose writes a single tone shape (tone.L0.b0) over the whole floor, and the tunnel is #eac883 at about -9, -28 and -34 yalm alike. As a test I made the tunnel a floor piece of its own; the tone stayed the same, so I took that back. The heights stay set. The rest is for compose. The way down to 68/5 has no height tone either."
     }
    ]
   },
@@ -82,6 +89,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The upper bank has its line, ledge-2, from the wall at (1072, 1059) round the north to an open end at (1054, 1066). It keeps about 11 to 15 px from ledge-1, and the two read well together in the preview. The wall got one point at (1072, 1059), so that the line ends on it.",
+     "changed": [
+      "ledge-2",
+      "wall-t96a97"
+     ]
     }
    ]
   },
@@ -100,6 +118,21 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The five pillars are closed rm-s-wall outlines of 8 to 10 px, placed on the rings of the height map, with the floor taken out under each. The thin posts stay out.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "floor-1"
      ]
     }
    ],

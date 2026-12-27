@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b29848b87bf7fec547bbd8fbb66bba44379ee6e9",
+    "features.geojson": "f1e336812e12dbc0ebca64514a87b04523ad6f71",
+    "frame.json": "03d1e2b379dfe414db0e4e3d6b0ae0d207b45086",
+    "trim.json": "813dd534f140b5b65a3e9aa119b05ac79af44eed",
+    "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,7 +79,7 @@
   },
   {
    "id": "mound-ledge",
-   "text": "The open line is the foot of the mound of earth, a steep bank of about 2 yalm on its north, west and south-west. It ends in the open in the east on purpose: the ground rises gently there and people walk up. The mound has a second, inner bank of about 2 yalm, left without a line because the two would lie only about 12 px apart.",
+   "text": "Two open lines mark the two steep banks of the mound of earth, each about 2 yalm high: the outer one round its foot, the inner one round its top. The outer one ends in the open in the east on purpose, where the ground rises gently to the lower shelf; the inner one ends in the open in the south-west, where the bank flattens.",
    "applies_to": {
     "box": [
      1034,
@@ -99,8 +116,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "columns-left-out",
-   "text": "The five broken columns and the upper pieces of the brief have no outline: they are columns, roots and ceiling rock over plain floor.",
+   "id": "pillars",
+   "text": "The five small closed outlines are stone pillars from floor to roof, with the floor taken out. They are no holes or pits. The game map does not draw them; they match the other maps of the zone. The upper pieces of the brief, roots and ceiling rock, stay without a line.",
    "applies_to": {
     "box": [
      984,
@@ -111,6 +128,24 @@
    },
    "for": [
     "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tone-flat",
+   "text": "The tone heights are set (lowest -37, main floor -8.8), but compose still lays one plain tone over the whole floor, so the way down in the south-east and the one to 68/5 look level. See the reply to F001.",
+   "applies_to": {
+    "box": [
+     1092,
+     1096,
+     1142,
+     1148
+    ]
+   },
+   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -132,6 +167,21 @@
    },
    "outputs": {
     "drawing.svg": "011ed2c39b515e0f617dc8ce5861da8c2e0be724"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b29848b87bf7fec547bbd8fbb66bba44379ee6e9",
+    "features.geojson": "f1e336812e12dbc0ebca64514a87b04523ad6f71",
+    "frame.json": "03d1e2b379dfe414db0e4e3d6b0ae0d207b45086",
+    "trim.json": "813dd534f140b5b65a3e9aa119b05ac79af44eed",
+    "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
+   },
+   "outputs": {
+    "drawing.svg": "543903c56151bb74d74f6d07a19acd894158fb05"
    }
   }
  ]
