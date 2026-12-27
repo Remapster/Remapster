@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cc8e33600f80fdcd8de60da0a8ee95042bd07260",
+    "features.geojson": "a32610766c953ed5208aaec4ea36bea9c09e069d",
+    "frame.json": "5d277f450c67d85683d3e75c57947ab0599ef368",
+    "trim.json": "43ac1680bedd6761847f83f5348c8c4e98b3cb00",
+    "walkable.geojson": "300c102407ef94cfa9932a50a06fc44fc9d72167"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-halves",
+   "text": "The map is two separate networks with no way between them on this map, and it has no exits. The south one is the north one turned by 180 degrees. svgq.py reach reports both as islands; that is no mistake.",
+   "applies_to": {
+    "box": [
+     770,
+     690,
+     1278,
+     1092
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-halves-south",
+   "text": "The south network, as in two-halves.",
+   "applies_to": {
+    "box": [
+     770,
+     1084,
+     1278,
+     1486
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "near-touch-west",
+   "text": "The round hall and the oval hall nearly touch here, as on the game map. There is no way between them.",
+   "applies_to": {
+    "box": [
+     800,
+     1064,
+     864,
+     1104
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "near-touch-east",
+   "text": "The oval hall and the round hall nearly touch here, as on the game map. There is no way between them.",
+   "applies_to": {
+    "box": [
+     1184,
+     1072,
+     1248,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dais-ramps",
+   "text": "The raised round dais in four of the round halls stands about 2 yalms over the floor, so its edge is a ledge; it is open on the side of the ramp, and the two short lines are the ramp's side walls, whose ends are free on purpose. The ramp climbs between those lines, toward the round part; the game map draws ramp and dais as a small square and a circle. This entry's box is the one at (1090, 896); the others are at (830, 1024), (1218, 1152) and (958, 1280).",
+   "applies_to": {
+    "box": [
+     1058,
+     876,
+     1110,
+     916
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "standing-stone-north",
+   "text": "A tall standing stone with a carved door sign on a low rock stands on the floor here. It is no wall, so it is not drawn. It may need a landmark; the game map shows nothing here.",
+   "applies_to": {
+    "box": [
+     1222,
+     740,
+     1246,
+     762
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "standing-stone-south",
+   "text": "The same standing stone as in standing-stone-north.",
+   "applies_to": {
+    "box": [
+     802,
+     1414,
+     826,
+     1436
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-basins",
+   "text": "The four oval halls are plain floor at height 0 on floor-L1. The basin 6 to 10 yalms under each has nearly the same outline, so it is not drawn: dashed lines would only double the wall. This box is one of the four.",
+   "applies_to": {
+    "box": [
+     784,
+     700,
+     880,
+     836
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "simplified-walls",
+   "text": "Left out on purpose, as on the game map: the shallow zigzag bays along the corridors, the ribs round the round halls (about 2.5 yalms deep, 3 wide) and the blind niches on the short ends of the oval halls. The blind niches on their long sides are drawn, as the game map draws them. The side chambers keep their true cross shape, where the game map has circles.",
+   "applies_to": {
+    "box": [
+     770,
+     690,
+     1278,
+     1486
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cc8e33600f80fdcd8de60da0a8ee95042bd07260",
+    "features.geojson": "a32610766c953ed5208aaec4ea36bea9c09e069d",
+    "frame.json": "5d277f450c67d85683d3e75c57947ab0599ef368",
+    "trim.json": "43ac1680bedd6761847f83f5348c8c4e98b3cb00",
+    "walkable.geojson": "300c102407ef94cfa9932a50a06fc44fc9d72167"
+   },
+   "outputs": {
+    "drawing.svg": "dcd86381f3e377eb4558faaf825a59ab4ed37c03"
+   }
+  }
+ ]
+}
