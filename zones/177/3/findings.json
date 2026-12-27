@@ -1,0 +1,38 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177/3",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:11Z",
+   "reviewed": {
+    "decor.svg": "59ffd44dacb36b23dcb4fdd03f24edd9bfca7cd5",
+    "drawing.svg": "2d26d08d05d0ec45a15f9cc1c1abffd67eaea442",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5780311b5ac2d662fcbfc6ed4d32174a636dc338"
+   },
+   "coverage": {
+    "F-8": "ramp walls follow the walkable floor and the game map; the treads are real steps in 3D. The drops listed here are the leaning rock of the side walls, inside the drawn line",
+    "G-8": "T of the corridors open on all three sides, corners simplified as on the game map",
+    "F-9": "ramp runs on past the passage to map 1 and fades, open at its end; the short piece is right, as the south oval lies beside it. The drops listed here are the leaning side walls",
+    "G-9": "south oval closed to the west, open north and east at the true width; no link to the ramp, which is right",
+    "G-6": "only the top niche of the north oval, closed as on the game map",
+    "G-7": "north oval closed all round but for its south and east gates; plain floor in the middle is right",
+    "H-7": "both small chambers open at their doors, corridor straight as on the game map",
+    "I-7": "corridor opens into the great hall at full width, the corner at 1178,920 matches the game map",
+    "J-7": "round north-east side of the hall follows the game map, pillar bays left out as they should be",
+    "H-8": "coffer chamber has its shape from the game map, open at its door; the short stubs lint names (wall-12, wall-13) are the door jambs and right",
+    "I-8": "way from the hall to the coffer chamber open, pillars stand where the height map has them",
+    "H-9": "both small chambers open at their doors, corridor clear",
+    "I-9": "south corridor opens into the great hall at full width, mirror of the north side",
+    "J-8": "east bay round as on the game map, three free pillars where the height map has them",
+    "J-9": "south-east side of the hall follows the game map, closed",
+    "G-10": "only the bottom niche of the south oval, closed as on the game map"
+   },
+   "summary": "The map agrees with the game map and the walkable floor in every cell: all ways, the five doors and the passage to map 1 are open, and walls join. The pillars and the steps of the west ramp are in the data. No findings."
+  }
+ ],
+ "findings": []
+}
