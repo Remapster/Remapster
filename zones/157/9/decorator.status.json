@@ -38,12 +38,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "570b1dba74d78fd24bfb49f9286db57ec3a75cfe",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "tower-outline",
-   "text": "The faint scalloped line round the floor is the outline of the whole tower, as the game map draws it. The data has no wall there, so it follows the game map in place and shape, made even on all four sides. Its middle is about 8 px northwest of the middle of the hall, as on the game map. It has half opacity because nobody gets there.",
+   "text": "The faint scalloped line round the floor is the outline of the whole tower, as the game map draws it. The data has no wall there. Its shape follows the game map, made even on all four sides; its middle is that of the hall, (1024, 1024), as on 157/4, 157/5 and 157/8 (F005). The game map prints it about 8 px farther northwest. It has half opacity because nobody gets there.",
    "applies_to": {
     "feature": "tower.outline"
    },
@@ -91,8 +109,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-labels",
-   "text": "There are no labels on purpose: the game map prints no name on the floor, the map has no exits, and a passage gets no name (E-04). The only other text is the line ~Ninth Floor~ under the title, which belongs to the title and not to a place.",
+   "id": "one-label",
+   "text": "Ninth Floor is the only label on purpose: the game map prints no other name, the map has no exits, and a passage gets no name (E-04).",
    "for": [
     "reviewer"
    ],
@@ -134,6 +152,23 @@
    "outputs": {
     "decor.svg": "91577463faf886b972329249408ff437d1617507",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "570b1dba74d78fd24bfb49f9286db57ec3a75cfe",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   },
+   "outputs": {
+    "decor.svg": "e5ff4ca19ccee7abdea8c8f26b1008e3f730b034",
+    "labels.json": "23bc77f547a265eabe9dbfaa418d318c704b7e47"
    }
   }
  ]
