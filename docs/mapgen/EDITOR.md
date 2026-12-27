@@ -116,3 +116,43 @@ From below: `below` (all under the labels), the glow, leaders and texts (one inl
 ## Files outside git
 
 `build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `pics/<zone>-<id>/<stamp>/`, `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
+
+## Part 2: remarks
+
+`tools/mapgen/editremarks.py` reads and writes them. They are the editors' feedback of SPEC 18: `<role>.feedback.json`, one file per role, `surveyor`, `cartographer`, `decorator`, `reviewer`. Never part of the picture of the map.
+
+In the state: `"remarks": [Remark]`, all roles together, in the order of the roles and of their files. A remark's number on the map is its place in this list, from 1.
+
+```json
+{"id": "gap-in-the-wall", "role": "cartographer", "by": "Spalose", "at": "2026-12-27", "text": "...", "pin": [1040, 900],
+ "drawings": [{"shape": "circle", "at": [1040, 900], "r": 40}, {"shape": "arrow", "from": [900, 900], "to": [1000, 900]},
+              {"shape": "rectangle", "box": [900, 850, 1100, 950]}, {"shape": "line", "points": [[1, 2], [3, 4]]}],
+ "_more": {"...": "the remark's other fields, as the file has them"}}
+```
+
+In the file such a remark is
+
+```json
+{"id": "gap-in-the-wall", "by": "Spalose", "at": "2026-12-27", "kind": "draw", "text": "...", "why": "by hand in the map editor",
+ "units": "px", "applies_to": {"box": [900, 850, 1100, 950], "cell": "H-7"}, "pin": [1040, 900], "drawings": [...]}
+```
+
+`box` goes round the pin and all drawings, `cell` is the cell of the pin. `drawings` are px in every file and every sandbox, never scaled. A remark that came another way (`mg feedback add`) shows with its box as its place, or without one, and stays as it is but for what a person changes.
+
+## Part 3: stencils and shapes
+
+`tools/mapgen/editdecor.py` reads and writes `decor.svg` (and with it an alternate's patch). In the state:
+
+```json
+{"decor": {"areas": [{"id": "docks", "name": "Docks"}],
+           "items": [{"id": "water.docks", "area": "docks", "layer": "water", "tag": "path",
+                      "attrs": {"class": "rm-f-water", "d": "M10,20 L30,40 Z"}, "inside": null}],
+           "removed": [ ... ]}}
+```
+
+- `items` in the order of the file: a later one lies over an earlier one of its layer. `layer`: water, stairs, landmarks or decorations. `tag`: use, path, polygon, polyline, line, rect, circle, ellipse, or g, whose `inside` is its content as text. A `g` moves only as a whole, by the `transform` of its attrs.
+- A stencil is a `use` with `href`, `x`, `y`, `width`, `height` and `transform`. `GET /api/start` has `"stencils": [{"id": "tower", "name": "Tower", "size": [w, h], "anchor": [ax, ay], "symbol": "<symbol ...>"}]`: those that a decor may use.
+- `"kinds"`, also from `/api/start`: the shapes that a person can add, each with a name, layer, class, whether it is closed, and more attributes such as `data-tree`.
+- Unchanged items keep their text in the file as it is. A changed or new one has `data-by-hand="1"`.
+- `pics.bare` is `below` without all that comes from decor.svg, for as long as shapes are edited. The page draws the items over it by itself, with the css and the symbols. It is plainer than what compose makes of them (soft edges, woods full of trees, paper round symbols), and right again after Save and compose.
+- compose still decides what may be drawn. `editdecor.check(item)` refuses anything else: another class, an inline style, a script, a picture.
