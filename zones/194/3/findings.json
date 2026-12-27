@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "194/3",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -55,6 +55,78 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    979,
+    912,
+    1268,
+    1200
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Marguerite Tower is missing",
+   "text": "The game map prints ~Marguerite Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the south chamber, round (1056, 1250).",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    979,
+    912,
+    1133,
+    1200
+   ],
+   "ids": [
+    "device-nw",
+    "device-ne",
+    "device-sw",
+    "device-se",
+    "device-north",
+    "device-south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The platforms have a circle that the other maps do not have",
+   "text": "The raised platforms with a short flight of steps are the same object on 194/1, 194/2, 194/3 and 194/4: seen in 3D, each has two glass orbs at its front corners and one small device in the middle. 194/1 and 194/2 draw only the platform and its steps, 194/3 adds the device, 194/4 adds the orbs (Z-01: one drawing for one thing). The plain drawing of 194/1 and 194/2 is the clearest at this size, and the game map shows neither device nor orbs. Take out the six circles named here; the steps stay. Also in: H-7, H-9, I-8, I-9.",
+   "status": "open"
   }
  ]
 }
