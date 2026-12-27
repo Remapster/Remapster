@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "01e57b27e3f5a68f349f944d62be5c8b9607dbcd",
+      "drawing.svg": "bc707e25a4297eb696c26d4dde9d3ba9520a9b03",
+      "labels.json": "32f35531f373767505500e51b35913c590804ba2",
+      "map.svg": "886a42955db0c223b34a83217de159c390d523f6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-6/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "Can people step off the three hall ledges? If so, a one-way arrow is missing"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     },
+     "cartographer": {
+      "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+      "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     },
+     "decorator": {
+      "drawing.svg": "bc707e25a4297eb696c26d4dde9d3ba9520a9b03",
+      "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+      "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

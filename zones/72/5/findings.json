@@ -1,0 +1,83 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:24Z",
+   "reviewed": {
+    "decor.svg": "01e57b27e3f5a68f349f944d62be5c8b9607dbcd",
+    "drawing.svg": "bc707e25a4297eb696c26d4dde9d3ba9520a9b03",
+    "labels.json": "32f35531f373767505500e51b35913c590804ba2",
+    "map.svg": "886a42955db0c223b34a83217de159c390d523f6"
+   },
+   "coverage": {
+    "G-6": "west half of the north hall: outline follows the data and the game map, ledge closes on both side walls",
+    "H-6": "east half of the north hall: mirrors the west, ledge with its round bay and shadow on the low side",
+    "G-7": "north chamber and stair corridor: doorways open at their true width, stairs lie on the climb",
+    "H-7": "door _20g at (960, 864) and the doorway at (1024, 928) are open, the bent corridor to the east joins its corners",
+    "F-7": "bent corridor into the north-west chamber: corners join, doorways open",
+    "E-8": "west chamber: closed square with its two doorways, as the data has it",
+    "F-8": "doorway at (768, 992) and the bend are open and joined; the game map has the same course",
+    "I-7": "north-east dead-end chamber, its bent corridor and the stair corridor: doorways open, joins closed",
+    "J-7": "door _20e and the chamber's east doorway are open, the bent corridor joins its corners",
+    "I-8": "three-sided pillar base stands where the texture has it; stairs-5 and stairs-7 lie on the climbs",
+    "J-8": "door _20c is open, the hall's outline matches; two round bases where the data has them, no lift shows at _20r",
+    "G-8": "door _20h open; platform with its disc in the middle of the chamber as in the texture, stairs-3 on the climb",
+    "H-8": "chamber open on three sides as in the data, platform in place, nothing across the ways",
+    "G-9": "door _20i open; mirrors G-8, stairs-4 on the climb",
+    "H-9": "flat corridor from the north and both side doorways open, platform in place",
+    "K-8": "window end of the east hall: curve runs along the window's pillars as on the game map, bay ledge on the data's edge; the sea floor outside is rightly left out",
+    "K-9": "mirrors K-8: outline, ledge and shadow on the low side are right",
+    "E-9": "south-west chamber and the flat corridor from the north: joined, doorway open",
+    "F-9": "bent corridor with its doorway at (768, 1184): open and joined, same course as the game map",
+    "F-10": "corridor into the south-west pillar chamber and on south: corners join, doorways open",
+    "I-9": "door _20m is open at the width of its neck; the stair corridor ends with a wall where the data's floor ends",
+    "I-10": "south-east dead-end chamber and stairs-6: outlines closed, doorways open, pillar base in place",
+    "J-9": "door _20d open, hall outline and two round bases match the data; no platform shows at _20s, so no lift is right",
+    "J-10": "door _20l and the bent corridors: open and joined, as on the game map",
+    "G-10": "stairs-2 on the climb, chamber and corridors joined, doorways open",
+    "H-10": "door _20j and the doorway at (1024, 1248) are open, bends join",
+    "G-11": "west half of the south hall: outline and ledge follow the data, side wall meets the ledge",
+    "H-11": "east half of the south hall: mirrors the west, shadow on the low side"
+   },
+   "summary": "The map is clean and reads like the game map, with true doorways, the hall ledges and the stairs added. All ways between the chambers are open and the walls join. One question is left for the editors: whether people can step off the three hall ledges."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-6/a2",
+   "box": [
+    907,
+    740,
+    1013,
+    774
+   ],
+   "ids": [
+    "ledge-119",
+    "ledge-120",
+    "ledge-121"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Can people step off the three hall ledges? If so, a one-way arrow is missing",
+   "text": "In each great hall the floor by the window lies about 4.5 yalms below the rest, with no stairs. In the 3D view no railing shows along the edge, only a low rim, so people may be able to step down with no way back up. Neither the data here nor the game map settles it. Somebody who can try it in the game should say. If people can drop, each ledge needs one red arrow (E-09), its tail on the upper floor and its head on the window side; if not, the map is right as it is. Also in: G-6, G-11, H-11, J-8, J-9, K-8, K-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
