@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "be3bbc58c631578d3f4d64eed653ccdbd1cf751e",
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "city-outline",
+   "text": "The game map draws the outline of San d'Oria up to y 568. The floorplan has it up to y 634 in the east and only the corner in the west. The decor carries the lines on (city.west-inner, city.west-outer, city.east-inner). There is no data for the west side: it mirrors the east side of the drawn wall. The ends are open, as on the game map.",
+   "applies_to": {
+    "box": [
+     655,
+     560,
+     908,
+     780
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrows-turned",
+   "text": "The data gives the two exits to West Ronfaure the direction 0 (east) and the ruined arch to King Ranperre's Tomb 270 (north). The ways lead west and south, and the game map has its two arrows to the west, so the arrows are turned to 180 and 90.",
+   "applies_to": {
+    "box": [
+     380,
+     860,
+     1110,
+     1700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arch-arrow-past-the-land",
+   "text": "The arrow of the arch exit at (960, 1428) starts below the pale land at y 1500, not at the arch: the ruined walls of the small yard leave no room for an arrow there.",
+   "applies_to": {
+    "box": [
+     840,
+     1424,
+     1080,
+     1700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cheval-river-leader",
+   "text": "The name Cheval River stands at the given position (1502, 1168), some 260 px from the water. It has a leader, as on the game map, though N-08 names rivers without one: nothing else would tie the name to the river. The leader crosses the east cliff and a trail.",
+   "applies_to": {
+    "box": [
+     1160,
+     1150,
+     1580,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "san-doria-crest",
+   "text": "The game map shows the crest of San d'Oria at (380, 660). It is left out: the nation header is not built yet (P-01). The name with its leader is there.",
+   "applies_to": {
+    "box": [
+     270,
+     550,
+     490,
+     770
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees-moved",
+   "text": "The trees stand where the game map draws them. About 18 are moved, mostly by up to 55 px, clear of walls, trails and river; one at (1216, 1125) is left out, as there is no room between the ruined wall and the cliff.",
+   "applies_to": {
+    "box": [
+     900,
+     730,
+     1330,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "be3bbc58c631578d3f4d64eed653ccdbd1cf751e",
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   },
+   "outputs": {
+    "decor.svg": "e5fc7f8d78d2a54d3d4ede6df1f440b8e8dadf53",
+    "labels.json": "419cd0fb8483bbe5bc1d6635ea54873c6e293cd2"
+   }
+  }
+ ]
+}
