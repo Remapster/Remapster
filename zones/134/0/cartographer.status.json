@@ -41,6 +41,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -162,7 +179,7 @@
   },
   {
    "id": "grille-northwest",
-   "text": "An iron grille shuts the stairs down to Pso'Xja at y 897. People can walk as far as the grille, so that piece of the covered way stays, with a line of its own class across its end; it is 2 px shorter than in the original. Any steps past y 897 go. No exit label.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at y 897. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past y 897 go. No exit label.",
    "applies_to": {
     "box": [
      748,
@@ -181,7 +198,7 @@
   },
   {
    "id": "grille-north",
-   "text": "An iron grille shuts the stairs down to Pso'Xja at y 897. People can walk as far as the grille, so that piece of the covered way stays, with a line of its own class across its end; it is 2 px shorter than in the original. Any steps past y 897 go. No exit label.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at y 897. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past y 897 go. No exit label.",
    "applies_to": {
     "box": [
      1100,
@@ -200,7 +217,7 @@
   },
   {
    "id": "grille-middle",
-   "text": "An iron grille shuts the stairs down to Pso'Xja at y 1057. People can walk as far as the grille, so that piece of the covered way stays, with a line of its own class across its end; it is 2 px shorter than in the original. Any steps past y 1057 go. No exit label.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at y 1057. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past y 1057 go. No exit label.",
    "applies_to": {
     "box": [
      1004,
@@ -219,7 +236,7 @@
   },
   {
    "id": "grille-southwest",
-   "text": "An iron grille shuts the stairs down to Pso'Xja at x 865. People can walk as far as the grille, so that piece of the covered way stays, with a line of its own class across its end; it is 2 px shorter than in the original. Any steps past x 865 go. No exit label.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at x 865. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past x 865 go. No exit label.",
    "applies_to": {
     "box": [
      848,
@@ -238,7 +255,7 @@
   },
   {
    "id": "grille-east",
-   "text": "An iron grille shuts the stairs down to Pso'Xja at x 1217. People can walk as far as the grille, so that piece of the covered way stays, with a line of its own class across its end; it is 2 px shorter than in the original. Any steps past x 1217 go. No exit label.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at x 1217. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past x 1217 go. No exit label.",
    "applies_to": {
     "box": [
      1200,
@@ -257,7 +274,7 @@
   },
   {
    "id": "grille-south",
-   "text": "An iron grille shuts the stairs down to Pso'Xja at y 1311. People can walk as far as the grille, so that piece of the covered way stays, with a line of its own class across its end; it is 2 px shorter than in the original. Any steps past y 1311 go. No exit label.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at y 1311. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past y 1311 go. No exit label.",
    "applies_to": {
     "box": [
      1068,
@@ -319,6 +336,21 @@
    },
    "outputs": {
     "drawing.svg": "585842a7ba60967899871e649a9f58638385eb2e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   },
+   "outputs": {
+    "drawing.svg": "b7480f8ccf00d6085749e6bfc57082a81644bfe1"
    }
   }
  ]
