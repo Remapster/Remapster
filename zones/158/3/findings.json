@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/3",
- "next_id": 1,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -40,5 +40,113 @@
    "summary": "The map is clean and reads like the game map: hall, two west chambers with their corridors, north-east stair and warp platform are all there and at their true place. The outline of the tower follows the game map, as the data has none. The south-east stair chamber, which the game map leaves out, is real floor and rightly drawn. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-6",
+   "box": [
+    1158,
+    832,
+    1216,
+    1216
+   ],
+   "ids": [
+    "north-east-stair.steps",
+    "south-east-stair.steps"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Step lines on smooth ramps",
+   "text": "Both ways down to 158/2 have step lines. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out these two shapes; the ledges and the fading ends show the way down. Also in: I-7, I-9.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    489,
+    484,
+    1560,
+    1552
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The tower outline is stronger than on the other maps",
+   "text": "The faint line round the tower is the same landmark on all six maps. 158/1, 158/2, 158/4 and 158/5 draw it at half opacity (data-unreached=\"1\"), as pale as the game map has it. Here it lacks that mark and stands out about twice as strong. Right: the same mark and look as on 158/2.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F016",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-10",
+   "box": [
+    795,
+    1214,
+    834,
+    1253
+   ],
+   "ids": [
+    "warp-step",
+    "warp-platform"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The raised platform is drawn otherwise than on 158/1",
+   "text": "The south-west chamber here and the north-west hall of 158/1 hold the same raised platform with a short slope between two low side walls; in 3D they look alike. 158/1 draws it as a round platform open towards the slope (its ledge-t2dda8), which is its true shape. Here it is two closed circles, so the way up looks shut. Right: one drawing on both (Z-01), the one of 158/1, turned so that it opens to the north-east, without step lines.",
+   "status": "open"
+  }
+ ]
 }
