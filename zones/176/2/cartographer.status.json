@@ -1,0 +1,170 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-shore",
+   "text": "The pool against the east wall of the pool chamber is cut out of the floor, as the game map tints it. It needs its water and, on the side of the floor, its edge: 926,857 914,866 905,879 897,892 904,908 914,926 928,934. On the east it reaches the wall. Until the water is drawn the cut-out looks like bare paper.",
+   "applies_to": {
+    "box": [
+     896,
+     856,
+     950,
+     936
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-beds-are-floor",
+   "text": "The brief lists water in the northern chamber and at the feet of the three rock faces, near (880,618), (1045,1006) and (1130,1425). I drew floor there: the bed lies level with the ground beside it, people walk through it, the 3D view shows no water surface, and the game map shows plain ground at the three rock faces (it does not draw the northern chamber). Water drawn there would lie hidden under the floor. If the reviewer wants it, the floor has to be cut first.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-faces",
+   "text": "Three ledges part the upper way from the lower one, 8 to 10 yalm high: (874,668) to (921,607), (996,1001) to (1057,1049), (1120,1383) to (1181,1427). The game map draws the last one as an open junction and leaves out the lower way at the other two. The line stands at the top edge of the rock. Whether people jump down there is not known from the data, so no one-way arrow is asked for.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing",
+   "text": "Two tunnels cross and do not meet. The upper one, from the west and turning south, lies on top with solid edges; the west wall of the lower one is dashed under it.",
+   "applies_to": {
+    "box": [
+     876,
+     748,
+     916,
+     790
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels-touch",
+   "text": "The west tunnel and the ramp of the west loop touch here but are about 10 yalm apart in height. They share one wall line on purpose.",
+   "applies_to": {
+    "box": [
+     776,
+     758,
+     794,
+     776
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pedestals",
+   "text": "The outlines in the northern chamber are pedestals of rock, about 1.6 yalm high and more, with crates and jars on them. They are not holes, and their tops are left out of the floor. Pairs that touch are one outline.",
+   "applies_to": {
+    "box": [
+     1000,
+     368,
+     1076,
+     488
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-to-map-1",
+   "text": "The two passages to 176/1 at (768,833) and (831,896) lead into the same chamber on that map, so the floor past them is one piece, shaped after the game map. Its south-west side fades out.",
+   "applies_to": {
+    "box": [
+     745,
+     832,
+     832,
+     933
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-on-game-map",
+   "text": "The game map leaves out the northern chamber, the northern hall, the lower way down to (1139,1025) and the west tunnel. They are in the data and people walk there, so they are drawn.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   },
+   "outputs": {
+    "drawing.svg": "ecc4e61bd91d5845c12932121966ffb44b651477"
+   }
+  }
+ ]
+}
