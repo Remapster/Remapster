@@ -1,0 +1,159 @@
+{
+ "format": "remapster-findings/2",
+ "map": "35/4",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:16Z",
+   "reviewed": {
+    "decor.svg": "04b85ba0818a20948cb5514987cd5de9ad28e7b8",
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3e2b4f4e7cd5e11e6321c932d0774baa4488820f"
+   },
+   "coverage": {
+    "G-4": "north hall's arm and the upper half of its six-sided room: walls join, the way into the hall is open. The drops listed here and in the other four ring rooms are the short edges of the ring and its struts, drawn by the ring itself: no ledge needed",
+    "H-4": "upper half of the north hall: outline, moat with its north ramp and middle match the data; the game map's east arm has no floor or shapes anywhere in the zone (seen in 3D: a closed door), so the wall is rightly closed. The drops listed in the five halls' middles are the feet of the pillars, under the landmark's lobes: no ledge needed",
+    "G-5": "lower half of the arm and its room: walls join, nothing across the way",
+    "H-5": "lower half of the north hall: the south ramp is open, the moat is closed and filled up to its line",
+    "L-6": "east hall's six-sided room with its ring: walls join, the way down into the arm is open",
+    "L-7": "east hall's arm and upper half: the arm opens into the hall without a wall across, moat closed and filled",
+    "L-8": "lower half of the east hall: ramps over the moat open on the west and east; no floor for the game map's south arm, so the wall is rightly closed with its niche",
+    "D-7": "upper half of the west hall: walls join, moat filled up to its line; no floor for the game map's north arm, so the wall is rightly closed with its niche",
+    "D-8": "lower half of the west hall and its arm: both ramps and the arm's mouth are open",
+    "D-9": "west hall's six-sided room with its ring: outline closed, the way up into the arm is open",
+    "F-12": "south-west hall: outline, moat and both ramps are clean; no floor for the game map's west arm, so the wall is rightly closed with its niche",
+    "G-12": "south-west hall's arm and six-sided room with its ring: walls join, nothing across the way",
+    "J-12": "south-east hall: outline, moat and both ramps are clean; no floor for the game map's west arm, so the wall is rightly closed with its niche",
+    "K-12": "south-east hall's arm and six-sided room with its ring: walls join, nothing across the way"
+   },
+   "summary": "Five separate halls, each with an outer ring, a moat with two ramps, a raised middle and one arm to a six-sided room. Outlines, moats and ways match the data, and the middles are drawn after the game map. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:41Z",
+   "reviewed": {
+    "decor.svg": "db8fe83c9a7ea91534e4513cc64cf18323de6542",
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e959da2201732fca9d82dcaa9a3c2bb5e2d4d697"
+   },
+   "coverage": {
+    "G-4": "the ring is now strong, open to the arm and has legs; the upper leg runs on to the wall and shuts off a part of the room (see the new finding)",
+    "G-5": "as G-4: the lower and the west leg meet the wall; the arm itself is open",
+    "H-4": "unchanged: hall, moat and north ramp are clean; the drops listed in the five middles are pillar feet under the landmark",
+    "H-5": "unchanged: lower half of the north hall, south ramp open",
+    "L-6": "the ring opens south to its arm as it should; its three legs meet the walls and shut off two parts of the room (see the new finding)",
+    "L-7": "two legs of the ring touch the walls at the top, see L-6; arm and upper half of the east hall are as before and clean",
+    "L-8": "unchanged: lower half of the east hall, ramps open, wall closed with its niche",
+    "D-7": "unchanged: upper half of the west hall is clean, wall closed with its niche",
+    "D-8": "hall and arm as before; at the bottom two legs of the ring meet the walls, see D-9",
+    "D-9": "the ring opens north to its arm as it should; its legs meet the walls and shut off two parts of the room (see the new finding)",
+    "F-12": "unchanged: south-west hall is clean, both ramps open, west wall closed with its niche",
+    "G-12": "the ring opens west to its arm as it should; its legs meet the walls and shut off two parts of the room (see the new finding)",
+    "J-12": "unchanged: south-east hall is clean, both ramps open, west wall closed with its niche",
+    "K-12": "the ring opens west to its arm as it should; its legs meet the walls and shut off two parts of the room (see the new finding)"
+   },
+   "summary": "The five halls are as before and clean. The rings at the ends of the arms are redrawn as F001 describes: stronger, open to the arm, with three legs. The legs now meet the walls and cut each end room into parts, which is a blemish. Whether the ring matches 35/2 cannot be seen here."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "All five rings are redrawn as you describe: a stronger ring (rm-s-building), open towards its arm, with three legs, at the same middles. The drawing of 35/2 itself is not in my sandbox, so I took radius, opening and legs from the data here: radius 6 px, opening 7 px, one leg away from the arm and two at 60 degrees beside the opening. I could not compare the two. If 35/2 differs in size, line or leg length, send me its path and I take it over.",
+     "changed": [
+      "north-hall.arm-ring",
+      "west-hall.arm-ring",
+      "east-hall.arm-ring",
+      "south-west-hall.arm-ring",
+      "south-east-hall.arm-ring"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "All five rings are now stronger, open to their own arm, with three legs, at the same middles: that part is done. What is left is the match with the drawing of 35/2 (size, line, length of the legs). Neither the decorator nor this review has that drawing in the sandbox, so it needs the zone review or an editor to compare the two."
+    }
+   ],
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    494,
+    1078,
+    530,
+    1112
+   ],
+   "ids": [
+    "north-hall.arm-ring",
+    "west-hall.arm-ring",
+    "east-hall.arm-ring",
+    "south-west-hall.arm-ring",
+    "south-east-hall.arm-ring"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The lift machines are drawn otherwise than on 35/2",
+   "text": "The machine at the end of each arm is one thin, closed ring here; 35/2 draws the same thing as a stronger ring, open towards the arm, with three legs. In 3D it is the same on both. One landmark has one drawing (Z-01), and that of 35/2 is nearest to its shape. Right: replace the five rings by the drawing of 35/2 at the same middles, each turned so that the opening faces its arm. Also in: G-5, L-6, G-12, K-12.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    494,
+    1078,
+    530,
+    1112
+   ],
+   "ids": [
+    "north-hall.arm-ring",
+    "west-hall.arm-ring",
+    "east-hall.arm-ring",
+    "south-west-hall.arm-ring",
+    "south-east-hall.arm-ring"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The legs of the rings look like walls that divide the end rooms",
+   "text": "In decor.svg the legs end about 5 px short of the wall, and compose runs them on to it (it closes gaps of up to 6 px). In the finished map they are nearly as strong as the wall and join it, so the two parts of the room behind the ring look like closed chambers. The walkable data has one floor through the whole room, with no wall at the legs. Right: the room reads as one, with the ring standing in it. End each leg about 10 px from the ring's middle, so that more than 6 px stay free to the wall line and compose leaves the gap. If 35/2 draws its legs up to the wall, settle it for both maps together, so that they stay alike (Z-01). Also in: D-8, G-4, G-5, L-6, L-7, G-12, K-12.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
