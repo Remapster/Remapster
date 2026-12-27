@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/4",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -193,6 +193,48 @@
    "title": "The standing stones are drawn on this map only",
    "text": "The same standing stone with a sign on it is in the halls of 178/2, for instance at (1004, 981) and (1044, 940), and of 178/3, for instance at (748, 917), and neither map draws it. No game map of the zone shows one. One kind of thing is drawn one way in a zone (Z-01), and what is shown comes from the game map (M-03). Right: leave out the four shapes here. Also in: F-11.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F020",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    908,
+    710,
+    948,
+    758
+   ],
+   "ids": [
+    "wall-1",
+    "wall-4",
+    "wall-5",
+    "wall-8",
+    "wall-17",
+    "wall-20",
+    "wall-21",
+    "wall-24"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The small side rooms are crosses here and round on 178/1",
+   "text": "The small room off a corridor is one model on this map and 178/1. The game map draws it round on both. 178/1 has a simple shape with eight sides; this map has a cross with twelve corners (Z-01, W-07). The floor in the texture is a cross with rounded corners, between the two. Right: the eight-sided outline of 178/1, for instance at (948, 1104) there, at this map's scale, with the opening as it is. It shows at all of the small rooms of this map.",
+   "status": "open"
   }
  ]
 }
