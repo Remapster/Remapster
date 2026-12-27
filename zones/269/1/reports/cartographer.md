@@ -1,12 +1,13 @@
-# Moh Gates, map 269/1: cartographer, r0
+# Moh Gates, map 269/1: cartographer, r1
 
-No remarks and no findings were open.
+## This round
+- F002, fixed: the four large pits take in their lobes behind the chamber wall, each still one closed line. The walls end on them. Nothing else changed but the floor's edge beside the pit at (1024, 870).
 
 ## What is drawn
 - One cave network and the southeast cave, all on level 0, with natural walls and natural floor. The ground is bare rock throughout.
 - The traced lines, cleaned: strays at exits, notches made by the trim and jogs under about 1.5 yalms are gone, and all gaps are closed. Open wall ends are left only at the four exits.
 - Two ledges at the ivy, y 1184 and y 1312, each about 10 yalm.
-- Nine pits, marked as pits. The four large ones stand against the chamber wall.
+- Nine pits, marked as pits. The four large ones go on through the chamber wall, as on the game map.
 - The southeast cave and the rock in its middle, from the height map and compared with the game map.
 - The pool in the east: its walls and its shore, no floor.
 - The ways past the exits, as far as the game map draws them.
@@ -15,7 +16,6 @@ No remarks and no findings were open.
 
 ## Left out on purpose
 - The burrows in the chamber walls, which the game map draws as spikes: they are no floor.
-- The red shapes behind the walls at the four large pits: the pits' bottom under the rock.
 - The 5 yalm² piece the brief calls level 1, near (863, 1319): a sliver at the wall, no storey.
 
 ## Unsure

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2bf84810a63c088ae0b1adc14e724dd8cedfa503",
+    "features.geojson": "0d73135504b28110846db7c80b4036b9303a2cd6",
+    "frame.json": "557076889b57c888eb015260487918965521713f",
+    "trim.json": "7d469b7af08c0ee3b303db76e0ed23ef485bc7bb",
+    "walkable.geojson": "3d47c393df295ca35ca9705af7df3ed44132ec99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -63,13 +80,13 @@
   },
   {
    "id": "lava-pits",
-   "text": "Nine pits with glowing sides are marked data-pit: five small ones, and four large ones at the chamber walls near (828, 880), (1036, 864), (1388, 988) and (1340, 1040). The game map paints the large ones further, behind the wall, where the pit's bottom runs on under the rock. That part is left out on purpose: it is no floor. No lava colour is needed over the pits.",
+   "text": "Nine pits with glowing sides are marked data-pit: five small ones, and four large ones near (828, 880), (1036, 864), (1388, 988) and (1340, 1040). Each large one is one closed outline that goes on through the chamber wall on purpose: it takes in the lobe behind the wall, as the game map draws it and as 269/2 shows it (F002). The chamber wall ends on the outline at both sides. No lava colour is needed over the pits.",
    "applies_to": {
     "box": [
      806,
      660,
-     1410,
-     1060
+     1432,
+     1084
     ]
    },
    "for": [
@@ -151,6 +168,21 @@
    },
    "outputs": {
     "drawing.svg": "af7b5ce40fef33525b80a3fc50e39ad79ced24c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2bf84810a63c088ae0b1adc14e724dd8cedfa503",
+    "features.geojson": "0d73135504b28110846db7c80b4036b9303a2cd6",
+    "frame.json": "557076889b57c888eb015260487918965521713f",
+    "trim.json": "7d469b7af08c0ee3b303db76e0ed23ef485bc7bb",
+    "walkable.geojson": "3d47c393df295ca35ca9705af7df3ed44132ec99"
+   },
+   "outputs": {
+    "drawing.svg": "acbacfa697922100f58d4e4f4e7855248699615f"
    }
   }
  ]
