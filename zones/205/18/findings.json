@@ -33,6 +33,34 @@
     "I-10": "crater outline clean, corners join"
    },
    "summary": "A clean, readable map: the walls sit on the data, every way is open, and the crater with its gold middle is there as on the game map. The west branch is drawn far past the exit to Cloister of Flames, which lies across the tunnel at (900, 735), so the exit's name and arrow stand about 240 px too far west. The floor also has one flat tone over a climb of 33 yalm."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:22Z",
+   "reviewed": {
+    "decor.svg": "dbf949b8084801ca3a8f3790a2f218a64466d0de",
+    "drawing.svg": "c6f60d92d3adaf4852dc5a3b57ce7283ad7993d2",
+    "labels.json": "9b1ef5c1e1d674e75654d0e896816b990879589a",
+    "map.svg": "5f6f9055ea7c80eae09a709fe03aa21f5766fe6a"
+   },
+   "coverage": {
+    "E-5": "only the name is left here, clear of every line; the way west is gone, as asked",
+    "F-5": "the way ends at the cell's east edge, the arrow starts just past it and points west; the traced lines left out are the floor past the exit",
+    "G-5": "the bend keeps full floor and walls, floor-2 joins without a seam and fades at about x 835 to 850",
+    "G-6": "walls still on the data, the way is open across the zone line",
+    "H-5": "walls joined and on the data; tone still flat, F003",
+    "H-6": "walls on the data, only the wobble of the line changed",
+    "I-5": "passage east open and fading as before; tone still flat, F003",
+    "G-7": "walls on the data, the way curves on without a break",
+    "H-7": "junction open to all three sides, walls joined",
+    "G-8": "crater outline unchanged and joined",
+    "H-8": "the mouth is open and fades into the crater; the loose ends of wall-1 touch its sides",
+    "G-9": "crater outline unchanged",
+    "I-8": "crater outline unchanged",
+    "I-9": "crater outline unchanged"
+   },
+   "summary": "The west branch now fades out just past the bend, as on the game map, and Cloister of Flames stands beside it with its arrow at the way's end. The rest is as clean as before. Only the flat tone over the climb is left, a question for the editors."
   }
  ],
  "findings": [
@@ -55,7 +83,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west branch runs on far past the exit",
@@ -82,6 +110,13 @@
       "wall-t85620",
       "wall-t16940"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The way goes round the bend with full floor and walls and fades out at about x 835 to 850, y 640. Nothing is drawn west of it, floor-2 joins floor-1 without a seam, and the home point at (887, 702) is on floor. The two traced lines and the drops the checks list west of there belong to the part left out."
     }
    ]
   },
@@ -100,7 +135,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Cloister of Flames stands too far west of its exit",
@@ -122,6 +157,13 @@
      "changed": [
       "exit.zone_line:z5p4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts at (824, 640), just past the end of the way, and points west. The name stands beside its tip at x 410 to 726, y 621 to 665, between the grid lines and clear of every line."
     }
    ]
   },
@@ -152,6 +194,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "map.svg still has the single white shape tone.L0.b0 over the whole floor, and H-5, H-6 and I-5 look as they did. The main floor is now -40.04, so with steps of 15 yalm the part above about -25 would be a step lighter. For the editors to decide."
     }
    ]
   }
