@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -380,7 +397,7 @@
   },
   {
    "id": "south-lines",
-   "text": "South of y 1248 the geometry of this map is cut off. The coast south-west of 946,1244, the hill line from 970,1240 to 962,1335 and the open line round 1050,1300 follow the game map alone there. The other open line ends in the south (at 1263,1244, 1328,1244, 1478,1399 and 1518,1398) stop at the cut.",
+   "text": "South of y 1248 the geometry of this map is cut off in steps. The coast south-west of 946,1244, the hill line from 970,1240 to 962,1335 and the open line round 1050,1300 follow the game map alone there, and so does the arch wall-29 from 1350,1316 to 1393,1333. The arch wall-25 round 1455,1300 is open to the south, as on the game map, although its rock closes at y 1361 in the data. The ends at 1478,1399 and 1518,1398 stop at the cut.",
    "applies_to": {
     "box": [
      830,
@@ -471,6 +488,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "hill-arc-wall",
+   "text": "The hill line from 1350,1316 to 1393,1333 is wall-29 in the floorplan now, with the points of the decorator's hill-arc. The decor shape hill-arc can go, or the line is drawn twice.",
+   "applies_to": {
+    "box": [
+     1346,
+     1290,
+     1397,
+     1337
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-bay",
+   "text": "The texture map shows a bay in the land at 1262,1196 to 1331,1248. It is left out on purpose (F009): neither the game map nor map 29/1 draws it.",
+   "applies_to": {
+    "box": [
+     1258,
+     1192,
+     1335,
+     1250
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -502,6 +557,21 @@
    },
    "outputs": {
     "drawing.svg": "22fc6d6f4895e9f50e1444581443cac325f44a3b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   },
+   "outputs": {
+    "drawing.svg": "9880c751365ef7d453d1c7afac323fbbf08deb6d"
    }
   }
  ]
