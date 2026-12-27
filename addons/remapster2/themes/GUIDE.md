@@ -192,7 +192,7 @@ The same point of your picture stands on the place as of the one before: the foo
 
 ### Fonts
 
-Put the file of the font, a `.ttf` or `.otf`, into a folder `fonts` of the pack, and write its name into `font` below `[text]`. When you share a theme, you share its fonts: use only those whose licence allows that, and put the licence beside them. Joined letters of a font, such as one shape for "fi", are not used, and a font with coloured letters does not work.
+Put the file of the font, a `.ttf` or `.otf`, into a folder `fonts` of the pack, and write its name into `font` below `[text]`. When you share a theme, you share its fonts: use only those whose licence allows that, and put the licence beside them. Joined letters of a font, such as one shape for "fi", are not used, and a font with coloured letters does not work. A font whose letters take very long to draw is left out, and so are the last ones of a great many fonts. Chat names them.
 
 ## 4. Move things
 
