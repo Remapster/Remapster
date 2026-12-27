@@ -1,15 +1,16 @@
-# Lebros Cavern, map 63/8, r2
+# Lebros Cavern, map 63/8, r3
 
 ## This round
-- r2 only corrects a role name in the handoff that agent-out refused. The drawing is that of r1, and the answers below still hold.
-- F001, partly: the floor shows its height, with main floor 39 and highest 71, and the chasm's ways moved to floor-L0. On the climb one shade is skipped, and the ledge at (860, 948) stays plain.
-- F002, fixed: all eight passages have solid sides.
-- No wall was changed. There were no remarks.
+- F004, fixed: the two small lava pools in the round chambers have no pit mark any more, so they no longer look like the gorge. Lines and floor are unchanged. The ochre fill is the decorator's (F005).
+
+## Earlier rounds
+- F001: the floor shows its height, with main floor 39 and highest 71, and the chasm's ways are on floor-L0. What is left on the climb is F003, for compose.
+- F002: all eight passages have solid sides.
 
 ## Drawn
 - All tunnels as natural walls and natural floor, from the traced lines, straightened and checked against the texture picture.
 - The eight passages of the brief are open, each with a short way past it.
-- The chasm with its whole rim, the bridge and the climbing way. The lava between them is marked as pits (W-12), as are the two small lava pits in the round chambers.
+- The chasm with its whole rim, the bridge and the climbing way. The lava between them is marked as pits (W-12). The two small lava pools in the round chambers are closed lines with the floor cut out.
 
 ## Moved or left out on purpose
 - Traced lines that cross open tunnels at the edge of a lava sheet, at (1312, 1312) and (800, 1440), and those across the passages.
@@ -19,6 +20,4 @@
 - No line at the steps of about 1.1 yalm along the foot of the tunnel walls: the walkable floor runs on over them.
 
 ## Unsure
-- Whether the chasm should be filled as a pit. The game map shows it plain, and the style guide has no rule for lava at the bottom of a drop.
-- Whether the two small chamber pits should show: the data says an unseen floor lies over them.
 - Whether the thin north ledges should be drawn although their lines would nearly touch.

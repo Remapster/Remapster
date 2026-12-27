@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -97,8 +114,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chamber-pit-east",
-   "text": "The east round chamber has a small lava pit in its floor, about 2 yalm deep. The game map leaves it out. Marked as a pit; the way goes round it.",
+   "id": "lava-pool-east",
+   "text": "The east round chamber has a small lava pool in its floor, about 2 yalm deep; the way goes round it. The game map leaves it out. The outline is wall-t4ef87, the floor is cut out inside it, and it has no pit mark (F004). It needs the ochre lava fill, rm-f-canopy, up to its line, as on 63/4 (F005).",
    "applies_to": {
     "box": [
      1276,
@@ -116,8 +133,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chamber-pit-west",
-   "text": "The west round chamber has a small lava pit in its floor, about 2 yalm deep. The game map leaves it out. Marked as a pit; the way goes round it.",
+   "id": "lava-pool-west",
+   "text": "The west round chamber has a small lava pool in its floor, about 2 yalm deep; the way goes round it. The game map leaves it out. The outline is wall-tc3e3a, the floor is cut out inside it, and it has no pit mark (F004). It needs the ochre lava fill, rm-f-canopy, up to its line, as on 63/4 (F005).",
    "applies_to": {
     "box": [
      815,
@@ -256,6 +273,21 @@
    },
    "outputs": {
     "drawing.svg": "728bf02b97eeed45ab9db379afefeafdb79b8616"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   },
+   "outputs": {
+    "drawing.svg": "7d84a65f1baff25ea81bab0db28a2963ac96a360"
    }
   }
  ]
