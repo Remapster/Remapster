@@ -1,9 +1,10 @@
-# Review r1 of 205/15
+# Review r0 of 205/15, after the zone review
 
-F001 is fixed: the two openings beside the rock bridge are filled holes now, and the bridge stands out as the way across. The six cells of this review have no new fault. No finding is open.
+F002 is fixed: the two side caves are floor with solid walls, and the pit's walls are dashed under the rock bridge. F001 still holds: both openings are filled holes. The six cells of this review have no new fault. No finding is open.
 
 What I am unsure of:
 
-- **The two side caves.** They are drawn as covered ways that start at the edge of the holes, with the chamber's wall across their mouths. E-08 wants mouths open; I accept the line, as it is the wall above the mouth and people enter from the pit below. The game map leaves the caves out, so an editor may prefer the map without them.
-- **The way out of the pit.** I found none in the pictures, and did not search the walkable data for one. The map says nothing about it.
-- **The flat floor at -23.9.** The walkable data has it across the pit, and no picture shows it. Leaving it out is right as far as I can see.
+- **The likeness to map 16.** Its drawing is not in this folder, so I went by the text of F002. Whoever sees both maps should compare the holes, the line at the cave mouths and the dashes.
+- **The dashes at the ends of the bridge.** In the review before this one I agreed to their removal, as they can look like bars across the bridge. F-07 and F002 ask for them, so I accept them.
+- **The caves' level.** They have the same tone as the chamber, though they lie about 9 yalms lower. With the hole's line at their mouths, a player may take them for closed side rooms.
+- **The flat floor at -23.9** and **the way out of the pit**: as before, the pictures explain neither.

@@ -52,6 +52,26 @@
     "H-9": "unchanged and clean"
    },
    "summary": "The two openings beside the rock bridge are now filled holes, as on the game map, and the bridge reads as the way across. Both tunnels, both chambers and both passages are open and fit the data. Nothing is left to fix."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:36Z",
+   "reviewed": {
+    "decor.svg": "9c546140c54a142cf075d1a740f8573e0e4e346b",
+    "drawing.svg": "39063aea9539ff7a79e5d904cdf3f665c96789f0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "33baaef94292e2da8e9981b4bca799fdfe97acbc"
+   },
+   "coverage": {
+    "H-6": "unchanged and clean",
+    "H-7": "the west cave is floor with solid walls that meet the hole's corner; the dashes at the bridge's north end are the pit's wall under it, the bridge stays open",
+    "I-7": "the east cave is floor with solid walls that join the chamber's wall; the hole is filled up to its line",
+    "H-8": "west cave closed at its far end, walls join the chamber's corner; an island in reach, meant, as people enter it from the pit; dashes at the bridge's south end are the pit's wall under it",
+    "I-8": "south wall of the east cave meets the hole's corner; the cave is meant as an island in the same way",
+    "H-9": "unchanged and clean"
+   },
+   "summary": "The two side caves of the pit are now floor with solid walls, and the pit's walls run on dashed under the rock bridge. The holes stay filled, and both passages and the way over the bridge are open. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -147,6 +167,13 @@
       "wall-1",
       "wall-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-6 and floor-7 are natural floor on floor-L0 with solid natural walls, and wall-1 and wall-2 are dashed under the bridge, as the finding asks and F-07 has it. The line left at each cave mouth is right: it closes the hole of F001 and is the chamber's wall over the mouth. Map 16 is not in this folder, so the likeness to it is judged by the finding's text only."
     }
    ],
    "role": "cartographer",
@@ -165,7 +192,7 @@
    "category": "design",
    "title": "The side caves of the twin holes are drawn otherwise than on map 16",
    "text": "The caves west and east of the two holes are floor at about -24 yalms, reached by dropping in. Map 16 has the same place at (700,1280), and draws it with floor, solid walls beside the upper room, and dashes only under the rock bridge. Here the caves have thin brown dashes and no floor, so they read as a covered way or as nothing. Right, as on map 16 and F-07: their floor, on the lower level, with solid walls beside the room, and between the two holes the walls under the bridge in walls-hidden (Z-01, F-02). Also in: H-7, I-7.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
