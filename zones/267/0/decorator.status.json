@@ -25,7 +25,7 @@
  "handoff": [
   {
    "id": "crevasse-no-arrow",
-   "text": "The rim of the crevasse is a drop people are said to go down over. No red arrow is drawn: the stencil is 112 px long, the crevasse 12 to 25 px wide, so the head lies past it on the next field and hides the rims. The fall itself was not tested in the game.",
+   "text": "The rim of the crevasse gets no red arrow: nobody goes over it. Tried in the game on 2026-12-27: people cannot drop in from the field or climb out over the rim; they go in and out through the cave at (974, 1378), both ways.",
    "applies_to": {
     "box": [
      868,
@@ -43,8 +43,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ice-ledge-no-arrow",
-   "text": "The line across the east field gets no red arrow. In the height map the ice falls 1 to 3 yalms to the north along most of it, but there are gaps with no step over 0.45 yalm between neighbouring points, both ways, and the data joins the floor over it. The gaps are read from the height map, not tried in the game.",
+   "id": "ice-ledge-one-way",
+   "text": "The red one-way arrow over the ice wall in the east field (E-09) points north. Tried in the game on 2026-12-27: people get over the ice from south to north only; the low gaps in the height map let nobody through to the south. The arrow is at 90 % of its size and mirrored, so that its tail keeps clear of the crystals and the ice spires.",
    "applies_to": {
     "box": [
      1288,
