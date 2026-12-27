@@ -1,11 +1,10 @@
-# Review r0 of map 72/1, Alzadaal Undersea Ruins
+# Review r0 of map 72/1, Alzadaal Undersea Ruins, second loop
 
-The map is good: no finding is medium or worse. Two are low, one for the decorator and one for compose, which goes to the editors.
+All five open findings (F001 to F005) are fixed. One new low finding goes to compose, so to the editors: the red arrow's light border pales the walls beside it.
 
 ## What I am unsure of
 
-- **South terrace.** It lies 4.5 yalms below the hall and no stairs lead down. The data counts it as reached. I could not tell whether people can step over the edge, so I ask for no red arrow (E-09). Somebody who knows the place in the game could say.
-- **Tone of the terrace.** It has the same tone as the hall, because mapgen's tone steps are 15 yalms here. The ledge and its shadow show the drop well enough, so I raise nothing.
-- **North stair hall.** The game map ends at the door at (1024,960). The data has walkable floor behind it, up to a closed door, so it is right to draw it. I could not check whether players can open the first door.
-- **Basins.** The three platforms look like shallow water in the texture. The game map shows no water, so they rightly have no water colour (S-01).
-- **Title.** Whether Zhayolm Remnants replaces Map #1 or joins it is for the editors.
+- **The drop.** The arrow says people can step down from the hall to the terrace. The data counts the terrace as reached and has no stairs, and by F004 other maps of the zone have the arrow at the same drop. I could not check it in the game.
+- **The arrow's size.** At its fixed size it is large for this small ruin, and its head fills much of the terrace's east side. It reads clearly, so I raise nothing.
+- **The terrace pillars.** At 3 px the outline leaves only a small light spot inside, and they look heavier than the four pillars in the hall. F005 asked for this style, to match the other maps.
+- **North stair hall.** The data has walkable floor behind the door at (1024,960), the game map does not. I could not check whether that door opens for players.
