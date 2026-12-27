@@ -130,6 +130,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "question",
+     "text": "All six are drawn as pits, wall-2 to wall-7, but your condition is not clearly met. The long sides are too steep to climb: at 1012,564 the ground falls 3 to 4 yalms within 1 to 2 px. At one narrow end of each cleft the height map has a way up from the bottom that is 33 to 39 degrees at its steepest, under the 50 degrees the walkable floor was measured with (frame.json). So people can probably walk out there; the slot is only 2 to 4 px wide, and the data does not prove it. I kept the pits because F004 asks for them as on 198/15, which has the same clefts. If you hold that a cleft people can walk out of is no pit, both maps should change together: here, take out wall-2 to wall-7 and close the floor, or keep only a ledge along the steep sides.",
+     "changed": [
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "floor-1",
+      "floor-2",
+      "floor-3"
+     ]
     }
    ]
   },
@@ -148,6 +166,24 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "Six of the eight are drawn as pits, wall-2 to wall-7: closed natural lines with data-pit, in the shape of the opening, cut out of the floor. The two in the tunnels, at 729,931 and 1305,995, are not drawn. I tried them at the size of their openings in a preview: the outline touches or merges with the walls on both sides and each tunnel reads as closed, which this finding asks to avoid. The openings end at the south wall, and the rim on the north is only 2 to 3 px wide, less than the two lines need. A smaller pit would show a way round that the data does not prove. F002 puts this choice to the editors; I will draw what they decide. On the six: see F003, people can probably walk out at one end of each.",
+     "changed": [
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "floor-1",
+      "floor-2",
+      "floor-3"
      ]
     }
    ],
@@ -185,6 +221,29 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All walls of the map, not only those in F-7, are drawn again from the measured floor edge without the rounding of r0. No bend of 1.9 px (1.2 yalms) or more is smoothed away, except where the edge follows no rock wall: at the two tunnel clefts, a bone at 785,1015, and slivers near 1142,1236, 1322,1135 and 786,1061. The den keeps its shape. I cannot see map 198/15 here, so the comparison with it is yours.",
+     "changed": [
+      "wall-ta001b",
+      "wall-t8c48c",
+      "wall-tdadaf",
+      "wall-t70a1e",
+      "wall-t6f365",
+      "wall-t6f365.1",
+      "wall-t1b0a9",
+      "wall-te75e5",
+      "wall-t696de",
+      "wall-t59d54",
+      "wall-1",
+      "floor-1",
+      "floor-2",
+      "floor-3"
      ]
     }
    ],
