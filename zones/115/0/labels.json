@@ -160,20 +160,15 @@
    "anchor": {
     "map": [
      752,
-     1432
+     1360
     ]
-   },
-   "arrow": {
-    "angle": 90,
-    "gap": 2,
-    "length": 40
    },
    "id": "exit.zone_line:z37c",
    "label": {
     "align": "center",
     "offset": [
-     -162,
-     104
+     -190,
+     164
     ],
     "text": "Outer Horutoto Ruins",
     "valign": "middle",
@@ -182,9 +177,24 @@
    "link": {
     "zone": 194
    },
-   "note": "exits.json: the exit label compose generates (rid:z37c>z5e9); no land by the tower has room for the name, so it stands on the bay south of the stairs",
+   "note": "exits.json: the exit label compose generates (rid:z37c>z5e9); no land by the tower has room for the name, so it stands on the bay, with a leader to the round floor",
    "style": "label.exit",
-   "type": "exit"
+   "type": "exit",
+   "leader": {
+    "points": [
+     [
+      -17,
+      17
+     ],
+     [
+      -17,
+      164
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   }
   },
   {
    "anchor": {

@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c885cbb409a974a397b9707d90b31c5855d0618b",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "exit-names-moved",
-   "text": "Three names could not stand by the way their stairs lead. Outer Horutoto Ruins (northwest) stands north of the tower with its arrow pointing up, though the stairs lead west: the coast is too close there. Outer Horutoto Ruins (southwest) stands on the bay, as no land near it has room. Inner Horutoto Ruins stands east of the cliff with a leader in place of an arrow.",
+   "text": "Three names could not stand by the way their stairs lead. Outer Horutoto Ruins (northwest) stands north of the tower with its arrow pointing up, though the stairs lead west: the coast is too close there. Outer Horutoto Ruins (southwest) stands on the bay, as no land near it has room, and Inner Horutoto Ruins stands east of the cliff; both have a leader to the round floor in place of an arrow.",
    "applies_to": {
     "box": [
      450,
@@ -149,6 +167,23 @@
    "outputs": {
     "decor.svg": "f8af6908bc6e0d7fb35adb668201cb86f8f8b7d6",
     "labels.json": "b51c09db2295a1aec24fa04176dd1555a6cf43c1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c885cbb409a974a397b9707d90b31c5855d0618b",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   },
+   "outputs": {
+    "decor.svg": "4be03daa80fb208660958db6c368c4282bdcf8a4",
+    "labels.json": "d54c978b4a60e2989be36d57729204229a988444"
    }
   }
  ]

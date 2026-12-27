@@ -131,6 +131,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved 6 px west, the mountain's left slope ran over the plateau's upper left edge at about (938, 1280), so no place fits it whole. mountain.south is replaced by four hill stencils at the peaks of the game map, as on the north plateau. All their strokes end inside wall-20.",
+     "changed": [
+      "mountain.south",
+      "hill.p8",
+      "hill.p9",
+      "hill.p10",
+      "hill.p11"
+     ]
     }
    ]
   },
@@ -161,6 +175,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow is gone. A leader with its dot on the round floor at (752, 1360) runs to the name, which stays on the bay. It crosses only the tower's ring and the shore, and passes 10 px west of the rock wall-21.",
+     "changed": [
+      "exit.zone_line:z37c"
+     ]
     }
    ]
   }
