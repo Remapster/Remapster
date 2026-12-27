@@ -36,18 +36,35 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "rocks-are-land",
-   "text": "Seven boulders are drawn as closed outlines with paper inside, not floor: they are land, not water and not holes. The data counts their tops as walkable, but from the side they are steep and the game map draws most of them as shapes. The one at the south joins the big rock in the middle of the south part.",
+   "text": "Boulders and high rocks are drawn as closed outlines with paper inside, not floor: they are land, not water and not holes. The data counts their tops as walkable, but from the side they are steep and the game map draws most of them as shapes. The one at the south joins the big rock in the middle of the south part. The same goes for the rock in the west cave at (677, 940) and the one on the islet.",
    "applies_to": {
     "box": [
-     808,
-     1022,
+     670,
+     933,
      1236,
-     1150
+     1166
     ]
    },
    "for": [
@@ -116,27 +133,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shore-south",
-   "text": "The small beach at the south-west edge is floor of this map's data that is reached only from map 55/2. The coast line joins it to the shore north of it, as on the game map. Past y 1152 the east edge of its floor follows the coast by (820, 1160) and (825, 1174), so the wall there and a coast line of the decorator are one and the same line.",
-   "applies_to": {
-    "box": [
-     755,
-     1108,
-     830,
-     1186
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "wreck",
-   "text": "The wreck is floor, open at the plank in the north and at the stern, where it leads to map 55/2. The inner lines are the sides of the raised stern deck. Stairs seen: two flights up to the bow deck near (996, 1352) and (1008, 1360), one up to the stern deck near (977, 1374). The cabin under the stern deck is left out: it lies behind a closed door, under floor that people walk on.",
+   "text": "The wreck is floor, open at the plank in the north and at the stern, where it leads to map 55/2. The one inner line is the front edge of the raised stern deck, open at the stairs beside it. Its sides are left without a line, as on the other maps with this ship. Stairs seen: two flights up to the bow deck near (996, 1352) and (1008, 1360), one up to the stern deck near (977, 1374). The cabin under the stern deck is left out: it lies behind a closed door, under floor that people walk on.",
    "applies_to": {
     "box": [
      935,
@@ -210,17 +208,18 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cave-rock",
-   "text": "A small rock in the west cave, about 8 px wide, rises some 5 yalms from the floor and is not drawn. No finding asks for it. It could be outlined like the rock on the islet.",
+   "id": "rock-south",
+   "text": "The closed outline at the south-west edge is a boulder between this map and 55/2, land and not floor: no way leads past it. The walkable floor of the data on its slope is left out on purpose. The coast goes on from it by (820, 1160) and (825, 1174) as wall-47, on the same points as before; a coast line of the decorator there should lie on it or go.",
    "applies_to": {
     "box": [
-     673,
-     935,
-     682,
-     944
+     772,
+     1131,
+     830,
+     1186
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -257,6 +256,21 @@
    },
    "outputs": {
     "drawing.svg": "bf2a48363f9fa3677228fc68ee9671d6db1d654e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   },
+   "outputs": {
+    "drawing.svg": "ad63712578d9d8409329e20e068264aa845f8931"
    }
   }
  ]
