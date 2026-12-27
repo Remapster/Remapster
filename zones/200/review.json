@@ -20,6 +20,20 @@
     "200/1": 2,
     "200/14": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:32Z",
+   "reviewed": {
+    "200/1": "5649fe4464e556def29665e9efd1e5be0e5ce21a",
+    "200/14": "8e6df8454bcf783bdcd2e1a1e0c8a3b229d24c64",
+    "200/16": "9e585e418b39bb852ddafa54e81bbb35e119c329",
+    "200/2": "1c5b37fc41fd39148176a48d62fb35c3c61c245e",
+    "200/3": "caccb7ccda8ddce5d0b829e9d67d8212b3777b71"
+   },
+   "summary": "All three findings are fixed on the maps. The five maps fit together, the changed spots on 200/1 and 200/14 match 200/2 and 200/3, and nothing new was found.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -39,7 +53,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The broken stairs have no red arrow, the same stairs on 200/2 have one",
@@ -51,6 +65,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The red arrow crosses ledge-1 at (1056, 941) and points south, with its tail on the junction and its head on the lower floor. It is 56 by 20 px, those on 200/2 are 47 by 16.8 px. That hardly shows from map to map, and the way down reads the same on both."
     }
    ]
   },
@@ -71,7 +92,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way past the exit is drawn otherwise than on 200/2",
@@ -83,6 +104,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The bend north of y 830 is now the way past the exit. It ends at y 768 and fades out with dashed sides, as on 200/2, and the exit's arrow starts at its end."
     }
    ]
   },
@@ -102,7 +130,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The piece of 200/3's corridor is too wide and looks like a cave",
@@ -114,6 +142,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The piece west of x 1280 is now laid floor between straight walls, from y 1050 to 1062 as on 200/3. Its sides lean in by 1 px towards the arch, which hardly shows."
     }
    ]
   }
