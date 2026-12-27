@@ -23,6 +23,29 @@
     "whole": "Ways, walls, stairs, the passage to 175/3 and its red arrow match the original, the texture and the game map; no difference outside the spots. The one exit name is the nearest to its arrow. Lint, reach and doors flag only what the original has too. The 30 short drops finish lists are at most 1.8 yalm high and 3.4 yalm long, at door frames, chamber corners and the altars, so they need no ledge."
    },
    "summary": "The map is the approved original with the exit's name changed, and nearly everything in it holds for this zone too. One place does not: the middle chamber still shows an open hole where this zone has a closed coffin."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:44Z",
+   "reviewed": {
+    "decor.svg": "49d8962f0aeb57c951690e384772a40ada79c51c",
+    "drawing.svg": "7f3a535f8640874116b03bab0dd7d5232c35e6a1",
+    "labels.json": "c8f2b69e5ddc3865259feadcd4bb10fd7bb7b710",
+    "map.svg": "d19a39576f7f7d8f21f978c4349d519102f784e9"
+   },
+   "coverage": {
+    "F-7": "Unchanged; crossing chamber and corridors are clean. The kerbs round its lamps are a few px, on the original without a line too.",
+    "G-7": "Unchanged; the north side chamber, its stairs and the way down to the middle chamber are open and clean.",
+    "F-8": "Unchanged; three open pits, ledges and stairs as on the original.",
+    "G-8": "The coffin replaces the hole: closed outline, floor free all round, all four ways open. finish flags _mv7 with no line and a 2.8 yalm drop here: the first is the lid of the coffin, the second its side, so both are fine.",
+    "H-7": "Unchanged; crossing chamber and corridors are clean, all four doorways open.",
+    "H-8": "Unchanged; the way from the middle chamber opens to the corridor, the east side chamber and its stairs are clean.",
+    "F-9": "Unchanged; crossing chamber and corridors are clean, all four doorways open.",
+    "G-9": "Unchanged; three open pits, the ledge walk, the south side chamber and the stairs are as on the original.",
+    "H-9": "Unchanged; crossing chamber, corridors and the ledge walk of the south hall are clean."
+   },
+   "summary": "The hole in the middle chamber is gone: plain floor runs on there, with the closed coffin on it as a small landmark. Nothing else changed since the last review, and the map matches the approved original everywhere else."
   }
  ],
  "findings": [
@@ -42,7 +65,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-110 shows an open hole where a closed coffin stands",
@@ -65,6 +88,13 @@
       "wall-110",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-110 and its gap in floor-1 are gone, and the floor runs on. The coffin stands there at its true place and size, closed, and leaves floor free on all sides."
     }
    ]
   }
