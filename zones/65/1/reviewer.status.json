@@ -1,0 +1,104 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d02fa58c7f8c0a2cd872c3f60753362e5e7c08c5",
+      "drawing.svg": "82e3ea98a4eb0c6395156ed1f0c52fbc6ad26536",
+      "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad",
+      "map.svg": "0c5c02cd9a7f489f82c12ab787d3b9babd953ebc"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-6/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two tunnels of the north chamber are closed where the data is cut"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-7/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No ledge at the west end of the south terrace strip"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-7/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Break in the ledge round the inner corner"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-8/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Cliffs of 9 yalm above the creek have no ledge"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "K-8/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Creek edge pokes out through the wall"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "E-8/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No ledge at the west end of the north terrace"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "H-8/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "One-way arrow starts on the low court floor"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 5 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
