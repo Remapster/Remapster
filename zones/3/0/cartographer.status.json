@@ -1,0 +1,215 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d69b2e0de92333d527410d964ac29a0a79d2916b",
+    "features.geojson": "be4cf73a73fb1964422f8f50609a7b9ab423b723",
+    "frame.json": "65ff8ebfbc63761668566e2c19c3787ff81bc486",
+    "trim.json": "03bc06ed1fb73491e3f955a263fe67e5f1a9b359",
+    "walkable.geojson": "f671eebac6da8268ab7b48ee53a981fe8e21b4e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exit in the data, so svgq reach calls the whole deck an island. The two gangways (y 896 to 1050 px) end at x 492 and x 1556 px, where the data's floor ends. Their outer ends are open on purpose (E-01, F-04).",
+   "applies_to": {
+    "box": [
+     488,
+     488,
+     1560,
+     1558
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shut-cabin",
+   "meant": true,
+   "text": "The cabin has a door in its west and its east wall, both at about y 723 px, but no path leads in. Its outline is closed on purpose, without door gaps, and pale as a part nobody reaches (F-03).",
+   "applies_to": {
+    "box": [
+     929,
+     568,
+     1119,
+     864
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bow-corner",
+   "meant": true,
+   "text": "The bit of deck between the cabin and the bow is closed off by a low brace on each side (x 931 and x 1117 px). Nobody reaches it, so the braces are pale.",
+   "applies_to": {
+    "box": [
+     929,
+     489,
+     1119,
+     572
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "prow-and-stern",
+   "text": "The ends of the hull past the rail, at the bow (y 415 to 523 px) and at the stern (y 1554 to 1586 px), are planks nobody reaches: floor with pale lines. The dark line between them and the deck is the rail.",
+   "applies_to": {
+    "box": [
+     913,
+     413,
+     1135,
+     1588
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-rail-line",
+   "text": "The rail round the deck is about 0.8 yalm wide and has two traced lines. The drawing has one, on its outer edge, so people stop about 20 px inside it.",
+   "applies_to": {
+    "box": [
+     694,
+     488,
+     1354,
+     1558
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beams-and-baskets",
+   "text": "Left out of the drawing, as nobody walks on them: the four side beams (y 768 to 809 and 1290 to 1331 px, out to x 492 and 1556 px) with two baskets each, and the long beams at the bow (x 1005 to 1043, y 256 to 570 px) and at the stern (same x, y 1465 to 1792 px). They would help the ship read as a ship if you draw them as decoration or landmark.",
+   "applies_to": {
+    "box": [
+     488,
+     252,
+     1560,
+     1796
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mast",
+   "text": "The mast stands on the deck just south of the cabin, about 34 px across. It has no wall (W-08); the floor goes on under it. It is what people find their way by here, so a landmark would help.",
+   "applies_to": {
+    "box": [
+     1006,
+     878,
+     1042,
+     914
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-side-decks",
+   "text": "The deck's two long sides lie about 0.6 yalm under its middle, and people walk up and down there: no ledge (W-05), and no stairs seen.",
+   "applies_to": {
+    "box": [
+     716,
+     850,
+     1332,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "placeholder-door",
+   "text": "Door _030 of the brief lies under the open deck, with no wall near it. No opening was drawn for it; svgq doors names it for that reason.",
+   "applies_to": {
+    "box": [
+     1008,
+     1008,
+     1040,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d69b2e0de92333d527410d964ac29a0a79d2916b",
+    "features.geojson": "be4cf73a73fb1964422f8f50609a7b9ab423b723",
+    "frame.json": "65ff8ebfbc63761668566e2c19c3787ff81bc486",
+    "trim.json": "03bc06ed1fb73491e3f955a263fe67e5f1a9b359",
+    "walkable.geojson": "f671eebac6da8268ab7b48ee53a981fe8e21b4e4"
+   },
+   "outputs": {
+    "drawing.svg": "100ac0c12f485708d33680ab9e4e55911df38935"
+   }
+  }
+ ]
+}
