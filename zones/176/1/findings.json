@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/1",
- "next_id": 3,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -205,6 +205,108 @@
      "text": "the map still shows a fifth line between stairs.central-3 and stairs.central-4; it is for compose, so for the editors, and no role can fix it"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "M-10",
+   "box": [
+    1636,
+    1280,
+    1694,
+    1352
+   ],
+   "ids": [
+    "ledge-t1027a"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drop beside the passages to map 2 has no red arrow",
+   "text": "At ledge-t1027a the floor that comes in from map 2 (-10) ends about 10 yalms above the ring to the south-west (-20), by the heightmap and in 3D. It is the same kind of drop that has a red arrow on maps 3, 4 and 5 (E-09). Without it a player from the ring thinks this is the way to map 2, but that is reached from below only through the door at (1856, 1824). Put one rm-one-way across the line near (1661, 1315), tail on the north-east side, head on the floor of the ring, clear of the ring's inner wall.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "N-14",
+   "box": [
+    1698,
+    1720,
+    1768,
+    1802
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "Bare mounds that map 4 draws are missing here",
+   "text": "The south-east chamber has three low mossy mounds, near (1757, 1731), (1708, 1761) and (1722, 1790), and the east ring two more near (1529, 1448) and (1556, 1446), in the texture. The matching cavern of 176/4 has the same three and draws them: mound-13 to mound-15, circles of radius 6, rm-f-paper with rm-s-decoration. Draw these five the same way, so that both caverns show the same detail. Also in: M-14, L-11.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "C-6",
+   "box": [
+    388,
+    684,
+    438,
+    780
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The edge of the plank deck has no line; map 3 has one on the same deck",
+   "text": "The plank deck lies about 1.1 yalms above the rock beside it by the heightmap. On 176/3 the same kind of deck, about 1.4 yalms high, has a built line along its edge (ledge-16). Here only the colour changes, so the edge does not read as a drop (W-05). Draw one rm-s-wall_built along the deck's edge, from the wall at (433, 691) by (409, 691) and (409, 750) to (391, 750), and on to where the stairs begin at about (391, 768). Leave the stairs open.",
+   "status": "open"
   }
  ]
 }
