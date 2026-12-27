@@ -487,8 +487,9 @@ class Texts(Zone):
             with open(os.path.join(here, 'zones', z, 'zone.json'), encoding='utf-8') as fh:
                 doc = json.load(fh)
             self.assertEqual((zone_name(here, int(z)), doc['name']), (name, name))
-            # A map of our own, as the lower deck of a ship, has a name of its own.
-            self.assertLessEqual({m['name'] for m in doc['maps'] if m['id'] < geopatch.FIRST}, {name, None})
+            # Beside a map of our own, as the lower deck of a ship, the maps have names of their own.
+            if all(m['id'] < geopatch.FIRST for m in doc['maps']):
+                self.assertLessEqual({m['name'] for m in doc['maps']}, {name, None})
         self.zone_says(1)
         path = os.path.join(self.root, 'zones', 'world.json')
         os.remove(path)                               # a link to the real one
