@@ -351,6 +351,33 @@ impl Drop for Kept<'_> {
     }
 }
 
+/// Pictures that once took all of the memory, or minutes.
+fn known() {
+    let folder = std::env::temp_dir().join(format!("remapster2-known-{}", std::process::id()));
+    let svg = |body: &str| format!("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'>{body}</svg>");
+    let groups = |n: usize| ["<g>", "</g>"].map(|tag| tag.repeat(n)).concat();
+    for (what, picture) in [
+        // With 3000 of them it was 3 GB.
+        ("a group that shows itself", svg(&format!("<g id='a'>{}<use href='#a'/></g>", "<g/>".repeat(300)))),
+        ("a rule with many ways", svg(&format!("<style>x g g g{{fill:red}}</style>{}", groups(880)))),
+    ] {
+        let _ = fs::remove_dir_all(&folder);
+        fs::create_dir_all(folder.join("themes")).unwrap();
+        let mut files = good();
+        files.iter_mut().find(|(name, _)| name == "moon/icons/gear.svg").unwrap().1 = picture.into_bytes();
+        fs::write(folder.join("themes/a.zip"), zip::write(&files)).unwrap();
+        let before = NOW.load(Relaxed);
+        MOST.store(before, Relaxed);
+        let mut run = Run::new(&folder);
+        run.go();
+        run.draw();
+        let most = MOST.load(Relaxed) - before;
+        assert!(most < MEMORY, "{what}: {} MB", most >> 20);
+        assert!(run.slowest < Duration::from_secs(5), "{what}: one step took {:?}", run.slowest);
+    }
+    let _ = fs::remove_dir_all(&folder);
+}
+
 /// One after the other, as the memory is counted for the whole program.
 #[test]
 fn no_package_does_harm() {
@@ -366,6 +393,7 @@ fn no_package_does_harm() {
         }
     }));
     let run = || {
+        known();
         // The zip itself. Its checksums stop nearly all of these, so contents are changed below before they are zipped.
         let whole = zip::write(&good());
         fuzz("zip", |chance, _| {
