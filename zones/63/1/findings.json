@@ -1,0 +1,112 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:20Z",
+   "reviewed": {
+    "decor.svg": "c09771fa9739d279520d9b0b640397e7ea7c007e",
+    "drawing.svg": "4d5907e9c7fcde6db282f97cf818a24aff16e5f4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "34604885e9c060bcae9a64275fc4106c965e28e5"
+   },
+   "coverage": {
+    "F-6": "west end of the north gorge: pit closed and filled to its line, narrow ledge joins it at d4; clean",
+    "G-6": "ring tunnel, bridge at x 864 and both ledges open to each other; clean",
+    "G-7": "tunnel south from the gorge and the wide bend, walls on the rock's edge; clean",
+    "H-6": "broad north hall of the ring tunnel and the second bridge at x 1056, pits closed, tunnel mouths open; clean",
+    "H-7": "narrow tunnel from the second bridge down to the great hall, open all the way; clean",
+    "I-6": "east end of the north gorge, pit closed and filled, ledges taper into its line; clean",
+    "J-6": "only the tip of the gorge line at the west edge; clean",
+    "I-7": "dead-end tunnel with its small end chamber, closed as on the game map; clean",
+    "J-7": "round chamber begins, tunnel below it open; clean",
+    "K-7": "round chamber and the tunnel east of it; walls on the rock edge; clean",
+    "J-8": "east end of the great hall round the rock pillar, walls join; clean",
+    "K-8": "passage to map 3 open, sides dashed and fading; the climb changes tone in one step near 1429,985",
+    "F-8": "small round chamber with its lava pool edge; door _1r1 is flagged as wall through, but only the side walls lie at its ends and the 27 px way is open; clean",
+    "G-8": "both west tunnels run into the great hall; door _1r2 flagged likewise, only its side walls, the way is open; clean",
+    "F-9": "west end of the south gorge, pit closed and filled to its line; clean",
+    "G-9": "tunnel, bridge at x 864, ledges and the start of the ramp join and are open",
+    "I-8": "dead-end tunnel mouth, round pool and pillar; the two small pools have the thin edge only, as the ground there is level; clean",
+    "I-9": "east end of the south gorge, pit closed; clean",
+    "H-9": "round pool clean; ramp, its top landing and the ledge east of it are open to the tunnel south; pits end at the ramp; clean",
+    "H-10": "tunnel from the gorge, fork and wide bend, walls join, tone even; clean",
+    "I-10": "passage to map 3 open, sides dashed and fading; clean",
+    "H-8": "the ledges of the three big pools cross the necks to their rocks, and the rocks are paper though they are floor; small pools and hall walls are clean",
+    "G-10": "tunnel to the passage to map 2, open, sides dashed and fading; clean",
+    "G-11": "passage to map 2 at the west of the south chamber, open and fading; clean",
+    "H-11": "south chamber with its lava pool, thin edge only as the ground over it is level; walls clean"
+   },
+   "summary": "The map matches the data and the game map: all tunnels, both gorges with their bridges and the ramp, and the four passages are there and open. One fault to mend: the ledges of the three big lava pools in the great hall run across the necks by which people walk onto the rocks in them."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/c2",
+   "box": [
+    981,
+    981,
+    1070,
+    1084
+   ],
+   "ids": [
+    "ledge-431",
+    "ledge-432",
+    "ledge-433"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ledges of the three big pools cross the necks to their rocks",
+   "text": "Each of these ledges is a closed ring, but the rock inside joins the hall floor by a neck with no drop. The heights run on without a step over 1 yalm: 1059,980 to 1059,1002 (12.5 to 8.8 yalm), 1066,1058 to 1046,1059 (10.9 to 8.8) and 984,1052 to 1000,1054 (10.4 to 8.8). The walkable floor covers the rocks too, so handoffs pool-1, pool-2 and pool-3 (a drop on all sides) do not hold. The line therefore closes a way people walk (W-04, W-05). Right: no line across the neck, at about x 1056 to 1062 near y 989 for ledge-431, y 1056 to 1062 near x 1059 for ledge-432, and y 1050 to 1056 near x 990 for ledge-433. The ledge runs from the shore round the end of the lava and back along the edge of the rock, where the drop is 1.5 to 3 yalm, so that it encloses only the C-shaped lava and the rock is hall floor. The round pools ledge-t39db3 and ledge-t4f631 have a drop all round and stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-8/c2",
+   "box": [
+    986,
+    985,
+    1065,
+    1075
+   ],
+   "ids": [
+    "rock.pool-ne",
+    "rock.pool-se",
+    "rock.pool-w"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rocks in the three big pools are paper, though people walk on them",
+   "text": "The three rocks have the paper colour and a thin outline, so they read as things to walk round. In the data they are walkable floor that joins the hall (see the finding on ledge-431, ledge-432 and ledge-433). Once the cartographer's ledge runs along the edge of the rock, take out these three shapes, so that the hall floor shows and the edge has one line. rock.pool-s and rock.pool-e stand free in their pools and stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
