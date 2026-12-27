@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "63/4",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -70,6 +70,81 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F020",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    878,
+    1026,
+    980,
+    1100
+   ],
+   "ids": [
+    "lava-west",
+    "lava-east"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "Two rock pillars in the lava hall are not drawn",
+   "text": "The texture has a rock pillar in each half of the lava, near (897, 1080) and (966, 1038). In the same kind of hall on 63/2 the four rocks are drawn (wall-15 to wall-18 there), so the two halls look drawn by different hands. Leave the two rocks free in lava-west and lava-east, each with an outline.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F022",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-6",
+   "box": [
+    798,
+    792,
+    1270,
+    1384
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4",
+    "floor-6",
+    "floor-7",
+    "floor-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Passage sides are dashed here and solid on the other map",
+   "text": "The strips floor-3, floor-4, floor-6, floor-7, floor-8 have dashed sides, while the other side of the same doors on 63/3, 63/5 and 63/9 has solid ones. Every passage in the zone is the same tunnel through rock, and most are solid. Set data-covered=\"no\" on them, as compose now decides by itself; floor-2 and floor-5 are already solid.",
+   "status": "open"
   }
  ]
 }
