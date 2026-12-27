@@ -1,6 +1,11 @@
-# Decorator report, 18/0 Promyvion - Dem, r0
+# Decorator report, 18/0 Promyvion - Dem, r1
 
-There were no remarks and no findings to answer.
+There were no remarks. The three findings of this round are answered:
+- F004: the four mill towers are drawn as small round landmarks with paper inside.
+- F005: the three rings behind the doors have a symbol like the round platforms, with a smaller ring.
+- F006: the exit arrow is slanted and no longer lies on the grid line.
+
+The floorplan changed too (door walls, broken walls). Nothing of the decor touches those changes.
 
 ## Drawn
 - **Spire of Dem**, the one landmark of the game map: outline, inner rings and buttress lines, filled with paper.
@@ -11,7 +16,7 @@ There were no remarks and no findings to answer.
 - Water: the brief lists none and there is no water picture.
 - Stairs: I saw no flight on the walkable floor. The low rise at the Spire's door has none drawn.
 - Names: the game map prints none, so the exit is the only label.
-- Single posts, rubble, mounds and the small ornaments in the three round places behind the doors, at (1088, 800), (1344, 544) and (512, 1248): too small, and not on the game map.
+- Single posts, rubble, mounds, crates and the fallen sails of the mills: too small, and not on the game map.
 
 ## Unsure
 - Whether the editors want the platform symbols, as Remapster's markers stand on the same spots.

@@ -259,6 +259,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the four mill towers is now a circle of 6 px radius with the paper colour inside, centred on its gap in the walkable floor: (1505,923), (1474,910), (1390,990) and (678,1214). The gaps are 13 px wide from tip to tip with four blunt corners, about 100 square px; the circle has 113. I looked through all gaps in the walkable floor: no other has this size and shape.",
+     "changed": [
+      "mill-1",
+      "mill-2",
+      "mill-3",
+      "mill-4"
+     ]
     }
    ]
   },
@@ -286,6 +299,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three rings now have a symbol of the same kind, a ring with four posts. The ring is smaller than on round-platform-* (4 px radius, not 6) and the posts stand farther out from it, as in the height map. Unlike the round platforms, the ring itself stands up and has a gap of about 82 square px in the walkable floor.",
+     "changed": [
+      "round-place-north-east",
+      "round-place-north-west",
+      "round-place-west"
+     ]
     }
    ]
   },
@@ -316,6 +341,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow is now slanted by 10 degrees and crosses the grid line at x 1088 instead of lying on it. It stays inside the neck, clear of both walls, and ends before the grid line at y 1088 and the Spire. For this its anchor moved from (1088,992) to (1079,999). The name stands where it stood.",
+     "changed": [
+      "exit.zone_line:z0i0"
+     ]
     }
    ]
   },
