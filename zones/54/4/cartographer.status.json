@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dac61677df9cb90c7da512568fac44485419fd72",
+    "features.geojson": "3f4ebc9171afd31604f51a09030bfa580532c2f6",
+    "frame.json": "196b4c615a8b5ad4237d63d68c3266b5ef97ae5a",
+    "trim.json": "68af7dea9955ee463305ea588589696f292f2408",
+    "walkable.geojson": "d96b85f67784c9db468d34fd0c68afd6bf95b17f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decks",
+   "text": "The four light platforms are wooden decks people walk on, about 4 yalm above the cave floor. Each has a ramp in one corner, left open at its head and foot: north and middle chamber going up east, south chamber going up away from the middle. A ramp has no steps, so no stairs are needed.",
+   "applies_to": {
+    "box": [
+     1110,
+     982,
+     1148,
+     1147
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "Room 583: three small cells under the middle deck and three under the south deck. The front wall with its door openings is in interiors; the walls between and behind them are in walls-hidden, faint, because the deck lies over them. A full room outline came out as solid walls standing on the deck. The openings are drawn 3 to 4 px beside doors of 2.9 px, as whole px and line width allow no less.",
+   "applies_to": {
+    "box": [
+     1118,
+     1054,
+     1140,
+     1138
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-stores",
+   "text": "The stores under the north chamber's deck and the south chamber's north deck are boarded up and have no door: nothing is drawn for them on purpose.",
+   "applies_to": {
+    "box": [
+     1110,
+     982,
+     1148,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-chamber",
+   "text": "The game map leaves out this chamber and the short way to it. It is real walked floor, so it is drawn.",
+   "applies_to": {
+    "box": [
+     1092,
+     1016,
+     1148,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Three gates of 5 yalm in ways about 8 yalm wide: the short straight walls on both sides are meant.",
+   "applies_to": {
+    "box": [
+     964,
+     982,
+     1090,
+     1130
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages",
+   "text": "Four ways lead on to map 54/1 and are open here, although the game map closes them. The way beyond is a plain straight strip, not the true shape of map 54/1. The south one is longer so that marker map_l stands on it.",
+   "applies_to": {
+    "box": [
+     924,
+     919,
+     1065,
+     1197
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The five closed outlines in the two west chambers are rock pillars, not holes or pits.",
+   "applies_to": {
+    "box": [
+     978,
+     976,
+     1072,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dac61677df9cb90c7da512568fac44485419fd72",
+    "features.geojson": "3f4ebc9171afd31604f51a09030bfa580532c2f6",
+    "frame.json": "196b4c615a8b5ad4237d63d68c3266b5ef97ae5a",
+    "trim.json": "68af7dea9955ee463305ea588589696f292f2408",
+    "walkable.geojson": "d96b85f67784c9db468d34fd0c68afd6bf95b17f"
+   },
+   "outputs": {
+    "drawing.svg": "028b3092d12bcba45b25a966ec0dcca2c763129e"
+   }
+  }
+ ]
+}
