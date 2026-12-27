@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/3",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -112,6 +112,44 @@
      "text": "North: ledge-73 starts at the end of ledge-71 at 966,904. South: ledge-78 runs on to the end of ledge-77 at 1009,1210. Both fronts are closed, and the flight beside each is still open."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7/d3",
+   "box": [
+    930,
+    902,
+    975,
+    939
+   ],
+   "ids": [
+    "ledge-71",
+    "ledge-72",
+    "ledge-76",
+    "ledge-77"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Both wrecks have extra lines along the stern deck",
+   "text": "The wreck is the same ship as on 55/4, 55/5, 55/7 and 55/9, which draw its hull, the stairs and one line across at the stern deck. Here ledge-71 and ledge-72, and on the south wreck (at 988,1212) ledge-76 and ledge-77, also run along the sides, like a cabin. One drawing for one landmark: leave the line across, open at the stairs, and take out the lines named here that run along the sides.",
+   "status": "open"
   }
  ]
 }
