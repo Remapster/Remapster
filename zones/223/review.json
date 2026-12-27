@@ -1,0 +1,58 @@
+{
+ "format": "remapster-findings/2",
+ "map": "223",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T22:58Z",
+   "reviewed": {
+    "223/0": "5a5f092f810b392da155d3a87b8e3cf33f82047c",
+    "223/101": "ff6d6eddf1cfbe2d91c1f792ed242a61c9f8653f"
+   },
+   "summary": "The two decks fit together: the stairs lie at the same place on both maps, open at the north end on the Main Deck and at the south end on the Lower Deck, and walls, stairs and level of detail look like one hand. One fault: on the Lower Deck the top of the stairs to the Main Deck runs into the landing below it, as if people could walk from one to the other.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "223/101",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    965,
+    797,
+    1083,
+    900
+   ],
+   "ids": [
+    "floor-5",
+    "wall-9",
+    "wall-10",
+    "wall-t15504"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stairs to the Main Deck look open to the landing under them",
+   "text": "At y 869 the top of the deck stairs (floor-5, height 3.07) meets the landing (floor-3, height -2.06) with no line between them, both in the same tone. The map reads as one straight way from the bridge stairs over the landing onto the deck stairs. In the game the landing is about 5 yalms below the top step and ends at a wall at y 891 (wall-t15504); in 3D from 1024,790 looking south there is only that wall. People get from the landing to the deck stairs by the side stairs, the side rooms and the corridor, and climb from the south end at y 1055. On the Main Deck (223/0) the same stairs open north onto the deck at y 869, not onto a landing. Right: the upper flight has a solid edge where it lies over the landing (W-05, F-07), so a wall line from 973,869 to 1075,869 that joins wall-9 and wall-10. The dashed wall-t15504 stays as the landing's wall below. This line is the edge of the drop to the landing; it does not close the passage, which goes on at the Main Deck's level. Keep the south end at y 1055 open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "223/0",
+  "223/101"
+ ]
+}
