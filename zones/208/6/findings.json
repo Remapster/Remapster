@@ -76,6 +76,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "refused",
+     "text": "No true setting of mg tone gives the lighter step, so this is for compose; the heights are left as measured. Tried with the main floor at its real -1.13: --highest 21.2 (mg tone raises it to 28.87, one step 7.5 yalm) and 47.74 with --lowest -72.26. The corridor and floor-5 kept their plain colours both times, though the hall lies 17 yalm above the main floor, and the low end of the north-west tunnel lost its darker step. Trying other main floors shows why: the corridor from about (1278, 1070) up to the hall always gets one single step, the one that fits its low end at about -1 yalm and not the hall's 16, although floor-5 is a piece of its own. H-02 wants such a ramp to go shade by shade. A false main floor of -9 with --highest 21 does lighten the hall by one step, but also the corridor from its low end and the south dark corridor, and it takes the dark step from the tunnel. I did not use it."
     }
    ]
   },
@@ -94,6 +101,20 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four rocks named are closed natural outlines along their foot, floor open inside, no hole mark: wall-4 at (717, 985), wall-5 at (690, 1110), wall-6 at (708, 1100), wall-7 at (1084, 864). By the same measure I added the rock at the crossing, wall-8 at (1009, 1004), about 20 square yalms and 3 yalms tall. Left out: smaller loose rocks, such as (1128, 882) at about 14 square yalms, the rocks that lean on a wall, and the two rings of roots, whose base is only about 1.5 yalm high.",
+     "changed": [
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "wall-8"
      ]
     }
    ],

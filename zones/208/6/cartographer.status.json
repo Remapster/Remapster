@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c6db281b26f0c3676939da81c7c037724861b6eb",
+    "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+    "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+    "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3",
+    "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -115,7 +132,7 @@
   },
   {
    "id": "root-pillars",
-   "text": "In the middle of the north and the south cave stands a ring of thick roots on a low rock, about 7 yalm wide, at (1087, 832) and (1087, 1216). The game map does not draw them and the walkable data has floor there, so the drawing has no line. They could be a landmark. The other loose rocks and roots are left out as small.",
+   "text": "In the middle of the north and the south cave stands a ring of thick roots on a low rock, about 7 yalm wide and 1.5 yalm high, at (1087, 832) and (1087, 1216). The game map does not draw them and the walkable data has floor there, so the drawing has no line. They could be a landmark.",
    "applies_to": {
     "box": [
      1074,
@@ -124,6 +141,106 @@
      1230
     ]
    },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-1",
+   "text": "The closed line at (717, 985) is a big loose rock, not a hole. The floor inside it stays, on purpose (F002).",
+   "applies_to": {
+    "box": [
+     707,
+     973,
+     730,
+     996
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-2",
+   "text": "The closed line at (690, 1110) is a big loose rock, not a hole. The floor inside it stays, on purpose (F002).",
+   "applies_to": {
+    "box": [
+     682,
+     1103,
+     697,
+     1119
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-3",
+   "text": "The closed line at (708, 1100) is a big loose rock, not a hole. The floor inside it stays, on purpose (F002).",
+   "applies_to": {
+    "box": [
+     698,
+     1094,
+     718,
+     1109
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-4",
+   "text": "The closed line at (1084, 864) is a big loose rock, not a hole. The floor inside it stays, on purpose (F002).",
+   "applies_to": {
+    "box": [
+     1070,
+     855,
+     1099,
+     873
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-5",
+   "text": "The closed line at (1009, 1004) is a big loose rock, not a hole. The floor inside it stays, on purpose (F002).",
+   "applies_to": {
+    "box": [
+     1000,
+     990,
+     1019,
+     1020
+    ]
+   },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -147,6 +264,21 @@
    },
    "outputs": {
     "drawing.svg": "d0e0c0c404c9ab550cb36ee9a2ee354db4915c9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c6db281b26f0c3676939da81c7c037724861b6eb",
+    "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+    "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+    "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3",
+    "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+   },
+   "outputs": {
+    "drawing.svg": "9ccf17b1f65e1df6be83297cac14d1e8f8481f53"
    }
   }
  ]
