@@ -337,9 +337,11 @@ const hush = async t => { clearTimeout(t.timer); t.timer = 0; while (t.keeping) 
 const WINDOW = Array.from(crypto.getRandomValues(new Uint8Array(9)), v => v.toString(16).padStart(2, '0')).join('');
 let count = 0;
 const signed = (t, body) => ({ ...body, over: t.over ?? null, by: WINDOW, n: ++count });
-function whole(t) {                                      // the state without a label that has no text yet: that one is as it was, or not there
+// The state without a label that has no text yet: that one is as it was, or not there. An exit's arrow may have no name on purpose.
+function whole(t) {
   if (!t.state.labels.some(blank)) return t.state;
-  return { ...t.state, labels: t.state.labels.flatMap(e => !blank(e) ? [e] : typed?.id === e.id && !typed.fresh ? [typed.was] : []) };
+  const nameless = new Set(t.base.state.labels.filter(blank).map(e => e.id));
+  return { ...t.state, labels: t.state.labels.flatMap(e => typed?.id === e.id && blank(e) ? typed.fresh ? [] : [typed.was] : !blank(e) || e.arrow || nameless.has(e.id) ? [e] : []) };
 }
 // A page that is left cannot wait for the server, and a browser drops a large request of it. So what is not confirmed is set aside in
 // the browser at once, and goes to the server when the editor opens again (bringLeft). The mark keeps two checkouts apart.
@@ -660,7 +662,7 @@ const blank = e => typeof e.label?.text === 'string' && !e.label.text.trim();
 
 async function drawMissing(t) {                          // one request at a time: what changed meanwhile is asked for after it, only as it is then
   if (t.drawing || !t.state) return;
-  const labels = t.state.labels.filter(e => !drawn.has(e) && !t.wrong.has(e) && !blank(e)), ask = {};
+  const labels = t.state.labels.filter(e => !drawn.has(e) && !t.wrong.has(e) && (!blank(e) || e.arrow)), ask = {};
   if (labels.length) ask.labels = labels.map(e => without(e, '_from'));
   const ones = ONES.filter(k => t.state[k] && !drawn.has(t.state[k])).map(k => [k, t.state[k]]);
   for (const [k, v] of ones) ask[k] = v;
