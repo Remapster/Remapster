@@ -1,0 +1,174 @@
+{
+ "format": "remapster-findings/2",
+ "map": "195",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:13Z",
+   "reviewed": {
+    "195/14": "d11f5a0f43a39e6d85685035fe3036a18e90a182",
+    "195/15": "5adb12def8480bd68f79e7440d489b1f7d3a6656",
+    "195/16": "1f28bf577d6f642dc5c7b83711898f40fee5f751",
+    "195/17": "411092b3ca1244c01166d661dac2b18f76b8bf2a"
+   },
+   "summary": "The three passages line up and are open on both maps, exits and names agree, and no floor is missing or drawn on two maps. One way between the maps is missing: ten bone pits on 195/15 drop people into the caves of 195/16, and 195/15 shows plain floor there. Two small differences of hand remain: small stone objects drawn on 195/17 only, and dashed exit sides on 195/16 only.",
+   "taken": 1,
+   "sent": {
+    "195/15": 2,
+    "195/16": 2,
+    "195/17": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:22Z",
+   "reviewed": {
+    "195/14": "d11f5a0f43a39e6d85685035fe3036a18e90a182",
+    "195/15": "6faeae3e923f0fe2e279e3e80e6f8427bea08b2f",
+    "195/16": "99b9b660175208597419735f9321aa90939bc98c",
+    "195/17": "a42f44d10c5fd9029c38e0871c8da9eda4a9d9b4"
+   },
+   "summary": "All three findings are fixed. The ten holes from 195/15 down to 195/16 are drawn, 195/17 no longer has stone objects of its own, and the exits look alike on all maps. The passages still line up and are open on both maps.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "195/15",
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    904,
+    776,
+    952,
+    804
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The holes that drop down to map 195/16 are not drawn",
+   "text": "In ten of the bone pits the walkable floor has a hole about 6 px wide, and each lies over walked floor of 195/16, some 27 to 31 yalms lower. Seen from 195/16 in 3D, shafts open in the ceiling at the four of these places looked at, and in the crypt under the middle chamber. The map shows plain floor, so a player falls to another map with no warning and does not see that this is a way there. By W-11 a hole people can drop through is drawn, however small. Centres in px: north hall (928, 781), (909, 800), (947, 800); west hall (736, 973), (755, 992), (736, 1011); south hall (928, 1165), (909, 1184), (928, 1184); middle chamber (928, 992). Right: one closed built wall line round each of these ten with data-hole=\"1\", and the floor taken out inside it; walkable.geojson has the ten outlines. Only these ten: the other pits, all those of the east hall among them, have walkable floor and stay as they are. No red arrow (E-09). Also in: F-8, G-8, G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All ten holes are on the map at the places named, each a closed line filled darker up to it, over the gaps in walkable.geojson. The other pits stay floor and there is no red arrow."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "195/17",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1104,
+    899,
+    1136,
+    957
+   ],
+   "ids": [
+    "coffin-north-1",
+    "coffin-north-2",
+    "coffin-north-3",
+    "coffin-north-4",
+    "coffin-south-1",
+    "coffin-south-2",
+    "coffin-south-3",
+    "coffin-south-4",
+    "pedestal"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Coffins and a pedestal are drawn here and on no other map of the zone",
+   "text": "The two side rooms have eight brown coffins and the tunnel's end at (1190, 1303) has a pedestal. The same coffins stand in the crypts of 195/16, for example round (416, 544), (480, 608) and (1696, 1248), and in the chamber of 195/15 at (1312, 1120); the same pedestals stand in tunnel ends of 195/16 at (1376, 1513), (658, 805), (1240, 800), (1440, 855) and (919, 1254). None of those is drawn, and the game map shows none on 195/17 either. One kind of thing has one drawing in a zone (Z-01). Right: leave out the nine shapes named in ids, as the other maps do. Also in: I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The eight coffins and the pedestal are gone; both side rooms and the tunnel's end are plain floor, as on 195/15 and 195/16."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "195/16",
+   "role": "cartographer",
+   "cell": "D-4",
+   "box": [
+    520,
+    474,
+    552,
+    486
+   ],
+   "ids": [
+    "floor-1",
+    "floor-4",
+    "floor-7",
+    "floor-10",
+    "floor-11",
+    "floor-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sides of the six exits are dashed here and solid on the other maps",
+   "text": "Past all six exits to Batallia Downs the sides are dashed. Past the same kind of exit on 195/15 (1312, 1219) and 195/17 (1312, 1216) they are solid and fade out, and the game map draws the exits of all three maps alike, with open, solid sides. One kind of thing has one style in a zone (Z-01). Right: data-covered=\"no\" on the six floors named in ids, as floor-3 of 195/15 has it. Also in: C-9, F-9, G-7, N-6, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all six exits are solid now and fade out before the arrow, as on 195/15 and 195/17."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "195/14",
+  "195/15",
+  "195/16",
+  "195/17"
+ ]
+}

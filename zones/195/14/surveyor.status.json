@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (chamber 0.994; all floor 0.986); marked not floor, in none of these shares: 31 m.u.² of reached floor: chamber.ops[1] 29.3 (sills of the niches in the chamber wall, about 4 yalm up a sheer wall that overhangs the floor: no way up, only scenery); chamber.ops[2] 4.4 (the machine in the middle of the chamber: its top and ledges are no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cfb25b8e1419fea25ae7934237d8e1b629653786",
+    "frame.json": "b636e584c6ee7c56347b7096d46b94e6aefa2175",
+    "walkable.geojson": "7cb171bcf8c8c5d2ee01cc1d2be74100c8bfe868"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chamber-wall-lines",
+   "text": "The wall lines of the round chamber are rough: open at the south (about px 1366 to 1386, y 1657), and they cut across the narrow neck to the corridor instead of following it. The true shape is a circle about (344, 408) map units with ten bays between pillars: the pillars reach in to about 6 map units from the middle, the foot of the wall in the bays is about 7.5 out. The neck is at about x 350.5, y 407 to 409. The game map draws a plain circle here.",
+   "applies_to": {
+    "box": [
+     336,
+     400,
+     353,
+     416
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine",
+   "text": "The thing in the middle of the chamber is a tall stone machine (mesh dupricater), with two horns and an opening to the east. It is cut off at 3 yalm in the pictures, so only its foot shows. It is not a wall, and nobody walks on it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     341,
+     405,
+     346,
+     411
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "niche-sills",
+   "text": "The pieces of level 1 around the chamber (P2, P3, P6 to P12) are sills of niches about 4 yalm up the wall, over the edge of the floor. P41 is the machine, not a bridge, though the brief says it crosses the floor. All are marked as not floor and removed: draw no upper floor and no hidden walls for them.",
+   "applies_to": {
+    "box": [
+     336,
+     400,
+     352,
+     416
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-passage",
+   "text": "The floor ends straight at x 368 because the data is cut there: the rock tunnel goes on to map 195/16. The game map draws the way on to about x 371 and then parts of the cave beyond, up to about x 380 and north to y 388. That is not in this map's data, so the trim cannot show it.",
+   "applies_to": {
+    "box": [
+     358,
+     386,
+     382,
+     418
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "built-and-rock",
+   "text": "West of about x 358 the floor and walls are smooth and built; east of it the corridor is a natural rock tunnel.",
+   "applies_to": {
+    "box": [
+     350,
+     404,
+     368,
+     412
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed: the ceilings of the chamber and the corridor, and everything over 3 yalm, with the upper part of the machine. The game map draws none of these shapes.",
+   "applies_to": {
+    "box": [
+     336,
+     400,
+     368,
+     416
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "cfb25b8e1419fea25ae7934237d8e1b629653786",
+    "frame.json": "b636e584c6ee7c56347b7096d46b94e6aefa2175",
+    "walkable.geojson": "7cb171bcf8c8c5d2ee01cc1d2be74100c8bfe868"
+   },
+   "outputs": {
+    "trim.json": "0fb644b2d51c66c2747dcb782cebed5baed26b1b"
+   }
+  }
+ ]
+}
