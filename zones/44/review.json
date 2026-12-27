@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "44",
- "next_id": 8,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -17,6 +17,17 @@
     "44/1": 2,
     "44/2": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:17Z",
+   "reviewed": {
+    "44/1": "ed6d1c4433bd5ad97618bf8e1621c1fee4816fd3",
+    "44/2": "e649998ee948bc06e3a218e16087d426475faf4c"
+   },
+   "summary": "44/1 and 44/2 now read as one island drawn by one hand: coast, islet lines, floor and palms agree with each other and with the game map. Left are small differences: one islet in the east, the east end of the mountain range and the sea at the mouths of 44/1. Both titles still say Map #1, which is for the editors.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -44,7 +55,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The coast runs behind the cliffs, not along the shore as on 44/1",
@@ -56,6 +67,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The coast has the shape of 44/1 and the game map all round; the headland, the west spit and both southern straits are back. The islet in the east is a new finding, as my text here was wrong about it."
     }
    ]
   },
@@ -78,7 +96,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The water lies over land, up to the wrong coast",
@@ -90,6 +108,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both water shapes end at the new coast, no water lies on land, and the sea fades past both mouths."
     }
    ]
   },
@@ -114,7 +139,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Palms and the main mountain stand otherwise than on 44/1",
@@ -126,6 +151,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The palms stand in the same groups as on 44/1 and the game map, clear of the shore, and the main peak is at about x 1012. The ridge east of it is a new finding."
     }
    ]
   },
@@ -152,7 +184,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The islets have full-strength lines, on 44/2 half",
@@ -164,6 +196,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All eight islets have the lighter line, and look as on 44/2."
     }
    ]
   },
@@ -198,7 +237,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Sixteen rocks are holes in the floor here, none on 44/2",
@@ -210,6 +249,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sixteen outlines are gone and the floor is whole, as on 44/2. Whether the boulders stop a player is still open and is in the report."
     }
    ]
   },
@@ -241,6 +287,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The water reaches farther out, but it still thins inside both mouths and is darker again beyond them: a crossbar in the north at y 690, and in the west a loose patch at 600,1150. 44/2 shows that this can be done without a change in compose. There the decorator lets the shore go on for a short piece past each end, fading, and the water keeps its colour through the north mouth. Its lines run from 960,745 by 949,741 to 940,735, from 1087,745 by 1098,741 to 1107,735, from 648,1154 by 644,1143 to 638,1135 and from 647,1207 by 642,1217 to 638,1227. Do the same here, and end the water as there, at about y 646 and x 584, with its sides starting at the ends of these lines."
     }
    ]
   },
@@ -266,6 +319,76 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Nothing has changed: both titles say Map #1 and frame.json still has remapster_map 1 for both. It is for the editors to say whether that is meant."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "44/2",
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1312,
+    1078,
+    1358,
+    1112
+   ],
+   "ids": [
+    "wall-58"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The islet off the east shore is part of the coast, on 44/1 it stands free",
+   "text": "My finding F001 had this wrong: I told you to join the old islet wall-69 to the coast, as 44/1 had it then. 44/1 has since been put right, and there the islet stands free, as the data shows it: a narrow strip of water lies between it and the shore. Take the hook at 1319-1337, 1085-1101 out of wall-58, so that the shore runs here as on 44/1: 1320,1121 1319,1112 1325,1106 1334,1104 1340,1100 1347,1097 1352,1090 1347,1076. Draw the islet again as a closed rm-s-wall with data-unreached=\"1\"; on 44/1 it is M1319,1089 L1323,1086 L1330,1084 L1334,1086 L1336,1091 L1334,1096 L1328,1099 L1322,1098 L1318,1094 Z. The decorator then brings water.sea to the new line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "44/2",
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    1066,
+    1055,
+    1160,
+    1120
+   ],
+   "ids": [
+    "mountain.north-east",
+    "mountain.east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The east end of the range is two small hills, on 44/1 one mountain",
+   "text": "One landmark has one drawing on both maps (Z-01). East of the main mountain, 44/1 has one mountain stencil, mirrored, at x 1068, y 1055.5, 90 by 60, beside a main one of 120 by 80 at 948,1032. Here the main one is 132 wide and two hill stencils follow it. The game map draws a ridge of joined peaks there. With the main mountain at the size of 44/1 there is room for the same second mountain; put it in place of mountain.north-east and mountain.east.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
