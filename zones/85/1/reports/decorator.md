@@ -1,5 +1,8 @@
 # Decorator, map 85/1 (La Vaule [S])
 
+## Round r1
+The floorplan changed in five lines: three bank lines end a little earlier (F008), and two ledges are new east of the abbey (F007). The water still ends at the three banks, and no landmark, leader or label is near the new ledges. The decor, the labels and the handoff stay as they were in r0. No findings or feedback were open.
+
 ## Round r0, for the ticket "bring it to the style guide of today"
 No findings or feedback were open for this role.
 
