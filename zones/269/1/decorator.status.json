@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "acbacfa697922100f58d4e4f4e7855248699615f",
+    "edges.geojson": "2bf84810a63c088ae0b1adc14e724dd8cedfa503",
+    "features.geojson": "0d73135504b28110846db7c80b4036b9303a2cd6",
+    "frame.json": "557076889b57c888eb015260487918965521713f",
+    "trim.json": "7d469b7af08c0ee3b303db76e0ed23ef485bc7bb",
+    "walkable.geojson": "3d47c393df295ca35ca9705af7df3ed44132ec99"
+   }
   }
  ],
  "handoff": [
@@ -43,7 +56,7 @@
   },
   {
    "id": "lava-pits",
-   "text": "The game map fills the nine pits with red. Here compose fills them as pits, and I add no lava colour (M-04, W-11). The part of the four large ones that the game map draws behind the wall is left out: it is no floor.",
+   "text": "The game map fills the nine pits with red. Here compose fills them as pits, and I add no lava colour (M-04, W-11). The four large ones now take in the lobe behind the wall, as the game map draws it (F002).",
    "applies_to": {
     "box": [
      796,
