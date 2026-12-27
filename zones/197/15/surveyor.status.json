@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (nest 0.980; all floor 0.980); marked not floor, in none of these shares: 235.8 m.u.² of reached floor: nest.ops[2] 52 (west chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34); nest.ops[3] 45.3 (north chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34); nest.ops[4] 52.1 (south-east chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34); nest.ops[5] 13.5 (middle chamber, south half: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34); nest.ops[6] 4.1 (middle chamber, north-west part: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34); nest.ops[7] 2.4 (middle chamber, over the way that comes in from the north-east and climbs to 41: the holes in the wall above it); nest.ops[8] 23 (small chamber with the comb-like wall: the holes in its wall, 6 to 20 yalms over the floor); nest.ops[9] 30.6 (north-west chamber: the holes in its wall, 4 to 20 yalms over the floor); nest.ops[10] 5.8 (crossing: the shelf in the rock south-west of it, 4 to 10 yalms up, too steep to climb); nest.ops[11] 11.2 (crossing: ledges and holes in the rock over the ways, 7 to 20 yalms up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ne-drop",
+   "text": "The way from the north-east climbs from 32 to about 41 yalms and ends at a lip in the middle chamber, whose floor lies 6 to 8 yalms lower. The traced wall lines have no line at this drop: draw a ledge along the lip, from about (306, 275) round to (309, 277) in map units. The game map draws the way open into the chamber, so do not close it with a wall. From the shape people can jump down and not climb back, which would make it a one-way drop; that is read from the heights, not tested in the game.",
+   "applies_to": {
+    "box": [
+     305,
+     273,
+     310,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "Five mossy boulders, 4 to 6 yalms high, stand on the floor of three round chambers and the middle chamber: at about (211, 276), (207, 284), (301, 231), (305, 284) and (335, 314) in map units. People walk round them; the floor under them is hidden on purpose. They give small loops in the wall lines. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-props",
+   "text": "The pale webs, red-brown mounds, small plants, baskets and the ring in the middle chamber are things standing or hanging in the nest, cut off low by the trim. They are no walls and no change of floor.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-holes",
+   "text": "The trim leaves out the holes and ledges high in the rock of the chambers and at the crossing, 4 to 20 yalms over the floor: nobody gets up there. In walkable.geojson and floor-L1 they still show as small pieces and as dark spurs at the north-west chamber and at the small chamber at (280, 290). Draw no floor for them, and no bridges: this map has none.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing-hook",
+   "text": "The short hook going north from the crossing and bending east is a dead end that rises from 32 to about 38 yalms. The game map draws it, so it stays.",
+   "applies_to": {
+    "box": [
+     341,
+     247,
+     351,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "The straight ends of the floor are where the data was cut, not walls: the exit to Rolanberry Fields at (416, 240), and the ways down to the other maps at (264, 248) and (312, 328), both at about 16 yalms. The game map turns the exit north at its end, the data runs east.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   },
+   "outputs": {
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e"
+   }
+  }
+ ]
+}
