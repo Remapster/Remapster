@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "14c85f53aed18f8403cb9ede76440a1cb4f1e943",
+    "features.geojson": "eede12d102f49281702cded303b2231b4aa63834",
+    "frame.json": "1f771e882d8fb9f693f1c00be15341bf089a6553",
+    "trim.json": "034770d49ea524519e188b16b6082dcdc9ec43cc",
+    "walkable.geojson": "fa404b6bcde60372a2bad9244c54a1163a1d39ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -63,7 +80,7 @@
   },
   {
    "id": "great-tree",
-   "text": "The island is plain floor on purpose. The ring of traced lines on it is the foot of the great tree's trunk, about 50 px across round 1026,1022, and is left out. The tree needs a landmark there, or the island makes no sense.",
+   "text": "The closed line on the island is the foot of the great tree's trunk (F002). It is solid, so the floor is taken out inside and it has no hole or pit mark: paper shows there. The strip of floor round it stays. The tree symbol belongs in the middle, at about 1025,1023.",
    "applies_to": {
     "box": [
      974,
@@ -151,6 +168,21 @@
    },
    "outputs": {
     "drawing.svg": "f8ca8b7ddce6299503603cefb40016b03f99b07d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "14c85f53aed18f8403cb9ede76440a1cb4f1e943",
+    "features.geojson": "eede12d102f49281702cded303b2231b4aa63834",
+    "frame.json": "1f771e882d8fb9f693f1c00be15341bf089a6553",
+    "trim.json": "034770d49ea524519e188b16b6082dcdc9ec43cc",
+    "walkable.geojson": "fa404b6bcde60372a2bad9244c54a1163a1d39ae"
+   },
+   "outputs": {
+    "drawing.svg": "e2b35da66700dca47af918697b1def1b69707cda"
    }
   }
  ]

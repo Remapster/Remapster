@@ -1,6 +1,8 @@
-# Cartographer's report, map 153/2, r0
+# Cartographer's report, map 153/2, r1
 
-There were no remarks and no findings.
+## This round
+- F002, fixed: the great tree's trunk on the island has a closed outline, with the floor taken out inside. Nothing else in the drawing changed.
+- There were no remarks.
 
 ## Drawn
 - The great cavern with natural walls and natural ground, in four parts round the pond, and the island.
@@ -9,7 +11,7 @@ There were no remarks and no findings.
 
 ## Moved or left out on purpose
 - The traced lines were joined into long walls and simplified. Doubled lines at the niches are one wall now, the outer one.
-- Left out: the ring at the foot of the great tree, the lines across the three steep passages, the rock ledges on the cavern wall (levels L1 in the brief), and loose rock in the niches.
+- Left out: the lines across the three steep passages, the rock ledges on the cavern wall (levels L1 in the brief), and loose rock in the niches.
 - The south basin's wall follows the foot of the rock, not the game map's outline farther south.
 - The banks of the pond have no line from me; the shore is the decorator's.
 - The tunnel and chamber beyond the exit are cut short at y 1616.
