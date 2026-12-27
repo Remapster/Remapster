@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/7",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -37,6 +37,37 @@
     "F-11": "dead end in the south closed; the widening at (742, 1340) kept as on the game map"
    },
    "summary": "The map is sound: every way of the data is drawn and open, the outlines follow the data and keep the look of the game map, and the three passages and the exit fade out as they should. What is missing is the height: 50 yalm of climb show in one single tone. Two small things besides: the exit arrow points past its name, and four thick stone columns in the big hall are left out."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:50Z",
+   "reviewed": {
+    "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+    "drawing.svg": "73642d894f3aca50b0ac40738da125ecea1268ed",
+    "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796",
+    "map.svg": "07133d8c712c012fdee0f3fa0dafec21cff5a334"
+   },
+   "coverage": {
+    "J-6": "unchanged, wall of the hall clean",
+    "K-6": "column wall-1 is a small closed ring at its true place, paper inside, no hole fill; way round it free; mouth to the north-east cave open",
+    "J-7": "columns wall-2 and wall-3 closed, thin, clear of the hall's wall and of each other",
+    "K-7": "column wall-4 closed, room to walk between it and the rock; loop open",
+    "K-5": "unchanged, top of the north-east cave closed",
+    "L-5": "unchanged, tunnel to 68/6 open and fading",
+    "L-6": "unchanged, cave wall clean; the drops reported here are the thin columns, rightly without a line",
+    "I-6": "unchanged, way north to 68/2 open; the drop at (1181, 823) is a slope with an easy side, no ledge",
+    "I-7": "unchanged, both tunnels open and joined",
+    "I-8": "unchanged, east end of the west-east tunnel closed",
+    "F-9": "label clear, the arrow below now points at its last letters",
+    "F-10": "arrow stands straight up from the end of the way, tip clear of the grid line and the text; exit way fades",
+    "G-9": "unchanged, clean",
+    "G-10": "unchanged, loop round the rock open",
+    "E-10": "unchanged, outline clean; still the same tone as the hall 50 yalm below (new finding for compose)",
+    "E-11": "unchanged, bend clean; no change of tone on the slope (same finding)",
+    "F-11": "unchanged, dead end closed"
+   },
+   "summary": "The map is sound and ready but for one thing no role can change: the floor has a single tone though it climbs 50 yalm, which is now a finding for compose. The exit arrow points at its name, and the four thick columns in the big hall are drawn as small closed walls."
   }
  ],
  "findings": [
@@ -55,7 +86,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The floor has one tone from -34 to 16 yalm",
@@ -74,6 +105,13 @@
      "by": "cartographer",
      "reply": "question",
      "text": "You are right about what the map shows, but nothing I may draw changes it, so this is for compose. Tried, each with a new preview: (1) other points: with the main floor at -33 the tone stays as it is, at -20 it stays or the whole map turns darker, by the lowest point set with it, and at -11, -5 or 10 the whole map turns darker as one; (2) floor-1 divided into six pieces at the slopes, where the floor passes about -26, -11 and 4 yalm: still one shape, tone.L0.b0; (3) the pieces in area groups of their own: the same. Compose seems to take all floor that no wall parts as one area with one tone, and does not go from shade to shade on the slopes (H-02). As a test only, I put walls across at the same five cuts. Then b0 to b3 appear with the points mapgen works out itself: hall #eac883, tunnel by 68/3 #edd095, exit tunnel #f3e1bb. So the points and colours are fine, and what is missing is the division of a connected floor on its slopes. The cuts, for compose: (1003,1004)-(992,1014), (987,1027)-(976,1034), (937,1146)-(933,1158), (694,1339)-(702,1351), (660,1356)-(650,1370). I took the walls and the division out again, as walls there would close the way and the division has no effect. No points are set. If compose comes to go by floor pieces, I can divide floor-1 at these cuts."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "The fault is still there, but it is not the cartographer's: tone points and a divided floor were tried and change nothing. Its points are carried into the new finding for compose, 'Connected floor gets one tone, though it climbs from -34 to 16 yalm'."
     }
    ]
   },
@@ -92,7 +130,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The exit arrow points past its name",
@@ -114,6 +152,13 @@
      "changed": [
       "exit.zone_line:z1w6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow stands straight up from the end of the drawn way, its tip at about (748, 1224) under the last letters of the name, clear of the text and the grid line."
     }
    ]
   },
@@ -132,7 +177,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four thick stone columns in the big hall are left out",
@@ -158,6 +203,43 @@
       "wall-4",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 to wall-4 are small closed rings at the measured places, thin, with paper inside and no hole or pit fill; the ways round them are free."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "E-10/d3",
+   "box": [
+    644,
+    1273,
+    713,
+    1373
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Connected floor gets one tone, though it climbs from -34 to 16 yalm",
+   "text": "Takes the place of F001. The hall at -34 yalm, the tunnel by the passage to 68/3 at -5 and the exit tunnel at 16 all have the colour #eac883 in map.svg, at (1340, 810), (995, 1110) and (672, 1310), and there is one tone shape, tone.L0.b0. H-01 wants higher floor lighter, and H-02 a long ramp that goes from shade to shade. The cartographer reports in the reply to F001 that other tone points only change the whole map at once, and that dividing floor-1, also in area groups of its own, changes nothing. Only test walls across the ways brought out the shades: hall #eac883, tunnel by 68/3 #edd095, exit tunnel #f3e1bb. So compose seems to take all floor that no wall parts as one area, and not to divide it along a slope. Right would be those shades, changing step by step on the slopes, with no line across the way. The cartographer's cuts for this map: (1003,1004)-(992,1014), (987,1027)-(976,1034), (937,1146)-(933,1158), (694,1339)-(702,1351), (660,1356)-(650,1370). Also in: G-8, H-8, G-9, H-9, F-10, G-10, E-11, F-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

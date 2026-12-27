@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -57,8 +57,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+      "drawing.svg": "73642d894f3aca50b0ac40738da125ecea1268ed",
+      "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796",
+      "map.svg": "07133d8c712c012fdee0f3fa0dafec21cff5a334"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "E-10/d3",
+       "severity": "medium",
+       "category": "design",
+       "title": "Connected floor gets one tone, though it climbs from -34 to 16 yalm"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     },
+     "cartographer": {
+      "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     },
+     "decorator": {
+      "drawing.svg": "73642d894f3aca50b0ac40738da125ecea1268ed",
+      "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -71,6 +121,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
