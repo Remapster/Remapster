@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "160/2",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -125,6 +125,42 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "L-12",
+   "box": [
+    1464,
+    1587,
+    1486,
+    1609
+   ],
+   "ids": [
+    "lantern-tower",
+    "lantern-tower-top"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The lantern pillar of the round chamber is drawn otherwise than on 160/1",
+   "text": "The four round chambers of the zone (two on 160/1, one here, one on 160/8) have the same lantern pillar in the middle. It is drawn in three ways: one circle of radius 7 on 160/1 (lantern-pillar-north, lantern-pillar-south), two circles of 9 and 3.5 here, a circle of 6 with a dark dot on 160/8. One landmark has one drawing (Z-01). Draw it as on 160/1: lantern-tower with radius 7, without lantern-tower-top.",
+   "status": "open"
   }
  ]
 }
