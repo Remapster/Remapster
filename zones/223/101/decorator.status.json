@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "5879ca84dfb3be414165982cbd336abc62546ac6",
+    "edges.geojson": "79d6b77784ca73992b75d987e728954dd2cd78aa",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ff6b9c77857a130935854776189257b5e63ca248",
+    "trim.json": "298503745f69df52023ac073a4b9a406a534c4ac",
+    "walkable.geojson": "041504c6b061eff5598015aa872b081469e371b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-water",
+   "text": "No water is drawn round the ship, as the remark no-sea asks. The flat water surface in the data is left out on purpose.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: this map has no game map, no exits and no named place in its data. Bridge, saloon and corridor are only words of the brief. A passage gets no name (E-04).",
+   "applies_to": {
+    "box": [
+     704,
+     404,
+     1344,
+     1664
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-stairs-top",
+   "text": "The treads of the deck stairs run on over the dashed wall at y 891 to the open top at y 869: the flight lies over the landing there and leads to the Main Deck (223/0). The real steps are 12.8 px deep; the lines are 6 px apart as F-08 sets.",
+   "applies_to": {
+    "box": [
+     973,
+     869,
+     1075,
+     1055
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "5879ca84dfb3be414165982cbd336abc62546ac6",
+    "edges.geojson": "79d6b77784ca73992b75d987e728954dd2cd78aa",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ff6b9c77857a130935854776189257b5e63ca248",
+    "trim.json": "298503745f69df52023ac073a4b9a406a534c4ac",
+    "walkable.geojson": "041504c6b061eff5598015aa872b081469e371b3"
+   },
+   "outputs": {
+    "decor.svg": "e491cf2f51723146c9f35593c38936399048b305",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
