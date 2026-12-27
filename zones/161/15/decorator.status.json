@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name inside this map, only the title, and the brief lists no exits. It shows no water, gold building or landmark either.",
+   "applies_to": {
+    "box": [
+     724,
+     724,
+     1260,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-stairs",
+   "text": "The two middle passages are stairs in the 3D view of the whole zone, climbing towards the middle from about y 753 and y 1231. The game map does not draw them. The treads stop at y 779 and y 1200, where the walls begin to fade, because compose does not fade treads; the real flights go on.",
+   "applies_to": {
+    "box": [
+     984,
+     750,
+     1000,
+     1234
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "E-09 asks for a red arrow at one-way drops. None is drawn at the 12 balconies (0, 4 and 8 down to -4) or at the ledges of the great hall (4 down to 0). The stencil reaches 60 px past the edge; a rotunda is 52 px wide and an arm of the cross 24 px, so the head would land past the lower floor. L-06 keeps stencils in their own size. The 3D view shows no railing at the balcony looked at (north-west, 8 yalm); whether the game lets people drop there was not checked. The reviewer or the editors may decide on a smaller arrow.",
+   "applies_to": {
+    "box": [
+     868,
+     804,
+     1116,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "Thin pillars stand in the corner halls and on the quarters of the great hall, and upright sheets of rock stand in the great hall. They are left out: the game map draws none, and the pillars are only a few px wide.",
+   "applies_to": {
+    "box": [
+     724,
+     724,
+     1260,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   },
+   "outputs": {
+    "decor.svg": "a18dd5f5fcf74dc71f46de3b63cb071b82dd5392",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
