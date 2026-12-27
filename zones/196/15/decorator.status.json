@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,27 +20,22 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e136d2fe94f114da0462332e660d9d0dd0844828",
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   }
   }
  ],
  "handoff": [
-  {
-   "id": "shaft-missing",
-   "text": "The north-east cavern has an open round shaft at (1192, 741), about 5 px (3 yalm) across, between the rail track and the north wall. The drawing has plain floor there. The texture and the height map have a hole in the floor, walkable.geojson has a ring round it, and mg view --of zone from above looks down the shaft onto a floor far below, on another map. The marker drop_j stands near it, at (1185, 755). It is a hole people can fall into, not a rock pillar like the other white holes. Draw it as a pit (W-11, W-12); compose fills it. The game map does not show it. The decorator has drawn nothing there.",
-   "applies_to": {
-    "box": [
-     1186,
-     735,
-     1199,
-     748
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "id": "no-names",
    "text": "The game map prints no names on this map except the title, and the brief lists no exits to other zones, so labels.json is empty on purpose. Passages to other maps of the zone get no label (E-04).",

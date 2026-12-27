@@ -1,6 +1,9 @@
-# Decorator's report, 196/15 Gusgen Mines, r0
+# Decorator's report, 196/15 Gusgen Mines, r1
 
-No remarks and no findings to answer this round.
+No remarks and no findings to answer in r0 or r1.
+
+## Round r1
+The cartographer added the shaft in the north-east cavern (`wall-17`) and a ledge on the west side of the west deck (`ledge-4`). Neither touches the decor, so `decor.svg` and `labels.json` are as in r0. The shaft gets no arrow and no fill from the decorator (W-11, W-12). The handoff `shaft-missing` is settled and taken out.
 
 ## Drawn
 - **Pool** at the end of the south-east tunnel, the only filled shape of the game map: pond colour, a thin edge towards the floor, the cave wall round the rest.
@@ -12,7 +15,6 @@ No remarks and no findings to answer this round.
 - One-way arrows in the hall: the deck fronts have railings.
 
 ## Unsure
-- **Shaft in the north-east cavern** at (1192, 741): a real hole to a floor below, missing in the floorplan. Handed to the cartographer (`shaft-missing`).
 - **Pool colour**: the game map's fill is a dull tan. The data and the texture say water, so it is a pond.
 - **Stairs**: the flights are only 6 to 8 px wide between thick lines, so their treads are short and faint.
 - Whether people can get over a deck railing in the game was judged from pictures, not tried.
