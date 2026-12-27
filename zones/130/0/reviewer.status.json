@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d8a2a02b53110b1e7eb9afc6aee0d70766294f23",
+      "drawing.svg": "61d62ff5ebee49aca5474be0f15bb1829676394f",
+      "labels.json": "4b364822385cc5c64ae8304ad15b9d0d248c0c2c",
+      "map.svg": "e6d7c175c1e18c96abcd43fca0e58a788b3372a4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-5/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two of the four outer islands lack the light tone of their height"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The dome's ribs stop short of its middle circle"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "G-10/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two plinths on the south terrace lie on the ledge"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "J-6/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-130 shows a small hook under the outer walkway"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+      "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+      "walkable.geojson": "519046fd41d2d9c5df61bcff76bb682f43b1c252"
+     },
+     "cartographer": {
+      "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+      "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+      "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+      "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+      "walkable.geojson": "519046fd41d2d9c5df61bcff76bb682f43b1c252"
+     },
+     "decorator": {
+      "drawing.svg": "61d62ff5ebee49aca5474be0f15bb1829676394f",
+      "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+      "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+      "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+      "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+      "walkable.geojson": "519046fd41d2d9c5df61bcff76bb682f43b1c252"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
