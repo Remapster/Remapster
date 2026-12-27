@@ -6,7 +6,11 @@ at the file and at the new picture.
 """
 import json
 import os
+import re
+import subprocess
 import time
+
+from PIL import Image
 
 from . import drive_edit
 from .drive_edit import ALT, CTRL, SHIFT, Drive
@@ -24,6 +28,12 @@ class Parts(Drive):
         self.pictures()
         self.remarks()
         self.remarks_there()
+        self.older_draft()
+        self.shapes()
+        self.nodes()
+        self.new_shapes()
+        self.compose()
+        self.alternate()
         self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
 
     def pictures(self):
@@ -131,8 +141,231 @@ class Parts(Drive):
         self.wait("typeof tabs !== 'undefined' && tabs.length === 2 && tab?.map === '245/0' && !!tab.state", 'the page again', 20)
         self.ok('the draft has it', js('tab.dirty') and js("remark(tab, 'cartographer:_1').drawings.length") == 4)
 
+    def older_draft(self):
+        """A draft of the page as it was before the remarks and the shapes, and one that does not name them at all."""
+        b, js = self.b, self.js
+        for key, bare in (('111/0', False), ('103/0', True)):
+            doc = js(f"call('GET', '/api/map/{key}')")
+            state = json.loads(json.dumps(doc['base']['state']))
+            e = state['labels'][0]
+            e['label']['text'] = 'An older draft'
+            e.pop('_from', None)
+            if bare:
+                del state['remarks'], state['decor']
+            with open(os.path.join(self.repo, 'build/edit/drafts', key.replace('/', '-') + '.json'), 'w', encoding='utf-8') as fh:
+                json.dump({'map': key, 'at': '2026-12-27T12:00:00', 'state': state, 'base': doc['base']}, fh)
+            self.open(key.split('/')[0], key)
+            self.ok(f'a draft from before opens on {key}', js("tab.dirty && !document.querySelector('dialog[open]') && tab.state.labels[0].label.text") == 'An older draft'
+                    and js('same(tab.state.decor, tab.base.state.decor) && same(tab.state.remarks, tab.base.state.remarks)'))
+            b.key('m')
+            self.ready()
+            b.key('m')
+            self.ok('and its labels are still the only change', js("same({...tab.state, labels: 0}, {...tab.base.state, labels: 0})"))
+
+    # ---- shapes
+
+    def ready(self):
+        self.wait('!!tab.stage?.decor?.ready && !asked', 'the shapes are drawn', 30)
+
+    def item(self, i):
+        return self.js(f'item(tab, {json.dumps(i)})')
+
+    def grip(self, k, n=None):
+        return self.at(f"KINDS.item.handles(tab, tab.sel[0].slice(5)).find(x => x.k === '{k}' && ({json.dumps(n)} === null || x.i === {json.dumps(n)})).p")
+
+    def zoom(self, i, z):
+        """As by the wheel, with an item in the middle."""
+        self.js(f"(() => {{ zoomTo({z}); const c = toView(middleOf(formOf(item(tab, {json.dumps(i)})).box)); panBy($('view').clientWidth / 2 - c[0], $('view').clientHeight / 2 - c[1]); }})()")
+
+    def shapes(self):
+        b, js = self.b, self.js
+        self.open('104', '104/0')
+        self.button('Edit stencils')
+        self.ready()
+        self.pictures()
+        self.shot('shapes')
+        self.ok('labels are pale and are not hit', js("tab.stage.over.style.opacity") == '0.35' and js("tab.state.labels.every(e => { const g = KINDS.label.geom(tab, e.id); return !g || !hitAt(centre(g))?.startsWith('label'); })"))
+        # a tree with nothing over its middle
+        i = js("itemsOf(tab.state).filter(i => i.attrs.href === '#rm-conifer' && !i.attrs.transform).find(i => hitAt(formOf(i).use.at) === 'item:' + i.id).id")
+        self.tree, was = i, self.item(i)
+        self.zoom(i, 1.5)
+        p = self.at(f"formOf(item(tab, '{i}')).use.at")
+        b.click(p)
+        self.ok(f'a click selects the stencil {i}', js('tab.sel') == [f'item:{i}'])
+        b.drag(p, [p[0] + 60, p[1] + 30])
+        now = self.item(i)
+        self.ok('it moves', abs(float(now['attrs']['x']) - float(was['attrs']['x']) - 40) < 1.1 and 'transform' not in now['attrs'])
+        b.key('ArrowRight')
+        b.key('ArrowDown', SHIFT)
+        self.ok('and by the arrow keys', abs(float(self.item(i)['attrs']['y']) - float(now['attrs']['y']) - 10) < .01)
+        p, a = self.grip('size', 2), js(f"corners(KINDS.item.geom(tab, '{i}'))[0]")
+        b.drag(p, [p[0] + 40, p[1] + 60])
+        c = js(f"corners(KINDS.item.geom(tab, '{i}'))[0]")
+        self.ok('a corner makes it larger, the other one stays', float(self.item(i)['attrs']['height']) > float(was['attrs']['height']) * 1.2 and abs(a[0] - c[0]) + abs(a[1] - c[1]) < .1)
+        p = self.grip('rotate')
+        b.drag(p, [p[0] + 90, p[1] + 20], mods=SHIFT)
+        self.button('Mirror it')
+        self.shot('stencil')
+        u = js(f"formOf(item(tab, '{i}')).use")
+        self.ok(f'turned by {u["turn"]} and mirrored', u['turn'] % 15 == 0 and u['turn'] and u['flip'] and self.item(i)['attrs']['transform'].endswith('scale(-1 1)'))
+        r = js(f"(() => {{ const e = tab.stage.decor.nodes.get('{i}').e.getBoundingClientRect(), b = $('view').getBoundingClientRect(), c = toView(formOf(item(tab, '{i}')).use.at); return [e.x + e.width / 2 - b.left - c[0], e.y + e.height / 2 - b.top - c[1]]; }})()")
+        self.ok(f'the picture stands where the frame is: {r}', max(map(abs, r)) < 6)
+        for _ in range(3):
+            b.key('z', CTRL)
+        b.key('0')
+        n = js('itemsOf(tab.state).length')
+        q = js("(() => { const u = itemsOf(tab.state).filter(i => i.tag === 'use').map(i => formOf(i).box).filter(b => b[0] > 1240 && b[1] > 1340 && b[2] < 1480 && b[3] < 1560); return u.length; })()")
+        b.drag(self.at('[1240, 1340]'), self.at('[1480, 1560]'), hold=lambda: self.shot('frame'))
+        got = js('tab.sel.length')
+        self.ok(f'a frame selects {got} whole ones', got >= q > 3)
+        b.key('Delete')
+        self.ok('Delete removes them', js('itemsOf(tab.state).length') == n - got and js('tab.state.decor.removed.length') == got)
+        self.shot('removed')
+        first = js('tab.state.decor.removed[0].id')
+        self.button('Put it on the map again')
+        self.ok('one comes back to its place', js(f"itemsOf(tab.state).findIndex(i => i.id === '{first}') === tab.base.state.decor.items.findIndex(i => i.id === '{first}')") and js('tab.state.decor.removed.length') == got - 1)
+        b.key('z', CTRL)
+        b.key('z', CTRL)
+        self.ok('undo', js('itemsOf(tab.state).length') == n and js('tab.sel.length') == got)
+        b.key('Escape')
+
+    def nodes(self):
+        b, js = self.b, self.js
+        i = js("itemsOf(tab.state).filter(i => i.layer === 'water' && i.tag === 'path').map(i => [i.id, formOf(i).segs.length]).filter(x => x[1] > 8 && x[1] < 60).sort((a, b) => b[1] - a[1])[0][0]")
+        self.lake = i
+        self.zoom(i, 1)
+        p = js(f"(() => {{ const f = formOf(item(tab, '{i}')), b = f.box; for (let n = 0; n < 4000; n++) {{ const p = [b[0] + (b[2] - b[0]) * ((n * .618) % 1), b[1] + (b[3] - b[1]) * n / 4000]; if (hitAt(p) === 'item:{i}' && inItem(item(tab, '{i}'), p, 0)) return p; }} }})()")
+        b.click(self.at(json.dumps(p)), clicks=2)
+        self.ok(f'a double click shows the nodes of {i}', js('tab.nodes') == i and js("KINDS.item.handles(tab, tab.nodes).filter(h => h.k === 'node').length") > 3)
+        self.shot('nodes')
+        count, step = js(f"nodesOf(formOf(item(tab, '{i}')).segs).nodes.length"), js('tab.undo.length')
+        h = js("KINDS.item.handles(tab, tab.nodes).filter(h => h.k === 'node' && inSight(h.p)).map(h => [h.i, h.p]).sort((a, b) => dist(toView(a[1]), [500, 350]) - dist(toView(b[1]), [500, 350]))[0]")
+        p = self.at(json.dumps(h[1]))
+        b.drag(p, [p[0] + 25, p[1] - 15])
+        now = js(f"nodesOf(formOf(item(tab, '{i}')).segs).nodes[{h[0]}].p")
+        self.ok('a node moves', abs(now[0] - h[1][0] - 25) < 1.5 and abs(now[1] - h[1][1] + 15) < 1.5)
+        m = js("KINDS.item.handles(tab, tab.nodes).filter(h => h.k === 'mid').map(h => [h.i, h.p])[0]")
+        p = self.at(json.dumps(m[1]))
+        b.drag(p, [p[0] + 12, p[1] + 12])
+        self.ok('a small dot adds one', js(f"nodesOf(formOf(item(tab, '{i}')).segs).nodes.length") == count + 1 and js('tab.node') is not None)
+        self.shot('reshaped')
+        b.key('Delete')
+        self.ok('Delete takes the chosen one', js(f"nodesOf(formOf(item(tab, '{i}')).segs).nodes.length") == count)
+        b.click(self.at(f"nodesOf(formOf(item(tab, '{i}')).segs).nodes[{h[0]}].p"), mods=ALT)
+        self.ok('and Alt+click', js(f"nodesOf(formOf(item(tab, '{i}')).segs).nodes.length") == count - 1)
+        while js('tab.undo.length') > step + 1:
+            b.key('z', CTRL)
+        b.key('Escape')
+        b.key('Escape')
+        self.ok('Esc hides the nodes, then lets go', js('tab.nodes') is None and js('tab.sel') == [])
+        # every curve of every shape: what is read and written again is the same line
+        far = js("""Math.max(...itemsOf(tab.state).filter(i => i.tag === 'path').map(i => {
+          const a = document.createElementNS(NS, 'path'), b = a.cloneNode(); a.setAttribute('d', i.attrs.d); b.setAttribute('d', formOf(i).d);
+          const n = a.getTotalLength(); return Math.max(...[0, .1, .3, .5, .7, .9, 1].map(u => { const p = a.getPointAtLength(n * u), q = b.getPointAtLength(b.getTotalLength() * u); return Math.hypot(p.x - q.x, p.y - q.y); })); }))""")
+        self.ok(f'paths are written as they were read, {far:.3f} px off', far < .1)
+
+    def new_shapes(self):
+        b, js = self.b, self.js
+        b.key('0')
+        n = js('itemsOf(tab.state).length')
+        b.key('t')
+        self.shot('stencils')
+        self.button('Tower')
+        for p in ('[500, 1500]', '[600, 1560]'):
+            b.click(self.at(p))
+        b.mouse('Moved', self.at('[700, 1500]'))
+        self.shot('stencil-new')
+        t = js('itemsOf(tab.state).filter(i => i.attrs.href === "#rm-tower" && i.id.startsWith("hand."))')
+        self.ok(f'two towers: {t[0]["id"]}', len(t) == 2 and js('itemsOf(tab.state).length') == n + 2)
+        b.key('p')
+        js("keepLast({kind: 'pond'}); panelSync()")
+        corners = ['[400, 1700]', '[700, 1680]', '[740, 1800]', '[420, 1820]']
+        for p in corners:
+            b.click(self.at(p))
+        b.mouse('Moved', self.at('[380, 1760]'))
+        self.shot('pen')
+        b.key('Backspace')
+        b.click(self.at(corners[3]))
+        b.key('Enter')
+        self.pond = js('oneItem(tab)')
+        self.ok('a pond by its nodes', self.pond['attrs']['class'] == 'rm-f-pond' and self.pond['layer'] == 'water' and self.pond['attrs']['d'].endswith('Z') and self.pond['attrs']['d'].count('L') == 3)
+        b.key('f')
+        js("keepLast({kind: 'wood-tree'}); panelSync()")
+        p = self.at('[1500, 1700]')
+        b.mouse('Moved', p)
+        b.mouse('Pressed', p, buttons=1)
+        import math
+        for i in range(60):
+            b.mouse('Moved', [p[0] + 60 * math.sin(i / 60 * 6.28), p[1] + 45 - 45 * math.cos(i / 60 * 6.28)], buttons=1)
+        self.shot('freehand')
+        b.mouse('Released', p)
+        self.wood = js('oneItem(tab)')
+        self.ok('a wood by hand', self.wood['attrs']['data-tree'] == 'tree' and 8 < self.wood['attrs']['d'].count('L') < 45)
+        self.shot('new-shapes')
+        self.button('What the shape is')
+        self.shot('kinds')
+        self.button('Wood of conifers')
+        self.ok('another kind', js('oneItem(tab).attrs["data-tree"]') == 'conifer')
+        b.click(self.at('[560, 1750]'))
+        b.key('c', CTRL)
+        b.key('v', CTRL)
+        two = js('oneItem(tab).id')
+        self.ok('a copy lies over it', two != self.pond['id'] and js(f"itemsOf(tab.state).findIndex(i => i.id === '{two}') > itemsOf(tab.state).findIndex(i => i.id === '{self.pond['id']}')"))
+        self.button('Behind the next one')
+        self.ok('and now behind it', js(f"itemsOf(tab.state).findIndex(i => i.id === '{two}') < itemsOf(tab.state).findIndex(i => i.id === '{self.pond['id']}')"))
+        b.key('Delete')
+        self.ok('what was never saved just goes', js('tab.state.decor.removed.length') == 0)
+        b.key('m')
+        self.quiet()
+        self.shot('labels-after')
+        self.ok('the labels show the new shapes too', js("tab.stage.below.style.visibility") == 'hidden' and js("tab.stage.over.style.opacity") == '')
+
+    def compose(self):
+        b, js = self.b, self.js
+        render = os.path.join(self.repo, 'zones/104/0/renders/map.webp')
+        look = lambda: [Image.open(render).convert('RGB').resize((2048, 2048)).crop(box).resize((1, 1), Image.Resampling.BOX).getpixel((0, 0)) for box in ((450, 1710, 650, 1790), (1470, 1710, 1530, 1770))]
+        before = look()
+        want = {i['id']: i for i in js('itemsOf(tab.state)')}
+        b.key('s', CTRL | SHIFT)
+        self.wait('!!tab.job', 'compose begins')
+        self.wait('!tab.job', 'compose ends', 90)
+        self.ok('it ended well', js('tab.result?.state') == 'done')
+        time.sleep(1)
+        self.shot('compare')
+        b.key('Escape')
+        self.quiet()
+        self.pictures()
+        self.shot('composed')
+        self.ok('the new picture has them, so the page shows it', js("tab.stage.below.style.visibility") == '' and not js('tab.dirty'))
+        after = look()
+        self.ok(f'the pond is green and the wood dark: {before}, {after}', before[0][0] - after[0][0] > 15 and before[0][0] - before[0][1] > after[0][0] - after[0][1] and sum(before[1]) - sum(after[1]) > 30)
+        with open(os.path.join(self.repo, 'zones/104/0/decor.svg'), encoding='utf-8') as fh:
+            text = fh.read()
+        hand = re.findall(r'<[^>]*data-by-hand="1"[^>]*>', text)
+        self.ok(f'{len(hand)} by hand in the file', len(hand) == 5 and all(re.search(r' id="([^"]+)"', h)[1] in want for h in hand))
+        diff = subprocess.run(['git', '-C', self.repo, 'diff', '--numstat', '--', 'zones/104/0/decor.svg'], stdout=subprocess.PIPE, encoding='utf-8').stdout.split()
+        self.ok(f'the other lines are as they were: {diff[:2]}', int(diff[1]) <= 3)
+
+    def alternate(self):
+        b, js = self.b, self.js
+        b.key('m')
+        b.click(self.at('[560, 1750]'))
+        b.key('c', CTRL)
+        self.open('82', '82/0')
+        b.key('v', CTRL)
+        self.ready()
+        self.ok('a shape is pasted into the alternate, in Shapes', js("shaping(tab)") and js('oneItem(tab).attrs.class') == 'rm-f-pond')
+        b.key('Escape')
+        self.pictures()
+        self.shot('alternate')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('saved as its difference', 'zones/82/0/alternate.patch' in self.git() and not any('82/0/decor' in f for f in self.git()))
+        self.ok('the page goes on showing the shapes', js('plain(tab)'))
+        b.key('m')
+        self.ok('also under the labels, until it is composed', js('plain(tab) && !shaping(tab)'))
+
     def git(self):
-        import subprocess
         return subprocess.run(['git', '-C', self.repo, 'status', '--porcelain', '--', 'zones'], stdout=subprocess.PIPE, encoding='utf-8').stdout.replace(' M ', '').replace('?? ', '').split('\n')[:-1]
 
 

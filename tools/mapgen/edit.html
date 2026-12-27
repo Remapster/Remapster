@@ -14,6 +14,7 @@ The page of `mg edit` (docs/mapgen/EDITOR.md is the interface with the server). 
   kinds                what can be selected: label, title, compass. A new kind is one more entry of KINDS with the same functions
   tools                pointer, keys, typing on the map
   remarks              KINDS.remark, its tools and its panel
+  shapes               KINDS.item, stencils and shapes, in a mode of their own: how they are read and written, drawn, reshaped and added
   panels, dialogs      the side at the right, the chooser, questions
 Positions are px of the 2048 px map; the SVG of a label is in units of 4 px.
 -->
@@ -114,6 +115,12 @@ textarea.text { width: 100%; height: 48px; min-height: 48px; resize: vertical; }
 .sample { background: var(--paper); border-radius: 3px; height: 26px; width: 84px; flex: none; padding: 0 3px; }
 .list { position: fixed; background: #1d1f23; border: 1px solid #4a4f57; border-radius: 7px; padding: 4px; box-shadow: 0 8px 28px #000a; z-index: 10; max-height: 60vh; overflow: auto; display: grid; margin: 0; color: inherit; inset: auto; }
 dialog.list::backdrop { background: none; }
+#mode { margin-right: 10px; } #mode button { padding: 4px 13px; font-size: 13px; }
+#stage > svg.items { overflow: hidden; }
+.items .rm-s-wood { fill: #7e522e; fill-opacity: .13; }
+.stencils { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.stencils button { display: grid; gap: 3px; justify-items: center; align-content: start; padding: 4px 2px; font-size: 11.5px; line-height: 1.2; text-align: center; }
+.stencils .sample { width: 56px; height: 56px; padding: 0; }
 .remarks { display: grid; gap: 1px; max-height: 300px; overflow: auto; scrollbar-width: thin; }
 .remarks button { display: flex; gap: 8px; text-align: left; padding: 4px 6px; align-items: flex-start; }
 .remarks b { flex: none; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: #c4127a; color: #fff; font: 600 11.5px/20px system-ui, sans-serif; text-align: center; }
@@ -217,7 +224,8 @@ const ICONS = {
   sleft: 'M10 7h10v10H10zM3 12h7', sright: 'M4 7h10v10H4zM14 12h7', stop: 'M6 11h12v9H6zM12 3v8', sbottom: 'M6 4h12v9H6zM12 13v8',
   straight: 'M4 18L20 6', elbow: 'M4 18V7h16', curve: 'M4 18Q4 7 20 7',
   remark: 'M12 21l-5-7.500a6.500 6.500 0 1110 0zM12 7v5M9.500 9.500h5', eye: 'M3 12q9-13 18 0-9 13-18 0zM9.500 12a2.500 2.500 0 105 0 2.500 2.500 0 10-5 0', shut: 'M3 12q9-13 18 0-9 13-18 0zM5 20L19 4',
-  point: 'M5 19L19 5M10 5h9v9', round: 'M5 12a7 7 0 1014 0 7 7 0 10-14 0', box: 'M5 6h14v12H5z', free: 'M4 16c3-9 6-9 6-3s3 6 5 0 3-6 5-6',
+  toback: 'M5 20h14M12 4v11M8 11l4 4 4-4', back: 'M12 5v13M8 14l4 4 4-4', fore: 'M12 19V6M8 10l4-4 4 4', tofront: 'M5 4h14M12 20V9M8 13l4-4 4 4',
+  stencil: 'M12 3l6 9h-4l4 5H6l4-5H6zM12 17v4', pen: 'M6 18l3-10 8-3 2 2-3 8-10 3zM6 18l6-6', point: 'M5 19L19 5M10 5h9v9', round: 'M5 12a7 7 0 1014 0 7 7 0 10-14 0', box: 'M5 6h14v12H5z', free: 'M4 16c3-9 6-9 6-3s3 6 5 0 3-6 5-6',
   none: 'M4 12h16', dot: 'M9 12h11M5.500 12a1.500 1.500 0 103 0 1.500 1.500 0 10-3 0', ring: 'M10 12h10M4 12a3 3 0 106 0 3 3 0 10-6 0', square: 'M9 12h11M4 9.500h5v5H4z', arrow: 'M4 12h16M10 7l-6 5 6 5',
 };
 function icon(name) {
@@ -262,12 +270,13 @@ const mapOf = key => START.maps.find(m => m.map === key) || { map: key, name: ke
 const shortName = m => m.name + (m.line ? ' ' + (m.line.match(/#\d+/) || ['(' + m.line + ')'])[0] : '');
 
 const newTab = key => ({
-  map: key, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, view: null,
+  map: key, mode: 'labels', nodes: null, made: null, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, view: null,
   shown: { label: {} }, wrong: new WeakSet(), dirty: false, kept: null, job: null, result: null, compare: false, split: SIDE / 2, busy: '',
 });
 
 function select(t, keys, nodeAt = null) {
   dropUnwritten(t, keys);
+  if (keys.join() !== 'item:' + t.nodes) t.nodes = null;
   t.sel = keys; t.node = nodeAt;
   paint();
 }
@@ -297,7 +306,11 @@ function step(t, from, to) {                             // undo and redo
   const s = t[from].pop();
   if (!s) return;
   t[to].push({ state: t.state, sel: t.sel, node: t.node });
-  t.state = s.state; t.sel = s.sel.filter(k => exists(t, k)); t.node = null; t.merge = null;
+  const was = t.state;
+  t.state = s.state; t.node = null; t.merge = null;
+  if (was.decor !== s.state.decor) t.mode = 'shapes';    // where one sees what came back
+  else if (['labels', 'removed', ...ONES].some(k => was[k] !== s.state[k])) t.mode = 'labels';
+  t.sel = s.sel.filter(k => exists(t, k) && ORDER[t.mode].includes(splitKey(k)[0]));
   changed(t);
 }
 const undo = t => step(t, 'undo', 'redo'), redo = t => step(t, 'redo', 'undo');
@@ -369,12 +382,12 @@ function intern(state, like) {
   return out;
 }
 function takeDoc(t, doc, state) {                        // a tab's files are as `doc` says; its state is `state`, or the files'
+  if (!same(doc.pics, t.doc?.pics)) t.stage = null;
   t.doc = doc; t.base = doc.base;
   remember(t, doc.base.state, doc.drawn);
   t.state = state ? intern(state, doc.base.state) : doc.base.state;
   t.dirty = !same(t.state, t.base.state);
   t.sel = t.sel.filter(k => exists(t, k));
-  t.stage = null;
 }
 async function load(t) {
   if (t.doc || t.busy) return;
@@ -383,9 +396,13 @@ async function load(t) {
     const doc = await call('GET', `/api/map/${t.map}`);
     takeDoc(t, doc);
     t.busy = '';
+    const files = START.changed.find(c => c.map === t.map)?.files || [];
+    t.made = files.includes('map.svg') || !files.includes(t.doc.alternate_of ? 'alternate.patch' : 'decor.svg') ? t.base.state.decor : null;      // the shapes that the picture shows; null: saved and not composed yet
     for (const p of doc.problems || []) note(p, { bad: true });
     if (doc.draft) {
-      t.state = intern(doc.draft.state, doc.base.state); t.kept = new Date();
+      const state = { ...doc.draft.state };
+      for (const k of ['remarks', 'decor']) if (!(k in state) && k in doc.base.state && !doc.behind.length) state[k] = doc.base.state[k];      // of an editor that did not know them
+      t.state = intern(state, doc.base.state); t.kept = new Date();
       t.over = doc.draft.rev; t.hasDraft = true;
       t.dirty = !same(t.state, t.base.state);
       if (doc.behind.length) { t.base = doc.draft.base; t.dirty = true; paint(); paintTabs(); await behind(t, doc.behind); }
@@ -406,7 +423,7 @@ async function behind(t, files) {
     await hush(t);
     if (got === 'rebase') {
       const r = await call('POST', `/api/rebase/${t.map}`, { state: t.state, base: t.base });
-      takeDoc(t, r.doc, r.state);
+      takeDoc(t, r.doc, r.state); t.made = t.base.state.decor;
       t.undo = []; t.redo = []; changed(t); done();
       if (r.both.length) await ask('Changed by both', ['These were changed in the files and by you. Yours stay, so have a look at them:', h('ul', {}, r.both.map(id => h('li', {}, nameOf(t, id))))], [['All right', 'ok', 'main']]);
       else note('Your changes are on the new files. Have a look, then save.', { good: true });
@@ -414,7 +431,7 @@ async function behind(t, files) {
     }
     if (got === 'drop') {
       await call('DELETE', `/api/draft/${t.map}`, signed({}));
-      takeDoc(t, await call('GET', `/api/map/${t.map}`));
+      takeDoc(t, await call('GET', `/api/map/${t.map}`)); t.made = t.base.state.decor;
       t.undo = []; t.redo = []; t.touched = false; t.kept = null; t.hasDraft = false; paint(); paintTabs(); lists();
     }
   } catch (e) { failed('That did not work. Your changes are still here.', e); } finally { done(); }
@@ -478,9 +495,9 @@ async function watch(t, job) {
     if (j.state === 'done') {
       let doc;
       do { while (t.before || t === tab && gesture) await wait(100); doc = await call('GET', `/api/map/${t.map}`); } while (t.before);
-      if (same(doc.base.files, t.base.files)) adopt(t, doc, t.dirty ? { ...t.base.state } : t.state);
+      if (same(doc.base.files, t.base.files)) { adopt(t, doc, t.dirty ? { ...t.base.state } : t.state); t.made = t.base.state.decor; }
       else if (t.dirty) await behind(t, Object.keys(doc.base.files).filter(f => doc.base.files[f] !== t.base.files[f]));
-      else { takeDoc(t, doc); t.undo = []; t.redo = []; note(`The files of ${name} were changed meanwhile. This is how they are now.`); }
+      else { takeDoc(t, doc); t.made = t.base.state.decor; t.undo = []; t.redo = []; note(`The files of ${name} were changed meanwhile. This is how they are now.`); }
       const open = () => { show(t); t.compare = true; paint(); };
       if (t === tab && !t.dirty && $('typing').hidden) open();
       else note(`${name} is composed.`, { good: true, stay: true, act: ['Compare before and after', open] });
@@ -500,8 +517,8 @@ function show(t) {
   if (tab?.before) settle(tab);
   if (gesture) endGesture(true);
   if (tab?.state) dropUnwritten(tab);
-  if (TOOLS[tool]) tool = 'select';
-  tab = t;
+  if (tool !== 'select') { tool = 'select'; pen = null; }
+  ghost = null; tab = t;
   try { localStorage.setItem('edit.tabs', JSON.stringify({ at: t?.map })); } catch (e) {}
   panelSign = '';
   if (t) load(t);
@@ -587,6 +604,8 @@ let boxes = new WeakMap();
 const scale = document.createElementNS(NS, 'svg');       // where a text is measured: on the page, and out of sight
 scale.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden';
 document.body.append(scale);
+const symbols = scale.cloneNode();                        // the stencils, for every <use> of the page
+document.body.append(symbols);
 function boxOf(d) {
   let box = boxes.get(d);
   if (!box) {
@@ -726,6 +745,7 @@ function paintNow() {
     if (!t.view) fit(t);
     if (!t.stage || $('stage').firstChild !== t.stage.below) { t.stage = buildStage(t); paintView(); }
     paintLabels(t);
+    paintShapes(t);
     drawMissing(t);
     paintCompare(t);
   } else $('divider').hidden = true;
@@ -915,10 +935,10 @@ for (const k of ONES) KINDS[k] = {                       // the title and the co
   panel: t => onePanel(t, k),
 };
 const kindOf = key => { const [k, id] = splitKey(key); return [KINDS[k], id]; };
-const ORDER = ['remark', 'compass', 'title', 'label'];   // what lies on top is hit first
+const ORDER = { labels: ['remark', 'compass', 'title', 'label'], shapes: ['remark', 'item'] };       // what a mode has; what lies on top is hit first
 function hitAt(p) {
   const tol = 7 / tab.view.z;
-  for (const k of ORDER) { const id = KINDS[k].hit(tab, p, tol); if (id !== undefined) return `${k}:${id}`; }
+  for (const k of ORDER[tab.mode]) { const id = KINDS[k].hit(tab, p, tol); if (id !== undefined) return `${k}:${id}`; }
   return null;
 }
 function handleAt(q) {                                   // the handle under a point of the view: only when one thing is selected
@@ -938,7 +958,7 @@ try { snaps = localStorage.getItem('edit.snaps') !== 'no'; } catch (e) {}
 function setSnaps(on) { snaps = on; try { localStorage.setItem('edit.snaps', on ? 'yes' : 'no'); } catch (e) {} paint(); note(on ? 'Snapping is on. Hold ' + CTRL + ' to drag freely.' : 'Snapping is off.'); }
 const upright = g => { const c = corners(g), x = c.map(p => p[0]), y = c.map(p => p[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; };
 const round = boxes => boxes.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
-const allKeys = t => Object.entries(KINDS).flatMap(([k, K]) => K.ids(t).map(id => `${k}:${id}`)).filter(key => { const [K, id] = kindOf(key); return K.geom(t, id); });
+const allKeys = t => ORDER[t.mode].flatMap(k => KINDS[k].ids(t).map(id => `${k}:${id}`)).filter(key => { const [K, id] = kindOf(key); return K.geom(t, id); });
 const boxNow = (t, key) => { const [K, id] = kindOf(key); return upright(K.geom(t, id)); };
 function marksOf(t, skip, points = []) {                 // [axis, where, from, to] of all that one can snap to
   const out = [];
@@ -976,10 +996,12 @@ function paintOver() {
   const out = [], pt = p => toView(p).map(v => v.toFixed(1)).join(','), two = (d, wide = 1.5, col = '#6fb0ff') => `<path d="${d}" fill="none" stroke="#0b1420" stroke-opacity=".55" stroke-width="${wide + 2}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${wide}"/>`;
   const frame = (key, wide, col) => {
     const [k, id] = kindOf(key), g = k.geom(tab, id);
-    if (g && k.frame !== false) out.push(two('M' + corners(g, PAD / tab.view.z).map(pt).join('L') + 'Z', wide, col));
+    const f = k.line?.(tab, id);
+    if (f?.d && !f.use) out.push(outlineOf(f, col || '#6fb0ff', wide || 1.5));
+    if (g && k.frame !== false && !(f?.segs && (f.line || tab.nodes === id))) out.push(two('M' + corners(g, PAD / tab.view.z).map(pt).join('L') + 'Z', wide, col));
     return g;
   };
-  out.push(overRemarks());
+  out.push(overRemarks(), overShapes());
   if (hover && !gesture && !tab.sel.includes(hover) && exists(tab, hover)) frame(hover, 1, '#d6e8ff');
   for (const key of tab.sel) if (!(typed && 'label:' + typed.id === key) && exists(tab, key)) frame(key);
   if (tab.sel.length === 1 && !typed && exists(tab, tab.sel[0])) {
@@ -1010,7 +1032,7 @@ const TOOLS = {};
 let last = { style: 'building', line: false };           // of a new label
 try { last = { ...last, ...JSON.parse(localStorage.getItem('edit.last') || '{}') }; } catch (e) {}
 const keepLast = more => { last = { ...last, ...more }; try { localStorage.setItem('edit.last', JSON.stringify(last)); } catch (e) {} };
-function setTool(name) { tool = name; panelSign = ''; paint(); cursor(); }
+function setTool(name) { if (name !== 'pen') pen = null; tool = name; panelSign = ''; paint(); cursor(); }
 const inView = ev => { const b = $('view').getBoundingClientRect(); return [ev.clientX - b.left, ev.clientY - b.top]; };
 function cursor() {
   let c = 'default', tip = '';
@@ -1026,7 +1048,7 @@ function cursor() {
     }
   }
   $('view').style.cursor = c;
-  $('hint').textContent = tab?.compare ? 'Drag the line to compare. Esc goes back to the labels' : tip || (tab?.state ? 'Click a label to change it. T: a new label. ?: all keys' : '');
+  $('hint').textContent = tab?.compare ? 'Drag the line to compare. Esc goes back to the labels' : tip || (tab?.state ? shaping(tab) ? 'Click a shape to change it. T: a stencil. P: a new shape. M: labels. ?: all keys' : 'Click a label to change it. T: a new label. ?: all keys' : '');
 }
 $('view').addEventListener('pointerdown', ev => {
   if (!tab?.state || ev.target.closest('#notes, #empty, #typing, #divider')) return;
@@ -1047,7 +1069,7 @@ $('view').addEventListener('pointerdown', ev => {
     else {
       const key = hitAt(p);
       if (ev.shiftKey && key) return select(tab, tab.sel.includes(key) ? tab.sel.filter(k => k !== key) : [...tab.sel, key]);
-      if (!key) { gesture = { type: 'frame', q, from: p, to: p, was: ev.shiftKey ? tab.sel : [] }; select(tab, gesture.was); }
+      if (!key || !tab.sel.includes(key) && kindOf(key)[0].calm?.(tab, splitKey(key)[1])) { gesture = { type: 'frame', click: key, q, from: p, to: p, was: ev.shiftKey ? tab.sel : [] }; select(tab, gesture.was); }
       else { if (!tab.sel.includes(key)) select(tab, [key]); else tab.node = null; const [K, id] = kindOf(key); K.press?.(tab, id, p); gesture = { type: 'move', q, from: p, state: tab.state }; }
     }
   }
@@ -1061,7 +1083,7 @@ $('view').addEventListener('pointermove', ev => {
   $('at').textContent = `${Math.round(p[0])}, ${Math.round(p[1])} px`;
   const c = [Math.floor((p[0] - 64) / 128), Math.floor((p[1] - 64) / 128)];
   $('cell').textContent = c.every(v => v >= 0 && v < 15) ? `${'ABCDEFGHIJKLMNO'[c[0]]}-${c[1] + 1}` : '';
-  if (!g) { const was = hover; cursor(); if (was !== hover) paintOver(); return; }
+  if (!g) { const was = hover; cursor(); if (was !== hover || TOOLS[tool]?.follows) paintOver(); return; }
   if (g.type === 'pan') { panBy(mouse[0] - g.q[0], mouse[1] - g.q[1]); g.q = mouse; if (tab.compare) paintCompare(tab); return; }
   if (!g.moved && dist(mouse, g.q) < 3) return;          // a click with a shaking hand moves nothing
   g.moved = true; g.to = p; g.ev = ev;
@@ -1088,7 +1110,7 @@ function drag(g) {
     live(tab, k.drag(g.state, tab, id, g.hd, g.from, to, g.ev));
   } else if (g.type === 'frame') {
     const box = round([[...g.from, ...g.from], [...g.to, ...g.to]]);
-    tab.sel = [...new Set([...g.was, ...allKeys(tab).filter(key => { const [K, id] = kindOf(key); return overlaps(K.geom(tab, id), box); })])];
+    tab.sel = [...new Set([...g.was, ...allKeys(tab).filter(key => { const [K, id] = kindOf(key); return K.inFrame ? K.inFrame(tab, id, box) : overlaps(K.geom(tab, id), box); })])];
     paint();
   }
   else paintOver();
@@ -1100,6 +1122,7 @@ function endGesture(stop) {
   if (stop) { if (g.type === 'frame') tab.sel = g.was; else if (g.type !== 'pan') cancel(tab); }
   else if (g.type === 'new') newLabel(g.from, g.moved ? g.to : null);
   else if (g.type === 'tool') g.end?.(g);
+  else if (g.type === 'frame' && g.click && !g.moved) select(tab, [g.click]);
   else if (g.type !== 'pan' && g.type !== 'frame') settle(tab);
   cursor(); paint();
 }
@@ -1108,10 +1131,12 @@ $('view').addEventListener('pointercancel', () => endGesture(true));
 $('view').addEventListener('pointerleave', () => { if (!gesture) { mouse = null; hover = null; $('at').textContent = $('cell').textContent = ''; paintOver(); } });
 $('view').addEventListener('auxclick', ev => ev.preventDefault());
 $('view').addEventListener('dblclick', ev => {
+  if (tool === 'pen' && pen) return addShape(tab, pen);
   if (!tab?.state || tab.compare || tool !== 'select' || ev.target.closest('#notes, #empty, #typing, #divider')) return;
   const key = hitAt(toMap(inView(ev)));
   if (key?.startsWith('label:') && !handleAt(inView(ev))) typeText(tab, key.slice(6));
   if (key?.startsWith('remark:')) typeRemark(tab);
+  if (key?.startsWith('item:') && tab.nodes !== key.slice(5) && !formOf(item(tab, key.slice(5))).line) showNodes(tab, key.slice(5));
 });
 // A wheel zooms, two fingers on a touchpad move the map, a pinch (which comes as Ctrl+wheel) zooms.
 let wheel = { at: 0, pad: false };
@@ -1180,6 +1205,9 @@ function copySel(t) {
 }
 function paste(t) {
   if (!clip) return;
+  const first = clip.things[0][0], mode = first === 'item' ? 'shapes' : first === 'remark' ? t.mode : 'labels';
+  setMode(t, mode);
+  if (t.mode !== mode) return;
   const by = t.map === clip.map ? 24 * ++clip.times : 0, sel = [];
   let state = t.state;
   for (const [k, thing] of clip.things) { let key; [state, key] = KINDS[k].paste(state, t, thing, [by, by]); sel.push(key); }
@@ -1450,6 +1478,561 @@ function remarkKey(k) {                                  // -> whether the key w
   return true;
 }
 
+// ---- shapes ----------------------------------------------------------------------------------------------------------------------
+// The stencils and shapes of decor.svg, in a mode of their own (`tab.mode`). In the state they are `decor.items`, elements as tag and
+// attributes, in px of the map; compose decides how they look in the end. What can be edited by nodes is read into pieces, each
+// {c: M L C Q A or Z, p: its end, a, b: its handles, r: the numbers of an arc}, and written back. `tab.nodes` is the id of the shape
+// whose nodes show, `tab.node` the number of the chosen one.
+const LAYERS = ['water', 'stairs', 'landmarks', 'decorations'], ATTRS = new Set(['class', 'd', 'points', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'x1', 'y1', 'x2', 'y2', 'transform', 'href', 'fill-rule']);
+const shaping = t => t?.mode === 'shapes';
+const itemsOf = state => state.decor?.items || [], item = (t, id, state = t.state) => itemsOf(state).find(i => i.id === id);
+const setItems = (state, items, more) => ({ ...state, decor: { ...state.decor, ...more, items } });
+const setItem = (state, id, f) => setItems(state, itemsOf(state).map(i => i.id === id ? f(i) : i));
+const withAttrs = (i, more) => ({ ...i, attrs: clean({ ...i.attrs, ...more }) });
+const oneItem = t => shaping(t) && t.sel.length === 1 && t.sel[0].startsWith('item:') ? item(t, t.sel[0].slice(5)) : null;
+const n2 = v => String(r2(v) || 0), pair = p => `${n2(p[0])},${n2(p[1])}`;
+
+function readPath(d) {                                   // null for what is no path
+  const need = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 }, gap = /[\s,]*/y, num = /[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/y, flag = /[01]/y, out = [];
+  let i = 0, c = '', at = [0, 0], start = [0, 0], last = null;
+  const take = re => { gap.lastIndex = i; gap.test(d); i = gap.lastIndex; re.lastIndex = i; const m = re.exec(d); if (!m) throw 0; i = re.lastIndex; return +m[0]; };
+  try {
+    for (;;) {
+      gap.lastIndex = i; gap.test(d); i = gap.lastIndex;
+      if (i >= d.length) return out.length ? out : null;
+      if (/[a-zA-Z]/.test(d[i])) c = d[i++]; else if (!c || c === 'Z' || c === 'z') return null;
+      const C = c.toUpperCase(), v = [], rel = c !== C ? at : [0, 0];
+      if (!(C in need) || !out.length && C !== 'M') return null;
+      for (let k = 0; k < need[C]; k++) v.push(take(C === 'A' && (k === 3 || k === 4) ? flag : num));
+      const p = k => [v[k] + rel[0], v[k + 1] + rel[1]], back = w => last?.c === w[0] || last?.c === w[1] ? sub(add(at, at), last.c === 'C' ? last.b : last.a) : at;
+      let s;
+      if (C === 'Z') s = { c: 'Z', p: start };
+      else if (C === 'M' || C === 'L') s = { c: C, p: p(0) };
+      else if (C === 'H') s = { c: 'L', p: [v[0] + rel[0], at[1]] };
+      else if (C === 'V') s = { c: 'L', p: [at[0], v[0] + rel[1]] };
+      else if (C === 'C') s = { c: 'C', a: p(0), b: p(2), p: p(4) };
+      else if (C === 'S') s = { c: 'C', a: back('CC'), b: p(0), p: p(2) };
+      else if (C === 'Q') s = { c: 'Q', a: p(0), p: p(2) };
+      else if (C === 'T') s = { c: 'Q', a: back('QQ'), p: p(0) };
+      else s = { c: 'A', r: v.slice(0, 5), p: p(5) };
+      if (last?.c === 'Z' && s.c !== 'M' && s.c !== 'Z') out.push({ c: 'M', p: start });
+      if (s.c === 'M') start = s.p;
+      out.push(s); last = s; at = s.p;
+      if (c === 'M') c = 'L'; else if (c === 'm') c = 'l';
+    }
+  } catch (e) { return null; }
+}
+const writePath = segs => segs.map(s => s.c === 'Z' ? 'Z' : s.c + (s.c === 'C' ? `${pair(s.a)} ${pair(s.b)} ` : s.c === 'Q' ? pair(s.a) + ' ' : s.c === 'A' ? s.r.map(n2).join(' ') + ' ' : '') + pair(s.p)).join(' ');
+function arcPoints(p0, [rx, ry, phi, large, sweep], p1, steps = 32) {       // as layout.arc_points
+  rx = Math.abs(rx); ry = Math.abs(ry);
+  if (p0[0] === p1[0] && p0[1] === p1[1]) return [];
+  if (!rx || !ry) return [p1];
+  const t = phi * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), dx = (p0[0] - p1[0]) / 2, dy = (p0[1] - p1[1]) / 2, a = c * dx + s * dy, b = -s * dx + c * dy;
+  const grow = Math.sqrt(Math.max((a / rx) ** 2 + (b / ry) ** 2, 1));
+  rx *= grow; ry *= grow;
+  const q = (a / rx) ** 2 + (b / ry) ** 2, k = Math.sqrt(Math.max(1 / q - 1, 0)) * (!!large !== !!sweep ? 1 : -1), ca = k * rx * b / ry, cb = -k * ry * a / rx;
+  const cx = c * ca - s * cb + (p0[0] + p1[0]) / 2, cy = s * ca + c * cb + (p0[1] + p1[1]) / 2, t0 = Math.atan2((b - cb) / ry, (a - ca) / rx);
+  let turn = Math.atan2((-b - cb) / ry, (-a - ca) / rx) - t0;
+  if (sweep && turn <= 0) turn += 2 * Math.PI; else if (!sweep && turn >= 0) turn -= 2 * Math.PI;
+  const n = Math.max(Math.ceil(Math.abs(turn) / (2 * Math.PI) * steps - 1e-9), 1), out = [];
+  for (let i = 1; i < n; i++) { const w = t0 + turn * i / n, u = rx * Math.cos(w), v = ry * Math.sin(w); out.push([cx + c * u - s * v, cy + s * u + c * v]); }
+  return [...out, p1];
+}
+const along = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+function curve(p0, s, steps = 12) {                      // the points of a piece after its start
+  if (s.c === 'A') return arcPoints(p0, s.r, s.p);
+  if (s.c !== 'C' && s.c !== 'Q') return [s.p];
+  return Array.from({ length: steps }, (_, i) => {
+    const u = (i + 1) / steps, a = along(p0, s.a, u), b = s.c === 'C' ? along(s.a, s.b, u) : along(s.a, s.p, u);
+    return s.c === 'Q' ? along(a, b, u) : along(along(a, b, u), along(b, along(s.b, s.p, u), u), u);
+  });
+}
+
+// What an item is on the map: {segs: of what has nodes, use: of a stencil, d: its line, box, filled}
+const forms = new WeakMap();
+const num = v => parseFloat(v) || 0, sizeOf = href => START.stencils.find(s => '#rm-' + s.id === href);
+function formOf(i) {
+  let f = forms.get(i);
+  if (!f) forms.set(i, f = makeForm(i));
+  return f;
+}
+function makeForm(i) {
+  const a = i.attrs, f = { filled: /\brm-f-|\brm-s-wood\b/.test(a.class || '') };
+  if (i.tag === 'g') {
+    const m = /^\s*translate\(\s*([-\d.e]+)[\s,]*([-\d.e]*)/.exec(a.transform || ''), by = m ? [num(m[1]), num(m[2])] : [0, 0];
+    const kids = insideOf(i).map(k => formOf(k)).filter(k => k.box);
+    f.kids = kids; f.by = by; f.d = kids.map(k => k.d).join(' ');
+    f.box = kids.length ? roundPoints(kids.flatMap(k => [k.box.slice(0, 2), k.box.slice(2)]).map(p => add(p, by))) : null;
+    return f;
+  }
+  if (i.tag === 'use') {
+    f.use = readUse(a);
+    const u = f.use, c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => turned([u.at[0] + x * u.w / 2, u.at[1] + y * u.h / 2], u.at, u.turn));
+    f.d = 'M' + c.map(pair).join('L') + 'Z'; f.box = roundPoints(c); f.filled = true;
+    return f;
+  }
+  if (i.tag === 'path') f.segs = readPath(a.d || '');
+  if (i.tag === 'line') f.segs = [{ c: 'M', p: [num(a.x1), num(a.y1)] }, { c: 'L', p: [num(a.x2), num(a.y2)] }];
+  if (i.tag === 'polygon' || i.tag === 'polyline') {
+    const v = (a.points || '').split(/[\s,]+/).filter(Boolean).map(num), ps = Array.from({ length: v.length >> 1 }, (_, n) => [v[2 * n], v[2 * n + 1]]);
+    if (ps.length > 1) f.segs = [...ps.map((p, n) => ({ c: n ? 'L' : 'M', p })), ...(i.tag === 'polygon' ? [{ c: 'Z', p: ps[0] }] : [])];
+  }
+  if (i.tag === 'rect') { const [x, y, w, hh] = [a.x, a.y, a.width, a.height].map(num); f.box = [x, y, x + w, y + hh]; f.d = `M${n2(x)},${n2(y)}h${n2(w)}v${n2(hh)}h${n2(-w)}Z`; }
+  if (i.tag === 'circle' || i.tag === 'ellipse') {
+    const x = num(a.cx), y = num(a.cy), rx = num(i.tag === 'circle' ? a.r : a.rx), ry = num(i.tag === 'circle' ? a.r : a.ry);
+    f.box = [x - rx, y - ry, x + rx, y + ry]; f.d = `M${n2(x - rx)},${n2(y)}a${n2(rx)} ${n2(ry)} 0 1 0 ${n2(2 * rx)} 0a${n2(rx)} ${n2(ry)} 0 1 0 ${n2(-2 * rx)} 0Z`;
+  }
+  if (f.segs) {
+    let at = [0, 0];
+    f.box = roundPoints(f.segs.flatMap(s => { const ps = curve(at, s); at = s.p; return ps; })); f.d = writePath(f.segs);
+    f.closed = f.segs.some(s => s.c === 'Z') || dist(f.segs[0].p, f.segs.at(-1).p) < .05 && f.segs.length > 3;
+    f.line = f.segs.length === 2 && f.segs[1].c === 'L';
+  } else if (f.box) f.closed = true;
+  return f;
+}
+function writeSegs(i, segs) {
+  const straight = segs.every((s, n) => n ? s.c === 'L' || s.c === 'Z' && n === segs.length - 1 : true), ps = segs.filter(s => s.c !== 'Z').map(s => s.p);
+  if (i.tag === 'line' && ps.length === 2) return withAttrs(i, { x1: n2(ps[0][0]), y1: n2(ps[0][1]), x2: n2(ps[1][0]), y2: n2(ps[1][1]) });
+  if (i.tag !== 'path' && straight) return withAttrs({ ...i, tag: segs.at(-1).c === 'Z' ? 'polygon' : 'polyline' }, { points: ps.map(pair).join(' '), x1: undefined, y1: undefined, x2: undefined, y2: undefined });
+  return withAttrs({ ...i, tag: 'path' }, { d: writePath(segs), points: undefined, x1: undefined, y1: undefined, x2: undefined, y2: undefined });
+}
+function readUse(a) {                                    // {at: its middle, w, h, turn, flip}: upright, then mirrored left to right, then turned
+  let m = [1, 0, 0, 1, 0, 0];
+  const by = n => { m = [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]]; };
+  for (const [, name, args] of (a.transform || '').matchAll(/(translate|rotate|scale)\s*\(([^)]*)\)/g)) {
+    const v = args.split(/[\s,]+/).filter(Boolean).map(num);
+    if (name === 'translate') by([1, 0, 0, 1, v[0], v[1] || 0]);
+    if (name === 'scale') by([v[0], 0, 0, v[1] ?? v[0], 0, 0]);
+    if (name === 'rotate') { const t = v[0] * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), [x, y] = [v[1] || 0, v[2] || 0]; by([c, s, -s, c, x - c * x + s * y, y - s * x - c * y]); }
+  }
+  const own = sizeOf(a.href)?.size || [40, 40], w = num(a.width) || own[0], hh = num(a.height) || own[1], x = num(a.x) + w / 2, y = num(a.y) + hh / 2, flip = m[0] * m[3] - m[1] * m[2] < 0;
+  return { at: [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]], w: w * Math.hypot(m[0], m[1]), h: hh * Math.hypot(m[2], m[3]), flip, turn: r2(Math.atan2(flip ? -m[1] : m[1], flip ? -m[0] : m[0]) * 180 / Math.PI) };
+}
+function writeUse(i, u) {
+  const [x, y] = u.at, turn = r2(((u.turn + 180) % 360 + 360) % 360 - 180), how = [turn && `rotate(${n2(turn)} ${n2(x)} ${n2(y)})`, u.flip && `translate(${n2(2 * x)} 0) scale(-1 1)`].filter(Boolean).join(' ');
+  return withAttrs(i, { x: n2(x - u.w / 2), y: n2(y - u.h / 2), width: n2(u.w), height: n2(u.h), transform: how || undefined });
+}
+function insideOf(i) {                                   // the shapes in a group, as items: read as XML, never as the page's own
+  const doc = new DOMParser().parseFromString(`<g xmlns="${NS}">${i.inside || ''}</g>`, 'image/svg+xml'), out = [];
+  for (const e of doc.documentElement.children) if (['use', 'path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse'].includes(e.localName)) out.push({ tag: e.localName, attrs: Object.fromEntries([...e.attributes].map(a => [a.name, a.value])) });
+  return out;
+}
+// The same shape in another place: `f` for its points, `k` how much larger, `turn` in degrees
+function mapSegs(segs, f, k = 1, turn = 0) {
+  return segs.map(s => ({ ...s, p: f(s.p), ...(s.a && { a: f(s.a) }), ...(s.b && { b: f(s.b) }), ...(s.r && { r: [s.r[0] * k, s.r[1] * k, s.r[2] + turn, s.r[3], s.r[4]] }) }));
+}
+function movedItem(i, by) {
+  const f = formOf(i), a = i.attrs, m = p => add(p, by);
+  if (f.use) return writeUse(i, { ...f.use, at: m(f.use.at) });
+  if (f.segs) return writeSegs(i, mapSegs(f.segs, m));
+  if (i.tag === 'g') return withAttrs(i, { transform: `translate(${n2(f.by[0] + by[0])} ${n2(f.by[1] + by[1])})` });
+  if (i.tag === 'rect') return withAttrs(i, { x: n2(num(a.x) + by[0]), y: n2(num(a.y) + by[1]) });
+  if (f.box) return withAttrs(i, { cx: n2(num(a.cx) + by[0]), cy: n2(num(a.cy) + by[1]) });
+  return i;
+}
+
+// ---- nodes
+function nodesOf(segs) {                                 // [{s: its piece, twin: the piece that ends on it again, from: its subpath's first node}], pieces [{s, n}]: s null closes
+  const nodes = [], pieces = [];
+  let i = 0;
+  while (i < segs.length) {
+    let e = i + 1;
+    while (e < segs.length && segs[e].c !== 'M') e++;
+    const z = segs[e - 1].c === 'Z', last = z ? e - 2 : e - 1, first = nodes.length, twin = last > i + 1 && dist(segs[last].p, segs[i].p) < .05 ? last : null;
+    for (let s = i; s <= last; s++) {
+      if (s > i) pieces.push({ s, n: nodes.length - 1 });
+      if (s !== twin) nodes.push({ s, p: segs[s].p, first, closed: z || twin !== null, ...(s === i && { twin }) });
+    }
+    if (z && twin === null && last > i) pieces.push({ s: null, before: e - 1, n: nodes.length - 1, to: segs[i].p });
+    i = e;
+  }
+  return { nodes, pieces };
+}
+function moveNode(segs, n, by) {                         // its handles go along
+  const node = nodesOf(segs).nodes[n], out = segs.map(s => ({ ...s })), m = p => add(p, by), half = p => add(p, [by[0] / 2, by[1] / 2]);
+  for (const s of [node.s, node.twin].filter(s => s != null)) {
+    out[s].p = m(out[s].p);
+    if (out[s].c === 'C') out[s].b = m(out[s].b);
+    if (out[s].c === 'Q') out[s].a = half(out[s].a);
+  }
+  const next = out[node.s + 1];
+  if (next?.c === 'C') next.a = m(next.a);
+  if (next?.c === 'Q') next.a = half(next.a);
+  for (let i = node.s + 1; node.twin !== undefined && i < out.length && out[i].c !== 'M'; i++) if (out[i].c === 'Z') out[i].p = out[node.s].p;
+  return out;
+}
+function splitPiece(segs, i) {                           // a node in the middle of a piece -> the pieces; the new node is number n + 1
+  const { s, n, before, to } = nodesOf(segs).pieces[i], out = [...segs];
+  if (s === null) { out.splice(before, 0, { c: 'L', p: mid(segs[before - 1].p, to) }); return [out, n + 1]; }
+  const p0 = segs[s - 1].p, q = segs[s];
+  let two;
+  if (q.c === 'C') { const a = mid(p0, q.a), b = mid(q.a, q.b), c = mid(q.b, q.p), d = mid(a, b), e = mid(b, c), m = mid(d, e); two = [{ c: 'C', a, b: d, p: m }, { c: 'C', a: e, b: c, p: q.p }]; }
+  else if (q.c === 'Q') { const a = mid(p0, q.a), b = mid(q.a, q.p); two = [{ c: 'Q', a, p: mid(a, b) }, { c: 'Q', a: b, p: q.p }]; }
+  else if (q.c === 'A') { const ps = arcPoints(p0, q.r, q.p, 64), r = [...q.r.slice(0, 3), 0, q.r[4]]; two = [{ c: 'A', r, p: ps.length > 1 ? ps[(ps.length >> 1) - 1] : mid(p0, q.p) }, { c: 'A', r, p: q.p }]; }
+  else two = [{ c: 'L', p: mid(p0, q.p) }, q];
+  out.splice(s, 1, ...two);
+  return [out, n + 1];
+}
+function lessNode(segs, n) {                             // null when too few would be left
+  const { nodes } = nodesOf(segs), node = nodes[n], own = nodes.filter(x => x.first === node.first), out = segs.map(s => ({ ...s }));
+  const begin = nodes[node.first].s;
+  let end = begin + 1;
+  while (end < segs.length && segs[end].c !== 'M') end++;
+  if (own.length <= (node.closed ? 3 : 2)) { if (end - begin === segs.length) return null; out.splice(begin, end - begin); return out; }
+  if (node.s === begin) {                                // the next one is the first
+    out[begin + 1] = { c: 'M', p: out[begin + 1].p };
+    if (node.twin != null) { const t = out[node.twin]; t.p = out[begin + 1].p; if (t.c === 'C') t.b = t.p; }
+    if (segs[end - 1].c === 'Z') out[end - 1].p = out[begin + 1].p;
+    out.splice(begin, 1);
+    return out;
+  }
+  const gone = out[node.s], next = out[node.s + 1];
+  if (next && (next.c === 'C' || next.c === 'L') && gone.c === 'C') out[node.s + 1] = { c: 'C', a: gone.a, b: next.c === 'C' ? next.b : next.p, p: next.p };
+  out.splice(node.s, 1);
+  return out;
+}
+const MANY = 500;                                        // more nodes than that in sight are not shown: one zooms in
+const inSight = p => { const q = toView(p); return q[0] > -20 && q[1] > -20 && q[0] < $('view').clientWidth + 20 && q[1] < $('view').clientHeight + 20; };
+function nodeHandles(t, segs) {
+  const { nodes, pieces } = nodesOf(segs), seen = nodes.map((x, i) => ({ ...x, i })).filter(x => inSight(x.p)), out = [];
+  if (seen.length > MANY) return [];
+  const chosen = nodes[t.node];
+  if (chosen) {
+    const mine = [[chosen.twin ?? chosen.s, 'b'], [chosen.twin ?? chosen.s, 'a', 'Q'], [chosen.s + 1, 'a']];
+    for (const [s, w, only] of mine) if (segs[s]?.[w] && (!only || segs[s].c === only)) out.push({ k: 'part', s, w, p: segs[s][w], from: chosen.p, look: 'circle', tip: 'Drag to bend the line here' });
+  }
+  for (const x of seen) out.push({ k: 'node', i: x.i, p: x.p, look: 'node', on: t.node === x.i, tip: 'Drag this node. Alt+click or Delete takes it away' });
+  pieces.forEach((x, i) => {
+    const a = x.s === null ? segs[x.before - 1].p : segs[x.s - 1].p, b = x.s === null ? x.to : segs[x.s].p;
+    if (dist(a, b) * t.view.z < 26) return;
+    const q = x.s === null ? null : segs[x.s], ps = q && q.c !== 'L' ? curve(a, q) : null, p = ps ? ps[(ps.length >> 1) - 1] || mid(a, b) : mid(a, b);
+    if (inSight(p)) out.push({ k: 'mid', i, p, look: 'small', tip: 'Drag to add a node' });
+  });
+  return out;
+}
+
+// ---- the kind of thing that is selected
+const pen2d = document.createElement('canvas').getContext('2d');
+const pathOf = f => f.path ||= new Path2D(f.d);
+let order = { of: null, all: [] };
+function topFirst(t) {                                   // the items as they lie, the uppermost first
+  const of = itemsOf(t.state);
+  if (order.of !== of) order = { of, all: LAYERS.flatMap(l => of.filter(i => i.layer === l)).reverse() };
+  return order.all;
+}
+const inItem = (i, p, tol) => {
+  const f = formOf(i), b = f.box;
+  if (!b || p[0] < b[0] - tol || p[1] < b[1] - tol || p[0] > b[2] + tol || p[1] > b[3] + tol) return false;
+  const q = f.by ? sub(p, f.by) : p;
+  if (f.kids) return f.kids.some(k => k.filled && pen2d.isPointInPath(pathOf(k), ...q, 'evenodd') || (pen2d.lineWidth = 2 * tol + 2, pen2d.isPointInStroke(pathOf(k), ...q)));
+  pen2d.lineWidth = 2 * tol + 2;
+  return f.filled && f.closed !== false && pen2d.isPointInPath(pathOf(f), ...q, i.attrs['fill-rule'] === 'evenodd' ? 'evenodd' : 'nonzero') || pen2d.isPointInStroke(pathOf(f), ...q);
+};
+const middleOf = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+KINDS.item = {
+  tip: 'Drag to move. Double click shows the nodes', loose: true, frame: true,
+  ids: t => itemsOf(t.state).map(i => i.id),
+  has: (t, id) => shaping(t) && !!item(t, id),
+  geom(t, id) {
+    const i = item(t, id), f = i && formOf(i);
+    if (!f?.box) return null;
+    if (f.use) { const { at, w, h: hh, turn } = f.use; return { box: [at[0] - w / 2, at[1] - hh / 2, at[0] + w / 2, at[1] + hh / 2], at, turn }; }
+    return { box: f.box, at: middleOf(f.box), turn: 0 };
+  },
+  hit: (t, p, tol) => topFirst(t).find(i => inItem(i, p, tol / 2))?.id,
+  calm: (t, id) => { const b = formOf(item(t, id)).box; return Math.min(b[2] - b[0], b[3] - b[1]) > 500; },          // a sea does not go along when one draws a frame over it
+  inFrame: (t, id, box) => { const b = formOf(item(t, id)).box; return b[0] >= box[0] && b[1] >= box[1] && b[2] <= box[2] && b[3] <= box[3]; },
+  move: (state, t, id, dx, dy) => setItem(state, id, i => movedItem(i, [dx, dy])),
+  line: (t, id) => formOf(item(t, id)),
+  handles(t, id) {
+    const i = item(t, id), f = formOf(i), g = this.geom(t, id), z = t.view.z;
+    if (!g || i.tag === 'g') return [];
+    if (f.segs && (t.nodes === id || f.line)) return nodeHandles(t, f.segs);
+    const cur = k => (k % 2) === (Math.round(g.turn / 90) & 1) ? 'nwse-resize' : 'nesw-resize', b = g.box;
+    if (i.tag === 'rect') return corners(g).map((p, k) => ({ k: 'size', i: k, p, look: 'square', cur: cur(k), tip: 'Drag this corner' }));
+    if (f.closed && !f.segs && !f.use) return [[b[2], g.at[1]], [g.at[0], b[3]], [b[0], g.at[1]], [g.at[0], b[1]]].map((p, k) => ({ k: 'radius', i: k, p, look: 'circle', cur: k % 2 ? 'ns-resize' : 'ew-resize', tip: 'Drag to change how wide it is' }));
+    const c = corners(g, PAD / z), out = c.map((p, k) => ({ k: 'size', i: k, p, look: 'square', cur: cur(k), tip: 'Drag to change the size' }));
+    return [...out, { k: 'rotate', p: turned([(b[0] + b[2]) / 2, b[1] - (PAD + 24) / z], g.at, g.turn), from: mid(c[0], c[1]), look: 'circle', cur: 'grab', tip: 'Drag to turn. Shift: steps of 15 degrees' }];
+  },
+  drag(state, t, id, hd, from, to, ev) {
+    const i = item(t, id, state), f = formOf(i), g = hd.g, by = sub(to, from).map(r2), put = x => setItem(state, id, () => x);
+    if (hd.k === 'node') return put(writeSegs(i, moveNode(f.segs, hd.i, by)));
+    if (hd.k === 'mid') { const [segs, n] = splitPiece(f.segs, hd.i); t.node = n; t.nodes = id; return put(writeSegs(i, moveNode(segs, n, by))); }
+    if (hd.k === 'part') return put(writeSegs(i, f.segs.map((s, n) => n === hd.s ? { ...s, [hd.w]: add(s[hd.w], by) } : s)));
+    if (hd.k === 'radius') {
+      const r = v => n2(Math.max(v, 1)), [x, y] = sub(add(hd.p, by), g.at).map(Math.abs);
+      return put(withAttrs(i, i.tag === 'circle' ? { r: r(hd.i % 2 ? y : x) } : hd.i % 2 ? { ry: r(y) } : { rx: r(x) }));
+    }
+    if (hd.k === 'size' && i.tag === 'rect') {
+      const p = add(hd.p, by), q = corners(g)[(hd.i + 2) % 4], b = roundPoints([p, q]);
+      return put(withAttrs(i, { x: n2(b[0]), y: n2(b[1]), width: n2(Math.max(b[2] - b[0], 1)), height: n2(Math.max(b[3] - b[1], 1)) }));
+    }
+    if (hd.k === 'size') {                               // in proportion; the other corner stays where it is
+      const p0 = corners(g, PAD / t.view.z)[hd.i], q = corners(g)[(hd.i + 2) % 4], v = sub(p0, q), w = add(v, by), least = 4 / Math.max(g.box[2] - g.box[0], g.box[3] - g.box[1], 4);
+      return put(this.scaled(i, q, Math.max((v[0] * w[0] + v[1] * w[1]) / (v[0] ** 2 + v[1] ** 2), least)));
+    }
+    if (hd.k === 'rotate') {
+      const a = p => Math.atan2(p[1] - g.at[1], p[0] - g.at[0]) * 180 / Math.PI;
+      let turn = g.turn + a(to) - a(from);
+      turn = ev.shiftKey ? Math.round(turn / 15) * 15 : Math.round(turn);
+      return put(this.turned(i, turn - g.turn, g.at));
+    }
+    return state;
+  },
+  scaled(i, q, k) {
+    const f = formOf(i), m = p => add(q, sub(p, q).map(v => v * k));
+    return f.use ? writeUse(i, { ...f.use, at: m(f.use.at), w: f.use.w * k, h: f.use.h * k }) : writeSegs(i, mapSegs(f.segs, m, k));
+  },
+  turned(i, deg, c) {
+    const f = formOf(i), m = p => turned(p, c, deg);
+    return f.use ? writeUse(i, { ...f.use, at: m(f.use.at), turn: f.use.turn + deg }) : writeSegs(i, mapSegs(f.segs, m, 1, deg));
+  },
+  drop(t, id, n) {
+    const i = item(t, id), segs = lessNode(formOf(i).segs, n);
+    t.node = null;
+    if (!segs) return note('A shape needs these nodes. Press Delete once more, with no node chosen, to remove all of it.');
+    commit(t, setItem(t.state, id, () => writeSegs(i, segs)));
+  },
+  nudge: (state, t, id, n, by) => setItem(state, id, i => writeSegs(i, moveNode(formOf(i).segs, n, by))),
+  remove(state, t, id) {
+    const i = item(t, id, state), files = t.base.state.decor, old = [...files.items, ...files.removed].some(x => x.id === id);
+    return setItems(state, itemsOf(state).filter(x => x !== i), old && { removed: [...(state.decor.removed || []).filter(x => x.id !== id), i] });
+  },
+  copy: (t, id) => item(t, id),
+  paste(state, t, i, by) {
+    const new_ = movedItem({ ...i, id: newItemId(t, state, i.id.replace(/^hand\.|-[a-z0-9]{4}$/g, '')) }, by);
+    return [withItem(state, { ...new_, area: state.decor.areas.some(a => a.id === i.area) ? i.area : null }), 'item:' + new_.id];
+  },
+  sign: (t, id) => { const i = item(t, id); return [id, t.nodes, i.tag, i.layer, i.attrs.class, i.attrs['data-tree'], remarksSign(t)].join(); },
+  panel: itemPanel,
+};
+function newItemId(t, state, from) {                     // letters and numbers by chance, so that two people's never meet in git
+  const name = from.replace(/[^\w.-]/g, '').slice(0, 24).replace(/^[^A-Za-z0-9]+/, '') || 'shape', taken = new Set([...itemsOf(state), ...(state.decor.removed || []), ...state.labels].map(x => x.id));
+  for (;;) { const id = `hand.${name}-${Math.random().toString(36).slice(2, 6).padEnd(4, '0')}`; if (!taken.has(id)) return id; }
+}
+const meet = (a, b) => a && b && a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3];
+function withItem(state, i) {                            // over what it lies on in its layer: in that one's area, as the order counts within one
+  const all = itemsOf(state), box = formOf(i).box, n = all.findLastIndex(x => x.layer === i.layer && meet(formOf(x).box, box));
+  if (n >= 0) return setItems(state, [...all.slice(0, n + 1), { ...i, area: all[n].area }, ...all.slice(n + 1)]);
+  const m = all.findLastIndex(x => x.area === i.area) + 1 || all.length;
+  return setItems(state, [...all.slice(0, m), i, ...all.slice(m)]);
+}
+function neighbour(t, id, way) {                         // the item to go past: 1 and -1 the next that it touches, 2 and -2 the first or the last of the layer
+  const me = item(t, id), all = itemsOf(t.state).filter(x => x.layer === me.layer), at = all.indexOf(me), rest = way > 0 ? all.slice(at + 1) : all.slice(0, at).reverse();
+  return Math.abs(way) > 1 ? rest.at(-1) : rest.find(x => meet(formOf(x).box, formOf(me).box));
+}
+function reorder(t, id, way) {
+  const to = neighbour(t, id, way);
+  if (!to) return;
+  const all = itemsOf(t.state).filter(x => x.id !== id), n = all.indexOf(to) + (way > 0 ? 1 : 0);
+  commit(t, setItems(t.state, [...all.slice(0, n), { ...item(t, id), area: to.area }, ...all.slice(n)]));
+}
+function itemBack(t, id) {                               // to where it was in the files, or to the end of its area
+  const i = t.state.decor.removed.find(x => x.id === id), all = itemsOf(t.state), was = t.base.state.decor.items, before = was.slice(0, Math.max(was.findIndex(x => x.id === id), 0)).reverse();
+  const prev = before.find(x => all.some(y => y.id === x.id)), n = (prev ? all.findIndex(x => x.id === prev.id) : was.some(x => x.id === id) ? -1 : all.findLastIndex(x => x.area === i.area)) + 1;
+  ghost = null;
+  commit(t, setItems(t.state, [...all.slice(0, n), i, ...all.slice(n)], { removed: t.state.decor.removed.filter(x => x !== i) }), ['item:' + id]);
+}
+
+// ---- how they show
+let ghost = null;                                        // a removed item that the mouse is on in the panel
+function elementOf(i) {                                  // only what an item may be, attribute by attribute
+  const e = document.createElementNS(NS, i.tag);
+  for (const [k, v] of Object.entries(i.attrs)) {
+    if (!ATTRS.has(k) || k === 'href' && !/^#rm-[a-z-]+$/.test(v)) continue;
+    e.setAttribute(k, k === 'class' ? v.split(/\s+/).filter(c => /^rm-[sf]-\w+$/.test(c)).join(' ') : v);
+  }
+  if (i.tag === 'g') e.append(...insideOf(i).map(elementOf));
+  return e;
+}
+const pxLayer = cls => { const s = layer('svg', cls); s.setAttribute('viewBox', `0 0 ${SIDE} ${SIDE}`); s.style.visibility = 'hidden'; return s; };
+function plain(t) {                                      // whether the shapes are drawn here, and not in the picture that compose made
+  if (!t.state.decor) return false;
+  if (shaping(t)) return true;
+  if (t.fresh?.of !== t.state.decor || t.fresh.made !== t.made) t.fresh = { of: t.state.decor, made: t.made, is: same(t.state.decor, t.made) };
+  return !t.fresh.is;
+}
+function paintShapes(t) {
+  const s = t.stage, wanted = plain(t);
+  if (wanted && !s.decor) {
+    const p = t.doc.pics, d = s.decor = { water: pxLayer('items'), bare: picture(p.bare), items: pxLayer('items'), nodes: new Map(), ready: false, groups: {}, of: null };
+    d.bare.style.visibility = 'hidden';
+    const paper = document.createElementNS(NS, 'rect');
+    for (const [k, v] of Object.entries({ class: 'rm-f-paper', width: SIDE, height: SIDE })) paper.setAttribute(k, v);
+    d.water.append(paper);
+    for (const l of LAYERS) { d.groups[l] = document.createElementNS(NS, 'g'); (l === 'water' ? d.water : d.items).append(d.groups[l]); }
+    s.below.after(d.water, d.bare, d.items);
+    d.bare.decode().then(() => { d.ready = true; paint(); const large = h('img', { alt: '', decoding: 'async', src: p.bare_large || p.bare }); large.decode().then(() => { d.bare.src = large.src; }, () => {}); },
+      () => note('The land of this map could not be drawn without its shapes. Close the map and open it again.', { bad: true }));
+  }
+  for (const e of [s.under, s.glow, s.over]) e.style.opacity = shaping(t) ? .35 : '';
+  const d = s.decor, show = !!d?.ready && wanted;
+  if (!d) return;
+  s.below.style.visibility = show ? 'hidden' : '';
+  for (const e of [d.water, d.bare, d.items]) e.style.visibility = show ? '' : 'hidden';
+  const items = itemsOf(t.state);
+  if (!show || d.of === items) return;
+  const sign = items.map(i => i.id + i.layer).join('\n'), anew = d.sign !== sign;
+  if (anew) { const ids = new Set(items.map(i => i.id)); for (const [id, n] of d.nodes) if (!ids.has(id)) { n.e.remove(); d.nodes.delete(id); } }
+  for (const i of items) {
+    let n = d.nodes.get(i.id);
+    if (n?.i !== i) { const e = elementOf(i); if (n) n.e.replaceWith(e); d.nodes.set(i.id, n = { i, e }); }
+    if (anew) d.groups[i.layer]?.append(n.e);
+  }
+  d.of = items; d.sign = sign;
+}
+const outlineOf = (f, col, wide) => { const by = f.by || [0, 0], at = toView(by), z = tab.view.z; return `<path d="${f.d}" transform="translate(${at[0]} ${at[1]}) scale(${z})" vector-effect="non-scaling-stroke" fill="none" stroke="#0b1420" stroke-opacity=".5" stroke-width="${wide + 2}"/><path d="${f.d}" transform="translate(${at[0]} ${at[1]}) scale(${z})" vector-effect="non-scaling-stroke" fill="none" stroke="${col}" stroke-width="${wide}"/>`; };
+function overShapes() {                                  // what is being drawn, and the stencil at the mouse
+  const out = [], p2 = p => toView(p).map(v => v.toFixed(1)).join(' ');
+  if (ghost) out.push(outlineOf(formOf(ghost), '#ff8a70', 2));
+  if (tool === 'pen' && pen) {
+    const pts = [...pen, ...(mouse ? [toMap(mouse)] : [])], d = 'M' + pts.map(p2).join('L');
+    out.push(`<path d="${d}" fill="none" stroke="#0b1420" stroke-opacity=".55" stroke-width="3.5"/><path d="${d}" fill="none" stroke="#6fb0ff" stroke-width="1.5"/>`);
+    pen.forEach((p, i) => { const [x, y] = toView(p), first = !i && pen.length > 2; out.push(`<circle cx="${x}" cy="${y}" r="${first ? 6 : 4}" fill="${first ? '#6fb0ff' : '#fff'}" stroke="#1d4f8f" stroke-width="1.5"/>`); });
+  }
+  if (gesture?.points) { const d = 'M' + gesture.points.map(p2).join('L'); out.push(`<path d="${d}" fill="none" stroke="#0b1420" stroke-opacity=".55" stroke-width="3.5"/><path d="${d}" fill="none" stroke="#6fb0ff" stroke-width="1.5"/>`); }
+  if (tool === 'stencil' && mouse) { const s = stencilNow(), z = tab.view.z; out.push(`<use href="#rm-${s.id}" x="${mouse[0] - s.anchor[0] * z}" y="${mouse[1] - s.anchor[1] * z}" width="${s.size[0] * z}" height="${s.size[1] * z}" opacity=".6"/>`); }
+  return out.join('');
+}
+
+// ---- the mode and its tools
+function setMode(t, mode) {
+  if (!t?.state || t.mode === mode) return;
+  if (mode === 'shapes' && !t.state.decor) return note('The shapes of this map cannot be changed here: its decor.svg is of an older kind.');
+  endTyping();
+  if (t.before) settle(t);
+  t.mode = mode; t.nodes = null; t.node = null; ghost = null; hover = null;
+  t.sel = t.sel.filter(k => exists(t, k));
+  if (!shaping(t)) t.sel = t.sel.filter(k => !k.startsWith('item:')); else t.sel = t.sel.filter(k => k.startsWith('remark:'));
+  setTool('select');
+}
+function showNodes(t, id) {
+  const i = item(t, id), f = i && formOf(i);
+  if (!f?.segs) return note(i?.tag === 'use' ? 'A stencil has no nodes. It can be moved, turned, mirrored and sized.' : i?.tag === 'g' ? 'This is a group. It moves as a whole, and its nodes cannot be changed here.' : 'This one is changed by its handles. It has no nodes.');
+  t.nodes = t.nodes === id ? null : id; t.node = null;
+  paint();
+  if (t.nodes && !f.line && !nodeHandles(t, f.segs).length) note('Zoom in to see its nodes: there are too many in sight.');
+}
+const kindNow = () => START.kinds.find(k => k.id === last.kind) || START.kinds[0], stencilNow = () => START.stencils.find(s => s.id === last.stencil) || START.stencils[0];
+let pen = null;                                          // the nodes set so far
+function addItem(t, i) {
+  t.nodes = null;
+  commit(t, withItem(t.state, i), ['item:' + i.id]); t.node = null;
+}
+function addShape(t, points, close) {
+  const k = kindNow(), at = points.filter((p, n) => !n || dist(p, points[n - 1]) > .5), closed = k.closed || close && at.length > 2;
+  pen = null;
+  if (at.length < (k.closed ? 3 : 2)) return paint();
+  addItem(t, { id: newItemId(t, t.state, k.id), area: null, layer: k.layer, tag: 'path', attrs: { class: k.class, ...k.attrs, d: 'M' + at.map(pair).join(' L') + (closed ? ' Z' : '') }, inside: null });
+  setTool('select');
+}
+TOOLS.pen = {
+  cur: 'crosshair', follows: true,
+  get hint() { const c = kindNow().closed; return !pen ? 'Click: the first node. Esc: no shape' : `Click: the next node. ${c ? 'Enter or a click on the first closes it' : 'Enter ends it'}. Backspace takes the last one away. Esc: no shape`; },
+  down(q, p) {
+    const t = tab, p1 = p.map(r2);
+    if (pen && pen.length > 2 && dist(q, toView(pen[0])) < 10) return void addShape(t, pen, true);
+    if (pen && dist(q, toView(pen.at(-1))) < 4) return;                    // the second click of a double click, which ends the shape
+    pen = [...(pen || []), p1];
+  },
+  panel: shapePanel,
+};
+TOOLS.free = {
+  cur: 'crosshair', get hint() { return `Draw with the button held down${kindNow().closed ? '; its two ends are joined' : ''}. Esc: no shape`; },
+  down(q, p) {
+    const t = tab, points = [p];
+    return { points, move(g) { if (dist(points.at(-1), g.to) * t.view.z >= 2) points.push(g.to); }, end() { addShape(t, thin(points)); } };
+  },
+  panel: shapePanel,
+};
+TOOLS.stencil = {
+  cur: 'crosshair', follows: true, hint: 'Click: one stands here. Esc: no more',
+  down(q, p) {
+    const t = tab, s = stencilNow(), [w, hh] = s.size;
+    addItem(t, { id: newItemId(t, t.state, s.id), area: null, layer: 'decorations', tag: 'use', attrs: { href: '#rm-' + s.id, x: n2(p[0] - s.anchor[0]), y: n2(p[1] - s.anchor[1]), width: n2(w), height: n2(hh) }, inside: null });
+  },
+  panel: () => [section('New stencil', h('p', { cls: 'small muted' }, 'Choose one, then click on the map. Each click sets one more.'),
+    h('div', { cls: 'stencils' }, START.stencils.map(s => { const b = h('button', { tip: s.name, onclick: () => { keepLast({ stencil: s.id }); panelSync(); } }, stencilPicture(s), h('span', {}, s.name)); sync(() => { b.classList.toggle('on', stencilNow() === s); b.setAttribute('aria-pressed', String(stencilNow() === s)); }); return b; })),
+    h('button', { cls: 'line', tip: 'Esc', onclick: () => setTool('select') }, 'Done'))],
+};
+function stencilPicture(s) {
+  const e = pxLayer('sample'), u = document.createElementNS(NS, 'use'), [w, hh] = s.size, k = Math.max(w, hh) * 1.12;
+  e.style.visibility = ''; e.setAttribute('viewBox', `${(w - k) / 2} ${(hh - k) / 2} ${k} ${k}`); e.setAttribute('aria-hidden', 'true');
+  for (const [a, v] of Object.entries({ href: '#rm-' + s.id, width: w, height: hh })) u.setAttribute(a, v);
+  e.append(u);
+  return e;
+}
+function kindSample(k) {
+  const e = pxLayer('sample items');
+  e.style.visibility = ''; e.setAttribute('viewBox', '0 0 84 26');
+  e.append(elementOf({ tag: 'path', attrs: { class: k.class, d: k.closed ? 'M8 14Q14 3 36 7T76 10Q78 22 48 20T8 14Z' : k.id === 'stair' ? 'M34 5V21M40 5V21M46 5V21M52 5V21' : 'M6 18Q22 2 42 13T78 8' } }));
+  return e;
+}
+function shapePanel() {
+  return [section('New shape', h('span', { cls: 'small muted' }, 'What it is'), pick({ tip: 'What the shape is', all: () => START.kinds, get: kindNow, set: k => { keepLast({ kind: k.id }); panelSync(); cursor(); }, sample: kindSample }),
+    h('span', { cls: 'small muted' }, 'How to draw it'), seg([['pen', 'By nodes', 'Click its nodes one by one (P)'], ['free', 'Freehand', 'Draw it with the button held down (F)']], () => tool, setTool, 'How to draw it'),
+    h('p', { cls: 'small muted' }, tool === 'pen' ? 'Click on the map for each node. Enter, or a click on the first node, ends the shape.' : 'Hold the button down and draw. The line keeps only the nodes that it needs.'),
+    h('button', { cls: 'line', tip: 'Esc', onclick: () => setTool('select') }, 'Cancel'))];
+}
+
+// ---- what the panel says of them
+const classKey = (c, tree) => (c || '').split(/\s+/).filter(Boolean).sort().join(' ') + '|' + (tree || '');
+function kindOfItem(i) {
+  const like = START.kinds.filter(k => classKey(k.class, k.attrs['data-tree']) === classKey(i.attrs.class, i.attrs['data-tree']));
+  return like.find(k => k.layer === i.layer) || like[0] || null;
+}
+const itemName = i => i.tag === 'use' ? sizeOf(i.attrs.href)?.name || 'Stencil' : i.tag === 'g' ? 'Group' : kindOfItem(i)?.name || 'Shape';
+function itemPanel(t, id) {
+  const i = () => item(t, id) || { attrs: {} }, first = i(), f = formOf(first), put = (g, merge) => commit(t, setItem(t.state, id, g), t.sel, merge), parts = [];
+  const head = [h('span', {}, itemName(first)), h('button', { cls: 'reset', tip: 'Take it off the map (Delete). The list of what was removed brings it back', onclick: () => { t.node = null; removeSel(t); } }, 'Remove')];
+  if (f.use) {
+    const own = sizeOf(first.attrs.href), use = () => formOf(i()).use, foot = u => { const [x, y] = own ? own.anchor.map((v, n) => v / own.size[n] - .5) : [0, .5]; return turned(add(u.at, [(u.flip ? -x : x) * u.w, y * u.h]), u.at, u.turn); };
+    const turn = h('input', { cls: 'num', inputMode: 'numeric', tip: 'Turned by, in degrees', 'aria-label': 'Turned by, in degrees' }), flip = h('button', { cls: 'line', tip: 'Mirror it, left to right', onclick: () => put(x => writeUse(x, { ...formOf(x).use, flip: !formOf(x).use.flip })) }, 'Mirror');
+    const turnTo = v => put(x => writeUse(x, { ...formOf(x).use, turn: v })), level = h('button', { cls: 'reset', tip: 'Upright', onclick: () => turnTo(0) }, 'Upright');
+    turn.addEventListener('change', () => { const v = parseFloat(turn.value.replace(',', '.')); if (isFinite(v)) turnTo(v); panelSync(); });
+    turn.addEventListener('keydown', ev => { if (ev.key === 'Enter') turn.blur(); });
+    sync(() => { const u = item(t, id) && use(); if (!u) return; if (document.activeElement !== turn) turn.value = u.turn; level.disabled = !u.turn; flip.classList.toggle('on', u.flip); flip.setAttribute('aria-pressed', String(u.flip)); });
+    parts.push(section(head,
+      own && slider(t, { name: 'Size', get: () => { const k = r2(use().h / own.size[1]); return k === 1 ? null : k; }, set: v => live(t, setItem(t.state, id, x => { const u = formOf(x).use; return KINDS.item.scaled(x, foot(u), (v ?? 1) * own.size[1] / u.h); })), plain: () => 1, lo: .3, hi: 4, log: true, tip: 'Size. Its foot stays where it is', reset: 'Usual', resetTip: 'Size: the usual one' }),
+      h('div', { cls: 'row' }, h('span', { cls: 'grow' }, 'Turned by'), turn, h('span', { cls: 'muted' }, '°'), level), flip));
+  } else if (first.tag === 'g') parts.push(section(head, h('p', { cls: 'small muted' }, 'Several shapes in one group. It moves as a whole; its nodes cannot be changed here.')));
+  else {
+    const nodes = h('button', { cls: 'line' + (t.nodes === id ? ' on' : ''), tip: 'Show the nodes of the shape, to drag, add and remove them (N, or double click)', onclick: () => showNodes(t, id) }, t.nodes === id ? 'Hide the nodes' : 'Show the nodes');
+    const may = k => f.closed ? k.layer !== 'stairs' : !k.closed;
+    parts.push(section(head, pick({ tip: 'What the shape is', all: () => START.kinds.filter(may), get: () => kindOfItem(i()), none: 'Of another kind', sample: kindSample,
+      set: k => put(x => ({ ...withAttrs(x, { 'data-tree': undefined, class: k.class, ...k.attrs }), layer: k.layer })) }),
+      f.segs && !f.line && nodes,
+      h('p', { cls: 'small muted' }, !f.segs ? 'Drag its handles to change its size.' : f.line ? 'Drag its ends. The small dot adds a node.' : t.nodes === id ? 'Drag a node. A small dot between two adds one. Alt+click or Delete takes one away. A chosen node of a curve shows its handles.' : 'The corners size it, the handle above turns it.')));
+  }
+  const way = [[-2, 'toback', 'To the back (Shift+Page down)'], [-1, 'back', 'Behind the next one that it touches (Page down)'], [1, 'fore', 'Before the next one that it touches (Page up)'], [2, 'tofront', 'To the front (Shift+Page up)']].map(([n, what, tip]) => { const b = h('button', { tip, onclick: () => reorder(t, id, n) }, icon(what)); sync(() => { b.disabled = !item(t, id) || !neighbour(t, id, n); }); return b; });
+  parts.push(section('Order', h('div', { cls: 'seg', role: 'group', 'aria-label': 'Order' }, way),
+    h('p', { cls: 'small muted' }, f.use ? 'Among the things of its layer. On the finished map, what stands lower is always in front.' : 'Among the things of its layer.')));
+  return [...parts, ...remarksPart(t)];
+}
+function shapesPanel(t) {
+  const m = mapOf(t.map), gone = t.state.decor.removed || [], names = keys => keys.map(k => shortName(mapOf(k))).join(', '), back = h('div', { cls: 'files', onmouseleave: () => { ghost = null; paintOver(); } }, gone.map(i => h('div', { cls: 'row', onmouseenter: () => { ghost = i; paintOver(); } },
+    h('span', { cls: 'grow' }, itemName(i)), h('button', { cls: 'reset', tip: 'Put it on the map again', onclick: () => itemBack(t, i.id) }, 'Bring back'))));
+  return [h('section', {}, h('h1', {}, m.name), m.line && h('p', { cls: 'muted' }, m.line),
+    h('p', { cls: 'small muted' }, 'Shapes are plainer here than on the finished map: woods without their trees, water and roads with hard edges, no paper round stencils. Save and compose shows them as they will be.'),
+    t.doc.alternate_of && h('p', { cls: 'small muted' }, `This map is made from ${names([t.doc.alternate_of])} and has its shapes. What you change here is kept as the difference of this map alone.`),
+    t.doc.alternates?.length > 0 && h('p', { cls: 'small muted' }, `${names(t.doc.alternates)} ${t.doc.alternates.length > 1 ? 'are' : 'is'} made from this map. A change of its shapes gets there later, not with this save.`)),
+  gone.length > 0 && section(`Removed (${gone.length})`, back),
+  ...remarksPart(t), ...listParts()];
+}
+function shapeKey(k, ev) {                               // -> whether the key was for the shapes
+  if (k === 'm') { setMode(tab, shaping(tab) ? 'labels' : 'shapes'); return true; }
+  if (!shaping(tab)) return false;
+  const i = oneItem(tab);
+  if (k === 't') setTool('stencil');
+  else if (k === 'p' || k === 'f' && !oneRemark(tab)) setTool(k === 'p' ? 'pen' : 'free');
+  else if (tool === 'pen' && pen && k === 'Enter') addShape(tab, pen);
+  else if (tool === 'pen' && pen && k === 'Backspace') { pen = pen.length > 1 ? pen.slice(0, -1) : null; paintOver(); cursor(); }
+  else if (i && (k === 'n' || k === 'Enter' && !ev.target.closest('button'))) showNodes(tab, i.id);
+  else if (i && (k === 'PageUp' || k === 'PageDown')) reorder(tab, i.id, (k === 'PageUp' ? 1 : -1) * (ev.shiftKey ? 2 : 1));
+  else return false;
+  return true;
+}
+
 // ---- typing on the map ---------------------------------------------------------------------------------------------------------
 let typed = null;                                        // {t, id, fresh, was}
 function typeText(t, id, fresh = false) {
@@ -1512,6 +2095,7 @@ $('typing').addEventListener('keydown', ev => {
 const KEYS = [
   ['The map', [['Mouse wheel', 'Zoom towards the mouse'], ['Space + drag, middle button', 'Move the map'], ['0', 'The whole map'], ['1', '100 %'], ['+  -', 'Zoom in, zoom out'], [`${CTRL}+O`, 'Open a map']]],
   ['Labels', [['V', 'Select'], ['T', 'New label: click, or drag for one with a line'], ['Double click, Enter', 'Change the text'], ['Esc', 'End typing, let go of the selection'], ['Arrow keys', 'Move by 1 px, with Shift by 10 px'], ['Shift while dragging', 'Straight across or down; turns in steps of 15 degrees'], ['Shift + click, drag a frame', 'Select several'], ['S', 'Snapping on or off'], [`${CTRL} while dragging`, 'No snapping'], ['Delete', 'Remove the label, or the selected node of its line'], ['Alt + click a node', 'Take the node away']]],
+  ['Shapes', [['M', 'From labels to shapes, and back'], ['T', 'New stencil: each click sets one'], ['P', 'New shape by its nodes: Enter ends it, Backspace takes a node back'], ['F', 'New shape, drawn freehand'], ['Double click, N', 'Show the nodes of a shape'], ['Alt + click a node, Delete', 'Take the node away'], ['Page up, Page down', 'Before or behind what it touches; with Shift to the front or the back']]],
   ['Remarks', [['R', 'New remark: click where it belongs'], ['C  A  B  F', 'Circle, arrow, rectangle or freehand drawing for the chosen remark'], ['H', 'Hide or show all remarks'], ['Enter', 'Write its text'], ['Delete', 'Remove the chosen drawing, or the remark']]],
   ['Changes', [[`${CTRL}+C  X  V`, 'Copy, cut, paste, also into another map'], [`${CTRL}+D`, 'Another one of the same'], [`${CTRL}+Z`, 'Undo'], [`${CTRL}+Shift+Z, ${CTRL}+Y`, 'Redo'], [`${CTRL}+S`, 'Save'], [`${CTRL}+Shift+S`, 'Save and compose']]],
 ];
@@ -1531,7 +2115,7 @@ addEventListener('keydown', ev => {
   if (c && k === 'z') { did(); (ev.shiftKey ? redo : undo)(tab); return; }
   if (c && k === 'y') { did(); redo(tab); return; }
   if (k === ' ' && !ev.target.closest('button')) { did(); if (!space) { space = true; cursor(); } return; }
-  if (k === 'Escape') { if (gesture) endGesture(true); else if (tab.compare) { tab.compare = false; paint(); } else if (tool !== 'select') setTool('select'); else select(tab, []); cursor(); return; }
+  if (k === 'Escape') { if (gesture) endGesture(true); else if (tab.compare) { tab.compare = false; paint(); } else if (tool !== 'select') setTool('select'); else if (tab.nodes) { tab.nodes = tab.node = null; paint(); } else select(tab, []); cursor(); return; }
   if (!c && k === '0') return fit();
   if (!c && k === '1') return zoomTo(1);
   if (k === '+' || k === '=') { did(); return zoomTo(tab.view.z * 1.25); }
@@ -1545,6 +2129,7 @@ addEventListener('keydown', ev => {
     return;
   }
   if (c) return;
+  if (shapeKey(k, ev)) return did();
   if (k === 'v') return setTool('select');
   if (k === 't') return setTool('label');
   if (k === 's') return setSnaps(!snaps);
@@ -1573,7 +2158,7 @@ document.addEventListener('click', ev => {               // after a click on a b
 let panelSign = '', syncs = [];                          // the panel is built anew when its sign changes, else only its values are
 function paintPanel() {
   const t = tab, one = t?.state && t.sel.length === 1 && exists(t, t.sel[0]) ? t.sel[0] : null, e = one?.startsWith('label:') && entry(t, one.slice(6));
-  const sign = !t?.state ? 'none' : [t.map, t.compare, tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one ? kindOf(one)[0].sign?.(t, splitKey(one)[1]) ?? one : remarksSign(t) + (t.state.removed || []).map(x => x.id).join() + ONES.map(k => t.state[k] && drawn.get(t.state[k]) === null), !one && t.result?.id].join('|');
+  const sign = !t?.state ? 'none' : [t.map, t.mode, t.compare, tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one ? kindOf(one)[0].sign?.(t, splitKey(one)[1]) ?? one : remarksSign(t) + (shaping(t) ? t.state.decor.removed : t.state.removed || []).map(x => x.id).join() + ONES.map(k => t.state[k] && drawn.get(t.state[k]) === null), !one && t.result?.id].join('|');
   if (sign !== panelSign) {
     panelSign = sign; syncs = [];
     const top = $('panel').scrollTop;
@@ -1584,7 +2169,7 @@ function paintPanel() {
     else if (TOOLS[tool]) parts = TOOLS[tool].panel(t);
     else if (one) { const [k, id] = kindOf(one); parts = k.panel(t, id); }
     else if (t.sel.length) parts = manyPanel(t);
-    else parts = mapPanel(t);
+    else parts = shaping(t) ? shapesPanel(t) : mapPanel(t);
     $('panel').replaceChildren(...parts.flat().filter(Boolean)); $('panel').scrollTop = top;
   }
   for (const f of syncs) f();
@@ -1629,15 +2214,16 @@ function sampleOf(t, s) {
   });
   return e;
 }
-function stylePick(t, get, set, only) {
-  const b = h('button', { cls: 'pick line', tip: 'The style of the label', 'aria-haspopup': 'listbox' });
-  let was = null;
-  sync(() => { const s = get(); if (s !== was) { was = s; b.replaceChildren(h('span', { cls: 'name' }, s?.name || 'Another style'), s ? sampleOf(t, s) : '', icon('down')); } });
+const stylePick = (t, get, set, only) => pick({ tip: 'The style of the label', all: () => START.styles.filter(only), get, set, sample: s => sampleOf(t, s), none: 'Another style' });
+function pick({ tip, all, get, set, sample, none }) {    // a list to choose from, with a picture of each
+  const b = h('button', { cls: 'pick line', tip, 'aria-haspopup': 'listbox' });
+  let was;
+  sync(() => { const s = get(); if (s !== was) { was = s; b.replaceChildren(h('span', { cls: 'name' }, s?.name || none), s ? sample(s) : '', icon('down')); } });
   b.addEventListener('click', () => {
-    const all = START.styles.filter(only), box = b.getBoundingClientRect(), list = h('dialog', { cls: 'list', role: 'listbox' });
+    const rows = all(), box = b.getBoundingClientRect(), list = h('dialog', { cls: 'list', role: 'listbox' });
     list.style.cssText = `left:${box.left}px;width:${box.width}px;`;
-    list.append(...all.map(s => h('button', { cls: 'pick' + (s === get() ? ' on' : ''), role: 'option', onclick: () => { list.close(); set(s); } }, h('span', { cls: 'name' }, s.name), sampleOf(t, s))));
-    list.addEventListener('keydown', ev => { const i = [...list.children].indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (d) { ev.preventDefault(); list.children[(i + d + all.length) % all.length].focus(); } });
+    list.append(...rows.map(s => h('button', { cls: 'pick' + (s === get() ? ' on' : ''), role: 'option', onclick: () => { list.close(); set(s); } }, h('span', { cls: 'name' }, s.name), sample(s))));
+    list.addEventListener('keydown', ev => { const i = [...list.children].indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (d) { ev.preventDefault(); list.children[(i + d + rows.length) % rows.length].focus(); } });
     list.addEventListener('click', ev => { if (ev.target === list) list.close(); });
     list.addEventListener('close', () => { list.remove(); $('view').focus({ preventScroll: true }); });
     document.body.append(list); list.showModal();
@@ -1773,13 +2359,15 @@ function paintStatus() {
 }
 function paintTools() {
   const b = (name, tip, act, on, off) => h('button', { tip, 'aria-label': tip, cls: on ? 'on' : '', disabled: off, onclick: act }, icon(name)), t = tab, no = !t?.state;
-  const sign = [tool, no, snaps, pins, t?.undo.length > 0, t?.redo.length > 0].join();
+  const sign = [tool, no, snaps, pins, t?.mode, t?.undo.length > 0, t?.redo.length > 0].join();
   if (paintTools.was === sign) return;
   paintTools.was = sign;
-  $('tools').replaceChildren(b('select', 'Select and move (V)', () => setTool('select'), tool === 'select', no), b('label', 'New label (T)', () => setTool('label'), tool === 'label', no), h('hr'),
+  [...$('mode').children].forEach((e, i) => { const on = !no && t.mode === ['labels', 'shapes'][i]; e.disabled = no; e.classList.toggle('on', on); e.setAttribute('aria-pressed', String(on)); });
+  $('tools').replaceChildren(b('select', 'Select and move (V)', () => setTool('select'), tool === 'select', no), ...(shaping(t) ? [b('stencil', 'New stencil (T)', () => setTool('stencil'), tool === 'stencil', no), b('pen', 'New shape by its nodes (P)', () => setTool('pen'), tool === 'pen', no), b('free', 'New shape, freehand (F)', () => setTool('free'), tool === 'free', no)]
+      : [b('label', 'New label (T)', () => setTool('label'), tool === 'label', no)]), h('hr'),
     b('remark', 'New remark for those who draw the map (R)', () => remarkKey('r'), tool === 'remark', no), b(pins ? 'eye' : 'shut', `${pins ? 'Hide' : 'Show'} all remarks (H)`, () => setPins(!pins), false, no), h('hr'),
     b('undo', `Undo (${CTRL}+Z)`, () => undo(tab), false, no || !t.undo.length), b('redo', `Redo (${CTRL}+Shift+Z)`, () => redo(tab), false, no || !t.redo.length), h('hr'),
-    b('snap', `Snapping is ${snaps ? 'on' : 'off'} (S). ${CTRL} held: drag freely`, () => setSnaps(!snaps), snaps, no), h('hr'), b('help', 'All keys (?)', help));
+    b('snap', `Snapping is ${snaps ? 'on' : 'off'} (S). ${CTRL} held: drag freely`, () => setSnaps(!snaps), snaps, no || shaping(t)), h('hr'), b('help', 'All keys (?)', help));
 }
 
 // ---- dialogs, the chooser, the start page ---------------------------------------------------------------------------------------
@@ -1841,7 +2429,8 @@ function paintStart() {
 
 // ---- the start --------------------------------------------------------------------------------------------------------------------
 $('plus').append(icon('plus')); $('plus').title = `Open a map (${CTRL}+O)`; $('plus').setAttribute('aria-label', 'Open a map'); $('plus').onclick = choose;
-$('do').append(h('button', { cls: 'line', id: 'save', disabled: true, tip: `Write your changes to the files of the map (${CTRL}+S)`, onclick: () => save(tab) }, 'Save'),
+$('do').append(h('div', { cls: 'seg', id: 'mode', role: 'group', 'aria-label': 'What is edited' }, [['labels', 'Labels', 'Edit labels, banner and compass (M)'], ['shapes', 'Shapes', 'Edit stencils, water and other shapes (M)']].map(([mode, name, tip]) => h('button', { tip, onclick: () => setMode(tab, mode) }, name))),
+  h('button', { cls: 'line', id: 'save', disabled: true, tip: `Write your changes to the files of the map (${CTRL}+S)`, onclick: () => save(tab) }, 'Save'),
   h('button', { cls: 'main', id: 'compose', disabled: true, tip: `Save, then make the finished picture of the map (${CTRL}+Shift+S)`, onclick: () => save(tab, true) }, 'Save and compose'));
 for (const [id, name, tip, act] of [['out', '-', 'Zoom out (-)', () => zoomTo(tab?.view.z / 1.25)], ['in', '+', 'Zoom in (+)', () => zoomTo(tab?.view.z * 1.25)], ['fit', 'Fit', 'The whole map (0)', () => fit()], ['full', '100 %', 'One px of the map is one of the screen (1)', () => zoomTo(1)]]) Object.assign($(id), { textContent: name, title: tip, onclick: () => { if (tab?.view) act(); } });
 // Two windows with one map would write over each other's drafts: the window that was opened last has the editor.
@@ -1868,6 +2457,7 @@ async function takeOver() {
   await takeOver();
   try { START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
   $('mapcss').textContent = START.css;
+  symbols.innerHTML = START.stencils.map(s => s.symbol).join('');
   tabs = START.open.map(newTab);
   let was = {};
   try { was = JSON.parse(localStorage.getItem('edit.tabs')) || {}; } catch (e) {}
