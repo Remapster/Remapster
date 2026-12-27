@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9c9f195f4a24740e63d50045337ab814c58507bc",
+    "edges.geojson": "f4e7f3a6bba9f42f4ccb84cc62b1587efd37a231",
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   }
   }
  ],
  "handoff": [
@@ -43,7 +56,7 @@
   },
   {
    "id": "pit-no-arrow",
-   "text": "The drop from the chamber into the pit, about 9 yalms, has no red arrow: I read it as a pit, and a pit gets none (E-09, W-11, W-12). The cartographer draws its edge as a ledge and its bottom as floor people walk on. If the reviewer counts it as a one-way ledge, one arrow on each side of the bridge would be needed.",
+   "text": "The two openings beside the rock bridge get no red arrow and no fill from the decorator: they are drawn as holes now (F001), a hole gets no arrow (E-09, W-11), and compose fills it.",
    "applies_to": {
     "box": [
      1030,

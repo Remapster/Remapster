@@ -1,6 +1,6 @@
-# Decorator's report, 205/15 Ifrit's Cauldron, r0
+# Decorator's report, 205/15 Ifrit's Cauldron, r1
 
-There were no remarks and no findings.
+There were no remarks, and no findings for the decorator, in r0 and r1.
 
 ## What I did
 
@@ -12,8 +12,10 @@ I added nothing: `decor.svg` has only its empty groups, and `labels.json` has no
 - **Stairs**: none. The north tunnel climbs about 20 yalms with no lines across it in the texture, so it is a ramp.
 - **Rocks in the pit**: left out, as on the game map.
 
+## Round r1
+
+The cartographer now draws the two openings beside the rock bridge as holes (F001). On the preview they are clearly darker than the chamber, and the bridge stands out between them. This settles two of my doubts from r0: a hole gets no red arrow, and the pit's tone is no longer too close to the chamber's. Nothing in `decor.svg` or `labels.json` had to change.
+
 ## What I am unsure of
 
-- **The drop into the pit** has no red arrow, because a pit gets none. It is drawn with a ledge and with floor people walk on, so it could also count as a one-way ledge.
 - **The flat floor at -23.9** in the walkable data may be a lava surface. No picture shows one, so I drew none.
-- **The pit's tone** is only a little darker than the chamber. On the game map the two patches stand out more. The tone is not the decorator's.
