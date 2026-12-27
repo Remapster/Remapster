@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/2",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -141,6 +141,140 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "D-5",
+   "box": [
+    424,
+    596,
+    492,
+    664
+   ],
+   "ids": [
+    "wall-t3945e",
+    "wall-1",
+    "wall-4",
+    "wall-t3a98d",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The basins are plain wedges here and have a narrow neck on the other maps",
+   "text": "On 178/3, 178/5 and 178/15 a basin has a round end in the hall, a narrow neck and a wider outer end, as the game map draws it on this map too. Here the outline is one straight-sided wedge that takes in the banks with their posts on both sides of the neck, so the same basin looks like another thing (Z-01, M-03). The texture shows the dark water narrowing between those banks. Right: the outline goes in along the water at the neck, as ledge-tb6adb on 178/3 does, and keeps its place at the hall's edge. It shows at all twelve basins of the map.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "D-5",
+   "box": [
+    424,
+    596,
+    492,
+    664
+   ],
+   "ids": [
+    "basin-1",
+    "basin-2",
+    "basin-3",
+    "basin-4",
+    "basin-5",
+    "basin-6",
+    "basin-7",
+    "basin-8",
+    "basin-9",
+    "basin-10",
+    "basin-11",
+    "basin-12"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The water of the basins is a plain wedge here and has a narrow neck on the other maps",
+   "text": "The fills have the same wedge outline as the cartographer's lines round them, for which there is a finding of its own. Right: each fill follows the new outline of its basin, with the round end, the narrow neck and the wider outer end of 178/3, 178/5 and 178/15 (Z-01). The pond colour stays. It shows at all twelve basins of the map.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-6",
+   "box": [
+    558,
+    740,
+    594,
+    790
+   ],
+   "ids": [
+    "teleporter-pad-1",
+    "teleporter-pad-2",
+    "teleporter-pad-3",
+    "teleporter-pad-4",
+    "teleporter-pad-5",
+    "teleporter-pad-6",
+    "teleporter-pad-7",
+    "teleporter-pad-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The warp platforms have an inner ring that the other maps do not draw",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map has a second, thin ring inside each platform. The game map draws none. Right: leave out these eight rings; the ledges stay as they are.",
+   "status": "open"
   }
  ]
 }
