@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "60b92dac65e403993eda2ff83cce71c8f511a50b",
+    "features.geojson": "e4a59d6074a3e9789210e20d36ae6a7a7cc71365",
+    "frame.json": "dc91ab38da5d0ab7b333ff8d763c7c22bfd9c080",
+    "trim.json": "0aa0ebb50603e2d521d70a004b47b8e25c50ad0f",
+    "walkable.geojson": "133594a39d613cac727e764c6354158db8da2b5e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-ledges",
+   "text": "The lines across the two north corridors where they meet the low hall are ledges, not walls that shut the way: the floor falls about 4 to 5 yalm there. By the steepness people can go down only, from corridor to hall; the way back up is the south corridor. The game map draws no line. Each needs a one-way arrow (E-09) if the drop is confirmed as one-way; nobody has tried it in the game.",
+   "applies_to": {
+    "box": [
+     670,
+     1090,
+     926,
+     1126
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-corridor",
+   "text": "The corridor at the north-west of the low hall is missing on the game map. It is walked floor and leads to map 160/4.",
+   "applies_to": {
+    "box": [
+     652,
+     986,
+     712,
+     1116
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate",
+   "text": "The narrow neck is the grate _4g1 to map 160/4, missing on the game map. The roped rocks beside it are drawn as part of the wall. The doors _4g9 and _4ga in the brief are two free-standing stone lanterns east of it: they need no wall and no opening, although svgq doors names them.",
+   "applies_to": {
+    "box": [
+     826,
+     936,
+     914,
+     984
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The closed outline in the low hall is a group of three stone pillars standing against each other: rock, no hole or pit. Two more pillars, about 8 px wide at (788, 1152) and (819, 1138), are left out as too small (W-08), so svgq drops names them. The game map draws none.",
+   "applies_to": {
+    "box": [
+     782,
+     1130,
+     828,
+     1174
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-shape",
+   "text": "The game map lies off the data and has other proportions. Walls follow the data, so they do not lie on the lines of the game map.",
+   "applies_to": {
+    "box": [
+     640,
+     840,
+     1345,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "60b92dac65e403993eda2ff83cce71c8f511a50b",
+    "features.geojson": "e4a59d6074a3e9789210e20d36ae6a7a7cc71365",
+    "frame.json": "dc91ab38da5d0ab7b333ff8d763c7c22bfd9c080",
+    "trim.json": "0aa0ebb50603e2d521d70a004b47b8e25c50ad0f",
+    "walkable.geojson": "133594a39d613cac727e764c6354158db8da2b5e"
+   },
+   "outputs": {
+    "drawing.svg": "3e9df5fef47feda42fdf8cbf88cedaab729f2b23"
+   }
+  }
+ ]
+}
