@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "50eb5f68f4527efd98aa523dd924ece8c4d827de",
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "lava-ochre",
-   "text": "The lava pools have the darker ochre of rm-f-canopy, not rm-f-lava: M-04 says lava stays ochre, and rm-f-lava in tokens.css is red (#b5482a). There is no ochre class named for lava.",
+   "text": "F001: lava-1 to lava-19 have no thin edge any more. Their fill (rm-f-canopy, as on 63/2) has the outline of wall-1 to wall-19, and lies on the water layer, so that it stays under the wall lines. The rock inside wall-13 has no fill.",
    "applies_to": {
     "box": [
      796,
@@ -43,7 +61,7 @@
   },
   {
    "id": "lava-not-on-game-map",
-   "text": "The game map draws no lava pools. They are drawn from the texture, as they explain the floor of the hall and the small caves (L-03). The five large ones are one shape in the data, turned by quarter turns, and are drawn so. The south-west one is moved 1 px west and 1 px north, and some small pools by the walls are cut a little, to keep them off the wall lines. They lie on decorations: on the water layer the floor hides them.",
+   "text": "The game map draws no lava pools. They come from the texture and explain the floor of the hall and the small caves (L-03).",
    "applies_to": {
     "box": [
      796,
@@ -88,6 +106,23 @@
    },
    "outputs": {
     "decor.svg": "697caac8106bfe1de88269e186ada22e68b8d0be",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "50eb5f68f4527efd98aa523dd924ece8c4d827de",
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   },
+   "outputs": {
+    "decor.svg": "b49bfc70b905cd6bfb52820fdd2ce09af6c18ae9",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
