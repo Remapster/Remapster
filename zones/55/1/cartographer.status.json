@@ -1,0 +1,292 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "36774c75763c58434310678a96fa90106e574d68",
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "trim.json": "a9b04c3af66886cf2b860885f7f4486520fa5dd4",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-ledge",
+   "meant": true,
+   "text": "The data has a small ledge of floor here, cut at y 704 as a way to 55/9. Steep rock parts it from the north beach and nobody gets to it from this map, so only the coast line is drawn, as on the game map: land, no floor, no passage.",
+   "applies_to": {
+    "box": [
+     900,
+     680,
+     950,
+     745
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northeast-ledge",
+   "text": "Another cut-off bit of the next map's beach (floor in the data at 1064-1088, 782-810), behind steep rock. Drawn as coast line only, as on the game map.",
+   "applies_to": {
+    "box": [
+     1040,
+     780,
+     1120,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southeast-passage",
+   "text": "Known difference from the game map: it closes the beach here, but in the data the beach runs on south past two boulders to 55/2, so it is open. It needs its passage to 55/2. The ways to 55/2 the brief lists at (1398,1280) and (1405,1258) are water and wreckage beside it.",
+   "applies_to": {
+    "box": [
+     1350,
+     1245,
+     1412,
+     1325
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-passages",
+   "text": "Known difference from the game map: the north cave is open north (55/9) and east (55/2), as in the data. The game map shows it closed.",
+   "applies_to": {
+    "box": [
+     1030,
+     600,
+     1130,
+     700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Three gates (doors _1jx, _1jz, _1jy): each is the gap between two closed rock outlines. The rocks are solid, not holes: paper inside, and a boulder landmark helps. The gap is the true opening; the door's box is longer and runs into both rocks, so the door check names them.",
+   "applies_to": {
+    "box": [
+     838,
+     1021,
+     899,
+     1083
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-east",
+   "text": "The east gate, as in 'gates'.",
+   "applies_to": {
+    "box": [
+     1091,
+     947,
+     1160,
+     1006
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-south",
+   "text": "The south gate, as in 'gates'.",
+   "applies_to": {
+    "box": [
+     979,
+     1261,
+     1018,
+     1341
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-rocks",
+   "text": "West and east beach do not join here: solid boulders from the cliff to the water. Land without floor, on purpose.",
+   "applies_to": {
+    "box": [
+     944,
+     1080,
+     984,
+     1156
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea",
+   "text": "Sea lies on the outer side of every shore line and in the bays between the beaches, also between the islands and in the bay north of the south gate. The spaces enclosed by cliff lines are land. Two rocks stand in the sea near (1118,1100) and (1124,1160), and small ones near (997,1235); the game map shows none of them and they are not drawn.",
+   "applies_to": {
+    "box": [
+     768,
+     684,
+     1410,
+     1310
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plank-bridges",
+   "text": "Seven plank bridges join the islands and two gangways the ship. Their banks are on walls-hidden; with water drawn along them compose should leave those faint lines out. _1j1 is the box of the bridge at (917,892): nothing blocks it.",
+   "applies_to": {
+    "box": [
+     900,
+     820,
+     1072,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ship",
+   "text": "The ship is a way between two beaches, so its deck is floor, with the hull as its edge. The lines at the stern are the raised deck, about 3 yalms up. Stairs: at the stern deck near (1191,1123), and at the bow deck near (1200,1097) and (1210,1099).",
+   "applies_to": {
+    "box": [
+     1170,
+     1055,
+     1228,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck",
+   "text": "The broken ship in the water here is not floor and not on the game map: not drawn.",
+   "applies_to": {
+    "box": [
+     1052,
+     836,
+     1136,
+     904
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end",
+   "text": "Stepped cliff rocks close the south beach here. The low strip of floor the data has behind them, at (778-812, 1242-1280), is cut off by the rocks: drawn as land inside the coast line, without floor.",
+   "applies_to": {
+    "box": [
+     768,
+     1218,
+     840,
+     1284
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "36774c75763c58434310678a96fa90106e574d68",
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "trim.json": "a9b04c3af66886cf2b860885f7f4486520fa5dd4",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   },
+   "outputs": {
+    "drawing.svg": "53b309bc7ae541a6f88daae24c957bddde84579b"
+   }
+  }
+ ]
+}
