@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "177/1",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -92,6 +92,70 @@
     "J-14": "foot of the hall, clean"
    },
    "summary": "The ring of halls, corridors, oval rooms and stairs follows the data closely and reads like the game map. The tops of six exit stairs run on past their exits and shut or narrow the corridors under them, and two passages in the north break off square in place of fading. Beyond that only the place of two exit names is worth a change."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:32Z",
+   "reviewed": {
+    "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
+    "drawing.svg": "cdba308605017d95a1f3ad0a52749bce3c8ca80d",
+    "labels.json": "155391540908f8de21d78305ce2afa4167d115c0",
+    "map.svg": "b1b9979c7c1a22b59472f5a865f3ebb7f3780627"
+   },
+   "coverage": {
+    "D-3": "stairs end open at x 528, clear of the passage beside them; that passage now runs on north and fades",
+    "E-3": "corridor and arrow clean",
+    "D-4": "passage to 177/2 goes on with both walls, no square break left",
+    "E-4": "passage to 177/3 fades, corridor wall in one line",
+    "C-4": "foot of the stairs unchanged, clean",
+    "F-3": "stairs and hidden hall edge unchanged, right",
+    "G-3": "hall, corridor and oval room as before",
+    "F-4": "the corridor is open now; the end of the stairs above it is half closed and reads as a doorway, see the new finding",
+    "G-4": "foot of the hall, clean",
+    "I-3": "oval room, corridor and hall as before",
+    "I-4": "foot of the hall, clean",
+    "J-3": "stairs and hidden hall edge right",
+    "J-4": "corridor open now; the stairs' end reads as a doorway, see the new finding at F-4",
+    "K-3": "arrow starts beyond the passage and lies clear",
+    "K-4": "passage to 177/4 fades, corridor right",
+    "L-3": "stairs end open at x 1520, the passage beside them runs on by itself and fades",
+    "L-4": "passage to 177/5 goes on with both walls, no square break left",
+    "M-4": "foot of the stairs unchanged, clean",
+    "C-7": "deck, oval room and corridor as before",
+    "C-8": "the corridor's mouth is open at full width now; the stairs' open end reads as a way into the hall, see the new finding at F-4",
+    "D-8": "east lobe and arrow as before",
+    "M-7": "deck, oval room and corridor as before",
+    "L-8": "west lobe and arrow as before",
+    "M-8": "corridor's mouth open at full width; the stairs' open end reads as a way into the hall, see the new finding at F-4",
+    "B-9": "foot of the stairs unchanged, clean",
+    "C-9": "round room and corridor as before",
+    "E-8": "the exit's name stands well clear of the round room now",
+    "F-8": "the exit's name stands well clear of the round room now",
+    "E-9": "lone round room with pale lines, meant",
+    "F-9": "lone round room with pale lines, meant",
+    "J-8": "the exit's name stands well clear of the round room now",
+    "K-8": "the exit's name stands well clear of the round room now",
+    "J-9": "lone round room with pale lines, meant",
+    "K-9": "lone round room with pale lines, meant",
+    "M-9": "round room and corridor as before",
+    "N-9": "foot of the stairs unchanged, clean",
+    "C-11": "loop corridor and foot of the stairs as before",
+    "D-11": "round room as before, corridor south of it open",
+    "C-12": "upper stairs as before",
+    "D-12": "stairs end at the corridor's whole wall, the corridor runs open into the hall",
+    "L-11": "round room as before, corridor south of it open",
+    "M-11": "loop corridor and foot of the stairs as before",
+    "L-12": "stairs end at the corridor's whole wall, the corridor runs open into the hall",
+    "M-12": "upper stairs as before",
+    "E-12": "east lobe and the exit's name as before",
+    "D-13": "corridor and oval room as before",
+    "E-13": "deck as before",
+    "K-12": "west lobe and the exit's name as before",
+    "K-13": "deck as before",
+    "L-13": "corridor and oval room as before"
+   },
+   "summary": "The three findings of the last review are fixed: the corridors run open into their halls, the two northern passages fade out, and the exit names stand clear of the round rooms. One fault is left: at six exits the stairs end open onto floor 24 yalms below and read as a way down, where the game map draws a line."
   }
  ],
  "findings": [
@@ -113,7 +177,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two passages break off square where they meet the way past the stairs",
@@ -144,6 +208,13 @@
       "floor-10",
       "floor-22"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both passages, D-4 and L-4, run on north with their two walls and fade out. The stairs end 8 px short of them; without a fading piece there is less muddle, and the arrow makes the exit clear."
     }
    ]
   },
@@ -163,7 +234,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The exit's name reads as the name of the lone round room",
@@ -186,6 +257,13 @@
       "exit.zone_line:z4xg",
       "exit.zone_line:z4x6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both names stand about 50 px above the round rooms and read with their arrows."
     }
    ]
   },
@@ -225,7 +303,7 @@
    ],
    "severity": "high",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The top of the stairs shuts the corridor under it",
@@ -274,6 +352,54 @@
       "wall-26",
       "floor-21"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At all six places the stairs stop before the corridor, and every corridor runs open into its hall. How the ends of the stairs in F-4, J-4, C-8 and M-8 look now is a new finding."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "F-4/d1",
+   "box": [
+    789,
+    460,
+    811,
+    476
+   ],
+   "ids": [
+    "wall-31",
+    "wall-39",
+    "wall-36",
+    "wall-43",
+    "wall-8",
+    "wall-9",
+    "wall-25",
+    "wall-26",
+    "wall-79",
+    "wall-80",
+    "wall-85",
+    "wall-86"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Six exit stairs open onto the floor far below them",
+   "text": "The stairs in F-4 now stop at the corridor's north wall (y 472), but wall-31 only runs on to x 797 and wall-39 ends free at x 809. The gap of about 9 px between them has the look of a doorway into the corridor. In C-8 the stairs end wide open (x 408, y 1047 to 1065) right at the mouth of the corridor, and read as the way down into the hall. In truth the floor there lies 24 yalms below, and nobody gets from one to the other. A drop like that has a line (W-05), and the game map draws one across the end of these stairs. E-01 asks for an open wall at an exit, but here what lies past the end is the drop and not the way out; the arrow shows the exit, and in D-12 and L-12 the corridor's wall closes the same end already. Right looks like this: one straight wall line across the end of the stairs, from side wall to side wall. F-4: wall-31 runs on along y 472 to wall-39. C-8: a line at x 408 from wall-8 to wall-9. Also in: J-4 (wall-36 to wall-43, y 472), M-8 (x 1640, wall-25 to wall-26), G-13 (y 1694, wall-79 to wall-80) and I-13 (y 1694, wall-85 to wall-86). The corridors and halls stay as open as they are now. The stairs in D-3 and L-3 have no floor below their end and stay open. I let the ends in C-8, M-8, G-13 and I-13 pass in the review before and only named them in my report; now that the stairs stop right beside the corridor, the misreading is plain.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
