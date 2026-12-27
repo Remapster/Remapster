@@ -1,6 +1,6 @@
-# Decorator, map 176/4, round r1
+# Decorator, map 176/4, round r2
 
-No feedback and no findings for the decorator. New in r1: the south-west pool, since the cartographer took the pit mark off wall-120 (F002).
+No feedback and no findings for the decorator. In r2 the decor is unchanged: the new ledge-122 beside the pool (F003) ends on its shore, and the pool still fits. The ledge gets no red arrow, as people walk round its open north end. In r1 I added the pool (F002).
 
 - **Water**: one pool, in the south-west chamber, in the pond colour inside wall-120, as the game map tints it. The other patches in the data are dark pebble ground without a surface, and the game map shows floor there.
 - **One-way drops**: a red arrow on each of the eight ledges (seven crossings, and the way to 176/5).
