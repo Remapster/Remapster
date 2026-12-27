@@ -449,7 +449,7 @@ function show(t) {
   if (tab?.before) settle(tab);
   if (gesture) endGesture(true);
   tab = t;
-  try { localStorage.setItem('edit.tab', t ? t.map : ''); } catch (e) {}
+  try { localStorage.setItem('edit.tabs', JSON.stringify({ at: t?.map, all: tabs.map(t => t.map) })); } catch (e) {}
   panelSign = '';
   if (t) load(t);
   paint(); paintTabs();
@@ -1389,9 +1389,10 @@ for (const [id, name, tip, act] of [['out', '-', 'Zoom out (-)', () => zoomTo(ta
   try { START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
   $('mapcss').textContent = START.css;
   tabs = START.open.map(newTab);
-  let was = null;
-  try { was = localStorage.getItem('edit.tab'); } catch (e) {}
-  show(tabs.find(t => t.map === was) || tabs[0] || null);
+  let was = {};
+  try { was = JSON.parse(localStorage.getItem('edit.tabs')) || {}; } catch (e) {}
+  const asked = [...tabs].reverse().find(t => !was.all?.includes(t.map));           // `mg edit 230` puts it at the end
+  show(asked || tabs.find(t => t.map === was.at) || tabs[0] || null);
   document.fonts.addEventListener('loadingdone', () => { boxes = new WeakMap(); paint(); });
 })();
 </script>

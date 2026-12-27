@@ -82,7 +82,8 @@ class Browser:
         data = json.dumps({'id': self.n, 'method': method, 'params': params}).encode()
         n = len(data)
         head = bytes([0x81]) + (bytes([128 | n]) if n < 126 else bytes([128 | 126]) + struct.pack('>H', n) if n < 65536 else bytes([128 | 127]) + struct.pack('>Q', n))
-        self.s.sendall(head + bytes(4) + data)           # the mask is four zeros: it changes nothing
+        mask = b'edit' * (n // 4 + 1)
+        self.s.sendall(head + mask[:4] + bytes(a ^ b for a, b in zip(data, mask)))
         while True:
             m = self._message()
             if m.get('id') == self.n:
@@ -226,7 +227,7 @@ class Drive:
     def run(self):
         b, js = self.b, self.js
         b.call('Page.navigate', url=self.url)
-        self.wait("START.maps.length > 0 && !!document.querySelector('#empty input')", 'the start page')
+        self.wait("typeof START !== 'undefined' && START.maps.length > 0 && !!document.querySelector('#empty input')", 'the start page')
         self.shot('start')
         b.type('230')
         b.key('Enter')
