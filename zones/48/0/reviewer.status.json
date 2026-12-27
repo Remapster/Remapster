@@ -133,6 +133,91 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #398",
+   "new_remarks": [
+    "decorator:labels-after-sketch"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "46dc0a41ca41d0d6099b6ab83d5bf3d47f3a5f8e",
+      "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+      "labels.json": "1860279e7de1aee9b5b8cf864e089135b40960b3",
+      "map.svg": "7c1d04e6fd7c84901a98f639388ad709bb90e1aa"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "L-6/a1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "the shadow in the Hall of Binding lies on the walkway, not below it"
+      },
+      {
+       "id": "F016",
+       "role": "decorator",
+       "cell": "G-9/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the dot of Chocobo Stables touches the outside of a closed wall"
+      }
+     ],
+     "remarks": {
+      "decorator:labels-after-sketch": "247e33a7f202"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:labels-after-sketch"
+    ],
+    "remarks": {
+     "decorator:labels-after-sketch": "247e33a7f202"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+      "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+      "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+     },
+     "cartographer": {
+      "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+      "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+      "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+      "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+      "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+     },
+     "decorator": {
+      "decorator.feedback.json": "ab1712f4763059b2466064f28a38c5bde5e1e4ae",
+      "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+      "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+      "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+      "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+      "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+      "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -155,6 +240,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 3 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 4 started: regeneration ticket #398; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
