@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,18 +38,31 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d9c4118e5aa79af56293456741986967f953dbe1",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   }
   }
  ],
  "handoff": [
   {
    "id": "decor-kept",
-   "text": "decor.svg and labels.json are the original's, unchanged. None of the eight places in the table of differences needs other water, landmarks, decorations or labels: places 1 to 3 are changes of floor and wall, which the drawing has; places 4 to 8 are gone exits, and labels.json has no exit label. The ways now closed at D-7, F-6 and I-9 touch no decor and no label.",
+   "text": "decor.svg and labels.json are the original's as it is now, unchanged. None of the nine places in the table of differences needs other water, landmarks, decorations or labels: places 1 to 4 are changes of floor and rock, which are the drawing's; places 5 to 9 are gone exits, and labels.json has no exit label. No decor and no label lies on the ways at D-7, F-6, I-9 and K-6, so nothing of mine changes if their walls move (see d7-open-behind-rocks and f6-tunnel-not-walkable).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
    "id": "names-from-original",
@@ -62,7 +75,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "f6-new-rocks-decor",
    "applies_to": {
     "box": [
      756,
@@ -71,6 +83,7 @@
      750
     ]
    },
+   "id": "f6-new-rocks-decor",
    "text": "Place 3: the new rocks are the spur of the wall in the drawing, so no rock decoration is added on them. rock.15 in front of the tunnel mouth is the original's; the walkable floor has a hole there and goes round it to the mouth.",
    "for": [
     "reviewer"
@@ -80,7 +93,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "i9-fence",
    "applies_to": {
     "box": [
      1144,
@@ -89,6 +101,7 @@
      1108
     ]
    },
+   "id": "i9-fence",
    "text": "Place 7: the low fence across the way at (1151, 1105) is not drawn as a decoration either. The walkable floor goes through it, it is not in the table of differences, and a line there would read as closing the way too early.",
    "for": [
     "reviewer"
@@ -96,6 +109,63 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "d7-open-behind-rocks",
+   "applies_to": {
+    "box": [
+     444,
+     808,
+     566,
+     874
+    ]
+   },
+   "text": "Place 4: the way at D-7 is drawn on to x 448, but the walkable floor ends at the new rocks, at about (560,853). The brief lists the ground behind them, (448,817) to (560,872), as floor no path reaches, and the 3D view from (564,853) to the west shows rocks standing across the way there. The older note d7-way-closed says that nothing bars it earlier; the data of this run says otherwise. By E-11 and the remark gone-exit-d7 the wall should stand at the rocks, about x 560, with no floor or walls drawn behind it. The game map does draw the way on to about x 460, so please decide.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "f6-tunnel-not-walkable",
+   "applies_to": {
+    "box": [
+     705,
+     668,
+     771,
+     736
+    ]
+   },
+   "text": "Place 5: the walkable floor ends at the tunnel mouth, at about (764,728). The brief lists the ground in the tunnel, (709,672) to (763,728), as floor no path reaches, and the game map does not show the tunnel. By E-11 and the remark gone-exit-f6 the wall would then close the mouth and the dashed tunnel would go. Less sure than D-7: in the 3D view the mouth stands open and no rock fills it, so only the walkable data says that people stop there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "k6-cave-not-walkable",
+   "applies_to": {
+    "box": [
+     1376,
+     776,
+     1392,
+     818
+    ]
+   },
+   "text": "Places 2 and 9, to check with the other two: the walkable floor in the sea cave is only a small piece at its mouth, (1382,807) to (1387,814), not joined to the beach in the data. The cave is drawn on to y 780. In the 3D view it is open and goes on into the rock past the mouth, so I cannot tell where people stop.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
