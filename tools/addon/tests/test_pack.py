@@ -3,8 +3,10 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 import zstandard
@@ -138,6 +140,32 @@ class Pack(unittest.TestCase):
             self.compose(labels, **more)
             with self.assertRaisesRegex(Stop, why):
                 self.build()
+
+    def test_all_bad_maps_are_named_at_once(self):
+        self.repo.drawn(7, 3, square(0, 0, 100, 100), off=(-3, 4), labels=[])
+        self.repo.text('composed/7-3.svg', SVG)
+        self.repo.text('composed/7-3.json', '{"format": 1, "lab')          # cut off
+        self.compose([text('exit.2')])
+        with self.assertRaises(Stop) as stop:
+            self.build()
+        self.assertRegex(str(stop.exception), r'7/1: the exit exit\.2 is not in labels\.json.*\n7/3: JSONDecodeError')
+
+    def test_a_finished_map_that_does_not_compose_stops_the_build(self):
+        self.repo.drawn(7, 3, square(0, 0, 100, 100), off=(-3, 4), labels=[])
+        self.repo.text('zones/7/3/map.svg', '<svg')
+        asked = []
+
+        def compose(maps, folder):
+            asked.extend(m.key for m in maps)
+            for end in ('svg', 'json'):
+                shutil.copy(os.path.join(self.repo.root, f'composed/7-1.{end}'), folder)
+        with mock.patch.object(pack, 'compose', compose), self.assertRaisesRegex(Stop, 'do not compose: 7/3$'):
+            pack.compose_and_build(self.repo.atlas())
+        self.assertEqual(asked, ['7/1', '7/3'])
+        os.remove(os.path.join(self.repo.root, 'zones/7/3/map.svg'))
+        with mock.patch.object(pack, 'compose', compose):
+            files, count = pack.compose_and_build(self.repo.atlas())
+        self.assertTrue(count == 1 and '7-1.svg' in files)
 
     def test_an_exit_within_a_drawing_that_two_zones_show(self):
         self.repo.hand(7, mark('map_a', 1, 1, 7, 1, off=(-3, 4)))

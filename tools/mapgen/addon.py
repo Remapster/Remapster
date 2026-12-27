@@ -216,8 +216,8 @@ def main(argv):
             if not os.path.exists(path):
                 raise SystemExit(f'{path}: no such file')
             svg, data = build(path)
-        except SystemExit as e:                       # the other maps are still made
-            print(e)
+        except (Exception, SystemExit) as e:          # the other maps are still made, also after a file that is cut off
+            print(e if isinstance(e, SystemExit) else f'{key}: {type(e).__name__}: {e}')
             code = 1
             continue
         name = os.path.join(out, f'{data["zone"]}-{data["map_id"]}')

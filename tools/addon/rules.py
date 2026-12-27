@@ -198,6 +198,8 @@ class Atlas:
         ways = [(p, self.target(m.zone, m.id, p.doc['to'])) for p in ways]
         # An agent once wrote only the number of the zone (71/1).
         zone = lambda link: link['zone'] if isinstance(link, dict) else link
+        if odd := [a['id'] for a in labels if a.get('link') and not isinstance(zone(a['link']), int)]:
+            raise Stop(f'{m.key}: the link of {", ".join(odd)} in labels.json has no number of a zone')
         named = [(a['id'], zone(a['link']), *(v / PX for v in a['anchor']['map'])) for a in labels if a.get('link')]
         near = sorted((p.generated, p.doc['marker'] == 'ferry', math.dist((x, y), (p.x, p.y)), i, k)
                       for i, (_, zone, x, y) in enumerate(named) for k, (p, _) in enumerate(ways)

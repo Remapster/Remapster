@@ -172,6 +172,10 @@ class Exits(unittest.TestCase):
     def test_a_label_with_only_the_number_of_the_zone(self):
         self.assertEqual(self.exits([{**label('west', 600, 400, 8), 'link': 8}]), [('west', None, 150, 8, None)])
 
+    def test_a_label_with_the_name_of_the_zone(self):
+        with self.assertRaisesRegex(Stop, '7/1: the link of west, east '):
+            self.exits([{**label(i, 600, 400, 8), 'link': link} for i, link in (('west', 'Old Town'), ('mid', 8), ('east', {'zone': '8'}))])
+
     def test_one_label_for_two_ways_to_the_same_map(self):
         self.repo.hand(7, mark('zone_1', 100, 100, 8, 3), mark('zone_2', 125, 100, 8, 3))
         self.assertEqual(self.exits([label('both', 400, 400, 8)]), [('both', None, 100, 8, 3)])

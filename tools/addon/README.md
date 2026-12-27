@@ -4,7 +4,7 @@ Builds the packages that players install (`addons/remapster2/tools/package.sh`),
 
 ```sh
 PACK="uv run -q --python $(cat tools/mapgen/python-version) --with-requirements tools/addon/requirements.txt python"
-$PACK -m tools.addon.pack                      # composes every finished map (`mg compose-addon`), writes build/maps-pack/
+$PACK -m tools.addon.pack                      # composes every finished map (`mg compose-addon`), writes build/maps-pack/; stops when one is missing
 $PACK -m tools.addon.pack --composed DIR       # takes the files of `mg compose-addon --out DIR`
 $PACK -m unittest discover -s tools/addon/tests -t .
 ```

@@ -129,6 +129,17 @@ class AddonTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, says):
                 addon.build(self.changed(change))
 
+    def test_a_file_that_is_cut_off_does_not_take_the_other_maps_with_it(self):
+        with open(self.path, encoding='utf-8') as fh:
+            whole = fh.read()
+        out, cut = os.path.join(self.b.root, 'files'), os.path.join(self.b.root, 'cut.svg')
+        with open(cut, 'w', encoding='utf-8') as fh:
+            fh.write(whole[:len(whole) // 2])
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.assertEqual(addon.main([cut, self.path, '--out', out]), 1)
+        self.assertIn(f'{cut}: XMLSyntaxError', said.getvalue())
+        self.assertEqual(sorted(os.listdir(out)), ['1-0.json', '1-0.svg'])
+
     def composed(self, art=''):
         """What compose reports of a map whose last map.svg had `art` in walls.art: (compose.json's row, the line of a run)."""
         with TempRepo() as repo:
