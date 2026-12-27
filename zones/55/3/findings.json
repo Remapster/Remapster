@@ -1,0 +1,76 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:37Z",
+   "reviewed": {
+    "decor.svg": "685b2fefb3c06b4cc7445640381573d3416524cc",
+    "drawing.svg": "9ee2f7304cb95034ea24339502e746d6b46cc8a0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a7e4fba031c9da6f63e31f7bee32a7f1de4dbb76"
+   },
+   "coverage": {
+    "E-6": "only the plank way to 55/2, open and fading out; the rest is sea",
+    "E-7": "islet, plank way and big rock follow the data and the game map; shore closed, ways open",
+    "F-7": "shore, big rock and the stump at 799,924 are right; the plank way south of the small islet is open",
+    "G-7": "islets and plank way right; stern of the north wreck: its front is open at the north side, where it is a drop",
+    "H-7": "wreck, gangplank and mound right, fore deck flights are in place; the open stern front at a3 is raised; ledge-52 ends free on purpose, people walk up round it",
+    "G-8": "only the shore of the G-7 islet at a1, right; the rest is sea",
+    "H-8": "islet, stump at 1058,996 and the plank way east are right and open",
+    "E-8": "neck between the two islets open, pillar rock at the shore closed and joined, as on the game map",
+    "F-8": "plank way at b1/c1 open and as wide as in the data; shores right",
+    "E-9": "only the end of the plank way at d1, open; the rest is sea",
+    "F-9": "stump at 740,1117, both plank ways and the west end of the arch rock are right; ways open",
+    "I-8": "two islets with stumps at 1122,988 and 1182,1052 and the plank ways between them right, all ways open",
+    "J-8": "only the shore of the K-8 islet at d4, right; the rest is sea",
+    "I-9": "west half of the east islet and its big rock right; the skerry at c1 is left out as on the game map",
+    "J-9": "big rock closed, plank way at b2/c2 narrow but open; shore right",
+    "K-8": "mound with its ledge right: people walk up at its south-east side, round the free end of ledge-66; the plank way to 55/4 is open and fades out",
+    "K-9": "tall rock at the shore closed, small islet and the plank way to it right and open",
+    "G-9": "arch rock and the covered way through it are right: open mouths, dashed sides, true width; plank way east open",
+    "H-9": "stump, plank ways, mound and gangplank right; _1j5 is a gate on the plank way, open at full width, so no line is fine; the south wreck's stern front is open at b4 where it is a drop",
+    "H-10": "stern of the south wreck, outline joined and right; the fault at its front lies in H-9"
+   },
+   "summary": "A clear map that follows the data and the game map: every islet, plank way, rock and both wrecks are there, and every way is open. One fault goes back: on both wrecks the front of the raised stern deck is open at a spot where it is a drop."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/a3",
+   "box": [
+    962,
+    900,
+    975,
+    913
+   ],
+   "ids": [
+    "ledge-71",
+    "ledge-73",
+    "ledge-77",
+    "ledge-78"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stern deck's front is open where it is a drop, on both wrecks",
+   "text": "North wreck: between the end of ledge-71 at 966,904 and the start of ledge-73 at 970,909 the front of the raised stern deck has no line. The 3D view shows an upright front there, about 3 yalm high (10 down to 7), with crates before it, and no stairs. The only flight is on the other side of the middle, at 967,922. As drawn, the gap reads as a second way up (W-05, W-04). Right: the two lines meet, so that the front is closed from ledge-71 to 973,917. The opening from 973,917 to 973,924 is the flight and stays open. Also in: H-9/b4, the south wreck, the same model turned: join the end of ledge-78 at 1007,1204 to the end of ledge-77 at 1009,1210; its flight between 997,1193 and 1002,1197 stays open. The decorator's handoffs north-stern-edge and south-stern-edge ask for the same, and I agree.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
