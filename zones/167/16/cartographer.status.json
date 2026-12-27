@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -152,6 +169,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "cross-walls",
+   "text": "The short lines across the halls and corridors are brick walls with one narrow doorway each, 5 to 6 px wide (F002). Their free ends at the doorway are meant. In the narrow corridors only the long side is drawn: the short one is about 1 px and lies in the side wall. The game map leaves them all out.",
+   "applies_to": {
+    "box": [
+     640,
+     836,
+     1320,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "flat-tone",
+   "text": "Both stairways have the plain floor colour: compose lays one tone over the whole connected floor, whatever heights mg tone is given (F001). So only drawn stairs can show the climb to West Ronfaure (up, 16 yalm) and the way down to 167/17 (8 yalm).",
+   "applies_to": {
+    "box": [
+     536,
+     1112,
+     876,
+     1256
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -168,6 +223,21 @@
    },
    "outputs": {
     "drawing.svg": "041f1241a102b0a4e2f394f7e1e8f32e5da1753e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   },
+   "outputs": {
+    "drawing.svg": "ec2ac8b5bd060f741155e7098aeba961750ee193"
    }
   }
  ]

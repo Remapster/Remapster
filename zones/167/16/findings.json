@@ -75,6 +75,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "refused",
+     "text": "Not possible with mg tone. -8, 0 and 16 are under its minimum span (120 yalm in all, 30 on each side of the main floor); it used -40, 0 and 80. I also tried -90/0/30, -30/0/90, -30/0/91, -60/0/60 and, with another main floor, -90/4/34, -30/8/98 and -80/16/46. In each, compose laid one single tone shape over the whole floor of the map, so neither stairway changed colour. It seems to give the connected floor one tone; I cannot change that from the drawing. Left as you said, with only the main floor set to 0. The decorator's stairs can show where the flights are. If the climb is to show in tone, compose has to be looked at."
     }
    ]
   },
@@ -93,6 +100,47 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Right, I had missed them. All 26 cross walls of your list are drawn as built wall lines from the side walls to the doorway, open between. I compared your openings with the texturemap crops of all 26 places and they agree. In the two wide halls both sides are drawn; in the 12 px corridors the short side is about 1 px, so the side wall stands for it. The line ends stop 1 to 2 px short of the doorway, because the square line end adds 1.5 px. reach still finds every way open.",
+     "changed": [
+      "wall-22",
+      "wall-23",
+      "wall-24",
+      "wall-25",
+      "wall-26",
+      "wall-27",
+      "wall-28",
+      "wall-29",
+      "wall-30",
+      "wall-31",
+      "wall-32",
+      "wall-33",
+      "wall-34",
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-39",
+      "wall-40",
+      "wall-41",
+      "wall-42",
+      "wall-43",
+      "wall-44",
+      "wall-45",
+      "wall-46",
+      "wall-47",
+      "wall-48",
+      "wall-49",
+      "wall-50",
+      "wall-51",
+      "wall-52",
+      "wall-53"
      ]
     }
    ],

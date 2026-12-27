@@ -7,7 +7,11 @@ No remarks and no findings were open.
 - Added the walls beside both stairways, which the tracer lacks. The ways to West Ronfaure and to 167/17 are open and run on a little.
 - Drew the door frames at the slanting chamber mouths, at their true width.
 - Drew the four basins, the three pits of the crossing room and six small pits in the wide halls as pits (W-12).
-- Set the main floor height to 0. mapgen had 4.24, though almost all of the map lies near 0.
+- Main floor height 0: this report said in r0 that it was set, but my last rebuild of the drawing had wiped it. It is set now, in r1.
+
+## r1
+- F002, fixed: 26 cross walls with their doorways added in the halls and corridors. I had missed them in r0.
+- F001, refused: no setting of mg tone gives the stairways a tone of their own. compose lays one tone over the whole connected floor. Eight settings were tried.
 
 ## Moved or left out on purpose
 - Corner nooks of the square rooms (about 2 yalm), pilasters, drain outlets and grates.
@@ -20,4 +24,4 @@ No remarks and no findings were open.
 - The 2 yalm gutters in the two square rooms are drops by W-05, left out for legibility.
 
 ## Checks
-- reach: OK. lint: 12 loose ends, all of them the door frames. doors: 25 without a line, all trap lids or grates in the floor. drops: what is left is gutters, sunken room floors and steps at the mouths.
+- reach: OK. lint: 33 loose ends, the 12 door frames of the chambers and 21 ends at the new doorways, and 6 stubs, the short sides of the hall walls; all are meant. doors: 25 without a line, all trap doors, lids or lifts in the floor. drops: what is left is gutters, sunken room floors and steps at the mouths.
