@@ -75,6 +75,26 @@
     "J-10": "unchanged: landing ends at the bowed parapet"
    },
    "summary": "The three findings of the zone review are settled: the outline of the tower is pale, the warp platform is open to its flight, and the step lines on both ways down stay, as the ground is stepped. The rest of the map is as it was, and clean."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T12:26Z",
+   "reviewed": {
+    "decor.svg": "de1b15b3840cc09a5481f00610e378a45da24863",
+    "drawing.svg": "9ce162f4345823a2b439c20d366bb187e6ef730c",
+    "labels.json": "ba83a85546534bbade4926cdea961693435a6e5d",
+    "map.svg": "170a013073ad6c1d4dbbf00a999f5d03ba508227"
+   },
+   "coverage": {
+    "F-9": "north-west side wall and the lowest step line of the flight; the way in from the floor stays open",
+    "F-10": "four faint step lines cross the flight between its side walls, the platform itself is unchanged",
+    "G-10": "end of the south-east side wall and of the lowest step line, clear of the chamber wall",
+    "G-8": "unchanged: west bay clean",
+    "G-9": "unchanged: corridor open at both ends",
+    "H-9": "unchanged: south bay clean"
+   },
+   "summary": "The short flight up to the warp platform now has its step lines; nothing else changed. The map is clean, with no open finding."
   }
  ],
  "findings": [
@@ -260,6 +280,13 @@
      "changed": [
       "warp-platform.steps"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Four rm-s-stair lines, about 4 px apart and square to the climb, run from side wall to side wall without crossing either; they read as steps and the way up stays open."
     }
    ],
    "role": "decorator",
@@ -277,7 +304,7 @@
    "category": "missing",
    "title": "The short flight up to the platform has no step lines",
    "text": "The same platform on 158/1 has four step lines between its two side walls (stair-warp-1 to -4); here the way up is plain. I had asked to leave them out, which was wrong: the flight has real steps, as the reply to F016 says too. Right (F-08, Z-01): four short rm-s-stair lines across the way between the two side walls, as on 158/1, turned to this way up.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
