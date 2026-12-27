@@ -1,0 +1,29 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/10",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:22Z",
+   "reviewed": {
+    "decor.svg": "3cc49ccc8df1eaa8127c87716ffa2827de5932b4",
+    "drawing.svg": "bbb1e9fa3241623c94465944ae45a22a32aa1d2c",
+    "labels.json": "d601a9f01cfaa34cdaf9ff99fff06791a33bfcba",
+    "map.svg": "6af036e4485207a3af7fead467167ab2d3006011"
+   },
+   "coverage": {
+    "G-7": "Exit doorway open at its true width, the way past it fades out just below the arrow; reach calls the exit shut only because the zone line's box is wider than the doorway. The name is clear of lines and grid lines.",
+    "H-7": "Corridor walls and the doorway at (992, 960) join and leave the way open; the stairs lie where the texture has them.",
+    "G-8": "South wall of the corridor and the doorway at (928, 960) are clean. The flagged drops in the corridor are the bases of its pillars.",
+    "H-8": "Door _202 is open 7 px for a door of 6.4 px, so the doors line is no fault. The two side teleporters are at their places. The flagged drops here are pillar bases too.",
+    "G-9": "Only paper: the balcony outside the arches has no walkable floor and the game map leaves it out.",
+    "H-9": "The ledge follows the 4.5 yalm drop from wall to wall, and the lower part is rightly reached by dropping only. Both pillars stand there in 3D and are over 9 square yalms. The one-way arrow is half size and close to the pillar and the east wall, but clear of both; the full size does not fit.",
+    "I-9": "Only paper, rightly: the balcony's east end is no walkable floor. The hall's south-east corner closes at the cell's edge."
+   },
+   "summary": "The map is clean and reads at once: the way from Caedarva Mire down the corridor and its stairs to the hall with the three teleporters. Walls, doorways, the ledge and the names agree with the data and the game map. No findings."
+  }
+ ],
+ "findings": []
+}
