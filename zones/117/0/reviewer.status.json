@@ -69,6 +69,83 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #402",
+   "new_remarks": [
+    "decorator:labels-as-before"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "96acd64021d5a815744b77aceffc2ba47df7db9b",
+      "drawing.svg": "65a0e74da447c647b5a63270bece6cc4cedcfc75",
+      "labels.json": "d069d61b65d30ec214b63b11bb6fd5d919f505da",
+      "map.svg": "d3d1e955fe96bde80e9d978987ce99843346c0b6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "H-7/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Three mountains touch a wall or nearly do"
+      }
+     ],
+     "remarks": {
+      "decorator:labels-as-before": "e89f69730a70"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:labels-as-before"
+    ],
+    "remarks": {
+     "decorator:labels-as-before": "e89f69730a70"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+      "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+      "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+     },
+     "cartographer": {
+      "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+      "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+      "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+      "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+      "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f01c818db1862aa1e40fa3c4cb2047c30bd78433",
+      "drawing.svg": "65a0e74da447c647b5a63270bece6cc4cedcfc75",
+      "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+      "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+      "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+      "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+      "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +163,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 3 started: regeneration ticket #402; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
