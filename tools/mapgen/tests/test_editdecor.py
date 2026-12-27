@@ -9,7 +9,9 @@ import re
 import tempfile
 import unittest
 
-from tools.mapgen import compose, editdecor as E, editdoc, layout as LY, svgpatch
+from lxml import etree
+
+from tools.mapgen import compose, editdecor as E, editdoc, layout as LY, svgpatch, svgread as SR
 from tools.mapgen.bundle import Bundle
 
 DRAWING = LY.prepared('', []).replace('</svg>', '''<g id="docks" data-name="Docks">
@@ -99,6 +101,39 @@ class DecorTests(unittest.TestCase):
             old, new = data['decor.svg'].decode().split('\n'), E.save(b, data, state)['decor.svg'].decode().split('\n')
             self.assertEqual(len(old), len(new), path)
             self.assertEqual([one['id'] in y for x, y in zip(old, new) if x != y], [True], path)
+
+    def test_a_save_loses_nothing_on_any_map(self):
+        """One item changed, one removed, one put last and one added: all else in the file is as it was, comments and defs too. And no
+        element's line moves when it is written anew."""
+        rng = random.Random(3)
+
+        def rest(data, ours):
+            root = etree.fromstring(data)
+            return [dict(root.attrib)] + [etree.tostring(e, with_tail=False) for g in root for e in (g if LY.local(g) == 'g' else [g])
+                                          if not (isinstance(e.tag, str) and e.get('id') in ours)]
+
+        def points(e):
+            return [tuple(p) for s in e.iter() if LY.local(s) in LY.SHAPES for ring, _ in SR.element_rings(s) for p in ring]
+        for path in sorted(glob.glob('zones/*/*/decor.svg')):
+            b = Bundle('/'.join(path.replace(os.sep, '/').split('/')[1:3]))
+            data = {'decor.svg': editdoc.data_of(path)}
+            decor = json.loads(json.dumps(E.load(b, data)))['decor']
+            items, there = decor['items'], {e.get('id'): e for e in etree.fromstring(data['decor.svg']).iter() if isinstance(e.tag, str)}
+            for i in items:
+                anew = etree.fromstring(f'<svg xmlns="{E.NS}">'.encode() + E._line(i, {}) + b'</svg>')[0]
+                self.assertEqual(points(anew), points(there[i['id']]), (path, i['id']))
+            if len(items) < 3:
+                continue
+            changed, gone, last = rng.sample(items, 3)
+            changed['attrs'].update({'transform': 'translate(3 2)'} if changed['tag'] == 'g' else {'data-unreached': 'a try'})
+            items.remove(gone)
+            items.remove(last)
+            decor['removed'].append(gone)
+            decor['items'] = [*items, last, {**copy.deepcopy(POND), 'area': last['area']}]
+            ours = {changed['id'], gone['id'], last['id'], POND['id']}
+            new = E.save(b, data, {'decor': decor})['decor.svg']
+            self.assertEqual(rest(new, ours), rest(data['decor.svg'], ours), path)
+            self.assertLessEqual(ours, {e.get('id') for e in etree.fromstring(new).iter() if isinstance(e.tag, str)}, path)
 
     def test_a_changed_item(self):
         self.assertEqual(self.save(lambda items, _: items[2]['attrs'].update(x='140.5', transform='rotate(20 160 150)')), [
