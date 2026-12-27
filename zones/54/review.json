@@ -1,0 +1,359 @@
+{
+ "format": "remapster-findings/2",
+ "map": "54",
+ "next_id": 10,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:09Z",
+   "reviewed": {
+    "54/1": "e04aec83af7ee5c60c9dedd4aac4e6045494a6d7",
+    "54/10": "79e134a3882b13059b07bf4ba84545868feb04ee",
+    "54/11": "3ae1bef323794c17b24f01e2d3076c62f2a953b4",
+    "54/2": "a96554bc5218a09e5e4ab5f17f434a3025dad034",
+    "54/3": "526de1468220d9cd4823b2f518bc8f5d6bead1b0",
+    "54/4": "23e48cd686666d462a4172727e3475dbe87cb427",
+    "54/5": "3e04773f7ee50e7b09c9fd3bfb6832c24c49e3a4",
+    "54/6": "d14667085a625a7662f41a9705930170e915cdf6",
+    "54/7": "e3030f5f1ade3654b1609a8646638e0f03689106",
+    "54/8": "c93c7998b3668aaea9e2393cce1f4c1469800946",
+    "54/9": "473bca1c4dd7f345b3e3ea1f5a6bcb432bcd4204"
+   },
+   "summary": "The eleven maps fit together well: every passage in passages.json is open and in line on both sides, the exit names agree, and no hall or shore is drawn twice or missing. Two reefs that nobody can reach are pale on 54/10 and strong on 54/1 and 54/11, and the wrecks are drawn in three ways. The rest is small: the strength of the coast, the sides of some tunnels and one coast of 54/2.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "54/1",
+   "role": "cartographer",
+   "cell": "F-11",
+   "box": [
+    728,
+    1374,
+    820,
+    1474
+   ],
+   "ids": [
+    "wall-t29aa4"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south-west reef is drawn as if people could reach it",
+   "text": "The reef at the south-west end has walls at full strength and an open way off to the west. The way leads to map 54/10 at (1344, 1572), where the same reef has pale lines, as a part nobody can reach. 54/10 is right: a rock of about 15 to 20 yalms at (775-820, 1353-1378) stands between this reef and the rest of map 54/1 (height map and 3D view from 790,1330), and on 54/10 the strip ends in water and rock. Give wall-t29aa4 data-unreached=\"1\" (F-03). Its floor and the way on stay. The main reef east of the rock and the land with the plank bridge at (815-835, 1320) are reached and keep their lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "54/11",
+   "role": "cartographer",
+   "cell": "J-10",
+   "box": [
+    1220,
+    1186,
+    1400,
+    1404
+   ],
+   "ids": [
+    "wall-t31c38",
+    "wall-t35ee4",
+    "wall-t0d665",
+    "wall-15"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south-east reef is drawn as if people could reach it",
+   "text": "The curved reef from (1310, 1216) round to (1263, 1319) has walls at full strength and an open way north. The way leads to map 54/10 at (548, 1408), where the same reef has pale lines, as a part nobody can reach. 54/10 is right: a rock of about 15 to 22 yalms at (1240-1270, 1285-1325) closes this reef off from the rest of 54/11 (height map and 3D view from 1295,1275), and on 54/10 the rock at (530, 1360) closes the other end. Give these four walls data-unreached=\"1\" (F-03); split one where it goes on along floor people reach. The rock's own lines wall-56 and wall-t3e83d stay. The floor and the way on stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "54/1",
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    903,
+    703,
+    987,
+    785
+   ],
+   "ids": [
+    "wall-15",
+    "wall-18",
+    "wall-8",
+    "wall-25",
+    "wall-17",
+    "wall-26"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The wrecks lack the edges of their raised decks",
+   "text": "The wrecks of maps 54/1, 54/10 and 54/11 are built alike: a raised deck at bow and stern, about 10 yalms high, with side decks and hull several yalms lower beside it. 54/10 draws these edges (its ledge-1 to ledge-4), 54/11 draws them at the stern, and 54/1 has only the hull, so the same kind of ship looks flat here. Right is a built ledge along both long sides of each raised deck, inside the hull, open where the stairs come up and at the planks (W-05, Z-01); see 54/10 at (670, 865). The height map shows the edges as thin raised lines. Also in: H-10, the two wrecks at (1053, 1230) and (1060, 1290).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "54/11",
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    958,
+    1126,
+    1040,
+    1225
+   ],
+   "ids": [
+    "wreck-south.hatch-1",
+    "wreck-south.hatch-2",
+    "wreck-south.mast-1",
+    "wreck-south.mast-2",
+    "wreck-south.bowsprit",
+    "wreck-north.hatch-1",
+    "wreck-north.hatch-2",
+    "wreck-north.mast-1",
+    "wreck-north.mast-2",
+    "wreck-north.bowsprit",
+    "wreck-west.hatch-1",
+    "wreck-west.hatch-2",
+    "wreck-west.mast-1",
+    "wreck-west.mast-2",
+    "wreck-west.bowsprit"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The wrecks have hatches, masts and bowsprits that those of the other maps lack",
+   "text": "The wrecks here carry two hatches, two mast dots and a bowsprit each. Those of 54/1 and 54/10 are the same kind of ship, with the same masts and bowsprits in the game, and show only hull, decks and stairs. One kind of thing has one style on all maps of a zone (Z-01). The game map draws every wreck as a plain outline, so the plain ones are right: take out the ids named here. Hull, deck edges and stairs stay. Also in: G-8, I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "54/11",
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    995,
+    1134,
+    1036,
+    1185
+   ],
+   "ids": [
+    "wall-38",
+    "wall-39",
+    "wall-33",
+    "wall-35",
+    "wall-29"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The raised bow decks of the wrecks have no edge",
+   "text": "wall-40 and wall-41 draw the edges of the raised stern deck, but the bow deck, as high (about 10 yalms), has none. 54/10 draws both ends (its ledge-1 to ledge-4). Add the bow's edges in the same way, open at the stairs and planks. Also in: G-8, I-7, the other two wrecks.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "54/11",
+   "role": "cartographer",
+   "cell": "F-8",
+   "box": [
+    726,
+    1040,
+    746,
+    1084
+   ],
+   "ids": [
+    "floor-21",
+    "floor-22",
+    "floor-23",
+    "floor-24",
+    "floor-25"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Ways into the tunnels have solid sides here and dashed ones on the other map",
+   "text": "The passages to 54/8 at (736, 1081), (736, 960) and (832, 1056) and the one to 54/7 at (1146, 1376) have solid sides here and dashed sides on the other map. Rock lies over the way at (736, 1050), seen in 3D, so its sides are dashed (E-02): put data-covered=\"yes\" on floor-21. Look at the other four in the same way and mark those that run under rock.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "54/10",
+   "role": "decorator",
+   "cell": "C-9",
+   "box": [
+    418,
+    700,
+    1572,
+    1532
+   ],
+   "ids": [
+    "coast.west",
+    "coast.south-west",
+    "coast.north-east",
+    "coast.east",
+    "coast.south-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The coast is pale here and strong on the maps beside it",
+   "text": "The outline of the land has half its strength on this map, and full strength on 54/1 (coast.west, coast.bank) and 54/11, which share this water. The game map draws them all alike. Coast looks like a natural wall also where nobody can walk; the half strength is for islets and for floor nobody reaches. Take data-unreached off these five lines. coast.bay, beside the reef nobody reaches, can stay pale.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "54/2",
+   "role": "decorator",
+   "cell": "C-9",
+   "box": [
+    250,
+    970,
+    460,
+    1360
+   ],
+   "ids": [
+    "coast.south-west",
+    "water.sea"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south-west coast runs over the cove of map 54/3",
+   "text": "The west side of this land is the shore of map 54/3, but it lies up to about 120 px too far west: the jetty of 54/3 comes to (419, 1138) here, in the middle of the land, and its cove at about (400-450, 1080-1190) is land. Neither the game map nor this map's own data shows this coast. Let coast.south-west and the edge of water.sea follow the shore of 54/3 there: a position on 54/3 is at x - 544, y + 128 on this map.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "54/2",
+   "role": "decorator",
+   "cell": "C-9",
+   "box": [
+    64,
+    540,
+    1984,
+    1984
+   ],
+   "ids": [
+    "coast.north-west",
+    "coast.north-east",
+    "coast.south-west",
+    "coast.south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The coast is pale here and strong on maps 54/1 and 54/11",
+   "text": "The outline of the land has half its strength here and full strength on 54/1 and 54/11. Coast looks like a natural wall also where nobody can walk; the half strength is for islets and for floor nobody reaches. Take data-unreached off these four lines. The walls round the reef nobody reaches stay pale.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "54/1",
+  "54/2",
+  "54/3",
+  "54/4",
+  "54/5",
+  "54/6",
+  "54/7",
+  "54/8",
+  "54/9",
+  "54/10",
+  "54/11"
+ ]
+}
