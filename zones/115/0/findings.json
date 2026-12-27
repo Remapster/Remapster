@@ -101,6 +101,41 @@
     "I-15": "south point of the land as on the game map, clean"
    },
    "summary": "The map reads well and follows the game map: field, terraces, roads, towers, coast and all nine exits are there, and every way is open. One thing is hard to read: the arrow of the southwest Outer Horutoto Ruins starts out on the bay, away from its stairs. One blemish: the foot of the southern mountain pokes through the edge of its plateau."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:34Z",
+   "reviewed": {
+    "decor.svg": "4be03daa80fb208660958db6c368c4282bdcf8a4",
+    "drawing.svg": "c885cbb409a974a397b9707d90b31c5855d0618b",
+    "labels.json": "d54c978b4a60e2989be36d57729204229a988444",
+    "map.svg": "f1e1749590bba5fa36d444c8d254305ab3e5515b"
+   },
+   "coverage": {
+    "F-9": "unchanged, name and arrow of Balga's Dais clear",
+    "G-9": "unchanged, terrace and tunnel mouth clean",
+    "F-10": "unchanged, cliff and road clean",
+    "G-10": "hills p8, p9 and p10 stand inside wall-20, clean",
+    "H-9": "unchanged, plateau and road clean",
+    "I-9": "unchanged, cliff and pit clean",
+    "H-10": "hills p7, p8 and p11 stand inside wall-20, F001 is fixed",
+    "I-10": "unchanged, tunnel and clearing clean",
+    "E-10": "unchanged, cliff clean",
+    "D-11": "unchanged, coast clean",
+    "E-11": "unchanged, bank and shore clean",
+    "F-11": "the leader starts with its dot on the round floor, crosses ring and shore once each, clear of rock and stairs",
+    "G-11": "unchanged, rocks and south cliff clean",
+    "H-11": "unchanged, road bend and rocks clean",
+    "I-11": "unchanged, bay and hill.c4 clean",
+    "B-11": "unchanged, coast clean",
+    "C-11": "unchanged, coast clean",
+    "C-12": "the moved name begins here; its box comes close to the coast, but its letters keep about 10 px clear, fine",
+    "F-12": "the leader bends to the name on the bay, clear of the coast; F002 is fixed",
+    "E-13": "unchanged, coast clean",
+    "F-13": "unchanged, coast clean"
+   },
+   "summary": "Both findings are fixed: the southwest Outer Horutoto Ruins has a leader to its round floor, and the range on the south plateau stays on its rock. Nothing new was found. Every way is open and all nine exits can be reached."
   }
  ],
  "findings": [
@@ -119,7 +154,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The right foot of mountain.south crosses the plateau's edge",
@@ -145,6 +180,13 @@
       "hill.p10",
       "hill.p11"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Four hills replace the mountain at the peaks of the game map, and all their strokes end inside wall-20. It now matches the north plateau."
     }
    ]
   },
@@ -163,7 +205,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow of the southwest Outer Horutoto Ruins starts out on the bay",
@@ -185,6 +227,13 @@
      "changed": [
       "exit.zone_line:z37c"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow is gone. The leader starts with its dot on the round floor at (752, 1360), crosses the ring and the shore once each, keeps clear of rock and stairs, and ends at the name."
     }
    ]
   }
