@@ -1,8 +1,8 @@
-# Decorator, 178/15 The Shrine of Ru'Avitau, r1
+# Decorator, 178/15 The Shrine of Ru'Avitau, r2
 
 ## This round
-- **F003**, fixed: the arrow to The Celestial Nexus starts just past the open end of the low way and goes up between the wall's end and the north round room. The label did not move.
-- **New floorplan** at the top of the spiral ramp (F001, the cartographer's): it touches nothing of mine, so the rest of the decor is as in r0. There were no remarks.
+- No findings and no remarks. F003 (the arrow to The Celestial Nexus) was settled in the last review.
+- **New floorplan:** the line at the top of the spiral ramp is back (F004, the cartographer's). It touches nothing of mine, so the decor and the label are unchanged.
 
 ## Drawn
 - **Water:** the four corner alcoves of the two halls, within the cartographer's outlines.
