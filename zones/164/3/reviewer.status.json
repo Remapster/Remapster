@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "dfb18712b38044727877d8c5768a57f60138167e",
+      "drawing.svg": "82c44de5c9e523bcbc4b46ee0a7b8cdf018ff741",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "066cca8a4d33d11e4949432592644818dd7f10b2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-7/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past door _4kv is dashed, the one past _4k9 solid"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No visible shadow at the foot of the cave's drops"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-8/a4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The crates on the south stage run into its ledge"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+      "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+      "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+     },
+     "cartographer": {
+      "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+      "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+      "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+      "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+      "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+     },
+     "decorator": {
+      "drawing.svg": "82c44de5c9e523bcbc4b46ee0a7b8cdf018ff741",
+      "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+      "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+      "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+      "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+      "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

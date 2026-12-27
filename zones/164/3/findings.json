@@ -1,0 +1,128 @@
+{
+ "format": "remapster-findings/2",
+ "map": "164/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:11Z",
+   "reviewed": {
+    "decor.svg": "dfb18712b38044727877d8c5768a57f60138167e",
+    "drawing.svg": "82c44de5c9e523bcbc4b46ee0a7b8cdf018ff741",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "066cca8a4d33d11e4949432592644818dd7f10b2"
+   },
+   "coverage": {
+    "E-7": "the way past door _4kv is open and fades, but its sides are dashed, unlike the one in F-7: finding",
+    "F-7": "only the faded way past door _4k9, solid sides; open at the door",
+    "E-8": "corner, both stair flights and walls match the data; the turn north to _4kv is right though the game map closes it",
+    "F-8": "corridor with its bend and the branch north match data and game map; walls join, planks rightly without a line",
+    "G-7": "only the north end of the dead-end cave arm, closed and round as in the data",
+    "H-7": "cave outline, platform with the dashed wall under it, and the short tunnel are right; ledge-8 and ledge-9 end at the stage's ramp, so their free ends are meant; the drops have no visible shadow: finding. Drops listed at (1003, 880) are shelves",
+    "G-8": "stairs, door _mk2 and cave match the data; the pillar at (948, 990), listed under drops, is under 9 square yalm and rightly left out",
+    "H-8": "cave and stairs right; wall-5 is a real thin spur of rock that ends in the open; ledge-10 stops short of the walls for a good reason, but the crates touch it: finding",
+    "I-7": "hall, door _4kr, furnace, corridor and both flights match the data; the four small pillars are rightly left out",
+    "I-8": "junction and four cells match the data and the game map; all four cell doors open",
+    "J-8": "bend, door _mk5 and the T-shaped hall match the data; the east arm is right as long as the data has it"
+   },
+   "summary": "The map is sound: every corridor, hall, cell and cave has the shape of the data and is easy to match with the game map, all 11 doors are open and both ways to 164/2 are open. What is left is small: one of these two ways is dashed though both are the same kind of corridor, the drops in the cave have no visible shadow, and the crates on the south stage run into its ledge."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "E-7/d4",
+   "box": [
+    660,
+    924,
+    684,
+    962
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way past door _4kv is dashed, the one past _4k9 solid",
+   "text": "floor-2 (past door _4kv) has dashed sides, floor-3 (past door _4k9, at (800, 944)) solid ones. In 3D with the whole zone shown, both are the same thing: a built corridor of 164/2 under its own ceiling at the same height, with no rock, building or gate over it. Dashes say that something else covers the way (E-02, L-05), so a player reads a difference that is not there. Right: floor-2 looks like floor-3, solid sides that fade out; data-covered=\"no\" on floor-2 does it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/c2",
+   "box": [
+    994,
+    864,
+    1060,
+    900
+   ],
+   "ids": [
+    "drops",
+    "wall-tcd7aa",
+    "ledge-8",
+    "ledge-9",
+    "ledge-10"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No visible shadow at the foot of the cave's drops",
+   "text": "H-06 asks for a soft shadow on the lower ground along every drop, about 70 % at a storey. The platform's edge wall-tcd7aa stands 3 to 4 yalm over the cave floor, yet the floor right beside it has exactly the tone of the middle of the cave. In map.svg the mask rm-drops is almost empty: its highest value is 2 of 255, and only near (997 to 1019, 892 to 917). So ledge-8, ledge-9 (1.1 yalm) and ledge-10 (1.4 yalm) have none to be seen either. Right: a soft shadow on the cave floor along the platform's south-west and south-east sides, and a weaker one along the three ledges. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-8/a4",
+   "box": [
+    974,
+    1064,
+    992,
+    1084
+   ],
+   "ids": [
+    "south-crates"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The crates on the south stage run into its ledge",
+   "text": "The north-east side of south-crates lies 3 to 4 px from the middle of ledge-10, so that with both line widths they touch at the south-east end and read as one blot at normal size. The ledge is in its right place. Right: a clear strip of floor between the two, for instance by moving only the north-east side of south-crates about 2 px to the south-west; the crates stay on the stage.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
