@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-hole",
+   "text": "The hole in the middle of the sunken cross is drawn and filled (data-hole). The game map does not draw it. It fills the whole crossing, so the four arms of the cross do not join on foot. Marker drop_i stands in it.",
+   "applies_to": {
+    "box": [
+     976,
+     976,
+     1008,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-cross-lines",
+   "text": "The lines along the cross are ledges, 4 yalm down from the quarters to the cross. Their scalloped edge is ruled straight, as on the game map.",
+   "applies_to": {
+    "box": [
+     918,
+     918,
+     1066,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rotunda-balconies",
+   "text": "The three small boxes in each rotunda are balconies at 0, 4 and 8, the ends of the ways there. They lie over the floor at -4 and are no openings in the rotunda wall; that wall runs on under each as a hidden line. Only the way at -4 opens onto the rotunda floor.",
+   "applies_to": {
+    "box": [
+     868,
+     804,
+     1116,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-passages",
+   "text": "The two ways that fade out towards the middle are the passages to 161/2, at -4. They are drawn about as far as the game map draws them, the south one a little longer. In the 3D view of the whole zone a flight of stairs climbs south from the north one, past this map's floor.",
+   "applies_to": {
+    "box": [
+     984,
+     742,
+     1000,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rim-passages",
+   "text": "The other passages the brief lists, at 24 and 20 yalm, are rims and an object above the ceiling, not ways on foot. No opening is drawn for them.",
+   "applies_to": {
+    "box": [
+     868,
+     804,
+     1116,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "built-walls",
+   "text": "All walls but the hole's outline are built and straight. The floor's texture looks like veined rock, but the halls and ways are ruled in the data and on the game map.",
+   "applies_to": {
+    "box": [
+     724,
+     724,
+     1260,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   },
+   "outputs": {
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090"
+   }
+  }
+ ]
+}
