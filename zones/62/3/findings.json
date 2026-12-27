@@ -48,6 +48,51 @@
     "G-12": "tunnel's east wall and wall-13 clean, the door is open"
    },
    "summary": "The map follows the data and the game map closely: every tunnel, hall and chamber is there, all ways and both doors are open, walls join, and the lava lake stands gold on both sides of its path. Only blemishes are left: sheer banks of the small lava pools without a line, a ragged tone step in the north tunnel, and a thin pale strip beside the twin pools."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T10:28Z",
+   "reviewed": {
+    "decor.svg": "914503a9bb1030b7eba2c3f0fd311d76665e11e1",
+    "drawing.svg": "548a38c4ee83869e70a0a705fb087caebfb9213d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "83d9c48c324864299b76fbec9dd394144e945fb0"
+   },
+   "coverage": {
+    "J-4": "chamber's pool is a brown pit, wall-30, with room to walk round it",
+    "K-4": "door still open, pit clear of both door frames",
+    "J-5": "unchanged but for the pit's west edge; blind tunnel closed as in the data",
+    "K-5": "pit ends short of the tunnel's corner, so the way south stays open; the tone step at c2 is as ragged as before",
+    "H-6": "tunnel bend unchanged and clean",
+    "G-7": "tunnel's north wall unchanged, no gap",
+    "H-7": "tunnel's west wall unchanged, joins at wall-5 and wall-6",
+    "I-6": "pit wall-29 sits where the texture has the pool; both tunnels stay open round it",
+    "J-6": "wall-22, wall-23 and wall-24 fit the banks; the crescent's rock keeps its neck to the floor",
+    "I-7": "unchanged, all forks open",
+    "J-7": "pit wall-27 fits, way round it on the south and east is open",
+    "K-6": "only the way north's south wall, unchanged and clean",
+    "E-8": "tunnel's west wall unchanged",
+    "F-8": "wide bend unchanged and open",
+    "E-9": "pits wall-20 and wall-21 fit the two pools, room to walk on all sides",
+    "F-9": "only the hall's east wall at the edge, unchanged",
+    "G-8": "tunnel's south wall unchanged, whole",
+    "H-8": "wall-14 to wall-18 are brown pits at the pools' places, compared with the texture",
+    "G-9": "no floor in the data, rightly empty",
+    "H-9": "wall-17 and wall-19 closed and brown, mouth of the east way open between wall-18 and wall-19; twin pools now pits on the cave wall",
+    "I-8": "pit wall-26 fits, both tunnels open round it",
+    "J-8": "tunnel's outer corner unchanged",
+    "I-9": "pit wall-28 leaves the way round it open on the east",
+    "E-10": "pit wall-25 at the chamber's pool, way south and round it open",
+    "F-10": "lake is brown right up to its line, rock at 800,1303 and the one against the path stand as in the texture",
+    "F-11": "west lake with its two large rocks and the small one fits the texture; no gold left",
+    "G-10": "lake's north arm brown up to its line, wall-9 meets wall-1, small rock fits the texture",
+    "H-10": "twin pools wall-31 and wall-32 closed on the cave wall, the bridge between them is open",
+    "G-11": "east lake with its rocks fits the texture; the rock at 855,1398 leans on the path without narrowing it",
+    "F-12": "way south and round chamber unchanged, closed as in the data",
+    "G-12": "door open between wall-12 and wall-13, unchanged"
+   },
+   "summary": "The lava is now drawn as brown pits all over the map: two lakes with their rocks, the twin pools and seventeen small pools, each at its place in the texture. All ways round them and both doors are open, and no gold is left. Only the ragged tone step in the north tunnel remains, which is compose's."
   }
  ],
  "findings": [
@@ -66,7 +111,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Sheer banks of the lava pools have no ledge line",
@@ -105,6 +150,13 @@
       "wall-29",
       "wall-30"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-22, wall-23 and wall-24 run closed along the banks, and the pools in the other halls and chambers have their lines too; taking the floor out follows F004"
     }
    ]
   },
@@ -135,6 +187,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the tone's edge at y = 628 to 633 and the light scrap at the east wall are as they were; compose has not changed them"
     }
    ]
   },
@@ -154,7 +213,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Twin pools' gold stops just short of the cave wall",
@@ -179,6 +238,13 @@
       "lava.pool-west-edge",
       "lava.pool-east-edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the gold is gone and the pits wall-31 and wall-32 are filled right up to the cave wall, no pale strip is left"
     }
    ]
   },
@@ -233,6 +299,13 @@
       "wall-31",
       "wall-32"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "every pool named is a closed brown pit at its place in the texture, the way between wall-18 and wall-19 is open, and both lakes have their large rocks"
     }
    ],
    "role": "cartographer",
@@ -250,7 +323,7 @@
    "category": "missing",
    "title": "The lava pools in the halls and end rooms are missing",
    "text": "The texture shows lava pools in the floor that this map draws as plain floor; the height map has them lower than the floor round them. 62/1 and 62/2 draw the pools of the same halls and end rooms, 62/2 as brown pits (W-12, Z-01). Right: one closed line with data-pit=\"1\" for each, its floor taken out. Centre hall: about (1012, 979), the crescent (998 to 1034, 997 to 1038), (980, 1035), (980, 1099), and the pair (1012, 1078) and (1015, 1099) at the mouth of the east way, which stays open between them. West hall: (684, 1139) and (659, 1163). North hall: (1268, 723), the crescent round (1286, 760), and (1325, 756). End rooms: (705, 1275), (1151, 1023), (1276, 897), (1082, 1148), (1157, 769) and (1350, 578). The rock in the middle of a small pool can be left out, as on 62/2. The twin pools at (976, 1217) and (1008, 1215) and the two lakes south of the bridge hall, round (775, 1375) and (895, 1375), are lava as well and need the same pit lines, as the decorator is to take the gold off them. The lakes have rocks standing in them, such as those at (751, 1432) and (786, 1420), which 62/2 shows in its matching hall at (1380, 1210): draw the large ones as second closed parts. Also in: E-9, I-9, I-8, I-6, J-6, K-5, J-7, F-10, F-11, G-11, H-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -283,6 +356,13 @@
       "lava.pool-west-edge",
       "lava.pool-east-edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the six gold shapes are out of decor.svg and the lakes and twin pools show brown"
     }
    ],
    "role": "decorator",
@@ -305,7 +385,7 @@
    "category": "design",
    "title": "Lava is drawn as gold, and is a brown pit in the matching hall of 62/2",
    "text": "The two lakes and the twin pools have the gold of a building (rm-f-building). They are lava, as the texture shows, and M-04 keeps lava ochre. The hall of 62/2 at (1380, 1210) has the same shape, a winding way between two lakes of lava, and is drawn there with brown pits (W-12); a player who sees both maps takes them for different things (Z-01). Right: take these six shapes out of decor.svg. The cartographer has a finding of its own to draw them as pits, and compose fills them. Also in: G-11, H-9, H-10.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
