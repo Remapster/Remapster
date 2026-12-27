@@ -1,13 +1,12 @@
-# Report: 205/4 Ifrit's Cauldron, decorator, r1
+# Report: 205/4 Ifrit's Cauldron, decorator, r2
 
-No remarks. One finding, F001: fixed. The two patches are gold now, as on the game map; they were paper in r0.
+No remarks. One finding, F003: fixed. The two gold shapes and their edge lines are taken out. The cartographer has marked both corners as pits, and compose fills them brown.
 
-- Landmarks: the two brown patches of the game map, in the southwest corner and at the corner before the jungle tunnel. Both are hollows about 3.5 yalms deep in the height map. They are gold inside, with one line on the open side.
-- The dark hollows in the chambers are not drawn: the game map shows none of them.
-- Water, stairs, rooms: none on this map. The brief lists no water or rooms, and the game map draws neither these nor stairs.
-- Label: Yhoator Jungle, the only name on the game map besides the title. It stands on one line under its arrow, which now starts just past the end of the drawn way. The game map prints it on two lines.
+- Decor: none is left. The game map's only landmarks were these two patches; it draws no water, stairs or rooms.
+- The new ledges round the chambers have no one-way arrows: they edge narrow shelves, and no way leads down over them.
+- Label: Yhoator Jungle, unchanged. It stands on one line under its arrow; the game map prints it on two.
 
 ## Unsure
 
-- What the two patches are in the game. The walkable data runs over them, but the height map shows them as deep hollows, and the game map sets them apart from the floor.
-- Gold marks buildings on other maps. Here it only follows the game map's colour (L-01).
+- The game map colours the two patches yellowish (F001), and they are brown now. That follows F003 and the other maps of the zone, which I cannot see from here.
+- The hollows inside the chambers stay undrawn, as on the game map. If the other maps show such hollows as pits, they should be the same here; the cartographer says so too.
