@@ -10,7 +10,7 @@
       "arrow": {
         "angle": 90.0,
         "gap": 61,
-        "length": 44
+        "length": 38
       },
       "id": "exit.zone_line:z09a",
       "label": {
@@ -26,47 +26,47 @@
       "link": {
         "zone": 111
       },
-      "note": "gamemap: printed at (957-1227, 1482-1592); spelled as the game map prints it (exits.json has Beaucidine)",
+      "note": "gamemap: printed at (957-1227, 1482-1592); same spelling in exits.json",
       "style": "label.exit",
       "type": "exit"
     },
     {
-      "id": "lift.west",
-      "type": "door",
       "anchor": {
         "map": [
           960,
           896
         ]
       },
+      "id": "lift.west",
       "label": {
-        "text": "Lift",
+        "align": "center",
         "offset": [
-          -85,
+          -117,
           0
         ],
-        "align": "center"
+        "text": "Elevator"
       },
-      "note": "brief: lift @096 to 9/13 and 9/15; named Lift as on 9/4, 9/13 and 9/15 (finding F002). Beside its round room: inside, the letters touch the ring"
+      "note": "brief: lift @096 to 9/13 and 9/15; named Elevator by style guide E-10 (was Lift, finding F002). Beside its round room, about 9 px off the wall (F003): inside there is only the open shaft and the ring",
+      "type": "door"
     },
     {
-      "id": "lift.east",
-      "type": "door",
       "anchor": {
         "map": [
           1088,
           896
         ]
       },
+      "id": "lift.east",
       "label": {
-        "text": "Lift",
+        "align": "center",
         "offset": [
-          85,
+          117,
           0
         ],
-        "align": "center"
+        "text": "Elevator"
       },
-      "note": "brief: lift @095 to 9/13 and 9/15; named Lift as on 9/4, 9/13 and 9/15 (finding F002). Beside its round room: inside, the letters touch the ring"
+      "note": "brief: lift @095 to 9/13 and 9/15; named Elevator by style guide E-10 (was Lift, finding F002). Beside its round room, about 9 px off the wall (F003): inside there is only the open shaft and the ring",
+      "type": "door"
     }
   ],
   "units": "px"
