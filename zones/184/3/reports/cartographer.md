@@ -1,11 +1,14 @@
-# Report, map 184/3, r0
+# Report, map 184/3, r1
 
-First drawing. There were no remarks and no findings.
+## This round
+- F004: fixed. The block in the middle of the hall is now the same plain square as on 184/1 and 184/2 (Z-01). Its corners cover a little walkable floor, as on the game map.
+- The handoff on the stair is corrected: the flight goes on down through the south-west part (F003, for the decorator).
+- Nothing else in the drawing changed.
 
 ## Drawn
 - The hall, the two corridors in the east, the corridor in the south, and the east, south, stair and south-west chambers. All walls are built walls.
 - The round walls are smooth curves of one radius, 57 px. The small pillars and the zigzag of the corridor walls are left out (W-07, W-08). The corridors are 30 px wide, between their narrowest and widest places.
-- The block in the middle of the hall has its true shape, with cut corners; the game map shows a plain square.
+- The block in the middle of the hall as a plain square, as on the game map; in the data its corners are cut.
 - The two warp platforms as ledges with an open ramp, on the upper level.
 - The four channels as closed outlines without floor, for the decorator's water.
 

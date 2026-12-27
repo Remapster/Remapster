@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "81ee4757b4da6ae804087357ce598a97098fd139",
+    "features.geojson": "432e5780beae10ad7daae7aba1a6b33ea4b5ce59",
+    "frame.json": "fedf4bc86fad6336fa1598a1f30613ea07cd5804",
+    "trim.json": "b39a0b56d9926a58c54a6d093b85f7b5c3a0a65d",
+    "walkable.geojson": "1802f5f1a41f803622c1f095da288a0c81023cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,7 +61,7 @@
   },
   {
    "id": "stair-full-circle",
-   "text": "The south-west part of the stair chamber and the middle of the ring are floor of 184/2 at about 28 yalms, where this map's data is empty. They are drawn as plain floor inside the full circle, as on the game map; on context they faded out and broke the circle. The curved line from the west wall to the ring is the edge of the upper floor, a drop of about 4 yalms. The ring is the low wall round the middle of the stair; it ends free in the south, as on the game map.",
+   "text": "The south-west part of the stair chamber and the middle of the ring are floor of 184/2, where this map's data is empty. They are drawn as plain floor inside the full circle, as on the game map; on context they faded out and broke the circle. The curved line from the west wall to the ring is the edge of the upper floor, a drop of 4 yalms or more. The stair goes on down through the south-west part, from 28 to about 24 yalms by the data of 184/2 (F003), so it is no landing. The ring is the low wall round the middle of the stair; it ends free in the south, as on the game map.",
    "applies_to": {
     "box": [
      1156,
@@ -63,7 +80,7 @@
   },
   {
    "id": "stair-treads",
-   "text": "The stair goes down clockwise from the east side of the chamber, at about y 1216 between the ring and the outer wall (32 yalms), to the south at x 1216 (28 yalms) and on to 184/2. The game map has a line across its top at y 1216. That line is not drawn here, as people walk over it.",
+   "text": "The stair goes down clockwise from the east side of the chamber, at about y 1216 between the ring and the outer wall (32 yalms), to the south at x 1216 (28 yalms), and on through the south-west part to the curved ledge (F003). The game map has a line across its top at y 1216. That line is not drawn here, as people walk over it.",
    "applies_to": {
     "box": [
      1216,
@@ -157,6 +174,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "pillar-square",
+   "text": "The block in the middle of the hall is a plain square, 966 to 1082 both ways, as on 184/1, 184/2 and the game map. In the data its corners are cut by up to about 10 px, so a little walkable floor at each corner lies inside the square on purpose.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -173,6 +209,21 @@
    },
    "outputs": {
     "drawing.svg": "925a8705d3116306d045d9c53cede9f7dce1e743"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "81ee4757b4da6ae804087357ce598a97098fd139",
+    "features.geojson": "432e5780beae10ad7daae7aba1a6b33ea4b5ce59",
+    "frame.json": "fedf4bc86fad6336fa1598a1f30613ea07cd5804",
+    "trim.json": "b39a0b56d9926a58c54a6d093b85f7b5c3a0a65d",
+    "walkable.geojson": "1802f5f1a41f803622c1f095da288a0c81023cb8"
+   },
+   "outputs": {
+    "drawing.svg": "7287b5661d83d49b0e9b607d46af5adf27bb717c"
    }
   }
  ]
