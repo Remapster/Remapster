@@ -9,6 +9,14 @@
    "kind": "draw",
    "text": "Draw every building the game map fills with gold as one gold shape (R-06), traced from the game map, with rm-f-building and rm-s-building on the same shape. Remove your stairs, counters and other shapes inside these buildings.",
    "why": "Spalose, 2026-12-23: for now, we should default to the gold game map shape"
+  },
+  {
+   "id": "labels-west-side",
+   "by": "Spalose",
+   "at": "2026-12-26",
+   "kind": "draw",
+   "text": "Three labels move; every other label stays where it is today. Positions in px; offsets and leader points count from the anchor, which is where a leader's dot stands. A \" / \" in a name is a line break. Keep the ids of today's labels.json.\n- Air Travel Agency: id shop.air-travel-agency, type building, anchor [800, 857], offset [-180, -491], align right, valign middle, leader straight from a dot through [-112, -112], [-112, -491] to the right of the text\n- Galvin's Travel Gear: id shop.galvins-travel-gear, type building, anchor [651, 892], offset [-161, -340], align right, valign middle, leader straight from a dot through [9, -20], [9, -340] to the right of the text\n- Steaming Sheep / Restaurant: id shop.steaming-sheep, type building, anchor [573, 800], offset [-233, -48], align right, valign middle, leader straight from a dot through [-48, -48] to the right of the text\nEvery dot stands well inside its shape, away from its edges and lines; if the drawing under it has changed, keep it so. Each place was tried on today's drawing. Air Travel Agency moves up, under Warehouse 2. Steaming Sheep Restaurant moves down. Galvin's Travel Gear takes the free place between them on the land, so its leader no longer crosses the river. The three long leaders are meant, and this goes before N-10 and N-11.",
+   "why": "Spalose, 2026-12-26, on the label sweep (Port Bastok): \"Use After here. There's plenty of space for Galvin's Travel Gear if we move the label for Air Travel Agency closer to Warehouse 2 and shift Steaming Sheep Restaurant lower.\" After is today's map."
   }
  ]
 }

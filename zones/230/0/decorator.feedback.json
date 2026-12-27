@@ -3,22 +3,6 @@
  "role": "decorator",
  "remarks": [
   {
-   "id": "auction-label-side",
-   "by": "Akaden",
-   "at": "2026-12-18",
-   "kind": "draw",
-   "text": "South Auction House: label it as the game map does, with a leader from the hall's south-west corner (about (1046,1292) px) running diagonally south-west, then straight down to a bend at about (912,1668) px. Put the text to the left of that bend, right-aligned, so the leader does not double back under the text.",
-   "why": "owner review of PR #34",
-   "applies_to": {
-    "box": [
-     165.0,
-     412.0,
-     230.0,
-     428.0
-    ]
-   }
-  },
-  {
    "id": "no-auction-block",
    "by": "Akaden",
    "at": "2026-12-18",
@@ -49,6 +33,14 @@
      252.0
     ]
    }
+  },
+  {
+   "id": "labels-balanced",
+   "by": "Spalose",
+   "at": "2026-12-26",
+   "kind": "draw",
+   "text": "The labels of this map are placed anew, after Spalose's sketch. These change; every other label stays where it is today. Positions in px; offsets and leader points count from the anchor, which is where a leader's dot stands. A \" / \" in a name is a line break. Keep the ids of today's labels.json.\n- Count Caffaule's / Manor: id place.manor, type building, anchor [218, 774], offset [-67, -238], align left, valign middle, leader straight from a dot to the bottom of the text\n- Raimbroy's / Grocery: id shop.grocery, type building, anchor [700, 950], offset [-91, -336], align left, valign middle, leader straight from a dot to the bottom of the text\n- Northern San d'Oria: id exit.zone_line:z6e4, type exit, anchor [1152, 902.5], offset [0, -204.5], align center, valign bottom, wrap 240, arrow angle 270 gap 44 length 84\n- Rosel's Armour / Shop: id shop.armour, type building, anchor [1398, 966], offset [-100, -450], align right, valign middle, leader straight from a dot through [-63, -63], [-63, -450] to the right of the text\n- Helbort's / Blades: id shop.blades, type building, anchor [1395, 892], offset [5, -393], align left, valign middle, leader straight from a dot through [-20, -20], [-20, -393] to the left of the text\n- Lion Springs / Tavern: id shop.tavern, type building, anchor [1435, 711], offset [345, -71], align left, valign middle, leader straight from a dot through [71, -71] to the left of the text\n- South Auction / House: id auction.south, type building, anchor [1064, 1255], offset [-85, 257], align right, valign middle, leader straight from a dot through [-132, 132] to the top of the text\n- Pikeman's Way: id place.pikemans-way, type place, anchor [881, 1088], offset [0, 0], align center, valign middle, rotate 45\n- Cavalry Way: id place.cavalry-way, type place, anchor [1423, 1088], offset [0, 0], align center, valign middle, rotate -45\n- Westgate: id place.westgate, type place, anchor [835, 1226], offset [0, 0], align center, valign middle, rotate 45\n- Eastgate: id place.eastgate, type place, anchor [1469, 1226], offset [0, 0], align center, valign middle, rotate -45\n- Taumila's Sundries: id shop.sundries, type building, anchor [690, 1100], offset [-200, 140], align right, valign middle, leader straight from a dot through [-140, 140] to the right of the text\n- Tanners' Guild: id guild.tanners, type building, anchor [555, 1057], offset [-189, 95], align right, valign middle, leader straight from a dot through [-95, 95] to the right of the text\nEvery dot stands well inside its shape, away from its edges and lines; if the drawing under it has changed, keep it so. Each place was tried on today's drawing. Count Caffaule's Manor now has a leader, so it is a building label. Northern San d'Oria stands centred over its arrow. Pikeman's Way and Cavalry Way lie on their streets, turned along them, between the stalls and the wall of the stairs; Westgate and Eastgate lie in their squares, turned along them. These four cross a grid line, which is meant and goes before N-03. The leaders of Raimbroy's Grocery (straight up over the garden), Lion Springs Tavern and South Auction House cross several lines; that is meant and goes before N-10 and N-11. Taumila's Sundries and Tanners' Guild keep their text places; only their dots move, to the middle of their rooms.",
+   "why": "Spalose, 2026-12-26, on the label sweep (Southern San d'Oria): \"Southern San d'Oria needs some work. Attached a mockup.\" The positions are read off that sketch. For the dots, Spalose on Port Windurst, same day: \"As a global rule, let's make sure that any label lines (the ones that end in a small dot) always terminate comfortably within a shape, and as far from wall edges or borders as they can be.\""
   }
  ]
 }

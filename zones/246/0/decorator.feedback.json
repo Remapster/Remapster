@@ -9,6 +9,14 @@
    "kind": "draw",
    "text": "Draw the counters that stand in the terminal rooms (arrivals and departures) between the stairs and the docks: sub-areas 470, 473, 495, 498 in the north and 471, 472, 496, 497 in the south.",
    "why": "the owner's review of pull request 79, with the notes terminal-rooms"
+  },
+  {
+   "id": "labels-larger-again",
+   "by": "Spalose",
+   "at": "2026-12-26",
+   "kind": "draw",
+   "text": "Six names get back the size and place they had before the drawing of 2026-12-23 (the labels.json before commit fcb3801de): both Air Travel Agency and the four cities at the docks. Every other label stays where it is today. Positions in px; offsets and leader points count from the anchor, which is where a leader's dot stands. A \" / \" in a name is a line break. Keep the ids of today's labels.json.\n- Air / Travel / Agency: id agency.north, type region, anchor [1097.5, 896], offset [0, 0], align center, valign middle\n- Air / Travel / Agency: id agency.south, type region, anchor [1097.5, 1152], offset [0, 0], align center, valign middle\n- San d'Oria: id dock.sandoria, type place, anchor [994, 600], offset [0, 0], align center, valign middle, rotate -90\n- Kazham: id dock.kazham, type place, anchor [1194, 640], offset [0, 0], align center, valign middle, rotate -90\n- Bastok: id dock.bastok, type place, anchor [990, 1433], offset [0, 0], align center, valign middle, rotate -90\n- Windurst: id dock.windurst, type place, anchor [1194, 1440], offset [0, 0], align center, valign middle, rotate -90\nEach place was tried on today's drawing. The names of the cities on the water of the docks, in the type of a place and not of a water name, are meant, and this goes before N-06 and N-08.",
+   "why": "Spalose, 2026-12-26, on the label sweep (Port Jeuno): \"After, with the Air Travel and City Names from Before\" After is today's map."
   }
  ]
 }
