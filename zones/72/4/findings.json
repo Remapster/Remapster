@@ -26,6 +26,30 @@
     "J-9": "east half of the east chamber, doorway at the top open; clean"
    },
    "summary": "The map is right in its shape: the hall, both side ways, the three chambers and every doorway lie where the data has them, and nothing closes a way. The low court reads as lower by its ledge and shadow. What is left are blemishes: two pillars missing in the low court, stairs drawn too wide, a curved wall with visible corners and the game map's second title line."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:40Z",
+   "reviewed": {
+    "decor.svg": "8c786a110357d2a1a80e49deedb60d133904b245",
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "labels.json": "16209617b17f11b379440bb0ef45b1b597806a96",
+    "map.svg": "17d18832cc3c3ca21ef6831e9ff0b61ddddbb2be"
+   },
+   "coverage": {
+    "H-2": "only the line Map #4 under the title; no change",
+    "H-3": "the name Silver Sea Remnants stands where the game map prints it, clear of every line",
+    "G-7": "empty paper but for the tip of the low court's corner",
+    "H-7": "both pillars and the one-way arrow are there; the arrow crosses the ledge at the balcony's west side, its head on the court. wall-1 still shows corners",
+    "I-7": "empty paper but for the tip of the low court's corner; clean",
+    "G-8": "west way and west chamber as before, doorways open",
+    "H-8": "four column bases without dots; the arrow's tail ends between the two north ones and touches neither. _20n is the drawn gap, _20t a lid in the floor there",
+    "I-8": "east way, middle chamber and door _200 as before, all open",
+    "H-9": "the stairs have the width of the steps in the texture, plain floor on both sides",
+    "I-9": "west half of the east chamber, as before; clean"
+   },
+   "summary": "The map is right and complete: the name Silver Sea Remnants, the one-way arrow at the low court and the court's two pillars are there, the platforms and column bases are plain, and the south stairs have their true width. Only the corners in the curved north wall are left, which are for compose."
   }
  ],
  "findings": [
@@ -44,7 +68,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two free-standing pillars of the low court are not drawn",
@@ -68,6 +92,13 @@
       "wall-t526c8",
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both pillars are drawn as small closed built outlines at (996, 922) and (1052, 922), with paper inside"
     }
    ]
   },
@@ -90,7 +121,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south stairs are drawn wider than they are",
@@ -116,6 +147,13 @@
       "stair-1125",
       "stair-1130"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the five lines run from x 1018 to 1030, as the steps in the texture do"
     }
    ]
   },
@@ -146,6 +184,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-1 is still nine straight pieces in map.svg, with a corner at each joint; it waits for compose"
     }
    ]
   },
@@ -164,7 +209,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The game map's second title line, Silver Sea Remnants, is missing",
@@ -176,6 +221,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "the name now stands as a label where the game map prints it (F005), as on the other maps of the zone; a second one in the title line would only repeat it"
     }
    ]
   },
@@ -205,6 +257,13 @@
      "changed": [
       "map.name"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the label Silver Sea Remnants, type place, is centred at (1024, 384), without the flourishes, and crosses nothing"
     }
    ],
    "role": "decorator",
@@ -219,7 +278,7 @@
    "category": "missing",
    "title": "The name Silver Sea Remnants is missing",
    "text": "The game map prints ~Silver Sea Remnants~ under the title, at about (1024, 384). This map has no such label, while 72/2, 72/3 and 72/5 have theirs (Arrapago Remnants, Bhaflau Remnants, Nyzul Isle) at the same place. Without it a player cannot tell which of the look-alike maps this is (Z-01, N-03). Right: the label \"Silver Sea Remnants\", type place, centred at (1024, 384), without the flourishes, as on 72/2.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -247,6 +306,13 @@
      "changed": [
       "drop-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow leads from the hall over the ledge beside the balcony to the low court and touches no platform, base, pillar or outer wall; its lean to the left is needed to fit and does not mislead"
     }
    ],
    "role": "decorator",
@@ -264,7 +330,7 @@
    "category": "missing",
    "title": "No one-way arrow at the drop into the low court",
    "text": "At the north side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing up, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -297,6 +363,13 @@
       "teleporter-east-top",
       "teleporter-middle-top"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the three platforms are plain squares with the thin brown outline and paper inside"
     }
    ],
    "role": "decorator",
@@ -316,7 +389,7 @@
    "category": "design",
    "title": "The platforms are drawn otherwise than on the other maps",
    "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the outline is the dark rm-s-building, as heavy as a wall. Right: rm-s-decoration.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F008",
@@ -355,6 +428,13 @@
       "column-11",
       "column-12"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the twelve dots are gone and the four bases are whole"
     }
    ],
    "role": "decorator",
@@ -383,7 +463,7 @@
    "category": "design",
    "title": "Dots in the column bases that the other maps do not have",
    "text": "The four three-cornered bases carry three dark dots each. The same bases on 72/3 and 72/5 have the same three columns in the texture and are drawn empty (Z-01: one level of detail). Right: the bases columns-nw, columns-ne, columns-sw and columns-se as they are, without these twelve dots.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F009",
@@ -413,6 +493,13 @@
       "wall-t526c8",
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the same two pillars as in F001, both drawn"
     }
    ],
    "role": "cartographer",
@@ -427,7 +514,7 @@
    "category": "missing",
    "title": "The columns in the low court are missing",
    "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 922), (1052, 922).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

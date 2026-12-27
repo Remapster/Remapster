@@ -1,11 +1,9 @@
-# Review r0, map 72/4 (Alzadaal Undersea Ruins)
+# Review, map 72/4 (Alzadaal Undersea Ruins), after the zone review
 
-All ten cells were looked at. Four findings, all low: one each for the cartographer and the decorator, two for compose.
+All ten cells were looked at. Seven findings are fixed, F004 is accepted, and F003 stays open for compose (low). Nothing new.
 
 What I am unsure of:
 
-- **Low court, one-way arrow (E-09).** The hall ends at a drop of 4.5 yalms with only a low curb. The decorator left out the red arrow, as it does not fit at its fixed size and nothing in the files says that people can jump down. I raised no finding. Somebody who knows the place in the game should say whether they can.
-- **Low court, reached or not (F-03).** No stairs or ramp lead there. The marker map_to_d stands in it, so I took it as reached and its full-strength lines as right. If players never get there, its lines should be paler.
-- **Low court, tone.** It has the same tone as the hall: one step of tone is 15 yalms, and the court is 4.5 lower. The ledge and its shadow show the drop well enough, so I raised nothing. The cartographer could set the heights if the editors want it darker.
-- **Title.** Whether the line under the title may carry the game map's name in place of "Map #4" is for the editors.
-- **Pillars.** The two in the low court are over the limit of W-08 by the traced outline (about 12 against 9 square yalms), but not by much.
+- **One-way arrow (F006).** It is tight: the shaft runs over the west side of the balcony, and its light border pales the ledge there for about 25 px and touches the north wall at the tip. It reads as a way down into the court, so I took it as fixed. A smaller arrow would suit this small map better, but the stencil has one size.
+- **The drop itself.** The files do not show whether the game lets people jump down there. The arrow follows the other maps of the zone.
+- **The name (F004, F005).** That the other maps have their names at the same place is taken from the zone review; my data show this map only.
