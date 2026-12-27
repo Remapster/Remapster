@@ -58,6 +58,36 @@
     "I-10": "unchanged; clean"
    },
    "summary": "The way down to the south cavern now reads as it is: four steps from wall to wall and one red arrow down. Both caverns, the door and the two passages are right and open. One small blemish is left, a narrow gap at the end of ledge-1."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:42Z",
+   "reviewed": {
+    "decor.svg": "188ca57059d28f9ca9b0a4f38fee0dd12921c6b3",
+    "drawing.svg": "7f4d04f3c78e739aee6cbf47c0e78027338c3a70",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e446f35aa7088d1aeffd27932469503e72c2b5c3"
+   },
+   "coverage": {
+    "H-5": "north passage open and fading; clean",
+    "I-5": "niche gone, the wall runs past its mouth; clean",
+    "H-6": "unchanged, west wall follows the rock; clean",
+    "I-6": "north wall runs on without the niche, floor even; clean",
+    "J-6": "east end closed along the rock; clean",
+    "H-7": "bend follows the rock, walls join; clean",
+    "I-7": "two short straight lines at door _4w9, joined to both walls, the way between them open; clean",
+    "H-8": "ledge-1 meets the wall at both ends; clean",
+    "I-8": "outer wall of the bend is right; clean",
+    "F-9": "passage open, shelf ledges as before; clean",
+    "G-9": "unchanged; clean",
+    "H-9": "all four ledges reach the walls, ledge-3 without a hook; the arrow's head lies on clear floor; clean",
+    "F-10": "unchanged; clean",
+    "G-10": "west wall of the cavern follows the rock; clean",
+    "H-10": "south wall runs past the second niche at (999, 1342); clean",
+    "I-10": "unchanged; clean"
+   },
+   "summary": "The map is finished as far as I can see. The door now reads as a door, the two roped-off niches are gone, and every ledge on the way down to the south cavern joins the walls. I have nothing new to raise."
   }
  ],
  "findings": [
@@ -220,7 +250,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "ledge-1 ends blunt, a narrow gap short of the wall",
@@ -245,6 +275,13 @@
       "wall-tefec8",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 ends on wall-tefec8 at (1075, 1088), with no gap and no blunt end; ledge-3 is joined at (1025, 1110) too. It is no duplicate of F001: that one was about steps drawn too short in ledge-2 and ledge-4, this one about how the end of ledge-1 was finished. F001 stays fixed."
     }
    ]
   },
@@ -276,6 +313,13 @@
       "wall-t74260",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both niches are gone, floor and outline. The wall runs past their mouths at (1128, 704) and (999, 1342), and no floor shows outside it. The texture shows the rope in front of the north one."
     }
    ],
    "role": "cartographer",
@@ -294,7 +338,7 @@
    "category": "correctness",
    "title": "Two small niches are drawn that maps 1 and 4 leave out",
    "text": "The nubs at (1128, 695) and (998, 1352) look like short side ways. In 3D the second is a low, roped-off hole at the foot of the wall that nobody walks into. 176/4 has the same holes near (1545, 920) and (1434, 1032), and 176/1 near (1800, 1722) and (1689, 1832); both run the wall straight past them. Do the same here at both spots. Also in: H-11.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -326,6 +370,13 @@
       "wall-t78e15",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both walls run past the door, and wall-1 and wall-2 stand in the tunnel at y 896 as two short straight lines. The way between them is open and lies where the height map has the opening, about x 1146 to 1158."
     }
    ],
    "role": "cartographer",
@@ -344,7 +395,7 @@
    "category": "design",
    "title": "The doorway is drawn as bumps in the rock, on the other maps as two short jambs",
    "text": "The door _4w9 stands at (1152, 896). On maps 1 to 3 a door in a tunnel is two short straight lines from the walls, such as wall-2 and wall-3 on 176/2, so a player knows it at once. Here the rock wall itself pinches in with rounded bumps, which reads as a narrow place and not as a door. Run both walls past it and draw the two short lines at y 896, with the same opening as now.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
