@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e34c9d6c65d5ca7e4d92aa3fd6c880398851d41c",
+    "edges.geojson": "26782f5f92cdb60a184c0e234d6120876337ae84",
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "trim.json": "e30011861256b8d3ca7cd7f77835b91cfb2b21c4",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-decor",
-   "text": "The decor and the labels are empty on purpose. The game map draws only the cave's outline here: no landmark, no water, no name inside the frame but the title. The brief lists no exit to another zone, and a passage gets no label (E-04).",
+   "id": "no-names",
+   "text": "There are no labels on purpose. The game map has no name here but the title, the brief lists no exit to another zone, and a passage gets no label (E-04). The only decor is the lava in the four pools.",
    "applies_to": {
     "box": [
      680,
@@ -60,8 +78,16 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pits-left-out",
-   "text": "The pits in the four ring chambers, at (992, 1176), (1060, 736), (1188, 868) and (740, 1120), are left as plain floor. The game map has none, by the surveyor's note people can stand over them, and a pit gets no fill or edge from the decorator. Whether they should show as landmarks is for the editors; if so, all four alike, and like any on the zone's other maps (Z-01).",
+   "id": "west-pool-lava",
+   "text": "The data draws no lava surface in this pool. It has the same rim as the other three and is filled like them, as F002 asks.",
+   "applies_to": {
+    "box": [
+     732,
+     1113,
+     753,
+     1131
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -85,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e34c9d6c65d5ca7e4d92aa3fd6c880398851d41c",
+    "edges.geojson": "26782f5f92cdb60a184c0e234d6120876337ae84",
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "trim.json": "e30011861256b8d3ca7cd7f77835b91cfb2b21c4",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   },
+   "outputs": {
+    "decor.svg": "0c13379e360cf01f498fac59a57b042eeb5706d8",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
