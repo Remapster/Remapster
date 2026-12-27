@@ -1,6 +1,6 @@
 alternate 132/0 of 102/0, layout 1
 drawing.svg   from 45abf7b5abc4fad2e968bce1851d1e3c31582271 gives c0005e146c01c332d0d0b47b311915384cf39d3b
-decor.svg     from a9594c62464549b26808b1c9d38f29f478578952 gives 9a56d5d40743128d30505b2ce5e2b77241fcdfbf
+decor.svg     from a9594c62464549b26808b1c9d38f29f478578952 gives 62573016d129707acfa4429570e7e556b75f3e25
 labels.json   from 62f0497d51b6a6ff99d8d721d093d0e3ef1461dc
 --- 102/0/drawing.svg
 +++ 132/0/drawing.svg
@@ -1111,3 +1111,270 @@ labels.json   from 62f0497d51b6a6ff99d8d721d093d0e3ef1461dc
 +"/>
 +</g>
  </svg>
+--- 102/0/decor.svg
++++ 132/0/decor.svg
+@@ -144,9 +144,7 @@ <path id="water.the-ephemere.edge" data-layer="water" class="rm-s-water_edge" d=
+ Z
+ "/>
+ <path id="water.pond-west" data-layer="water" class="rm-f-pond" d="
+-M971,874
+-L971,854
+-L980,856
++M976,872
+ L980,873
+ L982,874
+ L985,879
+@@ -155,37 +153,20 @@ <path id="water.pond-west" data-layer="water" class="rm-f-pond" d="
+ L972,890
+ L966,886
+ L968,879
++L971,874
+ Z
+ "/>
+ <path id="water.pond-west.edge" data-layer="water" class="rm-s-water_edge" d="
+-M972,875
++M976,873
++L980,874
++L981,875
++L984,879
++L984,886
++L981,888
++L972,889
++L967,886
+ L969,879
+-L967,886
+-L972,889
+-L981,888
+-L984,886
+-L984,879
+-L981,875
+-L980,874
+-L979,874
+-L979,874
+-L979,874
+-L979,874
+-L979,874
+-L979,873
+-L979,873
+-L979,873
+-L979,873
+-L979,873
+-L979,873
+-L979,857
+-L972,855
+-L972,874
+-L972,874
+-L972,874
+-L972,874
+-L972,874
+-L972,874
++L972,875
+ Z
+ "/>
+ <path id="water.pond-l10" data-layer="water" class="rm-f-pond" d="
+@@ -314,15 +295,11 @@ <path id="roads" data-layer="decorations" class="rm-f-road" fill-rule="evenodd"
+ L1165,1403
+ L1163,1434
+ L1153,1451
+-L1113,1456
+-L1103,1469
+-L1100,1487
+-L1100,1489
+-L1102,1490
+-L1104,1490
+-L1106,1489
+-L1109,1472
+-L1117,1462
++L1113,1453
++L1105,1452
++L1102,1455
++L1105,1459
++L1114,1460
+ L1155,1457
+ L1158,1456
+ L1169,1436
+@@ -366,10 +343,9 @@ <path id="roads" data-layer="decorations" class="rm-f-road" fill-rule="evenodd"
+ L1485,892
+ L1493,908
+ L1514,915
+-L1585,914
+-L1588,912
+-L1587,908
+-L1585,908
++L1549,914
++L1552,911
++L1549,908
+ L1516,908
+ L1498,902
+ L1491,888
+@@ -467,7 +443,7 @@ <use id="tree-25" data-layer="decorations" height="56" href="#rm-conifer" width=
+ <use id="tree-25" data-layer="decorations" height="56" href="#rm-conifer" width="32" x="655" y="854" transform="translate(1342,0) scale(-1,1)"/>
+ <use id="tree-26" data-layer="decorations" height="59.9" href="#rm-conifer" width="34.2" x="929.9" y="869.2"/>
+ <use id="tree-27" data-layer="decorations" height="59.9" href="#rm-conifer" width="34.2" x="1443.9" y="882.2"/>
+-<use id="tree-28" data-layer="decorations" height="59.9" href="#rm-conifer" width="34.2" x="1580.9" y="898.2"/>
++<use id="tree-28" data-layer="decorations" height="51.5" href="#rm-conifer" width="29.4" x="1477.3" y="888.3"/>
+ <use id="tree-29" data-layer="decorations" height="51.5" href="#rm-conifer" width="29.4" x="741.3" y="941.3" transform="translate(1512,0) scale(-1,1)"/>
+ <use id="tree-30" data-layer="decorations" height="53.2" href="#rm-conifer" width="30.4" x="1148.8" y="959.7" transform="translate(2328,0) scale(-1,1)"/>
+ <use id="tree-31" data-layer="decorations" height="59.9" href="#rm-conifer" width="34.2" x="1118.9" y="968.2" transform="translate(2272,0) scale(-1,1)"/>
+@@ -568,161 +544,6 @@ <g id="gorge-h10" data-name="Gorge at H-10">
+ <g id="gorge-h10" data-name="Gorge at H-10">
+ </g>
+ <g id="crag-of-holla" data-name="Crag of Holla">
+-<path id="crag.body" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+-M1360,987
+-L1344,988
+-L1330,986
+-L1318,982
+-L1308,974
+-L1299,971
+-L1292,973
+-L1292,981
+-L1297,989
+-L1303,998
+-L1307,1011
+-L1308,1026
+-L1307,1040
+-L1308,1054
+-L1307,1069
+-L1303,1082
+-L1297,1091
+-L1292,1099
+-L1292,1107
+-L1299,1109
+-L1308,1106
+-L1318,1098
+-L1330,1094
+-L1344,1092
+-L1360,1093
+-L1376,1092
+-L1390,1094
+-L1402,1098
+-L1412,1106
+-L1421,1109
+-L1428,1107
+-L1428,1099
+-L1423,1091
+-L1417,1082
+-L1413,1069
+-L1413,1046
+-L1424,1044
+-L1444,1046
+-L1458,1041
+-L1472,1043
+-L1484,1040
+-L1472,1037
+-L1458,1039
+-L1444,1034
+-L1424,1036
+-L1413,1034
+-L1413,1011
+-L1417,998
+-L1423,989
+-L1428,981
+-L1428,973
+-L1421,971
+-L1412,974
+-L1402,982
+-L1390,986
+-L1376,988
+-Z
+-"/>
+-<path id="crag.icon" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="
+-M1360,1003
+-L1356,1011
+-L1355,1020
+-L1350,1020
+-L1348,1027
+-L1353,1031
+-L1345,1039
+-L1338,1046
+-L1333,1046
+-L1326,1031
+-L1322,1044
+-L1327,1054
+-L1325,1061
+-L1318,1059
+-L1315,1076
+-L1326,1072
+-L1354,1072
+-L1360,1081
+-L1366,1072
+-L1394,1072
+-L1405,1076
+-L1402,1059
+-L1395,1061
+-L1393,1054
+-L1398,1044
+-L1394,1031
+-L1387,1046
+-L1382,1046
+-L1375,1039
+-L1367,1031
+-L1372,1027
+-L1370,1020
+-L1365,1020
+-L1364,1011
+-Z
+-"/>
+-<path id="crag.icon.lines" data-layer="landmarks" class="rm-s-decoration" d="
+-M1334,1046
+-L1333,1056
+-L1329,1065
+-M1386,1046
+-L1387,1056
+-L1391,1065
+-"/>
+-<path id="telepoint.north.way" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="
+-M1356,976
+-L1356,960
+-L1364,960
+-L1364,976
+-Z
+-"/>
+-<circle id="telepoint.north" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1360" cy="976" r="7"/>
+-<path id="telepoint.west.way" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="
+-M1296,1036
+-L1280,1036
+-L1280,1044
+-L1296,1044
+-Z
+-"/>
+-<circle id="telepoint.west" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1296" cy="1040" r="7"/>
+-<path id="telepoint.south.way" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="
+-M1356,1104
+-L1356,1120
+-L1364,1120
+-L1364,1104
+-Z
+-"/>
+-<circle id="telepoint.south" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1360" cy="1104" r="7"/>
+-<circle id="crag.post-1" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1426" cy="1025" r="2"/>
+-<circle id="crag.post-2" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1448" cy="1025" r="2"/>
+-<circle id="crag.post-3" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1467" cy="1025" r="2"/>
+-<circle id="crag.post-4" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1426" cy="1055" r="2"/>
+-<circle id="crag.post-5" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1448" cy="1055" r="2"/>
+-<circle id="crag.post-6" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1467" cy="1055" r="2"/>
+-<path id="crag.shard" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+-M1521,1054
+-L1533,1057
+-L1541,1063
+-L1546,1073
+-L1556,1078
+-L1565,1086
+-L1570,1097
+-L1559,1093
+-L1551,1088
+-L1546,1079
+-L1536,1074
+-L1527,1065
+-Z
+-"/>
+-<path id="crag.shard.lines" data-layer="landmarks" class="rm-s-decoration" d="
+-M1532,1067
+-L1540,1062
+-M1555,1090
+-L1561,1084
+-"/>
+ </g>
+ <g id="ledges" data-name="Ledges">
+ </g>
