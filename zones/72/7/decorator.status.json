@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "614acda65ed0a8bfb897408cbbd22d0ed454e5ff",
+    "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+    "features.geojson": "0b819bb9d3179aa6d9386d2d470e94736357ee21",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-ledge-no-arrow",
+   "text": "No red arrow (E-09) stands on the hall's ledge. The data does not say whether people can drop over the kerb. The stencil also needs about 60 px past the edge and the low part is only about 55 px wide there, so its head would lie on the west wall. If an editor confirms the drop, the arrow needs a smaller size or another place.",
+   "applies_to": {
+    "box": [
+     900,
+     958,
+     968,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basins-not-on-game-map",
+   "text": "The two basins are in the data and the texture, not on the game map. They are drawn as landmarks, a square step with round water, in the pond colour (S-03) with a thin edge (S-04).",
+   "applies_to": {
+    "box": [
+     944,
+     1012,
+     994,
+     1078
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow-place",
+   "text": "The game map prints the exit's arrow above the corridor, at about y 921. Here it starts at the end of the way past the exit (E-05), and is short to keep clear of the hall. It lies on the grid line at y 960, because the exit does.",
+   "applies_to": {
+    "box": [
+     1020,
+     944,
+     1090,
+     976
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "614acda65ed0a8bfb897408cbbd22d0ed454e5ff",
+    "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+    "features.geojson": "0b819bb9d3179aa6d9386d2d470e94736357ee21",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   },
+   "outputs": {
+    "decor.svg": "44cea0ec7507d5b98041a6e1c27ce18bddf979c3",
+    "labels.json": "9f5bdfda7da146bd6421482264867fe2e70c5e46"
+   }
+  }
+ ]
+}
