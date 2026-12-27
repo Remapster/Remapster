@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (atoll 0.981; all floor 0.981); marked not floor, in none of these shares: 692.9 m.u.² of reached floor: atoll.ops[2] 29.4 (ground buried inside the boulder at the gate: the rock is solid, nobody gets in); atoll.ops[3] 22 (ground buried inside the boulder at the gate: the rock is solid, nobody gets in); atoll.ops[4] 12.4 (ground buried inside the boulder at the gate: the rock is solid, nobody gets in); atoll.ops[5] 30.9 (ground buried inside the boulder at the gate: the rock is solid, nobody gets in); atoll.ops[6] 26.3 (ground buried inside the boulder at the gate: the rock is solid, nobody gets in); atoll.ops[7] 210.5 (tops of the boulders at the gates, 5 yalm and more over the way between steep sides: the game map draws them as shapes, not as floor); atoll.ops[8] 39.3 (top of the west ridge, over 14 yalm above the beach: a hilltop, drawn as rock on the game map); atoll.ops[9] 91.1 (top of the east ridge, over 12 yalm above the beach: a hilltop, drawn as rock on the game map); atoll.ops[10] 19.1 (ground buried inside the west ridge); atoll.ops[11] 18.9 (ground buried inside the east ridge); atoll.ops[12] 30.1 (ground buried under the rock hump people walk over (0:1337)); atoll.ops[13] 17.4 (ground buried under the rock slope to the east ship (0:1237)); atoll.ops[14] 15.7 (deck inside the closed cabin under the stern deck: walled all round, and the data has no door for it); atoll.ops[15] 16.6 (deck inside the closed cabin under the stern deck: walled all round, and the data has no door for it); atoll.ops[16] 13.8 (deck inside the closed cabin under the stern deck: walled all round, and the data has no door for it); atoll.ops[17] 15.3 (ground buried under the boulder's foot in the gate: people walk over the rock, about 4.7 yalm high); atoll.ops[18] 14.9 (ground buried under the boulder's foot in the gate: people walk over the rock, about 4.7 yalm high); atoll.ops[19] 13.1 (ground buried under the boulder's foot in the gate: people walk over the rock, about 4.7 yalm high); atoll.ops[20] 11.6 (ground buried under the boulder's foot in the gate: people walk over the rock, about 4.7 yalm high); atoll.ops[21] 12.8 (ground buried under the boulder's foot in the gate: people walk over the rock, about 4.7 yalm high); atoll.ops[22] 16.9 (ground buried under a rock hump people walk over (0:1338)); atoll.ops[23] 24.7 (ground buried under a rock hump people walk over (0:1284)); atoll.ops[24] 23 (ground buried under a rock hump people walk over (0:1241)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ca23a88983131334d8b495b2cf618a99babb6fc3",
+    "frame.json": "942664b6b8ca7171d79e732ff76fe30969ab24ea",
+    "walkable.geojson": "e7e93c127a675a4cb7b4bb44888a910f0c2f779a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-boulders",
+   "text": "Five gates of broken planks (doors _jj4, _jj6, _jj7, _jj8, _jj9) stand between a boulder on the water side and the cliff. People walk between the two. The game map draws the outer boulders as closed round shapes; the trim keeps them whole. Their tops are marked as not floor. The wall lines give only part of each outline: take the rest from the picture and the game map, and leave the gate open. The data counts the tops as reached; I judged from their steep sides and the game map that they are not.",
+   "applies_to": {
+    "box": [
+     190,
+     234,
+     306,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridges",
+   "text": "Two rock ridges run south from the cliffs, to about v 293 (west) and v 313 (east). They are kept as solid rock, as on the game map. The wall lines of the east ridge have gaps between v 300 and 306, where it meets the two boulders.",
+   "applies_to": {
+    "box": [
+     234,
+     272,
+     293,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ship-cabins",
+   "text": "The three wrecked ships are walked over, so their decks are floor. The stern deck lies over a closed cabin: walled all round, no door in the data. It is marked as not floor and shows in no picture. Draw no room for it.",
+   "applies_to": {
+    "box": [
+     191,
+     204,
+     280,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "buried-ground",
+   "text": "Under some rock humps the ground mesh goes on inside the rock. The rock on top is what people walk on and what the picture shows; the ground below is marked as not floor. The cover lists such patches; no way is lost.",
+   "applies_to": {
+    "box": [
+     193,
+     212,
+     329,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-spurs",
+   "text": "The trim cuts three rock spurs at (217,200), (263,200) and (311,265), where the picture is blank from the cliff to the water. Untrimmed they stand across the beach, so three small pieces of floor lie apart behind them, at (217,194), (263,194) and (311,259). The game map ends the way at the first and third. The brief lists a passage to 55/8 at (263,192), behind the second. In the 3D view that spur closes the beach from the cliff down to the water, so close the way with a wall at v 203; the piece behind belongs to the land of 55/8.",
+   "applies_to": {
+    "box": [
+     212,
+     191,
+     316,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliffs-removed",
+   "text": "Removed by the cut: the high cliffs between the ways, the rock roofs over the caves, the trees on the cliffs, and the masts. The game map draws the cliffs as plain ground and the others not at all; no floor is lost with them.",
+   "applies_to": {
+    "box": [
+     178,
+     192,
+     340,
+     322
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-land",
+   "text": "The land in the north-east, east of u 304 and north of v 256, shows in the picture but the data has no walkable floor there. The game map draws only its outline.",
+   "applies_to": {
+    "box": [
+     304,
+     192,
+     352,
+     256
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floating-planks",
+   "text": "Planks and wreckage float in the water round the ships. Some count as walkable in the data; they are no ways. Only the plank bridges between the islands and to the ships are.",
+   "applies_to": {
+    "box": [
+     178,
+     200,
+     340,
+     322
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ca23a88983131334d8b495b2cf618a99babb6fc3",
+    "frame.json": "942664b6b8ca7171d79e732ff76fe30969ab24ea",
+    "walkable.geojson": "e7e93c127a675a4cb7b4bb44888a910f0c2f779a"
+   },
+   "outputs": {
+    "trim.json": "fda305e6e5c9c3e0b675e419f17ab019ac109370"
+   }
+  }
+ ]
+}
