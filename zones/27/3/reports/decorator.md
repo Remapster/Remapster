@@ -1,4 +1,10 @@
-# Report, map 27/3, round r0
+# Report, map 27/3, round r1
+
+## Round r1
+
+No remarks and no findings for the decorator. The floorplan changed only in the two channels, which are pits now (F001) and filled by compose. That agrees with leaving out the water. Steps and stone blocks touch no change, so the decor and the labels stay as they were.
+
+## Round r0
 
 No remarks and no findings were open.
 

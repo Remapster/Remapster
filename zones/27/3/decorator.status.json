@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3d7f9679fe67bafa340ba5e35de3c674d88fa33b",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   }
   }
  ],
  "handoff": [
   {
    "id": "channel-west-dry",
-   "text": "The brief lists this channel as water at 22.0. No water drawn: in the 3D view its bottom is bare paving with no water surface, and the game map shows no water. The flag could still be right if the game draws the surface in a way the 3D view does not show.",
+   "text": "No water drawn on purpose, though the brief's water table lists this channel: the 3D view shows a bare stone bottom and the game map no water. It is a pit now, filled by compose (F001).",
    "applies_to": {
     "box": [
      876,
