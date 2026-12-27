@@ -136,6 +136,19 @@ class Calls(Served):
         self.assertIn('.rm-mt-', got['css'])
         self.assertIn('shadowreign', got['themes'])
 
+    def test_the_start_has_the_stencils_and_the_kinds(self):
+        got = self.call('GET', '/api/start')[1]
+        self.assertIn({'id': 'pond', 'name': 'Pond or spring', 'layer': 'water', 'class': 'rm-f-pond', 'closed': True, 'attrs': {}}, got['kinds'])
+        self.assertEqual({'id', 'name', 'size', 'anchor', 'symbol'}, set(got['stencils'][0]))
+
+    def test_a_shape_that_compose_does_not_draw_is_said_and_nothing_written(self):
+        doc = self.call('GET', f'/api/map/{MAP}')[1]
+        state = doc['base']['state']
+        state['decor']['items'].append({'id': 'x', 'area': None, 'layer': 'water', 'tag': 'image', 'attrs': {}, 'inside': None})
+        code, got = self.call('POST', f'/api/save/{MAP}', {'state': state, 'base': doc['base']})
+        self.assertEqual((code, got['error']), (400, 'The shape x: a decor has no image on a layer water.'))
+        self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'decor.svg')))
+
     def test_a_map_a_draft_and_a_save(self):
         doc = self.call('GET', f'/api/map/{MAP}')[1]
         self.assertEqual((doc['name'], doc['draft'], doc['behind'], doc['problems'], doc['generated']['title']['at']), ("Southern San d'Oria", None, [], [], [1024, 80]))

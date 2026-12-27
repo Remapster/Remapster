@@ -50,7 +50,7 @@ def save(bundle, data, state):
         if key in was and _same(r, was[key]):
             rows[r['role']].append(old[key])
             continue
-        if not r.get('id'):
+        if not r.get('id') or r['id'].startswith('_'):       # new: the page's own name for it until now
             r = {**r, 'id': new_id(r['text'], ids)}
             ids.add(r['id'])
         new = _entry(r, was.get(key))

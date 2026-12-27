@@ -8,7 +8,7 @@ The files are written so that git shows what a person changed and nothing else. 
 keys or not, a line end at the end): `rewrite` finds the one that gives the old file and keeps it. The page's JavaScript turns 15.0
 into 15, so a value that is equal keeps the form that the file has (`as_was`).
 
-PARTS says which file holds which keys of the state. A later part of the editor adds its own there, from a file of its own. A key
+PARTS says which file holds which keys of the state; editremarks.py and editdecor.py are the two parts with a file of their own. A key
 that no part has goes through drafts and rebase as it is, and is not saved.
 
 Drafts are what a person changed and has not saved, one file per map in build/edit/drafts/. None is ever deleted when it is put away:
@@ -24,7 +24,7 @@ import tempfile
 import time
 from types import SimpleNamespace
 
-from . import alternate, compass, osys, zonefile
+from . import alternate, compass, editdecor, editremarks, osys, zonefile
 from . import title as T
 from .bundle import Bundle
 from .imgio import atomic_write, json_text
@@ -138,6 +138,8 @@ class Labels:
         mine = [e for e in state.get('labels', []) if FROM not in e]
         gone = [{k: v for k, v in e.items() if k != FROM} for e in state.get('removed', [])]
         _check(mine + gone)
+        if data['labels.json'] is None and not mine + gone:
+            return {}
         labels = []
         for e in mine:
             before = was.get(e['id'])
@@ -192,7 +194,7 @@ class Ornament:
 
 
 # Each has `files`, `keys`, load(bundle, {file: its bytes or None}) -> its keys, and save(bundle, the same, state) -> {file: new bytes}
-PARTS = [Labels, Ornament('title', T), Ornament('compass', compass)]
+PARTS = [Labels, Ornament('title', T), Ornament('compass', compass), editremarks, editdecor]
 
 
 def _data(bundle):
@@ -236,11 +238,11 @@ def lock(bundle):
 def save(bundle, state, base):
     """Write the files that the state changes. Returns their names. Behind, with nothing written, when the files are not the base's."""
     with lock(bundle):
-        late = behind(bundle, base)
-        if late:
-            raise Behind(late)
         try:
-            alternate.ready(bundle)               # first: what it would stop at, it says before anything is written
+            alternate.ready(bundle)               # first: a pull may have brought another patch, and what it stops at is said before a write
+            late = behind(bundle, base)
+            if late:
+                raise Behind(late)
             data, new = _data(bundle), {}
             for part in PARTS:
                 new.update(part.save(bundle, data, state))
@@ -272,10 +274,15 @@ def _three(base, mine, now, same):
     return mine, not same(now, base)
 
 
+def _key(x):
+    """What tells a thing from the others of its list. Two roles may each have a remark of the same id."""
+    return x.get('role'), x['id']
+
+
 def _ids(*lists):
     """Whether these are lists of things with an id of their own, so that each can count for itself."""
     return all(isinstance(xs, list) and all(isinstance(x, dict) and isinstance(x.get('id'), str) for x in xs) and
-               len({x['id'] for x in xs}) == len(xs) for xs in lists)
+               len({_key(x) for x in xs}) == len(xs) for xs in lists)
 
 
 def _merged(was, mine, new, same, where=lambda x: None):
@@ -296,10 +303,14 @@ def _merge(name, was, mine, new):
     several lists of them (`decor`), and anything else as a whole."""
     three = was, mine, new
     if any(three) and _ids(*(x or [] for x in three)):
-        return _merged(*({x['id']: x for x in xs or []} for xs in three), lambda a, b: a == b)
+        got, both = _merged(*({_key(x): x for x in xs or []} for xs in three), lambda a, b: a == b)
+        return got, [i for _, i in both]
     if any(three) and all(isinstance(x or {}, dict) and _ids(*(x or {}).values()) for x in three):
         got = {k: _merge(k, *((x or {}).get(k) for x in three)) for k in dict.fromkeys(k for x in (new, mine) for k in x or {})}
-        return {k: v for k, (v, _) in got.items() if v is not None}, list(dict.fromkeys(i for _, both in got.values() for i in both))
+        out = {k: v for k, (v, _) in got.items() if v is not None}
+        if 'removed' in out:                      # what one side removed and the other changed is there
+            out['removed'] = [x for x in out['removed'] if not any(x['id'] == y['id'] for k, v in out.items() if k != 'removed' for y in v)]
+        return out, list(dict.fromkeys(i for _, both in got.values() for i in both))
     got, clash = _three(*three, lambda a, b: a == b)
     return got, [name] if clash else []
 

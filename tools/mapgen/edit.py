@@ -33,7 +33,7 @@ import urllib.parse
 import urllib.request
 import webbrowser
 
-from . import alternate, editdoc, osys, paper, picture, zonefile
+from . import alternate, editdecor, editdoc, osys, paper, picture, zonefile
 from .bundle import Bundle
 from .imgio import atomic_write
 
@@ -225,7 +225,8 @@ class Editor:
     def start(self, _):
         with open(os.path.join(self.repo, 'assets/style/tokens.css'), encoding='utf-8') as fh:
             css = fh.read()
-        return {'maps': self.maps(), 'open': self.open(), 'styles': pic().styles(self.repo), 'themes': self.themes, 'css': css, **self.lists(None)}
+        return {'maps': self.maps(), 'open': self.open(), 'styles': pic().styles(self.repo), 'themes': self.themes, 'css': css,
+                'stencils': editdecor.stencils(self.repo), 'kinds': editdecor.kinds(), **self.lists(None)}
 
     def lists(self, _):
         return {'drafts': editdoc.drafts(self.repo), 'changed': changed(self.repo)}

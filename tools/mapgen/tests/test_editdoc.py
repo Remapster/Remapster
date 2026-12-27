@@ -42,6 +42,7 @@ class Repo(unittest.TestCase):
         self.repo = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.repo)
         shutil.copytree(os.path.join(REPO, 'assets/style'), os.path.join(self.repo, 'assets/style'))
+        shutil.copytree(os.path.join(REPO, 'assets/stencils'), os.path.join(self.repo, 'assets/stencils'))
         os.makedirs(os.path.join(self.repo, 'zones', *MAP.split('/')))
         for f in ('world.json', '230/zone.json', *(f'{MAP}/{n}' for n in ('labels.json', 'title.json', 'compass.json', 'frame.json', 'drawing.svg'))):
             shutil.copy(os.path.join(REPO, 'zones', f), os.path.join(self.repo, 'zones', f))
@@ -64,12 +65,12 @@ class Repo(unittest.TestCase):
 class Bytes(unittest.TestCase):
     def test_every_file_of_the_maps_comes_back_byte_for_byte_from_a_state_that_nobody_changed(self):
         n = 0
-        for part in E.PARTS:
-            for path in glob.glob(os.path.join(REPO, 'zones', '*', '*', part.files[0])):
-                data = E._data(b := Bundle('/'.join(path.split(os.sep)[-3:-1]), REPO))
+        for folder in {os.path.dirname(p) for part in E.PARTS for f in part.files for p in glob.glob(os.path.join(REPO, 'zones', '*', '*', f))}:
+            data = E._data(b := Bundle('/'.join(folder.split(os.sep)[-2:]), REPO))
+            for part in E.PARTS:
                 got = part.save(b, data, from_js(json.loads(json.dumps(part.load(b, data)))))
-                self.assertEqual(got, {part.files[0]: data[part.files[0]]}, path)
-                n += 1
+                self.assertEqual({f: d for f, d in got.items() if d != data[f]}, {}, folder)
+                n += len(got)
         self.assertGreater(n, 1000)
 
     def test_one_changed_number_changes_one_line_in_each_layout(self):
@@ -303,6 +304,75 @@ class Maps(Repo):
     def test_the_maps_of_this_repository(self):
         got = {m['map']: m for m in E.maps(REPO)}
         self.assertEqual((got['82/0']['alternate_of'], got['151/1']['line'], got['82/0']['theme']), ('104/0', 'Map #1', 'shadowreign'))
+
+
+class PartsTwoAndThree(Repo):
+    """Remarks and shapes go the way of the labels: load, draft, rebase, save, and a file that changed meanwhile."""
+
+    def setUp(self):
+        super().setUp()
+        shutil.copy(os.path.join(REPO, 'zones', MAP, 'decor.svg'), self.b.zone)
+        self.note = {'id': 'gate', 'by': 'Akaden', 'at': '2026-12-15', 'kind': 'draw', 'text': 'The gate.', 'why': 'review'}
+        for role in ('cartographer', 'decorator'):      # two roles may have a remark of one id
+            self.feedback(role, [self.note, {**self.note, 'id': f'other-{role}'}])
+
+    def feedback(self, role, remarks):
+        self.write(f'{role}.feedback.json', json.dumps({'format': 'remapster-feedback/1', 'role': role, 'remarks': remarks}, indent=1) + '\n')
+
+    def test_a_save_writes_only_what_changed(self):
+        state, base = self.state()
+        self.assertEqual(E.save(self.b, state, base), [])
+        state['remarks'].append({'id': '_1', 'role': 'reviewer', 'by': 'Spalose', 'text': 'Look here.', 'pin': [500, 500], 'drawings': []})
+        state['decor']['items'][0]['attrs']['data-unreached'] = '1'
+        self.assertEqual(sorted(E.save(self.b, state, base)), ['decor.svg', 'reviewer.feedback.json'])
+        self.assertEqual(E.read(self.b)['state']['remarks'][-1]['id'], 'look-here')
+        with self.assertRaises(E.Behind) as e:
+            E.save(self.b, state, base)
+        self.assertEqual(e.exception.files, ['reviewer.feedback.json', 'decor.svg'])
+
+    def test_a_pull_loses_no_shape_and_no_remark(self):
+        state, base = self.state()
+        items = state['decor']['items']
+        mine, gone, theirs, theirs_gone, clash = (i['id'] for i in items[:5])
+        items[0]['attrs']['data-unreached'] = items[4]['attrs']['data-unreached'] = '1'
+        state['decor']['removed'].append(items.pop(1))
+        items.append({**copy.deepcopy(items[0]), 'id': 'new.1'})
+        state['remarks'][0]['text'] = 'Mine.'
+        state['remarks'].append({'id': '_1', 'role': 'decorator', 'by': 'Spalose', 'text': 'New.', 'pin': [500, 500], 'drawings': []})
+        E.keep_draft(self.b, state, base)
+        there = E.read(self.b)                    # what the pull brings: one changed, one gone, one changed on both sides, one more
+        for i in there['state']['decor']['items']:
+            if i['id'] in (theirs, clash):
+                i['attrs']['data-name'] = 'theirs'
+        there['state']['decor']['items'] = [i for i in there['state']['decor']['items'] if i['id'] != theirs_gone]
+        there['state']['decor']['items'].append({**copy.deepcopy(items[0]), 'id': 'theirs.new'})
+        E.save(self.b, there['state'], E.read(self.b))
+        self.feedback('decorator', [{**self.note, 'text': 'Theirs.'}, {**self.note, 'id': 'one-more'}])
+        d = E.draft(self.b)
+        now = E.read(self.b)
+        got, both = E.rebase(d['state'], d['base']['state'], now['state'])
+        self.assertEqual(both, [clash])
+        self.assertEqual([(r['role'], r['id'], r['text']) for r in got['remarks']], [
+            ('cartographer', 'gate', 'Mine.'), ('cartographer', 'other-cartographer', 'The gate.'), ('decorator', 'gate', 'Theirs.'),
+            ('decorator', 'one-more', 'The gate.'), ('decorator', '_1', 'New.')])
+        E.save(self.b, got, now)
+        decor = E.read(self.b)['state']['decor']
+        at = {i['id']: i['attrs'] for i in decor['items']}
+        self.assertEqual({i['id'] for i in decor['removed']}, {gone, theirs_gone})
+        self.assertEqual(([at[i].get('data-unreached') for i in (mine, clash)], at[theirs]['data-name'], 'data-name' in at[clash]), (['1', '1'], 'theirs', False))
+        self.assertLessEqual({'new.1', 'theirs.new'}, set(at))
+        self.assertEqual(len(at) + 2, len(base['state']['decor']['items']) + 2)
+
+    def test_one_side_removes_what_the_other_changed(self):
+        state, base = self.state()
+        there = copy.deepcopy(base['state'])
+        state['decor']['items'][0]['attrs']['data-unreached'] = '1'
+        there['decor']['removed'].append(there['decor']['items'].pop(0))
+        i = base['state']['decor']['items'][0]['id']
+        got, both = E.rebase(state, base['state'], there)
+        self.assertEqual((both, [x['id'] for x in got['decor']['items']].count(i), got['decor']['removed']), ([i], 1, []))
+        got, both = E.rebase(there, base['state'], state)
+        self.assertEqual((both, [x['id'] for x in got['decor']['items']].count(i), [x['id'] for x in got['decor']['removed']]), ([i], 0, [i]))
 
 
 if __name__ == '__main__':
