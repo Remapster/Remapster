@@ -1,0 +1,24 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnel",
+   "why": "the whole tunnel: one floor, nothing of it over itself",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the rock ceiling over the tunnel"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 1.5
+   }
+  }
+ ]
+}

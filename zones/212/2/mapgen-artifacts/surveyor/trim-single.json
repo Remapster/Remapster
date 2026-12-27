@@ -1,0 +1,21 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnel",
+   "why": "all caves and the tunnels between them; no floor lies over another",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceiling of the caves and tunnels, 5 yalm and more over the floor"
+    }
+   ]
+  }
+ ]
+}
