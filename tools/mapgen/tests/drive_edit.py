@@ -255,7 +255,7 @@ class Drive:
 
     # ---- the steps, in parts that do not need each other
 
-    PARTS = (('move', 'edit', 'look', 'alignment', 'leader', 'add', 'remove', 'tabs', 'save', 'compose', 'behind', 'typed', 'answers'),
+    PARTS = (('move', 'edit', 'look', 'alignment', 'leader', 'add', 'remove', 'tabs', 'save', 'compose', 'behind', 'typed', 'typing_on', 'answers'),
              ('title', 'slowly', 'line', 'exits', 'back', 'under', 'numbers', 'many', 'snapping', 'several', 'arrow', 'fields'),
              ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'))
 
@@ -657,6 +657,99 @@ class Drive:
         e = self.label(i)
         b.key('ArrowRight')
         self.ok('after a slider the arrow keys move the label', self.label(i)['look'] == e['look'] and self.label(i)['label']['offset'] != e['label']['offset'])
+
+    def typing_on(self):
+        """Ctrl+S in the middle of typing, on the map and in the panel, also with a save that takes a second: the field, the cursor and
+        what is typed meanwhile stay, and that is a new change."""
+        b, js = self.b, self.js
+        i = 'place.manor'
+        there = lambda: js("(f => [f.id || f.getAttribute('aria-label'), f.value, f.selectionStart, f.selectionEnd])(document.activeElement)")
+        text = lambda key: js('tab.state.title.title') if key == 'title:' else self.label(key[6:])['label']['text']
+        filed = lambda key: self.file('230/0', 'title.json')['by_hand'].get('title') if key == 'title:' else self.saved('230/0', key[6:])['label']['text']
+
+        def slowly(words):
+            for c in words:
+                b.key('Backspace') if c == '<' else b.type(c)
+                time.sleep(.09)
+        js('window.slow = fetch; window.late = 0; window.fetch = async (u, o) => { if (/api.save/.test(u)) await wait(late); return slow(u, o); }')
+        for late in (0, 1000):
+            js(f'late = {late}')
+            for where, key in (('typing', f'label:{i}'), ('Text', f'label:{i}'), ('Name', 'title:')):
+                b.key('Escape')
+                b.key('Escape')
+                self.quiet()
+                n = js('tab.state.labels.length')
+                b.click(self.middle(i) if where != 'Name' else self.at('centre(KINDS.title.geom(tab))'), clicks=2 if where != 'Text' else 1)
+                if where == 'Text':
+                    self.field('Text')
+                b.key('a', CTRL)
+                b.type(f'Old {late} m')
+                b.key('ArrowLeft')
+                was = there()
+                b.key('s', CTRL)
+                self.ok(f'{where}: the field and the cursor stay after Ctrl+S', there() == was and was[0] == where)
+                slowly('water <<< big < ')                # longer than the save takes
+                self.wait('!tab.saving', 'saved')
+                self.ok(f'{where}: and when the save ends: {there()[1]!r}', there() == [where, f'Old {late} wat big m', len(f'Old {late} wat big '), len(f'Old {late} wat big ')])
+                self.ok('the file has what was there at Ctrl+S', filed(key) == f'Old {late} m')
+                self.ok('what was typed since is a new change', js('tab.dirty') and text(key) == f'Old {late} wat big m')
+                b.key('Backspace')
+                b.key('s', CTRL)
+                self.wait('!tab.saving', 'saved again')
+                self.ok('no label is gone, and all is saved', js('tab.state.labels.length') == n and filed(key) == f'Old {late} wat bigm' and not js('tab.dirty') and there()[0] == where)
+                b.key('Escape')
+                self.quiet()
+                self.ok('leaving the field is no change', not js('tab.dirty') and js('document.activeElement.id') == 'view')
+                b.key('z', CTRL)
+                self.ok('undo takes back what came after the first save', text(key) == f'Old {late} m')
+                b.key('y', CTRL)
+            b.click(self.middle(i))
+            self.quiet()                                  # the banner's panel has such a field too
+            self.field('Size in %')
+            b.key('a', CTRL)
+            b.type('12')
+            b.key('s', CTRL)
+            b.type('x')
+            b.key('Backspace')
+            b.type('0')
+            self.wait('!tab.saving', 'saved')
+            self.ok('a number goes on too', there()[:2] == ['Size in %', '120'] and self.label(i))
+            b.key('Escape')
+            self.ok('and counts', self.label(i)['look']['size'] == 1.2)
+            self.saving()
+            n = js('tab.state.labels.length')
+            b.key('t')
+            b.click(self.at('[1500, 1850]'))
+            self.wait("!$('typing').hidden", 'a new label')
+            b.key('s', CTRL)
+            slowly('Wells<')
+            self.wait('!tab.saving', 'saved')
+            self.ok('a new label that has no text yet at Ctrl+S', there()[:2] == ['typing', 'Well'] and js('tab.state.labels.length') == n + 1)
+            b.key('s', CTRL)
+            slowly('s')
+            self.wait('!tab.saving', 'saved')
+            new = js('tab.sel[0].slice(6)')
+            self.ok(f'it is saved, and typing goes on: {new}', filed(f'label:{new}') == 'Well' and there()[1] == 'Wells')
+            b.key('Escape')
+            self.quiet()
+            b.key('Delete')
+            self.ok('and it can be removed', js('tab.state.labels.length') == n)
+            self.saving()
+        js('window.fetch = slow')
+        b.click(self.middle(i))
+        self.field('Text')
+        b.type('x')
+        b.key('s', CTRL | SHIFT)
+        self.wait('!!tab.job', 'compose begins')
+        while js('!!tab.job'):
+            slowly('y<')
+        slowly('yy<')
+        self.wait("$('notes').textContent.includes('is composed') || tab.before", 'composed')
+        self.ok('a compose that ends leaves the field too', there()[0] == 'Text' and not js('tab.compare') and self.label(i))
+        b.key('Escape')
+        self.wait("$('notes').textContent.includes('is composed')", 'the note, once the field is left')
+        js("commit(tab, {...tab.state, title: {}})")
+        self.saving()
 
     def answers(self):
         """Nothing is lost while an answer is on its way, or when the files change during a compose, or another window writes."""

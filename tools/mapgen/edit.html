@@ -479,16 +479,22 @@ function finish(t) {                                     // what is being typed,
   if (document.activeElement?.closest('#panel')) document.activeElement.blur();
   if (t.before) settle(t);
 }
+function soFar(t) {                                      // it counts as well, but the field, the cursor and the typing stay
+  const f = document.activeElement;
+  if (typed?.t === t) takeTyped();
+  else if (t === tab && inField(f) && f.closest('#panel')) f.dispatchEvent(new Event('change'));       // a number counts only then
+  if (t.before) settle(t);
+}
 async function save(t, compose) {
   if (!t?.state || t.saving) return;
-  finish(t);
+  soFar(t);
   if (t.job) return note('This map is being composed. Save again when it is done.');
   t.saving = compose ? 'Saving and composing' : 'Saving'; paintTabs();
-  await hush(t);
-  const sent = t.state;
+  const sent = t.state;                                  // what is typed from here on is a change after the save
   t.sent = whole(t);
+  await hush(t);
   try {
-    const r = await call('POST', `/api/save/${t.map}`, signed(t, { state: whole(t), base: t.base, compose: !!compose }));
+    const r = await call('POST', `/api/save/${t.map}`, signed(t, { state: t.sent, base: t.base, compose: !!compose }));
     adopt(t, r.doc, sent);
     t.kept = null; t.saving = null; t.hasDraft = false; t.touched = false;
     if (t.dirty) changed(t); else aside.drop(t.map);
@@ -510,7 +516,9 @@ function adopt(t, doc, sent) {                           // after a save: the ne
     for (const k of Object.keys(now)) if (now[k] !== sent[k]) state[k] = now[k];
     if (now.labels !== sent.labels) state.labels = now.labels.map(e => was.has(e) && by.get(e.id) || e);
   }
+  if (typed?.t === t && was.has(typed.was)) typed.was = by.get(typed.was.id) || typed.was;
   takeDoc(t, doc, state);
+  if (t.before?.state === sent) t.before = { ...t.before, state: t.base.state };
 }
 async function watch(t, job) {
   t.job = { id: job, state: 'waits', seconds: 0 }; paintTabs();
@@ -525,13 +533,14 @@ async function watch(t, job) {
     const j = t.job, name = shortName(mapOf(t.map));
     t.job = null; t.result = j;
     if (j.state === 'done') {
-      let doc;
-      do { while (t.before || t === tab && gesture) await wait(100); doc = await call('GET', `/api/map/${t.map}`); } while (t.before);
+      let doc, base;
+      do { while (t.before || t.saving || t === tab && gesture) await wait(100); base = t.base; doc = await call('GET', `/api/map/${t.map}`); } while (t.before || t.saving || base !== t.base);
+      if (!same(doc.base.files, t.base.files)) finish(t);
       if (same(doc.base.files, t.base.files)) adopt(t, doc, t.dirty ? { ...t.base.state } : t.state);
       else if (t.dirty) await behind(t, Object.keys(doc.base.files).filter(f => doc.base.files[f] !== t.base.files[f]));
       else { takeDoc(t, doc); t.undo = []; t.redo = []; note(`The files of ${name} were changed meanwhile. This is how they are now.`); }
       const open = () => { show(t); t.compare = true; paint(); };
-      if (t === tab && !t.dirty && $('typing').hidden) open();
+      if (t === tab && !t.dirty && !inField(document.activeElement)) open();
       else note(`${name} is composed.`, { good: true, stay: true, act: ['Compare before and after', open] });
     } else note(`${name} is saved, but could not be composed:\n${j.said}`, { bad: true });
   } catch (e) { t.job = null; if (e.code) failed('Composing was not followed to its end.', e); }
@@ -1314,27 +1323,33 @@ function placeTyping() {
   const top = (ys[0] * U - s.d.at[1]) * g.ratio * z - base, left = { left: 0, right: -w }[e.label.align] ?? -w / 2, at = toView(g.at);
   a.style.transform = `translate(${at[0]}px, ${at[1]}px) rotate(${g.turn}deg) scaleX(${wide}) translate(${left}px, ${top}px)`;
 }
+function takeTyped() {                                   // what is typed is in the state, as one step; `typed` goes on from there
+  const { t, id, fresh, was } = typed, text = $('typing').value.replace(/[ \t]+$/gm, '').replace(/^\s+|\s+$/g, '');
+  if (fresh && !text) return cancel(t);                  // no text, no label; it comes back with the first letter
+  const now = text ? text === said(t, was) ? was : setLabel(entry(t, id), { text }) : was;
+  let next = { ...t.state, labels: t.state.labels.map(e => e.id === id ? now === was ? was : without(now, '_from') : e) }, own = id;
+  if (fresh) {
+    own = freeId({ ...t.state, labels: t.state.labels.filter(e => e.id !== id) }, now.type, text);
+    next = change(next, id, e => ({ ...e, id: own })); t.shown.label[own] = t.shown.label[id]; t.sel = ['label:' + own];
+  }
+  if (!same(next, t.state)) live(t, next); else t.state = next;
+  settle(t);
+  typed = { t, id: own, fresh: false, was: entry(t, own) };
+}
 function endTyping() {
   if (!typed) return;
-  const { t, id, fresh, was } = typed, a = $('typing'), text = a.value.replace(/[ \t]+$/gm, '').replace(/^\s+|\s+$/g, '');
-  typed = null; a.hidden = true;
-  if (fresh && !text) cancel(t);
-  else {
-    const now = text ? text === said(t, was) ? was : setLabel(entry(t, id), { text }) : was;
-    let next = { ...t.state, labels: t.state.labels.map(e => e.id === id ? now === was ? was : without(now, '_from') : e) };
-    if (fresh) {
-      const own = freeId({ ...t.state, labels: t.state.labels.filter(e => e.id !== id) }, now.type, text);
-      next = change(next, id, e => ({ ...e, id: own })); t.shown.label[own] = t.shown.label[id]; t.sel = ['label:' + own];
-    }
-    if (!same(next, t.state)) live(t, next); else t.state = next;
-    settle(t);
-  }
+  const a = $('typing');
+  takeTyped();
+  typed = null;
   if (document.activeElement === a) $('view').focus({ preventScroll: true });
+  a.hidden = true;
   cursor(); paint();
 }
 $('typing').addEventListener('input', () => {
-  const { t, id } = typed;
-  live(t, change(t.state, id, e => setLabel(e, { text: $('typing').value })));
+  const { t, id, was } = typed, text = $('typing').value;
+  if (entry(t, id)) return live(t, change(t.state, id, e => setLabel(e, { text })));
+  live(t, { ...t.state, labels: [...t.state.labels, setLabel(was, { text })] });
+  t.sel = ['label:' + id];
 });
 $('typing').addEventListener('blur', () => { if (document.hasFocus()) endTyping(); });
 $('typing').addEventListener('keydown', ev => {
@@ -1393,7 +1408,7 @@ addEventListener('keydown', ev => {
 });
 addEventListener('keyup', ev => { if (ev.key === ' ') { space = false; cursor(); } });
 addEventListener('blur', () => { space = false; });
-const leave = () => { room = 60000; for (const t of tabs) { if (t.before || t === tab) finish(t); keepDraft(t, true); } };
+const leave = () => { room = 60000; for (const t of tabs) { soFar(t); keepDraft(t, true); } };       // the page may only be hidden, so the typing goes on
 addEventListener('pagehide', leave);
 document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
 document.addEventListener('click', ev => {               // after a click on a button the keys belong to the map again
@@ -1421,9 +1436,12 @@ function paintPanel() {
 }
 const sync = f => { syncs.push(f); };
 const section = (name, ...kids) => h('section', {}, name && h('h2', {}, ...[name].flat()), ...kids);
-function number(field, take) {                           // a field for a number: `take` gets it when the field is left, NaN when it is empty. Letters change nothing
-  field.addEventListener('change', () => { const v = parseFloat(field.value.replace(',', '.')); if (isFinite(v) || !field.value.trim()) take(v); });
-  field.addEventListener('blur', () => panelSync());
+function number(field, take) {                           // a field for a number: `take` gets it when the field is left or saved from, NaN when it is empty. Letters change nothing
+  let had = '';                                          // what counts already: after a Ctrl+S in the field the browser's own `change` goes by what was there before
+  const count = () => { const v = parseFloat(field.value.replace(',', '.')); if (field.value !== had && (isFinite(v) || !field.value.trim())) take(v); had = field.value; };
+  field.addEventListener('focus', () => { had = field.value; });
+  field.addEventListener('change', count);
+  field.addEventListener('blur', () => { count(); panelSync(); });
   field.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === 'Escape') { ev.preventDefault(); $('view').focus({ preventScroll: true }); } });
 }
 // A slider with its number and the button that takes the value off the entry. get() is null when it is as the style has it.
