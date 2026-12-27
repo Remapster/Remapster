@@ -1,0 +1,250 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          577.16,
+          441.56
+        ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 36,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2u0",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          -136
+        ],
+        "text": "West Ronfaure",
+        "valign": "bottom",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 100
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2u0>z2sd); the arrow starts at the end of the drawn road",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1152.12,
+          1603.2
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 46,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2u4",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          146
+        ],
+        "text": "Valkurm Dunes",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 103
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2u4>z2v3); the arrow starts at the end of the drawn road",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1701,
+          1022
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 4,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2u2",
+      "label": {
+        "align": "center",
+        "offset": [
+          141,
+          -66
+        ],
+        "text": "Jugner Forest",
+        "valign": "middle",
+        "wrap": 180
+      },
+      "link": {
+        "zone": 104
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2u2>z2w1); wrapped and placed as the game map prints it, at (1842, 930)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          770,
+          921
+        ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 2,
+        "length": 30
+      },
+      "id": "exit.zone_line:z2u6",
+      "label": {
+        "align": "right",
+        "offset": [
+          -39,
+          35
+        ],
+        "text": "Ordelle's Caves",
+        "valign": "middle",
+        "wrap": 180
+      },
+      "link": {
+        "zone": 193
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2u6>z5d1); wrapped and set beside the way: a rock and two ledges leave no room for one line",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          976,
+          866
+        ]
+      },
+      "id": "exit.zone_line:z2u8",
+      "label": {
+        "align": "center",
+        "offset": [
+          -6,
+          -166
+        ],
+        "text": "Ordelle's Caves",
+        "valign": "middle",
+        "wrap": 180
+      },
+      "link": {
+        "zone": 193
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2u8>z5d3); moved out north of the land with a leader: the pond, the lake and two rocks leave no room beside the exit; no arrow, as the way on runs under the pond",
+      "style": "label.exit",
+      "type": "exit",
+      "leader": {
+        "points": [
+          [
+            -20,
+            -112
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1039,
+          1210
+        ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 2,
+        "length": 44
+      },
+      "id": "exit.zone_line:z2ua",
+      "label": {
+        "align": "left",
+        "offset": [
+          -146,
+          -59
+        ],
+        "text": "Ordelle's Caves",
+        "valign": "middle",
+        "wrap": 180
+      },
+      "link": {
+        "zone": 193
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2ua>z5d5); wrapped: between the rock and the ledge, at the end of the drawn way",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "id": "water.the-ephemere",
+      "type": "water_name",
+      "anchor": {
+        "map": [
+          1056,
+          896
+        ]
+      },
+      "label": {
+        "text": "The Ephemere",
+        "offset": [
+          60,
+          -337
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            0,
+            -317
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1117, 555); position from water-names.json; with the leader the game map draws, as the name stands far from its lake"
+    },
+    {
+      "id": "place.crag-of-holla",
+      "type": "place",
+      "anchor": {
+        "map": [
+          1360,
+          1048
+        ]
+      },
+      "label": {
+        "text": "Crag of Holla",
+        "offset": [
+          236,
+          142
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            142,
+            142
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1735, 1195)"
+    }
+  ],
+  "units": "px"
+}

@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "45abf7b5abc4fad2e968bce1851d1e3c31582271",
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crag-seen-from-above",
+   "text": "The game map draws the Crag of Holla from the side. Here its outline is the true one from above, in paper colour with its arm, three telepoint stands and six posts, and the game map's shape stands inside it, smaller. It covers the inner square and the four corner feet of the walls on purpose: decor-check lists them.",
+   "applies_to": {
+    "box": [
+     1280,
+     958,
+     1486,
+     1122
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ordelle-exit-h6-no-arrow",
+   "text": "The exit to Ordelle's Caves at (976,874) has a leader and no arrow: the way on runs under the pond, and the pond, the lake and two rocks leave no room for the name beside it. The leader crosses the ledge at the cave mouth and the outer wall.",
+   "applies_to": {
+    "box": [
+     885,
+     655,
+     1055,
+     895
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ephemere-leader",
+   "text": "The name stands at its given position, far from the lake, so it has the leader the game map draws. That leader crosses the outer wall and both ledges of the gorge at H-6, more than N-11 allows.",
+   "applies_to": {
+    "box": [
+     1035,
+     540,
+     1200,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fewer-trees",
+   "text": "The game map draws about 95 small trees. Trees that found no room 30 px apart, or stood on a ledge, a road, a tunnel or a name, are left out or moved up to 42 px; each group is kept, except that the one at I-5 has two trees left beside the tunnel.",
+   "applies_to": {
+    "box": [
+     340,
+     540,
+     1640,
+     1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "45abf7b5abc4fad2e968bce1851d1e3c31582271",
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   },
+   "outputs": {
+    "decor.svg": "881dd37b379123bbf939b759acc47d0c4c1955f0",
+    "labels.json": "b7237ecd687ca43b9e0c2e0d3065db97a0824d28"
+   }
+  }
+ ]
+}
