@@ -1,11 +1,11 @@
-# Review r0 of map 68/4, Aydeewa Subterrane
+# Review r0 of map 68/4, Aydeewa Subterrane, after the zone review
 
-The map is right in its ways, walls, exits and names. There are two findings, both low, both for the cartographer.
+F002 (the mound's upper bank) and F003 (the five pillars) are fixed. F001 is withdrawn and goes on as a new low finding for compose. Nothing is left for the cartographer or the decorator.
 
 What I am unsure of:
 
-- **Tone of the south-east tunnel.** It falls about 25 yalm in one plain colour, though H-02 wants a long ramp to go from shade to shade. `mg tone` shows that no height is set and one step is 15 yalm. The exit lies about 25 yalm below the main floor, more than one step, and yet the finished map has only one tone. So the cause may be compose and not the three heights. I did not try other heights, as I change nothing. I call it low because the map reads well without it; an editor may weigh it higher.
-- **The mound.** Its lower bank has a line and its upper one has none, though both rise about 2 yalm. I cannot tell from the data whether people can walk up either: the walkable floor runs over both. If they can, neither needs a line.
-- **The game map** has no clear shift against the data, so I judged positions by the texture and the heights.
+- **Tone of the ways down.** The heights are set and the exit lies about three steps below the main floor, yet compose lays one tone over the whole floor. I can see the result but not the cause. It may be meant for natural floor in caves; then the finding can be dropped.
+- **The pillars.** They fit the data of this map. I see this map only, so I could not compare them with those of 68/3, 68/5 and 68/7.
+- **The mound.** The walkable floor runs over both banks, so people may be able to walk up. The two banks are now at least drawn alike.
 
-The loose end and the 16 drops that the checks list need no change; the words on the cells say why.
+The two loose ends that lint lists are the tapered ends of the mound's lines, where the banks run out. The drops listed are roots, low steps, ceiling rock and tunnel past the exits.

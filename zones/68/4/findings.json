@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/4",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -22,6 +22,26 @@
     "I-9": "the tunnel follows the data, is open at the exit and fades about where the game map fades it; the arrow starts past its end. Its floor keeps one tone all the way down (finding). The drop listed at (1179, 1114) lies in the tunnel past the exit, left out on purpose"
    },
    "summary": "The cave is right and easy to read: the two chambers, both ways to Wajaom Woodlands and the way down to 68/5 follow the data and are open, and the names stand where they belong. Two small things differ from the style guide: the long climb down in the south-east has no change of tone, and the upper bank of the mound has no line."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:14Z",
+   "reviewed": {
+    "decor.svg": "469f1f0b709752d9a2f754c7c156c28e6937b2fb",
+    "drawing.svg": "543903c56151bb74d74f6d07a19acd894158fb05",
+    "labels.json": "86f259b3c8f3de12f3b024a1b2024d33014c5a0c",
+    "map.svg": "b072172e3f158ec36a3d78c642f9bb9406f22714"
+   },
+   "coverage": {
+    "H-7": "unchanged: the way down to 68/5 runs on without a seam, open, and fades out",
+    "G-8": "unchanged: the west tunnel and the small chamber follow the data, the way to Wajaom Woodlands is open; the drops listed are the tunnel's side past the exit and low steps",
+    "H-8": "pillars wall-1, wall-2 and wall-4 stand on the rings of the height map with no floor inside; ledge-2 follows the mound's upper bank, meets the wall in the east and reads well beside ledge-1. Both free ends are right, as the banks run out there",
+    "I-8": "pillar wall-3 stands on its ring of the height map, with no floor inside and room to walk all round it; the mouth of the south-east tunnel is open",
+    "H-9": "pillar wall-5 stands on its ring of the height map, with no floor inside; the south end of the chamber is closed. The drop listed at (1004, 1086) is a root",
+    "I-9": "walls and exit unchanged and right; the floor still has one tone all the way down (new finding for compose). The drop listed at (1179, 1114) lies past the exit, and the one at (1118, 1143) is ceiling rock and roots"
+   },
+   "summary": "The cave is right and easy to read. The five pillars and the mound's upper bank are now drawn, in the right places, and all ways stay open. What is left is for compose: the floor keeps one tone on the long ways down, though the tone heights are set."
   }
  ],
  "findings": [
@@ -40,7 +60,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The south-east tunnel goes far down without a change of tone",
@@ -59,6 +79,13 @@
      "by": "cartographer",
      "reply": "partly",
      "text": "I set the lowest height to -37 and the main floor to -8.8. mg tone uses -38.8 for the lowest, as it keeps 30 yalm on each side, and one step below the main floor is now 7.5 yalm. The tone in the preview does not change: compose writes a single tone shape (tone.L0.b0) over the whole floor, and the tunnel is #eac883 at about -9, -28 and -34 yalm alike. As a test I made the tunnel a floor piece of its own; the tone stayed the same, so I took that back. The heights stay set. The rest is for compose. The way down to 68/5 has no height tone either."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "The cartographer did their part: the heights are set, and the finished map still has one tone shape over the whole floor. The fault lies with compose. It is a duplicate of the new finding for compose of this review, 'One tone on the long ways down, though the tone heights are set', which carries its points."
     }
    ]
   },
@@ -77,7 +104,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The upper bank of the mound has no line",
@@ -100,6 +127,13 @@
       "ledge-2",
       "wall-t96a97"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-2 follows the upper bank from the wall at (1072, 1059) round the north to where the bank flattens at (1054, 1066), and reads well beside ledge-1."
     }
    ]
   },
@@ -134,6 +168,13 @@
       "wall-5",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five pillars are drawn as closed outlines of 8 to 10 px, on the rings of the height map at the places named, with the floor taken out. The thin posts stay out. How they compare with the other maps of the zone I cannot see here."
     }
    ],
    "role": "cartographer",
@@ -151,7 +192,37 @@
    "category": "missing",
    "title": "The 5 large pillars are not drawn",
    "text": "In the hall stand 5 round stone pillars, 8 to 10 px wide, from floor to roof (mg view shows them; the height map has a ring at each). They are the same pillars that 68/3, 68/5 and 68/7 draw as small closed outlines, so the halls look like two kinds of place (Z-01), and with about 20 square yalms or more each they are over the limit of W-08. Right: a closed rm-s-wall outline of about 8 to 10 px, with the floor taken out, as on 68/7, at (1010,1016), (1081,1005), (1101,1025), (1025,1063), (1038,1097). The thin posts of about 4 px stay out. Also in: H-9, I-8.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "I-9/b2",
+   "box": [
+    1092,
+    1096,
+    1142,
+    1148
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "One tone on the long ways down, though the tone heights are set",
+   "text": "Takes over from F001. The floor of the south-east tunnel falls from about -9 yalm at (1115, 1095) to -21 at (1104, 1138) and -34 at the exit (1142, 1126). The main floor is now set to -8.8 and the lowest to -37 (used as -38.8), so one step of tone is 7.5 yalm and the exit lies about three steps down. Yet map.svg has a single tone shape, tone.L0.b0, over the whole floor, and the colour is #eac883 at (1120, 1075), (1104, 1140) and (1132, 1130) alike. H-02 has a long ramp in a dungeon go from shade to shade along its length. Right: the tunnel gets darker step by step towards the exit, and the chambers stay plain. The way down to 68/5 falls from about -9 to -22 yalm and has no step either. Also in: I-8, H-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
