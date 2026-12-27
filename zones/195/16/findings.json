@@ -118,6 +118,62 @@
     "L-13": "cave and its open way west unchanged, clean"
    },
    "summary": "The map follows the data and the game map closely, and all ways, exits and passages are open. The four red arrows are clear of the tunnel walls now, and the label of exit z5f2 has room. Two faults of compose are left for the editors: the arrows' light border over the walls and ragged pale patches on cave floor."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:21Z",
+   "reviewed": {
+    "decor.svg": "54c40fde64a9b38fe23d5ad65f2a0b6539869c16",
+    "drawing.svg": "53899e37ec187117acdf61ab9b8329fe2b4ca72a",
+    "labels.json": "6dea7b0ca16f13eb364fd1ed237a58da74b87959",
+    "map.svg": "99b9b660175208597419735f9321aa90939bc98c"
+   },
+   "coverage": {
+    "C-4": "corridor, side chambers and stairs unchanged, clean",
+    "D-4": "sides of the exit way are solid now and fade out; the rest is unchanged",
+    "C-5": "corridor corner and stairs unchanged, clean",
+    "D-5": "chamber and the way into rock unchanged, clean",
+    "E-5": "cave way round the block unchanged, clean",
+    "D-6": "caves and ways round the block unchanged, clean",
+    "E-6": "both shelf ledges and the dead end unchanged, clean",
+    "G-7": "sides of the exit way are solid and fade out before the arrow; label clear",
+    "H-7": "corridor and stairs unchanged, clean",
+    "I-6": "dead end unchanged, clean",
+    "J-6": "cave and arrow head unchanged; the light border still pales the north wall",
+    "I-7": "chamber and fork look the same as before, clean",
+    "J-7": "arrow and ledge-2 unchanged; pale walls and ragged pale bits still there",
+    "L-6": "tunnel unchanged; ragged pale rim still there",
+    "M-6": "tunnel to the chamber door unchanged, clean",
+    "L-7": "arrow head and cave unchanged; pale rim still there",
+    "M-7": "chamber, shelf and corridor look the same as before, clean",
+    "N-6": "sides of the exit way are solid and fade out below the arrow",
+    "N-7": "corridor and stairs unchanged, clean",
+    "K-7": "arrow and ledge-3 unchanged; pale lines round the arrow and pale patches still there",
+    "K-8": "fork and shelf unchanged; ragged pale patches still there",
+    "L-8": "tunnel unchanged, clean",
+    "M-8": "tunnel unchanged, clean",
+    "N-8": "tunnel and its change of shade down the slope unchanged, fine",
+    "A-8": "dead end and shelf unchanged, clean",
+    "B-8": "cave bulge unchanged, clean",
+    "A-9": "cave way into the chamber unchanged, clean",
+    "B-9": "chamber and stairs look the same as before, clean",
+    "C-9": "sides of the exit way are solid and fade out before the arrow; label clear",
+    "F-8": "corridor and tunnel look the same as before, clean",
+    "F-9": "sides of the exit way are solid and fade out above the arrow; the light border of one-way-1 still pales ledge and wall",
+    "G-9": "cave and arrow head unchanged",
+    "I-8": "cave unchanged, clean",
+    "J-8": "sides of the exit way are solid and fade out below the arrow; label clear",
+    "I-9": "cave way unchanged, clean",
+    "J-9": "corridor over the cave bend looks the same as before, fine",
+    "F-10": "bend of the tunnel, exit arrow and label unchanged, clean",
+    "G-10": "dead end to the east unchanged, clean",
+    "I-10": "cave and arrow head unchanged; the light border still pales the west wall",
+    "J-10": "arrow, ledge-4 and shelf unchanged; pale lines round the arrow still there",
+    "K-9": "shelf and loop unchanged, clean",
+    "K-10": "empty paper, unchanged"
+   },
+   "summary": "The sides of all six exits are solid now and fade out, so the exits follow the style the zone review asked for. Nothing else in the drawing changed, and all ways, exits and passages are as they were. Two faults of compose are left for the editors: the light border of the red arrows over the walls, and ragged pale patches on cave floor."
   }
  ],
  "findings": [
@@ -259,6 +315,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed this: the light border still pales walls and ledges at all five arrows. Now it also reaches the far cave wall at the heads of one-way-2 to one-way-5, in J-6, L-7, I-10 and K-11."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed this: the light border still pales walls and ledges at all the red arrows this review shows, one-way-1 to one-way-4. The arrows themselves did not move."
     }
    ]
   },
@@ -296,6 +359,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Not changed: the jagged pale patches are still on the floor in K-8, K-7, L-7, L-6 and J-7."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: the jagged pale patches are still on the floor in K-8, K-7, L-7, L-6 and J-7."
     }
    ]
   },
@@ -330,6 +400,13 @@
       "floor-11",
       "floor-12"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at all six exits, in D-4, C-9, F-9, G-7, N-6 and J-8: the sides are solid, go on from the walls without a gap and fade out before the arrow. In drawing.svg only data-covered on the six floors changed."
     }
    ],
    "role": "cartographer",
@@ -352,7 +429,7 @@
    "category": "design",
    "title": "The sides of the six exits are dashed here and solid on the other maps",
    "text": "Past all six exits to Batallia Downs the sides are dashed. Past the same kind of exit on 195/15 (1312, 1219) and 195/17 (1312, 1216) they are solid and fade out, and the game map draws the exits of all three maps alike, with open, solid sides. One kind of thing has one style in a zone (Z-01). Right: data-covered=\"no\" on the six floors named in ids, as floor-3 of 195/15 has it. Also in: C-9, F-9, G-7, N-6, J-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

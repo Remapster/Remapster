@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -130,7 +130,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "54c40fde64a9b38fe23d5ad65f2a0b6539869c16",
+      "drawing.svg": "53899e37ec187117acdf61ab9b8329fe2b4ca72a",
+      "labels.json": "6dea7b0ca16f13eb364fd1ed237a58da74b87959",
+      "map.svg": "99b9b660175208597419735f9321aa90939bc98c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "J-7/c2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The light border of the red arrows bleaches the walls"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "K-8/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "Ragged pale patches on the floor of caves near 16 yalm"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -145,7 +176,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+      "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+      "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+     },
+     "cartographer": {
+      "edges.geojson": "bd61bd458ec2b4ceee089f81a549ec2d1c404cb0",
+      "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+      "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+      "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+      "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+     },
+     "decorator": {
+      "drawing.svg": "53899e37ec187117acdf61ab9b8329fe2b4ca72a",
+      "edges.geojson": "bd61bd458ec2b4ceee089f81a549ec2d1c404cb0",
+      "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+      "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+      "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+      "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -173,6 +232,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
