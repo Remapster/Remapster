@@ -1,0 +1,115 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "1576c773fdb6962a22157ec37f6e77c9ca17a740",
+      "drawing.svg": "30f9ea9cd1f80f0f0e4614b859fd787048efe031",
+      "labels.json": "a4a2d9e3c3020c18e1ecb51c58b1ec5dfe702d7d",
+      "map.svg": "561cb8b4dcd3d13da40fac72815284dd9f48130f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-6/a4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A darker patch lies on the floor where the tunnel meets the upper walk"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "J-6/d2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The upper bridge changes tone halfway along, though it is flat"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-6/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The dashes of wall-43 run into the upper tunnel's edge"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-7/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The arrow of exit z1qa points north-west, not north"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "N-4/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Bhaflau Thickets stands far above its arrow"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+      "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+      "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+     },
+     "cartographer": {
+      "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+      "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+      "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+      "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+      "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+     },
+     "decorator": {
+      "drawing.svg": "30f9ea9cd1f80f0f0e4614b859fd787048efe031",
+      "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+      "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+      "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+      "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+      "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
