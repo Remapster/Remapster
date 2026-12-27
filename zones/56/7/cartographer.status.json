@@ -1,0 +1,204 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "low-floor-under-bridge",
+   "meant": true,
+   "text": "The low cave floor north-west of the two ledges looks cut off, but it is joined to the rest under the rope bridge, between the two small pools. The bridge and the ledges at 13 to 16 yalm stand over it.",
+   "applies_to": {
+    "box": [
+     774,
+     1186,
+     822,
+     1244
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridge",
+   "text": "One whole rope bridge of planks between the two ledges, on floor-L1. The walkable data misses its middle. The two small pools run on under it; their banks have no line there, as the bridge is only 9 px wide.",
+   "applies_to": {
+    "box": [
+     818,
+     1193,
+     831,
+     1238
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-banks",
+   "text": "The banks of the ravine and of all four pools are drops of 1 to 4 yalm and have their wall line already. Put the water under it, without an edge of its own. The floor is open there: the ravine from x 760 to 846, the two small pools beside and under the rope bridge, the south pool round (824, 1280) and the east pool round (1143, 1150). The rock mass south-west of the ravine, round (795, 1185), is no water.",
+   "applies_to": {
+    "box": [
+     760,
+     1128,
+     1168,
+     1304
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The closed outlines round (846, 1264) and (1138, 1170) are two rock pillars, 18 to 22 yalm high, at the edge of the pools. They are solid, so the floor has a hole there; the game map leaves them out. The small closed outlines in the tunnels are pillars of rock as well, none is a hole to drop into.",
+   "applies_to": {
+    "box": [
+     836,
+     1254,
+     856,
+     1275
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-ledges",
+   "text": "Five round chambers have a ramp that turns round a crag. The short ledge from the crag to the wall is a drop of 3 to 7 yalm, which runs out to nothing where the ramp begins, so its end in the open is meant. The five are near (1058, 1179), (1106, 1066), (1231, 1114), (911, 1242) and (1180, 1237). The game map does not draw them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "store-cave-lofts",
+   "text": "The two timber lofts at 19 yalm are on floor-L1 with an edge where they drop to the cave floor. The gap of 5 px between each loft and the west wall is left out. The barred storerooms under them have no outline: they are not in the brief's rooms, and the game map shows neither. Wooden stairs go up to the south loft from (1116, 938) to (1116, 948); no stairs lead to the north loft.",
+   "applies_to": {
+    "box": [
+     1086,
+     901,
+     1122,
+     956
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "The ways at (1144, 928) and (753, 1248) narrow at their gates and are open. The game map has a wall at (1144, 928); the data has a gate that people walk through. Door _1kq at (1016, 1120) is a heap of rock that fills the whole tunnel; the tunnel is drawn open. The box of that door is wider than the tunnel, so svgq.py doors reports the tunnel's own walls there.",
+   "applies_to": {
+    "box": [
+     1008,
+     1108,
+     1024,
+     1132
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-cut",
+   "text": "The ravine goes on to map 56/6 at x 760. Both banks go on for 38 px as context, with the water between them open to the west.",
+   "applies_to": {
+    "box": [
+     720,
+     1096,
+     762,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "Boulders up to 6 yalm high on the floor of the caves are left out on purpose, with the traced lines round them.",
+   "applies_to": {
+    "box": [
+     1022,
+     838,
+     1332,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   },
+   "outputs": {
+    "drawing.svg": "ec709e8da9f68525a87f55520f7b90849d38e085"
+   }
+  }
+ ]
+}
