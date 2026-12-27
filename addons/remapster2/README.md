@@ -230,7 +230,7 @@ Each zone has a tone, such as that of the [S] zones or of Dynamis ([SPEC 47](../
 
 ## Pins
 
-Players put them on the maps: a symbol in one of four colours, a number from 1 to 9 and a name. "Add a pin" is in the menu of a right click on an empty spot of the full map, "Edit the pin" and "Delete the pin" in that of a pin. A new pin waits for its name at once, so that nothing of it lands in the game's chat. The window of a pin has no "Cancel": the pin changes with every choice. While it is open, the pin can be dragged. The minimap shows pins and cannot change them.
+Players put them on the maps: a symbol in one of four colours, a number from 1 to 9 and a name. "Add a pin" is in the menu of a right click on an empty spot of the full map, "Edit the pin" and "Delete the pin" in that of a pin. A new pin waits for its name at once, so that nothing of it lands in the game's chat. That also works while a menu of the game lies over the full map: the window of the pin lies over that menu, which gets no key until the name is written. A menu that the game opens later closes the window. The window of a pin has no "Cancel": the pin changes with every choice. While it is open, the pin can be dragged. The minimap shows pins and cannot change them.
 
 | | |
 |---|---|

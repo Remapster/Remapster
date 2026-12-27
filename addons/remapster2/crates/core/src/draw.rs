@@ -127,4 +127,41 @@ impl DrawList {
         self.batches.clear();
         self.over = 0..0;
     }
+
+    /// All from this vertex on belongs over everything the game draws. What was drawn just before with the same texture may be in one
+    /// batch with it, which has to end there then.
+    pub fn over_from(&mut self, vertex: usize) {
+        let vertex = vertex as u32;
+        let mut n = self.batches.partition_point(|b| b.first + b.count <= vertex);
+        if let Some(b) = self.batches.get_mut(n).filter(|b| b.first < vertex) {
+            let rest = Batch { first: vertex, count: b.first + b.count - vertex, ..*b };
+            b.count = vertex - b.first;
+            n += 1;
+            self.batches.insert(n, rest);
+        }
+        self.over = n..self.batches.len();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_part_begins_at_any_vertex() {
+        let batch = |first, count| Batch { tex: Tex::Pins, mask: None, first, count };
+        let mut list = DrawList::default();
+        list.over_from(0);
+        assert_eq!(list.over, 0..0);
+        for (from, batches, over) in [
+            (0, vec![batch(0, 6), batch(6, 12)], 0..2),
+            (6, vec![batch(0, 6), batch(6, 12)], 1..2),
+            (12, vec![batch(0, 6), batch(6, 6), batch(12, 6)], 2..3),
+            (18, vec![batch(0, 6), batch(6, 12)], 2..2),
+        ] {
+            list.batches = vec![batch(0, 6), batch(6, 12)];
+            list.over_from(from);
+            assert_eq!((&list.batches, &list.over), (&batches, &over), "{from}");
+        }
+    }
 }
