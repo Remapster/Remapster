@@ -7,6 +7,72 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "extra rounds per role or step and review loop set to 6"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ],
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+      "drawing.svg": "3fd1ad3719e937e185d94dec16f4e118b82a7cbf",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "dd06e22275dd05af24e3607f1f3ab05b2ab27609"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-9/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "the open cleft round the central plateau is not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "K-8/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "the shelf in the northeast bay has only its north edge"
+      },
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "C-9/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "four western islands have no geometry in the data"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
   }
  ]
 }
