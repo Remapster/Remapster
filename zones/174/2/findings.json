@@ -74,6 +74,54 @@
     "H-13": "passage to 174/1 open at its width, fades out"
    },
    "summary": "The map is close to done: every way, exit and passage is open and the walls follow the data and the game map. Two faults of the cartographer's remain, both rock drawn as floor along a wall: the doorway in the passage to 174/15 is far too wide, and three shoulders of rock are missing from the wall line."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:35Z",
+   "reviewed": {
+    "decor.svg": "201f24a53678bf2e5a5f9509fd8d58f4d7a71aae",
+    "drawing.svg": "434ad052a27da5fe01788585ba5a011ccfe24a64",
+    "labels.json": "a2a450796ca2667e1117f2ea7824d79616f8796d",
+    "map.svg": "bf0c19117b93a984cc8709910117599a6cc99c0b"
+   },
+   "coverage": {
+    "G-9": "doorway of _4u0 now narrow and open between the two rocks, the shoulder above it drawn round; walls join",
+    "G-8": "unchanged but for compose's stroke, ramp and walls clean",
+    "F-8": "unchanged, neck between the rock walls clean",
+    "F-9": "unchanged, wall clean past the wall holes",
+    "I-5": "wall now goes round the shoulder at b3, floor's edge with it, junction still wide open",
+    "I-4": "only the stroke changed, loop tunnel whole",
+    "J-5": "unchanged, clean bend",
+    "H-12": "wall and floor's edge go round the shoulder at c2, as on the game map; way south stays wide",
+    "G-12": "unchanged, walls whole",
+    "H-13": "unchanged, passage to 174/1 fades out open",
+    "G-3": "unchanged, walls whole, open at the zone line",
+    "H-3": "unchanged, bend clean",
+    "H-4": "only the stroke of the inner rock's wall changed, fork open",
+    "G-5": "unchanged, clean",
+    "H-5": "only the stroke changed, ramp and walls clean",
+    "G-6": "unchanged, chamber walls whole",
+    "F-7": "unchanged, west passage open",
+    "G-7": "unchanged, wall clean past the wall holes",
+    "H-6": "only the stroke of the inner rock's wall changed, tunnel open",
+    "I-6": "crossing open all four ways, corners closed",
+    "I-7": "unchanged, walls and inner rock whole",
+    "J-6": "unchanged, side loop and winding tunnel stay apart",
+    "J-7": "unchanged, loop whole",
+    "H-9": "unchanged, tunnel to the east chamber open, walls whole",
+    "F-10": "unchanged, wall and spur clean",
+    "G-10": "only the stroke changed, passage to 174/15 fades out open at full width",
+    "F-11": "unchanged, neck open",
+    "G-11": "unchanged, wall clean",
+    "H-10": "unchanged, wall clean",
+    "I-10": "unchanged, wall clean past the wall holes",
+    "H-11": "only the stroke of the east wall changed, bend open",
+    "I-11": "only the stroke of the south wall changed, ramp open",
+    "J-10": "unchanged, wall clean",
+    "J-11": "unchanged, opening to the east cave clean"
+   },
+   "summary": "Both findings are fixed and nothing new turned up. The map shows every way, exit and passage of the tunnel open, with walls that follow the data and the game map; it can go to the editors."
   }
  ],
  "findings": [
@@ -94,7 +142,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The doorway of _4u0 is drawn as wide as the whole passage",
@@ -118,6 +166,13 @@
       "wall-te38a1",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t44f28 goes round the west rock and the corner of wall-te38a1 reaches out along the east one; the gap of about 19 px is open with no line across, the floor's edge follows, and the passage south of it keeps its full width."
     }
    ]
   },
@@ -139,7 +194,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three shoulders of rock at the wall are drawn as floor",
@@ -164,6 +219,13 @@
       "wall-t30b1d",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wall and the floor's edge go round all three shoulders, at I-5, G-9 and H-12, and fit the height map; at I-5 and H-12 the bend is where the game map has it."
     }
    ]
   }
