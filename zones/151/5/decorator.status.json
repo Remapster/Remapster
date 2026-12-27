@@ -20,12 +20,28 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "12b1982e8589d54c9811fc46d46631d219b117af",
+    "edges.geojson": "f09e37749c2d9e839a45ff218adac729f346e5de",
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "0dbc692bdcf618a98e5b84f8744f4be353973f57",
+    "trim.json": "ffc58f73311f9428b5963b3a8b9d9075e2f60620",
+    "walkable.geojson": "87fd315c27d26214a9dc96e499e4487ec55c6112"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game's map prints no name here except the zone title, and the brief lists no exits or named rooms.",
    "applies_to": {
     "box": [
      900,
@@ -34,6 +50,8 @@
      1120
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game's map prints no name here except the zone title, and the brief lists no exits or named rooms.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +60,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "additions-to-game-map",
-   "text": "Not on the game's map, added from the texture map and the 3D view: seven palms in the garden, the filled trunk of the tower on the island, and two braziers in the east room. The palms are small stars seen from above, as the palm stencil (48 px) is too large for the garden.",
    "applies_to": {
     "box": [
      986,
@@ -52,16 +68,16 @@
      1082
     ]
    },
+   "id": "additions-to-game-map",
+   "text": "Not on the game map, added from the texture map: one palm in the south of the garden, the paper-filled trunk of the tower on the island, and two braziers in the east room. The garden has seven real palms; one stencil stands for them on purpose, as at the other trunks the stencil (48 px) would lie over the gallery wall or the pond. Its foot is about 9 px south of the nearest trunk.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "stream-stops-at-gallery",
-   "text": "The stream north of the pool stops at the gallery's edge (y 928): beyond it the water runs under the gallery floor.",
    "applies_to": {
     "box": [
      1050,
@@ -70,6 +86,8 @@
      932
     ]
    },
+   "id": "stream-stops-at-gallery",
+   "text": "The stream north of the pool stops at the gallery's edge (y 928): beyond it the water runs under the gallery floor.",
    "for": [
     "reviewer"
    ],
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "4db05edd6e45fe246b830357255527b8d88ff1a7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "12b1982e8589d54c9811fc46d46631d219b117af",
+    "edges.geojson": "f09e37749c2d9e839a45ff218adac729f346e5de",
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "0dbc692bdcf618a98e5b84f8744f4be353973f57",
+    "trim.json": "ffc58f73311f9428b5963b3a8b9d9075e2f60620",
+    "walkable.geojson": "87fd315c27d26214a9dc96e499e4487ec55c6112"
+   },
+   "outputs": {
+    "decor.svg": "f3e3f17ea6870fc58a7b428a0f6be8124071351b",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
