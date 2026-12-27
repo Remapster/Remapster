@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "40457bb42e125a52739291a677171d3636da0b58",
+    "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "monument-drawn",
+   "text": "The stone monument in the middle of the chamber is drawn from the data, although the game map does not draw it: it is solid, about 10 yalm tall, and people walk round it. Its small basin on the east side, about 4 px wide, is left out, as its lines would run together with those of the arms.",
+   "applies_to": {
+    "box": [
+     596,
+     1493,
+     618,
+     1515
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but its title, and the map has no exit to another zone. The passage to 193/15 gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     576,
+     1472,
+     745,
+     1536
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-pattern",
+   "text": "The round patterned floor of the chamber lies about 0.4 yalm lower than its rim. The game map does not draw it and people walk over it freely, so it is left as plain floor, without lines or stairs.",
+   "applies_to": {
+    "box": [
+     588,
+     1484,
+     628,
+     1524
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "40457bb42e125a52739291a677171d3636da0b58",
+    "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   },
+   "outputs": {
+    "decor.svg": "0f9f03eee91799e58112f6dfa4069509babc9ff3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
