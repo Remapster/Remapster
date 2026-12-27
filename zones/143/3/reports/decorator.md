@@ -20,3 +20,8 @@ Unsure:
 - **F003**: the leader of Elevator goes on over the shore and ends on the water above the letters. It still crosses two walls on its way.
 - **F004**: the two tubs are out.
 - **Floorplan changed**: the cave past the east exit is now whole and its way ends at x 1110, so the arrow and the name Waughroon Shrine moved 32 px east (E-05). The round cave past the north passage is drawn now; it needs nothing from the decorator.
+
+## Round r2
+
+- **F006**: the refining mill stands in the mill chamber, a plain rectangle over the south edge of the opening. Its size and place come from the finding, as map 2 is not in this sandbox. The game map prints its bar about 8 px farther south, to about y 825.
+- **Floorplan changed**: the opening is now a hole. Nothing else of the decor is touched.
