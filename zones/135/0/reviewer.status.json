@@ -52,6 +52,78 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #370",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+      "drawing.svg": "057321b332f6988b6a0fe9f61490567e7c0f8f45",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3107ebfbc0996095f9cbb67e517d8d1a13f28838"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "F-7/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "A gap between dashes falls on the tunnel's closed end"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+      "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+      "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+     },
+     "cartographer": {
+      "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+      "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+      "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+      "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+      "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+     },
+     "decorator": {
+      "drawing.svg": "057321b332f6988b6a0fe9f61490567e7c0f8f45",
+      "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+      "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+      "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+      "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+      "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +141,21 @@
    "by": "reviewer",
    "at": "2026-12-25",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 2 started: regeneration ticket #370; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

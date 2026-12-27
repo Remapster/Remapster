@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "135/0",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -20,7 +20,56 @@
     "whole": "Same walls, floor and covered ways as the original; only the three gone exits, their labels and arrows, the title and the zone colours differ. Game map and texture show no further way, road, water or building to add. There are no exits, so no arrows to check. reach lists the main field as an island only because no exit leads in; its four other unmarked islands are at tunnels and a ledge drawn as in the original. The loose ends lint lists are the original's cliff lines, and the open east end of the unreached road."
    },
    "summary": "The map follows its approved original, and the three ways whose exits are gone are closed where the game closes them: the castle gate by its portcullis, the tunnel at its dead end, the east road by rocks. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:35Z",
+   "reviewed": {
+    "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+    "drawing.svg": "057321b332f6988b6a0fe9f61490567e7c0f8f45",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3107ebfbc0996095f9cbb67e517d8d1a13f28838"
+   },
+   "coverage": {
+    "S1": "The built wall closes the gate at x 526, where the walkable floor ends. Hall, dashes, exit label and arrow behind it are gone. The short laid floor before the gate can be walked and stays.",
+    "S2": "The covered way ends at x 788, as the walkable floor does; nothing is drawn behind it. Its end line is dashed like its sides, and a gap falls on the tip: raised as low. The way in under the upper ledge is as in the original.",
+    "S3": "The natural wall closes the road at x 1325, along the edge of the walkable floor. Road, paler lines and rock stencil behind it are gone, also the part of floor-12 in K-9, which belongs to the same closed road.",
+    "whole": "Beside the original only the three closed ways, their exit labels and arrows, the title and the colours differ. The game map and the texture show no other way, wall, road, water or building that this zone has otherwise. No exits, so no arrows to check; no building names to take out."
+   },
+   "summary": "The map has what the ticket asks for: the hall behind the castle gate and the road behind the rocks are gone, and a wall closes both ways. The former tunnel to Uleguerand Range is drawn as far as people walk. One blemish: a gap between dashes falls on the tunnel's closed end."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "F-7/c1",
+   "box": [
+    782,
+    845,
+    790,
+    855
+   ],
+   "ids": [
+    "wall-44"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "A gap between dashes falls on the tunnel's closed end",
+   "text": "wall-44 runs round the end of the covered way at 788,850, but the dashes are laid so that a gap of about 3 px falls right on the tip. Close up, the dead end looks slightly open, where E-11 wants it closed. Right would be a dash across the tip, with the gaps on the two sides. The line in drawing.svg is whole; only the place of the dashes is off.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

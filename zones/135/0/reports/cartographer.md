@@ -1,14 +1,15 @@
 # Report, 135/0, round r0
 
-The drawing is the original's (112/0). Only the four places in the brief's table changed. There were no remarks and no findings.
+This round follows the regeneration ticket (#350): what nobody can reach behind a closing is left out (E-11). There were no remarks and no findings. Three shapes were removed (`floor-12`, `wall-43`, `floor-15`), with their two groups; every other shape is as it was.
 
-- **Castle, D-7:** the gate is shut in this zone. A wall stands across it at x 526. The way behind it is a roofed hall inside the castle that nobody reaches. It stays, with the dashed sides compose gives a covered way.
-- **Uleguerand tunnel, F-7:** it can still be walked, but leads nowhere. It is now a covered way of this map, closed at its end near x 788.
-- **Beaucedine road, J-9 and K-9:** new rocks fill the road from x 1325 to 1338. The floor ends at a wall in front of them. The road behind stays with paler lines, because the data and the game map still have it.
+- **Castle, D-7:** the gate is a shut portcullis. The hall behind it is gone, floor and dashed sides. The built wall across the gate at x 526 was there already and is closed.
+- **Beaucedine road, J-9 and K-9:** new rocks fill the road from x 1325 on. The road behind them is gone, floor and paler walls. The wall in front of the rocks was there already and is closed.
+- **Uleguerand tunnel, F-7:** not changed. People can still walk it to about x 788, so it stays as a covered way, with its own dashed line across the end.
+
+`svgq finish` finds nothing new: the loose ends and islands it lists are in the approved original too, or are the tunnel, which the handoff says is meant.
 
 ## Unsure
 
-- The hall behind the castle gate is marked as unreached, but compose does not make the dashed sides it draws itself any paler, as F-03 asks for a part nobody reaches.
-- The gap of about 13 px at the rocks is bare paper. A rock landmark there may make it clearer.
+- The end of the tunnel is closed by a dashed line only 6 px long, so little of it shows. The role guide asks for that class there; a solid wall would show more clearly.
+- The game map still hints at the road just behind the rocks. It is left out because nobody reaches it here.
 - The marker `dynamis_threshold` (1322, 1178) lies on the edge of the walkable floor, so its icon will touch the wall.
-- `svgq reach` counts islands because this map has no exits. Those outside the three places were in the original, and so were all loose ends but the two at the open end of the blocked road.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,6 +17,16 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 0.993; all floor 0.993); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+    "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+   }
   }
  ],
  "pending": [
@@ -32,6 +42,73 @@
    "outputs": {
     "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee"
    }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "castle-gate-behind",
+   "text": "Table 2 and 3. The portcullis (zva_mon01_m) shuts the castle gate: the floor people reach ends at x 131 (px 524), y about 234.8 to 237.2. Everything west of it in the box, the hall inside the castle (x 116 to 131), is behind the closing: leave out its floor, walls and dashes, and close the wall at the gate (E-11). The field trim still shows the hall bare, because the cut over the gate was kept as it was; its traced lines there are not for the map. This replaces the older remark castle-gate, which kept the hall.",
+   "applies_to": {
+    "box": [
+     115,
+     233,
+     131,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-end",
+   "text": "Table 4. The former way to Uleguerand Range can still be walked to x 197 (px 788) and ends there at rock. Nothing lies behind it in the data. The piece people walk stays as a covered way, and a wall stands at its end (E-11).",
+   "applies_to": {
+    "box": [
+     186.5,
+     210.5,
+     197.5,
+     213.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "road-behind-rocks",
+   "text": "Table 1 and 5. New rocks (bougyo_rock01_m, bougyo_rock03_m, zal_w02b_h) fill the road: the floor people reach ends at about x 331 (px 1325). The road behind them, x 331 to 360, is in the data, in the field trim and partly on the game map, but nobody reaches it here: leave out its floor and paler lines, and close the wall at the rocks (E-11). This replaces the older remark road-blocked, which kept the road with paler lines.",
+   "applies_to": {
+    "box": [
+     331,
+     288,
+     361,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-over-tunnels",
+   "text": "The cuts take the rock and snow off the tunnels. Two strips of high ground nobody reaches go with it (px 867,1324 and 1328,761): each is the top of the rock over a tunnel, no bridge. The third place in the cover's list (px 554,996) is the bottom of the south end of the chasm before the castle, some 35 yalms down under overhanging rock, reached by nobody. None needs a trim.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ]
 }
