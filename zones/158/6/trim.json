@@ -1,0 +1,1337 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "base",
+   "why": "the hall, its corridors, the round chamber at the foot of the tower and the first way up along its wall",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      271.5,
+      200,
+      405,
+      300
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      -25,
+      -15.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      -8.99,
+      -4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      -25,
+      -13.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      -25,
+      -9.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      -25,
+      -5.7
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the roofs of the hall and corridors with the bulging tops of their walls, and the turns of the spiral way over the chamber"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:100"
+     ],
+     "box": [
+      256,
+      240,
+      264.5,
+      249
+     ],
+     "h": [
+      -9,
+      -6.2
+     ],
+     "why": "the end of the first way up, where it comes to lie over the chamber: the cut would take its edge"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271.5,
+      200,
+      405,
+      300
+     ],
+     "h": [
+      -14.0,
+      -4
+     ],
+     "why": "shelves in the rock walls of the hall and corridors, 2 to 7 yalms over the floor: a step is at most 1 yalm, so nobody gets onto them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      -15.49,
+      -9
+     ],
+     "why": "shelves in the rock wall of the round chamber in the north-east, 3.5 yalms or more over its floor or its first way up: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      -13.69,
+      -5
+     ],
+     "why": "shelves in the rock wall of the round chamber in the south-east, 3.5 yalms or more over its floor or its first way up: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      -9.69,
+      -1
+     ],
+     "why": "shelves in the rock wall of the round chamber in the south-west, 3.5 yalms or more over its floor or its first way up: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      -5.69,
+      3
+     ],
+     "why": "shelves in the rock wall of the round chamber in the north-west, 3.5 yalms or more over its floor or its first way up: nobody can climb to them"
+    }
+   ]
+  },
+  {
+   "name": "turn1",
+   "why": "turn 1 of 8 of the spiral way up the tower, from -8 yalms in the north-east, clockwise to 8",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      -8.99,
+      -1.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      -4.99,
+      2.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      -0.99,
+      6.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      3.01,
+      10.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the turns of the spiral way above this one"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:95"
+     ],
+     "box": [
+      253,
+      240,
+      257,
+      252
+     ],
+     "h": [
+      6.5,
+      10.3
+     ],
+     "why": "the top end of this turn at the seam in the north, which the cut would take because the turn starts 16 yalms lower right beside it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      256,
+      240,
+      258,
+      252
+     ],
+     "h": [
+      -4.5,
+      6.5
+     ],
+     "why": "the ceiling over the start of this turn at the seam in the north, left standing because the cut is averaged with the turn's top end beside it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      -1.69,
+      7
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-east, between turn 1 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      2.31,
+      11
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-east, between turn 1 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      6.31,
+      15
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-west, between turn 1 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      10.31,
+      19
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-west, between turn 1 and the next: nobody can climb to them"
+    }
+   ]
+  },
+  {
+   "name": "turn2",
+   "why": "turn 2 of 8 of the spiral way up the tower, from 8 yalms in the north-east, clockwise to 24",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      7.01,
+      14.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      11.01,
+      18.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      15.01,
+      22.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      19.01,
+      26.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the turns of the spiral way above this one"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:2"
+     ],
+     "box": [
+      253,
+      240,
+      257,
+      252
+     ],
+     "h": [
+      22.5,
+      26.3
+     ],
+     "why": "the top end of this turn at the seam in the north, which the cut would take because the turn starts 16 yalms lower right beside it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      256,
+      240,
+      258,
+      252
+     ],
+     "h": [
+      11.5,
+      22.5
+     ],
+     "why": "the ceiling over the start of this turn at the seam in the north, left standing because the cut is averaged with the turn's top end beside it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      14.31,
+      23
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-east, between turn 2 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      18.31,
+      27
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-east, between turn 2 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      22.31,
+      31
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-west, between turn 2 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      26.31,
+      35
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-west, between turn 2 and the next: nobody can climb to them"
+    }
+   ]
+  },
+  {
+   "name": "turn3",
+   "why": "turn 3 of 8 of the spiral way up the tower, from 24 yalms in the north-east, clockwise to 40",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      23.01,
+      30.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      27.01,
+      34.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      31.01,
+      38.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      35.01,
+      42.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the turns of the spiral way above this one"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5"
+     ],
+     "box": [
+      253,
+      240,
+      257,
+      252
+     ],
+     "h": [
+      38.5,
+      42.3
+     ],
+     "why": "the top end of this turn at the seam in the north, which the cut would take because the turn starts 16 yalms lower right beside it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      256,
+      240,
+      258,
+      252
+     ],
+     "h": [
+      27.5,
+      38.5
+     ],
+     "why": "the ceiling over the start of this turn at the seam in the north, left standing because the cut is averaged with the turn's top end beside it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      30.31,
+      39
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-east, between turn 3 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      34.31,
+      43
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-east, between turn 3 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      38.31,
+      47
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-west, between turn 3 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      42.31,
+      51
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-west, between turn 3 and the next: nobody can climb to them"
+    }
+   ]
+  },
+  {
+   "name": "turn4",
+   "why": "turn 4 of 8 of the spiral way up the tower, from 40 yalms in the north-east, clockwise to 56",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      39.01,
+      46.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      43.01,
+      50.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      47.01,
+      54.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      51.01,
+      58.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the turns of the spiral way above this one"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:189"
+     ],
+     "box": [
+      253,
+      240,
+      257,
+      252
+     ],
+     "h": [
+      54.5,
+      58.3
+     ],
+     "why": "the top end of this turn at the seam in the north, which the cut would take because the turn starts 16 yalms lower right beside it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      256,
+      240,
+      258,
+      252
+     ],
+     "h": [
+      43.5,
+      54.5
+     ],
+     "why": "the ceiling over the start of this turn at the seam in the north, left standing because the cut is averaged with the turn's top end beside it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      46.31,
+      55
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-east, between turn 4 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      50.31,
+      59
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-east, between turn 4 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      54.31,
+      63
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-west, between turn 4 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      58.31,
+      67
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-west, between turn 4 and the next: nobody can climb to them"
+    }
+   ]
+  },
+  {
+   "name": "turn5",
+   "why": "turn 5 of 8 of the spiral way up the tower, from 56 yalms in the north-east, clockwise to 72",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      55.01,
+      62.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      59.01,
+      66.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      63.01,
+      70.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      67.01,
+      74.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the turns of the spiral way above this one"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:194"
+     ],
+     "box": [
+      253,
+      240,
+      257,
+      252
+     ],
+     "h": [
+      70.5,
+      74.3
+     ],
+     "why": "the top end of this turn at the seam in the north, which the cut would take because the turn starts 16 yalms lower right beside it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      256,
+      240,
+      258,
+      252
+     ],
+     "h": [
+      59.5,
+      70.5
+     ],
+     "why": "the ceiling over the start of this turn at the seam in the north, left standing because the cut is averaged with the turn's top end beside it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      62.31,
+      71
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-east, between turn 5 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      66.31,
+      75
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-east, between turn 5 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      70.31,
+      79
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-west, between turn 5 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      74.31,
+      83
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-west, between turn 5 and the next: nobody can climb to them"
+    }
+   ]
+  },
+  {
+   "name": "turn6",
+   "why": "turn 6 of 8 of the spiral way up the tower, from 72 yalms in the north-east, clockwise to 88",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      71.01,
+      78.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      75.01,
+      82.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      79.01,
+      86.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      83.01,
+      90.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the turns of the spiral way above this one"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:198"
+     ],
+     "box": [
+      253,
+      240,
+      257,
+      252
+     ],
+     "h": [
+      86.5,
+      90.3
+     ],
+     "why": "the top end of this turn at the seam in the north, which the cut would take because the turn starts 16 yalms lower right beside it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      256,
+      240,
+      258,
+      252
+     ],
+     "h": [
+      75.5,
+      86.5
+     ],
+     "why": "the ceiling over the start of this turn at the seam in the north, left standing because the cut is averaged with the turn's top end beside it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      78.31,
+      87
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-east, between turn 6 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      82.31,
+      91
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-east, between turn 6 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      86.31,
+      95
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-west, between turn 6 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      90.31,
+      99
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-west, between turn 6 and the next: nobody can climb to them"
+    }
+   ]
+  },
+  {
+   "name": "turn7",
+   "why": "turn 7 of 8 of the spiral way up the tower, from 88 yalms in the north-east, clockwise to 104",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      87.01,
+      94.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      91.01,
+      98.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      95.01,
+      102.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      99.01,
+      106.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the turns of the spiral way above this one"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:202"
+     ],
+     "box": [
+      253,
+      240,
+      257,
+      252
+     ],
+     "h": [
+      102.5,
+      106.3
+     ],
+     "why": "the top end of this turn at the seam in the north, which the cut would take because the turn starts 16 yalms lower right beside it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      256,
+      240,
+      258,
+      252
+     ],
+     "h": [
+      91.5,
+      102.5
+     ],
+     "why": "the ceiling over the start of this turn at the seam in the north, left standing because the cut is averaged with the turn's top end beside it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      94.31,
+      103
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-east, between turn 7 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      98.31,
+      107
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-east, between turn 7 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      102.31,
+      111
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-west, between turn 7 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      106.31,
+      115
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-west, between turn 7 and the next: nobody can climb to them"
+    }
+   ]
+  },
+  {
+   "name": "turn8",
+   "why": "turn 8 of 8 of the spiral way up the tower, from 104 yalms in the north-east, clockwise to its top end at 113 yalms",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      103.01,
+      110.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      107.01,
+      114.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      271.5
+     ],
+     "h": [
+      111.01,
+      118.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      115.01,
+      122.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the turns of the spiral way above this one"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      240,
+      271.5,
+      256
+     ],
+     "h": [
+      110.31,
+      119
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the north-east, between turn 8 and the next: nobody can climb to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      256,
+      271.5,
+      271.5
+     ],
+     "h": [
+      114.31,
+      123
+     ],
+     "why": "shelves in the rock wall 6 yalms or more over the way in the south-east, between turn 8 and the next: nobody can climb to them"
+    }
+   ]
+  }
+ ]
+}
