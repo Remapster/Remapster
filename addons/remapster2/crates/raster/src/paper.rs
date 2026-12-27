@@ -1,9 +1,6 @@
 //! The old paper of a tone, or the picture that a theme has in its place, which is laid over a finished tile. So it is part of the
 //! tile: it turns and zooms with the map, and the game's thread has nothing to do with it.
-use crate::{
-    Folders, pack,
-    skin::{self, PATTERN},
-};
+use crate::{Folders, pack};
 use rm_core::{
     draw::Pixels,
     map_look::{MapLook, MapTint, Sheet},
@@ -29,18 +26,12 @@ pub const LIMIT: usize = 2 << 20;
 /// Of a progressive one, the times that it goes over all of its pixels. The usual programs make about 10 of it. A file of 2 KB can ask for
 /// as many as the decoder allows, and with its 100 that took two seconds.
 const SCANS: usize = 20;
-/// So many steps away from the colour of the paper, a pixel is part of the map, and the pattern of a game window is not on it.
-const FLOOR: u32 = 24;
-/// The pattern of a game window differs so much from its middle colour on a map, and no more.
-const CALM: f32 = 12.0;
 
 pub struct Paper {
     /// Blue, green, red and 255, as `Pixels`.
     large: Vec<u8>,
     small: Vec<u8>,
     way: Way,
-    /// It lies only where there is no floor: on what has the colour of the paper, and less on what is near to it.
-    only: bool,
 }
 
 /// How a picture changes the colours of a tile. The numbers are for blue, green, red and alpha.
@@ -96,28 +87,6 @@ impl Paper {
                 let share = [b, g, r, 255].map(|c| (ONE << 8) / u32::from(c));
                 Ok(Self::with(&decoded(&pack::paper(&folders.maps, tone.name())?)?, Way::Old(share)))
             }
-            Sheet::Game(number) => {
-                let skin = skin::of(*number).ok_or("the game's file cannot be read")?;
-                let (pattern, side) = (skin::scaled(&skin.pattern, PATTERN as u32, true), PATTERN);
-                let mut rgb: Vec<u8> = (0..SIDE * SIDE)
-                    .flat_map(|n| {
-                        let at = ((n / SIDE % side) * side + n % SIDE % side) * 4;
-                        [pattern.data[at + 2], pattern.data[at + 1], pattern.data[at]]
-                    })
-                    .collect();
-                // Nobody could read a name on one with strong light and dark in it.
-                let middle = middle(&rgb);
-                let apart = |(n, c): (usize, &u8)| (f32::from(*c) - f32::from(middle[n % 3])).powi(2);
-                let spread = (rgb.iter().enumerate().map(apart).sum::<f32>() / rgb.len() as f32).sqrt();
-                let share = (CALM / spread.max(1.0)).min(1.0);
-                for (n, c) in rgb.iter_mut().enumerate() {
-                    let of = f32::from(middle[n % 3]);
-                    let apart = (f32::from(*c) - of) * share;
-                    // The names are light, so what is light under them counts more.
-                    *c = (of + if apart > 0.0 { apart * 0.6 } else { apart }).round() as u8;
-                }
-                Ok(Self { only: true, ..Self::with(&rgb, Way::own(middle)) })
-            }
             Sheet::Own(picture) => {
                 let rgb = decoded(&picture.data)?;
                 Ok(Self::with(&rgb, Way::own(middle(&rgb))))
@@ -134,7 +103,7 @@ impl Paper {
                 small.extend([0, 1, 2, 3].map(|n| ((at(0, n) + at(1, n) + at(2, n) + at(3, n) + 2) / 4) as u8));
             }
         }
-        Self { large, small, way, only: false }
+        Self { large, small, way }
     }
 
     /// For where there is no tile: a tile of a map with nothing on it but this colour, as `Done::Paper` says.
@@ -142,12 +111,12 @@ impl Paper {
         data.clear();
         data.extend(std::iter::repeat_n([b, g, r, 255], (TILE * TILE) as usize).flatten());
         let mut tile = Pixels { w: TILE, h: TILE, data };
-        self.lay([1, part % 2, part / 2], [r, g, b], &mut tile);
+        self.lay([1, part % 2, part / 2], &mut tile);
         tile
     }
 
-    /// Lays it over a tile, as `Way` says. `ground`: the colour of the map's own paper.
-    pub fn lay(&self, [level, x, y]: [u8; 3], [red, green, blue]: [u8; 3], tile: &mut Pixels) {
+    /// Lays it over a tile, as `Way` says.
+    pub fn lay(&self, [level, x, y]: [u8; 3], tile: &mut Pixels) {
         let (picture, side) = if level == 0 { (&self.small, SMALL) } else { (&self.large, SIDE) };
         let [across, down] = [x, y].map(|n| between(n, level, side));
         // Of the picture's row between two others, only what the tile needs, in 256ths.
@@ -165,11 +134,6 @@ impl Paper {
                 }
             }
             for (pixel, x) in pixels.as_chunks_mut::<4>().0.iter_mut().zip(&across) {
-                let far = |n: usize| pixel[n].abs_diff([blue, green, red][n]);
-                let other = if self.only { u32::from(far(0).max(far(1)).max(far(2))) * 256 / FLOOR } else { 0 };
-                if other >= 256 {
-                    continue;
-                }
                 let (a, b, most) = (row[x.first - from], row[x.second - from], u32::from(pixel[3]));
                 for n in 0..3 {
                     let (seen, now) = (a[n] * (256 - x.more) + b[n] * x.more, u32::from(pixel[n]));
@@ -185,7 +149,7 @@ impl Paper {
                             }
                         }
                     };
-                    pixel[n] = ((new.min(most) * (256 - other) + now * other) >> 8) as u8;
+                    pixel[n] = new.min(most) as u8;
                 }
             }
         }
@@ -252,17 +216,12 @@ mod tests {
     fn paper() -> Paper {
         let at = |x: usize, side: usize| if x < side / 2 { [100, 160, 200, 255] } else { [120, 192, 240, 255] };
         let of = |side: usize| (0..side * side).flat_map(|i| at(i % side, side)).collect();
-        Paper {
-            large: of(SIDE),
-            small: of(SMALL),
-            way: Way::Old([100, 160, 200, 255].map(|c| (ONE << 8) / c)),
-            only: false,
-        }
+        Paper { large: of(SIDE), small: of(SMALL), way: Way::Old([100, 160, 200, 255].map(|c| (ONE << 8) / c)) }
     }
 
     fn laid(level: u8, x: u8, color: [u8; 4]) -> Pixels {
         let mut tile = Pixels { w: TILE, h: TILE, data: color.repeat((TILE * TILE) as usize) };
-        paper().lay([level, x, 0], [0; 3], &mut tile);
+        paper().lay([level, x, 0], &mut tile);
         tile
     }
 

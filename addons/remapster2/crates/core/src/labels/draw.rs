@@ -4,6 +4,7 @@ use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
     input::{Area, Button},
     paint::{Paint, quad},
+    sheet::{Icon, Pictures, Sheet},
     view::View,
     work::Art,
 };
@@ -49,8 +50,8 @@ impl Labels {
     }
 
     /// Says what the icon under the mouse is, or where it leads. Apart from `draw`, as it lies over what the
-    /// window puts on the map.
-    pub fn draw_tip(&self, list: &mut DrawList, view: &View, clip: Rect, mouse: [f32; 2]) {
+    /// window puts on the map. `main`: the sheet of the window, for one like those of the game.
+    pub fn draw_tip(&self, list: &mut DrawList, main: Option<&Sheet>, view: &View, clip: Rect, mouse: [f32; 2]) {
         let under = self.items.iter().rfind(|i| i.from <= view.pixels_per_unit && i.lit(view, clip, mouse));
         if let Some((item, tip)) = under.and_then(|i| Some((i, i.tip.as_ref()?))) {
             let at = item.origin(view);
@@ -58,7 +59,13 @@ impl Labels {
             // Into the window, where there is room for it.
             let into = |v: f32, size: f32, from: f32, room: f32| v.min(from + room - size).max(from).round() - v;
             let shift = [into(r.x, r.w, clip.x, clip.w), into(r.y, r.h, clip.y, clip.h)];
-            tip.sprites.iter().for_each(|s| s.draw(list, [at[0] + shift[0], at[1] + shift[1]], clip, s.color));
+            let main = main.filter(|sheet| sheet.game.is_some());
+            if let Some(sheet) = main {
+                Pictures { list, clip, sheet }.window(Icon::Tip, r.moved(shift), WHITE);
+            }
+            // The text is the last one, after its plate.
+            let from = if main.is_some() { tip.sprites.len().saturating_sub(1) } else { 0 };
+            tip.sprites[from..].iter().for_each(|s| s.draw(list, [at[0] + shift[0], at[1] + shift[1]], clip, s.color));
         }
     }
 

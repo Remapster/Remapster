@@ -116,8 +116,8 @@ On a real Windows, with each launcher that you have. The window type is in the g
 
 | do | should happen |
 |---|---|
-| Choose the theme `game`, open the full map and its settings, and compare them with a window of the game. | The pattern, the frame and the colours are the same. The list of themes has `game` once. |
-| Go through all eight window types in the game. | The minimap and the compass follow within a second, and nothing flickers. |
-| Go to Dynamis, to a zone of the past and to Abyssea, if you can. | The maps have another shade in each, and all names can be read. |
+| Choose the theme `game`, open the full map and its settings, and compare them with a window of the game. | The pattern, the frame and the colours of our windows are the same. The map in them looks as in the theme `paper`. The list of themes has `game` once. |
+| Go through all eight window types in the game. | The frame of the minimap and the compass follow within a second, the maps stay as they are, and nothing flickers. |
+| Go to Dynamis, to a zone of the past and to Abyssea, if you can. | The maps have the shade that they have there with `paper`, and all names can be read. |
 | Close the game, load it again, and look at the map before and after you take a character. | The type is right at the latest a second after the character is there. |
 | With XIPivot or another mod that changes the windows of the game: look at both. | Ours look like the changed ones. Tell us either way, as nobody has tried it yet. |

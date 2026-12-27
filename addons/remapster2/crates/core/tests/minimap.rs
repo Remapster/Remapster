@@ -267,7 +267,7 @@ fn pictures_are_asked_for_again_only_when_the_size_changes() {
     assert!(g.list.vertices.is_empty());
     g.settle(&now);
     assert_ne!(g.wanted.art[Widget::Minimap].version, first[Widget::Minimap].version);
-    assert!(matches!(&g.wanted.art[Widget::Minimap].items[0], Art::Icon { name, size: 20 } if name == "zoom-in"));
+    assert!(matches!(&g.wanted.art[Widget::Minimap].items[0], Art::Icon { name, size: 20, .. } if name == "zoom-in"));
 }
 
 #[test]

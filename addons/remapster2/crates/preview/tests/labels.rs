@@ -73,7 +73,7 @@ impl Pack {
     /// Draws the pictures of these names and gives them back to them.
     fn draw(&mut self, mut labels: Labels) -> (Labels, ArtRequest, Pixels, Vec<OnSheet>) {
         self.version += 1;
-        let request = labels.request(self.version, Widget::Fullmap, CSS);
+        let request = labels.request(self.version, Widget::Fullmap, CSS, CSS);
         let wanted = Wanted { labels: Arc::new(request.clone()), ..Default::default() };
         let Some(Done::Labels { sheet, places, .. }) = next(&mut self.worker, &wanted) else { panic!("no labels") };
         labels.drawn([sheet.w as f32, sheet.h as f32], places.clone());
@@ -140,7 +140,7 @@ fn pictures() {
                 view.place([units[0], units[1]])
             });
             labels.draw(&mut list, &view, clip, mouse, &mut Vec::new());
-            mouse.into_iter().for_each(|m| labels.draw_tip(&mut list, &view, clip, m));
+            mouse.into_iter().for_each(|m| labels.draw_tip(&mut list, None, &view, clip, m));
             let mut picture = Pixels { w, h, data: [0x8E, 0xD0, 0xED, 0xFF].repeat((w * h) as usize) };
             Painter::default().paint(&list, &mut picture).unwrap();
             let file = Path::new(&set("OUT", ".")).join(format!("{name}-{high}-{zoom}.png"));
@@ -333,7 +333,7 @@ fn time(labels: &Labels) -> Duration {
         list.clear();
         buttons.clear();
         labels.draw(&mut list, &view, clip, Some(clip.middle()), &mut buttons);
-        labels.draw_tip(&mut list, &view, clip, clip.middle());
+        labels.draw_tip(&mut list, None, &view, clip, clip.middle());
     }
     start.elapsed() / 1000
 }

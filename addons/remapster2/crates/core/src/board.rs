@@ -73,7 +73,7 @@ type Stamp = (MapId, u32, u32);
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Keys {
     looks: Vec<Look>,
-    /// Those that have a glow: the letters of all names.
+    /// The letters of all names: the glow of each, and after those the letters themselves.
     letters: Vec<char>,
 }
 
@@ -103,8 +103,16 @@ impl Keys {
         self.looks.binary_search(look).ok()
     }
 
-    fn letter(&self, c: char) -> Option<usize> {
+    fn glow(&self, c: char) -> Option<usize> {
         self.letters.binary_search(&c).ok().map(|n| self.looks.len() + n)
+    }
+
+    fn letter(&self, c: char) -> Option<usize> {
+        self.glow(c).map(|n| n + self.letters.len())
+    }
+
+    fn wide(&self, sheet: &Sheet, name: &str) -> f32 {
+        name.chars().filter_map(|c| Some(sheet.places.get(self.letter(c)?)?.advance)).sum()
     }
 }
 
@@ -263,19 +271,16 @@ impl Board {
         let size = (even(theme.sizes.pins * scale) as u32).max(1);
         let looks = keys.looks.iter().map(|look| Art::Pin {
             symbol: look.symbol.name().into(),
-            css: rules("pin", theme.colour(look.colour.tint())),
+            css: rules("pin", theme.map_colour(look.colour.tint())),
             number: look.number,
             size,
         });
-        let width = 2.0 * theme.names.size.glow * scale;
-        let glow = format!(
-            r#"{} stroke="white" stroke-width="{width}" stroke-linejoin="round""#,
-            theme.written(theme.text.size.weight, "white")
-        );
-        let letters = keys.letters.iter().map(|c| Art::Text {
-            text: c.to_string(),
-            size: (theme.text.size.menu * scale).max(1.0),
-            style: glow.clone(),
+        let (width, on_map) = (2.0 * theme.names.size.glow * scale, theme.on_map());
+        let plain = on_map.written(on_map.text.size.weight, "white");
+        let glow = format!(r#"{plain} stroke="white" stroke-width="{width}" stroke-linejoin="round""#);
+        let letters = [glow, plain].into_iter().flat_map(|style| {
+            let size = (on_map.text.size.menu * scale).max(1.0);
+            keys.letters.iter().map(move |c| Art::Text { text: c.to_string(), size, style: style.clone() })
         });
         let items = looks.chain(letters).collect();
         let version = self.asked.version + 1;
@@ -284,7 +289,8 @@ impl Board {
             widget: of.0,
             files: of.1,
             tone: of.2,
-            css: theme.css(),
+            css: theme.map_css(), // of the letters
+            map_css: theme.map_css(),
             items,
             ..Default::default()
         });
@@ -313,6 +319,7 @@ impl Board {
         {
             let size = [pixels.w as f32, pixels.h as f32];
             self.ready = Some((Sheet::new(Tex::Pins, size, places, &[], &Default::default()), self.keys.clone()));
+            (self.placed, self.placing) = (None, None); // the letters of a new name have a width now
             uploads.push(Upload { to: Tex::Pins, pixels });
         }
     }
@@ -349,10 +356,10 @@ impl Board {
         }
     }
 
-    /// The names of those that have room for them at this zoom. `main`: the sheet with the letters.
-    pub fn draw_names(&self, list: &mut DrawList, clip: Rect, main: &Sheet, s: Shown, theme: &Theme, scale: f32) {
+    /// The names of those that have room for them at this zoom.
+    pub fn draw_names(&self, list: &mut DrawList, clip: Rect, s: Shown, theme: &Theme, scale: f32) {
         let Some((sheet, keys)) = &self.ready else { return };
-        let size = theme.text.size.menu * scale;
+        let size = theme.on_map().text.size.menu * scale;
         let half = self.half();
         let edited = self.window.as_ref().map(|w| w.pin);
         let shown = || {
@@ -360,21 +367,19 @@ impl Board {
             self.on(s).filter(move |(own, at)| !own.pin.name.is_empty() && self.beside(own, s) && near(*at))
         };
         // All that lies around the letters first, so that it covers none of them.
-        let start = |p: &Pictures, own: &Own, at: [f32; 2]| {
+        let start = |own: &Own, at: [f32; 2]| {
             // Above it, out of the way of the window, while that is open.
             let way = if edited == Some(own.number) { ABOVE } else { own.way };
-            let place = ways(p.written(&own.pin.name), size, half, scale)[way].moved(at);
+            let place = ways(keys.wide(sheet, &own.pin.name), size, half, scale)[way].moved(at);
             [place.x, place.y + place.h * 0.78]
         };
         let [paper, letters] = [theme.colour(Tint::Paper), theme.pin_names()].map(Colour::premultiplied);
+        let mut p = Pictures { list, clip, sheet };
         for (own, at) in shown() {
-            let start = start(&Pictures { list, clip, sheet: main }, own, at);
-            Pictures { list, clip, sheet }.spell(&own.pin.name, start, paper, |c| keys.letter(c));
+            p.spell(&own.pin.name, start(own, at), paper, |c| keys.glow(c));
         }
-        let mut p = Pictures { list, clip, sheet: main };
         for (own, at) in shown() {
-            let start = start(&p, own, at);
-            p.write(&own.pin.name, start, letters);
+            p.spell(&own.pin.name, start(own, at), letters, |c| keys.letter(c));
         }
     }
 
@@ -399,7 +404,7 @@ impl Board {
 
     /// Finds room for the names, a few in each frame. Those that are there stay until all have their places, and while a window is
     /// open nothing moves.
-    pub fn place_names(&mut self, labels: &Labels, main: &Pictures, s: Shown, theme: &Theme, scale: f32) {
+    pub fn place_names(&mut self, labels: &Labels, s: Shown, theme: &Theme, scale: f32) {
         let half = self.half();
         let stamp = (s.id, labels.version(), self.version);
         if self.window.is_some() || self.placed == Some(stamp) || half <= 0.0 {
@@ -415,7 +420,7 @@ impl Board {
             }
             self.placing = Some(Placing { stamp, next: 0, free, found: Vec::new() });
         }
-        let Some(placing) = &mut self.placing else { return };
+        let (Some(placing), Some((sheet, keys))) = (&mut self.placing, &self.ready) else { return };
         let mut left = EACH;
         while let Some(own) = self.all.get(placing.next) {
             placing.next += 1;
@@ -423,7 +428,7 @@ impl Board {
                 continue;
             }
             if let Some(of) = of(own) {
-                let ways = ways(main.written(&own.pin.name), theme.text.size.menu * scale, half, scale);
+                let ways = ways(keys.wide(sheet, &own.pin.name), theme.on_map().text.size.menu * scale, half, scale);
                 let (way, from) = labels.room(&mut placing.free, of, ways);
                 placing.found.push((own.number, way, from));
             }
@@ -470,7 +475,7 @@ fn ways(width: f32, size: f32, half: f32, scale: f32) -> [Rect; 4] {
 
 /// The colour of a swatch in the window.
 pub fn colour(theme: &Theme, colour: PinColour) -> Argb {
-    theme.colour(colour.tint()).premultiplied()
+    theme.map_colour(colour.tint()).premultiplied()
 }
 
 #[cfg(test)]
@@ -557,11 +562,11 @@ mod tests {
         };
         assert_eq!(ask(&mut board, MapId { zone: 2, map: 0 }, true), (0, 0));
         assert_eq!(ask(&mut board, MAP, false), (1, 2));
-        assert_eq!(ask(&mut board, MAP, true), (2, 4));
-        assert_eq!(ask(&mut board, MAP, false), (2, 4), "all of it is there");
+        assert_eq!(ask(&mut board, MAP, true), (2, 2 + 2 * 2), "each letter and its glow");
+        assert_eq!(ask(&mut board, MAP, false), (2, 6), "all of it is there");
         board.edit(board.all[1].number);
-        // Both pins, all symbols in blue, and two letters.
-        assert_eq!(ask(&mut board, MAP, true), (3, 2 + 15 + 2));
+        // Both pins, all symbols in blue, and two letters with their glow.
+        assert_eq!(ask(&mut board, MAP, true), (3, 2 + 15 + 2 * 2));
         board.draw_again(true);
         assert_eq!(ask(&mut board, MAP, true).0, 4);
     }

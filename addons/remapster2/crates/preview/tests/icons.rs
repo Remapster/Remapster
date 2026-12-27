@@ -67,7 +67,7 @@ fn the_numbers_of_the_pins_have_an_edge_all_around() {
     for size in [21, 32, 64] {
         let pin = |number| Art::Pin { symbol: "square".into(), css: String::new(), number, size };
         let items = (0..=9).map(pin).collect();
-        let pin_art = Arc::new(ArtRequest { version: 1, css: css.clone(), items, ..Default::default() });
+        let pin_art = Arc::new(ArtRequest { version: 1, map_css: css.clone(), items, ..Default::default() });
         let mut worker = Worker::new(Folders { maps: ".".into(), themes: "".into(), settings: "".into() });
         let wanted = Wanted { pin_art, ..Default::default() };
         let (sheet, places) = std::iter::from_fn(|| worker.step(&wanted, &mut Vec::new))
@@ -113,8 +113,11 @@ fn contact_sheets() {
         let cells = cells();
         let mut worker = Worker::new(Folders { maps: ".".into(), themes: "".into(), settings: "".into() });
         let px = |size: f32| (size * scale).round();
-        let items =
-            cells.iter().flatten().map(|(name, size, _)| Art::Icon { name: name.clone(), size: px(*size) as u32 });
+        let items = cells.iter().flatten().map(|(name, size, _)| Art::Icon {
+            name: name.clone(),
+            size: px(*size) as u32,
+            on_map: false,
+        });
         let labels =
             Arc::new(ArtRequest { version: 1, css: css.clone(), items: items.collect(), ..Default::default() });
         let wanted = Wanted { labels, ..Default::default() };

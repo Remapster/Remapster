@@ -80,10 +80,8 @@ impl Maps {
     pub fn tile(&self, key: TileKey, look: &MapLook, data: Vec<u8>) -> Result<Pixels, String> {
         let (_, _, tree) = self.map.as_ref().ok_or("no map")?;
         guarded(|| {
-            let [r, g, b, _] = look.colour(MapTint::Paper).0;
-            let ground = [r, g, b];
             let mut pixels = tile(tree, [key.level, key.x, key.y], data);
-            self.paper(look).inspect(|paper| paper.lay([key.level, key.x, key.y], ground, &mut pixels));
+            self.paper(look).inspect(|paper| paper.lay([key.level, key.x, key.y], &mut pixels));
             Ok(pixels)
         })
     }

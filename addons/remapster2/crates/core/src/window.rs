@@ -73,6 +73,17 @@ pub struct Content<'a> {
     pub scan: Ready,
 }
 
+/// What is left of a rectangle around another one in it.
+fn around(all: Rect, inner: Rect) -> [Rect; 4] {
+    let (right, bottom) = (inner.x + inner.w, inner.y + inner.h);
+    [
+        Rect { h: inner.y - all.y, ..all },
+        Rect { y: bottom, h: all.y + all.h - bottom, ..all },
+        Rect { x: all.x, y: inner.y, w: inner.x - all.x, h: inner.h },
+        Rect { x: right, y: inner.y, w: all.x + all.w - right, h: inner.h },
+    ]
+}
+
 impl Window {
     /// `None` when the screen has no room for it.
     pub fn new(theme: &Theme, screen: [u32; 2]) -> Option<Self> {
@@ -235,6 +246,19 @@ impl Window {
         }
     }
 
+    /// In a window like those of the game, the map is a sheet that lies in it, and the window goes on beside that.
+    pub fn beside(&self, p: &mut Pictures, view: &View) {
+        if p.sheet.game.is_some() {
+            for clip in around(self.map, self.ruler.over(self.map, view).outer) {
+                Pictures { list: p.list, clip: clip.and(self.map), sheet: p.sheet }.window(
+                    Icon::Panel,
+                    self.all,
+                    WHITE,
+                );
+            }
+        }
+    }
+
     pub fn shade(&self, p: &mut Pictures) {
         p.stretch(Icon::Shade, self.map, true, WHITE);
     }
@@ -283,12 +307,7 @@ impl Window {
 
         // The border in four pieces around the map, as nobody would see what is under that.
         let (right, bottom) = (map.x + map.w, map.y + map.h);
-        for clip in [
-            Rect { h: map.y - all.y, ..all },
-            Rect { y: bottom, h: all.y + all.h - bottom, ..all },
-            Rect { x: all.x, y: map.y, w: map.x - all.x, h: map.h },
-            Rect { x: right, y: map.y, w: all.x + all.w - right, h: map.h },
-        ] {
+        for clip in around(all, map) {
             Pictures { list, clip, sheet }.window(Icon::Panel, all, WHITE);
         }
         let p = Pictures { list, clip: all, sheet };
@@ -581,6 +600,29 @@ mod tests {
         let w = |theme: &Theme, screen| Window::new(theme, screen).unwrap().ruler.widths;
         assert_eq!(w(&theme, [1080, 1920]), [0.0; 4]);
         assert!(w(&theme, [1920, 1080])[0] > 0.0 && w(&Theme::ours(Widget::Fullmap), [1080, 1920])[0] > 0.0);
+    }
+
+    /// Wherever the sheet is, the window goes on in what is left of the map's part, once and nowhere else.
+    #[test]
+    fn a_window_goes_on_beside_the_sheet() {
+        let all = Rect { x: 10.0, y: 20.0, w: 100.0, h: 80.0 };
+        let size = |r: Rect| r.w * r.h;
+        for (x, y, w, h) in [
+            (0, 0, 200, 200),
+            (30, 40, 20, 30),
+            (10, 20, 100, 80),
+            (5, 50, 50, 90),
+            (300, 50, 9, 9),
+            (20, 300, 9, 9),
+            (-90, -90, 9, 9),
+        ] {
+            let sheet = Rect { x: x as f32, y: y as f32, w: w as f32, h: h as f32 }.and(all);
+            let beside = around(all, sheet).map(|r| r.and(all));
+            assert_eq!(beside.into_iter().map(size).sum::<f32>(), size(all) - size(sheet), "{sheet:?}");
+            for (n, one) in beside.into_iter().enumerate() {
+                assert!(size(one.and(sheet)) == 0.0 && beside[..n].iter().all(|other| size(one.and(*other)) == 0.0));
+            }
+        }
     }
 
     #[test]

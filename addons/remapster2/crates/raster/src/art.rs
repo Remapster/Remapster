@@ -88,7 +88,7 @@ fn lay_over(ground: &mut Pixels, picture: &Pixels) {
 /// What cannot be drawn is left empty, so that one bad icon does not take the others with it. So is what the largest sheet has
 /// no room for: the last ones of the request go without.
 fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels, Vec<OnSheet>, Lacks) {
-    let css = &request.css;
+    let (css, map_css) = (&request.css, &request.map_css);
     let (mut area, mut missing, mut left_out) = (0, Vec::new(), 0);
     // Many are the same: a word in a note and in the menu, or an icon that is there in two places.
     let mut first = HashMap::new();
@@ -99,7 +99,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
         .map(|(n, item)| {
             let key = match item {
                 Art::None => return n,
-                Art::Icon { name, size } => (name, size.to_string(), ""),
+                Art::Icon { name, size, on_map } => (name, format!("{size} {on_map}"), ""),
                 Art::Marker { name, size, whole, scale, .. } => (name, format!("{size} {whole} {scale}"), ""),
                 Art::Text { text, size, style } => (text, format!("{size} text"), style.as_str()),
                 Art::Pin { symbol, css, number, size } => (symbol, format!("{size} pin {number}"), css.as_str()),
@@ -118,14 +118,17 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
         }
         let drawn = match item {
             Art::None => Err(String::new()),
-            Art::Icon { name, size } if let Some(n) = GAME.iter().position(|of| of == name) => {
+            Art::Icon { name, size, .. } if let Some(n) = GAME.iter().position(|of| of == name) => {
                 let game = icons.game.as_ref().map(|game| [&game.pattern, &game.frame][n]);
                 let picture = game.map(|picture| skin::scaled(picture, *size, n == 0));
                 let place = OnSheet { w: *size, h: *size, ..Default::default() };
-                picture.map(|picture| (place, picture)).ok_or_else(String::new)
+                picture.map(|picture| (place, picture)).ok_or_else(|| {
+                    missing.push(name.clone());
+                    String::new()
+                })
             }
-            Art::Icon { name, size } => match icons.get(name) {
-                Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
+            Art::Icon { name, size, on_map } => match icons.get(name) {
+                Ok(svg) => guarded(|| icon(svg, *size, if *on_map { map_css } else { css }, fonts)),
                 Err(e) => {
                     missing.extend((!e.is_empty()).then(|| format!("{name}.svg")));
                     Err(e)
@@ -137,7 +140,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
                         let (w, h) = (picture.w, picture.h);
                         (OnSheet { w, h, ..Default::default() }, picture)
                     }),
-                    Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
+                    Ok(svg) => guarded(|| icon(svg, *size, map_css, fonts)),
                     Err(e) => {
                         missing.extend((!e.is_empty()).then(|| format!("{name}.png")));
                         Err(e)
@@ -151,7 +154,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
                 });
                 match (drawn, under) {
                     (Ok(marker), Some((svg, by))) => {
-                        Ok(guarded(|| on_plate(&marker, svg, by, css, fonts)).unwrap_or(marker))
+                        Ok(guarded(|| on_plate(&marker, svg, by, map_css, fonts)).unwrap_or(marker))
                     }
                     (drawn, _) => drawn,
                 }
@@ -166,7 +169,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
                 // Without the picture of its number it is there all the same.
                 let number = (*number > 0).then(|| find(format!("pin-number-{number}"))).flatten();
                 let symbol = find(format!("pin-{symbol}")).ok_or_else(String::new);
-                symbol.and_then(|svg| guarded(|| pin(svg, number, *size, [css, own], fonts)))
+                symbol.and_then(|svg| guarded(|| pin(svg, number, *size, [map_css, own], fonts)))
             }
         };
         let (place, picture) = drawn.unwrap_or_default();

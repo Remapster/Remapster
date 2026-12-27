@@ -288,7 +288,7 @@ impl Run {
             let theme = &files.worn[widget].theme;
             let mut items: Vec<_> = [24, 200]
                 .into_iter()
-                .flat_map(|size| ICONS.map(|name| Art::Icon { name: name.into(), size }))
+                .flat_map(|size| ICONS.map(|name| Art::Icon { name: name.into(), size, on_map: false }))
                 .collect();
             let style = theme.style(500.0, rm_core::theme::Tint::Text);
             items.push(Art::Text { text: "A line (H-8)".into(), size: 34.0, style });
@@ -299,9 +299,17 @@ impl Run {
                 scale: theme.markers.size.scale,
                 plate: Some(("arrow".into(), theme.markers.size.plate)),
             });
-            items.push(Art::Icon { name: "arrow".into(), size: 1300 }); // as large as a border on the largest screen
+            items.push(Art::Icon { name: "arrow".into(), size: 1300, on_map: false }); // as large as a border on the largest screen
             let version = self.wanted.art[widget].version + 1;
-            Arc::new(ArtRequest { version, widget, tone: Tone::Dynamis, css: theme.css(), items, ..Default::default() })
+            Arc::new(ArtRequest {
+                version,
+                widget,
+                tone: Tone::Dynamis,
+                css: theme.css(),
+                map_css: theme.map_css(),
+                items,
+                ..Default::default()
+            })
         };
         self.wanted.art = PerWidget::new(art);
         // A map in the looks of both.

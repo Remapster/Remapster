@@ -41,7 +41,7 @@ pub struct Ruler {
     /// Around the map's cells, on the sides that have a strip, whether the window shows that or not.
     around: Rect,
     /// What the window shows of that, and what is left of it for the map.
-    outer: Rect,
+    pub outer: Rect,
     inner: Rect,
     /// Where the first cell begins, and the size of each.
     first: [f32; 2],
@@ -63,7 +63,7 @@ impl Style {
             rule: faint(ink, r.rule),
             between: faint(ink, r.cells),
             halves: [Tint::BarDark, Tint::BarLight].map(|tint| theme.colour(tint).premultiplied()),
-            marks: [faint(ink, r.mouse), faint(theme.colour(Tint::Arrow).premultiplied(), r.you)],
+            marks: [faint(ink, r.mouse), faint(theme.map_colour(Tint::Arrow).premultiplied(), r.you)],
         }
     }
 

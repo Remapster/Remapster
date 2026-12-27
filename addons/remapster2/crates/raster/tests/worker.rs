@@ -487,6 +487,7 @@ fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<OnSheet>, Pixels, Pixels) {
     let request = ArtRequest {
         version: 7,
         css: css.into(),
+        map_css: css.into(),
         items,
         mask: "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='64'><rect width='100' height='64' fill='#fff'/></svg>"
             .into(),
@@ -542,7 +543,7 @@ fn art_is_drawn_with_the_theme_and_can_be_put_together() {
         text("<&>", 32.0, ""),
         text("H", 32.0, "transform=\"scale(2 1)\""),
         text("H", 5000.0, ""),
-        Art::Icon { name: "none".into(), size: 24 },
+        Art::Icon { name: "none".into(), size: 24, on_map: false },
     ];
     let (sheet, places, mask, frame) = art(items, "text{fill:#ff0000}.glow{stroke:#00f;stroke-width:6}");
     let [whole, open, h, space, g, uncial, glow, escaped, wide, huge, missing] = places[..] else { panic!() };
