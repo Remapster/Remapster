@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "195/17",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -93,6 +93,49 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1104,
+    899,
+    1136,
+    957
+   ],
+   "ids": [
+    "coffin-north-1",
+    "coffin-north-2",
+    "coffin-north-3",
+    "coffin-north-4",
+    "coffin-south-1",
+    "coffin-south-2",
+    "coffin-south-3",
+    "coffin-south-4",
+    "pedestal"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Coffins and a pedestal are drawn here and on no other map of the zone",
+   "text": "The two side rooms have eight brown coffins and the tunnel's end at (1190, 1303) has a pedestal. The same coffins stand in the crypts of 195/16, for example round (416, 544), (480, 608) and (1696, 1248), and in the chamber of 195/15 at (1312, 1120); the same pedestals stand in tunnel ends of 195/16 at (1376, 1513), (658, 805), (1240, 800), (1440, 855) and (919, 1254). None of those is drawn, and the game map shows none on 195/17 either. One kind of thing has one drawing in a zone (Z-01). Right: leave out the nine shapes named in ids, as the other maps do. Also in: I-10.",
+   "status": "open"
   }
  ]
 }
