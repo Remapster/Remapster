@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "a84d880bcea2cd3fc10db7a99ed34b10c0191816",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-ledge",
+   "text": "The line along y 932 and round the platform of the northern basin is a ledge, a sheer drop of about 4.4 yalms. The game map does not draw it. No stairs or ramp were found. Whether players can jump down there, and get back up, is not known: check before adding a red arrow.",
+   "applies_to": {
+    "box": [
+     960,
+     868,
+     1088,
+     936
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-end-island",
+   "meant": true,
+   "text": "The low floor under the arches is shut in by the arches and the ledge: it joins the hall only by the drop. It is walkable in the data and floor on the game map.",
+   "applies_to": {
+    "box": [
+     958,
+     868,
+     1090,
+     935
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "halls-no-exit",
+   "meant": true,
+   "text": "The halls are shut all round: this map has no exits in the data. People come and go by the teleporters. The east corridor and the south stairs end at closed doors with no floor behind them.",
+   "applies_to": {
+    "box": [
+     800,
+     900,
+     1120,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-arches",
+   "text": "The north wall runs along the arches, as on the game map. The paved strip, parapet and towers outside them are only a view and are left out.",
+   "applies_to": {
+    "box": [
+     932,
+     844,
+     1116,
+     908
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-stairs",
+   "text": "The corridor south of the door at (1024, 1088) is not on the game map but is walkable floor, so it is drawn. Stairs climb 4 yalms southward in it, about y 1109 to 1131, x 1018 to 1030. The floor is left plain for them.",
+   "applies_to": {
+    "box": [
+     1010,
+     1088,
+     1038,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "The doorways between halls, bends and chambers have their true width of about 4 yalms (R-06, dungeon page) and the true depth of the wall. The game map draws them as wide as the corridors.",
+   "applies_to": {
+    "box": [
+     800,
+     978,
+     1040,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plain-floor-things",
+   "text": "Floor runs on under the three basins at (1024, 924), (980, 948), (1068, 948) with their posts, and under the four round column bases at about (1005, 974), (1042, 974), (1005, 1010), (1042, 1010). They have no lines in the drawing.",
+   "applies_to": {
+    "box": [
+     964,
+     908,
+     1088,
+     1024
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "a84d880bcea2cd3fc10db7a99ed34b10c0191816",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   },
+   "outputs": {
+    "drawing.svg": "f4045c6fc3dd026aaeff57f577685017af0f325e"
+   }
+  }
+ ]
+}
