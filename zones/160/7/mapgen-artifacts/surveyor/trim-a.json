@@ -1,0 +1,10 @@
+{"format": "remapster-trim/2", "trims": [
+ {"name": "caves", "why": "the caves and tunnels, with every way that lies under another one",
+  "target": [{"source": "main", "level": 0}],
+  "exclude": [{"source": "main", "box": [299, 232, 342, 279], "h": [18.5, 47]}],
+  "ops": [{"op": "cut", "above": 2, "why": "the rock ceilings over all caves and tunnels, and the winding tunnel over the lower caves"},
+          {"op": "notfloor", "names": ["nuno_01_4p", "nuno_01_waku", "nuno_02"], "why": "cloths hung under the ceiling, over the round cave and across tunnel mouths: nobody walks on them"},
+          {"op": "drop", "names": ["nuno_01_4p", "nuno_01_waku", "nuno_02"], "why": "the same hanging cloths, which hide the floor under them"}]},
+ {"name": "upper-tunnel", "why": "the winding tunnel up to Temple of Uggalepih, where it passes over the lower caves",
+  "target": [{"source": "main", "box": [299, 232, 342, 310], "h": [10, 47]}],
+  "ops": [{"op": "cut", "above": 2, "why": "the rock ceiling over the tunnel"}]}]}
