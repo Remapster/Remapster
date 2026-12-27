@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -218,7 +235,7 @@
      1082
     ]
    },
-   "text": "The square in the hall is solid, not a hole: no floor on this map and no mark.",
+   "text": "The pillar in the middle of the hall is solid, not a hole: no floor on this map and no mark. F004: its four sides bow gently between corners at (974, 974) and (1074, 1074), as on 157/6 and 157/8; the game map draws a plain square.",
    "for": [
     "decorator",
     "reviewer"
@@ -267,6 +284,21 @@
    },
    "outputs": {
     "drawing.svg": "f2fb8d2ab7de499bd0b5538161b5c6361adc72df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   },
+   "outputs": {
+    "drawing.svg": "570b1dba74d78fd24bfb49f9286db57ec3a75cfe"
    }
   }
  ]
