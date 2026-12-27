@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/8",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -22,5 +22,41 @@
    "summary": "A small, clean map: the corridor from Bhaflau Thickets, the hall and its lower east part agree with the data and with the game map's composition. The ways are open, the walls join, the drop has its line and shadow, and the exit is named and has its arrow. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-8/a3",
+   "box": [
+    1060,
+    960,
+    1147,
+    1088
+   ],
+   "ids": [
+    "ledge-t30bee"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the east side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing right, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "status": "open"
+  }
+ ]
 }
