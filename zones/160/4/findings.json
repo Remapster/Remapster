@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "160/4",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -127,6 +127,38 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-6",
+   "box": [
+    818,
+    805,
+    847,
+    815
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The two lanterns at the gate are not drawn, as they are on 160/2",
+   "text": "At the gate of 160/2 (E-5) the lanterns on their posts are drawn as small circles (lantern-1 to lantern-4). The same lanterns stand on both sides of this gate, at (823, 810) and (842, 810) (doors.md: _4g7, _4g8; the 3D view shows them), and are missing. One kind of thing has one style on all maps (Z-01). Draw both as on 160/2, circles of radius 3 with rm-f-paper rm-s-decoration.",
+   "status": "open"
   }
  ]
 }
