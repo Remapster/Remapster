@@ -8,3 +8,8 @@
 - No feedback and no findings to answer.
 
 Unsure of: whether the editors want stair lines on natural rock steps that the game map leaves out.
+
+## r1
+
+- The floorplan gained a third rock pillar in the south hall (wall-3, near (1045, 1327)). It carries no mark, like the other two.
+- Nothing of the decor or the labels touches the change, so both stay as they were. No findings and no new feedback.
