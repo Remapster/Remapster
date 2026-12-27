@@ -103,6 +103,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label is moved 14 px to the right, so about 18 px are clear between the tip and the B. The arrow is unchanged.",
+     "changed": [
+      "exit.zone_line:z5f2"
+     ]
     }
    ]
   },
@@ -136,6 +146,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "You are right: my first check measured the middle line of the shaft and left out its width, so the handoff was wrong. I measured the whole outline again and set the arrows near your places: one-way-2 on (1297, 858) turned -110, one-way-3 on (1446, 913) turned -20, one-way-4 on (1243, 1262) turned 162, one-way-5 on (1424, 1498) turned -112. None lies on a wall line now, each crosses its ledge nearer the middle, and the handoff is corrected.",
+     "changed": [
+      "one-way-2",
+      "one-way-3",
+      "one-way-4",
+      "one-way-5"
+     ]
     }
    ]
   },

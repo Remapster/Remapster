@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "57a855b9cc23fb15e1bca1e546e31ad19cea2176",
+    "edges.geojson": "bd61bd458ec2b4ceee089f81a549ec2d1c404cb0",
+    "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+    "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "arrows-in-tunnels",
-   "text": "The red arrows of the five drops have the stencil's own size in tunnels 12 px wide. Each is turned and set on its ledge so that the tail stays in the tunnel and the head in the cave without crossing a wall, though most tails touch one; angles and points differ a little from those in the brief.",
+   "text": "The red arrows of the five drops have the stencil's own size in tunnels 12 px wide. Each is turned and set so that it leaves the tunnel along its middle and crosses the ledge near its middle. Measured against drawing.svg, the drawn shape keeps about 1 px clear of the edge of every wall line, about 2 px from its middle. The light border round it still fades the walls a little. Points and angles differ a little from those in the brief.",
    "applies_to": {
     "box": [
      1222,
@@ -94,6 +112,23 @@
    "outputs": {
     "decor.svg": "8a6a3becb411de9403db24b20617c7be763d5e1d",
     "labels.json": "4a594eb931d1ea0cc8dbf1fbbfd9767a021f9ab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "57a855b9cc23fb15e1bca1e546e31ad19cea2176",
+    "edges.geojson": "bd61bd458ec2b4ceee089f81a549ec2d1c404cb0",
+    "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+    "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+   },
+   "outputs": {
+    "decor.svg": "54c40fde64a9b38fe23d5ad65f2a0b6539869c16",
+    "labels.json": "6dea7b0ca16f13eb364fd1ed237a58da74b87959"
    }
   }
  ]
