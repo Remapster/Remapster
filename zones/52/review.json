@@ -1,0 +1,183 @@
+{
+ "format": "remapster-findings/2",
+ "map": "52",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:21Z",
+   "reviewed": {
+    "52/1": "e027b2859a6d4ffd6afd84aaa83dd68bacca9f48",
+    "52/2": "45dbb32a052760ce4b368852249208ec68e70c5f"
+   },
+   "summary": "The two maps do not touch: no floor is on both, and there is no passage between them. Names, sea, coast and covered ways agree. The land does not: map 52/1 has woods where the game map draws its small groups, map 52/2 has hills for the same symbol. On 52/2 the south tunnel has no name, and the ledge across Tandjana Islet reads as a closed wall.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "52/2",
+   "role": "decorator",
+   "cell": "I-10",
+   "box": [
+    611,
+    569,
+    1460,
+    1536
+   ],
+   "ids": [
+    "hill-i-1",
+    "hill-i-2",
+    "hill-i-3",
+    "hill-i-4",
+    "hill-i-5",
+    "hill-i-6",
+    "hill-i-7",
+    "hill-i-8",
+    "hill-i-9",
+    "hill-i-10",
+    "hill-i-11",
+    "hill-m-1",
+    "hill-m-2",
+    "hill-m-3",
+    "hill-m-4",
+    "hill-m-5",
+    "hill-m-6",
+    "hill-m-7",
+    "hill-m-8",
+    "hill-m-9",
+    "hill-m-10",
+    "hill-m-11",
+    "hill-m-12",
+    "hill-m-13",
+    "hill-m-14",
+    "hill-m-15",
+    "hill-m-16",
+    "hill-m-17",
+    "hill-m-18",
+    "hill-m-19",
+    "hill-m-20",
+    "hill-m-21",
+    "hill-m-22",
+    "hill-m-23",
+    "hill-m-24",
+    "hill-m-25",
+    "hill-m-26",
+    "hill-m-27",
+    "hill-m-28",
+    "hill-m-29",
+    "hill-m-30",
+    "hill-m-31",
+    "hill-m-32",
+    "hill-m-33",
+    "hill-m-34",
+    "hill-m-35",
+    "hill-m-36",
+    "hill-m-37",
+    "hill-m-38",
+    "hill-m-39",
+    "hill-m-40",
+    "hill-m-41",
+    "hill-m-42",
+    "hill-m-43",
+    "hill-m-44",
+    "hill-m-45",
+    "hill-m-46",
+    "hill-m-47",
+    "hill-m-48",
+    "hill-m-49",
+    "hill-m-50",
+    "hill-m-51",
+    "hill-m-52",
+    "hill-m-53",
+    "hill-m-54",
+    "hill-m-55",
+    "hill-m-56",
+    "hill-m-57",
+    "hill-m-58",
+    "hill-m-59"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The woods are drawn as hills, on 52/1 as trees",
+   "text": "The game map draws the same small, crinkled groups on both maps. 52/1 has them as woods (rm-s-wood, thicket-1 and on), 52/2 as 70 rm-hill stencils, so the two halves of one zone look like jungle and bare mountains (Z-01, L-07). In 3D the land of 52/2 is wooded as well: `mg view 52 2 --at 1045,1345 --yaw 180` and `--at 805,765 --yaw 270 --pitch 5` show trees on all sides. Right: in place of the listed hills, the outline of each group the game map shows, as rm-s-wood with the same data-tree as on 52/1 (tree); up to about five trees alone are stencils. The four rm-mountain stencils in the east stay: the game map draws real, shaded mountains there. Also in: the islet (E-5 to G-7) and the land from G-7 to K-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "52/2",
+   "role": "decorator",
+   "cell": "F-6",
+   "box": [
+    776,
+    756,
+    812,
+    784
+   ],
+   "ids": [
+    "ledge-t1ce37"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drop on Tandjana Islet has no red arrow",
+   "text": "ledge-t1ce37 closes the islet's floor from wall to wall, so the Halvung side and the side of Alzadaal Undersea Ruins and Mamook look cut off from each other; the game map draws one open floor there. It is a ledge, not a wall: the floor at its top is at about 20 yalms (800,770) and the height map falls to about 15 west of it, with open ground below in `mg view 52 2 --at 800,770 --yaw 270 --pitch -25`. Right: the stencil rm-one-way across the ledge at about (793,770), tail on the east side, head on the lower ground in the west (E-09). The ledge line stays. If the data shows that people cannot drop there, say so and leave it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "52/2",
+   "role": "data",
+   "cell": "H-11",
+   "box": [
+    1034,
+    1368,
+    1060,
+    1430
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south tunnel leads to no named zone",
+   "text": "The covered way south of the camp has walkable floor to (1056,1424) and two lamps at its mouth (`mg view 52 2 --at 1045,1345 --yaw 180`), like a way out of the zone. exits.json has no exit for it, the game map prints none, and passages.json has no passage to 52/1. So the map shows a way with no name and no arrow. An editor should say where it leads, or that it is a dead end.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "52/1",
+  "52/2"
+ ]
+}
