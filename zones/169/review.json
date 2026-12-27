@@ -17,6 +17,17 @@
     "169/1": 2,
     "169/2": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:51Z",
+   "reviewed": {
+    "169/1": "36eca9cfc4c478703a55d80deabf48936ac651f4",
+    "169/2": "0524063f2373f9b834a1da1a464780a68e2377e3"
+   },
+   "summary": "The two maps fit together. All four passages are open on both, at the same places and in the same strength. Pillars, step lines and the tone of the tunnels now agree. Only the west tunnels of map 2 keep a plain tone, for want of floor data; the map's own finding for data has that.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -38,7 +49,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west tunnels are pale here, but map 1 leads into them by an open way",
@@ -50,6 +61,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-110, wall-111 and wall-112 have full strength; the way at (576, 1056) is now as open as on map 1 at (1088, 1184)"
     }
    ]
   },
@@ -72,7 +90,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four pillars are pale with the west tunnels",
@@ -84,6 +102,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "all four pillars have full strength, like the walls of their rooms and the other three"
     }
    ]
   },
@@ -104,7 +129,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pillars of two round rooms are octagons here and circles on map 2",
@@ -116,6 +141,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "both octagons are gone, with plain floor under the pillars"
     }
    ]
   },
@@ -132,7 +164,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Draw the pillars of the two round rooms as on map 2",
@@ -144,6 +176,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "both pillars are circles of the same size and style as on map 2"
     }
    ]
   },
@@ -160,7 +199,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hall's middle channel has no step lines, the same hall on map 2 has them",
@@ -172,6 +211,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the hall's middle channel has its four step lines, and the canal ends have their lines as on map 2"
     }
    ]
   },
@@ -188,7 +234,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The same height has another tone than on map 1",
@@ -200,6 +246,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the north and south tunnels, their round rooms and the canal beds have the same shade as on map 1, and the ways at (832, 800) and (768, 992) match on both maps. The west tunnels stay plain because the floor data leaves them out; map 1's piece of that way is plain too, so the two maps agree there. The finding for data on map 169/2 carries the rest"
     }
    ]
   }

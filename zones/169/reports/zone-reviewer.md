@@ -1,12 +1,8 @@
-# Zone review r0, Toraimarai Canal
+# Zone review r1, Toraimarai Canal
 
-Both maps were looked at whole beside the game map, and the four passages from both sides.
+Both maps changed and were looked at again whole, with the passages from both sides. All six findings are fixed; there is no new one.
 
 ## Unsure
 
-- **The west tunnels of map 2.** The floor data of map 2 leaves them out, and the game map shows none of them. In 3D they are open and level with map 1's canal, and no door is listed. I take them as reached. The pictures cannot show an unseen barrier; a walk in the game from map 1 at (1088, 1184) would settle it. If it is shut, map 1 must change and not map 2.
-- **Tone.** Map 1's heights were set by hand, map 2's were not. I ask map 2 to follow, since the canals read better on map 1. The other way round would fit the two maps as well.
-
-## Findings
-
-Two medium (both for the west tunnels), four low.
+- **The west tunnels of map 2** are now drawn as reached. That rests on the 3D view: an open arch and level floor. The floor data still leaves them out, and a barrier that cannot be seen would not show. A walk in the game from map 1 at (1088, 1184) would settle it.
+- **Their tone** is plain, though they lie as low as the darker tunnels. The likely cause is the missing floor data. It is with the editors, as a finding for data on map 169/2.
