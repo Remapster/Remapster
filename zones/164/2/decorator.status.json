@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0de3bfef767a2c912968bd63a70150db7c332a81",
+    "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cells-only-on-game-map",
+   "text": "The game map draws cells the drawing leaves out: south-east (1041,1202), south (943,1165), and in the central halls at about (909,948), (947,948), (880,1007), (910,1032), (947,1032) and (973,1036). The data has no floor there and the doorways are shut, as blind-doorways and dead-ends say. I drew nothing over them. The reviewer may decide whether their outlines should show as parts nobody can reach (F-03), since the game map is the composition to follow.",
+   "applies_to": {
+    "box": [
+     866,
+     930,
+     1060,
+     1218
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-full-width",
+   "text": "In the corridors with a metal way in the middle, the steps lie on both sides of it and the metal way climbs with them. The treads are drawn from wall to wall as one flight. The height map gives 16 flights; the corner landings and the stretches between are level.",
+   "applies_to": {
+    "box": [
+     1030,
+     650,
+     1212,
+     872
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "The small squares in the north, south and east halls are the four pillars of each, seen in the texture map. The game map does not draw these halls at all.",
+   "applies_to": {
+    "box": [
+     904,
+     776,
+     1278,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-ladder",
+   "text": "The small ladder mark stands on the south-west side of the cave platform, where the ladder is in 3D. It is about 9 px long. The way up is not one-way, so there is no red arrow.",
+   "applies_to": {
+    "box": [
+     1155,
+     1042,
+     1170,
+     1055
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0de3bfef767a2c912968bd63a70150db7c332a81",
+    "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   },
+   "outputs": {
+    "decor.svg": "1318c15e02b5dd158656236ce916f07315f19211",
+    "labels.json": "f55d27cd8957bfb199fd106755f4a274cd9247d6"
+   }
+  }
+ ]
+}
