@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "184/1",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -195,6 +195,38 @@
      "text": "The sides of floor-4 are solid and fade out, as at the north passage and the basement stairs and as on the game map."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    900,
+    390,
+    1150,
+    440
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "the name First Floor is missing",
+   "text": "The game map prints ~First Floor~ under its title, near (1020, 416). 184/15 has its own, Basement, as a place label at (1024, 416); 184/1, 184/2 and 184/3 have none. Right: \"First Floor\" in the same type at the same position as Basement on 184/15 (N-03, Z-01).",
+   "status": "open"
   }
  ]
 }
