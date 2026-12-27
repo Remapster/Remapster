@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -109,7 +126,7 @@
     "box": [
      404,
      405,
-     554,
+     530,
      553
     ]
    },
@@ -125,7 +142,7 @@
    "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
    "applies_to": {
     "box": [
-     1494,
+     1518,
      405,
      1644,
      553
@@ -146,7 +163,7 @@
      662,
      340,
      812,
-     493
+     474
     ]
    },
    "for": [
@@ -164,7 +181,7 @@
      1236,
      340,
      1386,
-     493
+     474
     ]
    },
    "for": [
@@ -181,7 +198,7 @@
     "box": [
      276,
      1046,
-     420,
+     410,
      1194
     ]
    },
@@ -197,7 +214,7 @@
    "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
    "applies_to": {
     "box": [
-     1628,
+     1638,
      1046,
      1772,
      1194
@@ -217,8 +234,8 @@
     "box": [
      342,
      1366,
-     492,
-     1514
+     474,
+     1515
     ]
    },
    "for": [
@@ -233,10 +250,10 @@
    "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
    "applies_to": {
     "box": [
-     1556,
+     1574,
      1366,
      1706,
-     1514
+     1515
     ]
    },
    "for": [
@@ -283,166 +300,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-over-floor-north-left",
-   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
-   "applies_to": {
-    "box": [
-     789,
-     440,
-     811,
-     493
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "exit-over-floor-north-left-mirrored",
-   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
-   "applies_to": {
-    "box": [
-     1237,
-     440,
-     1259,
-     493
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "exit-over-floor-west",
-   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
-   "applies_to": {
-    "box": [
-     388,
-     1045,
-     420,
-     1067
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "exit-over-floor-west-mirrored",
-   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
-   "applies_to": {
-    "box": [
-     1628,
-     1045,
-     1660,
-     1067
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "exit-over-floor-southwest",
-   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
-   "applies_to": {
-    "box": [
-     452,
-     1493,
-     494,
-     1515
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "exit-over-floor-southwest-mirrored",
-   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
-   "applies_to": {
-    "box": [
-     1554,
-     1493,
-     1596,
-     1515
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "exit-over-floor-south-left",
-   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
-   "applies_to": {
-    "box": [
-     853,
-     1692,
-     875,
-     1724
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "exit-over-floor-south-left-mirrored",
-   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
-   "applies_to": {
-    "box": [
-     1173,
-     1692,
-     1195,
-     1724
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "door-width",
    "text": "The 15 large doors are 11.2 px wide in corridors of about 15 px. The posts would be 2 px deep, less than the wall line's own width, so the corridor walls run straight past them (W-07). The ten small ones (_4xf to _4xo) are 1 yalm hatches 1.8 yalms up in the round rooms and halls, not doorways.",
    "for": [
@@ -482,6 +339,206 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-northwest",
+   "text": "The stairway ends open at x 528, where the game map ends it at about x 535, with no fading piece past the exit: one would run into the corridor to the next map beside it. The blunt ends of its two walls are meant.",
+   "applies_to": {
+    "box": [
+     516,
+     405,
+     531,
+     427
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-northwest-mirrored",
+   "text": "The stairway ends open at x 528, where the game map ends it at about x 535, with no fading piece past the exit: one would run into the corridor to the next map beside it. The blunt ends of its two walls are meant.",
+   "applies_to": {
+    "box": [
+     1517,
+     405,
+     1532,
+     427
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-north-left",
+   "text": "The stairway ends at the corridor's north wall, as on the game map. In the data it goes on over the corridor for about 16 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open.",
+   "applies_to": {
+    "box": [
+     789,
+     440,
+     811,
+     474
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-north-left-mirrored",
+   "text": "The stairway ends at the corridor's north wall, as on the game map. In the data it goes on over the corridor for about 16 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open.",
+   "applies_to": {
+    "box": [
+     1237,
+     440,
+     1259,
+     474
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-west",
+   "text": "The stairway ends open just before the corridor, as on the game map. In the data it goes on for about 10 px more, up to the door, 24 yalms above the hall. The blunt ends of its two walls are meant. Nobody steps from here to the hall floor.",
+   "applies_to": {
+    "box": [
+     388,
+     1045,
+     410,
+     1067
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-west-mirrored",
+   "text": "The stairway ends open just before the corridor, as on the game map. In the data it goes on for about 10 px more, up to the door, 24 yalms above the hall. The blunt ends of its two walls are meant. Nobody steps from here to the hall floor.",
+   "applies_to": {
+    "box": [
+     1638,
+     1045,
+     1660,
+     1067
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-southwest",
+   "text": "The stairway ends at the corridor's wall, as on the game map. In the data it goes on over the corridor for about 20 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open.",
+   "applies_to": {
+    "box": [
+     452,
+     1493,
+     474,
+     1515
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-southwest-mirrored",
+   "text": "The stairway ends at the corridor's wall, as on the game map. In the data it goes on over the corridor for about 20 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open.",
+   "applies_to": {
+    "box": [
+     1574,
+     1493,
+     1596,
+     1515
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-south-left",
+   "text": "The stairway is drawn to its real end at the door, 24 yalms above the hall, and ends open there with no fading piece, which would lie over the hall. The blunt ends of its two walls are meant. Nobody steps from here to the hall floor.",
+   "applies_to": {
+    "box": [
+     853,
+     1692,
+     875,
+     1724
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-end-south-left-mirrored",
+   "text": "The stairway is drawn to its real end at the door, 24 yalms above the hall, and ends open there with no fading piece, which would lie over the hall. The blunt ends of its two walls are meant. Nobody steps from here to the hall floor.",
+   "applies_to": {
+    "box": [
+     1173,
+     1692,
+     1195,
+     1724
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -498,6 +555,21 @@
    },
    "outputs": {
     "drawing.svg": "9c3f54808c0e588e02ec0b4d90ceaf78e5da3e3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   },
+   "outputs": {
+    "drawing.svg": "cdba308605017d95a1f3ad0a52749bce3c8ca80d"
    }
   }
  ]

@@ -125,6 +125,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The passages to 177/2 and 177/5 now go on north by themselves to y 414, with both walls, and fade out. The piece past the exit stairs (floor-10, floor-22) is gone rather than shortened: I tried it ending short of the corridor, and it was too short to fade and left hard edges. The stairs are plain floor to x 528 (1520 mirrored), past the zone line, and end open there, 8 px short of the corridor.",
+     "changed": [
+      "floor-11",
+      "floor-23",
+      "floor-8",
+      "floor-20",
+      "wall-12",
+      "wall-13",
+      "wall-22",
+      "wall-23",
+      "floor-10",
+      "floor-22"
+     ]
     }
    ]
   },
@@ -207,6 +226,43 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The stairs now end where the game map ends them, at all six places. D-12 and L-12: at the corridor's wall (x 472 and 1576); the corridor runs through to the hall with both walls solid, and its hidden pieces are gone. F-4 and J-4: at the corridor's north wall (y 472), so nothing crosses the corridor; its south wall is solid all the way. C-8 and M-8: at x 408 and 1640, so the corridor's mouth is open at its full width. The handoff entries that called the old ends meant are replaced. The corridor walls are now single lines with new ids.",
+     "changed": [
+      "wall-54",
+      "wall-55",
+      "floor-40",
+      "wall-101",
+      "wall-102",
+      "wall-67",
+      "wall-68",
+      "floor-46",
+      "wall-103",
+      "wall-104",
+      "wall-39",
+      "wall-40",
+      "floor-31",
+      "wall-43",
+      "wall-44",
+      "floor-32",
+      "wall-31",
+      "wall-36",
+      "wall-45",
+      "wall-48",
+      "wall-99",
+      "wall-100",
+      "wall-8",
+      "wall-9",
+      "floor-9",
+      "wall-25",
+      "wall-26",
+      "floor-21"
+     ]
     }
    ]
   }
