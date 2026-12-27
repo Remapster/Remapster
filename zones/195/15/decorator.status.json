@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "785cce5c2a866a52ae4eddf71f045af4c49e00b9",
+    "edges.geojson": "cadecc43f0b29df0e3cc344ae5ac9b72e70e6a0a",
+    "features.geojson": "f20761cc1bdb5879e41f98ea7b9231499e99f3df",
+    "frame.json": "1e323593d91e0a8499560df699b2cb2de7fc71ff",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "027a714817d639b12009faa5ed6f3d434ff558bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bone-beds-left-out",
+   "text": "The shallow stone-rimmed beds of bones, nine in each large hall and one in the centre chamber, are left out on purpose: the game map draws none, they are floor, and 37 small squares would crowd the halls. The slabs and coffins are left out for the same reason.",
+   "applies_to": {
+    "box": [
+     688,
+     752,
+     1168,
+     1232
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-one-way",
+   "text": "The red arrow over the 52 yalm ledge is drawn at under half its usual size (50 px long). At its own size its head would lie past the east wall of the hall, which is only 32 px from the ledge (E-09 against L-06).",
+   "applies_to": {
+    "box": [
+     1279,
+     1108,
+     1331,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "short-flights",
+   "text": "The flights of 5 to 7 px at the large halls, near the broken walls and round the centre chamber have two lines each, as lines stand 4 to 6 px apart. The texture shows steps on all of them.",
+   "applies_to": {
+    "box": [
+     688,
+     752,
+     1168,
+     1232
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "785cce5c2a866a52ae4eddf71f045af4c49e00b9",
+    "edges.geojson": "cadecc43f0b29df0e3cc344ae5ac9b72e70e6a0a",
+    "features.geojson": "f20761cc1bdb5879e41f98ea7b9231499e99f3df",
+    "frame.json": "1e323593d91e0a8499560df699b2cb2de7fc71ff",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "027a714817d639b12009faa5ed6f3d434ff558bc"
+   },
+   "outputs": {
+    "decor.svg": "72d6fbac4bec160458e7c3156807b3062934af8e",
+    "labels.json": "ce41e340ad58de53b0008ea4b050dbfce23e9767"
+   }
+  }
+ ]
+}
