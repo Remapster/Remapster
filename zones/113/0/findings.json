@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "113/0",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,42 @@
     "G-12": "sea even, no edge in it"
    },
    "summary": "The map has the shape of the game map, and adds the north-west field, the tunnels and the ledges it leaves out; coast, cliffs, landmarks and names are right. One drop that shuts the way west of the northern hill has no one-way arrow. The rest is small: two rocks, the fit of the other red arrow, and two points for compose."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:35Z",
+   "reviewed": {
+    "decor.svg": "470d5c13feaa3234edb5c9964104b8c09a6b7018",
+    "drawing.svg": "77e163c385069fe8c59996a2113445cb6e8e5a92",
+    "labels.json": "0b1df792e4268927ae1d65d7df213793bc46b580",
+    "map.svg": "7481d49cb8ec275dd24706f8980f1ac0afa9f846"
+   },
+   "coverage": {
+    "I-5": "unchanged: tunnel and arrow to Gustav Tunnel right",
+    "J-5": "unchanged: bend of the tunnel dashed",
+    "I-6": "smaller arrow stands clear between the cliffs; ledge-4 is still pale under its border",
+    "F-6": "unchanged: west tunnel dashed both sides",
+    "G-6": "unchanged: neck of the north-west field right",
+    "F-7": "unchanged: west tunnel, mouths open",
+    "G-7": "cliffs unchanged; the new arrow keeps clear of the west cliff",
+    "H-6": "unchanged: ledge-1 leaves the way round open",
+    "H-7": "new arrow crosses ledge-2 clear of hill, cliff and rocks, head on the low sand",
+    "I-7": "unchanged: ledge-3 and cliffs right",
+    "F-8": "unchanged: west bay and Outpost leader right",
+    "G-8": "unchanged: ledge and guard house right",
+    "H-8": "hills unchanged; rock wall-18 is some 3 px off its place",
+    "G-9": "wall-20 is now a small round rock at its place, clear of the cliff",
+    "H-9": "unchanged: beach, shore and coast join",
+    "I-8": "wall-19 is now a small rounded rock at its place, open beside the cliff",
+    "J-8": "unchanged: east field and north tunnel right",
+    "I-9": "unchanged: shore and tunnel mouth right",
+    "J-9": "beach tunnel still ends without an arrow",
+    "F-10": "unchanged: name and arrow of Kuftal Tunnel clear",
+    "G-10": "unchanged: tunnel to Kuftal Tunnel right",
+    "H-10": "unchanged: coast clean"
+   },
+   "summary": "The drop west of the northern hill now has its one-way arrow, the northern arrow stands clear of the cliffs, and two small rocks are at their place. What is left for a role is one blemish: three more small rocks stand about 3 px off. Two points for compose stay open."
   }
  ],
  "findings": [
@@ -80,7 +116,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at ledge-2",
@@ -102,6 +138,13 @@
      "changed": [
       "one-way.west-ledge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A red arrow crosses ledge-2 to the south. Tail and head are clear of the hill, the west cliff and the rocks wall-10 and wall-12."
     }
    ]
   },
@@ -120,7 +163,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Head of the north arrow touches the cliff",
@@ -142,6 +185,13 @@
      "changed": [
       "one-way.north-ledge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The smaller arrow's head stands between the two cliffs and touches neither, with floor between its tip and the rock wall-15."
     }
    ]
   },
@@ -173,6 +223,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so. With the smaller arrow the cliffs are paled less, but ledge-4 is washed out nearly from side to side. The new arrow one-way.west-ledge does the same to ledge-2 where it crosses."
     }
    ]
   },
@@ -203,6 +260,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the beach tunnel fades out with no arrow. The decorator's handoff valley-one-arrow says again that a label holds one arrow only."
     }
    ]
   },
@@ -222,7 +286,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two small rocks are square on two sides and off their place",
@@ -246,6 +310,45 @@
       "wall-20",
       "floor-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-19 and wall-20 are small rounded outlines that lie on their rocks in the texture, with a gap to the cliff."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "H-8/d3",
+   "box": [
+    1054,
+    1042,
+    1067,
+    1054
+   ],
+   "ids": [
+    "wall-18",
+    "wall-3",
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Three more small rocks stand about 3 px off their place",
+   "text": "The cartographer's reply to F005 names them. In the texture the rock of wall-18 lies at about (1059, 1043) to (1066, 1053), but its outline is at (1055, 1043) to (1064, 1052). The rock of wall-3 lies at about (899, 659) to (906, 669), its outline at (897, 659) to (904, 667). The rock of wall-17 lies at about (1155, 883) to (1162, 893), its outline at (1152, 883) to (1160, 891), with a flat foot. Move each onto its rock as a small rounded outline, as was done for wall-19 and wall-20, with the hole in the floor; keep a gap to the cliff. wall-21 is near enough and can stay. Also in: G-5, I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
