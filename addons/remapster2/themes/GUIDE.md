@@ -93,7 +93,7 @@ With `//rmap theme game` the windows, the frame of the minimap and the compass l
 
 Its files are in the folder `game` beside this guide. The pack `game` is window type 1 and has what all of them have together. The packs `game-2` to `game-8` have the colours of the others. You cannot choose those: the addon takes the right one.
 
-Your own theme can use the game's windows too. All that it needs is `window = 6` below `[game]` in its `theme.toml`, with a number from 1 to 8. It stays with that window type, whatever the player has in the game. If the game's file cannot be read, your own `menu.svg` has its place, so make it fit. Where the full map shows more than the map has, such a window goes on beside the map, and not the paper.
+Your own theme can use the game's windows too. All that it needs is `window = 6` below `[game]` in its `theme.toml`, with a number from 1 to 8. It stays with that window type, whatever the player has in the game. If the game's file cannot be read, your own `menu.svg` has its place, so make it fit. Where the full map shows more than the map has, such a window goes on beside the map, and not the paper. The note at a marker is a small window of the game too.
 
 The maps are yours, as in any other theme. With `paper-map = true` below `[game]`, what lies on them looks as in `paper`: the dots, the arrow, the ways out, the pins and the letters of the ruler. That is good for a theme without a `map.toml`, whose colours are made for dark windows.
 
