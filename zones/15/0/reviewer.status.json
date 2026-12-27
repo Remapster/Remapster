@@ -7,6 +7,83 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "extra rounds per role or step and review loop set to 6"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ],
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "1593365a469cacce7ba3803f84d040ecb356d7ee",
+      "drawing.svg": "d5cd3b49492c399c135f1aa4fd891d3c18a64a06",
+      "labels.json": "8cdcb801c79632ebe61cbbcf96f3621582243a64",
+      "map.svg": "6d8346f81853d5da77af5d29d7c4f69073308886"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "D-7/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "three martello markers stand on the rock, outside the floor"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e87ca0e46115caaf0558c264fc2b5d7ee1817788",
+      "frame.json": "fbaaa700be749a0857000a8385b87cea6c69e43a",
+      "walkable.geojson": "97eeeed9dc5d1edcfd04e6a837c5117eeaa54789"
+     },
+     "cartographer": {
+      "edges.geojson": "024cc22d48a2500978643558e4e59eceeff77f63",
+      "features.geojson": "e87ca0e46115caaf0558c264fc2b5d7ee1817788",
+      "frame.json": "fbaaa700be749a0857000a8385b87cea6c69e43a",
+      "trim.json": "99d5f1aa6a9e9ccaef48fa456e12d05ae0d54734",
+      "walkable.geojson": "97eeeed9dc5d1edcfd04e6a837c5117eeaa54789"
+     },
+     "decorator": {
+      "drawing.svg": "d5cd3b49492c399c135f1aa4fd891d3c18a64a06",
+      "edges.geojson": "024cc22d48a2500978643558e4e59eceeff77f63",
+      "features.geojson": "e87ca0e46115caaf0558c264fc2b5d7ee1817788",
+      "frame.json": "fbaaa700be749a0857000a8385b87cea6c69e43a",
+      "trim.json": "99d5f1aa6a9e9ccaef48fa456e12d05ae0d54734",
+      "walkable.geojson": "97eeeed9dc5d1edcfd04e6a837c5117eeaa54789"
+     }
+    }
+   }
   }
  ]
 }
