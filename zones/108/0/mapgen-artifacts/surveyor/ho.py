@@ -1,0 +1,15 @@
+import json
+B=["cartographer","reviewer"]
+def h(i,f,t,b): return {"id":i,"for":f,"text":t,"applies_to":{"box":b}}
+json.dump([
+h("field-is-the-map",B,"Draw the map from the field trim: it holds all the open ground. The covered trim is only for the ground that lies under something: under the rim of the Crag of Dem, under the crystal ridge, and in three cave mouths. Its wall lines anywhere else are strays. White squares with jagged edges round the three caves are rock that was taken away, not holes.",[110,64,400,442]),
+h("crag-of-dem",B,"The Crag of Dem is a landmark the game map draws: its outline is in the field trim. The covered trim takes its dome, rim and corner towers away, since people walk on the ground under the rim (about 3 map units deep). What touches the ground there: the square middle, four corner feet, small pillars, and the long ridge to the east with six standing stones. The three small stair towers (north, west, south) stand in both trims. The data has no reached floor inside the crag.",[280,200,332,240]),
+h("crystal-ridge",B,"The pale ridge is a crystal line that runs half buried across the ground; the game map does not draw it. It stands in the field trim. The data has reached floor under its raised parts, which the covered trim shows; where it touches the ground it blocks the way.",[361,163,378,188]),
+h("cave-gusgen",B,"The way to Gusgen Mines is a short tunnel in the cliff, timbered. Its floor shows only in the covered trim. Exit z306 lies in it.",[392,219,400,224]),
+h("cave-west",B,"A short tunnel in the cliff at the west end, about 6 map units long. It ends blind: the brief lists no exit there. Its floor shows only in the covered trim.",[112,240,120,245]),
+h("cave-central-hill",B,"A short tunnel into the central hill in G-7, about 6 map units long. It ends blind: the brief lists no exit there. Its floor shows only in the covered trim.",[232,208,237,216]),
+h("gorge-banks-south",B,"Open question. In the southern gorges the data counts the tops of the banks, 5 to 10 yalms over the bottom, as reached floor. The game map draws only the narrow bottom, and the tops end in straight edges where the terrain stops. I could not prove whether people can climb them, so they are still counted. My advice: follow the inner lines, along the gorge bottom, as the walls, and treat the straight outer lines as edges of the terrain.",[200,326,285,392]),
+h("gorge-banks-east",B,"The same open question as gorge-banks-south, for the gorge on the east side: the inner lines are the gorge, the straight outer lines are edges of the terrain.",[304,290,342,330]),
+h("trees-removed",["decorator","reviewer"],"Both trims take away all trees, since their crowns hide ground. The game map draws a few tree groups; place them from the game map. view --trim none shows where the data has trees.",[110,64,400,442]),
+h("ground-behind-cliffs",B,"Strips of low green ground behind the cliffs, between hills or at the straight ends of the terrain, are unreached in the data and not on the game map. Lines round them are strays.",[172,134,310,400]),
+],open("out/handoff.json","w"),indent=1)
