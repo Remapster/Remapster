@@ -20,18 +20,36 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "54771d98428b8b2a836368221b4180311efb293e",
+    "edges.geojson": "8de84b65b16c3060e8c622d3fe01e13768f442aa",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4f6507ebec2131e8f18a8619c11c4aa6ecbeb1fc",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "fb10a0b4154b98761666564c9786b66efbfdb398"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "exit-anchors-moved",
-   "text": "The anchors of the exit labels z058 and z05a are not at the zone lines but at the ends of the drawn ways past them, (1103, 884) and (918, 1168), so that their arrows start where the way ends (E-05). Ids and links are unchanged. The label of z058 serves z05c too; its arrow is at z058 only.",
+   "text": "The anchors of the exit labels z058 and z05a are not at the zone lines but at the ends of the drawn ways past them, (1103, 884) and (880, 1078), so that their arrows start where the way ends (E-05). Ids and links are unchanged. The label of z058 serves z05c too; its arrow is at z058 only (F003).",
    "applies_to": {
     "box": [
-     854,
+     864,
      876,
      1200,
-     1180
+     1110
     ]
    },
    "for": [
@@ -61,12 +79,12 @@
   },
   {
    "id": "ridge-leader",
-   "text": "The leader of Thousandfall Ridge crosses three lines, not one: the edge of the ridge and both sides of the covered way west of it. That way runs from field to field round this side of the ridge, so a leader from the place where the game map prints the name has to cross it.",
+   "text": "The leader of Thousandfall Ridge crosses three lines, not one: the edge of the ridge and both sides of the covered way west of it. That way runs from field to field round this side of the ridge, so a leader from the place where the game map prints the name has to cross it. Inside the ridge it also crosses the pale dashed sides of the tunnels there on its way to the middle (F008).",
    "applies_to": {
     "box": [
      530,
      1140,
-     800,
+     840,
      1240
     ]
    },
@@ -79,7 +97,7 @@
   },
   {
    "id": "ranges-moved",
-   "text": "The mountains between the fields stand where the exit labels leave room, not exactly as on the game map. The northeast range is north of the tunnels, the ranges in the middle are up to about 100 px off, and the range north of the south tunnel (game map, about (995-1130, 1250-1345)) is left out for the label of z05a; three hills stand to the east of it.",
+   "text": "Between the fields the exit names and tunnels leave less room than on the game map. The northeast range is north of the tunnels. The small range east of Thousandfall Ridge stands about 65 px south of its place. The big range at about (1040-1280, 1052-1197) is left out: the names of z05a, z052 and z054 and the tunnels fill its place.",
    "applies_to": {
     "box": [
      890,
@@ -141,6 +159,23 @@
    "outputs": {
     "decor.svg": "8f4998f4baf738b24ffdc04838e8015c182a6d22",
     "labels.json": "7f8c81a2e09247537e8604daf4997f7a1d7e860a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "54771d98428b8b2a836368221b4180311efb293e",
+    "edges.geojson": "8de84b65b16c3060e8c622d3fe01e13768f442aa",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4f6507ebec2131e8f18a8619c11c4aa6ecbeb1fc",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "fb10a0b4154b98761666564c9786b66efbfdb398"
+   },
+   "outputs": {
+    "decor.svg": "8fcaeb1607db069f106a8ef03057e8b14a21a1b0",
+    "labels.json": "3d2f532a500bfa96e0fb024266bc4a1661d9ce7d"
    }
   }
  ]

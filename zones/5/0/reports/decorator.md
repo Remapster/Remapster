@@ -1,19 +1,15 @@
-# Decorator, map 5/0 Uleguerand Range, round r0
+# Decorator, map 5/0 Uleguerand Range, round r1
 
-No findings and no feedback this round.
+## Findings
+- F005, fixed: the arrow of exit z05a starts at the open end of its own way, and its name stands by the tip.
+- F009, fixed: two mountains stand north of the south tunnel, as on the game map, and the three hills are gone.
+- F008, fixed: the dot of Thousandfall Ridge is in the middle of the ridge, at (832, 1151). The point the finding gives lies about 7 px from the ridge's edge.
 
-## Drawn
-- Water: none. The brief lists none and the game map shows none.
-- Mountains: stencils for the ranges of the game map, except the one north of the south tunnel. Two groups of small hills, in the gap east of Thousandfall Ridge and north of the southeast field.
-- One-way arrows: two, at the west and south foot of Thousandfall Ridge.
-- No trees: the game map draws none. No stairs: I saw no treads in the parts of the texture I looked at.
-
-## Names
-- Five exit labels "Bearclaw Pinnacle" and one "Xarcabard". They overlapped at first; each now stands by its own arrow.
-- "Thousandfall Ridge" with a leader, where the game map prints it, on one line because a grid line runs through its two lines there.
+The cartographer's changes touch nothing of mine that had to move.
 
 ## Unsure
-- The label of z056 is in a gap only a few px wider than its letters. `svgq labels` still reports it (1 of 7).
-- The leader of Thousandfall Ridge crosses three lines; `svgq leaders` reports it. See `ridge-leader` in the handoff.
-- The ranges in the middle moved to make room for the exit labels, and one is left out. An editor may prefer fewer exit labels and the ranges in their places.
-- Whether people can drop over the other ledges. If so, they need red arrows too.
+- The big range the game map shows in the middle, at about (1040-1280, 1052-1197), is not drawn: three exit names and the tunnels fill its place. The small range west of it stands about 65 px too far south. Fewer exit names would give both their places back; that is for the editors.
+- The names of z05a and z052 stand side by side, about 15 px apart.
+- The label of z056 is in a gap only a few px wider than its letters; `svgq labels` still reports it (1 of 7).
+- The leader of Thousandfall Ridge crosses more lines than the rule allows; `svgq leaders` reports it. A tunnel lies between the name and the ridge.
+- Whether people can drop over the ledges inside the fields. If so, they need red arrows too.
