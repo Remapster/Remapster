@@ -1,12 +1,18 @@
-# Report, map 55/3, Ilrusi Atoll, round r0
+# Report, map 55/3, Ilrusi Atoll, rounds r0 and r1
 
-First drawing. There were no remarks and no findings.
+There are no remarks. Round r0 was the first drawing.
+
+## Round r1
+
+- F001, fixed: the front of the raised stern deck is closed on both wrecks, up to the one flight of stairs on each. In r0 I took the open part for a second flight; the heights show a drop from 9.7 to 7 yalm there.
+- My handoff on the wrecks' stairs spoke of two flights beside the front. It now names the one, which is on opposite sides of the two ships.
+- The brief changed only by my own handoffs, so nothing else moved.
 
 ## What I drew
 
 - Sixteen islets with natural shores, at the edge of the dry ground (0.2 yalm). The shores fit the game map within a few px.
 - Fifteen plank ways between them, and the gangplank to each wreck, as laid floor with straight sides.
-- The two wrecks as laid floor. They are one model, so the south one is the north drawing turned.
+- The two wrecks as laid floor. Their hulls have one shape, so the south outline is the north one turned.
 - The three big rocks as closed loops, and the two rocks at the shore, E-8 and K-9.
 - The way through the arch at G-9, as a covered way.
 - Two passages: north to 55/2 from the north-west islet, and up to 55/4 from the mound at K-8.
