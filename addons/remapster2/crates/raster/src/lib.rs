@@ -1,5 +1,6 @@
 //! The tile thread's work: reads the map pack and draws tiles, icons and text.
 #![forbid(unsafe_code)]
+use art::Lacks;
 use files::Files;
 use look::Look;
 use map_look::Maps;
@@ -225,8 +226,17 @@ impl Worker {
     }
 
     /// Draws with the theme of the widget that it is for, and tells once about each picture that is not there.
-    fn drawn(&mut self, art: &ArtRequest, draw: fn(&ArtRequest, &Look) -> (Done, Vec<String>)) -> Done {
-        let (done, missing) = draw(art, self.files.look_of(art.widget));
+    fn drawn(&mut self, art: &ArtRequest, draw: fn(&ArtRequest, &Look) -> (Done, Lacks)) -> Done {
+        let (done, Lacks { missing, left_out }) = draw(art, self.files.look_of(art.widget));
+        // Two maps that have one sheet get one each, so nothing is said yet.
+        if left_out > 0 && !art.joined && self.missing.insert(format!("room of {}", art.widget.name())) {
+            let of = art.widget.called();
+            self.out.push_back(Done::Say(format!(
+                "The pictures and texts of the {of} are too large together for this screen, so some of them are missing. A theme with \
+                 smaller ones has them all."
+            )));
+            self.out.push_back(Done::Log(format!("{left_out} pictures of the {of} had no room")));
+        }
         for name in missing {
             if self.missing.insert(name.clone()) {
                 let of = art.widget.called();

@@ -21,7 +21,7 @@ const OURS_OF: [&str; Widget::ALL.len()] = [
 
 /// What not every widget has: the section, its keys, or none for all of it, and who has them. Everything else is for all.
 #[rustfmt::skip]
-const ONLY: [(&str, &[&str], &[Widget]); 22] = [
+const ONLY: [(&str, &[&str], &[Widget]); 23] = [
     ("place", &["corner", "offset"], &[Widget::Minimap, Widget::Compass]),
     ("place", &["size", "shape"], &[Widget::Minimap]),
     ("place", &["width", "height"], &[Widget::Compass]),
@@ -38,6 +38,7 @@ const ONLY: [(&str, &[&str], &[Widget]); 22] = [
         "steps", "here", "line", "panel", "shade", "hover", "quiet"], &[Widget::Fullmap]),
     ("ruler", &[], &[Widget::Fullmap]),
     ("names", &[], &[Widget::Fullmap]),
+    ("markers", &[], &Widget::MAPS),
     ("cone", &[], &Widget::MAPS),
     ("entries", &[], &[Widget::Fullmap]),
     ("menu", &["row", "icons", "pad", "beside", "away", "gap", "corners", "row-corners"], &Widget::MAPS),
@@ -73,6 +74,7 @@ pub struct Theme {
     pub bar: Bar,
     pub menu: Menu,
     pub names: Names,
+    pub markers: Markers,
     pub cone: Cone,
     pub place: Arrangement,
     /// In the order of `Part`. `None`: this theme does not have it.
@@ -358,6 +360,23 @@ numbers! {
     }
 }
 
+/// The pictures of what is on a map: home points, shops, ways out.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Markers {
+    pub size: MarkerSizes,
+    /// The picture under each of them, but for the ways out that have no picture of their own. Empty: none.
+    pub plate: String,
+}
+
+numbers! {
+    MarkerSizes {
+        /// Of all of them, by the size that they have without it.
+        scale "scale" 0.5 2.0,
+        /// How large the plate is, by the longer side of the picture on it.
+        plate "plate-size" 1.0 2.0,
+    }
+}
+
 impl Theme {
     /// Of the colours of dots, which have to be seen.
     pub const LEAST_ALPHA: u8 = 0x80;
@@ -444,6 +463,10 @@ impl Theme {
                 s.wrong_as_whole("\"smallest\" has to be smaller than \"largest\"");
                 sizes.largest = sizes.smallest;
             }
+        });
+        r.section("markers", |s| {
+            self.markers.size.read(s);
+            s.text("plate", 40, &mut self.markers.plate);
         });
         r.section("cone", |s| self.cone.read(s));
         r.section("place", |s| self.place.read(s));
@@ -563,7 +586,7 @@ mod tests {
 
     #[test]
     fn the_theme_we_ship_has_every_value_and_every_colour_of_its_pictures() {
-        let sections = "[colours]\n[text]\n[sizes]\n[border]\n[window]\n[ruler]\n[bar]\n[menu]\n[names]\n[cone]\n[place]\n[buttons]\n[entries]\n";
+        let sections = "[colours]\n[text]\n[sizes]\n[border]\n[window]\n[ruler]\n[bar]\n[menu]\n[names]\n[markers]\n[cone]\n[place]\n[buttons]\n[entries]\n";
         let (none, all) = Theme::default().read(sections, None);
         assert!(none.is_empty() && all.len() > 140, "{none:?}, {}", all.len());
         for widget in Widget::ALL {

@@ -199,9 +199,13 @@ impl Run {
     }
 
     fn drawn(&mut self, widget: Widget, art: Art) -> Pixels {
+        self.drawn_in(widget, art, Tone::Normal)
+    }
+
+    fn drawn_in(&mut self, widget: Widget, art: Art, tone: Tone) -> Pixels {
         let version = self.wanted.art[widget].version + 1;
         let request =
-            ArtRequest { version, widget, css: self.theme(widget).css(), items: vec![art], ..Default::default() };
+            ArtRequest { version, widget, tone, css: self.theme(widget).css(), items: vec![art], ..Default::default() };
         let other = self.wanted.art.clone();
         self.wanted.art = PerWidget::new(|w| if w == widget { Arc::new(request.clone()) } else { other[w].clone() });
         loop {
@@ -433,6 +437,54 @@ fn a_picture_lies_over_the_maps_or_nothing_or_the_old_paper() {
     let (_, said) = run.go();
     assert!(said[0].contains("a-1.0.zip is there now. Nothing is wrong with it, and you can share it."), "{said:?}");
     assert!(said.iter().any(|line| line.contains("stars.jpg") && line.contains("paper = \"#")), "{said:?}");
+}
+
+/// Those for a kind of zone go over all others, and a marker can have a plate and another size.
+#[test]
+fn markers_have_a_plate_a_size_and_other_pictures_in_some_zones() {
+    let here = Here::new("markers");
+    let markers = "[markers]\nscale = 1.5\nplate = \"Coin\"\nplate-size = 1.5\n";
+    here.package(
+        "a",
+        &[
+            ("below/theme.toml", markers),
+            ("below/minimap/theme.toml", ""),
+            ("below/icons/homepoint-1.svg", &square("#640000")),
+            ("below/icons/coin.svg", &square("#320000")),
+            ("below/icons-dynamis/homepoint-1.svg", &square("#960000")),
+            ("above/theme.toml", "base = \"below\"\n"),
+            ("above/icons/homepoint-1.svg", &square("#c80000")),
+        ],
+    );
+    let mut run = here.wearing("a/above", "paper/paper");
+    run.says(&[]);
+    let theme = run.theme(MINI).markers.clone();
+    assert_eq!((theme.size.scale, theme.size.plate, theme.plate.as_str()), (1.5, 1.5, "Coin"));
+    let tones = |run: &Run, w| Tone::ALL.map(|(_, tone)| run.now().worn[w].drawn_in(tone));
+    let mut some = [Tone::Normal; Tone::ALL.len()];
+    assert_eq!(tones(&run, FULL), some);
+    some[Tone::Dynamis as usize] = Tone::Dynamis;
+    assert_eq!(tones(&run, MINI), some);
+    // The plate is half as large again, so 20 pixels have 5 on each side.
+    let mark = |plate| Art::Marker { name: "homepoint-1".into(), size: 20, whole: true, scale: 1.5, plate };
+    let plate = Some(("Coin".to_string(), 1.5));
+    let at = |sheet: &Pixels, x: u32| sheet.data[((15 * sheet.w + x) * 4 + 2) as usize];
+    let mut drawn = |plate, tone| {
+        let sheet = run.drawn_in(MINI, mark(plate), tone);
+        [2, 7, 28].map(|x| at(&sheet, x))
+    };
+    assert_eq!(drawn(plate.clone(), Tone::Normal), [0x32, 0xc8, 0x32]);
+    assert_eq!(drawn(plate, Tone::Dynamis), [0x32, 0x96, 0x32]);
+    assert_eq!(drawn(None, Tone::Escha), [0xc8, 0xc8, 0]);
+    run.wanted.zip = (1, Name::new("a"));
+    let (_, said) = run.go();
+    assert!(said[0].ends_with("Nothing is wrong with it, and you can share it."), "{said:?}");
+
+    // A folder that no zones have is named once, however much is in it.
+    for name in ["homepoint-1", "homepoint-2", "homepoint-3"] {
+        here.write(&format!("a/above/icons-dynamics/{name}.svg"), square("#ffffff"));
+    }
+    run.says(&["The map knows no zones for this folder. Its name can be one of these: icons, icons-shadowreign"]);
 }
 
 #[test]

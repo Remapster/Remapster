@@ -241,7 +241,7 @@ On the full map the cone is fainter now, ends after 60 yalms and has no lines al
 
 The home points, shops and all other markers are PNG files, such as `homepoint-1.png` and `itemshop.png`. `markers.toml` in the folder `data` of the addon says which marker has which picture. There are two ways to replace one:
 
-- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours, and never larger than it is. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
+- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
 
   | you want at 1080 lines | draw | at 4K it has |
   |---|---|---|
@@ -251,6 +251,20 @@ The home points, shops and all other markers are PNG files, such as `homepoint-1
 - **An SVG with the same name**, such as `homepoint-1.svg`. It is drawn as large as `markers` below `[sizes]` in the minimap's `theme.toml` and `icons` below `[names]` in the full map's say.
 
 The same point of your picture stands on the place as of the one before: the foot of the crystal for a home point, the middle for a shop. All other pictures have to be SVG files.
+
+A `theme.toml` can change all markers together. Write `[markers]` on a line of its own, and below it what you want of these:
+
+- `scale = 1.4` makes all of them larger, the ways out too. It goes from 0.5 to 2. With another number than 1 a PNG is no longer drawn pixel for pixel and looks a little softer.
+- `plate = "coin"` puts your picture `coin.svg` from the folder `icons` under each of them, which helps on a dark or a busy map. The plain arrows of the ways out get none.
+- `plate-size = 1.3` is how large that is, by the longer side of the marker on it. It goes from 1 to 2.
+
+Large markers cover the names beside them, so look at a town on the full map before you share it.
+
+### Other pictures in some zones
+
+Pictures in a folder `icons-dynamis` go over those in `icons` while the map shows Dynamis. The other names are `icons-shadowreign`, `icons-abyssea`, `icons-escha` and `icons-woe`, for the same zones as `map-shadowreign.toml` and the others in section 2. Put only those into it that are to be different. It works for every picture of the two maps, in the folder of the pack or in `minimap` and `fullmap`, and not for the compass.
+
+A picture there goes before every other one with its name, also before one in `minimap/icons`.
 
 ### A border around the minimap
 

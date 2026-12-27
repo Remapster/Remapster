@@ -52,8 +52,11 @@ pub fn kind(key: &str) -> Option<Kind> {
     match parts[..] {
         ["theme.toml"] => Some(Kind::Theme),
         [name] if has_maps && (name == "map.toml" || name.starts_with("map-") && ending == "toml") => Some(Kind::Map),
-        ["icons", _] if ending == "svg" => Some(Kind::Svg),
-        ["icons", _] if ending == "png" => Some(Kind::Png),
+        [folder, _] if folder == "icons" || has_maps && folder.starts_with("icons-") => match ending {
+            "svg" => Some(Kind::Svg),
+            "png" => Some(Kind::Png),
+            _ => None,
+        },
         ["pictures", _] if has_maps && ["jpg", "jpeg"].contains(&ending) => Some(Kind::Picture),
         ["fonts", _] if ["ttf", "otf", "ttc"].contains(&ending) => Some(Kind::Font),
         _ => None,

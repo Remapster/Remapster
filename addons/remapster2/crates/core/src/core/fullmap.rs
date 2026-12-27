@@ -110,7 +110,7 @@ impl Core {
         let with_pins = layers.has(Layer::Pins);
         let pins_of = self.pins_of[Widget::Fullmap];
         let wanted = shown.as_ref().map(|(id, _)| (*id, true)).filter(|_| with_pins);
-        self.pins.want(wanted, (pins_of, self.sheets.worn[pins_of].pictures), theme, window.scale);
+        self.pins.want(wanted, self.pictures_of(pins_of), theme, window.scale);
         self.names.labels.show(layers);
         self.map_drawn = false;
         let Some(sheet) = &self.sheets.ready[Widget::Fullmap] else { return };

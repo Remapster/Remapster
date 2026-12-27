@@ -132,7 +132,16 @@ impl Themes {
     pub fn new(folder: PathBuf, settings: PathBuf) -> Self {
         let ours = PerWidget::new(|widget| {
             let Composed { theme, looks, look, .. } = compose(widget, None);
-            (Worn { of: Choice::default(), theme: Arc::new(theme), looks: Arc::new(looks), pictures: 1 }, Rc::new(look))
+            (
+                Worn {
+                    of: Choice::default(),
+                    theme: Arc::new(theme),
+                    looks: Arc::new(looks),
+                    pictures: 1,
+                    tones: look.tones(),
+                },
+                Rc::new(look),
+            )
         });
         let choice = Choice::default();
         let pack = work::Pack { package: choice.package, name: choice.pack, has: PerWidget::new(|_| true) };
@@ -643,7 +652,7 @@ impl Themes {
             let theme = if **before == theme { before.clone() } else { Arc::new(theme) };
             let before = &self.worn[widget].looks;
             let looks = if **before == looks { before.clone() } else { Arc::new(looks) };
-            let worn = Worn { of, theme, looks, pictures };
+            let worn = Worn { of, theme, looks, pictures, tones: look.tones() };
             self.is_new |= worn != self.worn[widget];
             (self.worn[widget], self.looks[widget]) = (worn, look);
         }
@@ -747,7 +756,7 @@ impl Themes {
             }
             contents.insert(key.clone(), content);
         }
-        let (mut borders, mut used, mut notes) = (BTreeSet::new(), BTreeSet::new(), Notes::default());
+        let (mut chosen, mut used, mut notes) = (BTreeSet::new(), BTreeSet::new(), Notes::default());
         for pack in &about.packs {
             for widget in Widget::ALL.into_iter().filter(|widget| pack.has[*widget]) {
                 let of = Of { files: &contents, pack: &pack.key, base: pack.base.as_deref() };
@@ -761,11 +770,11 @@ impl Themes {
                     );
                     notes.look(&pack.key, widget, &theme, &looks);
                 }
-                borders.insert(theme.border.picture.to_lowercase());
+                chosen.extend([&theme.border.picture, &theme.markers.plate].map(|name| name.to_lowercase()));
             }
         }
         let is_unused = |key: &&String| match kind(key) {
-            Some(Kind::Svg | Kind::Png) => !replaces(key) && !borders.contains(stem(key)),
+            Some(Kind::Svg | Kind::Png) => !replaces(key) && !chosen.contains(stem(key)),
             Some(Kind::Picture) => !key.rsplit('/').next().is_some_and(|name| used.contains(name)),
             Some(_) => false,
             None => {

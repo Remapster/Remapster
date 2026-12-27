@@ -8,6 +8,7 @@ use rm_core::{
     read::Colour,
     state::*,
     theme::rules,
+    widget::Widget,
     work::*,
 };
 
@@ -120,6 +121,32 @@ fn it_goes_on_beyond_the_full_map_at_every_zoom() {
         }
         assert!(beyond > 0 || scale > 2.0);
         g.core.act(Action::ZoomIn);
+    }
+}
+
+/// Only a theme that has some for these zones is drawn again.
+#[test]
+fn the_pictures_for_a_kind_of_zone_are_asked_for_there() {
+    let (here, dynamis) = (in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
+    for has in [false, true] {
+        let mut g = Game::themed(PAPER);
+        let mut files = read(PAPER, PAPER);
+        for w in Widget::MAPS {
+            files.worn[w].tones[Tone::Dynamis as usize] = has;
+        }
+        g.core.done(Done::Files(Box::new(files)));
+        g.settle(&here);
+        let of = |g: &Game| (g.wanted.art[Widget::Minimap].version, g.wanted.art[Widget::Minimap].tone);
+        let before = of(&g);
+        assert_eq!(before.1, Tone::Normal);
+        g.settle(&dynamis);
+        assert_eq!(of(&g), if has { (before.0 + 1, Tone::Dynamis) } else { before });
+        g.core.act(Action::ToggleFull);
+        g.settle(&dynamis);
+        assert_eq!(g.wanted.labels.tone, if has { Tone::Dynamis } else { Tone::Normal });
+        g.core.act(Action::ToggleFull);
+        g.settle(&here);
+        assert_eq!(of(&g).1, Tone::Normal);
     }
 }
 

@@ -3,6 +3,7 @@
 use crate::{
     draw::{Argb, DrawList, Pixels, Rect, Tex, Upload},
     labels::{Free, Labels},
+    map_look::Tone,
     minimap::even,
     pack::{self, UNITS},
     pin_window::PinWindow,
@@ -227,8 +228,8 @@ impl Board {
     // ---- The pictures ----
 
     /// Asks for the pictures of what shows now, if some of them are not there. `map`: whose pins show, if any do; `names`: with their
-    /// names. `of`: whose pictures, and `ArtRequest::files` of those.
-    pub fn want(&mut self, map: Option<(MapId, bool)>, of: (Widget, u32), theme: &Theme, scale: f32) {
+    /// names. `of`: whose pictures, and `ArtRequest::files` and `tone` of those.
+    pub fn want(&mut self, map: Option<(MapId, bool)>, of: (Widget, u32, Tone), theme: &Theme, scale: f32) {
         let Some((id, names)) = map else { return };
         self.old |= std::mem::replace(&mut self.of, of.0) != of.0;
         let edited = self.window.as_ref().and_then(|w| self.get(w.pin)).map(|pin| pin.look.colour).filter(|_| names);
@@ -277,8 +278,15 @@ impl Board {
         });
         let items = looks.chain(letters).collect();
         let version = self.asked.version + 1;
-        self.asked =
-            Arc::new(ArtRequest { version, widget: of.0, files: of.1, css: theme.css(), items, ..Default::default() });
+        self.asked = Arc::new(ArtRequest {
+            version,
+            widget: of.0,
+            files: of.1,
+            tone: of.2,
+            css: theme.css(),
+            items,
+            ..Default::default()
+        });
         (self.keys, self.coming) = (keys, None);
     }
 
@@ -543,7 +551,7 @@ mod tests {
         board.all[1].pin.name = "abba".into();
         let theme = Theme::ours(Widget::Fullmap);
         let ask = |board: &mut Board, map, names| {
-            board.want(Some((map, names)), (Widget::Fullmap, 1), &theme, 1.0);
+            board.want(Some((map, names)), (Widget::Fullmap, 1, Tone::Normal), &theme, 1.0);
             (board.asked.version, board.asked.items.len())
         };
         assert_eq!(ask(&mut board, MapId { zone: 2, map: 0 }, true), (0, 0));

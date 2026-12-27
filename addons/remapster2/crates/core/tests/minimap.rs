@@ -443,9 +443,11 @@ fn a_picture_that_could_not_be_drawn_is_left_out() {
     g.core.device_lost();
     g.core.frame(g.clock, g.screen, &now, &mut g.list);
     let request = g.core.wanted().unwrap();
-    let Some(Done::Art { widget, version, sheet, mut places, around }) = g.worker.step(&request) else { panic!() };
+    let Some(Done::Art { widget, version, sheet, mut places, left_out, around }) = g.worker.step(&request) else {
+        panic!()
+    };
     places[0] = OnSheet::default(); // zoom in
-    g.core.done(Done::Art { widget, version, sheet, places, around });
+    g.core.done(Done::Art { widget, version, sheet, places, left_out, around });
     g.wanted = request;
     g.settle(&now);
     assert_eq!(g.list.vertices.len(), whole - 6);

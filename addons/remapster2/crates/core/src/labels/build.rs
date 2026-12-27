@@ -30,7 +30,8 @@ impl Labels {
     /// `scale`: screen pixels per pixel of a screen 1080 high.
     pub fn new(map: MapId, data: &MapData, index: &Index, scale: f32, theme: &Theme, words: &Words) -> Self {
         let sizes = theme.names.size;
-        let [plate, icon] = [sizes.plate, sizes.icons].map(|size| (size * scale).round().max(1.0));
+        let [plate, icon] =
+            [sizes.plate, sizes.icons * theme.markers.size.scale].map(|size| (size * scale).round().max(1.0));
         let sides = [4.0 * scale.round().max(1.0), plate, icon, icon];
         let art = ICONS.iter().zip(sides).map(|(name, size)| Art::Icon { name: (*name).into(), size: size as u32 });
         let [left, top, right, bottom] =
@@ -43,6 +44,7 @@ impl Labels {
             placed: 0,
             scale,
             look: Sizes { sizes, pad: theme.names.pad, tip: theme.text.size.icons },
+            markers: theme.markers.clone(),
             tips: theme.style(theme.text.size.weight, Tint::OnInk),
             leader: theme.colour(Tint::Name).premultiplied(),
             font: Some(&theme.names.font).filter(|f| !f.is_empty()).map(|f| escaped(f)),
@@ -109,7 +111,7 @@ impl Labels {
     }
 
     fn marker(&mut self, name: &str) -> usize {
-        self.picture(sheet::marker(name, self.look.sizes.icons, self.scale))
+        self.picture(sheet::marker(name, self.look.sizes.icons, self.scale, &self.markers))
     }
 
     /// `exit`: with what the pack has of it.
@@ -180,9 +182,7 @@ impl Labels {
     /// The pictures of all texts, and of what lies under and beside them. `version` 0 is given for no labels. The names come in
     /// the order of their importance, so when there are more than the sheet can hold, the least important ones are missing.
     pub fn request(&self, version: u32, widget: Widget, css: &str) -> ArtRequest {
-        let (files, over_frame) = (0, None);
-        let (css, items, mask, frame) = (css.into(), self.art.clone(), String::new(), String::new());
-        ArtRequest { version, widget, files, css, items, mask, frame, over_frame }
+        ArtRequest { version, widget, css: css.into(), items: self.art.clone(), ..Default::default() }
     }
 }
 

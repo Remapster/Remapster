@@ -176,7 +176,10 @@ fn markers() {
         .collect();
     for (folder, whole) in [("half", false), ("whole", true)] {
         let mut worker = Worker::new(Folders { maps: ".".into(), themes: "".into(), settings: "".into() });
-        let items = names.iter().map(|name| Art::Marker { name: name.clone(), size: 20, whole }).collect();
+        let items = names
+            .iter()
+            .map(|name| Art::Marker { name: name.clone(), size: 20, whole, scale: 1.0, plate: None })
+            .collect();
         let wanted =
             Wanted { labels: Arc::new(ArtRequest { version: 1, items, ..Default::default() }), ..Default::default() };
         let (sheet, places) = std::iter::from_fn(|| worker.step(&wanted, &mut Vec::new))

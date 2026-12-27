@@ -1,5 +1,6 @@
 //! The pictures of the markers that are PNG files. They are drawn pixel for pixel, at their own size or at half of it.
 use png::{ColorType, Decoder, Limits, Transformations};
+use resvg::tiny_skia::{FilterQuality, PixmapMut, PixmapPaint, PixmapRef, Transform};
 use rm_core::draw::Pixels;
 use std::io::Cursor;
 
@@ -14,9 +15,32 @@ pub fn is_png(file: &[u8]) -> bool {
     file.starts_with(b"\x89PNG")
 }
 
-pub fn draw(png: &[u8], whole: bool) -> Result<Pixels, String> {
+/// `scale`: 1 is pixel for pixel.
+pub fn draw(png: &[u8], whole: bool, scale: f32) -> Result<Pixels, String> {
     let picture = read(png)?;
-    Ok(if whole || picture.w.max(picture.h) <= LARGE { picture } else { half(&picture) })
+    let halved = !whole && picture.w.max(picture.h) > LARGE;
+    if scale != 1.0 {
+        let share = if halved { scale / 2.0 } else { scale };
+        return resized(picture, [share; 2].map(|v| v.clamp(0.1, 4.0)));
+    }
+    Ok(if halved { half(&picture) } else { picture })
+}
+
+/// In another size, smooth and with whole sides.
+fn resized(mut picture: Pixels, share: [f32; 2]) -> Result<Pixels, String> {
+    let side = |side: u32, share: f32| ((side as f32 * share).round() as u32).max(1);
+    let (w, h) = (side(picture.w, share[0]), side(picture.h, share[1]));
+    // The filter looks at the nearest pixels alone, so what gets much smaller is halved first.
+    while 2 * w.max(h) <= picture.w.max(picture.h) {
+        picture = half(&picture);
+    }
+    let from = PixmapRef::from_bytes(&picture.data, picture.w, picture.h).ok_or("no picture")?;
+    let mut data = vec![0; (w * h * 4) as usize];
+    let mut to = PixmapMut::from_bytes(&mut data, w, h).ok_or("no picture")?;
+    let paint = PixmapPaint { quality: FilterQuality::Bicubic, ..Default::default() };
+    let by = Transform::from_scale(w as f32 / picture.w as f32, h as f32 / picture.h as f32);
+    to.draw_pixmap(0, 0, from, &paint, by, None);
+    Ok(Pixels { w, h, data })
 }
 
 /// Its colours are multiplied by their alpha, as in every picture that is drawn. The mistake is told to who made the file.
@@ -91,14 +115,33 @@ mod tests {
             .flat_map(|n| if (n % side).is_multiple_of(2) { [255, 0, 0, 255] } else { [0, 255, 0, 0] })
             .collect();
         let png = file(side, side, ColorType::Rgba, BitDepth::Eight, &data);
-        let small = draw(&png, false).unwrap();
+        let small = draw(&png, false, 1.0).unwrap();
         assert_eq!((small.w, small.h), (25, 25));
         assert_eq!(small.data[..4], [0, 0, 128, 128]);
         assert_eq!(small.data[small.data.len() - 4..], [0, 0, 64, 64], "nothing is past the last pixel");
-        assert_eq!(draw(&png, true).unwrap().w, side);
+        assert_eq!(draw(&png, true, 1.0).unwrap().w, side);
         // One that is not large is never made smaller.
         let png = file(LARGE, 1, ColorType::Rgba, BitDepth::Eight, &[9; 4 * LARGE as usize]);
-        assert_eq!(draw(&png, false).unwrap(), draw(&png, true).unwrap());
+        assert_eq!(draw(&png, false, 1.0).unwrap(), draw(&png, true, 1.0).unwrap());
+    }
+
+    #[test]
+    fn it_can_have_another_size() {
+        let of =
+            |w: u32, h: u32| file(w, h, ColorType::Rgba, BitDepth::Eight, &[9, 100, 200, 255].repeat((w * h) as usize));
+        for (w, h, whole, scale, size) in [
+            (40, 20, true, 1.5, [60, 30]),
+            (40, 20, false, 0.5, [20, 10]),
+            (96, 80, true, 2.0, [192, 160]),
+            (96, 80, false, 2.0, [96, 80]),
+            (96, 80, false, 0.5, [24, 20]),
+            (96, 1, false, 0.5, [24, 1]),
+        ] {
+            let drawn = draw(&of(w, h), whole, scale).unwrap();
+            assert_eq!([drawn.w, drawn.h], size);
+            let middle = drawn.data.as_chunks::<4>().0[(drawn.h / 2 * drawn.w + drawn.w / 2) as usize];
+            assert!(h == 1 || middle.iter().zip([200, 100, 9, 255]).all(|(a, b)| a.abs_diff(b) <= 1), "{middle:?}");
+        }
     }
 
     #[test]
