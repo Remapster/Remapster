@@ -65,6 +65,390 @@
     ],
     "outputs": "d444faa98886fc73"
    }
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-27",
+   "what": "accepted by Bev with 3 errors (surveyor-failure-4): Ten oval rooms, about 5.5 % of all floor. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. The rest is wall ledges left out of the targets on purpose (6.0 %).; took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   },
+   "accepted": {
+    "stage": "surveyor",
+    "failure": "surveyor-failure-4",
+    "loop": 1,
+    "by": "Bev",
+    "at": "2026-12-27",
+    "why": "Ten oval rooms, about 5.5 % of all floor. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. The rest is wall ledges left out of the targets on purpose (6.0 %).",
+    "errors": [
+     "cover: trim halls shows 0.928 of its floor (goal 0.98)",
+     "cover: trim stairs shows 0.918 of its floor (goal 0.98)",
+     "cover: all trims show 0.872 of the floor (goal 0.98)"
+    ]
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "accepted": [
+  {
+   "stage": "surveyor",
+   "failure": "surveyor-failure-4",
+   "loop": 1,
+   "by": "Bev",
+   "at": "2026-12-27",
+   "why": "Ten oval rooms, about 5.5 % of all floor. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. The rest is wall ledges left out of the targets on purpose (6.0 %).",
+   "errors": [
+    "cover: trim halls shows 0.928 of its floor (goal 0.98)",
+    "cover: trim stairs shows 0.918 of its floor (goal 0.98)",
+    "cover: all trims show 0.872 of the floor (goal 0.98)"
+   ]
+  }
+ ],
+ "handoff": [
+  {
+   "id": "oval-room-1",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     99,
+     177,
+     109,
+     191
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-2",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     99,
+     225,
+     109,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-3",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     403,
+     177,
+     413,
+     191
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-4",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     403,
+     225,
+     413,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-5",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     129,
+     403,
+     143,
+     413
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-6",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     177,
+     403,
+     191,
+     413
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-7",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     321,
+     403,
+     335,
+     413
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-8",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     369,
+     403,
+     383,
+     413
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-9",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     225,
+     99,
+     239,
+     109
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-10",
+   "text": "Oval room whose floor (height -0.1) has no visible mesh in the data, in this map or in the whole zone: the pictures are empty inside the ring and the wall lines have gaps. It is real floor and the game map draws it. Take its outline from walkable.floor-L0. No trim can show it, so the cover stays under 98%.",
+   "applies_to": {
+    "box": [
+     273,
+     99,
+     287,
+     109
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unseen-deck-1",
+   "text": "The way between two oval rooms: walkable floor at -0.1 without a visible mesh. The pictures show the trough about 6 yalms below it instead. The game map draws one plain way here; draw the upper floor (floor-L1), not a pit.",
+   "applies_to": {
+    "box": [
+     100.8,
+     198,
+     107.2,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unseen-deck-2",
+   "text": "The way between two oval rooms: walkable floor at -0.1 without a visible mesh. The pictures show the trough about 6 yalms below it instead. The game map draws one plain way here; draw the upper floor (floor-L1), not a pit.",
+   "applies_to": {
+    "box": [
+     404.8,
+     198,
+     411.2,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unseen-deck-3",
+   "text": "The way between two oval rooms: walkable floor at -0.1 without a visible mesh. The pictures show the trough about 6 yalms below it instead. The game map draws one plain way here; draw the upper floor (floor-L1), not a pit.",
+   "applies_to": {
+    "box": [
+     150,
+     404.8,
+     170,
+     411.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unseen-deck-4",
+   "text": "The way between two oval rooms: walkable floor at -0.1 without a visible mesh. The pictures show the trough about 6 yalms below it instead. The game map draws one plain way here; draw the upper floor (floor-L1), not a pit.",
+   "applies_to": {
+    "box": [
+     342,
+     404.8,
+     362,
+     411.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unseen-deck-5",
+   "text": "The way between two oval rooms: walkable floor at -0.1 without a visible mesh. The pictures show the trough about 6 yalms below it instead. The game map draws one plain way here; draw the upper floor (floor-L1), not a pit.",
+   "applies_to": {
+    "box": [
+     246,
+     100.8,
+     266,
+     107.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-over-halls",
+   "text": "Ten stairways climb from 0 to 24 yalms and end at a door to Ru'Aun Gardens. They pass over a ground corridor or the edge of a hall, except where nothing lies below. The stairs trim shows them on top, as the game map draws them; the halls trim shows the ground floor under them. In the halls trim each stairway stops at about 9 yalms: that end is where the trim cuts it, not a wall or an exit.",
+   "applies_to": {
+    "box": [
+     68,
+     84,
+     444,
+     460
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-rooms-not-on-game-map",
+   "text": "Four round rooms stand alone inside the ring, centred near (256,192), (176,272), (336,272) and (256,352). They have floor in the data and show in both trims, but the game map does not draw them, and brief.md lists no passage to them. How players get in was not checked.",
+   "applies_to": {
+    "box": [
+     168,
+     184,
+     344,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledges",
+   "text": "Slivers the data calls floor on wall ledges and cornices, about 2.3 to 8 yalms up, are in no trim's target (6% of the floor in the cover; no patch reaches 20 square map units). They were hiding the edges of the corridors. They are not marked notfloor.",
+   "applies_to": {
+    "box": [
+     68,
+     84,
+     444,
+     460
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   },
+   "outputs": {
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122"
+   }
   }
  ]
 }
