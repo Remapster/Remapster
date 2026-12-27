@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -25,12 +25,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6806ce9aba3ebc22f5b1d031e3866391ba68c12f",
+    "edges.geojson": "99ba5d5675d882e6fdf89afccf7bd14f878db34b",
+    "features.geojson": "5257b1b266d9679f1d4b9c91d814324036b1ba20",
+    "frame.json": "27388d01dfe692a181a43cfc98894899cd0ccbe8",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "f3244204fa52cd19b0512a4017203bff188010d2"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "boats-l6-drawn",
-   "text": "L-6: the three new wrecked boats are drawn in the style of the wreck at H-9. Each hull is 1 to 3 px larger than in the data, because at true size its outline closes up. The gap at about (1474, 707) stays open. The game map does not show the boats.",
    "applies_to": {
     "box": [
      1462,
@@ -39,6 +50,8 @@
      714
     ]
    },
+   "id": "boats-l6-drawn",
+   "text": "L-6: the three new wrecked boats are drawn in the style of the wreck at H-9. Each hull is 1 to 3 px larger than in the data, because at true size its outline closes up. The gap at about (1474, 707) stays open. The game map does not show the boats.",
    "for": [
     "reviewer"
    ],
@@ -47,8 +60,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "boats-m10-drawn",
-   "text": "M-10: the three new wrecked boats are drawn as in L-6, also a little larger than in the data. The gap at about (1630, 1297) stays open; the loose planks and low rocks in it are left out.",
    "applies_to": {
     "box": [
      1620,
@@ -57,6 +68,8 @@
      1301
     ]
    },
+   "id": "boats-m10-drawn",
+   "text": "M-10: the three new wrecked boats are drawn as in L-6, also a little larger than in the data. The gap at about (1630, 1297) stays open; the loose planks and low rocks in it are left out.",
    "for": [
     "reviewer"
    ],
@@ -85,8 +98,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "road-to-gate",
-   "text": "G-9: the road ends just short of the shut gate, as on the original, where its road ends at the same place. It is not cut off by mistake.",
    "applies_to": {
     "box": [
      880,
@@ -95,12 +106,32 @@
      1100
     ]
    },
+   "id": "road-to-gate",
+   "text": "G-9: the road ends just short of the shut gate, as on the original. The game map still shows the way going on south of it; it is left out here, as E-11 asks, and no decor or name lies there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-name-on-grid-line",
+   "applies_to": {
+    "box": [
+     523,
+     1505,
+     1029,
+     1672
+    ]
+   },
+   "text": "The label check reports that the grid line y=1600 runs through Sea of Zafmlug: it touches the foot of the word OF. The name keeps the original's position and line breaks, which were given (N-14), so it was not moved.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
