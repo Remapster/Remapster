@@ -23,6 +23,53 @@
     "whole": "same as the original but for the names and title; each name is the nearest to its arrow. The way west at L-13 is still open though rock closes it: raised. The island at L-12 and L-13 is right to stay: mg view looking up shows a shaft over each arm of the spiral, and open tombs on the floor above, so people fall in. The five exits reach lists are walled off on the original too. The drop at (228, 1056) is a 1.1 yalm bump in the cave floor, no ledge. Doors, labels and leaders are fine."
    },
    "summary": "The map matches its approved original, and its six exits, arrows and names are clean. One way is wrong: at L-13 the original leads on to the west, but here rock closes that way, and the map still shows it open."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:50Z",
+   "reviewed": {
+    "decor.svg": "ca66b8c15596be7ca46f5c1833eaf80fedbb5b02",
+    "drawing.svg": "1ae78a0ed8f327e5d4d502e56e052ddb23cbfeb4",
+    "labels.json": "65bf1bca146c2a2246fc1b5615e1f4bca9ce97a9",
+    "map.svg": "4fbf2b66f2e9d91d4ca1c55b86a4d57f7e330b46"
+   },
+   "coverage": {
+    "K-12": "chamber, ledge-5 and its red arrow as before; walls join",
+    "L-12": "spiral arms walled off from each other as in the data; way to 175/3 open and fading; clean",
+    "L-13": "wall-90 closes the chamber on the west, joins both walls, nothing drawn behind it; the drops listed west of it are the rock behind the closing",
+    "J-7": "ledge-2 with its red arrow, walls join; the tone patches in the tunnel are the same on the approved original",
+    "K-7": "junction open three ways, ledge-3 with its arrow; tone patches as on the approved original",
+    "L-6": "the bend of the tunnel, both walls whole; clean",
+    "M-6": "tunnel runs down into the chamber, open; clean",
+    "L-7": "arrow head on the lower chamber's floor, both tunnels open; clean",
+    "M-7": "chamber open on three sides, stairs and ledge-12 as on the original; clean",
+    "N-6": "exit open, fades out, arrow follows on from it; clean",
+    "N-7": "corridor with stairs, corners joined; clean",
+    "I-8": "dead end whole, exit name clear of it; clean",
+    "J-8": "exit open, arrow follows on, name beside it; clean",
+    "I-9": "tunnel bend, walls whole; clean",
+    "J-9": "corridor to the exit open; wall-3 parts it from the tunnel beside it, as on the original; clean",
+    "K-8": "junctions open, ledge-10 as on the original; tone patches as there too",
+    "L-8": "both tunnels whole and open into L-9; clean",
+    "K-9": "junction open, ledge-11 as on the original; clean",
+    "L-9": "round chamber whole, open to the north; clean",
+    "M-8": "tunnel whole on both sides; clean",
+    "N-8": "tunnel whole on both sides; clean",
+    "N-9": "tunnel opens into the ring, walls whole; clean",
+    "O-9": "ring round the rock pillar whole and closed on the outside; clean",
+    "I-10": "lower chamber with the arrow's head on its floor, walls whole; clean",
+    "J-10": "ledge-4 with its red arrow, ledge-9 and the round chamber as on the original; clean",
+    "J-11": "tunnel and bulge whole and open; clean",
+    "K-10": "no floor but the edge of the round chamber of J-10; nothing stray",
+    "L-10": "end chamber open to the stairs corridor; clean",
+    "K-11": "tunnel opens into the chamber, arrow head on its floor; clean",
+    "M-10": "chambers linked and open, both doors' openings clear; clean",
+    "N-10": "chamber opens into the tunnel, door opening clear; clean",
+    "M-11": "lower chamber and corridors whole; clean",
+    "N-11": "corridor whole; clean"
+   },
+   "summary": "The way at L-13 is now closed as it is in the game, and nothing else has changed but the slight wander of the natural walls. The map is clean: no open findings are left."
   }
  ],
  "findings": [
@@ -44,7 +91,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way west at L-13 is drawn open, but rock closes it",
@@ -70,6 +117,13 @@
       "wall-tde76e",
       "wall-90"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-90 closes the chamber at about x 1487 and joins wall-t305a0 and wall-tde76e; floor-13 and the floor west of the wall are gone, and nothing is drawn behind it"
     }
    ]
   }
