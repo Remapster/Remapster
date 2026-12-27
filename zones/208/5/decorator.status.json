@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6c90c673fe1ab493b701376d8ecb5730f41314ff",
+    "edges.geojson": "cb2fa25deb743f2a14e422e517449a45077c45fa",
+    "features.geojson": "71761a3bf386521b43a36b0b4028b82c83e06572",
+    "frame.json": "9e34fc3b65e8d15b3d1555b42dc20d2382811767",
+    "trim.json": "879c8e03c2dcf936fa5251a3acbd81dbb8315c0f",
+    "walkable.geojson": "63e4ea03530e541c3472066d727d67530f0123af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "floor-plates",
+   "text": "The six round plates on the floor are drawn as two thin circles each, on decorations. The game map does not draw them; they are in the texture and the height map (0.4 yalm high, 24 px across), four of them beside doors. They have no paper fill because people walk over them. If the zone's other maps leave such plates out, take these out too (Z-01).",
+   "applies_to": {
+    "box": [
+     1000,
+     752,
+     1560,
+     1304
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs-no-water",
+   "text": "No water, stairs or landmarks are drawn: the game map shows none, there is no water picture, and the floor is level but for low sills, plates and the uneven sand of the tunnel.",
+   "applies_to": {
+    "box": [
+     448,
+     624,
+     1564,
+     1442
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-exit-arrow",
+   "text": "The anchor of the exit label z5sm is at y 1024, 12 px south of the exit, so that its arrow starts at the middle of the drawn way's open end, as on the game map.",
+   "applies_to": {
+    "box": [
+     350,
+     990,
+     490,
+     1045
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6c90c673fe1ab493b701376d8ecb5730f41314ff",
+    "edges.geojson": "cb2fa25deb743f2a14e422e517449a45077c45fa",
+    "features.geojson": "71761a3bf386521b43a36b0b4028b82c83e06572",
+    "frame.json": "9e34fc3b65e8d15b3d1555b42dc20d2382811767",
+    "trim.json": "879c8e03c2dcf936fa5251a3acbd81dbb8315c0f",
+    "walkable.geojson": "63e4ea03530e541c3472066d727d67530f0123af"
+   },
+   "outputs": {
+    "decor.svg": "7035049703c1e01bcd803e5a20ebaa8d68cadfb5",
+    "labels.json": "f333312f56e7e431970e32ed238c1ce6556e313a"
+   }
+  }
+ ]
+}
