@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+    "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+    "walkable.geojson": "c293e3328659eeca86ec8e33e8944e8ea1b519d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-ledge",
+   "text": "A rock ledge crosses the whole tunnel here. South of it the floor is at about 3 to 3.5 yalm, north of it at about -0.6: a drop of about 4 yalm within about 2 yalm, too steep to walk up, so it works one way, from south to north (E-09). The game map does not draw it. The wall lines show it, but not quite from wall to wall: join its ends to the tunnel's walls.",
+   "applies_to": {
+    "box": [
+     212,
+     264,
+     221,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits",
+   "text": "The white hole in each of the four chambers, at about (226.5, 333.5), (253.5, 333.5), (226.5, 365.5) and (253.5, 365.5), is a real pit through the floor, not a pillar. It opens into a cave of another map below. The game map does not draw them. I did not find out from the data which map that is.",
+   "applies_to": {
+    "box": [
+     214,
+     328,
+     266,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The three white holes at about (211.5, 222), (212, 230.5) and (218, 235.5) are rock pillars from floor to ceiling, cut open by the trim; they are not pits. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     209,
+     219,
+     221,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stalagmites",
+   "text": "The pale spots with a white point all over the floor are stalagmites and the cut tips of rock. A few get a small loop or stroke in the wall lines, for example at (265, 131), (253, 153) and (228, 151): they are no walls of the caves.",
+   "applies_to": {
+    "box": [
+     178,
+     46,
+     300,
+     376
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "The dark areas are shallow pools, at about -1.5 yalm in the north chamber and -2 yalm in the middle one. The game map draws both as water, so the 'unsure' in the brief for the middle pool is settled: it is water.",
+   "applies_to": {
+    "box": [
+     229,
+     88,
+     247,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-tunnel",
+   "text": "The zone line to La Theine Plateau is at (242, 72). The data has more tunnel behind it, bending to (250, 62) and ending at a straight cut at (232, 48). The trim shows it, but it lies past the exit. The game map stops just past the zone line, with its arrow there.",
+   "applies_to": {
+    "box": [
+     230,
+     46,
+     252,
+     75
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceiling-only",
+   "text": "The trim removes the rock ceiling and the tops of the walls, and no shape the game map draws.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+    "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+    "walkable.geojson": "c293e3328659eeca86ec8e33e8944e8ea1b519d0"
+   },
+   "outputs": {
+    "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c"
+   }
+  }
+ ]
+}

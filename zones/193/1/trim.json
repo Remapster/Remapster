@@ -1,0 +1,24 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the three cave parts of this map; no floor lies over other floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the tunnels and chambers"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 4
+   }
+  }
+ ]
+}
