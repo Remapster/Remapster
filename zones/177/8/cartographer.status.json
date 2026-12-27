@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6694165dbb8e6f8c2e656dbbbe424ef85deee2a1",
+    "features.geojson": "fac3641887c7706c237844e93876200d55308a89",
+    "frame.json": "e933a8aafe8c54c2eee84508b98e17ada70fb2fc",
+    "trim.json": "5e39f726c71fd210b136faab595b177327db5501",
+    "walkable.geojson": "fe25d8be1eba978505fda27a2c28d1d06fad0aa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passage-short",
+   "text": "The way on to 177/1 is only 14 px long, not 32: map 1 goes on south at 0 yalm, straight over the north-west hall (-16 yalm), and a longer piece would lie on that hall. The ramp does not join the hall. Compose draws no side walls along the short piece.",
+   "applies_to": {
+    "box": [
+     872,
+     828,
+     920,
+     850
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-steps",
+   "text": "The whole ramp is shallow, broad steps across the way, seen in the 3D view: from about -16 yalm at (1024, 832) up round the bend to 0 yalm at (896, 832). I left plain floor.",
+   "applies_to": {
+    "box": [
+     872,
+     744,
+     1050,
+     832
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-floor",
+   "text": "The middle of the four halls is empty in the texture map, but it is walked floor (see the surveyor's hall-floor-unrendered notes). Drawn as whole floor. The grey bars across the hall walls are leaning ribs, not drawn.",
+   "applies_to": {
+    "box": [
+     828,
+     846,
+     1220,
+     1202
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-as-floor",
+   "text": "The eight small cells and the middle chamber are floor with walls, not rooms: the game's data keeps none of them apart as a room. The cells are drawn as octagons; their real plan is a cross with corners about 1.5 yalm deep.",
+   "applies_to": {
+    "box": [
+     838,
+     908,
+     1210,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-bays",
+   "text": "The corridor walls have regular shallow bays, about 1 yalm deep, left out on purpose as on the game map. The necks at the ends of the two side corridors are the true width of those openings; the game map draws them as wide as the corridor.",
+   "applies_to": {
+    "box": [
+     876,
+     876,
+     1172,
+     1170
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-4xx",
+   "text": "Door _4xx is 18.7 px wide and the neck it stands in about 26 px. The walkable floor and the texture map show the full neck, so I drew no jambs. svgq doors lists it as 'no line' for that reason.",
+   "applies_to": {
+    "box": [
+     1008,
+     1080,
+     1040,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6694165dbb8e6f8c2e656dbbbe424ef85deee2a1",
+    "features.geojson": "fac3641887c7706c237844e93876200d55308a89",
+    "frame.json": "e933a8aafe8c54c2eee84508b98e17ada70fb2fc",
+    "trim.json": "5e39f726c71fd210b136faab595b177327db5501",
+    "walkable.geojson": "fe25d8be1eba978505fda27a2c28d1d06fad0aa9"
+   },
+   "outputs": {
+    "drawing.svg": "f82e8cffbca1d9f362a121ea9d2d4c41a2507d9f"
+   }
+  }
+ ]
+}
