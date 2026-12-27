@@ -29,6 +29,31 @@
     "I-9": "gate hall open at _4k0, passage fades east, stub closed by a real wall; the _4k5 and _4k6 lines from the doors check sit inside the open gate, 6 yalms up, so they need no opening"
    },
    "summary": "The map shows every corridor, store room and hall of the data, with joined walls, open doors and the one exit named. Where it differs from the game map (the block of 12 rooms, the corner at G-7), the data bears it out. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:42Z",
+   "reviewed": {
+    "decor.svg": "9b1eed556f878225ef33bf962263186e511dabde",
+    "drawing.svg": "a14ea41330683ec483cd6bd4aa2a90a19407d560",
+    "labels.json": "3d34195a2b57bc1c16422b8564ac4edf98583d49",
+    "map.svg": "2b9cd58b86499a30cf2046180bb971cd53fcdb62"
+   },
+   "coverage": {
+    "I-6": "unchanged: three store rooms open at their doorways, walls join",
+    "J-6": "corridor runs straight to door _4kx, which keeps its narrow opening",
+    "I-7": "unchanged: both bends join, door _4kw open",
+    "J-7": "the passage now has solid sides 12 px apart in line with the corridor, and fades",
+    "H-7": "unchanged: junction and four flights of stairs clean",
+    "H-8": "unchanged: store rooms open to the right corridors, junctions join",
+    "I-8": "four small pillars stand evenly in the hall, clear of its walls and door",
+    "G-8": "unchanged: loop corridor, store rooms and door _4ks open and joined",
+    "G-9": "four pillars stand evenly in the hall; the 1.9 yalm drop with no line is clutter beside the south-east one",
+    "H-9": "four pillars stand evenly in the hall, the door _mk7 stays clear",
+    "I-9": "the passage east of gate _4k0 has solid sides and fades; doors _4k5 and _4k6 sit high up in the open gate and need no opening"
+   },
+   "summary": "The map shows every corridor, store room and hall of the data, with joined walls and open doors. The two passages to 164/2 now have solid sides, and the three halls have their pillars. No new findings."
   }
  ],
  "findings": [
@@ -62,6 +87,13 @@
       "wall-8",
       "wall-9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-9 and floor-10 have solid sides that fade out; floor-9 is 12 px wide, x 1242 to 1254, in line with the corridor, and door _4kx keeps its narrow opening. floor-8 is unchanged."
     }
    ],
    "role": "cartographer",
@@ -80,7 +112,7 @@
    "category": "design",
    "title": "Two passages to 164/2 have dashed sides here and solid ones there",
    "text": "floor-10 (east, to 164/2) and floor-9 (north-east, at 1248, 832 to 868) have dashed sides, while 164/2 draws the same two corridors with solid sides (its floor-9 and floor-3). They are ordinary corridors that go on behind a door, so solid fits. Right: data-covered=\"no\" on floor-9 and floor-10. floor-9 is also only 8 px wide where the corridor behind the door is 12 px (x 1242 to 1254, as 164/2 draws it). floor-8 stays dashed: it does run under the corridor above it. Also in: J-7.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -119,6 +151,13 @@
       "pillar-south-hall-3",
       "pillar-south-hall-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "each of the three halls has four 4 px pillars; in I-8 they sit on the pillars of the texture and height map, and in G-9 and H-9 at the matching places, clear of walls and doors."
     }
    ],
    "role": "decorator",
@@ -133,7 +172,7 @@
    "category": "missing",
    "title": "The square halls have no pillars, as those on 164/2 have",
    "text": "164/2 draws four pillars in each of its square halls (pillar-east-hall-1 to -4 and so on). The three halls here are the same room with the same four pillars in the texture and height map, and are empty. Right: the same 4 px squares, class rm-f-ink_deco. Here they are centred at about (1183, 984), (1199, 984), (1183, 1000), (1199, 1000); in G-9 at (920, 1183), (936, 1183), (920, 1199), (936, 1199); in H-9 at the matching places of the third hall, 128 px east of those. Also in: G-9, H-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
