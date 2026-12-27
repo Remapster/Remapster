@@ -1,0 +1,53 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the whole mine: both caverns and the tunnels, on one storey",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the caverns and tunnels, which hides all floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:200",
+      "0:1798",
+      "0:1883",
+      "0:1838"
+     ],
+     "why": "three open sheds (koya02) and the watchtower (yagura1): roofs on posts over floor people walk on"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "koya01",
+      "koya02",
+      "yagura1",
+      "rampturi",
+      "ti_tua_cr2"
+     ],
+     "why": "shed roofs, the watchtower top, lamp posts with ropes and the tunnel timbers: nobody walks on them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:229",
+      "0:1797"
+     ],
+     "why": "the two closed sheds (koya01): solid on all sides, people walk round them; cut open they look like rooms without a door"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5
+   }
+  }
+ ]
+}
