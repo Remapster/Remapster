@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "58a789f9ec603ee629de0c30fbc4bd744dd18fee",
+      "drawing.svg": "785b99c7ef320dd0c0628ce2e8a80c7930b6552c",
+      "labels.json": "f4dfa0014d43bbc36da7d3d418b8007f1a5ea5dd",
+      "map.svg": "b5d353c32935cbe3d4570a079909c309b941e305"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The middle pool has straight, square edges"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The light border of the red arrow pales the walls beside it"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-9/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The east wall of the southern passage ends in a hook"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+      "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+      "walkable.geojson": "c293e3328659eeca86ec8e33e8944e8ea1b519d0"
+     },
+     "cartographer": {
+      "edges.geojson": "360d50a9e25310fa6dbbaf1b980eac4c10904090",
+      "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+      "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+      "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c",
+      "walkable.geojson": "c293e3328659eeca86ec8e33e8944e8ea1b519d0"
+     },
+     "decorator": {
+      "drawing.svg": "785b99c7ef320dd0c0628ce2e8a80c7930b6552c",
+      "edges.geojson": "360d50a9e25310fa6dbbaf1b980eac4c10904090",
+      "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+      "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+      "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c",
+      "walkable.geojson": "c293e3328659eeca86ec8e33e8944e8ea1b519d0"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

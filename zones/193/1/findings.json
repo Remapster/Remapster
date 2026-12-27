@@ -1,0 +1,142 @@
+{
+ "format": "remapster-findings/2",
+ "map": "193/1",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:10Z",
+   "reviewed": {
+    "decor.svg": "58a789f9ec603ee629de0c30fbc4bd744dd18fee",
+    "drawing.svg": "785b99c7ef320dd0c0628ce2e8a80c7930b6552c",
+    "labels.json": "f4dfa0014d43bbc36da7d3d418b8007f1a5ea5dd",
+    "map.svg": "b5d353c32935cbe3d4570a079909c309b941e305"
+   },
+   "coverage": {
+    "G-2": "exit tunnel follows the data, walls join, clean",
+    "H-2": "way past the exit bends north and fades as on the game map; arrow and name on the game map's side, clear of the walls",
+    "G-3": "chamber outline and both mouths agree with the data; pool shore a little angular but in place",
+    "H-3": "rock tongue and east alcove are in the data; the water fills the tunnel mouth, which stays open; tunnel clean",
+    "F-3": "wide tunnel and its bend agree with the data, clean",
+    "F-4": "both bends true to the data, walls joined, clean",
+    "G-4": "tunnel clean; ripples across the slope in the texture back the eight stair lines; the way past the passage fades towards the east without touching the tunnel below",
+    "H-4": "wide tunnel true to the data; stalagmites rightly left out",
+    "I-3": "tunnel and bend clean",
+    "I-4": "stair lines sit on the two rippled slopes of the texture; tunnel and chamber mouth join; the floor falls to about -13 yalm here with no change of tone I can see",
+    "G-5": "corner and tunnel follow the data; clean",
+    "H-5": "wide tunnel and corner clean, small notches in the south wall are in the data",
+    "I-5": "chamber and long tunnel follow the data; clean",
+    "H-6": "way past the passage goes on without a seam and fades to the north",
+    "I-6": "way past the passage goes on without a seam and fades to the east",
+    "G-6": "stair lines sit on the ripples of the texture; tunnel clean",
+    "G-7": "the three pillars match the data; the middle pool lies where data and game map have it, but its shore is boxy",
+    "H-7": "pool reaches the rock wall in the east as in the data; wall clean",
+    "F-7": "uneven west wall of the chamber follows the data; clean",
+    "F-8": "south-west corner of the chamber clean",
+    "G-8": "ledge joins both walls at the drop in the height map; red arrow crosses it from high to low, but its light border pales the walls",
+    "G-9": "way past the passage fades to the south-east, but its east wall ends in a small hook round the open end; the arrow's tail is still readable",
+    "H-9": "steep winding tunnel with stair lines on the ripples of the texture; way past the passage fades to the north",
+    "G-10": "top of the chamber clean, hole filled up to its line",
+    "H-10": "two bends with stair lines on the ripples, chamber mouth open, hole filled up to its line",
+    "G-11": "tunnels and chamber mouths open and true to the data; hole filled up to its line",
+    "H-11": "tunnels and chamber mouths open and true to the data; hole filled up to its line",
+    "G-12": "south end of the chamber closed as in the data, clean",
+    "H-12": "south end of the chamber closed as in the data, clean"
+   },
+   "summary": "The map is accurate and easy to use: tunnels, chambers, pools, holes, pillars, the exit and all five passages agree with the data and the game map, and every way is open. What is left are three blemishes: the boxy shore of the middle pool, a small hook at the end of the southern passage, and the arrow's light border over the tunnel walls."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-7/d2",
+   "box": [
+    914,
+    872,
+    984,
+    920
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The middle pool has straight, square edges",
+   "text": "The cut in floor-2 for the middle pool runs in straight pieces with near right angles: the upright side at about x 933 from y 880 to 892, the flat top and the flat south side at about y 915. In natural rock this looks like a basin somebody built, and the decorator's shore water-middle-shore follows it. The game map draws a rounded, uneven shore with a narrow arm to the west. Right: the same size and place, with the corners at the north-west and south rounded off and those sides slightly uneven, few points, so that the shore looks drawn by hand (M-02, W-01). The decorator then lays the water and shore along the new cut.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-8/b3",
+   "box": [
+    854,
+    1018,
+    882,
+    1074
+   ],
+   "ids": [
+    "oneway-south-ledge"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The light border of the red arrow pales the walls beside it",
+   "text": "The tunnel is only about 16 px wide, narrower than the head of the arrow. The arrow's soft light border lies over both walls between about y 1018 and 1074 and over the ledge, so these lines look washed out and almost broken. A border or halo is to take away fill but no line (L-06, for symbols). Right: the walls and the ledge keep their full strength beside the arrow. The decorator has already placed the arrow as well as its fixed size allows. Also in: G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-9/b1",
+   "box": [
+    874,
+    1096,
+    892,
+    1124
+   ],
+   "ids": [
+    "floor-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east wall of the southern passage ends in a hook",
+   "text": "At about (890, 1110) the faded east wall turns the corner of floor-8 and runs a few px back along its open end, so it looks as if the way began to close there. The piece is short on that side: about 28 px from the cut at y 1088 to the corner, while the west side goes on to (876, 1124). Right: carry the east side of floor-8 on in its own direction to the south-east, and the west side with it, so that both are at least 32 px long, end level with each other, and fade out straight (E-02, E-03).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
