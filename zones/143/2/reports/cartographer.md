@@ -16,7 +16,10 @@ First drawing. No remarks and no findings were open.
 - The low terrace slopes in the hall, the grating at 23.4 yalm, and the chamber's wall under the gallery.
 
 ## Unsure
-- The two narrow spots in the east tunnels are drawn open; the game map breaks the tunnel there.
+- The narrow spot near (1313, 840) is drawn open; the game map breaks the tunnel there. Its steps are close to 1 yalm, the limit of what people climb.
 - Whether people can wade the channel to the east bank.
 - The strip to map 3 lies over the channel and will cover part of the water.
 - The doors _3z8, _3z9 and _3za have a size of 0.1 yalm and stand at the machine; I took them for parts of it and drew no opening.
+
+## Round r1
+- F001, fixed: the tunnel near (1247, 776) is closed by a heap of boulders. Both arms now end in a wall there, with no floor between. Nothing else in the drawing changed.

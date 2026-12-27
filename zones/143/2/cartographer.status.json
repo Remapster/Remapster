@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -158,42 +175,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "narrow-spots-open",
-   "text": "The game map breaks the tunnel at both spots. In the data the floor runs on under a low rock lip, about 8 px wide, so both are drawn as open, narrow ways. Not proven that people get through.",
-   "applies_to": {
-    "box": [
-     1240,
-     768,
-     1256,
-     786
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "narrow-spots-open-east",
-   "text": "The second of the two spots, as narrow-spots-open.",
-   "applies_to": {
-    "box": [
-     1305,
-     832,
-     1322,
-     850
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "passage-strips",
    "text": "The game map draws a chamber behind the west and the east passage to map 1. That floor belongs to map 1, so only a short strip is drawn. The east strip bends south-east to stay clear of the climbing tunnel. The south one is the gated tunnel to map 3 in the rock over the channel, so its sides are dashed.",
    "applies_to": {
@@ -231,6 +212,43 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "boulder-heap-closed",
+   "text": "The two arms end here on purpose, as on the game map: a heap of boulders fills the tunnel between them (F001). No way through.",
+   "applies_to": {
+    "box": [
+     1238,
+     766,
+     1256,
+     784
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-spot-east-open",
+   "text": "The tunnel stays open here though the game map breaks it. The floor people stand on rises from about 16 to 17.5 and 18.5 yalm along the west side, in steps of about 1 yalm; in the middle and the east there are larger ones. That is close to the limit people can climb, so it is not certain.",
+   "applies_to": {
+    "box": [
+     1305,
+     832,
+     1322,
+     850
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -247,6 +265,21 @@
    },
    "outputs": {
     "drawing.svg": "2d1b3087887bb01627011f51e6291fea77ca0265"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   },
+   "outputs": {
+    "drawing.svg": "25da49ebd463e73ade746ef9613538c915391da6"
    }
   }
  ]
