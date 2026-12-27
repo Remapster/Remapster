@@ -51,6 +51,33 @@
     "J-11": "round chamber closed, wall smooth; the rest is bare paper"
    },
    "summary": "The map follows the game map closely: two mirrored halls with their round chambers, corridors open throughout, walls joined, eight basins filled up to their line, no name or exit missing. One blemish: the round warp platforms stand about 3 px too far from the middle of the map."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:49Z",
+   "reviewed": {
+    "decor.svg": "64ddc47174078f46f1868ac7e98b94e7ba1949b0",
+    "drawing.svg": "ac4a274ca39b8fa4e3fe14b9ab4fb0644714b7a8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d80ac0ddb2af8bd14f25c62342b3912f0df67840"
+   },
+   "coverage": {
+    "G-6": "both ramp lines are gone, the ramp is open from the corridor up to the platform",
+    "H-6": "unchanged; both platforms still about 3 px too far out (F001)",
+    "G-7": "ramp plain and open at its foot, its south side ends free as meant; corridor unchanged",
+    "H-7": "unchanged, chambers and shadows clean",
+    "I-6": "both ramp lines gone here too, the ramp is open towards the corridor; its sides keep full width as both sides of an opening (W-10)",
+    "I-7": "mirror of G-7, ramp plain and open; corridor bend unchanged",
+    "F-7": "unchanged, corridor wall joins the hall",
+    "F-8": "unchanged, walls end on the basin's edge",
+    "G-8": "unchanged, basin and walls join",
+    "H-8": "unchanged, the two halls' bays stay apart",
+    "J-7": "unchanged, corridor's outer wall joins the hall",
+    "I-8": "unchanged, basin and walls join",
+    "J-8": "unchanged, walls end on the basin's edge"
+   },
+   "summary": "The map is as good as before and the warp platforms are plainer: the four lines across their ramps are gone and nothing else changed. One blemish is left, the platforms' place, about 3 px too far out."
   }
  ],
  "findings": [
@@ -82,6 +109,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "ledge-1 and ledge-2 have not moved: the drops check still finds the 2 yalm drop at (978, 808) and (1070, 808) outside the line. The part about the decorator's ramp-top lines no longer applies, as those lines are gone."
     }
    ]
   },
@@ -114,6 +148,13 @@
       "warp.east.ramp-foot",
       "warp.east.ramp-top"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four lines are gone; each platform is the ledge alone, its ramp plain and open at the foot, in G-7 and I-7."
     }
    ],
    "role": "decorator",
@@ -134,7 +175,7 @@
    "category": "design",
    "title": "Two lines close the ramp of each warp platform",
    "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map draws a line across the foot and the top of the ramp, where people walk up. Right: leave out these four lines. Also in: I-7.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
