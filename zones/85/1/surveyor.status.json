@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (fort 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "ledge-south-of-pond",
-   "text": "A cliff with no wall line. The way from the south ends at a fence about 2.7 yalms up; the yard of the pond below it is at -4.1. In the picture the two read as one floor, and the walkable data joins them, but nobody can walk up there. Draw a ledge across, from about (310.2, 264) to (314.2, 264) in map units, joined to the walls on both sides. Three other tracing settings (waist 0.6, cliff drop 0.7, reach 3) do not bring the line either.",
    "applies_to": {
     "box": [
      309.5,
@@ -31,16 +39,17 @@
      265.5
     ]
    },
+   "id": "ledge-south-of-pond",
+   "text": "A cliff with no wall line. The way from the south ends at a fence about 2.7 yalms up; the yard of the pond below it is at -4.1. In the picture the two read as one floor, and the walkable data joins them, but nobody can walk up there. Draw a ledge across, from about (310.2, 264) to (314.2, 264) in map units, joined to the walls on both sides. Three other tracing settings (waist 0.6, cliff drop 0.7, reach 3) do not bring the line either. A fence closes the top of the drop from rock to rock, so it does not look like a way down either: by what I see no red arrow (E-09) is due. The data was not tested for whether one can get past the fence.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "rock-pillar",
-   "text": "A rock pillar at the south shore of the pond, cut off near its foot by the trim: the small round hole. It stands about 8.5 yalms over the yard (top at 4.4) and stands where the leader of the label Devil's Finger starts on the game map, so it is probably that landmark (my reading, no data names it).",
    "applies_to": {
     "box": [
      312,
@@ -49,6 +58,8 @@
      262.5
     ]
    },
+   "id": "rock-pillar",
+   "text": "A rock pillar at the south shore of the pond, cut off near its foot by the trim: the small round hole. It stands about 8.5 yalms over the yard (top at 4.4) and stands where the leader of the label Devil's Finger starts on the game map, so it is probably that landmark (my reading, no data names it).",
    "for": [
     "cartographer",
     "decorator",
@@ -58,8 +69,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "abbey",
-   "text": "Bellenorgue Abbey, the gold building of the game map: walls and main roof are kept. Its porch, lean-to and towers are cut because they hide floor people walk on, so the roof has a small hole in the south, where a tower stood, and small gaps at the north door. The building is whole there: draw a closed shape. The bent bridge at (268, 257) is the way up to its mound.",
    "applies_to": {
     "box": [
      256,
@@ -68,6 +77,8 @@
      274
     ]
    },
+   "id": "abbey",
+   "text": "Bellenorgue Abbey, the gold building of the game map: walls and main roof are kept. Its porch, lean-to and towers are cut because they hide floor people walk on, so the roof has a small hole in the south, where a tower stood, and small gaps at the north door. The building is whole there: draw a closed shape. The bent bridge at (268, 257) is the way up to its mound.",
    "for": [
     "cartographer",
     "decorator",
@@ -87,8 +98,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "west-part-other-map",
-   "text": "The game map draws a branch in the west (Maison de Beaulaurand, and the way from there to the gate at (194, 280)). This map's data has none of it: it belongs to map 85/0. Its floor stops at the passages near (136, 272) and (194, 280). The wall lines at the gate run together to a point at about (190, 280): that is no wall, the way goes on through the gate.",
    "applies_to": {
     "box": [
      118,
@@ -97,6 +106,8 @@
      332
     ]
    },
+   "id": "west-part-other-map",
+   "text": "The game map draws a branch in the west (Maison de Beaulaurand, and the way from there to the gate at (194, 280)). This map's data has none of it: it belongs to map 85/0. Its floor stops at the passages near (136, 272) and (194, 280). The wall lines at the gate run together to a point at about (190, 280): that is no wall, the way goes on through the gate.",
    "for": [
     "cartographer",
     "decorator",
@@ -116,8 +127,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exit-road",
-   "text": "The road past the gate to Jugner Forest [S] turns north-east in the data, to about (365, 176). The game map draws it straight north. It has no wall lines past (336, 200), beyond the zone line.",
    "applies_to": {
     "box": [
      322,
@@ -126,6 +135,8 @@
      216
     ]
    },
+   "id": "exit-road",
+   "text": "The road past the gate to Jugner Forest [S] turns north-east in the data, to about (365, 176). The game map draws it straight north. It has no wall lines past (336, 200), beyond the zone line.",
    "for": [
     "cartographer",
     "decorator",
@@ -136,14 +147,14 @@
   },
   {
    "id": "dark-hollows",
-   "text": "Black hollows at the ends of four dead ends, at (151, 252), (249, 309), (398, 281) and (283, 183): pits whose bottom is about 12 yalms down. No floor. The game map has gold spots at the first three and nothing at the last.",
+   "text": "Four real pits, one at the end of each of four dead ends, with a black bottom about 12 yalms down. No floor in them. The data flags the bottom as water; what one sees is only black. The mouth of each, in map units: west x 148 to 155.8, y 248.1 to 252.5; south x 244.2 to 252, y 307.5 to 311.8; east x 392.2 to 396.5, y 276.2 to 284; north x 280.2 to 284.5, y 180.2 to 188. Each is a drop shape, wide at one end and narrow at the other, with the floor's edge on one side and the rock wall round the rest. The trim cuts that rock low, so a second black strip shows outside the thin rim of rock, on the side away from the floor (west pit: south of it; south pit: north of it; east and north pits: east of them). The strip is the pit's bottom under the rock and no part of the mouth: the wall goes round the mouth, not round the strip. The game map fills the west, south and east pits with gold; it does not draw the north one, nor the dead end it lies in.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
    "id": "removed-by-trim",

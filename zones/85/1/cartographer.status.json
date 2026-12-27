@@ -36,20 +36,54 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     519,
+     660,
+     1270,
+     1460
+    ]
+   },
    "id": "river-water",
    "text": "The river is the unfilled channel between the walls, about 14 to 20 px wide, with bare paper in it until water is drawn. Fill it from shore to shore, on under the bridges too. The thin lines inside it (water edge) are the feet of low banks: the ground behind them is floor. The game map draws those bends as water.",
-   "applies_to": {
-    "box": [
-     519,
-     660,
-     1270,
-     1460
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +93,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "river-banks",
-   "text": "About 20 small banks beside the river are floor nobody reaches from the ways without wading; reach lists them as islands. That is right. Banks under about 100 square px, seven or more slivers, are left out and count as river.",
    "applies_to": {
     "box": [
      519,
@@ -69,24 +101,26 @@
      1460
     ]
    },
+   "id": "river-banks",
+   "text": "22 small banks beside the river are floor nobody reaches from the ways without wading; reach lists them as islands, and also the dead end with the pit at (1090, 738), which one reaches by wading only. That is right. Banks under about 100 square px, seven or more slivers, are left out and count as river. The bank at (1188, 1316), behind wall-57, is new.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     519,
+     660,
+     1270,
+     1460
+    ]
+   },
    "id": "river-ends",
    "text": "The river's ends at the edge of the data are open on purpose. In the north the drawing follows it to x 960, further than the game map, which starts it near y 740: banks people can stand on lie there. In the west it stops, open, between (532, 926) and (532, 937), where the game map starts it; the stretch west of that has no floor and is left out. In the south it ends open at y 1456.",
-   "applies_to": {
-    "box": [
-     519,
-     660,
-     1270,
-     1460
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -96,8 +130,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "bridges-wider",
-   "text": "The six bridges over the river are drawn 8 to 10 px wide; in the data they are about 5 px. At true width the two edges would run together. The river's edge under them is dashed.",
    "applies_to": {
     "box": [
      797,
@@ -106,6 +138,8 @@
      1252
     ]
    },
+   "id": "bridges-wider",
+   "text": "The six bridges over the river are drawn 8 to 10 px wide; in the data they are about 5 px. At true width the two edges would run together. The river's edge under them is dashed.",
    "for": [
     "decorator",
     "reviewer"
@@ -115,8 +149,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "abbey-ledges",
-   "text": "Two rings of ledges. The outer one is the drop of 4 to 5 yalms from the grass to the cobbled path in the north-west and to the river; the tracer missed it at the path, the height map shows it. The inner one is the edge of the mound, about 6 yalms high. In places a narrow ditch lies along it, drawn as this one line. The bent bridge at (1074, 1028) is the only way up.",
    "applies_to": {
     "box": [
      993,
@@ -125,17 +157,17 @@
      1117
     ]
    },
+   "id": "abbey-ledges",
+   "text": "The outer ring is a ledge: the drop of 4 to 5 yalms from the grass to the cobbled path in the north-west and to the river; the tracer missed it at the path, the height map shows it. The inner ring is the edge of the abbey's mound. Along most of it lies an open ditch, 3 to 8 yalms deep, with no floor in it: that is drawn as three pits (abbey-ditch). Between them the ring is one ledge. The bent bridge at (1080, 1030) is the only way up.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "abbey-building",
-   "text": "The abbey itself is not drawn, only the floor under it. It needs its landmark: without it the mound looks empty.",
    "applies_to": {
     "box": [
      1026,
@@ -144,6 +176,8 @@
      1092
     ]
    },
+   "id": "abbey-building",
+   "text": "The abbey itself is not drawn, only the floor under it. It needs its landmark: without it the mound looks empty.",
    "for": [
     "decorator",
     "reviewer"
@@ -153,8 +187,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "huts",
-   "text": "The twelve small built rectangles in the yards are huts nobody enters: solid, no door on purpose. The game map leaves them out. The open sheds are not drawn.",
    "applies_to": {
     "box": [
      700,
@@ -163,6 +195,8 @@
      1290
     ]
    },
+   "id": "huts",
+   "text": "The twelve small built rectangles in the yards are huts nobody enters: solid, no door on purpose. The game map leaves them out. The open sheds are not drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -172,8 +206,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pond-edge",
-   "text": "The pond is a hole in the floor with its shore as a thin water edge; the shore line is yours to keep under the pond. The rock pillar at (1254, 1044) is not cut out of the floor.",
    "applies_to": {
     "box": [
      1229,
@@ -182,6 +214,8 @@
      1047
     ]
    },
+   "id": "pond-edge",
+   "text": "The pond is a hole in the floor with its shore as a thin water edge; the shore line is yours to keep under the pond. The rock pillar at (1254, 1044) is not cut out of the floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -191,8 +225,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pond-south-ledge",
-   "text": "The line across the way at (1249, 1057) is a drop of 2.7 to 4 yalms, not a mistake: nobody walks up there.",
    "applies_to": {
     "box": [
      1238,
@@ -201,6 +233,8 @@
      1062
     ]
    },
+   "id": "pond-south-ledge",
+   "text": "The line across the way at (1249, 1057) is a drop of 2.7 to 4 yalms, not a mistake: nobody walks up there.",
    "for": [
     "decorator",
     "reviewer"
@@ -210,8 +244,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "dark-hollows",
-   "text": "Four dead ends stop at a slanted line: a pit lies behind each, at (604, 1008), (996, 1236), (1592, 1124) and (1132, 732). No floor. The game map has gold spots at the first three.",
    "applies_to": {
     "box": [
      587,
@@ -220,17 +252,17 @@
      1245
     ]
    },
+   "id": "dark-hollows",
+   "text": "Four dead ends stop at a pit each: (604, 1003), (996, 1238), (1579, 1122) and (1131, 737), wall-66 to wall-69. They are marked data-pit, compose fills them brown. The data flags their bottoms as water, but what one sees is black: no water there. The game map has gold spots at the first three; it does not draw the fourth, nor its dead end.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "exit-road",
-   "text": "The road past the exit goes east and then north, as in the data. The game map draws it straight north. The drawn piece ends at (1377, 740).",
    "applies_to": {
     "box": [
      1348,
@@ -239,6 +271,8 @@
      820
     ]
    },
+   "id": "exit-road",
+   "text": "The road past the exit goes east and then north, as in the data. The game map draws it straight north. The drawn piece ends at (1377, 740).",
    "for": [
     "decorator",
     "reviewer"
@@ -248,8 +282,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "way-to-85-0",
-   "text": "At (543, 1088) the way south is drawn as open floor, not as a room behind door _2d2: the game map draws it as a way, and people walk through it to the other map. The west branch of the game map belongs to map 85/0.",
    "applies_to": {
     "box": [
      527,
@@ -258,6 +290,27 @@
      1126
     ]
    },
+   "id": "way-to-85-0",
+   "text": "At (543, 1088) the way south is drawn as open floor, not as a room behind door _2d2: the game map draws it as a way, and people walk through it to the other map. A stone wall with the door in it stands at the edge of this map: its two short ends are wall-73 and wall-74, the gap is the door. The west branch of the game map belongs to map 85/0.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     964,
+     1122,
+     998,
+     1150
+    ]
+   },
+   "id": "south-west-bridge-foot",
+   "text": "The two ledges at the foot of the south-west bridge are rock faces of 2 to 4 yalms. The way up from the yard goes between them at (970, 1135): keep it clear.",
    "for": [
     "decorator",
     "reviewer"
@@ -267,14 +320,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "south-west-bridge-foot",
-   "text": "The two ledges at the foot of the south-west bridge are rock faces of 2 to 4 yalms. The way up from the yard goes between them at (970, 1135): keep it clear.",
+   "id": "abbey-ditch",
+   "text": "The ditch round the abbey's mound, wall-70 to wall-72: open, with a dark bottom and no floor people walk, so three pits (W-12). The game map draws one plain line there. It is dry: no water in it. The bent bridge crosses it between wall-70 and wall-71.",
    "applies_to": {
     "box": [
-     964,
-     1122,
-     998,
-     1150
+     1012,
+     1012,
+     1088,
+     1109
     ]
    },
    "for": [
@@ -283,7 +336,26 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "abbey-hollow",
+   "text": "The hook-shaped ledge east of the abbey is the edge of a small hollow, about 3 to 5 yalms deep at its east end; one walks in from the west. The line that runs on from it is a rock bank of 1 to 2 yalms. It stops short of the river's wall on purpose: the ground behind it is open there.",
+   "applies_to": {
+    "box": [
+     1092,
+     1068,
+     1118,
+     1094
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -315,6 +387,36 @@
    },
    "outputs": {
     "drawing.svg": "0b4e35c1392e7c3780a027b58c6f76b3d239c316"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   },
+   "outputs": {
+    "drawing.svg": "bd22ec99e2ddceb3ff9198706fff413292a5a34b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   },
+   "outputs": {
+    "drawing.svg": "a482c111dd2ef1fd26ae89d52a6b642d9d3f8e1d"
    }
   }
  ]
