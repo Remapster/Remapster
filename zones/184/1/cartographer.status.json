@@ -19,12 +19,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "stair-tops-open",
-   "text": "The top end of each spiral, at u 704, has no line on purpose: it is the passage to map 2 at 12 yalms. The hall beside it lies at 0, so there is a 12 yalm face there that no one climbs. In the south-west people do walk below it, out of the west corridor. Stairs drawn up to u 704, and the button to map 2 there, make this clear.",
+   "id": "stair-top-line",
+   "meant": true,
+   "text": "The line across the top end of this spiral, at u 704, is the edge of the stairs 12 yalms above the hall floor. The passage to map 2 leads on over it at that height, so it shuts nothing for people on the stairs. The way in from the hall is the open foot on the east side, at v 832.",
    "applies_to": {
     "box": [
      696,
@@ -42,8 +60,9 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stair-tops-open-south",
-   "text": "As stair-tops-open, for the south-west spiral.",
+   "id": "stair-top-line-south",
+   "meant": true,
+   "text": "The line across the top end of this spiral, at u 704, is the edge of the stairs 12 yalms above the hall floor. The passage to map 2 leads on over it at that height, so it shuts nothing for people on the stairs. The way in from the hall is the open foot on the east side, at v 1216. The way out of the west corridor passes below the line.",
    "applies_to": {
     "box": [
      696,
@@ -171,6 +190,21 @@
    },
    "outputs": {
     "drawing.svg": "1e9301a90fe09713a47b4b028c0f664a38b2f071"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   },
+   "outputs": {
+    "drawing.svg": "0c5f6898976074a6f364ca5f1b435d655bb5fc15"
    }
   }
  ]

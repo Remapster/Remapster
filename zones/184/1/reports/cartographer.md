@@ -1,6 +1,9 @@
-# Lower Delkfutt's Tower, 184/1: round r0
+# Lower Delkfutt's Tower, 184/1: round r1
 
-No remarks and no findings this round.
+## This round
+- F001: a wall line now closes the top end of both spirals at u 704, 12 yalms above the hall. Each spiral has one opening, its foot on the east side.
+- F002: the sides of the way past the south exit are solid and fade.
+- Nothing else changed. There are no remarks.
 
 ## Drawn
 - One ground floor with built walls. The halls are circles of 54 px radius on a 64 px grid, in the data and here. The corridors are ruled straight with their cut corners.
@@ -16,7 +19,6 @@ No remarks and no findings this round.
 - The faint outer outline of the tower.
 
 ## Unsure
-- The top ends of the spirals are open, as passages are. A line there would show the 12 yalm face above the hall, but would close the way to map 2.
 - Water or pit for the four grated pits. I followed the game map: water.
 - Whether the outer outline of the tower should be on the map, as decoration.
 - compose turns the arcs of the longer walls into short straight pieces. It shows when zoomed in; the drawing itself has true arcs.
