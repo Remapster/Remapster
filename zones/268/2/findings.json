@@ -1,0 +1,80 @@
+{
+ "format": "remapster-findings/2",
+ "map": "268/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:39Z",
+   "reviewed": {
+    "decor.svg": "3ef46003daa1a71993f160ded120e2582e7ff2ae",
+    "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2b68685ed7805fd298cd39ec6a416cf9407572b1"
+   },
+   "coverage": {
+    "F-6": "no floor in the data, bare paper, right",
+    "G-6": "north-west chamber and the tunnel east of it closed and smooth, as in the data",
+    "F-7": "tunnel and the rock island with a way all round it, walls join",
+    "G-7": "only the tunnel along the north edge, clean",
+    "H-6": "tunnel and west half of the north-east chamber, walls closed and as in the data",
+    "I-6": "north-east chamber and the way south, clean",
+    "H-7": "upper dead end with zone_to on floor, shape right; its height (about 20) hardly shows in the tone",
+    "I-7": "pointed side cave, tunnel east and the start of the south stub, all open to each other",
+    "E-7": "west bulge of the ring cave, its wall runs on into E-8",
+    "E-8": "only the last of the bulge in the north-east corner, clean",
+    "F-8": "ring cave opens east round the rock spur at c1 and the tunnel runs south; both ways open, as on the game map",
+    "J-7": "tunnel fork with the pointed cave east and the way south, rock nose at a3 as in the data",
+    "I-8": "end of the south stub closed, north-west corner of the east chamber joins",
+    "J-8": "tunnel opens into the east chamber, no line across",
+    "G-8": "side cave and the ramp down to the large hall, sides smooth and even; plain floor is right for a ramp",
+    "F-9": "south-west chamber, open to its tunnel, outline as in the data",
+    "G-9": "ramp opens into the large hall, no line across",
+    "H-8": "low dead end with zone_from_2 and the ramp into the hall, clean; its height (about -10) hardly shows in the tone",
+    "H-9": "large hall open to all three ways, stalagmites rightly left out",
+    "I-9": "ramp up to the east chamber, sides even, joins the hall and the chamber",
+    "F-10": "south wall of the south-west chamber, closed, nothing south of it in the data",
+    "J-9": "south arm of the east chamber, closed, as in the data",
+    "I-10": "basin filled with water up to its wall, wall unbroken",
+    "J-10": "east tip of the basin, water and wall meet",
+    "H-10": "shore line meets both basin walls, water fills the basin as on the game map",
+    "H-11": "foot of the basin wall, closed",
+    "I-11": "south wall of the basin, closed, small bumps as in the data"
+   },
+   "summary": "The cave reads at once: every tunnel, chamber and dead end of the game map is there, all ways are open, all walls close, and the south basin is water as on the game map. One blemish: the floor has a single tone although it climbs from about -10 to 20 yalms."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/a1",
+   "box": [
+    952,
+    884,
+    1064,
+    1000
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor shows none of its heights",
+   "text": "The low dead end (about -10 yalms), the large hall (0), the upper caves (about 10) and the high dead end (about 20) all have exactly the same colour in map.svg, so nothing tells that the two dead ends, some 40 px apart, lie 30 yalms from each other in height, or that the tunnels at G-8 and I-9 are ramps. mg tone 268/2 shows why: no point is set, and one step of tone is 15 yalms with a range of 120. H-01 and H-02 want higher floor lighter and a long ramp going from shade to shade. Right would be a slight difference: main floor kept at about 10, the high dead end a shade lighter, the hall and the low dead end darker, never as dark as the water. Try closer points for lowest and highest with mg tone. If the tool holds the range at its minimum, or low natural ground is to stay plain, say so and leave it as it is. Also in: H-7, H-9, G-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
