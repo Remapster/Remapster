@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "184/2",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -107,6 +107,64 @@
     "F-7": "treads run on past x=704 without a seam; ledge-1 ends free where the first step is level with the floor"
    },
    "summary": "All three spiral stairs now read as on the game map: the one up goes on over the room to the line that parts its top from its foot, and the two down go round to the edge of the upper floor. The rest of the map is as it was, true to the data and with every way open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:29Z",
+   "reviewed": {
+    "decor.svg": "85457e45b2ad3053d1cf186f15cdec143fe87d95",
+    "drawing.svg": "28206b96627359a953c09dab45b259e6acd72491",
+    "labels.json": "69893d583c2e2aba22e09030f0fda3f8ad3a7c61",
+    "map.svg": "5167356f213f09f60b51666fc88ce3dc403d0383"
+   },
+   "coverage": {
+    "K-9": "straight corridor, unchanged",
+    "K-10": "tower outline recoloured, corridor bend unchanged",
+    "I-9": "hall lobe, stair wall and treads clean",
+    "J-9": "foot of the stairs up is open from the south, treads start at y=1216, clean",
+    "I-10": "ledge-3 rightly crosses the west corridor's mouth, the way runs on under the flight; no covered walls to dash there",
+    "J-10": "quarter is plain main floor, open to the corridor and the stairs; the line at x=1216 ends the flight above it; the rim's free end is cut off square: raised, low",
+    "G-9": "hall lobe and head of the south-west room, unchanged",
+    "H-9": "south alcove and corridor open, unchanged",
+    "G-10": "alcove of the south-west room, unchanged",
+    "H-10": "round south room unchanged; the third floor's ring stays rightly out",
+    "E-9": "ring of the south stairs down closed, unchanged",
+    "F-9": "treads, ledge-2 and alcove unchanged; the ledge's free end is level with the floor",
+    "E-10": "tower outline recoloured, stairs' outer wall unchanged",
+    "F-10": "stepped wall, unchanged",
+    "K-7": "junction open, unchanged",
+    "K-8": "junction to the round east room open, unchanged",
+    "I-7": "short corridor open, its east wall still straight",
+    "J-7": "corridor mouth open, unchanged",
+    "I-8": "east alcove of the hall, unchanged",
+    "J-8": "round east room with its hole, unchanged",
+    "G-7": "hall walls join, unchanged",
+    "H-7": "north alcove and corridor open, unchanged",
+    "G-8": "stepped hall wall, unchanged",
+    "H-8": "closed block of the hall, unchanged",
+    "E-7": "ring of the stairs down still closed, unchanged",
+    "F-7": "treads and ledge-1 unchanged; its free end is where the first step is level with the floor",
+    "E-8": "round west room, unchanged",
+    "F-8": "corridor and hall wall, unchanged",
+    "K-6": "tower outline recoloured, corridor bend unchanged",
+    "I-5": "corridor mouth into the north-east hall open, unchanged",
+    "J-5": "tower outline recoloured, hall wall unchanged",
+    "I-6": "west alcove and corridor open, unchanged",
+    "J-6": "east alcove and corridor open, unchanged",
+    "G-5": "head of the hall, unchanged",
+    "H-5": "bend of the north corridor, unchanged",
+    "G-6": "alcove and corridor mouth open, unchanged",
+    "H-6": "two corridors with a wall band between, unchanged",
+    "F-5": "tower outline recoloured, shape as before; hall wall unchanged",
+    "E-6": "tower outline recoloured; ring of the stairs down unchanged",
+    "F-6": "hall wall unchanged",
+    "H-3": "Second Floor stands centred under the title, clear of the grid lines and the outline",
+    "H-4": "tower outline in its new class, pale and thin, clean",
+    "F-11": "tower outline recoloured, foot of the south-west room unchanged",
+    "G-11": "foot of the south-west room, unchanged"
+   },
+   "summary": "The stairs up to the third floor are open at their foot again: the south-east quarter is plain floor, reached from the east corridor and from under the flight, and a line ends the flight above it. The name Second Floor and the tower's outline are as on the zone's other maps. Only a blemish at the end of the stair's rim is left."
   }
  ],
  "findings": [
@@ -294,6 +352,13 @@
       "ledge-5",
       "ledge-t43ae3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The south-east quarter is plain main floor, open to the east corridor and to the foot of the stairs, and its stair lines are gone. I agree with both points of the reply. No dashes: the walls below run within about 6 px of the flight's own edge, and between them the room is open. The line at x=1216 is right too: it is the edge of the flight's end, 12 yalms over the floor (W-05), it belongs to the upper level as ledge-3 does and closes no way, and without it F001 would come back."
     }
    ],
    "role": "cartographer",
@@ -314,7 +379,7 @@
    "category": "wrong",
    "title": "the stairs up to 184/3 are closed at their foot",
    "text": "ledge-4 closes the mouth of the east corridor and ledge-5 the foot of the stairs, so no way leads onto the stairs to 184/3. In the data the south-east quarter, x 1216 to 1270, y 1219 to 1270, is floor at 16 yalms, level with the corridors, and the stairs start from it at (1252, 1216), going up north, west, then south. The flight drawn over that quarter (floor-6) is the last one, 28 to 32 yalms; it belongs to 184/3, which draws it. Right: that quarter is plain main floor, open to the east corridor and to the foot of the stairs. The west corridor runs under the upper flight to it, as the west corridor of 184/1 runs under its stairs at (670, 1216): the flight's edge stays there, and the covered walls below are dashed. The stair lines on that quarter go too (the decorator's). The game map draws the circle closed, but no wall may cross a way people walk (W-04, E-01, Z-02).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -342,6 +407,13 @@
      "changed": [
       "tower-outline"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outline is rm-s-decoration with data-unreached, as the finding asks, and is drawn pale with its shape unchanged."
     }
    ],
    "role": "decorator",
@@ -359,7 +431,7 @@
    "category": "design",
    "title": "the tower's outline has another line style than on the other maps",
    "text": "The faint outline of the tower is rm-s-slope here, and rm-s-decoration with data-unreached=\"1\" on 184/1, 184/3 and 184/15. Right: the same class and mark as on those (Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -387,6 +459,13 @@
      "changed": [
       "floor.second"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Second Floor stands centred at (1024,416) as a place label, clear of the grid lines and 47 px from the outline."
     }
    ],
    "role": "decorator",
@@ -401,7 +480,37 @@
    "category": "missing",
    "title": "the name Second Floor is missing",
    "text": "The game map prints ~Second Floor~ under its title, near (1024, 416). 184/15 has its own, Basement, as a place label at (1024, 416); 184/1, 184/2 and 184/3 have none. Right: \"Second Floor\" in the same type at the same position as Basement on 184/15 (N-03, Z-01).",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "J-10/a1",
+   "box": [
+    1230,
+    1212,
+    1240,
+    1226
+   ],
+   "ids": [
+    "ledge-t43ae3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The free end of the stair's rim is cut off square",
+   "text": "The inner rim of the stairs up ends in the open at (1235,1221), beside the foot of the stairs, and is drawn there at full width with a square end. W-10 asks for a taper at an end in the open, as compose gives the free ends of ledge-1 and ledge-2 at the stairs down. No other wall line is within 6 px of this end. Right would be a point, like those two. The cartographer's line itself is right: the data has the rim there, over 1 yalm high.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
