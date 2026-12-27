@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "269/1",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -94,6 +94,44 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7/c2",
+   "box": [
+    1022,
+    848,
+    1050,
+    882
+   ],
+   "ids": [
+    "wall-8",
+    "wall-t7b60f",
+    "wall-tce666",
+    "wall-t71b7e"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The four large lava pits lack the lobe behind the cave wall",
+   "text": "The game map draws each large lava as one shape that goes on through the cave wall, and the texture has its dark red lobe there. 269/2 shows these lobes, here the pits stop at the wall. Right: each outline takes in its lobe, from the texture, still one closed line with data-pit=\"1\": wall-8 to the west, to about x 996; wall-t7b60f to the north, to about y 840; wall-tce666 to the east, to about x 1428; wall-t71b7e to the south, to about y 1080. The five small round pits are right as they are. Also in: F-7, G-7, K-8, J-8.",
+   "status": "open"
   }
  ]
 }
