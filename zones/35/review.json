@@ -1,0 +1,407 @@
+{
+ "format": "remapster-findings/2",
+ "map": "35",
+ "next_id": 12,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:38Z",
+   "reviewed": {
+    "35/1": "58e596f83ef85301d4d8c89bef8a57cb1e06b3b2",
+    "35/2": "31a426ef6cc963ead1e1d1572c46baf33b3388ef",
+    "35/3": "e3c568f34b1724be392e45a0bf69761a6bd7c371",
+    "35/4": "3e2b4f4e7cd5e11e6321c932d0774baa4488820f"
+   },
+   "summary": "The four maps fit together: names and titles agree, no floor is on two maps, and every arm with a lift machine has its counterpart at the same px on the next map. They do not yet look like one hand. The lift machine is drawn in three ways and is missing on 35/1, the one-way arrows are on 35/2 only, and 35/3 shows the shafts as holes and leaves out the bridge in its middle hall.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "35/1",
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    494,
+    1078,
+    530,
+    1112
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The lift machines are missing at the ends of the tower arms",
+   "text": "The six-sided room at the end of each tower arm is empty here. Map 35/2 draws a machine in the same rooms (for instance west-tower-machine-s with west-tower-machine-s-legs), 35/3 and 35/4 draw rings. In 3D the machine is the same on all four maps, seen from (512, 1062) to the south. A player who goes from one map to the next meets it at the same spot, but on this map the arm looks like an empty dead end (Z-01). Right: the machine as 35/2 draws it, a ring open towards the arm (rm-s-building) with three short legs (rm-s-decoration), in the middle of each room: (512, 1094), (890, 576), (1536, 826), (902, 1536) and (1414, 1536). In the middle hall at (1024, 1088) the platform and its bridge are drawn already; add there the ring round the platform's end and the legs, as central-machine and central-machine-legs on 35/2. Also in: G-5, L-6, G-12, K-12, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "35/3",
+   "role": "cartographer",
+   "cell": "D-8",
+   "box": [
+    492,
+    940,
+    532,
+    980
+   ],
+   "ids": [
+    "wall-1",
+    "wall-122",
+    "wall-244",
+    "wall-365",
+    "wall-487",
+    "wall-608"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shafts are marked as holes, but no floor lies below them",
+   "text": "The six shafts in the middle of the halls have data-hole and so the grey fill of a hole people can drop through. The same shafts on 35/1 and 35/2 are pits (data-pit, brown). walkable.geojson of all four maps, put at their places in the zone, overlaps nowhere, so there is no floor people walk below any of them on another map, and this map's own floor has none inside the shafts either. By W-12 they are pits; as drawn, a player takes them for a way down. Right: data-pit=\"1\" in place of data-hole on these six lines. Also in: H-5, H-9, L-8, F-12, J-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "35/3",
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    1006,
+    1070,
+    1042,
+    1106
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The bridge to the machine in the middle hall is not drawn",
+   "text": "The shaft round the machine at (1024, 1088) is closed all the way round, so nobody seems able to reach the machine. The floor data has a bridge from the south rim to it, about x 1020 to 1028, y 1092 to 1104, and a platform under the ring. 35/1 (wall-181) and 35/2 draw the same room with that bridge and platform as floor inside the pit. Right: the shaft's outline runs along the bridge and round the platform, and both are floor, as on 35/1 and 35/2 and as W-12 has it for a lift.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "35/1",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    880,
+    940,
+    912,
+    964
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrows at the four balconies",
+   "text": "The four balconies lie 6 yalms above the hall in front of them and have an open edge with no railing (seen in 3D from the hall): people can drop down and not get back up. 35/2 has a red arrow at each balcony of this kind (drop-1 to drop-6); here there is none, so one and the same place reads as a closed edge on this map (E-09, Z-01). Right: the stencil rm-one-way across the front edge of each, as on 35/2: at about (896, 950) and (1152, 950) pointing up, and at about (896, 1290) and (1152, 1290) pointing down. Also in: I-7, G-10, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "35/3",
+   "role": "decorator",
+   "cell": "C-8",
+   "box": [
+    418,
+    926,
+    452,
+    994
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrows at the ten balconies",
+   "text": "Each of the five halls has two balconies 6 yalms above the floor in front of them, with an open edge and no railing, the same in 3D as those of 35/2. There each has a red arrow (drop-1 to drop-6); here none has (E-09, Z-01). Right: the stencil rm-one-way across the front edge of each, pointing away from the hall's middle: west hall at about (434, 960) and (590, 960), east hall (1458, 960) and (1614, 960), north hall (1024, 498) and (1024, 654), south-west hall (768, 1458) and (768, 1614), south-east hall (1280, 1458) and (1280, 1614). Also in: E-8, K-8, M-8, H-4, H-5, F-11, F-13, J-11, J-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "35/3",
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    494,
+    1078,
+    530,
+    1112
+   ],
+   "ids": [
+    "ring.north.west",
+    "ring.north.west-inner",
+    "ring.north.east",
+    "ring.north.east-inner",
+    "ring.east.north",
+    "ring.east.north-inner",
+    "ring.east.south",
+    "ring.east.south-inner",
+    "ring.south-east.west",
+    "ring.south-east.west-inner",
+    "ring.south-east.east",
+    "ring.south-east.east-inner",
+    "ring.south-west.west",
+    "ring.south-west.west-inner",
+    "ring.south-west.east",
+    "ring.south-west.east-inner",
+    "ring.west.north",
+    "ring.west.north-inner",
+    "ring.west.south",
+    "ring.west.south-inner",
+    "ring.middle",
+    "ring.middle-inner"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The lift machines are drawn otherwise than on 35/2",
+   "text": "Here the machine is two closed rings, one in the other; on 35/2 it is one ring, open towards the arm, with three legs; on 35/4 one thin ring. In 3D and from above it is the same thing on all of them: one ring on three legs, with the way in from the arm. One landmark has one drawing (Z-01), and that of 35/2 is nearest to its shape. Right: replace the rings by the drawing of 35/2 at the same middles, each turned so that the opening faces its arm; at (1024, 1088) it opens to the south, to the bridge. Also in: G-5, I-5, D-6, L-6, L-9, E-12, G-12, I-12, K-12, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "35/4",
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    494,
+    1078,
+    530,
+    1112
+   ],
+   "ids": [
+    "north-hall.arm-ring",
+    "west-hall.arm-ring",
+    "east-hall.arm-ring",
+    "south-west-hall.arm-ring",
+    "south-east-hall.arm-ring"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The lift machines are drawn otherwise than on 35/2",
+   "text": "The machine at the end of each arm is one thin, closed ring here; 35/2 draws the same thing as a stronger ring, open towards the arm, with three legs. In 3D it is the same on both. One landmark has one drawing (Z-01), and that of 35/2 is nearest to its shape. Right: replace the five rings by the drawing of 35/2 at the same middles, each turned so that the opening faces its arm. Also in: G-5, L-6, G-12, K-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "35/1",
+   "role": "cartographer",
+   "cell": "D-8",
+   "box": [
+    492,
+    940,
+    532,
+    980
+   ],
+   "ids": [
+    "wall-26",
+    "wall-54",
+    "wall-83",
+    "wall-112",
+    "wall-141",
+    "wall-181"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shafts have pointed corners, on 35/2 and 35/3 blunt ones",
+   "text": "The shafts are alike on all three maps in the texture and the floor data: the four corners are wide and blunt. 35/2 (wall-18) and 35/3 (wall-122) draw them so; here each corner is a pointed diamond, so the same room looks like another one. Right: the outline of 35/2 at the same middles; the bridge and platform inside wall-181 stay. Also in: H-5, H-9, L-8, F-12, J-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "35/2",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1004,
+    1008,
+    1044,
+    1040
+   ],
+   "ids": [
+    "hall-column-1",
+    "hall-column-2",
+    "hall-column-3",
+    "hall-column-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Columns are drawn in one hall only",
+   "text": "The hall north of the middle has four ovals for its columns. The same kind of hall stands four times on 35/1, round its middle hall, and once on 35/3 at (1024, 1024), with the same columns in the texture, and has none there; the game map draws none on any map. The level of detail is to look like one hand (Z-01). Right: take out these four ovals.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "35/3",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1010,
+    874,
+    1038,
+    976
+   ],
+   "ids": [
+    "column.1",
+    "column.2",
+    "column.3",
+    "column.4",
+    "column.5",
+    "column.6",
+    "column.7",
+    "column.8",
+    "column.9",
+    "column.10",
+    "column.11",
+    "column.12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Columns are drawn in the long hall only here",
+   "text": "The long hall has twelve dots for its columns. The two long halls of 35/1, at (1024, 928) and (1024, 1248), have the same columns in 3D and no dots, and the game map draws none on any map. The level of detail is to look like one hand (Z-01). Right: take out these twelve dots.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "35/3",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    1012,
+    796,
+    1036,
+    830
+   ],
+   "ids": [
+    "wall-td2748",
+    "wall-616"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north corridor is cut off square instead of fading out",
+   "text": "The corridor north of the long hall ends open at y 800, where the data's floor ends, with both walls and the floor cut off square. The open way at the south of 35/1 runs on a little and fades out (floor-18, in context). The two look like two hands (Z-01, E-02). In 3D the corridor ends in an open arch with no floor behind it, so leaving it open is right. Right: a short piece of floor in context past y 800, at least 32 px, as on 35/1. If you know that the way is no exit or passage, say so, and it can stay without.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "35/1",
+  "35/2",
+  "35/3",
+  "35/4"
+ ]
+}
