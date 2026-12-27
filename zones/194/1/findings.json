@@ -1,0 +1,60 @@
+{
+ "format": "remapster-findings/2",
+ "map": "194/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:25Z",
+   "reviewed": {
+    "decor.svg": "bfcc05ef2d969b54ba32676a4a63e8f5790add41",
+    "drawing.svg": "30ee9fa4ccc871fbfeb728e1130b7bc4488bdf2e",
+    "labels.json": "5cce02fd70626e5cf959d9694207ade9178173c8",
+    "map.svg": "51e66b89fde7860091479a44d92a4f9147acf7de"
+   },
+   "coverage": {
+    "H-5": "north-west hall and both stairways match the data and the game map; walls join, stair lines are thin and lie on the slopes",
+    "I-5": "the way past the exit fades out about where the game map ends it, and the arrow starts just after it; leaving out the crossing way behind the zone line is right, as the game map has none",
+    "G-6": "west side hall and its corridor match the data and the game map; closed on the west as it should be",
+    "H-6": "hall outline and the point at (991, 744) are as on the game map; platforms and pillars match the 3D view. The loose ends lint names are the platforms' open sides at their flights. The drops listed are the sides of those flights, 1.6 to 2.8 yalm long and about 4 px apart: no room for a line",
+    "I-6": "east side hall matches; the opening for door _5e4 is right to be there, but is wider than the door (see the finding)",
+    "H-7": "south end of the hall matches the data and the game map; the two south platforms are like the others, and their loose ends and drops are the same case as in H-6"
+   },
+   "summary": "A small tower map that follows the game map's shape and adds the true sizes, the stairways, the six platforms, the two pillars and the way on to map 194/5. The ways are clear, the walls join and the exit is named as on the game map. One blemish: the opening at door _5e4 comes out as wide as the corridor behind it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-6/b4",
+   "box": [
+    1132,
+    790,
+    1142,
+    810
+   ],
+   "ids": [
+    "wall-t675c5",
+    "wall-teb89f"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The opening at door _5e4 is as wide as the corridor",
+   "text": "Door _5e4 at (1136, 800) is 4.5 yalm wide, 7.3 px, and the corridor behind it 12 px. In drawing.svg wall-t675c5 runs down to (1136, 796) and wall-teb89f up to (1136, 804), which leaves 8 px for the door. In map.svg both end at the corridor's walls, at y 794 and y 806, so the opening is 12 px between the lines and no door shows. The likely cause is the cut of line ends up to 4 px too long: the last 2 px past wall-t675c5.1 and wall-teb89f.1 are taken for such ends. Right would be to keep these two ends, as they are the sides of a door (R-06: a doorway has its true width). `svgq.py doors` reads drawing.svg and so does not see it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
