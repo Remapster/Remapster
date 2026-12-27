@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a2c06625bbc5e2a44f30dee5d2956e132f6b0860",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -100,62 +118,59 @@
   {
    "applies_to": {
     "box": [
-     566,
-     802,
-     600,
+     560,
+     736,
+     628,
      848
     ]
    },
    "id": "closed-gate-e7",
-   "meant": true,
-   "text": "The line across the way is a palisade that shuts it: walked floor ends there. The way behind it is drawn as on the game map, stepped back (F-03). No exit label.",
+   "text": "The way is shut by a palisade and ends at this line, as a closed wall. Everything behind it is left out on purpose (E-11, #350), though the texture and the game map still show it: draw nothing there, no floor, trees, landmark, name or arrow. That includes the beastmen's hut at (576, 809).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
    "applies_to": {
     "box": [
-     534,
+     532,
      1452,
-     652,
+     656,
      1572
     ]
    },
    "id": "closed-gate-e11",
-   "meant": true,
-   "text": "The line across the way is a closed stone gate. The way behind it is drawn as on the game map, stepped back (F-03). The data has lost a piece of ground at E-12, box (608, 1472) to (656, 1504), behind the gate; the wall there keeps its old line, up to 8 px inside the empty part, because nobody gets there and the game map draws the way whole. No exit label.",
+   "text": "The way is shut by a closed stone gate and ends at this line, as a closed wall. Everything behind it is left out on purpose (E-11, #350), though the texture and the game map still show it: draw nothing there, no floor, trees, landmark, name or arrow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
    "applies_to": {
     "box": [
-     966,
-     1334,
-     1003,
-     1414
+     964,
+     1332,
+     1008,
+     1440
     ]
    },
    "id": "closed-gate-h11",
-   "meant": true,
-   "text": "The line across the way is a closed stone gate. The way behind it is drawn as on the game map, stepped back (F-03). No exit label.",
+   "text": "The way is shut by a closed stone gate and ends at this line, as a closed wall. Everything behind it is left out on purpose (E-11, #350), though the texture and the game map still show it: draw nothing there, no floor, trees, landmark, name or arrow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
    "applies_to": {
@@ -168,14 +183,33 @@
    },
    "id": "gorge-stepped-back",
    "meant": true,
-   "text": "No path reaches the foot of the gorge in this zone: banks, low bridge, the cave behind the waterfall and the side tunnels keep the original's shapes, with half as strong lines (F-03). The timber bridge at (720, 976) is reached and stays full.",
+   "text": "No path reaches the foot of the gorge in this zone: banks, low bridge, the cave behind the waterfall and the north side tunnel keep the original's shapes, with half as strong lines (F-03). They stay, although this is an alternate: no gate, wall or palisade shuts them off, they lie open below the cliffs people walk along, and the game map draws the creek. Whether E-11 is meant to take them out too is for the reviewer or the editors to say. The timber bridge at (720, 976) is reached and stays full.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
+  },
+  {
+   "applies_to": {
+    "box": [
+     426,
+     1046,
+     446,
+     1078
+    ]
+   },
+   "id": "lost-exit-c8",
+   "text": "The south side tunnel at C-8 was the way to the original's exit. The exit is gone and nobody can reach the tunnel, so it is taken out whole and the bank is closed where it began (E-11), instead of a line across its far end as F004 proposed. The north tunnel never was an exit: it stays, closed at its end, as part of the gorge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
   },
   {
    "id": "caves-covered",
@@ -246,14 +280,14 @@
   },
   {
    "id": "watchtowers",
-   "text": "New round stone watchtowers, about 10 yalm wide, at (513, 1074), (731, 1119), (799, 1129), (838, 970), (945, 1272), (1022, 1182), (1125, 923), (1154, 771), (1182, 1054) and (1258, 1118). They are not drawn: the floor runs on under them, and they would make landmarks. Beastmen's huts stand at (1335, 409) and, behind the palisade, at (576, 809).",
+   "text": "New round stone watchtowers, about 10 yalm wide, at (513, 1074), (731, 1119), (799, 1129), (838, 970), (945, 1272), (1022, 1182), (1125, 923), (1154, 771), (1182, 1054) and (1258, 1118). They are not drawn: the floor runs on under them, and they would make landmarks. A beastmen's hut stands at (1335, 409).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
    "id": "small-things-left-out",
@@ -297,6 +331,22 @@
    },
    "outputs": {
     "drawing.svg": "d01ee01e33dbda22060592d39e2a7e968c5cf371"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a2c06625bbc5e2a44f30dee5d2956e132f6b0860",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   },
+   "outputs": {
+    "drawing.svg": "afbc25959949b71937fb3cb9ffc869d4d9bf4b3b"
    }
   }
  ]
