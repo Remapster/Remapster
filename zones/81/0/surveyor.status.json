@@ -1,0 +1,275 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 0.999; all floor 0.999); marked not floor, in none of these shares: 422.8 m.u.² of reached floor: field.ops[9] 422.8 (hilltops behind the northern cliffs, 85 to 102 yalms high over a field at about 60; the game map ends at the foot of these cliffs); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+    "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+    "walkable.geojson": "c65c89a8be6745f74690d296e9d8aae1b6b2fc70"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trees-removed",
+   "text": "All trees are taken out of the field trim: they hid 30% of the walkable floor. The game map draws tree symbols at many of them. Dark spots on the ground in the picture are the marks under trees, not holes.",
+   "applies_to": {
+    "box": [
+     200,
+     140,
+     385,
+     362
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-way-east",
+   "text": "A tunnel leads from the field at (330, 219) to a closed basin in the east. The trim cuts the rock and roof off it. The game map shows neither tunnel nor basin, but the data says players reach both. It is a covered way. The straight edges and blank areas in the rock beside it are cuts of the trim, not cliffs.",
+   "applies_to": {
+    "box": [
+     329,
+     218,
+     351,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-way-jugner",
+   "text": "The way to Jugner Forest [S] climbs the ramp, passes the gatehouse and turns east into a tunnel. The trim cuts the cliff and roof off it. The exit is at about (341, 366); what lies past it is the way on. The blank area north of the tunnel is rock that was cut away. The dark tip at (331, 368) is an end of the tunnel mesh, not a hole in the ground.",
+   "applies_to": {
+    "box": [
+     329,
+     354,
+     353,
+     377
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-san-doria",
+   "text": "The gate arch, its doors and the vault behind are removed, since the way to Southern San d'Oria [S] runs under them. The city wall on both sides stands; the wall lines break only at the gate.",
+   "applies_to": {
+    "box": [
+     213,
+     183,
+     224,
+     200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-gate-closed",
+   "text": "The wall across the west side of the field has a large closed double door at (197, 220). The data lists no exit here: draw the wall closed.",
+   "applies_to": {
+    "box": [
+     192,
+     208,
+     200,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "palisade-west",
+   "text": "A high palisade with a watchtower behind it stands from cliff to cliff at u = 219. The data still counts the valley west of it as reached, so the trim keeps it as floor. The game map draws this way only to about u = 200. I did not find how players would get past the palisade: please decide whether the valley is drawn, and how far.",
+   "applies_to": {
+    "box": [
+     168,
+     276,
+     220,
+     358
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-south",
+   "text": "Stone walls about 2 yalms or more high form a ruin in the south. The game map draws the long one near v = 357. The ground south of it is floor no path reaches, and the game map draws it as land.",
+   "applies_to": {
+    "box": [
+     205,
+     340,
+     272,
+     385
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hilltops-north",
+   "text": "The tops behind the northern cliffs, at 80 to 102 yalms, are marked as not floor. The data counts part of them as reached, but the game map ends at the foot of the cliffs. Keep the cliff line on the field's side.",
+   "applies_to": {
+    "box": [
+     208,
+     136,
+     346,
+     162
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-under-hill",
+   "text": "The northern stream ends at the hill at (260, 180) and comes out again at (284, 213). There is no walkable way under the hill.",
+   "applies_to": {
+    "box": [
+     256,
+     176,
+     290,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-banks",
+   "text": "The preview has only short pieces of line along the river, and waist_yalm 0.5 did not bring the rest. Take the banks from the water in the picture.",
+   "applies_to": {
+    "box": [
+     208,
+     154,
+     306,
+     350
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fort-tower",
+   "text": "The object at (261, 269) is a stone tower with a battlement, the campaign fort. The data has no room in it. The low lines round it are wooden fences.",
+   "applies_to": {
+    "box": [
+     255,
+     263,
+     267,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliff-structure",
+   "text": "A small stone structure stands against the cliff, its top at 18 to 20 yalms. I did not see it well in 3D.",
+   "applies_to": {
+    "box": [
+     228,
+     318,
+     233,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "square-north",
+   "text": "The game map draws a small square here. The data has only level ground, a lamp and a fence at this spot; the trim removed nothing but trees.",
+   "applies_to": {
+    "box": [
+     294,
+     150,
+     306,
+     163
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+    "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+    "walkable.geojson": "c65c89a8be6745f74690d296e9d8aae1b6b2fc70"
+   },
+   "outputs": {
+    "trim.json": "1d8c59d086ed9bc1c5db89ff88dd5568251b608f"
+   }
+  }
+ ]
+}
