@@ -1,0 +1,130 @@
+{
+ "format": "remapster-findings/2",
+ "map": "160/2",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:00Z",
+   "reviewed": {
+    "decor.svg": "f2e5d77e13a4512514593d928eee6b156f91cf32",
+    "drawing.svg": "7bd299d4fa55d1a84e940ade4290f90bdc098cd6",
+    "labels.json": "e1e9aa9f09ac3f445ecfd118bc32e3a1cf20100d",
+    "map.svg": "9c26f167f1c36c6deb2a71723c28fa6b00b8c554"
+   },
+   "coverage": {
+    "C-3": "empty paper in map and data; the floor's cut end at y 448 lies on its lower edge, see C-4",
+    "C-4": "round chamber fits the data, pale lines as unreached floor; its north end at y 448 is cut off hard, raised as low",
+    "D-4": "tunnel sides follow the rock; pale lines change to full ones at the zone line, as F-03 wants",
+    "E-4": "tunnel bend fits the rock in heights and texture, both sides whole",
+    "D-5": "west arm of the gate hall closed all round, as on the game map",
+    "E-5": "gate _4g0 open at its true width, its sides are rough rock in the 3D view, so uneven lines are right; the four lantern posts (doors _4g3 to _4g6) are small objects on the floor and need no opening; hall sides fit",
+    "F-5": "east arm of the gate hall fits heights and game map; the rest is empty paper",
+    "E-6": "hall floor and both sides fit; the banks inside are smooth slopes and need no line",
+    "F-6": "ramp up to the north hall, no steps in the texture, so plain floor is right; sides whole",
+    "I-5": "passage to 160/1 runs on and fades out",
+    "H-6": "mouth of the northeast tunnel fits, corner at (1004, 815) closed",
+    "I-6": "tunnel climbs as a smooth ramp, no steps in the texture; both sides whole and open at the cut",
+    "G-6": "northwest bay of the north hall fits; dark square is only another ground texture",
+    "F-7": "tunnel runs into the hall with both sides whole, the bend near (788, 820) is closed",
+    "G-7": "hall edge fits; standing stones sit on their marks in the heights, the drops round them are the stones' own sides",
+    "H-7": "east side of the hall follows the rock; stone-n4 and stone-n5 stand at their marks",
+    "G-8": "southwest corner of the north hall fits; stone-w3 and stone-n6 are at their places",
+    "H-8": "east wall whole and in its place, floor even",
+    "F-8": "hall corner fits the rock, stone-w1 and stone-w2 at their marks",
+    "F-9": "round west end of the loop fits, both ways out of it open",
+    "G-9": "short tunnel from the hall to the loop is open at both ends, sides fit",
+    "H-9": "east wall of the hall fits the rock",
+    "I-9": "passage to 160/6 runs on and fades out",
+    "H-10": "wall steps out to the southeast as in the heights, stone-m1 at its mark",
+    "I-10": "ledge-1 lies at the top of the 9 yalm drop and joins both sides; red arrow goes from the tunnel into the hall, head on clear floor",
+    "F-10": "south end of the loop opens into the hall, inner rock closed all round",
+    "G-10": "hall edge fits, stone-m2 at its mark",
+    "F-11": "ledge-t40799 closes the drop from the tunnel to 160/4 and joins both sides; red arrow leads into the hall",
+    "G-11": "southwest wall fits; stones of the middle group at their marks",
+    "H-11": "flat hall floor, even tone; stones stone-s2, stone-s3 and stone-m5 at their marks; the small thing at (1018, 1414) is hanging cloth over a small stone, rightly left out",
+    "I-11": "northeast wall fits, the east group of stones is at its marks",
+    "H-12": "south wall follows the rock",
+    "I-12": "southwest wall of the last bay fits; floor even",
+    "J-11": "rounded northeast corner of the bay fits heights and game map",
+    "J-12": "east wall of the bay whole and in its place; stone-se2 at its mark",
+    "F-12": "passage to 160/4 runs on and fades out",
+    "G-12": "ledge-t664d4 joins both sides of the mouth; red arrow points into the hall but crowds the west wall",
+    "G-13": "passage to 160/3 runs on and fades out",
+    "I-13": "round south end of the bay fits, wall whole",
+    "J-13": "mouth of the southeast tunnel open, both sides whole",
+    "K-12": "chamber edge fits, pillars wall-11 and wall-18 stand on their holes in the data",
+    "K-13": "tunnel opens into the chamber without a line across; pillars wall-16 and wall-17 at their holes",
+    "L-12": "east half of the round chamber fits; lantern tower stands on its mark in the heights",
+    "L-13": "pillars wall-14 and wall-15 at their holes, way round them open",
+    "N-13": "empty is right: the game map's lines here are its compass, and the data has nothing"
+   },
+   "summary": "The map fits the data everywhere: walls are whole, every way is open, the three ledges and the gate are right, and it reads like the game map with the floor it leaves out. Only two blemishes are left: the hard-cut north end of the unreached chamber and one red arrow that crowds a wall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "C-4/b1",
+   "box": [
+    362,
+    446,
+    406,
+    464
+   ],
+   "ids": [
+    "floor-1",
+    "wall-tcd937",
+    "wall-t81565"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The unreached chamber's north end is cut off hard",
+   "text": "At y 448 the floor and its two pale walls stop in one straight, hard edge, right on a grid line, while the four passages fade out. The way is rightly open there, as the zone's data ends (F-04), but its picture shows such an open end fading. Right would be a soft end: for instance a short floor of at least 32 px in context, from (366, 448) to (402, 448) northward, so that compose fades it, with sides as pale as the walls they go on from. It is no exit and gets no label or arrow. If compose cannot fade an end that is neither exit nor passage, or draws the sides in full strength, leave it as it is and say so.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "G-12/c1",
+   "box": [
+    902,
+    1455,
+    940,
+    1555
+   ],
+   "ids": [
+    "one-way-south"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The head of one-way-south crowds the hall's west wall",
+   "text": "The left wing of the arrow's head ends about 2 px from wall-t445ba, near (911, 1478), and its light border bleaches a piece of that wall. E-09 wants room round the head. Move the arrow some 6 to 8 px east along ledge-t664d4, or turn it a little more to the east, so that wing and border keep clear of the wall; the head must also stay clear of stone-s1 at (956, 1462), and the tail in the tunnel. one-way-north and one-way-west are fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
