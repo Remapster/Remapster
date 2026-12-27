@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6ddd13a2b6bad6c9095664122a4d5c49878eada8",
+    "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+    "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+    "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+    "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+    "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tunnel-stairs",
-   "text": "New against the original (row 1 of the brief): the tunnel climbs in three long flights of real steps, y 1094-1144, 1157-1207 and 1221-1271, with flat landings between. The height map rises evenly over each whole flight and the 3D view shows treads also outside the six dark bands of the texture, so the flights are drawn longer than those bands. The treads are 4 px apart and stop 2 to 4 px short of the ends of each flight, because compose adds a tread of its own across a shorter gap and the landings would be lost. The tunnel is now a covered way; the stairs stay in it, as F003 allows.",
    "applies_to": {
     "box": [
      1176,
@@ -52,7 +68,9 @@
      1274
     ]
    },
+   "id": "tunnel-stairs",
    "meant": true,
+   "text": "New against the original (row 1 of the brief): the tunnel climbs in three long flights of real steps, y 1094-1144, 1157-1207 and 1221-1271, with flat landings between. The height map rises evenly over each whole flight and the 3D view shows treads also outside the six dark bands of the texture, so the flights are drawn longer than those bands. The treads are 4 px apart and stop 2 to 4 px short of the ends of each flight, because compose adds a tread of its own across a shorter gap and the landings would be lost. The tunnel is now a covered way; the stairs stay in it, as F003 allows.",
    "for": [
     "reviewer",
     "cartographer"
@@ -62,8 +80,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "statues-not-in-data",
-   "text": "Not settled: the two statue symbols of the original, at (930, 1056) and (1056, 1124), are kept. The data of this map shows no statue at either. The first spot is plain floor between two new braziers; in the small round room a brazier stands at (1056, 1120). The geometry may leave out figures the game places itself, and the brief does not list a statue as gone, so I did not remove them. If they are known to be absent in this time, take both out. F002 now asks an editor this; until it is answered the four shapes stay.",
    "applies_to": {
     "box": [
      920,
@@ -72,6 +88,8 @@
      1134
     ]
    },
+   "id": "statues-not-in-data",
+   "text": "Not settled: the two statue symbols of the original, at (930, 1056) and (1056, 1124), are kept. The data of this map shows no statue at either. The first spot is plain floor between two new braziers; in the small round room a brazier stands at (1056, 1120). The geometry may leave out figures the game places itself, and the brief does not list a statue as gone, so I did not remove them. If they are known to be absent in this time, take both out. F002 now asks an editor this; until it is answered the four shapes stay.",
    "for": [
     "reviewer"
    ],
@@ -80,26 +98,25 @@
    "at": "2026-12-25"
   },
   {
-   "id": "east-stairs-as-original",
-   "text": "The way east to map 99/2 also climbs by steps, about x 1221 to 1271, from 0 to 8 yalm. The approved original's decor has no stairs there and the brief lists no change, so none are drawn. The tunnel, which is new, has them: the two ways differ for that reason.",
    "applies_to": {
     "box": [
      1218,
      984,
-     1274,
+     1276,
      1000
     ]
    },
+   "id": "east-stairs-from-original",
+   "text": "The stairs on the way east to map 99/2, x 1222 to 1272, came in with the changed original and stay. This map's heights agree: the floor climbs evenly from -0.2 yalm at x 1220 to 7.7 at x 1270. The last tread lies 2 px past the top; it is left as in the approved original.",
+   "meant": true,
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "props-left-out",
-   "text": "Rows 2 and 5 to 9 of the brief: the new braziers, torches, banners and hanging ropes are small, the game map shows none, and they are not drawn. Rows 3, 4 and 10 ask for nothing in the decor.",
    "applies_to": {
     "box": [
      804,
@@ -108,6 +125,8 @@
      1140
     ]
    },
+   "id": "props-left-out",
+   "text": "Rows 2 and 5 to 9 of the brief: the new braziers, torches, banners and hanging ropes are small, the game map shows none, and they are not drawn. Rows 3, 4 and 10 ask for nothing in the decor.",
    "for": [
     "reviewer"
    ],
@@ -116,8 +135,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "trap-door-no-sign",
-   "text": "Trap door _2ra and lid _2rd have no sign, arrow or label (R-07): neither the game map nor a remark names them. That people fall one way only is read from the objects, not seen in play.",
    "applies_to": {
     "box": [
      1178,
@@ -126,6 +143,8 @@
      1070
     ]
    },
+   "id": "trap-door-no-sign",
+   "text": "Trap door _2ra and lid _2rd have no sign, arrow or label (R-07): neither the game map nor a remark names them. That people fall one way only is read from the objects, not seen in play.",
    "for": [
     "reviewer"
    ],
@@ -167,6 +186,23 @@
    "outputs": {
     "decor.svg": "1d17647004a34385c634e16c2b01c07e60a96639",
     "labels.json": "828b64e0f056ec517779b635fcd0d5fe37ff53d5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6ddd13a2b6bad6c9095664122a4d5c49878eada8",
+    "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+    "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+    "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+    "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+    "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+   },
+   "outputs": {
+    "decor.svg": "1d17647004a34385c634e16c2b01c07e60a96639",
+    "labels.json": "26f45ed785c66bdb1fda2172591c7c5212fa009a"
    }
   }
  ]
