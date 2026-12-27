@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "67cfd3ebd070a513330be8a6f2aff6f1da917b0e",
+    "features.geojson": "f546f4c473c4102ed2f401a39902ccfba8c08172",
+    "frame.json": "9826fd02beab176d1c99d74a62ae4abdb7dd3734",
+    "trim.json": "dd2b6dc15e19c7c2748f2bc0bcc8ca237ded87a6",
+    "walkable.geojson": "4718957e065771d073789f2b03836aa27dd25ade"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "hall-shelf",
-   "text": "A shelf about 4 yalm over the hall floor runs along much of the hall's wall. The outer line is the high wall, the inner line the ledge at the shelf's front. The ledge has gaps on purpose where the slope measures walkable. The game map draws one line only. Between the ledges the wall bulges in and the shelf ends.",
+   "text": "A shelf about 4 yalm over the hall floor runs along much of the hall's wall. The outer line is the high wall, the inner line the ledge at the shelf's front. The ledge has gaps on purpose where the slope measures walkable. The game map draws one line only. Between the ledges the wall bulges in and the shelf ends. Between ledge-9 and ledge-11 the shelf is open on purpose: a steep piece of about 25 px at 815,930 has no line (F001), as the way up runs on both sides of it.",
    "applies_to": {
     "box": [
      696,
@@ -83,12 +100,12 @@
   },
   {
    "id": "pits",
-   "text": "The three brown pits are those the game map shows (about 797,987; 855,1100; 1088,966). The picture shows the ground 2 to 3 yalm lower there, but the walkable data runs across them, so in the game they probably block nobody. They are marked as pits for the look of the game map.",
+   "text": "Three of the four brown pits are on the game map (about 797,987; 855,1100; 1088,966). The fourth, at 1106,828 in the north-east corner, is not: it is drawn because of F004, as map 1 shows it too. The picture shows the ground 2 to 3 yalm lower in them, but the walkable data runs across them, so in the game they probably block nobody.",
    "applies_to": {
     "box": [
      786,
-     953,
-     1106,
+     816,
+     1118,
      1126
     ]
    },
@@ -102,7 +119,7 @@
   },
   {
    "id": "cracks",
-   "text": "Nine more sunken cracks and small pits in the hall, one pit at 1108,828 and six cracks in the tunnels have no line: people walk across them in the data and the game map leaves them out. The decorator may show some faintly.",
+   "text": "Nine more sunken cracks and small pits in the hall and six cracks in the tunnels have no line: people walk across them in the data and the game map leaves them out. Those across a tunnel must not read as a barrier (F002, F003).",
    "applies_to": {
     "box": [
      744,
@@ -191,6 +208,21 @@
    },
    "outputs": {
     "drawing.svg": "212ce21e4dd3b6eb53f3e0a408753c105c7b8f05"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "67cfd3ebd070a513330be8a6f2aff6f1da917b0e",
+    "features.geojson": "f546f4c473c4102ed2f401a39902ccfba8c08172",
+    "frame.json": "9826fd02beab176d1c99d74a62ae4abdb7dd3734",
+    "trim.json": "dd2b6dc15e19c7c2748f2bc0bcc8ca237ded87a6",
+    "walkable.geojson": "4718957e065771d073789f2b03836aa27dd25ade"
+   },
+   "outputs": {
+    "drawing.svg": "8f1f820bd3614e1ae3fe288ac9f1274c35b79e7d"
    }
   }
  ]

@@ -71,6 +71,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Took out ledge-10. One clear opening now lies between ledge-9 and ledge-11, which stay as they were.",
+     "changed": [
+      "ledge-10"
+     ]
     }
    ]
   },
@@ -154,6 +164,17 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Drew the corner pit as one closed wall line with data-pit=\"1\" and took its floor out. Its east side is drawn about 2 px inside the measured edge, so that its line stays clear of the tunnel's wall. As with the other pits, the walkable data has floor across it.",
+     "changed": [
+      "wall-tcc2d0",
+      "floor-2"
      ]
     }
    ],
