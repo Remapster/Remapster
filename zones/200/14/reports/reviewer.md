@@ -1,6 +1,6 @@
-# Review r0 of map 200/14
+# Review r1 of map 200/14
 
-One finding: the arch to map 200/3 (J-8/c4) is open, but shows only about 3 px of its 6 to 7 px.
+F001 is fixed: the arch to map 200/3 (J-8/c4) now shows 7 px clear. No new findings, and none open.
 
 ## Unsure
 
