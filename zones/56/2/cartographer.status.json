@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+    "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+    "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+    "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+    "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -138,7 +155,7 @@
   },
   {
    "id": "gates",
-   "text": "The gates (_jk1, _jk3, _1kx, _1kz and those of the seven halls) are left as wide as their tunnel. The gate posts narrow it by about 3 px on each side, less than the nook that W-07 leaves out; drawn, they would nearly shut the tunnel.",
+   "text": "The short built walls at the four inner doors _jk1, _jk3, _1kx and _1kz leave the door's true width of 8 px (R-06). They are only 3 px long because the tunnel is about 14 px wide there. The gates of the seven storage halls have no door in the brief, so they stay as wide as their tunnel.",
    "applies_to": {
     "box": [
      890,
@@ -222,6 +239,21 @@
    },
    "outputs": {
     "drawing.svg": "29c3190c00510789a0027fdde96c5142ec17510a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+    "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+    "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+    "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+    "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+   },
+   "outputs": {
+    "drawing.svg": "13a19eae5dd4cc894d9d5862b6a86411fc400474"
    }
   }
  ]

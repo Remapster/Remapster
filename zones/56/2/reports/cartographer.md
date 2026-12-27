@@ -1,4 +1,6 @@
-# Periqia, map 56/2, rounds r0 and r1
+# Periqia, map 56/2, rounds r0 to r2
+
+**Round r2.** F003: the four passages to 56/1, 56/3 and 56/5 are marked as covered, so their sides are dashed. F004: the doors _1kx, _1kz, _jk1 and _jk3 have two short built walls each and are 8 px wide. Lint calls these walls stubs; they are meant.
 
 **Round r1.** F001 (the way north-east round the pillar at 998, 1120 nearly shut): fixed. The pillar's line and the outer wall now lie on the edges in the data. Nothing else in the drawing changed. brief.md changed only by the handoffs of round r0.
 
@@ -9,7 +11,7 @@
 **Moved or left out on purpose.** Most walls are drawn by hand along the edge of the height map, close to the traced lines. Traced lines of the counters, gates and posts under the lofts, of boulders and of the spikes at the two rock doors are left out. So are small nooks.
 
 **Unsure of**
-- Gates are as wide as their tunnel (11 px between the lines) and not their true 8 px (R-06 on the dungeon page). The posts are too small to draw at this scale.
+- The gates of the seven storage halls are as wide as their tunnel. They have posts like the four inner doors, but the brief lists no door there. If they should be narrowed too, it is the same short wall 14 times.
 - The rock doors _1k6 and _1kh are closed in the data as the surveyor saw it. They are drawn open, as the brief asks for an opening at each door.
 - The rock outcrop at 871, 1376: the walkable data has floor on it, but it looks like a boulder from the gate. It has a closed line, with floor inside.
 - The lofts at 987, 910 and 1126, 882 have no stairs in the data. Nothing shows how people reach them. Their lines are not paler.
