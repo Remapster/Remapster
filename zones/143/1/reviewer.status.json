@@ -1,0 +1,56 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "6acdfb6257cc4dc19500ac8651003a38c9d845a9",
+      "drawing.svg": "7cfb308fdf8b3cfe217628a5d973223ff3dde3f4",
+      "labels.json": "9f9dbbb43b17be4233ffd843ee0e3b8314e5ad2c",
+      "map.svg": "10a357fe9bbfa9e914f586d2fcf1f170e6fba23c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/d1",
+       "severity": "high",
+       "category": "wrong",
+       "title": "Tunnels that heaps of rock block are drawn open"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, sent back from the cartographer"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "format": "remapster-findings/2",
+ "map": "143/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:58Z",
+   "reviewed": {
+    "decor.svg": "6acdfb6257cc4dc19500ac8651003a38c9d845a9",
+    "drawing.svg": "7cfb308fdf8b3cfe217628a5d973223ff3dde3f4",
+    "labels.json": "9f9dbbb43b17be4233ffd843ee0e3b8314e5ad2c",
+    "map.svg": "10a357fe9bbfa9e914f586d2fcf1f170e6fba23c"
+   },
+   "coverage": {
+    "F-6": "only the west rim of the north-west cave at its east edge; clean",
+    "G-6": "ledge-1, ledge-2, ledge-t222b5 and ledge-tf2d6b each stand on a measured drop of 1.2 to 4 yalm; the climb 8, 10, 12, 14, 16 yalm runs through the gaps, so the free ends lint lists are right; the passage is open to the east and fades",
+    "I-6": "the passage north to the other map is open, 13 px wide, and fades; clean",
+    "F-7": "dead-end chamber and tunnel as on the game map; clean",
+    "G-7": "ledge-6 stands on the drop beside the ramp, and its free end at (930,853) is where the drop gets low; the slope south of it is walkable. The short step at (956,865) to (967,867) is 1.4 yalm, about 10 px long, with walkable slope on both sides: fine without a line",
+    "H-7": "great hall and the wide way south follow the data; a heap of rock fills the tunnel at (992,907), closed on the game map and drawn open: see the finding",
+    "I-7": "the ledges of the north-east cave agree with the heights and leave the spiral open, so its free ends are right; the dirt heap in the chamber below is rightly left out; the water ends at the data's edge at y 950",
+    "J-7": "the loop from the cave to the chamber; clean",
+    "F-8": "the exit tunnel bends and fades as on the game map; the arrow stands in the game map's row, about 23 px from the faded end, and is clearly that way's; the drops listed here lie along the tunnel's sides past where it is drawn",
+    "G-8": "heaps of rock fill the tunnels at (928,971) and (968,992), both closed on the game map and drawn open: see the finding; the chamber and the rest are clean",
+    "H-8": "a heap of rock also fills the way at (972,1056), where the game map leaves a small gap: see the finding; the junctions are clean",
+    "I-8": "a heap of rock fills the way at (1147,992), closed on the game map and drawn open: see the finding. Water, banks and lift are right; the west bank south of the tunnel is as narrow as the data's floor. The leader crosses one wall besides the water's edges and ends on the lift; the pier left out is fine",
+    "H-9": "the loop to the south hall; clean",
+    "I-9": "the ledge between the south hall and the water hall is a cliff of about 15 yalm with a fence on top; it joins the walls on both sides, and no arrow is right"
+   },
+   "summary": "The mine has its true shape, all its ways, the lift, the water and the exit label, and reads as drawn by hand. The ledges in the two upper caves agree with the measured heights and leave the climb open. One thing can lead a player wrong: heaps of rock fill the tunnel in five narrow places, the game map closes four of them, and the map draws all five as plain open tunnel."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/d1",
+   "box": [
+    918,
+    960,
+    984,
+    1004
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t5205d",
+    "wall-t46d40",
+    "wall-1",
+    "wall-t95f6b",
+    "wall-teeaaa",
+    "wall-t23648",
+    "wall-t1c20a"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Tunnels that heaps of rock block are drawn open",
+   "text": "The tunnel is drawn as open floor at (928,971) and (968,992) here, at (992,907) in H-7/b3 and at (1147,992) in I-8/c2. The game map closes all four, not only the first two as the handoff pinches-open says: `./xi crop 143 1 900,890 1160,1080 --zoom 6 --maps gamemap` shows it. In 3D the same heap of boulders stands at each, from wall to wall, with only a gap over its top (`./mg view 143 1 --at 992,899 --yaw 180 --pitch -15 --height 2`; `--at 1140,992 --yaw 90` for the one in I-8). The height map has a ridge right across each, mostly 2.4 to 4.8 yalm over a floor at about 0. The walkable floor of level 0 does run through, but the tops of the heaps at (968,992), (992,907) and (1147,992) are separate pieces of level 1 at 2 to 4.3 yalm, so there level 0 seems to be the ground under the rock and no proof of a way through. What right looks like: at these four places the tunnel ends in a rounded natural wall on each side of the heap, as on the game map, with the floor taken out between the two ends. By the drawing every part of the mine can still be reached with these closed; run reach afterwards to confirm it. A fifth heap of the same kind stands at (972,1056) in H-8/a4, where the game map leaves a small gap: judge it with the others, and say in the handoff what you decide. Nobody has tried any of them in the game. If you have proof that people get through, say what it is. Also in: H-7, H-8, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
