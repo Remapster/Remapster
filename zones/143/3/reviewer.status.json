@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "57349959bd9d5e6175c99cefc50c2e6293b95f50",
+      "drawing.svg": "8b42b4ef5629874d9254286718169c8c884458e7",
+      "labels.json": "88096a4ea65fbbd152ec147b5b5519bc3aaf7214",
+      "map.svg": "b82fb354d98aea60b9e92987b3fedaea1d46c0c1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-6/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The round gallery past the north passage is missing"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-10/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The cave past the east exit fades out before its far side"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The Elevator leader stops on the bank, short of its name"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-8/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The two tubs blur the canal platform"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's lines end blunt at the data's edge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}

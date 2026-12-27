@@ -1,0 +1,203 @@
+{
+ "format": "remapster-findings/2",
+ "map": "143/3",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:59Z",
+   "reviewed": {
+    "decor.svg": "57349959bd9d5e6175c99cefc50c2e6293b95f50",
+    "drawing.svg": "8b42b4ef5629874d9254286718169c8c884458e7",
+    "labels.json": "88096a4ea65fbbd152ec147b5b5519bc3aaf7214",
+    "map.svg": "b82fb354d98aea60b9e92987b3fedaea1d46c0c1"
+   },
+   "coverage": {
+    "I-6": "north passage runs on as a straight strip only; the round gallery of the game map is missing",
+    "J-6": "cave and tunnel follow the data and the game map, clean",
+    "I-7": "corridors and the three halls sit right and join, clean",
+    "J-7": "laid floor turns to rock where the texture does, the bend and the long east tunnel are right",
+    "F-7": "only the cut edge of the unreached west tunnel touches the cell; nothing else belongs here",
+    "E-8": "canal, banks and water run to the data's edge; the water fades, but the four bank lines end blunt at x 640",
+    "F-8": "both banks and the water follow the data, one shore line and one wall a side, clean",
+    "G-7": "west caves right; tunnel closed at the rockfall as on the game map, the part behind it pale (F-03); in 3D the rocks fill the way",
+    "H-7": "loop, corridors and the north half of the two halls agree with the data and the game map, clean",
+    "G-8": "cave, tunnel and north bank right, water and shore clean",
+    "H-8": "halls, west bridge and bank right; the two tubs crowd the platform's gates. _3z2, _3zb and _3zc are small tub parts and need no opening",
+    "I-8": "lift is an open platform with its name; the name stands on the canal as no paper block nearby holds it, the letters clear both shores though its box is under 3 px; leader crosses its own hall and the bank wall only",
+    "J-8": "crossing, east tunnel and bridge right; tunnel past the rockfall drawn through as on the game map",
+    "I-9": "south tunnel, branch and cave follow the data; the climb to the exit begins here",
+    "J-9": "both caves and the link between them right, clean",
+    "K-8": "both banks and water follow the data, clean",
+    "L-8": "canal ends open at the data's edge and the water fades; the stub at y 1024 is open on purpose, so lint's two loose ends are fine; the two south lines end blunt at x 1536",
+    "G-9": "two halls and their corridors right, small pillars and wall ledges left out as they should be (W-07)",
+    "H-9": "two halls and the way south right, clean",
+    "G-10": "cave and tunnel right; the shelf has its line at both steep ends and stays open in the middle, about 1 yalm high",
+    "H-10": "winding climb with its rock steps right; the cave past the exit fades out",
+    "I-10": "south exit cave fades above the shared exit name, near enough to belong to it; arrow and name clear of every line",
+    "I-11": "rightly empty: the game map has only its black scorch mark here, no way or wall, and the data has no floor",
+    "J-11": "rightly empty: the same scorch mark, no floor in the data"
+   },
+   "summary": "The map is right and easy to follow: halls, tunnels, canal and bridges agree with the data and the game map, and every way is open. One thing is missing: the round gallery the game map draws past the north passage. The rest are blemishes."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-6/b3",
+   "box": [
+    1076,
+    758,
+    1162,
+    829
+   ],
+   "ids": [
+    "floor-18"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The round gallery past the north passage is missing",
+   "text": "E-02: the way past a passage is drawn as far as the game map draws it. The game map draws a round way here with an opening to each side; floor-18 is only a straight strip that fades at about y 800. In 3D (mg view --of zone from (1120, 850) and (1120, 790)) the corridor does open into a round cave, with a walkway round a deep middle. Right: the context floor goes on from the corridor, without a seam, into a ring. On the game map, moved to fit the data, the ring's outer edge runs about (1090, 799), (1094, 780), (1108, 765), (1120, 762), (1133, 766), (1142, 777), (1149, 797); its middle, about x 1103 to 1139 and y 778 to 803, is not floor. A short way leads out on each side at about y 800 to 814, to x 1078 in the west and x 1160 in the east, and fades there. The ring is rock, so natural ground. Its true shape is that of map 143/2: hold it against the 3D view. Also in: H-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-10/d4",
+   "box": [
+    1040,
+    1292,
+    1096,
+    1334
+   ],
+   "ids": [
+    "floor-16"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cave past the east exit fades out before its far side",
+   "text": "E-02: the game map draws this cave whole, narrowing at about x 1076 to a way about 10 px wide that goes on east to about x 1090. Ours ends at x 1078, and its walls are gone by about x 1066, so the cave looks like a funnel. Right: let floor-16 close in round the cave and go on as a narrow way at about y 1306 to 1317, far enough that the fade falls on that way and not on the cave. The exit arrow starts at x 1088 now, so tell the decorator where the way ends (E-05).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "I-8/b3",
+   "box": [
+    1140,
+    1026,
+    1156,
+    1044
+   ],
+   "ids": [
+    "elevator"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The Elevator leader stops on the bank, short of its name",
+   "text": "The leader ends at (1148, 1035), on the canal's north bank, and the shore line wall-tab178 runs between its end and the name. It reads as if it pointed at the bank. Right: the line goes on over the shore, which N-11 allows, and ends on the water just above the letters. The name itself may stay on the canal (N-06).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-8/c3",
+   "box": [
+    1036,
+    1044,
+    1052,
+    1072
+   ],
+   "ids": [
+    "canal.tub-north",
+    "canal.tub-south"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two tubs blur the canal platform",
+   "text": "Each tub is 4 to 5 px high with 2 px lines, and its top edge touches the platform's wall and fills the gate there. At normal size platform and tubs run together into one dark sign. The game map draws only a short stub here and no tubs. Right: leave out these two tubs, so that the arms and their gates read clearly; canal.engine may stay, as it explains the east side.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "E-8/c3",
+   "box": [
+    636,
+    1028,
+    650,
+    1086
+   ],
+   "ids": [
+    "wall-t74169",
+    "wall-t817e7",
+    "wall-te0151",
+    "wall-tb2fc5",
+    "wall-17",
+    "wall-t50337"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The canal's lines end blunt at the data's edge",
+   "text": "W-10: a line that ends in the open tapers to a point. The four lines at x 640 and the two south ones at x 1536 keep their full width to a round end, while the water beside them fades out; the two north ones at x 1536 do taper. Perhaps the ends lie so close to each other that they count as meeting. Also in: L-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
