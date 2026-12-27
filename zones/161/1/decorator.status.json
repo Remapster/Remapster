@@ -1,0 +1,84 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "097a6eecd14b79f3921a1af3f73bc004424e6e29",
+    "edges.geojson": "eafd8ade620bd3db02d3e76c87ab2a27f7b8c668",
+    "features.geojson": "fd4d21513d87a015e45ee8621ae50580a323d659",
+    "frame.json": "02f301aafbdb1d68e6efb38030d4b3d9a10a0505",
+    "trim.json": "b3c3311e453c4b72ad5e3b4fe32c79d4ba711724",
+    "walkable.geojson": "919ab5fa588f781dd6a03c3ce9db52095ce9e810"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "narrow-ways-not-islands",
+   "text": "What reach lists here is the paper beside the narrow way to the north room, inside the hull of the room's open outline. No floor is drawn there; the room itself is open to the corridor.",
+   "applies_to": {
+    "box": [
+     846,
+     868,
+     882,
+     914
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-ways-not-islands-south",
+   "text": "The same beside the narrow way to the south room.",
+   "applies_to": {
+    "box": [
+     846,
+     1070,
+     882,
+     1116
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "097a6eecd14b79f3921a1af3f73bc004424e6e29",
+    "edges.geojson": "eafd8ade620bd3db02d3e76c87ab2a27f7b8c668",
+    "features.geojson": "fd4d21513d87a015e45ee8621ae50580a323d659",
+    "frame.json": "02f301aafbdb1d68e6efb38030d4b3d9a10a0505",
+    "trim.json": "b3c3311e453c4b72ad5e3b4fe32c79d4ba711724",
+    "walkable.geojson": "919ab5fa588f781dd6a03c3ce9db52095ce9e810"
+   },
+   "outputs": {
+    "decor.svg": "cef820475f6bb9168ad64f6ebc18c77d6d866fcb",
+    "labels.json": "b4c115aa9a14fca3db3d194b3c682761f4f465ff"
+   }
+  }
+ ]
+}
