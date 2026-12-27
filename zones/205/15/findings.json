@@ -32,6 +32,26 @@
     "G-12": "south wall of the passage follows the data, open to the west"
    },
    "summary": "The lava tube, its two chambers and both passages fit the data and the game map, and every way is open. One fault: the two openings beside the rock bridge look like chamber floor, not like a drop of about 9 yalms, and should be drawn as holes. No label, landmark, water or stairs is missing."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:18Z",
+   "reviewed": {
+    "decor.svg": "9c546140c54a142cf075d1a740f8573e0e4e346b",
+    "drawing.svg": "9c9f195f4a24740e63d50045337ab814c58507bc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3faaf93e3ab98b10de1a6ec5becd9b7c54e32fe6"
+   },
+   "coverage": {
+    "H-6": "unchanged and clean, the way into the chamber is open",
+    "H-7": "the west opening is a filled hole up to its line; the bridge is light and open to the north",
+    "I-7": "the east opening is a filled hole up to its line; the dashed cave starts at the chamber's wall, as meant",
+    "H-8": "west hole filled up to its line; the bridge joins the south half of the chamber with no line across; the west cave is an island in reach, meant, as people enter it from the pit",
+    "I-8": "east hole filled up to its line, no strip of floor left; the east cave is meant in the same way",
+    "H-9": "unchanged and clean"
+   },
+   "summary": "The two openings beside the rock bridge are now filled holes, as on the game map, and the bridge reads as the way across. Both tunnels, both chambers and both passages are open and fit the data. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -56,7 +76,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two openings beside the rock bridge do not read as drops",
@@ -86,6 +106,13 @@
       "wall-3",
       "wall-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both openings are closed outlines with data-hole, filled dark up to the line, with no floor inside. The bridge is light and joined to the chamber at both ends. Taking out the dashed lines under it is right, as they would look like bars across it."
     }
    ]
   }
