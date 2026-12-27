@@ -1,0 +1,81 @@
+"""The names of the colours in the addon's maps (colour_names.py)."""
+import json
+import os
+import unittest
+
+import numpy as np
+from lxml import etree
+
+from tools.mapgen import colour_names as N, paper as P
+
+REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+SVG = 'xmlns="http://www.w3.org/2000/svg"'
+with open(os.path.join(REPO, 'assets/style/tokens.json'), encoding='utf-8') as fh:
+    TOKENS = json.load(fh)
+
+
+def value(colours, name):
+    """What a theme makes of a name."""
+    first, *rest = name.split('-')
+    c = colours.of[first]
+    for key, n in zip(rest[::2], rest[1::2]):
+        c = c + ((c * colours.of[key] / 255 if key == 'shadow' else colours.of[key]) - c) * int(n) / 100
+    return c
+
+
+def named(body, theme='default', css=''):
+    root = etree.fromstring(f'<svg {SVG} viewBox="0 0 512 512"><style>{css}</style>{body}</svg>')
+    left = N.name(root, TOKENS, theme)
+    return root, left
+
+
+class ColourNames(unittest.TestCase):
+    def test_a_mix_is_the_colour_that_is_drawn(self):
+        for theme in P.themes(TOKENS):
+            colours = N.Colours(TOKENS, theme)
+            floor, edge, light = (colours.of[k] for k in ('ground', 'ground_edge', 'light'))
+            for e, w in ((0.3, 0), (0.8, 0), (0, 0.2), (0.6, 0.12)):
+                c = floor + (edge - floor) * e
+                text = '#%02x%02x%02x' % tuple(int(v) for v in np.round(c + (light - c) * w))
+                name = colours.mixed(text, ('ground', 'floor', 'road', 'paper'), (('ground_edge',), ('light', 'shadow')))
+                self.assertLess(np.abs(value(colours, name) - P.rgb(text) * 255).max(), N.FAR, (theme, text, name))
+
+    def test_what_is_far_from_every_mix_has_no_name(self):
+        self.assertIsNone(N.Colours(TOKENS, 'default').mixed('#2040ff', ('ground',), (('ground_edge',), ('light', 'shadow'))))
+
+    def test_the_layer_and_the_class_say_what_it_is(self):
+        css = '.rm-m-stair{fill:none;stroke:#432206}.rm-f-ink{fill:#432206}.rm-m-wall{fill:none;stroke:#432206}.rm-f-paper{fill:#edd08e}'
+        root, left = named('<g id="steps.gen"><path class="rm-m-stair"/><path class="rm-f-ink"/></g><g id="walls.gen"><path class="rm-f-ink"/>'
+                           '<path class="rm-f-paper rm-m-wall"/><g fill="#7e522e"><path/></g><path fill="#010203"/></g>', css=css)
+        self.assertEqual([e.get('class') for e in root.iter('{*}path', '{*}g')][1:], [
+            'rm-m-stair stroke-stairs', 'rm-f-ink fill-stairs', None, 'rm-f-ink fill-wall', 'rm-f-paper rm-m-wall fill-paper stroke-wall', 'fill-drawing', None, None])
+        self.assertEqual(left, {('walls.gen', '#010203')})
+
+    def test_what_a_mask_or_an_editor_has_keeps_its_colour(self):
+        root, left = named('<mask id="m"><path fill="#ffffff"/></mask><g id="walls.art"><path fill="#432206"/></g>')
+        self.assertEqual(([e.get('class') for e in root.iter('{*}path')], left), ([None, None], set()))
+
+    def test_a_name_has_the_colour_of_its_exit(self):
+        """The name of a way home is violet, that of another map is as the arrow, and the rest are names."""
+        for theme in P.themes(TOKENS):
+            of = N.Colours(TOKENS, theme).of
+            hexed = lambda key: '#%02x%02x%02x' % tuple(int(v) for v in of[key])
+            made = [{'class': f'rm-mt-{kind}', 'style': {'fill': fill}} for kind, fill in
+                    (('exit', hexed('way_home')), ('exit', hexed('way_out')), ('exit_city', '#010203'), ('sea', '#010203'), ('area', hexed('way_out')))]
+            N.name_labels(made, TOKENS, theme)
+            self.assertEqual([m['colour'] for m in made], ['way_home', 'way_out', 'way_out', 'name_water', 'name'], theme)
+
+    def test_the_paper_round_a_tree_goes_with_it(self):
+        """Two trees side by side share a piece; the third stands with a tower, which stays."""
+        use = lambda kind, x: f'<use href="#rm-{kind}" x="{x}" y="10" width="8" height="8"/>'
+        ring = lambda x, wide=120: f'M{x} 80l{wide} 0 0 120-{wide} 0z'
+        hole = 'M110 90l20 0 0 20-20 0z'
+        root, _ = named(f'<g id="halo.vec" fill="#edd08e"><g transform="scale(0.1)"><path fill-rule="evenodd" d="{ring(80)}{ring(1000, 300)}{ring(2000, 300)}{hole}"/></g></g>'
+                        + use('tree', 10) + use('wood-canopy-1m', 102) + use('rock', 115) + use('tree', 202) + use('tower', 215))
+        paths = {p.get('class'): p.get('d') for p in root.iter('{*}path')}
+        self.assertEqual(paths, {'is-tree': ring(80) + hole, 'is-rock-tree': ring(1000, 300), None: ring(2000, 300)})
+        self.assertEqual([u.get('class') for u in root.iter('{*}use')], ['is-tree', 'is-tree', 'is-rock', 'is-tree', None])
+
+
+if __name__ == '__main__':
+    unittest.main()
