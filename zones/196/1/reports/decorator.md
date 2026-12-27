@@ -1,6 +1,11 @@
-# Report of the decorator, map 196/1, round r0
+# Report of the decorator, map 196/1, round r1
 
-There were no remarks and no findings.
+## This round
+
+- **F006**, fixed: the shore of both ponds is one bowed line from wall to wall, along the cartographer's new floor edge, and the water is filled up to it. 196/15 is not in the sandbox, so I followed the description of its pool. The two edge lines are on the decorations layer, because on the water layer the floor covers their outer half unevenly.
+- The wider covered ways and the changed corner chambers touch nothing of the decor.
+
+There are no remarks.
 
 ## Drawn
 
@@ -12,5 +17,4 @@ There were no remarks and no findings.
 ## Unsure
 
 - The three doors to map 196/15 have no arrow, though the cartographer asked for one: the style guide has none for passages.
-- The shore of both ponds is angular, as the floor is. Rounding it is up to the cartographer (handoff `pool-shores`).
 - Rails run through most tunnels. They are left out, as on the game map.
