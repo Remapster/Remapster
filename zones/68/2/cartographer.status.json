@@ -1,0 +1,321 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-north-crossing",
+   "text": "ledge-1 runs across the whole way on purpose: a bank about 3 yalm high, which people can only drop down, from the south-west (high) to the north-east (low). The game map does not draw it. It needs a red one-way arrow (E-09), tail on the south-west side.",
+   "applies_to": {
+    "box": [
+     1112,
+     912,
+     1138,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-centre-west",
+   "text": "ledge-2 runs across the whole way on purpose: a bank about 3 yalm high, which people can only drop down, from the south-west (high) to the north-east (low). The game map does not draw it. It needs a red one-way arrow (E-09), tail on the south-west side.",
+   "applies_to": {
+    "box": [
+     1174,
+     976,
+     1200,
+     1006
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-centre-east",
+   "text": "ledge-ted1e2 runs across the whole way on purpose: a bank about 3 yalm high, which people can only drop down, from the south-east (high) to the north-west (low). The game map does not draw it. It needs a red one-way arrow (E-09), tail on the south-east side.",
+   "applies_to": {
+    "box": [
+     1234,
+     978,
+     1260,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-passage-68-5",
+   "text": "ledge-4 runs across the whole way on purpose: a bank about 3 yalm high, which people can only drop down, from the south-west (high) to the north-east (low). The game map does not draw it. It needs a red one-way arrow (E-09), tail on the south-west side.",
+   "applies_to": {
+    "box": [
+     982,
+     1102,
+     1012,
+     1136
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-passage-68-7",
+   "text": "ledge-td82e5 runs across the whole way on purpose: a bank about 3 yalm high, which people can only drop down, from the south-east (high) to the north-west (low). The game map does not draw it. It needs a red one-way arrow (E-09), tail on the south-east side.",
+   "applies_to": {
+    "box": [
+     1172,
+     1234,
+     1200,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-round-chamber",
+   "text": "ledge-tf47e2 closes the opening between the north-east chamber and the round chamber on purpose: a bank of 1.5 to 2 yalm, high in the east, low in the west. The game map draws the two chambers apart. Least sure of the six ledges, as it is the lowest: 1.5 yalm within a short step, against the 1 yalm people climb. If it holds, a red arrow goes from east to west (E-09).",
+   "applies_to": {
+    "box": [
+     1424,
+     976,
+     1442,
+     998
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool",
+   "text": "The space west of the thin shore line ledge-5 is the pool: left without floor for the water. The outer wall round it follows the rock edge in the texture map; the traced line stopped at the shore.",
+   "applies_to": {
+    "box": [
+     648,
+     1044,
+     680,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "banks",
+   "text": "ledge-6 and ledge-7 are the outer edges of raised banks at the inner corners of the halls, 1.5 to 2 yalm high. Each ends in the open on purpose, at the side where the bank runs out gently and people walk up: ledge-6 at (1259, 1138), ledge-7 at (1363, 911). No one-way arrow is needed, as the way up is beside it. A second step higher on each bank, about 10 px from the inner corner, is as steep (1.5 to 2 yalm) and has no line: F004 asked for one plain line at the foot, and a second one so close would crowd the corner.",
+   "applies_to": {
+    "box": [
+     1225,
+     900,
+     1400,
+     1145
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The ten large round stone pillars of the two eastern halls are drawn as small closed outlines, with no floor inside, as on 68/7. The game map draws none. The thin posts beside them are left out. The outlines are solid pillars, no holes.",
+   "applies_to": {
+    "box": [
+     1190,
+     855,
+     1440,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-shelves",
+   "text": "The mushroom shelves in the four small caves have no line: only the ends of their front are over 1 yalm, the middle slopes, and the game map shows none.",
+   "applies_to": {
+    "box": [
+     908,
+     976,
+     1332,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages",
+   "text": "The six passages to 68/5 and 68/7 are not on the game map; each runs straight on for 36 px past the end of the data. The way beyond was not looked at, so its bends are not shown.",
+   "applies_to": {
+    "box": [
+     604,
+     1024,
+     1190,
+     1316
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exits",
+   "text": "The three exit tunnels end about 35 px past the zone line, as on the game map. The data goes on and bends east there; that part is left out so that the way fades toward its arrow. They are marked as not covered, as the game map draws plain walls.",
+   "applies_to": {
+    "box": [
+     790,
+     800,
+     1195,
+     1315
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-tone",
+   "text": "The north-western chambers lie at -8 yalm and the tunnels at about -37, but the preview shows one tone: compose takes its areas from the walls, and the cave is one connected area. Dividing the floor pieces did not change it.",
+   "applies_to": {
+    "box": [
+     478,
+     800,
+     1506,
+     1316
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   },
+   "outputs": {
+    "drawing.svg": "fa9f4c3650ad7e3b3e3ba0dccb8005597f5161a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   },
+   "outputs": {
+    "drawing.svg": "462e221178e8a38f498d63ed9c4025add2b1baa3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7547462f4c2e99571199bce48a52cc59be30c066",
+    "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+    "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+    "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+    "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+    "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "29c3190c00510789a0027fdde96c5142ec17510a",
+    "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+    "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+    "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+    "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+    "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "13a19eae5dd4cc894d9d5862b6a86411fc400474",
+    "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+    "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+    "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+    "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+    "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name on this map except its title, and the brief lists no exits, only passages, which get no label (E-04). So labels.json is empty.",
+   "applies_to": {
+    "box": [
+     790,
+     640,
+     1330,
+     1585
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-drawn",
+   "text": "Twelve of the fourteen lofts have stairs (F-08), three treads each. The northern loft of Hall West 2 and the southern loft of Hall East 1 have none in the data.",
+   "applies_to": {
+    "box": [
+     966,
+     710,
+     1146,
+     1018
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-without-arrow",
+   "text": "The line at x 870, y 1381 to 1401 is a drop of about 3 to 5 yalm to the west, down a steep rock face with no rim at its top. People can perhaps go down it one way (E-09), but the data here does not prove it. The one-way arrow is left out: it is 112 px long and the lower floor there only 14 to 30 px wide, so it would lie over the walls on both sides.",
+   "applies_to": {
+    "box": [
+     855,
+     1378,
+     890,
+     1404
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-things-left-out",
+   "text": "Crates, carts, gates and single boulders show in the texture but not on the game map; they are left out.",
+   "applies_to": {
+    "box": [
+     790,
+     640,
+     1330,
+     1585
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7547462f4c2e99571199bce48a52cc59be30c066",
+    "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+    "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+    "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+    "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+    "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+   },
+   "outputs": {
+    "decor.svg": "3c61be8eeb0396331c8731d0262b07811ed6031b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

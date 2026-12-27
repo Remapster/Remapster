@@ -1,0 +1,30 @@
+trim: scratch/n3-3.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+palace | 4079.0 | 19.9 | 0.9630 | 0.0369 | 0.0001 | 0.0000 | 230.3
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 4080.2 m.u.² (bare 19.9 left out), visible in a layer 0.9580, in no trim's target 0.0052; by bake {'main': 0.958}; unreached floor visible in a trim 0.7232
+
+palace: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:219 ii_robtua_coi1 15.8 [251.9, 277.1, 260.9, 302.5] floor [-16.0, -13.5] surface [-13.6, -10.9]
+  0:229 ii_robtua_coi1 15.8 [219.9, 213.1, 228.9, 238.5] floor [-16.0, -13.5] surface [-13.6, -10.9]
+  0:220 ii_robtua_coi1 15.5 [283.3, 241.5, 292.1, 266.7] floor [-16.0, -15.4] surface [-13.6, -12.8]
+  0:230 ii_robtua_coi1 15.4 [245.3, 219.1, 270.5, 228.1] floor [-16.0, -15.4] surface [-13.6, -11.9]
+  0:221 gar_tua_br_r1 13.0 [273.5, 208.1, 285.1, 238.5] floor [-16.0, -15.3] surface [-13.6, -11.8]
+  0:234 gar_tua_br_r1 11.6 [226.9, 241.5, 238.5, 270.5] floor [-16.0, -15.3] surface [-13.6, -12.8]
+  0:363 gr_robtua_coi1_2 10.3 [241.5, 251.9, 256.3, 260.1] floor [-16.0, -15.4] surface [-13.6, -12.8]
+  0:91 ii_tua_sco1 8.9 [218.5, 312.1, 236.1, 325.5] floor [-4.5, 0.6] surface [-2.0, 4.8]
+  0:91 ii_tua_sco1 8.0 [219.3, 308.5, 234.9, 324.7] floor [-5.0, -1.0] surface [-2.5, 2.6]
+  0:333 ii_tua_ed1 8.0 [219.9, 273.5, 228.1, 283.7] floor [-16.0, -14.9] surface [-13.6, -12.4]
+  0:218 ii_tua_sco1 7.2 [244.1, 312.9, 260.5, 324.7] floor [-13.0, -6.8] surface [-9.7, -4.5]
+  0:235 gar_tua_st_r1 5.6 [219.9, 241.5, 221.1, 270.5] floor [-16.0, -15.4] surface [-13.6, -12.8]
+  0:218 ii_tua_sco1 5.3 [244.3, 308.3, 260.9, 325.5] floor [-12.5, -6.7] surface [-10.0, -4.1]
+  0:362 gr_robtua_coi1_1 4.8 [256.5, 251.9, 266.7, 260.7] floor [-16.0, -15.3] surface [-13.6, -12.8]
+  0:222 gar_tua_st_r1 4.4 [290.9, 209.5, 292.1, 238.5] floor [-16.0, -15.5] surface [-13.6, -12.9]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  palace.ops[1] | box [205, 170, 308, 303] h [-13, 6] | 294.2 | outer faces of the vaults over the halls, corridors and small rooms: the floor there lies at -16.5 to -15 everywhere, nobody gets onto the vaults
+  palace.ops[2] | box [248, 304, 264, 312] h [-12.3, 6] | 8.4 | outer faces of the vault over the east leg of the stairs, whose steps lie at -16 to -13.5 here
+  palace.ops[3] | box [216, 304, 234, 312] h [-0.1, 8] | 15.8 | outer faces of the vault over the west leg of the stairs, whose steps lie at -2.7 to 0 here
+passed (each layer and all floor at least 0.98): False

@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave, its one storey of tunnels and chambers",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceiling over the tunnels and chambers"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1898",
+      "0:1166",
+      "0:1234"
+     ],
+     "why": "tops of three wooden bunks or racks standing on the deck of the west chamber (kaiz_pr10), furniture and no floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1898",
+      "0:1166",
+      "0:1234"
+     ],
+     "why": "the same three pieces of furniture hide the deck under them"
+    },
+    {
+     "op": "cut",
+     "h": -23,
+     "box": [
+      113,
+      283.2,
+      125,
+      291.3
+     ],
+     "why": "rock ceiling over the flooded tunnel at the west end, whose bottom is near -24.5; the game map draws this end"
+    }
+   ]
+  }
+ ]
+}

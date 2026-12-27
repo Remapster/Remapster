@@ -1,0 +1,196 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map: caves, tunnels, the rope bridge and the two timber lofts",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      273.1,
+      225.6,
+      280.1,
+      230.2
+     ],
+     "h": [
+      15,
+      18
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      273.1,
+      234.2,
+      280.1,
+      238.6
+     ],
+     "h": [
+      15,
+      18
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings and the overhanging cliffs"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:846",
+      "0:847",
+      "0:848",
+      "0:853",
+      "0:1049"
+     ],
+     "why": "the planks of the rope bridge; the cut took its middle, where the data has no floor on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      194.5,
+      289,
+      204,
+      302.5
+     ],
+     "h": [
+      13.5,
+      36
+     ],
+     "why": "tops of the rock mass between ravine and canyon, 11 to 28 yalm over the ground, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.5,
+      314,
+      213,
+      318.5
+     ],
+     "h": [
+      17,
+      23
+     ],
+     "why": "top of the rock pillar beside the south pool"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      283,
+      290.5,
+      286.2,
+      296
+     ],
+     "h": [
+      17,
+      23
+     ],
+     "why": "top of the rock pillar beside the east pool"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215,
+      294,
+      217,
+      298
+     ],
+     "h": [
+      29,
+      34
+     ],
+     "why": "ledge in the cliff 15 yalm over the way in"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      195,
+      310,
+      197,
+      314
+     ],
+     "h": [
+      29,
+      34
+     ],
+     "why": "ledge in the cliff 15 yalm over the way in"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285,
+      230.5,
+      287.1,
+      231.8
+     ],
+     "h": [
+      21,
+      21.6
+     ],
+     "why": "lintel of the gate to the store cave"
+    }
+   ]
+  },
+  {
+   "name": "under",
+   "why": "the lower floor, without the timber lofts of the store cave and the rope bridge: the floor under them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "cave ceilings, the loft decks, the bridge and the cliff edges at its ends that hang over the lower floor"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      272.9,
+      225.5,
+      280.4,
+      238.7
+     ],
+     "h": [
+      18,
+      22
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      200,
+      293,
+      211.7,
+      315
+     ],
+     "h": [
+      12.3,
+      17
+     ]
+    }
+   ]
+  }
+ ]
+}

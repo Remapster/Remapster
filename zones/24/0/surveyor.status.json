@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trees-removed",
+   "text": "All trees and tree-like bushes are removed (meshes _tab_w0*, _rat_w0*, _tab_sugi*): their crowns hid the ground. The game map draws trees on the meadows; take their places from the game map, not from the field trim.",
+   "applies_to": {
+    "box": [
+     88,
+     64,
+     432,
+     424
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels-opened",
+   "text": "Six ways run under rock and are opened by cuts: west to the exit at (607, 1104) px, south-west to the exit at (767, 1200) px, the north end of G-6, J-8 to K-8, K-8, and K-6. The white rectangles round them are cut hill, not a gap in the land and not an edge; do not draw their straight sides. The game map draws the open ways that lead to them, but not the tunnel from (324, 265) to (337, 244) map units, which joins two ways it shows as dead ends; how much of the others it draws is hard to tell. Where it shows no open way, they are covered ways.",
+   "applies_to": {
+    "box": [
+     143,
+     176,
+     366,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hill-over-tunnel-mouths",
+   "text": "At the mouths at (344, 203), (337, 244), (324, 265) and (359, 260) map units the hill above also counts as walkable floor. The field trim shows the tunnel there, so a few square map units of hilltop show in no trim. The game map draws hills there, not floor.",
+   "applies_to": {
+    "box": [
+     322,
+     201,
+     361,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "square-floor-edges",
+   "text": "The walkable floor has long straight, square edges and covers high ground between the valleys. They look like tile edges in the data, not walls. Compare with the valleys the game map draws before drawing floor or lines there.",
+   "applies_to": {
+    "box": [
+     136,
+     178,
+     384,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hut-roof",
+   "text": "The roof of the hut in G-6 is removed to show its floor. It is a hut open on some sides with a ramp up to it; the two doors of the brief, _0o0 and _0o1, stand at its east side.",
+   "applies_to": {
+    "box": [
+     228.5,
+     192.5,
+     234,
+     196.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lookouts",
+   "text": "Three wooden lookouts, at (188, 225), (247, 256) and (264, 313) map units. Their roofs are cut to show the platform; the ground under each platform stays hidden (about 1 to 2 square map units each) and is plain ground.",
+   "applies_to": {
+    "box": [
+     186,
+     223,
+     266,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   },
+   "outputs": {
+    "trim.json": "91661ded7acc097f331065ac6442ef066900af64"
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+import json
+h=json.load(open('out/handoff.json'))
+for i,e in enumerate(h):
+    if e['id']=='tower-shafts':
+        h[i]={"id":"tower-shafts","for":["surveyor","decorator","reviewer"],"text":"All five towers: the four corners of the shaft round the raised platform are pits (F002), wall-116 to wall-135, as mg view finds no walkable floor there. The walkable layer runs over them; my earlier note that there is invisible floor was wrong for the corners. The platform (about 1.4 yalm high), its middle square and the four ramps are walkable and stay floor. In the texture picture the middle square looks open too, but mg view has floor at 1.35 yalm across it. The machine in the middle can be a landmark: centres (1024,576), (512,960), (1536,960), (768,1536), (1280,1536). The four ramps are drawn 1 px wider on each side, so that they stay open between the lines.","applies_to":{"box":[995,547,1053,605]}}
+json.dump(h,open('out/handoff.json','w'),indent=1)
+w=[f'wall-{n}' for n in range(116,136)]
+json.dump([{"id":"F002","reply":"fixed","text":"You are right, and my note about invisible floor was wrong for the corners: I tried 8 spots in each tower and mg view --of zone found no walkable floor at any of the 40. Each tower now has four closed outlines with data-pit, about 40 square yalms each, their floor taken out. The platform, its middle square, the four ramps and the way round stay floor; 45 spots tried there all have floor. The outer edge follows the texture, 18 px from the centre. I cannot see map 34/15 from my folder, so please compare its pit outline with this edge.","changed":[f"floor-{n}" for n in range(1,6)]+w}],open('out/replies.json','w'),indent=1)
+r=open('out/report.md').read()
+r=r.replace("## Round r1","## Round r2\n- F002, fixed: the four open corners of the shaft in each tower are pits now, 20 outlines in all, with their floor taken out. In r0 I took them for floor because the walkable layer runs over them; mg view finds none there. The outer edge follows the texture; I could not compare it with map 34/15, which is not in my folder.\n- brief.md now repeats my newer note on the lower hall and lists F001 as settled: nothing to do.\n\n## Round r1",1)
+r=r.replace("- The tower shafts are plain floor, not pits.\n","- The middle square of each tower platform is plain floor: it looks open in the texture, but the data has floor across it.\n")
+open('out/report.md','w').write(r)

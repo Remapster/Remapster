@@ -17,18 +17,33 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (gallery 1.000, garden 0.990; all floor 0.993); marked not floor, in none of these shares: 190.3 m.u.² of reached floor: gallery.ops[1] 180.1 (sloping outer sides of the alcoves and rock bulges, 3 to 11 yalms over the gallery, and the wooden shelves on the walls inside the corner towers: no way up to them); garden.ops[1] 1.4 (squat palm-like plants with yellow fruit, up to 3 yalms high: things, not floor); garden.ops[2] 8.8 (sills of the round window holes in the wall under the gallery, about 9.5 yalms over the garden: no way up to them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "two-storeys",
-   "text": "Two storeys, one layer each. garden: the ground at about 0 yalms with the pool, the island and its bridge, and the passage west. gallery: the broad ledge at about 16 yalms on the north, east and west sides and the east part of the south side, with a room in each of three corner towers. The gallery lies over the outer edge of the garden's box; its scalloped inner edge is an open drop to the garden, not a wall.",
+   "text": "Two storeys, one trim each. garden: the ground at about 0 yalms with the pool, the island and its bridge, and the passage west. gallery: the broad floor at about 16 yalms on the north, east and west sides and the east part of the south side, open to three round corner towers. The gallery lies over the outer edge of the garden. Its scalloped inner edge is an open drop of about 16 yalms to the garden, not a wall; no railing stands on it. I found no stairs between the two storeys on this map.",
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "two-exits-twice",
-   "text": "The openings north-east and east exist on both storeys, one above the other: at 0 yalms in garden and at 16 yalms in gallery. All four lead on to other parts of the zone; leave each open at its outer end.",
+   "id": "openings-east",
+   "text": "The openings north-east and east exist on both storeys, one above the other. Three of the four lead on: east at 0 yalms to 151/1, east at 16 yalms to 151/2, north-east at 16 yalms to 151/15. The north-east one at 0 yalms, under the gallery's, has a short piece of tunnel and then nothing: seen in 3D with the whole zone, there is no floor past y 224. This corrects the earlier remark two-exits-twice, which said that all four lead on. Draw no way past it. The garden's wall preview has a line across the outer end of both lower openings; at the east one that line is only where the data is cut.",
    "applies_to": {
     "box": [
      276,
@@ -38,11 +53,9 @@
     ]
    },
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "west-passage",
-   "text": "The passage west is on the garden storey only (floor at -0.2). The gallery picture shows its roof at about 8 yalms: do not draw it as gallery floor, and close the gallery's west wall over it. The zone line to the Altar Room is inside the passage, at about (234, 232). The game's map does not draw this passage.",
    "applies_to": {
     "box": [
      208,
@@ -51,12 +64,12 @@
      236
     ]
    },
+   "id": "west-passage",
+   "text": "The passage west is on the garden storey only (floor at -0.2) and is a roofed tunnel its whole length. The game map does not draw it, so see E-08 (covered way) and E-02 in the style guide. The zone line to the Altar Room is inside it, at about (234, 232); the data's floor goes on to (208, 216). The gallery picture shows the tunnel's roof at about 8 yalms: it is no gallery floor, and the gallery's west wall is closed over it.",
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "tower-pillar",
-   "text": "The white hole in the middle of the island is the foot of a great stone tower, cut through by the trim. It is solid to a walker: draw it as a wall ring, not as a pit.",
    "applies_to": {
     "box": [
      261,
@@ -65,8 +78,10 @@
      251
     ]
    },
+   "id": "tower-pillar",
+   "text": "The white hole in the middle of the island is the foot of a great stone tower, cut through by the trim. It is solid to a walker: a wall ring, not a hole or pit. The map has no hole or pit in its floor.",
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "palms",
@@ -80,22 +95,51 @@
   },
   {
    "id": "tower-shelves",
-   "text": "Wooden shelves at about 20 yalms on the walls inside the three corner towers, and the alcove roofs over the gallery, are counted as no floor: nothing leads up to them.",
+   "text": "Counted as no floor, as nothing leads up to them: the wooden shelves at about 20 yalms inside the three corner towers, the tops of the round bays over the gallery, the sills of the round window holes under the gallery (about 9.5 yalms), and the squat plants with yellow fruit in the south of the garden. The small level 1 and level 2 pieces at (258.8, 262), (246, 263) and (246.2, 248) are such plants and a sill: draw nothing for them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "removed-from-game-map",
-   "text": "The trim removes no shape the game's map draws. The game's map shows both storeys in one drawing: the gallery edge as the scalloped line, the pool in green.",
+   "text": "The trims remove no shape the game map draws. It shows both storeys in one drawing: the gallery's edge as the scalloped line, the pool in green. It does not draw the tower on the island, whose top both trims cut away.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ground",
+   "text": "For F-01: the garden is natural ground, grass and earth with real palms. The gallery, the corner towers, the island, the bridge and the passages have one brown, trodden surface with no paving to see, between built stone walls. I take them for built floor, but the texture alone does not settle it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-end",
+   "text": "The channel south of the pool runs into a low, dark arch in the south wall. It is an outlet for the water, not a way out.",
+   "applies_to": {
+    "box": [
+     262,
+     268,
+     266,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -110,6 +154,19 @@
    },
    "outputs": {
     "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+   },
+   "outputs": {
+    "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0"
    }
   }
  ]

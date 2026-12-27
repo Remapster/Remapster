@@ -1,0 +1,66 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "plateau",
+   "why": "the open ground of the plateau and its gorges, without the trees",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_rat_*"
+     ],
+     "why": "trees: their crowns hide the ground"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 12
+   }
+  },
+  {
+   "name": "below",
+   "why": "the hollow in the rock at I-7, under the top of the rock",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      281,
+      210,
+      286,
+      217
+     ],
+     "h": [
+      -12,
+      -8
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_rat_*"
+     ],
+     "why": "trees: their crowns hide the ground"
+    },
+    {
+     "op": "cut",
+     "h": -8,
+     "box": [
+      278,
+      207,
+      288,
+      217
+     ],
+     "why": "the rock over the hollow, whose floor lies at -12 to -8"
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 //! Pins from the player's side: adding, editing, dragging and typing on the full map, and what both views show of them. Their file is
 //! in `raster`, and who gets which key in `input`.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     draw::{Tex, Vertex},
     input::{Hits, Mouse, MouseEvent, MouseKind, Typed},
@@ -8,7 +9,6 @@ use rm_core::{
     state::*,
     work::MapId,
 };
-use stand_in::*;
 
 const HERE: MapId = MapId { zone: 9, map: 0 };
 /// Empty places of the map, in map units, which the window of the full map shows.
@@ -234,6 +234,24 @@ fn the_typing_ends_with_everything_that_closes_the_window() {
         assert_eq!(p.is_open(), stays, "{why}");
         assert_eq!(p.file()[0].name, if why == "Escape" { "Old" } else { "Older" }, "{why}");
     }
+}
+
+/// Whoever adds a pin writes its name at once. The game would open its chat with the first letter, and say the rest to everybody.
+#[test]
+fn a_new_pin_waits_for_its_name() {
+    let mut p = Player::new(vec![pin(OTHER, "Old")], true);
+    p.add(EMPTY);
+    assert!(p.g.core.types() && p.hits.typing);
+    p.write("Test pin");
+    p.g.core.typed(Typed::Enter);
+    p.frame();
+    assert!(!p.g.core.types() && p.is_open() && p.hits.escapes(), "the keys are the game's again");
+    assert_eq!(p.file()[1].name, "Test pin");
+    // One that is there already is most often opened for something else.
+    p.press(Action::PinDone);
+    let edit = p.menu(OTHER)[0];
+    p.press(edit);
+    assert!(p.is_open() && !p.g.core.types());
 }
 
 #[test]

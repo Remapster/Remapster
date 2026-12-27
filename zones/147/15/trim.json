@@ -1,0 +1,63 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the tunnels and chambers under Beadeaux, all of this map's floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings and chamber roofs over the tunnel floor"
+    },
+    {
+     "op": "cut",
+     "h": -22.6,
+     "box": [
+      418,
+      210,
+      430,
+      222
+     ],
+     "why": "low roofs of the four ways at the crossing; their floor is at -24.9 and the 3 yalm cut leaves the roofs standing"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kobeya_doorf"
+     ],
+     "why": "the four shut doors _43g to _43j at the crossing: each is an opening"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_steam_top",
+      "steam_main",
+      "zou_noroi",
+      "_zou_tinmoku"
+     ],
+     "why": "tops of the two steam vents and of the statues (afflictors and mutes), about 4 yalm over the floor: things standing on the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      418,
+      210,
+      430,
+      222
+     ],
+     "h": [
+      -22.8,
+      -20
+     ],
+     "why": "tops of the door frames and low roofs at the crossing, 3 to 4 yalm over its floor"
+    }
+   ]
+  }
+ ]
+}

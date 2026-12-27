@@ -1,0 +1,53 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "oubliette",
+   "why": "the whole map, ceilings off",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and door lintels over the corridors and chambers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      164,
+      190,
+      382,
+      352
+     ],
+     "h": [
+      3,
+      22.5
+     ],
+     "why": "tops of door frames, drain outlets high in the walls and wall ledges: east of the entrance stairs the map is walked at -8 to 0.5 yalm, nothing above 3 is a way"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:468",
+      "0:472",
+      "0:473"
+     ],
+     "why": "three trap lids at -8.3, off this map: they lie in the floor of 167/17 below"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:468",
+      "0:472",
+      "0:473"
+     ],
+     "why": "the same three lids, loose specks beside this map"
+    }
+   ]
+  }
+ ]
+}

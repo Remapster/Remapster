@@ -1,0 +1,105 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the tunnels and the chasm with its bridges",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      168,
+      223,
+      312,
+      241
+     ],
+     "h": [
+      8,
+      10
+     ],
+     "why": "the lava at the bottom of the chasm, 30 yalm under the lowest way; a flat sheet that runs on behind the rock"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      312,
+      320,
+      328,
+      336.5
+     ],
+     "h": [
+      36.5,
+      37.6
+     ],
+     "why": "the lava in the pit of the east round chamber, a flat sheet under the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      352,
+      216,
+      368
+     ],
+     "h": [
+      56.5,
+      57.6
+     ],
+     "why": "the lava in the pit of the west round chamber, a flat sheet under the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238.5,
+      227,
+      280.5,
+      240
+     ],
+     "h": [
+      49.7,
+      75
+     ],
+     "why": "rock spurs high on the chasm walls, out of reach; they hide the way along the wall and the south end of the bridge at (256, 238)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      199.5,
+      227,
+      238.5,
+      231.6
+     ],
+     "h": [
+      50,
+      75
+     ],
+     "why": "rock spurs on the north wall of the chasm, west of the ways, out of reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216,
+      235,
+      238.5,
+      240
+     ],
+     "h": [
+      60.5,
+      75
+     ],
+     "why": "rock spurs over the upper way where it leaves the chasm to the south, out of reach"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the tunnels"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (hall 1.000; all floor 0.999); marked not floor, in none of these shares: 96.7 m.u.² of reached floor: hall.ops[0] 64.2 (cornices, capitals, arches and ceiling beams of the hall, 8 yalms and more over its floor; no way leads up); hall.ops[1] 27.5 (cornices, capitals and door lintels of the corridor, whose floor lies at 0 to 4.5 yalms; no way leads up); hall.ops[2] 5 (tops of the four posts round the north basin); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "19d5ddce158e3cc300b84a4fc1001cfc968597cb",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "past-the-exit",
+   "text": "The exit to Bhaflau Thickets (z20a) is at the door at 216,272 map units. The data's corridor goes on past it to 205 and turns south to 280. The game map draws none of that bend: its two walls run straight west and end open at about 211. The trim shows the bend because the data counts it as floor.",
+   "applies_to": {
+    "box": [
+     204,
+     268,
+     217,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sunken-east",
+   "text": "The hall's east part lies at -4.5 yalms, the hall at 0 to 0.5. The edge between them, round the platform with the basin, is a real drop without stairs or ramp. The collision data has something 4 yalms high at most points sampled along that edge, which the pictures do not show, probably a barrier. It was not found from about 247.5 to 248.5 on the edge at x 271, so players may be able to drop down there. Whether they can reach the east part is not settled: do not lighten its lines on this remark alone. The game map draws the east part as one with the hall and leaves out the drop.",
+   "applies_to": {
+    "box": [
+     270,
+     240,
+     287,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-pillars",
+   "text": "The cut removes the arches and the upper pillars of the east colonnade; the pale blocks along the arc are what is left of the pillars. Walkable floor ends there, at about 286, where the game map has its outer arc. The floor and parapet beyond, to about 293, are outside the walkable floor, and so are the rock strips and the four rings further east.",
+   "applies_to": {
+    "box": [
+     277,
+     232,
+     340,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-doors",
+   "text": "The corridor narrows at four doorways, at 248,256, 232,256, 224,264 and 216,272. Their frames and lintels are cut away; the floor runs through each. The game map draws the corridor without them.",
+   "applies_to": {
+    "box": [
+     214,
+     252,
+     250,
+     275
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "The ribbed field in the corridor is a flight of stairs, from 0 yalms in the east up to 4 in the west.",
+   "applies_to": {
+    "box": [
+     236,
+     253,
+     244,
+     259
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basins",
+   "text": "The two round blue fields are basins on low bases, at 266.5,245.5 and 273,256, each with four posts cut off short. The square lattices are ornament in the floor and are walked over.",
+   "applies_to": {
+    "box": [
+     258,
+     242,
+     277,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "19d5ddce158e3cc300b84a4fc1001cfc968597cb",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   },
+   "outputs": {
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41"
+   }
+  }
+ ]
+}

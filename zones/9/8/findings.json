@@ -56,6 +56,31 @@
     "reviewer:narrow-doorways": "followed"
    },
    "summary": "The map follows the game's own map closely, and now shows the seven measured doorways narrow, each centred where the data has it, as note narrow-doorways asks. Everything else is as it was, all ways are open and the walls join. Only two small things for the owner remain: the spelling in the exit data and the empty ornaments layer."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:40Z",
+   "reviewed": {
+    "decor.svg": "1e57d9dff43281c561c4619acbe06a381c746f1f",
+    "drawing.svg": "81d86ee7db5a30945c3a9e79db1bc24875439cb2",
+    "labels.json": "fab3c2929d9f3bd2f77416ea8dbbf91503c1bc9b",
+    "map.svg": "c89be0518f188cc9266067168321d67c176d545a"
+   },
+   "coverage": {
+    "G-7": "north-west loop closed all round, block inside solid; near leg narrow, far leg wide, as remark narrow-doorways says",
+    "H-7": "both north rooms and the hall join; doorways to the hall and to the loop are open and narrow",
+    "G-8": "west rooms joined and open to each other, to the loop and to the west hall",
+    "H-8": "hub round, all four halls open; the thin arcs complete the circle of the game map and read lighter than walls",
+    "I-7": "north-east loop runs round its solid block; near leg narrow, far leg wide, as remark narrow-doorways says",
+    "I-8": "east hall and both east rooms join; the doorway from the hall is narrow and open",
+    "H-9": "both south rooms and the south hall join; the narrow doorway (1030, 1184) is open",
+    "G-9": "the way from the south room to the staircase is open, its walls meet at both corners",
+    "I-9": "south-east loop closed all round, block inside solid; near leg narrow, far leg wide, as remark narrow-doorways says",
+    "G-10": "two straight walls, thin faint stair lines across the climb, plain landing between the flights",
+    "G-11": "the way fades out past the zone line, the arrow starts at its end, the name stands clear below it where the game map prints it"
+   },
+   "summary": "The map follows the game map closely and has the looks of today's style guide: built walls that join, plain laid floor, faint stairs, an exit that fades out with its arrow and name, and title and compass. All ways are open. The data has no holes or pits here, so none are drawn. Nothing needs to go back to a role."
   }
  ],
  "findings": [
@@ -74,7 +99,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The exit data spells Beaucedine as Beaucidine",
@@ -93,6 +118,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "exits.json still has 'Beaucidine Glacier'; the label on the map is right"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "exits.json and brief.md now read Beaucedine Glacier, as the label on the map does"
     }
    ]
   },
@@ -111,7 +143,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No title banner and no compass on the map",
@@ -130,6 +162,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the layer ornaments.gen in map.svg is still empty: no banner, no compass"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg now has the title banner PSO'XJA at the top and the compass at the bottom right"
     }
    ]
   }

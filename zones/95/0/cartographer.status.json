@@ -1,0 +1,271 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "8bad3061a79ec17a474f228e39f273387f81b914"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "fort-way",
+   "text": "New way to Fort Karugo-Narugo [S], which the game map does not draw. A covered way leads from the field at (1095, 602) up to (1112, 584); from there the way is open to the sky and goes north through a stone gate at (1120, 566). The two built blocks at the gate are its towers. The gate's arch over the road is not drawn. The opening is 8 px from line to line, a little wider than the door (6.4 px), so that it stays visible between two 3 px lines. The floor on this map ends at y 537; the 33 px north of it are the way beyond the exit.",
+   "applies_to": {
+    "box": [
+     1086,
+     500,
+     1136,
+     608
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "towers-closed",
+   "text": "The three Horutoto towers are solid here: a closed outline with a hole in the floor, no room, door, covered way or stairs. The game map draws a landmark on each. The outline of the east tower is 26 px across, wider than in the original (22 px), because the original showed its room and here people walk round the outside.",
+   "applies_to": {
+    "box": [
+     1200,
+     1008,
+     1232,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-northwest",
+   "text": "Northwest Horutoto Tower: solid, see towers-closed.",
+   "applies_to": {
+    "box": [
+     804,
+     516,
+     828,
+     540
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-southwest",
+   "text": "Southwest Horutoto Tower: solid, see towers-closed.",
+   "applies_to": {
+    "box": [
+     740,
+     1348,
+     764,
+     1372
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-tower",
+   "text": "The outpost of the original is gone. A solid stone tower stands a little south of its place, drawn as a closed eight-sided outline. The game map draws nothing here. It may need a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     1014,
+     798,
+     1035,
+     819
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-southwest",
+   "text": "The way to Giddeus is closed by a Yagudo wall and gate. The map ends at the straight line at y 925 (E-11). The game map still draws the way behind it; no name, arrow or decoration belongs there.",
+   "applies_to": {
+    "box": [
+     692,
+     920,
+     780,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-northeast",
+   "text": "The north way to East Sarutabaruta is closed by a Yagudo gate. The map ends at the straight line at x 1328 (E-11). The game map still draws the way behind it.",
+   "applies_to": {
+    "box": [
+     1324,
+     466,
+     1440,
+     556
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-east",
+   "text": "The south way to East Sarutabaruta is closed by a Yagudo gate. The map ends at the straight line at x 1404 (E-11). The game map still draws the way behind it.",
+   "applies_to": {
+    "box": [
+     1400,
+     916,
+     1538,
+     1006
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "port-gate",
+   "text": "The way to Port Windurst is gone. People can still walk 9 px into the gate, so that short nook is floor and ends at a wall, like the stub on the game map.",
+   "applies_to": {
+    "box": [
+     1140,
+     1300,
+     1158,
+     1322
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-cave",
+   "text": "The exit of this cave is gone, but people can still walk to its end. It is a covered way with a closed end, so the dashed line across the end is meant. No name or arrow.",
+   "applies_to": {
+    "box": [
+     822,
+     1194,
+     860,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "yagudo-towers",
+   "text": "Round Yagudo towers, about 6 px wide, stand in the floor at (745, 898), (738, 775), (776, 856), (1311, 476) and (1393, 923). Rows 6, 7, 8, 11, 15 and 20 of the table name these and other Yagudo objects. At this size a 3 px wall line would fill the shape, so they have no outline and the floor runs on under them. The decorator may set a small landmark there.",
+   "applies_to": {
+    "box": [
+     690,
+     460,
+     1420,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "craters",
+   "text": "The craters (win_bgat, most of the table's rows from 9 to 30) are not drawn. The ones the surveyor probed can be walked through, so they are neither holes nor pits (W-11, W-12), and the game map does not draw them. The low barricades between them are short single pieces and are left out by W-08.",
+   "applies_to": {
+    "box": [
+     744,
+     620,
+     1348,
+     1376
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "8bad3061a79ec17a474f228e39f273387f81b914"
+   },
+   "outputs": {
+    "drawing.svg": "68517ce489308324a1a091c9d8ce52d104d3cfc8"
+   }
+  }
+ ]
+}

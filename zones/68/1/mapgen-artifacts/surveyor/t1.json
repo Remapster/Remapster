@@ -1,0 +1,176 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "all caves and tunnels, their rock ceilings cut away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings over the caves and tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      229,
+      212,
+      285
+     ],
+     "h": [
+      4.5,
+      15
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the west tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      212,
+      244,
+      233,
+      285
+     ],
+     "h": [
+      4.5,
+      15
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the west chamber and the ways round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232.5,
+      261,
+      282,
+      302
+     ],
+     "h": [
+      3.4,
+      20
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the great cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208,
+      212,
+      219,
+      233
+     ],
+     "h": [
+      33,
+      45
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the north-west way, upper part"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      212,
+      233,
+      223,
+      239
+     ],
+     "h": [
+      20.8,
+      26
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the bend of the north-west way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245,
+      211,
+      281,
+      249.6
+     ],
+     "h": [
+      29.9,
+      46
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the north caves and tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      281,
+      229,
+      319,
+      268
+     ],
+     "h": [
+      33,
+      45
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the north-east chamber and the way to its exit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      293,
+      262,
+      333,
+      317
+     ],
+     "h": [
+      29.9,
+      40
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the south-east cave and east cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261,
+      249,
+      267,
+      261
+     ],
+     "h": [
+      17.5,
+      43
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the ramp between the north and the great cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      283,
+      277,
+      294.5,
+      282
+     ],
+     "h": [
+      17.5,
+      43
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the ramp between the great and the south-east cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273,
+      308.5,
+      293,
+      318
+     ],
+     "h": [
+      17.8,
+      33
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the south ramp"
+    }
+   ]
+  }
+ ]
+}

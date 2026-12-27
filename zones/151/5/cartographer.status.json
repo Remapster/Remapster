@@ -19,12 +19,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f09e37749c2d9e839a45ff218adac729f346e5de",
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "0dbc692bdcf618a98e5b84f8744f4be353973f57",
+    "trim.json": "ffc58f73311f9428b5963b3a8b9d9075e2f60620",
+    "walkable.geojson": "87fd315c27d26214a9dc96e499e4487ec55c6112"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "two-storeys-drawn",
-   "text": "Two storeys: the gallery (16 yalms) is on floor-L1, the garden (0) on floor-L0. The brief counts only one walkable level, 0; the gallery is put on L1 on purpose, as on L0 compose mixes the heights of both storeys and the gallery's tone comes out in patches. The scalloped line between them is a drop of 16 yalms with no stair in this map, so svgq reach names them as separate islands: that is right.",
    "applies_to": {
     "box": [
      950,
@@ -33,17 +48,17 @@
      1088
     ]
    },
+   "id": "two-storeys-drawn",
+   "text": "Two storeys: the gallery (16 yalms) is on floor-L1, the garden (0) on floor-L0. The scalloped line between them is a drop of 16 yalms with no stair in this map.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "tone-points",
-   "text": "Tone set to main 16 and lowest -14, so the garden is plainly darker than the gallery.",
    "applies_to": {
     "box": [
      950,
@@ -52,16 +67,16 @@
      1088
     ]
    },
+   "id": "tone-points",
+   "text": "No heights are set for the tone any more: mapgen's own are used (H-01). The garden, the larger floor, is the main floor and plain; the gallery is lighter.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "closed-towers",
-   "text": "The half circles along the outer wall of the gallery are closed round towers: solid, so no floor inside. walkable.geojson counts them as floor only because of the cut at 19 yalms. The game's map leaves them out; they are drawn because they narrow the walk by about half.",
    "applies_to": {
     "box": [
      960,
@@ -70,6 +85,8 @@
      1088
     ]
    },
+   "id": "closed-towers",
+   "text": "The half circles along the outer wall of the gallery are closed round towers: solid, so no floor inside. walkable.geojson counts them as floor only because of the cut at 19 yalms. The game's map leaves them out; they are drawn because they narrow the walk by about half.",
    "for": [
     "decorator",
     "reviewer"
@@ -79,8 +96,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "corner-chambers-drawn",
-   "text": "The lobes at three corners are walkable chambers open to the gallery; the game's map cuts these corners off. The pillars in their arches are not drawn.",
    "applies_to": {
     "box": [
      948,
@@ -89,6 +104,8 @@
      1090
     ]
    },
+   "id": "corner-chambers-drawn",
+   "text": "The lobes at three corners are walkable chambers open to the gallery; the game's map cuts these corners off. The pillars in their arches are not drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +115,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "west-garden-passage",
-   "text": "The passage west out of the garden runs at garden height under the gallery and beside the south-west chamber. Dashed lines are its walls under the gallery. The gallery's own wall crosses over it at x 966 on purpose. The game's map does not show this way.",
    "applies_to": {
     "box": [
      912,
@@ -108,17 +123,17 @@
      1064
     ]
    },
+   "id": "west-garden-passage",
+   "text": "The passage west out of the garden runs at garden height under the gallery and beside the south-west chamber. Dashed lines are its walls under the gallery; between x 966 and 948 they are solid beside the chamber, then dashed again, as the corridor beyond is vaulted (data-covered is set by hand). The gallery's own wall crosses over it at x 966 on purpose. The north dash also passes under the closed tower at (972, 1050), where compose makes it thin. The game's map does not show this way.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "garden-foot",
-   "text": "The game's map has a faint line inside the gallery, the foot of the garden wall 6 to 10 px under the gallery's edge. It is left out: it would run along the fronts of the towers. Garden floor is drawn up to the gallery's edge.",
    "applies_to": {
     "box": [
      974,
@@ -127,16 +142,16 @@
      1080
     ]
    },
+   "id": "garden-foot",
+   "text": "The game's map has a faint line inside the gallery, the foot of the garden wall 6 to 10 px under the gallery's edge. By F-07 it could be dashed, but it is left out on purpose: it would run along the fronts of the towers and break into crumbs of dashes.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "pool-shape",
-   "text": "The water's hole in the garden floor is the shore at -0.5 yalm: pool and south-east pond are one shape joined by a neck at (1095, 1034), as on the game's map. The arm north goes under the gallery's edge at (1056, 928): stop the water there. The bridge to the island is floor over the water.",
    "applies_to": {
     "box": [
      1004,
@@ -145,16 +160,16 @@
      1062
     ]
    },
+   "id": "pool-shape",
+   "text": "The water's hole in the garden floor is the shore at -0.5 yalm: pool and south-east pond are one shape joined by a neck at (1095, 1034), as on the game's map. The drawing has no shore line any more: the edge of the pool is the decorator's now (S-04), so please draw it along the hole. The island and the two sides of its bridge keep their wall lines, as they are drops of about 3 yalms. The arm north goes under the gallery's edge at (1056, 928): stop the water there. The bridge to the island is floor over the water.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "island-tower-trunk",
-   "text": "The octagon on the island is the solid trunk of the great tower, whose wide head is not drawn. It needs a landmark or label to make sense; the game's map leaves it out.",
    "applies_to": {
     "box": [
      1046,
@@ -163,17 +178,17 @@
      1002
     ]
    },
+   "id": "island-tower-trunk",
+   "text": "The octagon on the island is the solid trunk of the great tower, whose wide head is not drawn. It needs a landmark or label to make sense; the game's map leaves it out. It is solid, no hole or pit, so it has no mark (W-11, W-12).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "east-room-end",
-   "text": "The game's map fades the passage east out at about x 1210. Drawn whole, through the door _476 (open, no line) to the closed room at its end, a dead end. The bridge's side walls are widened to 14 px for the door.",
    "applies_to": {
     "box": [
      1146,
@@ -182,12 +197,33 @@
      1008
     ]
    },
+   "id": "east-room-end",
+   "text": "The game's map fades the passage east out at about x 1210. Drawn whole, through the door _476 (open, no line) to the closed room at its end, a dead end. The bridge's side walls are widened to 14 px for the door.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-22"
+  },
+  {
+   "id": "ground",
+   "text": "The garden is natural ground (floor_field); the gallery, its chambers, the east room, the passages and the island with its bridge are laid (floor_built). The walls round the garden stay built and straight although grass lies at their foot: in 3D they are laid masonry on a low stone kerb.",
+   "applies_to": {
+    "box": [
+     950,
+     886,
+     1264,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -204,6 +240,21 @@
    },
    "outputs": {
     "drawing.svg": "c31eec17bfbdbd8f838c79923204682a2bdf1af0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f09e37749c2d9e839a45ff218adac729f346e5de",
+    "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+    "frame.json": "0dbc692bdcf618a98e5b84f8744f4be353973f57",
+    "trim.json": "ffc58f73311f9428b5963b3a8b9d9075e2f60620",
+    "walkable.geojson": "87fd315c27d26214a9dc96e499e4487ec55c6112"
+   },
+   "outputs": {
+    "drawing.svg": "12b1982e8589d54c9811fc46d46631d219b117af"
    }
   }
  ]

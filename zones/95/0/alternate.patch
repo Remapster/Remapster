@@ -1,0 +1,817 @@
+alternate 95/0 of 115/0, layout 1
+drawing.svg   from c885cbb409a974a397b9707d90b31c5855d0618b gives 68517ce489308324a1a091c9d8ce52d104d3cfc8
+decor.svg     from 4be03daa80fb208660958db6c368c4282bdcf8a4 gives 1008bbc38d1c80899e99dd006c66a48b7b110d11
+labels.json   from d54c978b4a60e2989be36d57729204229a988444
+--- 115/0/drawing.svg
++++ 95/0/drawing.svg
+@@ -16,23 +16,8 @@ <style id="rm-tokens">
+ </defs>
+ <g id="open-fields" data-name="Open Fields">
+ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+-M761,955
+-L756,958
+-L754,966
+-L749,963
+-L745,965
+-L742,983
+-L724,990
+-L716,1007
+-L727,1007
+-L728,1003
+-L739,999
+-L750,991
+-L753,973
+-L773,966
+-L775,963
+-L775,950
+-L778,943
++M754,925
++L774,925
+ L774,922
+ L778,914
+ L771,904
+@@ -253,6 +238,10 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1128,1347
+ L1127,1338
+ L1144,1323
++L1144,1316
++L1153,1316
++L1153,1307
++L1144,1307
+ L1144,1300
+ L1134,1293
+ L1132,1288
+@@ -329,16 +318,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1390,956
+ L1388,949
+ L1396,940
+-L1403,939
+-L1413,942
+-L1419,949
+-L1426,952
+-L1428,962
+-L1428,941
+-L1424,939
+-L1420,927
+-L1411,921
+-L1402,921
++L1404,939
++L1404,921
+ L1393,919
+ L1385,925
+ L1379,920
+@@ -417,16 +398,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1301,493
+ L1308,496
+ L1317,487
+-L1335,487
+-L1351,495
+-L1355,502
+-L1362,504
+-L1364,514
+-L1364,493
+-L1359,491
+-L1356,478
+-L1345,472
+-L1335,471
++L1328,487
++L1328,473
+ L1326,474
+ L1322,470
+ L1312,468
+@@ -465,6 +438,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1101,619
+ L1104,613
+ L1100,606
++L1100,603
++L1091,601
+ L1089,600
+ L1082,602
+ L1073,599
+@@ -637,10 +612,6 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L735,908
+ L746,908
+ L755,916
+-L754,924
+-L759,934
+-L759,945
+-L762,950
+ Z
+ M1267,627
+ L1270,635
+@@ -983,10 +954,65 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L810,1334
+ L806,1329
+ Z
+-M1027,795
+-L1027,808
+-L1018,808
+-L1018,795
++M1021,801
++L1028,801
++L1032,805
++L1032,812
++L1028,816
++L1021,816
++L1017,812
++L1017,805
++Z
++M825,531
++L824,534
++L821,537
++L818,538
++L814,538
++L811,537
++L808,534
++L807,531
++L806,528
++L807,525
++L808,522
++L811,519
++L814,518
++L818,518
++L821,519
++L824,522
++L825,525
++L826,528
++Z
++M755,1351
++L758,1352
++L761,1355
++L762,1358
++L762,1362
++L761,1365
++L758,1368
++L755,1369
++L752,1370
++L749,1369
++L746,1368
++L743,1365
++L742,1362
++L742,1358
++L743,1355
++L746,1352
++L749,1351
++L752,1350
++Z
++M1229,1024
++L1228,1030
++L1223,1036
++L1216,1037
++L1209,1036
++L1204,1030
++L1203,1024
++L1204,1018
++L1209,1012
++L1216,1011
++L1223,1012
++L1228,1018
+ Z
+ "/>
+ </g>
+@@ -1066,29 +1092,11 @@ <path id="wall-1" data-layer="walls" class="rm-s-wall" d="
+ L735,908
+ L746,908
+ L755,916
+-L754,924
+-L759,934
+-L759,945
+-L762,950
+-L761,955
+-L756,958
+-L754,966
+-L749,963
+-L745,965
+-L742,983
+-L724,990
+-L716,1006
+-"/>
++L754,925
++"/>
++<path id="wall-68" data-layer="walls" class="rm-s-wall_built" d="M754,925 L774,925"/>
+ <path id="wall-2" data-layer="walls" class="rm-s-wall" d="
+-M727,1006
+-L728,1003
+-L739,999
+-L750,991
+-L753,973
+-L773,966
+-L775,963
+-L775,950
+-L778,943
++M774,925
+ L774,922
+ L778,914
+ L771,904
+@@ -1234,11 +1242,7 @@ <path id="wall-6" data-layer="walls" class="rm-s-wall" d="
+ L880,588
+ "/>
+ <path id="wall-7" data-layer="walls" class="rm-s-wall" d="
+-M1363,493
+-L1359,491
+-L1356,478
+-L1345,472
+-L1335,471
++M1328,473
+ L1326,474
+ L1322,470
+ L1312,468
+@@ -1277,6 +1281,10 @@ <path id="wall-7" data-layer="walls" class="rm-s-wall" d="
+ L1101,619
+ L1104,613
+ L1100,606
++L1100,603
++"/>
++<path id="wall-69" data-layer="walls" class="rm-s-wall" d="
++M1091,601
+ L1089,600
+ L1082,602
+ L1073,599
+@@ -1312,6 +1320,8 @@ <path id="wall-7" data-layer="walls" class="rm-s-wall" d="
+ L885,718
+ L880,716
+ "/>
++<path id="wall-70" data-layer="walls" class="rm-s-wall_built" d="M1328,473 L1328,487"/>
++<path id="wall-71" data-layer="walls" class="rm-s-wall_built" d="M1404,921 L1404,939"/>
+ <path id="wall-8" data-layer="walls" class="rm-s-wall" d="
+ M880,787
+ L884,789
+@@ -1381,18 +1391,10 @@ <path id="wall-10" data-layer="walls" class="rm-s-wall" d="
+ L1390,956
+ L1388,949
+ L1396,940
+-L1403,939
+-L1413,942
+-L1419,949
+-L1426,952
+-L1427,959
++L1404,939
+ "/>
+ <path id="wall-11" data-layer="walls" class="rm-s-wall" d="
+-M1427,941
+-L1424,939
+-L1420,927
+-L1411,921
+-L1402,921
++M1404,921
+ L1393,919
+ L1385,925
+ L1379,920
+@@ -1471,11 +1473,7 @@ <path id="wall-11" data-layer="walls" class="rm-s-wall" d="
+ L1301,493
+ L1308,496
+ L1317,487
+-L1335,487
+-L1351,495
+-L1355,502
+-L1362,504
+-L1363,511
++L1328,487
+ "/>
+ <path id="wall-18" data-layer="walls" class="rm-s-wall" d="
+ M1223,645
+@@ -1815,7 +1813,7 @@ <path id="wall-12" data-layer="walls" class="rm-s-wall" d="
+ L1128,1347
+ L1127,1338
+ L1144,1323
+-L1144,1315
++L1144,1316
+ "/>
+ <path id="wall-13" data-layer="walls" class="rm-s-wall" d="
+ M946,1060
+@@ -1875,7 +1873,7 @@ <path id="wall-14" data-layer="walls" class="rm-s-wall" d="
+ L1223,1060
+ "/>
+ <path id="wall-15" data-layer="walls" class="rm-s-wall" d="
+-M1144,1308
++M1144,1307
+ L1144,1300
+ L1134,1293
+ L1132,1288
+@@ -1890,6 +1888,12 @@ <path id="wall-15" data-layer="walls" class="rm-s-wall" d="
+ L1099,1242
+ L1107,1235
+ L1110,1228
++"/>
++<path id="wall-72" data-layer="walls" class="rm-s-wall_built" d="
++M1144,1307
++L1153,1307
++L1153,1316
++L1144,1316
+ "/>
+ <path id="wall-16" data-layer="walls" class="rm-s-wall" d="
+ M1228,1060
+@@ -2165,12 +2169,16 @@ <path id="ledge-t525b3" data-layer="walls" class="rm-s-wall" d="
+ L967,1138
+ "/>
+ </g>
+-<g id="outpost" data-name="Outpost">
++<g id="stone-tower" data-name="Stone Tower">
+ <path id="wall-44" data-layer="walls" class="rm-s-wall_built" d="
+-M1018,795
+-L1027,795
+-L1027,808
+-L1018,808
++M1021,801
++L1028,801
++L1032,805
++L1032,812
++L1028,816
++L1021,816
++L1017,812
++L1017,805
+ Z
+ "/>
+ </g>
+@@ -2223,79 +2231,7 @@ <path id="wall-47" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
+ L1150,1252
+ "/>
+ </g>
+-<g id="exit-east-sarutabaruta-south" data-name="Exit to East Sarutabaruta (south)">
+-<path id="floor-3" data-layer="context" class="rm-f-floor_field" d="
+-M1442,968
+-L1460,986
+-L1460,993
+-L1469,999
+-L1478,1001
+-L1497,999
+-L1504,1004
+-L1514,1002
+-L1519,998
+-L1527,1001
+-L1536,998
+-L1534,985
+-L1511,985
+-L1504,980
+-L1489,986
+-L1473,984
+-L1462,975
+-L1462,971
+-L1452,958
+-L1443,952
+-L1441,948
+-L1428,941
+-L1428,962
+-Z
+-"/>
+-</g>
+-<g id="exit-east-sarutabaruta-north" data-name="Exit to East Sarutabaruta (north)">
+-<path id="floor-4" data-layer="context" class="rm-f-floor_field" d="
+-M1371,518
+-L1375,524
+-L1382,525
+-L1395,532
+-L1403,550
+-L1422,554
+-L1430,550
+-L1438,551
+-L1439,551
+-L1439,537
+-L1426,535
+-L1416,538
+-L1410,532
+-L1401,529
+-L1400,523
+-L1384,514
+-L1383,509
+-L1378,500
+-L1364,493
+-L1364,514
+-Z
+-"/>
+-</g>
+-<g id="exit-giddeus" data-name="Exit to Giddeus">
+-<path id="floor-5" data-layer="context" class="rm-f-floor_field" d="
+-M716,1008
+-L703,1012
+-L697,1021
+-L696,1041
+-L699,1048
+-L699,1050
+-L712,1050
+-L714,1043
+-L710,1031
+-L716,1026
+-L719,1017
+-L726,1013
+-L727,1007
+-L716,1007
+-Z
+-"/>
+-</g>
+-<g id="exit-windurst-waters" data-name="Exit to Windurst Waters">
++<g id="exit-windurst-waters" data-name="Exit to Windurst Waters [S]">
+ <path id="floor-6" data-layer="context" class="rm-f-floor_built" data-covered="yes" d="
+ M1269,1117
+ L1269,1126
+@@ -2308,22 +2244,24 @@ <path id="floor-6" data-layer="context" class="rm-f-floor_built" data-covered="y
+ Z
+ "/>
+ </g>
+-<g id="exit-port-windurst" data-name="Exit to Port Windurst">
+-<path id="floor-7" data-layer="context" class="rm-f-floor_built" data-covered="yes" d="
+-M1183,1308
+-L1190,1308
+-L1190,1301
+-L1180,1301
+-L1172,1308
+-L1144,1308
+-L1144,1315
+-L1175,1315
+-Z
+-"/>
+-</g>
+-<g id="exit-balgas-dais" data-name="Exit to Balga's Dais">
+-<path id="floor-8" data-layer="context" class="rm-f-floor_field" data-covered="yes" d="
+-M841,1201
++<g id="west-cave" data-name="West Cave">
++<path id="floor-8" data-layer="floor-L0" class="rm-f-paper" d="
++M826,1199
++L834,1199
++L841,1201
++L848,1198
++L857,1197
++L856,1204
++L851,1204
++L842,1208
++L834,1205
++L826,1205
++Z
++"/>
++<path id="wall-73" data-layer="walls" class="rm-s-trail" d="
++M857,1197
++L848,1198
++L841,1201
+ L834,1199
+ L826,1199
+ L826,1205
+@@ -2331,32 +2269,107 @@ <path id="floor-8" data-layer="context" class="rm-f-floor_field" data-covered="y
+ L842,1208
+ L851,1204
+ L856,1204
+-L857,1197
+-L848,1198
++"/>
++</g>
++<g id="fort-way" data-name="Way to Fort Karugo-Narugo [S]">
++<path id="floor-15" data-layer="floor-L0" class="rm-f-paper" d="
++M1091,601
++L1097,600
++L1098,592
++L1103,588
++L1108,584
++L1116,584
++L1115,592
++L1112,595
++L1102,596
++L1100,603
++Z
++"/>
++<path id="wall-74" data-layer="walls" class="rm-s-trail" d="
++M1091,601
++L1097,600
++L1098,592
++L1103,588
++L1108,584
++"/>
++<path id="wall-75" data-layer="walls" class="rm-s-trail" d="
++M1100,603
++L1102,596
++L1112,595
++L1115,592
++L1116,584
++"/>
++<path id="floor-16" data-layer="floor-L0" class="rm-f-floor_field" d="
++M1108,584
++L1108,577
++L1111,571
++L1116,571
++L1116,562
++L1111,562
++L1113,556
++L1109,546
++L1113,537
++L1127,537
++L1128,543
++L1128,562
++L1124,562
++L1124,571
++L1129,571
++L1131,577
++L1125,583
++L1116,584
++Z
++"/>
++<path id="wall-76" data-layer="walls" class="rm-s-wall" d="
++M1108,584
++L1108,577
++L1111,571
++"/>
++<path id="wall-77" data-layer="walls" class="rm-s-wall_built" d="
++M1111,571
++L1116,571
++L1116,562
++L1111,562
++"/>
++<path id="wall-78" data-layer="walls" class="rm-s-wall" d="
++M1111,562
++L1113,556
++L1109,546
++L1113,537
++"/>
++<path id="wall-79" data-layer="walls" class="rm-s-wall" d="
++M1116,584
++L1125,583
++L1131,577
++L1129,571
++"/>
++<path id="wall-80" data-layer="walls" class="rm-s-wall_built" d="
++M1129,571
++L1124,571
++L1124,562
++L1128,562
++"/>
++<path id="wall-81" data-layer="walls" class="rm-s-wall" d="
++M1128,562
++L1128,543
++L1127,537
++"/>
++</g>
++<g id="exit-fort-karugo-narugo" data-name="Exit to Fort Karugo-Narugo [S]">
++<path id="floor-17" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
++M1113,537
++L1113,528
++L1111,520
++L1113,512
++L1116,504
++L1127,504
++L1127,520
++L1126,529
++L1127,537
+ Z
+ "/>
+ </g>
+ <g id="northwest-tower" data-name="Northwest Horutoto Tower">
+-<path id="floor-9" data-layer="floor-L0" class="rm-f-floor_built" d="
+-M825,531
+-L824,534
+-L821,537
+-L818,538
+-L814,538
+-L811,537
+-L808,534
+-L807,531
+-L806,528
+-L807,525
+-L808,522
+-L811,519
+-L814,518
+-L818,518
+-L821,519
+-L824,522
+-L825,525
+-Z
+-"/>
+ <path id="wall-48" data-layer="walls" class="rm-s-wall_built" d="
+ M825,531
+ L824,534
+@@ -2375,38 +2388,11 @@ <path id="wall-48" data-layer="walls" class="rm-s-wall_built" d="
+ L821,519
+ L824,522
+ L825,525
+-"/>
+-<path id="floor-10" data-layer="floor-L0" class="rm-f-paper" d="
+-M806,525
+-L806,531
+-L785,531
+-L785,525
+-Z
+-"/>
+-<path id="wall-49" data-layer="walls" class="rm-s-trail" d="M785,525 L806,525"/>
+-<path id="wall-50" data-layer="walls" class="rm-s-trail" d="M785,531 L806,531"/>
++L826,528
++Z
++"/>
+ </g>
+ <g id="southwest-tower" data-name="Southwest Horutoto Tower">
+-<path id="floor-11" data-layer="floor-L0" class="rm-f-floor_built" d="
+-M755,1351
+-L758,1352
+-L761,1355
+-L762,1358
+-L762,1362
+-L761,1365
+-L758,1368
+-L755,1369
+-L752,1370
+-L749,1369
+-L746,1368
+-L743,1365
+-L742,1362
+-L742,1358
+-L743,1355
+-L746,1352
+-L749,1351
+-Z
+-"/>
+ <path id="wall-51" data-layer="walls" class="rm-s-wall_built" d="
+ M755,1351
+ L758,1352
+@@ -2425,66 +2411,26 @@ <path id="wall-51" data-layer="walls" class="rm-s-wall_built" d="
+ L743,1355
+ L746,1352
+ L749,1351
+-"/>
+-<path id="floor-12" data-layer="floor-L0" class="rm-f-paper" d="
+-M755,1370
+-L755,1381
+-L749,1381
+-L749,1370
+-Z
+-"/>
+-<path id="wall-52" data-layer="walls" class="rm-s-trail" d="M749,1370 L749,1381"/>
+-<path id="wall-53" data-layer="walls" class="rm-s-trail" d="M755,1370 L755,1381"/>
++L752,1350
++Z
++"/>
+ </g>
+ <g id="east-tower" data-name="East Horutoto Tower">
+-<path id="floor-13" data-layer="floor-L0" class="rm-f-floor_built" d="
+-M1226,1028
+-L1224,1031
+-L1222,1034
+-L1218,1035
+-L1214,1035
+-L1210,1034
+-L1208,1031
+-L1206,1028
+-L1205,1024
+-L1206,1020
+-L1208,1017
+-L1210,1014
+-L1214,1013
+-L1218,1013
+-L1222,1014
+-L1224,1017
+-L1226,1020
+-Z
+-"/>
+ <path id="wall-54" data-layer="walls" class="rm-s-wall_built" d="
+-M1226,1028
+-L1224,1031
+-L1222,1034
+-L1218,1035
+-L1214,1035
+-L1210,1034
+-L1208,1031
+-L1206,1028
+-L1205,1024
+-L1206,1020
+-L1208,1017
+-L1210,1014
+-L1214,1013
+-L1218,1013
+-L1222,1014
+-L1224,1017
+-L1226,1020
+-"/>
+-<path id="floor-14" data-layer="floor-L0" class="rm-f-paper" d="
+-M1205,1021
+-L1205,1027
+-L1185,1027
+-L1185,1021
+-Z
+-"/>
+-<path id="wall-55" data-layer="walls" class="rm-s-trail" d="M1185,1021 L1205,1021"/>
+-<path id="wall-56" data-layer="walls" class="rm-s-trail" d="M1185,1027 L1205,1027"/>
++M1229,1024
++L1228,1030
++L1223,1036
++L1216,1037
++L1209,1036
++L1204,1030
++L1203,1024
++L1204,1018
++L1209,1012
++L1216,1011
++L1223,1012
++L1228,1018
++Z
++"/>
+ </g>
+ <g id="coast" data-name="Coast">
+ <path id="wall-57" data-layer="walls" class="rm-s-wall" d="
+--- 115/0/decor.svg
++++ 95/0/decor.svg
+@@ -88,12 +88,16 @@ <g id="open-fields" data-name="Open Fields">
+ <g id="open-fields" data-name="Open Fields">
+ </g>
+ <g id="west-valley" data-name="West Valley">
++<circle id="tower.yagudo-west" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="738" cy="776" r="3.5"/>
++<circle id="tower.yagudo-southwest" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="776" cy="856" r="3.5"/>
+ <use id="palm.w1" data-layer="decorations" height="52" href="#rm-palm" width="48" x="760" y="688"/>
+ <use id="palm.w2" data-layer="decorations" height="46.8" href="#rm-palm" width="43.2" x="718.4" y="723" transform="translate(1480,0) scale(-1,1)"/>
+ <use id="palm.w3" data-layer="decorations" height="54.6" href="#rm-palm" width="50.4" x="757.8" y="771.5" transform="translate(1566,0) scale(-1,1)"/>
+ <use id="hill.v1" data-layer="decorations" height="31.28" href="#rm-hill" width="33.12" x="807.44" y="694.56"/>
+ </g>
+ <g id="starfall-fields" data-name="Starfall Fields">
++<circle id="tower.yagudo-northeast" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="1311" cy="478" r="3.5"/>
++<circle id="tower.yagudo-east" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="1395" cy="927" r="3.5"/>
+ <path id="road" data-layer="decorations" class="rm-f-road" fill-rule="evenodd" d="
+ M994,776
+ L978,774
+@@ -504,7 +508,14 @@ <use id="hill.c3" data-layer="decorations" height="32.3" href="#rm-hill" width="
+ <use id="hill.c3" data-layer="decorations" height="32.3" href="#rm-hill" width="34.2" x="829.9" y="1298.6"/>
+ <use id="hill.c4" data-layer="decorations" height="32.3" href="#rm-hill" width="34.2" x="1086.9" y="1377.6" transform="translate(2208,0) scale(-1,1)"/>
+ </g>
+-<g id="outpost" data-name="Outpost">
++<g id="stone-tower" data-name="Stone Tower">
++<path id="tower.stone-top" data-layer="landmarks" class="rm-s-detail" d="
++M1022,806
++L1027,806
++L1027,811
++L1022,811
++Z
++"/>
+ </g>
+ <g id="stone-circle" data-name="Pit and Stone Tables">
+ <path id="stone.1" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+@@ -533,17 +544,13 @@ <path id="stone.3" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+ Z
+ "/>
+ </g>
+-<g id="exit-east-sarutabaruta-south" data-name="Exit to East Sarutabaruta (south)">
+-</g>
+-<g id="exit-east-sarutabaruta-north" data-name="Exit to East Sarutabaruta (north)">
+-</g>
+-<g id="exit-giddeus" data-name="Exit to Giddeus">
+-</g>
+-<g id="exit-windurst-waters" data-name="Exit to Windurst Waters">
+-</g>
+-<g id="exit-port-windurst" data-name="Exit to Port Windurst">
+-</g>
+-<g id="exit-balgas-dais" data-name="Exit to Balga's Dais">
++<g id="exit-windurst-waters" data-name="Exit to Windurst Waters [S]">
++</g>
++<g id="west-cave" data-name="West Cave">
++</g>
++<g id="fort-way" data-name="Way to Fort Karugo-Narugo [S]">
++</g>
++<g id="exit-fort-karugo-narugo" data-name="Exit to Fort Karugo-Narugo [S]">
+ </g>
+ <g id="northwest-tower" data-name="Northwest Horutoto Tower">
+ <path id="tower.northwest" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+@@ -605,31 +612,31 @@ <path id="tower.southwest-lines" data-layer="landmarks" class="rm-s-detail" d="
+ </g>
+ <g id="east-tower" data-name="East Horutoto Tower">
+ <path id="tower.east" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+-M1204,1011
+-L1209,1005
+-L1212,996
+-L1212,992
+-L1206,985
+-L1206,979
+-L1211,984
+-L1216,988
+-L1220,984
+-L1225,979
+-L1226,985
+-L1220,993
+-L1220,997
+-L1223,1005
+-L1228,1011
++M1204,1009
++L1209,1003
++L1212,994
++L1212,990
++L1206,983
++L1206,977
++L1211,982
++L1216,986
++L1220,982
++L1225,977
++L1226,983
++L1220,991
++L1220,995
++L1223,1003
++L1228,1009
+ Z
+ "/>
+ <path id="tower.east-lines" data-layer="landmarks" class="rm-s-detail" d="
+-M1212,993
+-L1216,996
+-L1220,993
+-M1214,1008
+-L1215,1002
+-M1219,1008
+-L1217,1002
++M1212,991
++L1216,994
++L1220,991
++M1214,1006
++L1215,1000
++M1219,1006
++L1217,1000
+ "/>
+ </g>
+ <g id="coast" data-name="Coast">

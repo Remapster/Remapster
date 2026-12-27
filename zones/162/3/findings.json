@@ -1,0 +1,299 @@
+{
+ "format": "remapster-findings/2",
+ "map": "162/3",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:31Z",
+   "reviewed": {
+    "decor.svg": "5118525fb5a144ff22abb37b9ce09a09a4e24b52",
+    "drawing.svg": "a2763fd8d329d843b4152fafa7c452cb6b0cd5a0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b834d771528ee2d20f28af3cb2c1bad6cf8572c5"
+   },
+   "coverage": {
+    "F-7": "stairs run on past the cut to 162/4, open and fading; clean",
+    "G-7": "upper flights and flat corner landing, walls join, open to the west",
+    "G-8": "lower flight meets the main hall in an open mouth; ledges 1 and 4 meet the west wall",
+    "H-7": "north-east hall closed, corridor open to the main hall; the strips in the data are rightly left out",
+    "I-7": "east half of the north-east hall, corners join; clean",
+    "H-8": "four ledges round the sunken cross, all joined; corridor mouths open; the drops listed are teleporter stones and need no line; no one-way arrow, see the finding",
+    "I-8": "east corridor open and fading to 162/2; it is lighter than the aisle because the shadow of the ledges fades out there (H-06), no fault",
+    "G-9": "south-west corridor open at both ends, hall walls join; the strips in the data are rightly left out",
+    "H-9": "south ends of ledges 3 and 4 meet the hall wall, south-east corridor open",
+    "G-10": "south half of the south-west hall, corners join; clean",
+    "I-9": "south-east hall closed, corridor open; the drops listed at (1149,1152) are a low rock heap and need no line"
+   },
+   "summary": "The map matches the data and the game map: four halls, the sunken cross, the corridors and the west stairs are all there, the walls join and both passages are open. The only point is the missing one-way arrow at the ledges of the cross, where the present stencil is too large to fit."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:07Z",
+   "reviewed": {
+    "decor.svg": "92c72a0fc4f2306d759e3f15ef1c9e8d2d1d4732",
+    "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6b6244885926b20f4c2f85d12d89c786d69a9b4c"
+   },
+   "coverage": {
+    "I-6": "only the open tip of the north sealed end touches the cell's south edge; clean",
+    "F-7": "unchanged: the stairs run on to 162/4 and fade",
+    "G-7": "unchanged: upper flights open, walls join",
+    "G-8": "north-west dais circle clear of walls; stairs and ledges unchanged",
+    "H-7": "west sealed end drawn with paler walls behind the closed hall wall; its outer ends are looked at under F003",
+    "I-7": "north and east sealed ends drawn, hall wall unbroken in front of them",
+    "H-8": "north-east and centre dais circles clear of the ledges; ledges and corridor mouths unchanged; no one-way arrow, F001",
+    "I-8": "east corridor unchanged; tip of the south-east hall's north sealed end at the lower edge",
+    "F-9": "only the square tips of the west sealed end reach in, see the finding on the tips",
+    "G-9": "south-west dais circle clear of walls; west sealed end behind the closed hall wall, corridor still open",
+    "G-10": "south and east sealed ends drawn, hall wall unbroken in front of them",
+    "H-9": "south-east dais circle clear of the ledges and walls; corridor open",
+    "I-9": "three sealed ends drawn behind the closed hall wall; the pillars and the heap in the hall stay out as before",
+    "H-10": "only the tips of the south-west hall's east sealed end, see the finding on the tips",
+    "I-10": "only the tips of the south-east hall's south sealed end, see the finding on the tips",
+    "J-9": "only the tips of the south-east hall's east sealed end, see the finding on the tips"
+   },
+   "summary": "The five daises and the nine sealed corridor ends are drawn, at the right places, and the halls stay closed in front of the ends. Nothing else changed: the ways, ledges and passages are as in the last review. What is left is for the editors: no one-way arrow that fits the narrow aisles, and the square tips of the short pale walls."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/b3",
+   "box": [
+    918,
+    982,
+    1066,
+    1130
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the ledges of the cross: the stencil does not fit",
+   "text": "The four ledges are drops of about 4 yalms from the raised quarters (52) to the aisles (48), and E-09 asks for a red arrow at such a drop. The decorator left it out, and I agree for now: the stencil rm-one-way is 112 px long, its part past the edge is about 60 px, and the aisles are 24 px wide, so the head would lie across the opposite ledge. The ledge lines and the shadow show the drop, not that it is one way. For the editors: a smaller arrow for narrow places, or a word that such ledges go without one. Also in: G-8, G-9, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still no arrow at the four ledges, and the stencil is still too large for aisles 24 px wide. It waits for the editors: a smaller arrow, or a word that such ledges go without one."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Five circles, r 7, rm-s-decoration on decorations, no label and no fill. Each is centred on the flat top of its dais, measured in the height map on a 1 px grid: (949, 1016), (1035, 1016), (950, 1096), (1035, 1096) and (992, 1056). I cannot see map 4 from here, so the match with it is by your description.",
+     "changed": [
+      "dais-nw",
+      "dais-ne",
+      "dais-sw",
+      "dais-se",
+      "dais-centre"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Five circles, r 7, rm-s-decoration, stand on the five daises of the height map and keep clear of every ledge and wall. I cannot see map 4 here, so the match with it goes by the finding's text."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    940,
+    1006,
+    1044,
+    1106
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The five daises of the main hall are not drawn, map 4 draws the same ones",
+   "text": "The main hall has five raised round daises with three claws, at about (949, 1016), (1035, 1016), (950, 1096), (1035, 1096) and, in the sunken cross, (992, 1056). The height map shows them as stars, and mg view shows the same thing as at the three places where map 4 has a circle (dais-north, dais-south and dais-hidden on 162/4). On map 3 the hall is empty, so one kind of thing is drawn on one map and left out on the next (Z-01). They also matter here: the cross lies 4 yalms below the four corners, with a ledge all along it and no stairs. Right: a circle at each of the five spots, drawn as on map 4 (rm-s-decoration, r 7, layer decorations), with no label. Centre each on the height map. Also in: G-8, G-9, H-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All nine ends are drawn in a new group sealed-corridors: the floor of each, and its two traced side walls with data-unreached=\"1\". The halls' own walls stay closed. The outer ends are open, as the data stops there. I left them out in r0 on the surveyor's advice; F-03 covers them. I cannot see map 4 from here, so the match with it is by your description.",
+     "changed": [
+      "floor-9",
+      "floor-10",
+      "floor-11",
+      "floor-12",
+      "floor-13",
+      "floor-14",
+      "floor-15",
+      "floor-16",
+      "floor-17",
+      "wall-t53c27",
+      "wall-t325bb",
+      "wall-t5ef85",
+      "wall-t0846b",
+      "wall-td83e7",
+      "wall-te20b1",
+      "wall-t8ac9a",
+      "wall-td6554",
+      "wall-t7a14c",
+      "wall-tc7d49",
+      "wall-t9aa8d",
+      "wall-te3315",
+      "wall-t1ea78",
+      "wall-tf5fa9",
+      "wall-t7f1bb",
+      "wall-tf4894",
+      "wall-t6017d",
+      "wall-t8b1d3"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All nine ends have their floor and two paler side walls at the places the finding names, and the hall walls run unbroken in front of them. Their square tips are a new finding for compose."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    1024,
+    832,
+    1152,
+    938
+   ],
+   "ids": [
+    "wall-t53c27",
+    "wall-t325bb",
+    "wall-t5ef85",
+    "wall-t0846b",
+    "wall-td83e7",
+    "wall-te20b1",
+    "wall-t8ac9a",
+    "wall-td6554",
+    "wall-t7a14c",
+    "wall-tc7d49",
+    "wall-t9aa8d",
+    "wall-te3315",
+    "wall-t1ea78",
+    "wall-tf5fa9",
+    "wall-t7f1bb",
+    "wall-tf4894",
+    "wall-t6017d",
+    "wall-t8b1d3"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The nine sealed corridor ends are not drawn, map 4 draws its six",
+   "text": "Each of the three outer halls has three short corridor ends in the data, 12 px wide and 22 px long, behind its closed wall. North-east hall: west at y 858 to 870, north at x 1114 to 1126, east at y 922 to 934. South-east hall: north at x 1178 to 1190, east at y 1178 to 1190, south at x 1114 to 1126. South-west hall: west at y 1178 to 1190, south at x 858 to 870, east at y 1242 to 1254. Map 4 has the same kind of ends and draws them as floor with paler walls (its group sealed-corridors), as F-03 has it for parts nobody can reach; map 3 leaves them all out (Z-01). Right: the floor of each end, and its two side walls from walls.svg (the ids here) with data-unreached=\"1\". The hall's own wall stays closed. Also in: I-7, I-9, G-9, G-10.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "H-7/c1",
+   "box": [
+    1020,
+    854,
+    1048,
+    874
+   ],
+   "ids": [
+    "wall-t53c27",
+    "wall-t325bb",
+    "wall-t5ef85",
+    "wall-t0846b",
+    "wall-td83e7",
+    "wall-te20b1",
+    "wall-t8ac9a",
+    "wall-td6554",
+    "wall-t7a14c",
+    "wall-tc7d49",
+    "wall-t9aa8d",
+    "wall-te3315",
+    "wall-t1ea78",
+    "wall-tf5fa9",
+    "wall-t7f1bb",
+    "wall-tf4894",
+    "wall-t6017d",
+    "wall-t8b1d3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The pale walls of the sealed ends are cut off square",
+   "text": "The two side walls of each of the nine sealed corridor ends stop in the open with a square tip, about 1.5 px past their floor. W-10 has a wall line that ends in the open taper to a point. The cartographer drew plain lines, as W-10 asks, so the taper is for compose; the lines are 22 px long, shorter than the 28 px it tapers, which may be why there is none (not verified). Right: a taper over a part of such a short line, at its outer end only; the end at the hall keeps its full width. Also in: I-6, I-7, I-8, F-9, G-9, I-9, J-9, G-10, H-10, I-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

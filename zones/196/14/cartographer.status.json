@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d6fc6886023c7ca3d615844f77f3901e2a30fff6",
+    "features.geojson": "ca03dabc9456de7deaca5033d15a0b701e24b143",
+    "frame.json": "b94b4f0c16f7104ccc5fa045ba5c6527945af030",
+    "trim.json": "b71902edd7467fb01672390a82d9522b69704d7d",
+    "walkable.geojson": "2300e892e2828a055cacc1e12b4ccd374448f72e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "round-wall-plain",
+   "text": "The chamber is a plain circle, radius 28 px, on purpose. A ledge 3.3 yalms high runs along the wall, so the floor people walk on ends about 27.5 px from the centre, not at the 30 px the texture map shows. Before that ledge the pillars stand out only about 1.6 yalms, and the game map draws a plain circle (W-07).",
+   "applies_to": {
+    "box": [
+     1280,
+     640,
+     1344,
+     704
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine",
+   "text": "The large machine in the middle of the chamber has no wall line: it is a landmark people walk round, and the decorator may draw it. The traced line wall-t517a2 is its back. Door _5g7 is on the machine, so svgq.py doors reports no line there, and the drop of 2.8 yalms at (1312, 666) is the machine too.",
+   "applies_to": {
+    "box": [
+     1302,
+     660,
+     1322,
+     680
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-tunnel",
+   "text": "The floor south of 730 px is on map 196/15. It is context, drawn as far as the mouth of the cave, as on the game map; the cave itself is left to map 196/15. Its shape comes from mg view of map 15. The line the game map draws across the way at about 755 px is left out, as no wall crosses a way people walk (W-04).",
+   "applies_to": {
+    "box": [
+     1248,
+     726,
+     1324,
+     816
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-wall-line",
+   "text": "wall-t6a4ca is now the whole wall of chamber and anteroom. The traced lines wall-t65870 and wall-tc2331 are parts of the same wall and are merged into it. The false corner at (1348, 674) and the line across the south door are gone.",
+   "applies_to": {
+    "box": [
+     1280,
+     640,
+     1350,
+     732
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d6fc6886023c7ca3d615844f77f3901e2a30fff6",
+    "features.geojson": "ca03dabc9456de7deaca5033d15a0b701e24b143",
+    "frame.json": "b94b4f0c16f7104ccc5fa045ba5c6527945af030",
+    "trim.json": "b71902edd7467fb01672390a82d9522b69704d7d",
+    "walkable.geojson": "2300e892e2828a055cacc1e12b4ccd374448f72e"
+   },
+   "outputs": {
+    "drawing.svg": "1d5617a451dce772dc5133d2b3ca82f59268e1b1"
+   }
+  }
+ ]
+}

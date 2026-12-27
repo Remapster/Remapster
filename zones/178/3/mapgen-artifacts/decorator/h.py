@@ -1,0 +1,5 @@
+import json
+p='out/handoff.json'; h=json.load(open(p))
+h.append({"id":"channel-waist","for":["cartographer","reviewer"],"text":"The game map draws each of the four side channels with a narrow middle and two wider ends. The data agrees: blocks about 5 yalms over the bed stand along both sides of the middle, for example at (1208, 846) to (1224, 862) and (1225, 815) to (1245, 840), and water.webp has no water there. The floorplan's closed line runs straight past them, so the shape reads as a wedge. Suggestion: bring both sides in along the inner edge of the blocks, in a few plain points, the same mirrored at all four. The decorator's water fills the present line and will follow the new one.","applies_to":{"box":[790,807,1258,1241]}})
+json.dump(h,open(p,'w'),indent=1)
+open('out/report.md','a').write("- The sides of the channels: the game map narrows each in the middle, where the data has blocks on both sides. The floorplan runs straight past them, and the water fills that line, so it covers the blocks too. Handed on to the cartographer as `channel-waist`.\n")

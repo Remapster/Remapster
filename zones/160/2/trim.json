@@ -1,0 +1,83 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: halls, tunnels and the two far chambers, all on one floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof and the tops of the walls over halls and tunnels"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "nuno_00",
+      "nuno_01_4p",
+      "nuno_01_waku",
+      "nuno_02",
+      "nuno_03"
+     ],
+     "why": "cloths and canopies hanging from the cave roof over the floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "nuno_00",
+      "nuno_01_4p",
+      "nuno_01_waku",
+      "nuno_02",
+      "nuno_03"
+     ],
+     "why": "the tops of the hanging cloths and canopies: nobody walks there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      353.5,
+      385,
+      383,
+      414.6
+     ],
+     "h": [
+      -33.5,
+      -22
+     ],
+     "why": "tops of the rock ring, its arches and its timbers round the inner room of the southeast chamber; the floor there is at -36"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "iwa_l00",
+      "iwa_m00",
+      "iwa_s00"
+     ],
+     "why": "tops of the standing stones and lantern stones in the halls, 6 yalms and more over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      155.5,
+      144,
+      164.5,
+      153
+     ],
+     "h": [
+      -43,
+      -30
+     ],
+     "why": "rock over the gate and tops of the stones beside it; the way through is at -46"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}

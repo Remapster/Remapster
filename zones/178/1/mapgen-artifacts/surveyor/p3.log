@@ -1,0 +1,20 @@
+trim: out/trim.json
+point | floors within 1 m.u.: h and status | top surface | cut here
+112 352 | untargeted 1.8 to 2.1 | h 1.75, 0:736 gar_tougi_t02 | 3.9 (ops[0])
+118 352 | untargeted 1.8 to 6.5 | h 1.75, 0:735 gar_tougi_t02 | 4.2 (ops[0])
+122 352 | not floor 13.8, untargeted 1.8 to 9.2 | h 1.75, 0:723 ent_room3 | 4.4 (ops[0])
+126 352 | untargeted 1.8 | h 1.75, 0:723 ent_room3 | 4.5 (ops[0])
+150.5 352 | untargeted 1.8 to 18.4 | h 3.26, 0:1811 ent_room1 | 4.5 (ops[0])
+160 146 | untargeted 1.8 to 6.5 | h 1.75, 0:803 gar_tougi_t02 | 3.9 (ops[0])
+160 156 | not floor 13.8, untargeted 1.8 | h 1.75, 0:787 ent_room3 | 4.5 (ops[0])
+160 180 | untargeted 1.6 to 3.0, visible 0.4 to 1.5 | h 0.75, 0:788 ent_room1 | 4.0 (ops[0])
+240 380 | untargeted 1.8 to 2.1 | h 1.75, 0:638 gar_tougi_t02 | 3.5 (ops[0])
+240 372 | not floor 13.8, untargeted 1.8 | h 1.75, 0:624 ent_room3 | 4.5 (ops[0])
+168 222 | visible 6.3 to 7.5 | h 6.75, 0:67 ii_tua_sco1 | 9.9 (ops[0])
+170 216 | visible 2.8 to 3.8 | h 3.25, 0:67 ii_tua_sco1 | 6.3 (ops[0])
+134 363 | untargeted 1.9 to 4.3, visible -0.0 to 0.5 | h 0.00, 0:743 gar_turo_co01 | 3.0 (ops[0])
+152 363 | none | nothing drawn | 3.8 (ops[0])
+122 346 | untargeted 17.8 | nothing drawn | 4.2 (ops[0])
+256 293 | visible -0.1 to -0.0, untargeted -28.5 to -11.5 | h 0.02, 0:135 zil_rob_coi1 | 3.0 (ops[0])
+252 293 | untargeted -34.2 to 12.0, visible -4.0 to 1.4 | h -6.42, 0:129 zil_coi2 | 2.6 (ops[0])
+every surface over each point: scratch/probe.txt

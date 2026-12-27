@@ -1,0 +1,85 @@
+{
+ "units": "px",
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     1024,
+     1240
+    ]
+   },
+   "arrow": {
+    "angle": 270.0,
+    "gap": 4,
+    "length": 40
+   },
+   "id": "exit.zone_line:z0x0",
+   "label": {
+    "align": "center",
+    "offset": [
+     0,
+     -65
+    ],
+    "text": "Grand Palace\nof Hu'Xzoi",
+    "valign": "bottom",
+    "wrap": 270
+   },
+   "link": {
+    "zone": 34
+   },
+   "note": "exits.json: rid:z0x0>z0y1; the causeway is drawn on to the Celestial Capital as on the game map, so the arrow starts where it ends and the name stands inside the disc, clear of the ring",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1024,
+     446
+    ]
+   },
+   "arrow": {
+    "angle": 270.0,
+    "gap": 10,
+    "length": 84
+   },
+   "id": "exit.zone_line:z0x2",
+   "label": {
+    "align": "center",
+    "offset": [
+     0,
+     -134
+    ],
+    "text": "Temenos",
+    "valign": "bottom",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 37
+   },
+   "note": "exits.json: rid:z0x2>z111; the arrow starts where the drawn way ends",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "id": "place.celestial-capital",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1024,
+     1018
+    ]
+   },
+   "label": {
+    "text": "The\nCelestial\nCapital",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1024, 1080), in three lines; moved up inside the disc so that the exit's name fits under it"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+finish: NOT OK, 2 of 4 checks to look at
+  lint: OK: nothing found
+  reach: OK: all 0 exits reachable, floor at all 7 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+  doors: NOT OK, 5 doors to look at: _1rx wall through at G-6/c4; _jr0 wall through at I-7/b1; _jr1 wall through at I-7/c4; _1rz wall through at H-8/c4; _1ry wall through at G-10/c2
+  drops: NOT OK, 37 beside walked floor with no drawn line, the tallest 3.3 yalm (8 more with a line just off, 25 elsewhere)
+
+== lint ==
+out/drawing.svg: nothing found
+
+== reach ==
+reach: OK: all 0 exits reachable, floor at all 7 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 63/3: drawn  at 800,1024 F-8/d3
+  way to 63/3: drawn  at 832,800 G-6/a4
+  way to 63/5: drawn  at 1248,896 J-7/b3
+  way to 63/8: drawn  at 736,1280 F-10/b3
+  way to 63/9: drawn  at 832,1376 G-11/a2
+  way to 63/9: drawn  at 1056,1152 H-9/d3
+  way to 63/9: drawn  at 1120,1088 I-9/b1
+  ink: judged by ../preview/map.svg
+  0 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: NOT OK, 5 doors to look at: _1rx wall through at G-6/c4; _jr0 wall through at I-7/b1; _jr1 wall through at I-7/c4; _1rz wall through at H-8/c4; _1ry wall through at G-10/c2
+door _1rx at 926.4,800 G-6/c4: wall through by wall-t1d630, opening 19.2 of 16.0 px; wall-t1d630 (walls, across)
+door _jr0 at 1120,862.4 I-7/b1: wall through by wall-t1d630, opening 19.2 of 16.0 px; wall-t1d630 (walls, across)
+door _jr1 at 1182.4,928 I-7/c4: wall through by wall-1, wall-t1d630, opening 19.2 of 16.0 px; wall-t1d630 (walls, across), wall-1 (walls, across)
+door _1rz at 1054.4,1056 H-8/c4: wall through by wall-t1d630, wall-tdcae9, opening 19.2 of 16.0 px; wall-t1d630 (walls, across), wall-tdcae9 (walls, across)
+door _1ry at 926.4,1248 G-10/c2: wall through by wall-t429bf, wall-ta6a2c, opening 19.2 of 16.0 px; wall-ta6a2c (walls, across), wall-t429bf (walls, across)
+door _1r7 at 832,800 G-6/a4: open, opening 27.2 of 24.0 px; wall-t1d630 (walls, across), wall-tf5e7f (walls, across)
+door _1rd at 1120,1088 I-9/b1: open, opening 27.2 of 24.0 px; wall-1 (walls, across), wall-tdcae9 (walls, across)
+door _1rn at 832,1376 G-11/a2: open, opening 27.2 of 24.0 px; wall-ta6a2c (walls, across), wall-t495e9 (walls, across)
+out/drawing.svg: 8 doors: 3 open, 5 wall through
+
+== drops ==
+layer cavern, box 0 0 2048 2048: 70 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 45, 8 of them with a line just off, the tallest other 3.3 yalm
+beside walked floor, tallest first:
+    3.3 yalm down (38.9 to 35.4), 4.1 long  (1105, 979) -> (1111, 980)
+    2.2 yalm down (33.9 to 32.2), 4.0 long  (1133, 858) -> (1139, 858)
+    2.0 yalm down (32.6 to 30.0), 7.5 long  (1242, 895) -> (1254, 895)  traced here, not drawn: wall-tb8ef6
+    2.0 yalm down (32.6 to 30.0), 7.5 long  (1254, 897) -> (1242, 897)  traced here, not drawn: wall-tb8ef6
+    2.0 yalm down (32.7 to 30.0), 6.2 long  (1061, 1153) -> (1051, 1153)
+    2.0 yalm down (32.6 to 30.0), 5.9 long  (1052, 1151) -> (1061, 1151)
+    2.0 yalm down (42.7 to 40.0), 5.9 long  (833, 1371) -> (833, 1380)
+    1.9 yalm down (28.1 to 26.1), 4.9 long  (983, 1114) -> (977, 1119)
+    1.8 yalm down (28.0 to 26.0), 4.9 long  (873, 1114) -> (880, 1118)
+    1.6 yalm down (30.4 to 28.8), 1.4 long  (872, 1115) -> (873, 1116)
+    1.6 yalm down (30.4 to 28.8), 1.4 long  (984, 1115) -> (983, 1116)
+    1.5 yalm down (31.7 to 30.2), 1.3 long  (1188, 882) -> (1188, 884)
+    1.5 yalm down (31.7 to 30.2), 1.3 long  (868, 1330) -> (868, 1332)
+    1.5 yalm down (31.7 to 30.2), 1.2 long  (1074, 796) -> (1076, 796)
+    1.5 yalm down (31.7 to 30.2), 1.2 long  (1164, 996) -> (1166, 996)
+    1.5 yalm down (31.7 to 30.2), 1.2 long  (818, 1116) -> (820, 1116)
+    1.5 yalm down (31.7 to 30.2), 1.2 long  (1036, 1124) -> (1038, 1124)
+    1.3 yalm down (31.7 to 30.5), 11.0 long  (869, 1082) -> (870, 1099)
+    1.3 yalm down (31.1 to 29.7), 1.0 long  (1123, 1003) -> (1124, 1004)
+    1.2 yalm down (31.5 to 29.9), 9.1 long  (1096, 981) -> (1110, 985)
+    1.2 yalm down (41.2 to 40.0), 1.3 long  (954, 1001) -> (954, 1003)
+    1.1 yalm down (29.5 to 28.4), 8.8 long  (1085, 1002) -> (1098, 1002)
+    1.1 yalm down (29.5 to 28.4), 8.4 long  (1130, 1017) -> (1130, 1030)
+    1.1 yalm down (28.4 to 26.7), 8.3 long  (939, 1112) -> (947, 1122)
+    1.1 yalm down (29.5 to 28.4), 7.8 long  (825, 1194) -> (837, 1194)
+    1.1 yalm down (29.5 to 28.4), 6.9 long  (1081, 982) -> (1091, 982)
+    1.1 yalm down (29.5 to 28.4), 5.9 long  (1110, 1020) -> (1110, 1029)
+    1.1 yalm down (29.5 to 28.4), 5.9 long  (829, 1174) -> (838, 1174)
+    1.1 yalm down (30.8 to 29.5), 5.4 long  (818, 1187) -> (822, 1194)
+    1.1 yalm down (32.2 to 31.1), 3.7 long  (986, 1092) -> (986, 1098)
+    1.1 yalm down (33.2 to 31.9), 2.9 long  (1130, 1002) -> (1135, 1001)
+    1.1 yalm down (41.8 to 40.5), 2.2 long  (929, 798) -> (929, 801)
+    1.1 yalm down (30.8 to 29.7), 1.9 long  (1074, 989) -> (1075, 987)
+    1.1 yalm down (29.7 to 28.6), 1.9 long  (1130, 1013) -> (1130, 1016)
+    1.1 yalm down (32.2 to 31.1), 1.6 long  (1116, 1055) -> (1116, 1057)
+    1.1 yalm down (32.2 to 31.1), 1.6 long  (863, 1188) -> (865, 1188)
+    1.1 yalm down (42.4 to 41.3), 1.0 long  (924, 786) -> (923, 787)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   12.1 yalm down (38.1 to 25.4), 1.0 long  (957, 1001) -> (956, 1002)  a drawn line 2.4 yalm off
+    9.2 yalm down (38.5 to 29.3), 1.4 long  (942, 1003) -> (941, 1004)  a drawn line 2.3 yalm off
+    2.7 yalm down (29.1 to 25.8), 2.1 long  (909, 1120) -> (908, 1123)  a drawn line 2.5 yalm off
+    2.2 yalm down (33.9 to 31.9), 3.8 long  (1052, 1037) -> (1051, 1043)  a drawn line 2.3 yalm off
+    1.9 yalm down (33.8 to 31.7), 3.1 long  (1180, 909) -> (1180, 914)  a drawn line 2.5 yalm off
+    1.8 yalm down (33.7 to 31.7), 3.9 long  (796, 1037) -> (795, 1043)  a drawn line 2.3 yalm off
+    1.8 yalm down (33.7 to 31.7), 3.8 long  (924, 1229) -> (923, 1235)  a drawn line 2.3 yalm off
+    1.3 yalm down (33.9 to 32.6), 1.7 long  (788, 1059) -> (789, 1061)  a drawn line 2 yalm off
+elsewhere, tallest first:
+    1.8 yalm down (25.6 to 23.6), 2.5 long  (964, 1001) -> (967, 1001)  a drawn line 2.3 yalm off
+    1.5 yalm down (31.5 to 30.2), 7.3 long  (888, 1077) -> (886, 1088)
+    1.5 yalm down (37.6 to 36.1), 4.2 long  (968, 1043) -> (962, 1044)
+    1.5 yalm down (23.4 to 22.1), 3.1 long  (888, 1003) -> (892, 1003)
+    1.4 yalm down (22.1 to 20.8), 1.9 long  (893, 1066) -> (896, 1066)
+    1.4 yalm down (22.5 to 21.1), 1.0 long  (891, 1066) -> (890, 1067)
+    1.3 yalm down (31.1 to 29.7), 6.3 long  (987, 1020) -> (987, 1030)  a drawn line 2.2 yalm off
+    1.3 yalm down (31.3 to 29.9), 5.0 long  (894, 1090) -> (887, 1089)
+    1.3 yalm down (32.8 to 31.3), 4.1 long  (970, 1045) -> (971, 1039)
+    1.3 yalm down (26.6 to 25.0), 3.0 long  (961, 1031) -> (965, 1029)
+    1.3 yalm down (27.1 to 25.8), 1.3 long  (886, 1081) -> (886, 1082)
+    1.3 yalm down (23.8 to 22.6), 1.2 long  (950, 1009) -> (951, 1009)
+    1.2 yalm down (27.8 to 26.5), 2.2 long  (896, 1070) -> (899, 1070)
+    1.1 yalm down (30.4 to 29.3), 4.3 long  (966, 1032) -> (970, 1037)
+    1.1 yalm down (31.5 to 30.3), 4.1 long  (904, 1082) -> (905, 1088)
+    1.1 yalm down (29.9 to 28.8), 1.6 long  (893, 1071) -> (895, 1071)
+    1.1 yalm down (24.9 to 23.8), 1.6 long  (909, 1074) -> (909, 1076)
+    1.1 yalm down (28.4 to 27.1), 1.4 long  (974, 1038) -> (975, 1037)
+    1.1 yalm down (28.6 to 27.3), 1.3 long  (871, 1078) -> (870, 1080)  a drawn line 2.2 yalm off
+    1.1 yalm down (24.7 to 23.6), 1.2 long  (902, 1006) -> (903, 1007)
+    1.1 yalm down (24.6 to 23.5), 1.2 long  (905, 1089) -> (905, 1090)
+    1.1 yalm down (23.8 to 22.7), 1.0 long  (890, 1068) -> (891, 1068)
+    1.1 yalm down (22.5 to 21.4), 1.0 long  (889, 1069) -> (888, 1070)
+    1.1 yalm down (30.0 to 28.9), 1.0 long  (903, 1088) -> (904, 1089)
+    1.1 yalm down (21.0 to 19.5), 1.0 long  (979, 1099) -> (980, 1100)  a drawn line 2.1 yalm off
+  242.3 yalm in all

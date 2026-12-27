@@ -1,0 +1,74 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole map: the cave and its chamber are one floor, with only rocks and small tops over it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceiling, all one mesh with the walls"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:685",
+      "0:686",
+      "0:687",
+      "0:688",
+      "0:690",
+      "0:691",
+      "0:705",
+      "0:706"
+     ],
+     "why": "tops of the eight roped stone pillars, 5 to 10 yalms tall: nobody stands there"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:689",
+      "0:708"
+     ],
+     "why": "cloth on a beam hung across the mouths of two tunnels: people walk under it"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:689",
+      "0:708"
+     ],
+     "why": "top of the hanging cloths and beams"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:275",
+      "0:279"
+     ],
+     "why": "beams and rocks laid over the pillars on both sides of the gate: they hide the floor before it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      203.4,
+      192,
+      212.6,
+      199.4
+     ],
+     "h": [
+      -2.3,
+      1
+     ],
+     "why": "top of the beams and rocks over the gate, 4 yalms and more over its floor at -6"
+    }
+   ]
+  }
+ ]
+}

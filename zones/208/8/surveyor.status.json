@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (main 0.993, under-pit 0.999; all floor 0.986); marked not floor, in none of these shares: 352.1 m.u.² of reached floor: main.ops[1] 69.3 (timber poles hung under the roofs of the G-9, H-9 and I-7 chambers, 5 to 10 yalm up: nobody walks there); main.ops[2] 59.7 (the ledge along the hall's walls and over its end arches, 6 yalm up: an ornament nobody reaches); main.ops[3] 223.1 (tops of loose boulders and of the rocks with a red glow, standing on the floor or against the walls: nobody walks there; the rocks stay in the picture); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "40980a4f351407b03096c2f27d56c1f776e85569",
+    "frame.json": "03c589d1a4bd49afb054a669d3121dec2f969a5f",
+    "walkable.geojson": "bb53e6404cb7876c41f4dff1e5982a73f5f3990a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-floors-at-the-pit",
+   "text": "The G-7 chamber (floor about -1 to -6.7 yalm) lies over the end of the cave way (floor about -13 to -22 yalm). Trim main shows the chamber, trim under-pit the cave way below it. The brief counts the chamber's middle as piece P2 of level 1, but its rim and the way to the hall as level 0: it is one chamber. The chamber is the upper floor with solid walls; the cave way runs on under it from its west side to the round end under the pit.",
+   "applies_to": {
+    "box": [
+     211,
+     211,
+     239,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-trap-floor",
+   "text": "The dark round shaft in the middle of the G-7 chamber is the pit; the brief lists _5sm there, a trap door, lid or lift in the floor. The data has a floor over it at about -6.7 yalm that has no picture of its own, so no trim can show it: the cover lists 57 square map units at 909,880 px. By the style guide a trap floor is plain floor. The wall preview draws rings round the shaft: they are the shaft's rim and inside, not walls of the chamber.",
+   "applies_to": {
+    "box": [
+     221,
+     216,
+     232,
+     227
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "under-pit-extra-ground",
+   "text": "Trim under-pit is meant only for the cave way from about y 192 on, and is needed only east of x 211. The E-5 chamber and tunnel north of it also show there, cut off at the top: take those from trim main.",
+   "applies_to": {
+    "box": [
+     150,
+     130,
+     200,
+     200
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-way-not-on-game-map",
+   "text": "The game map draws only the hall and its six chambers. The cave way from the pit north-west through the E-5 chamber to the exit is walkable floor in the data and is shown in full.",
+   "applies_to": {
+    "box": [
+     90,
+     121,
+     212,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-end-past-exit",
+   "text": "The exit z5sc to Western Altepa Desert lies in the tunnel at (106, 193) map units. The tunnel runs on east past it and stops in a straight edge at y 208, x 123 to 133. The data ends there; it is no wall, and the brief lists no passage there. It looks like the piece of way past the exit.",
+   "applies_to": {
+    "box": [
+     106,
+     186,
+     134,
+     209
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "poles-removed",
+   "text": "Removed: timber poles under the roofs of the G-9 and H-9 chambers and poles hung with cocoons in the I-7 chamber, 5 to 10 yalm up. The brief lists P4, P7, P18, P20 and P21 as pieces crossing the floor: they are these poles, not bridges. Draw no bar for them. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     209,
+     214,
+     298,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-ledge",
+   "text": "P119, P63, P87, P88, P35 and P59 in the brief are the ledge along the hall's walls and over the arches at both ends, 6 yalm up. No floor and no bridge. The hall is built, the chambers and caves are natural rock.",
+   "applies_to": {
+    "box": [
+     198,
+     247,
+     304,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-not-floor",
+   "text": "The dark grey rocks, some with a red glow, are boulders and rock mounds 2 to 5 yalm high. Their tops are marked as not floor (P8, P17, P24, P70, P75 and others in the brief), and they stay in the picture. P17 crosses no way: it is a boulder at the wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "40980a4f351407b03096c2f27d56c1f776e85569",
+    "frame.json": "03c589d1a4bd49afb054a669d3121dec2f969a5f",
+    "walkable.geojson": "bb53e6404cb7876c41f4dff1e5982a73f5f3990a"
+   },
+   "outputs": {
+    "trim.json": "310615605bca11ddd937b6655779d23df70882ce"
+   }
+  }
+ ]
+}

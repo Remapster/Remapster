@@ -1,0 +1,381 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/8",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:22Z",
+   "reviewed": {
+    "decor.svg": "540ba345ac7830b65d937e63d199793d83a851d0",
+    "drawing.svg": "36e2f4dbea56d9b8ebd2e5007fcc1114c4bf258b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f165ce75fad53139f752f8b0c5ca6684e5e19cbe"
+   },
+   "coverage": {
+    "G-4": "the passage to 63/3 is open and fades out, sides dashed; clean",
+    "H-4": "the passage to 63/4 is open and fades out, sides dashed; clean",
+    "G-5": "tunnel walls run on without gaps, both ways open; clean",
+    "H-5": "the bends follow the data, junction open; clean",
+    "G-6": "the dead end of the side tunnel is closed, as the data has it; clean",
+    "H-6": "main tunnel open, passage to 63/9 open to the east with solid fading sides",
+    "G-7": "north rim and the climbing way over the chasm; checked against texture and heights",
+    "H-7": "bridge at x 1024 and the way west from it are open, pits filled to their lines",
+    "I-6": "only the faded end of the passage to 63/9; clean",
+    "I-7": "east end of the chasm closed by its rim, filled as a pit up to the line; clean",
+    "F-7": "west end of the chasm follows the rim of the game map; clean",
+    "E-8": "only the faded end of the passage to 63/7; clean",
+    "F-8": "passage to 63/7 open to the west, walls join the tunnel; clean",
+    "G-8": "tunnel from the chasm open over the full width at door _1rq; clean",
+    "F-9": "tunnel walls joined, way south open; clean",
+    "G-9": "side tunnel to the east opens from the main one; clean",
+    "H-8": "way from the bridge to the southeast tunnel open; clean",
+    "I-8": "wide tunnel, walls joined, fork to the south open; clean",
+    "H-9": "east end of the side tunnel closed on purpose, as the data has it; clean",
+    "I-9": "passage to 63/10 open to the east, sides dashed; clean",
+    "J-8": "passage to 63/9 open to the east, tunnel walls joined; clean",
+    "K-8": "only the faded end of the passage to 63/9; clean",
+    "J-9": "the loop goes round one rock pillar, both sides open; clean",
+    "K-9": "outer bend of the tunnel closed and smooth; clean",
+    "E-10": "outer wall of the western loop, smooth; clean",
+    "F-10": "loop round one rock pillar, both sides open; clean",
+    "E-11": "fork to the western end chamber open; clean",
+    "F-11": "way to the round chamber open, pit clear of the walls",
+    "G-11": "round chamber with its pit, passage to 63/10 open to the north; clean",
+    "J-10": "round chamber with its pit, the way goes round it; clean",
+    "K-10": "fork open both ways, tunnel to the end chamber open; clean",
+    "J-11": "passage to 63/10 open to the south, sides dashed; clean",
+    "K-11": "eastern end chamber closed, joined to its tunnel; clean",
+    "E-12": "western end chamber closed, joined to its tunnel; clean"
+   },
+   "summary": "The map follows the game map and the data: every tunnel, both loops, the chambers and the chasm are there, all walls join, and all eight passages and the door inside are open. Two things are off: the floor has one tone although the ways climb about 30 yalm, and the passage sides are dashed at four passages and solid at the other four."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:28Z",
+   "reviewed": {
+    "decor.svg": "540ba345ac7830b65d937e63d199793d83a851d0",
+    "drawing.svg": "728bf02b97eeed45ab9db379afefeafdb79b8616",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3e625fc1feb59a73726e5e7d3aa41e2b063b6a36"
+   },
+   "coverage": {
+    "G-4": "passage to 63/3 now has solid sides that fade; clean",
+    "H-4": "passage to 63/4 now has solid sides that fade; clean",
+    "G-5": "tunnel plain in tone, walls joined; clean",
+    "H-5": "junction and bends open, tone even; clean",
+    "G-6": "dead end closed, tone plain and even; clean",
+    "H-6": "main tunnel and passage to 63/9 open; clean",
+    "G-7": "the climb gets lighter to the west, but the tone jumps two shades at one hard edge near (946, 924)",
+    "H-7": "bridge and the way west open, tone plain; clean",
+    "I-6": "faded end of the passage to 63/9; clean",
+    "I-7": "east end of the chasm unchanged; clean",
+    "F-7": "west end of the chasm unchanged; clean",
+    "E-8": "faded end of the passage to 63/7; clean",
+    "F-8": "passage open, floor one shade lighter for its 50 yalm, about as light as the paper but clear by its walls",
+    "G-8": "tone goes one shade down the slope from the chasm, no seam at y 960; way open; clean",
+    "F-9": "one even shade lighter, walls joined; clean",
+    "G-9": "side tunnel in the same shade as the main one; clean",
+    "H-8": "plain tone, way from the bridge open; clean",
+    "I-8": "wide tunnel and fork open, plain and even; clean",
+    "H-9": "closed east end of the side tunnel, one shade lighter; clean",
+    "I-9": "passage to 63/10 now has solid sides that fade; clean",
+    "J-8": "passage to 63/9 and the tunnel open; clean",
+    "K-8": "faded end of the passage to 63/9; clean",
+    "J-9": "loop round the rock pillar open on both sides; clean",
+    "K-9": "outer bend smooth and closed; clean",
+    "E-10": "the loop's west side goes up one shade on its slope; clean",
+    "F-10": "both sides of the loop go up one shade at the same height, near y 1312; clean",
+    "E-11": "one shade lighter again where the way to the end chamber climbs; clean",
+    "F-11": "even tone to the round chamber, pit clear of the walls; clean",
+    "G-11": "round chamber and its passage in one tone, open to the north; clean",
+    "J-10": "round chamber plain in tone, the way goes round its pit; clean",
+    "K-10": "one shade lighter where the way to the end chamber climbs; clean",
+    "J-11": "passage to 63/10 now has solid sides that fade; clean",
+    "K-11": "end chamber at 50 yalm one shade lighter, closed; clean",
+    "E-12": "western end chamber at 70 yalm is the lightest floor, closed and joined; clean"
+   },
+   "summary": "The floor now shows its height: plain in the north and east, lighter step by step to the western end chamber. All eight passages have solid sides that fade, and every way is open. One blemish is left for compose: on the climb over the chasm the tone jumps two shades at once."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:34Z",
+   "reviewed": {
+    "decor.svg": "894f5f3bcbbe6117caf6e7c04e768dc68a276c90",
+    "drawing.svg": "7d84a65f1baff25ea81bab0db28a2963ac96a360",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "562cb3de96bd4e193753624d9f83e88a6bfd02f3"
+   },
+   "coverage": {
+    "G-7": "the chasm stays brown; the hard jump in tone on the climb near (946, 924) is still there",
+    "I-9": "passage and tunnel unchanged; clean",
+    "J-9": "loop unchanged, both sides open; clean",
+    "J-10": "the lava pool is ochre up to its line, floor all round it; clean",
+    "K-9": "outer bend unchanged; clean",
+    "K-10": "fork and tunnel unchanged; clean",
+    "E-10": "west side of the loop unchanged; clean",
+    "F-10": "loop unchanged, both sides open; clean",
+    "E-11": "fork to the western end chamber unchanged; clean",
+    "F-11": "west part of the lava pool is ochre up to its line, the way past it open; clean",
+    "G-11": "east part of the ochre pool, floor all round it, passage open to the north; clean",
+    "J-11": "passage to 63/10 unchanged; clean",
+    "K-11": "eastern end chamber unchanged; clean",
+    "E-12": "western end chamber unchanged; clean"
+   },
+   "summary": "The two lava pools in the round chambers are now ochre up to their lines, and the chasm stays brown as a deep pit. Nothing else changed, and every way is open. One blemish is left for compose: the jump in tone on the climb over the chasm."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-11/a2",
+   "box": [
+    580,
+    570,
+    1470,
+    1565
+   ],
+   "ids": [
+    "floor-1",
+    "floor-5",
+    "floor-6",
+    "floor-10"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor shows no height: one tone from 38 to 70 yalm",
+   "text": "In the finished map the open floor has the same colour (#eac883) at every place I sampled, though the heights differ much: about 39 yalm in the north tunnel (1024, 720) and at (1280, 1120), 50 in the eastern end chamber (1440, 1408), 57 in the western loop (705, 1320), 60 in the west round chamber (842, 1450) and 70 in the western end chamber (606, 1536). H-01 and H-02 ask for lighter tones on higher floor, and for a long ramp that goes from shade to shade. `mg tone` has no point set: main floor 41.81, highest 101.81, 15 yalm a step, while the highest floor here is 77.74. Right would be: the north and east tunnels plain, and the climb over the chasm, the west tunnels and the western end chamber lighter step by step. Set the highest point near the real top of the floor, about 78, and keep the main floor near 42. By the present points the 60 and 70 yalm chambers should be a step lighter already and are not, so the cause may be in compose: if the tone stays flat after the change, say so in a handoff for the editors. Also in: E-12, F-8, F-9, F-10, G-7, G-11, K-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "The floor now shows its height. The points are main floor 39 and highest 71, not 42 and 78: with those, a step is 9 yalm and all floor at 50 yalm stayed plain. Now the north and east tunnels are plain, the west tunnels and the eastern end chamber (50) one shade lighter, the southwest tunnel, the lower part of the western loop and the west round chamber (57 to 60) two, the western end chamber (70) three. The chasm's ways had to move from floor-L1 to floor-L0: on floor-L1 they stayed plain, with a hard edge at y 960, and the eastern end chamber stayed plain too. Still open: the climb goes from plain to two shades lighter at about (946, 924), without the shade between, and the short ledge at (860, 948), 56 yalm high, stays plain. The points cannot mend either, and compose seems to be the cause; both are in the handoff.",
+     "changed": [
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Higher floor is lighter now: plain in the north and east, one shade up at 50 yalm, two at 57 to 60, three in the western end chamber at 70. The slopes of the western loop and of both end chambers go from shade to shade. Main floor 39 and highest 71 do this better than the values I gave. The jump left on the climb over the chasm is a finding of its own, for compose."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-4/c4",
+   "box": [
+    887,
+    539,
+    905,
+    575
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-12",
+    "floor-14"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Four of the eight passages have dashed sides, the other four solid ones",
+   "text": "The sides past the cut are dashed at floor-2 (896, 576), floor-3 (1024, 576), floor-12 (1120, 1120) and floor-14 (1280, 1344), and solid at floor-4, floor-8, floor-9 and floor-13. All eight are the same kind of passage, a tunnel through rock behind a door, and the 3D views at (1024, 585) and (1050, 800) show no difference. A player may take the dashed ones for something else. One kind of thing has one style (Z-01), and in a dungeon the way runs on with its walls fading (E-03). Put data-covered=\"no\" on floor-2, floor-3, floor-12 and floor-14, so that all eight are solid. Also in: H-4, I-9, J-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered=\"no\" is on the four floors. All eight passages now have solid sides that fade.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-12",
+      "floor-14"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight passages have solid sides that fade out, also the four at (896, 576), (1024, 576), (1120, 1120) and (1280, 1344)."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "G-7/d3",
+   "box": [
+    846,
+    916,
+    956,
+    958
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The tone jumps two shades at one edge on the climb over the chasm",
+   "text": "On the way over the chasm the tone goes from plain to two shades lighter at one hard, slanting edge near (946, 924). The way climbs evenly: about 37 yalm at (970, 919), 43 at (946, 924), 47 at (920, 933), 51 at (905, 941) and 55 at (890, 950). With the points set (main floor 39, 8 yalm a step) the part from about (946, 924) to (905, 941) belongs one shade lighter, and only the part west of it two. H-02 asks for a long ramp that goes from shade to shade. The ledge at (860, 948), 56 yalm high, stays plain beside floor of the same height that is two shades lighter. The cartographer reports that the points cannot mend either; a cause may be that the patches are under 40 square yalms (H-04).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the tone still goes from plain to two shades lighter at one hard edge near (946, 924), and the ledge at (860, 948) is still plain."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-pit is off both pool outlines. Their lines and the cut floor are as they were, and the three outlines of the gorge keep the mark. The pools are empty until the decorator fills them (F005).",
+     "changed": [
+      "wall-tc3e3a",
+      "wall-t4ef87"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tc3e3a and wall-t4ef87 have no pit mark any more and no brown fill. Their lines are as they were, and the three outlines of the chasm are still pits."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-10",
+   "box": [
+    816,
+    1306,
+    1296,
+    1446
+   ],
+   "ids": [
+    "wall-tc3e3a",
+    "wall-t4ef87"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Lava pools are filled brown like the deep gorge",
+   "text": "wall-tc3e3a, wall-t4ef87 carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both pools are filled with rm-f-canopy on the water layer, on the same points as their wall lines wall-tc3e3a and wall-t4ef87, so the fill reaches the line all round. The preview shows them ochre. Nothing was added in the gorge, which stays brown. I have not seen 63/4 itself, as my folder holds this map only.",
+     "changed": [
+      "lava.pool-west",
+      "lava.pool-east"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both pools are filled with rm-f-canopy up to their wall lines, with no strip of floor or paper between. Nothing was added in the chasm."
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-10",
+   "box": [
+    816,
+    1306,
+    1296,
+    1446
+   ],
+   "ids": [
+    "wall-tc3e3a",
+    "wall-t4ef87"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Lava pools need the ochre lava fill",
+   "text": "Goes with the cartographer's finding on wall-tc3e3a, wall-t4ef87: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
+   "status": "fixed"
+  }
+ ]
+}

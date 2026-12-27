@@ -1,5 +1,6 @@
 //! The view cone: where it lies on both maps, how strong it is, and when it is not there.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     behaviour::{ConeFrom, Turning},
     draw::{Rect, Tex, Vertex},
@@ -8,7 +9,6 @@ use rm_core::{
     widget::Widget,
     work::MapId,
 };
-use stand_in::*;
 use std::f32::consts::{FRAC_PI_2, PI};
 
 const MIDDLE: [f32; 2] = [1762.0, 218.0];

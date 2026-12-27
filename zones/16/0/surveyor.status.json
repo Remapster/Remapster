@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (memory 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "One trim, memory, shows all the floor: five separate islands on one storey, with no ground between them. Memory streams join them, not walkways, so the gaps are right. They are open ground, not rooms behind doors: the brief's 'Floor behind a door' warnings do not hold here, and the game map draws every island alike.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scenery-tiles",
+   "text": "Removed: ragged ground tiles hanging about 20 and 40 yalms over and under the islands. Nobody reaches them and the game map does not draw them. The brief's 'Floor no path reaches' at height -19.95 is this scenery: draw none of it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spire",
+   "text": "The Spire of Holla, a round tower on a platform with three small lobes and a neck to the south. The game map draws it as a dark round blot, so it is kept whole. It stands past the exit z0g0 and is not walkable here: a landmark, not floor.",
+   "applies_to": {
+    "box": [
+     327,
+     194,
+     393,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spire-exit",
+   "text": "The previewed wall line seems to run on across the mouth of the way to the Spire of Holla. The wall must be open there, at about 1440,1088 px.",
+   "applies_to": {
+    "box": [
+     352,
+     266,
+     368,
+     278
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ruins",
+   "text": "The angular lines here are free-standing ruined brick walls and pillars, cut at 3 yalms. They stand on the floor and do not close it off.",
+   "applies_to": {
+    "box": [
+     168,
+     194,
+     216,
+     224
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-boxes",
+   "text": "Small stepped or cross-shaped wall lines in the middle of the islands lie on low mounds, plants and ruins, not on walls. The one looked at closely, near 265,214 map units, is a mound 0.3 yalms high. The islands' own edges are drops into empty space.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   },
+   "outputs": {
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f"
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,22 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (hall 0.994, pit 0.998; all floor 0.993); marked not floor, in none of these shares: 400.7 m.u.² of reached floor: hall.ops[2] 161.5 (the arch rings of the lift shafts are ornament, nobody stands on them); hall.ops[3] 162.2 (ledges, beams and wall tops high on the hall's walls; the highest real floor here is the head of the side stairs at -37); hall.ops[4] 28.6 (wall mouldings and the underside rim of the stage; the lowest real platform is at -49.6); hall.ops[5] 4.8 (ceiling beams of the small rooms, whose floor is at -48); hall.ops[6] 119.8 (tops of the corridors' wall columns, floor at -48); hall.ops[7] 9 (tops of the wall columns in the north-west corner, floor at -48); hall.ops[8] 10.2 (tops of the wall columns in the north-east corner, floor at -48); hall.ops[9] 10.5 (tops of the wall columns in the south-west corner, floor at -24); hall.ops[10] 10.9 (tops of the wall columns in the south-east corner, floor at -24); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
   }
  ],
  "handoff": [
   {
    "id": "pit-floor",
-   "text": "The dark paving round and under the hall's platforms is a floor at -64, about 16 yalms below the platforms at -48. The data counts it as walkable, but no stair or ramp to it was found. The game's map draws the hall as one plain square and does not tell the two apart. The hall layer shows it between the platforms, the pit layer shows all of it. The small squares and two circles in the pit layer are the piers and the round bases that carry the platforms.",
+   "text": "The dark paving round and under the hall's platforms is a floor at -64, 16 yalms below the platforms at -48. The data counts it as walkable, but no stair, ramp or door down to it was found, so take it as a pit nobody walks in, by the style guide's rules for holes and pits. It stays on the map. The edges of the platforms and the hall's own walls border floor people do walk on, so they are not lines of an unreached area (F-03). The game map draws the hall as one plain square. The hall trim shows the pit between the platforms, the pit trim shows all of it. The small squares and the two circles in the pit trim are the piers and round bases that carry the platforms: no walls of the map.",
    "applies_to": {
     "box": [
      224,
@@ -36,11 +46,39 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-walls",
+   "text": "The outer walls of the hall are traced in the pit trim only. In the hall trim they are missing: take them from the pit trim, they are the same walls.",
+   "applies_to": {
+    "box": [
+     224,
+     208,
+     288,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "laid-floor",
+   "text": "All floor of this map is laid stone and all walls are built: rooms, corridors, platforms and pit. No natural ground was seen.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   },
   {
    "id": "stair-corridor",
-   "text": "A stair corridor goes down from the hall's west door, from -48 to -64, and ends in a straight edge at (176, 240). The game's map does not draw it. No way to another map is listed at its end and the whole-zone picture shows nothing beyond. Few of its side walls are traced: take them from the edge of its floor.",
+   "text": "A stair corridor goes down from the hall's west side, from -48 to -64, and ends in a straight edge at (176, 240). The game map does not draw it. Its data stops there: in the view of the whole zone the corridor is open at that end, with nothing beyond and no wall across. No passage is listed for it. Few of its side walls are traced: take them from the edge of its floor.",
    "applies_to": {
     "box": [
      172,
@@ -54,11 +92,29 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-door",
+   "text": "Across this corridor, at (208, 231), stands a built wall with door _i99 in its middle. The door is about 3 yalms wide, the corridor 8: the wall lines on both sides of it are real, and the opening has the width of the door.",
+   "applies_to": {
+    "box": [
+     204,
+     228,
+     212,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   },
   {
    "id": "corridor-crossing",
-   "text": "The west corridor at about -16 passes over the stair corridor at about -50. They do not meet. The hall layer shows the upper one, the pit layer the lower one. The dark collar round the end of the upper corridor in the hall layer is a leftover strip of the lower corridor's vault, not a wall.",
+   "text": "The upper west corridor at about -16 passes over the stair corridor at about -50. They do not meet. The hall trim shows the upper one, the pit trim the lower one. The dark collar round the end of the upper corridor in the hall trim is a strip left of the lower corridor's vault, not a wall.",
    "applies_to": {
     "box": [
      204,
@@ -72,11 +128,11 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "corridor-cuts",
-   "text": "The upper west corridor stops at x 208 and the upper east one at x 304 because this map's data is cut there: they go on into map 9/12. The game's map draws both on to the hall's side, over floor this data does not hold. Leave both ends open.",
+   "text": "The upper west corridor stops at (208, 248) and the upper east one at (304, 248) because this map's data is cut there: they go on into map 9/12. The game map draws both on to the hall's side, over floor this data does not hold. They are passages: leave both ends open. The short traced lines at the east end, near (304, 248), are not a wall across it.",
    "applies_to": {
     "box": [
      204,
@@ -90,11 +146,29 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-stairs",
+   "text": "The two side stairs of the hall climb south and this map's data ends on them, at (229, 259) and (282, 259), about -38. The walk along the south wall that they lead to belongs to the data of map 9/14, so no trim here shows it. The last drawing has it on purpose, after F001. Whether it stays whole or becomes only the short way past a passage (Z-02, E-02) is for the cartographer and the reviewer to settle; the trims do not decide it.",
+   "applies_to": {
+    "box": [
+     224,
+     250,
+     288,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   },
   {
    "id": "lift-shafts",
-   "text": "The two round platforms are the lifts to maps 9/12 and 9/13. The open arch rings stacked over them were removed: they are ornament and hid the platforms' edge. The game's map does not draw them.",
+   "text": "The two round platforms, centres (240, 224) and (272, 224), are the lifts to maps 9/12 and 9/13. The style guide wants a plain platform with the label \"Elevator\" (E-10). The open arch rings stacked over them were removed: they are ornament and hid the platforms' edge. The game map does not draw them.",
    "applies_to": {
     "box": [
      235,
@@ -105,19 +179,20 @@
    },
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "removed-shapes",
-   "text": "Apart from ceilings, no shape the game's map draws was found removed by the trim.",
+   "text": "Apart from ceilings, no shape the game map draws was found removed by the trims.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [

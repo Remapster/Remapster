@@ -40,12 +40,29 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "18c7e95b5e2a79efb87a2891858cdbe83fc0a67e",
+    "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+    "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+    "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+    "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "coast-is-ours",
-   "text": "The coast away from the sea walls is the decorator's. West, north-east and south-east it follows the cliffs of the texture map; between the sea walls and those cliffs the game models no land, only a flat sheet of water that also runs under the Alchemists' Guild and the Shararat Teahouse, which the game map shows on land. There the shore runs round both buildings.",
    "applies_to": {
     "box": [
      600,
@@ -54,6 +71,8 @@
      630
     ]
    },
+   "id": "coast-is-ours",
+   "text": "The coast away from the sea walls is the decorator's. West, north-east and south-east it follows the cliffs of the texture map; between the sea walls and those cliffs the game models no land, only a flat sheet of water that also runs under the Alchemists' Guild and the Shararat Teahouse, which the game map shows on land. There the shore runs round both buildings.",
    "for": [
     "reviewer"
    ],
@@ -62,8 +81,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "breakwaters-left-out",
-   "text": "The two far walls in the sea, north (921,102) to (1203,281) and south (973,1894) to (1254,2048), are not on the game map and are left out.",
    "applies_to": {
     "box": [
      921,
@@ -72,6 +89,8 @@
      281
     ]
    },
+   "id": "breakwaters-left-out",
+   "text": "The two far walls in the sea, north (921,102) to (1203,281) and south (973,1894) to (1254,2048), are not on the game map and are left out.",
    "for": [
     "reviewer"
    ],
@@ -80,8 +99,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "ferries-not-drawn",
-   "text": "The two ferries are not on the game map, so they are left out (L-01). The arrows at the pier ends stand for them.",
    "applies_to": {
     "box": [
      1118,
@@ -90,6 +107,8 @@
      630
     ]
    },
+   "id": "ferries-not-drawn",
+   "text": "The two ferries are not on the game map, so they are left out (L-01). The arrows at the pier ends stand for them.",
    "for": [
     "reviewer"
    ],
@@ -98,8 +117,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "ferry-names",
-   "text": "Nashmau stands at the north pier and Mhaura at the south one: the hand-placed ferry markers carry the zones 53 and 249. Both names lie on the water because they name where the boats go, as remark decorator:ferry-labels asks.",
    "applies_to": {
     "box": [
      960,
@@ -108,52 +125,52 @@
      1670
     ]
    },
+   "id": "ferry-names",
+   "text": "Nashmau stands at the north pier and Mhaura at the south one: the hand-placed ferry markers carry the zones 53 and 249. Both names lie on the water, as remarks decorator:ferry-labels and decorator:labels-after-sketch ask.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "serpentking-outside",
-   "text": "Serpentking Square is named outside: no size fits between the fountain and the walls. Its leader crosses the two walls of the square, away from their corners (F005).",
+   "id": "serpentking-inside",
    "applies_to": {
     "box": [
-     1140,
-     750,
-     1360,
-     1070
+     1030,
+     1018,
+     1162,
+     1158
     ]
    },
+   "text": "Serpentking Square stands inside its square in two labels, one word above and one below the fountain, as remark decorator:labels-after-sketch asks. The leader of F005 is gone.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "low-gate-leaders",
-   "text": "The leaders of Bhaflau Thickets and Wajaom Woodlands cross the dashed sides of two covered ways each. There is no free ground for the names nearer to the gates. They have no arrow: only 21 px lie between gate and wall (F008).",
+   "id": "low-gate-arrows",
    "applies_to": {
     "box": [
-     724,
-     896,
-     952,
-     1275
+     604,
+     905,
+     975,
+     1270
     ]
    },
+   "text": "Bhaflau Thickets and Wajaom Woodlands have a bent exit arrow in decor.svg in place of a leader. Each starts on the stairs at the zone marker and crosses the covered ways between the blocks. Meant, by remark decorator:labels-after-sketch.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "ramps-plain",
-   "text": "Six of the handed-on flights show no lines across the climb in the texture map and stay plain floor, as ramps: (667-691,1050-1126), (1498-1523,1050-1126), (1024-1049,781-794), (1127-1152,1382-1395) and the two piers. All others have treads.",
    "applies_to": {
     "box": [
      667,
@@ -162,6 +179,8 @@
      1126
     ]
    },
+   "id": "ramps-plain",
+   "text": "Six of the handed-on flights show no lines across the climb in the texture map and stay plain floor, as ramps: (667-691,1050-1126), (1498-1523,1050-1126), (1024-1049,781-794), (1127-1152,1382-1395) and the two piers. All others have treads.",
    "for": [
     "cartographer",
     "reviewer"
@@ -171,8 +190,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "colosseum-name-only",
-   "text": "The Colosseum is not drawn. Its name, which the game map prints, points at the end of the low way that leads there; The Pit likewise, under the teahouse floor.",
    "applies_to": {
     "box": [
      1330,
@@ -181,12 +198,32 @@
      1530
     ]
    },
+   "id": "colosseum-name-only",
+   "text": "The Colosseum is not drawn. Its name, which the game map prints, points into the hall over the low way that leads there; The Pit's points to the end of its low way, under the teahouse floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "names-after-sketch",
+   "applies_to": {
+    "box": [
+     310,
+     460,
+     1965,
+     1730
+    ]
+   },
+   "text": "All names but Balrahn Way and Imperial Whitegate stand where remark decorator:labels-after-sketch puts them. Port Ephramad, Port Al Zahbi and Shararat Teahouse on the water, names far from their place without a leader, and Victory Gate turned upright are meant. The dot of Walahra Temple stands in the middle of the ring in its room, so its leader crosses the ring and the room's outline.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -224,6 +261,24 @@
    "outputs": {
     "decor.svg": "3464523d1081b22b02b8052bdc941b2a219c610d",
     "labels.json": "b9bf670b21d017987f47fa4a59cf7345c0f6b5a0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "18c7e95b5e2a79efb87a2891858cdbe83fc0a67e",
+    "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+    "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+    "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+    "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
+   },
+   "outputs": {
+    "decor.svg": "c50698c2932351b69085ea4c19d8cd440bd6f3c9",
+    "labels.json": "01f396e15deb27c6c30df8499e48a06d58ef039b"
    }
   }
  ]

@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3ae559b9a73db5e9a5b1be427f6009ceec3d8c43",
+    "edges.geojson": "9a8d123b776e71874a9403b97c3817ec768d9670",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b25eb61366e1a1d8ab3a402f500d578fa6a1529e",
+    "trim.json": "227bd77586538c0c4c532f7e40a2274215aaa66e",
+    "walkable.geojson": "4320125f43cad9e4dcf54c2892df668f97ef93fc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: the game map prints no name but the title, and the data lists no exit. The passage to map 160/7 gets no label.",
+   "applies_to": {
+    "box": [
+     552,
+     690,
+     1306,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-lanterns-left-out",
+   "text": "The two stone lanterns at (1024, 864) and (1024, 1120) are left out on purpose: the game map draws neither, and at one yalm they would be dots of 3 px.",
+   "applies_to": {
+    "box": [
+     1016,
+     856,
+     1032,
+     1128
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-east",
+   "text": "The east tunnel climbs about 30 yalm without stairs: the texture and the 3D view show bare rock with no lines across the climb, so it stays plain floor.",
+   "applies_to": {
+    "box": [
+     1100,
+     928,
+     1300,
+     1138
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-fill",
+   "text": "The water goes past the water of the data, up to the rock in the west and south and into the hollow in the west, as the game map draws it. It has the greener pond colour, as on the game map.",
+   "applies_to": {
+    "box": [
+     552,
+     966,
+     668,
+     1055
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3ae559b9a73db5e9a5b1be427f6009ceec3d8c43",
+    "edges.geojson": "9a8d123b776e71874a9403b97c3817ec768d9670",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b25eb61366e1a1d8ab3a402f500d578fa6a1529e",
+    "trim.json": "227bd77586538c0c4c532f7e40a2274215aaa66e",
+    "walkable.geojson": "4320125f43cad9e4dcf54c2892df668f97ef93fc"
+   },
+   "outputs": {
+    "decor.svg": "6166267269ef5b93af618ebc9cceeb121b512bd6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

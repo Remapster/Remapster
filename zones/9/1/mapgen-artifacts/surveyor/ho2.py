@@ -1,0 +1,17 @@
+import json
+p='out/handoff.json'; h={x['id']:x for x in json.load(open(p))}
+C,R,D='cartographer','reviewer','decorator'
+W=[241.5,241.5,270.5,270.5]
+def s(i,f,b,t):
+    h[i]={"id":i,"for":f,"text":t}
+    if b: h[i]["applies_to"]={"box":b}
+s('hall-gap',[C,D,R],W,"The round hall is an open well, seen in 3D again on 2026-12-27: ledges with parapets at the mouths of the wings at height 0, a bridge from the north (its deck about 4 map units wide, round the middle line) with curbs only 0.2 yalm high, and a ring round the lift. Between them one looks down on the shaft floor 16 yalms below. The walkable data also has a surface at -0.6 to -0.8 across the gap that is not drawn in the game; it is why the data counts the gap as reached. The bridge's curbs would not stop anyone from stepping onto it. Whether people can cross there in play is not known. The game map draws one plain disc. Ledges, bridge and ring are upper floor (F-07); treat the gap by the style guide's rules for holes and pits, with a wall line at the drops.")
+s('hall-rim',[C,R],W,"The hall's rim is traced from the shaft wall at -16 (city_deepest_line_yalm 20). It fits the circle on the game map. It comes in pieces and also runs under the ledges and across the mouths of the wings: leave the wing mouths open where the floor goes through.")
+s('lift-hole',[C,D,R],[251,251,261,261],"The white hole in the middle of both trims is the lift @090 to map 9/0. Its platform is not in the geometry, so no trim can show it. It is a lift, not a wall, hole or pit: a plain platform with the label \"Elevator\" (E-10). The last run named it \"Lift\" (F003), from before that rule.")
+s('passage-walls',[C],[304,207,356,228],"The passage to Beaucedine Glacier is walled on both sides, but the tracer gives no lines for much of its length, and no setting tried brought them. Take them from the floor's edge. The half-round bites in the edge are pilasters.")
+s('passage-turn',[C,D,R],[340,205,356,228],"The zone line z090 lies on the passage's straight part. Past it the data turns north and ends at the box's north side; the game map fades out straight to the east instead. The trim keeps the turn, since it is walkable floor. How much of the way past the exit is drawn follows E-02.")
+s('passage-stairs',[C,D],[306,208,356,228],"The passage climbs from 0 to 16 by steps of about 0.25 yalm, not by a ramp (seen in 3D), so F-08 holds. In the box, going east: a flight from its west side to about 26 map units in (0 to 8 yalms), a landing of about 4, then a second flight up to the corner (8 to 12.25), which the zone line z090 crosses. The corner is flat; a third flight goes north from it (12.25 to 16), past the zone line. The steps run across the way.")
+s('wing-rooms',[C,R],None,"The sixteen square chambers of the four wings are not kept apart by the game (the data lists no rooms on this map), and people walk through them to get on: floor with walls, not room outlines. Their doorways are narrower than the short corridors behind them; the brief's door list has the true widths.")
+s('shaft-layer',[C,R],W,"The shaft trim is the round floor at -16 right under the hall. The game map does not draw it apart, and the floor goes on into map 9/0. It has its own trim because it is walkable floor under other floor.")
+s('nothing-removed',[R],None,"The trims remove no shape that the game map draws: only ceilings, the dome with its beams, and walls more than 3 yalms over the floor.")
+json.dump(list(h.values()),open(p,'w'),indent=1)

@@ -1,0 +1,183 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ground 0.982, lofts 0.983; all floor 0.983); marked not floor, in none of these shares: 24.2 m.u.² of reached floor: ground.ops[1] 18 (the top of the cliff at the cavern's south-east rim, 40 yalms and more over the floor: nobody can reach it); ground.ops[2] 1.3 (a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below); ground.ops[3] 1.3 (a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below); ground.ops[4] 1.3 (a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below); ground.ops[5] 1.3 (a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below); ground.ops[6] 1.2 (a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c3a454fec374e4ca3bcd2ad7616147b739af0974",
+    "frame.json": "f3df8fa2c4c17be5ac87825bafd0f0738fb9b927",
+    "walkable.geojson": "068fb0dca8ce9e44982e879105faaa176b304d91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trims",
+   "text": "Two trims. ground is the whole map with the lofts of the six store chambers taken off; lofts is the same map with them on. Outside the chambers both show the same. Take the base from ground and only the lofts from lofts.",
+   "applies_to": {
+    "box": [
+     177,
+     193,
+     290,
+     335
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lofts",
+   "text": "Each of the six store chambers has two wooden lofts along its side walls, floor at 19.2 yalms over ground at 15.3 to 16.4, each with a stair up from the ground. Under each loft is a store cell with barred fronts. The game map draws each chamber as one plain outline without lofts. Chambers, in map units: [177,209,191,223], [193,209,207,223], [177,241,191,254], [257,289,271,302], [241,305,255,318], [225,321,239,334].",
+   "applies_to": {
+    "box": [
+     177,
+     209,
+     271,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plateau-edges",
+   "text": "The cavern has two levels. Four plateaus at about 14 to 16 yalms stand over a cavern floor of about 2 to 8. Their edges are steep rock, and the game map draws them as walls. The wall lines miss most of these edges, and other tracing settings did not bring them. Take them from the heightmap and the game map. Plateaus, roughly: [222,225,239,239], [210,241,227,255], [257,242,272,258], [241,254,255,270].",
+   "applies_to": {
+    "box": [
+     210,
+     225,
+     272,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridges",
+   "text": "Two rope bridges at about 13 yalms cross the lower cavern floor from plateau to plateau: [223,234,225,246] north to south and [249,255,263,257] west to east. The game map draws both. They stay in both trims and hide a little floor and water below, which runs on under them.",
+   "applies_to": {
+    "box": [
+     222,
+     234,
+     263,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Rocks standing on the cavern floor at [217,220,223,228] and [229,254,236,262]. The game map draws both as closed outlines. The data counts their tops as floor, so the pictures show no gap there. Another rock stands at the east edge, [283,247,290,253]; the piece of it past u 288 lies over the edge of this map's data.",
+   "applies_to": {
+    "box": [
+     217,
+     220,
+     290,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "Straight ends of the floor where the data stops are passages, not walls: [214,208,218,210] north to 56/2, [254,198,256.5,202] east to 56/5, and the cavern's whole east side at u 288 to 56/7. The wall lines close the one to 56/5 and it must be open. The game map shows no opening to 56/2 there.",
+   "applies_to": {
+    "box": [
+     214,
+     198,
+     290,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cavern-water",
+   "text": "The low pools in the cavern are water in the 3D view (dark, at about -0.5 to 0 yalms), though brief.md says the game map has none. The game map tints them slightly grey at [220,250,237,262] and along the east way [268,250,288,264]. The water surface has stepped edges in the data; the shore is the rock edge round it.",
+   "applies_to": {
+    "box": [
+     219,
+     218,
+     288,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliff-top",
+   "text": "Marked as not floor: the cliff top at the cavern's south-east rim (48 to 76 yalms) and five small ledges in the rock wall (about 27 to 34 yalms). They stand 9 yalms or more over the ways and nobody can reach them. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     212,
+     229,
+     287,
+     272
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c3a454fec374e4ca3bcd2ad7616147b739af0974",
+    "frame.json": "f3df8fa2c4c17be5ac87825bafd0f0738fb9b927",
+    "walkable.geojson": "068fb0dca8ce9e44982e879105faaa176b304d91"
+   },
+   "outputs": {
+    "trim.json": "52ebad1f11eed7a84d867c98a25b03c4121fbf8b"
+   }
+  }
+ ]
+}

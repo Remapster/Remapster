@@ -1,13 +1,14 @@
 # Decorator, 135/0 (Dynamis - Xarcabard), round r0
 
-This map is an alternate of 112/0. Its decor and labels came empty from the original, and only the places in the table were open to change. There were no remarks and no findings.
+This map is an alternate of 112/0. The run is for the ticket on closed ways (E-11, N-15, #350). There were no remarks and no findings.
 
-- **Places 1 and 4, the blocked road (J-9 / K-9):** one rock stencil, `road-rocks`, stands in the gap between the snowfield and the road behind it. In the texture and height maps the new rocks lie there.
-- **Place 2, the castle gate, and place 3, the way to Uleguerand:** nothing added. Both exits are gone, so there is no label or arrow.
-- **Labels:** none. The game map prints only its title, and the zone has no exits.
+- **The blocked road (J-9 / K-9), places 1 and 5:** the rock stencil `road-rocks` is taken out. The cartographer took out the road behind the rocks and closed the wall, so the stencil stood behind the closing and hid the wall's end.
+- **The castle gate, places 2 and 3, and the way to Uleguerand, place 4:** nothing of the decor stood behind them, so there was nothing to take out.
+- **Stairs and names behind a closing:** there were none. `labels.json` stays empty: the game map prints only its title, and the zone has no exits.
 - **Water:** none in the brief.
+
+The decor is now empty, on purpose.
 
 ## Unsure of
 
-- The game map does not draw the rocks, and shows the road going on. The stencil follows the data and helps the player, but it is an addition.
-- The marker `dynamis_threshold` (1322, 1178) lies just below the rock's left corner. Its icon may overlap the rock and the wall; the preview does not show the icon.
+- Without the stencil nothing says that it is rocks that block the road; the map shows a plain closed wall. The game map does not draw the rocks either.

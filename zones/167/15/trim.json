@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "dungeon",
+   "why": "the whole map: corridors, cells and the trap door room, one storey under ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "ceilings over the corridors and cells"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      156,
+      198.5,
+      322,
+      306
+     ],
+     "h": [
+      25.6,
+      34
+     ],
+     "why": "tops of door frames and of the masonry over the walls, 1.6 yalm and more over the corridor floor at 24.0: nobody can get there"
+    }
+   ]
+  }
+ ]
+}

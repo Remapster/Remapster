@@ -1,6 +1,7 @@
 //! What the core asks of the tile thread, and what comes back. The thread does everything slow: files, unpacking, drawing.
 use crate::{
     draw::Pixels,
+    map_look::{Looks, MapLook, Tone},
     pack,
     pins::{Change, Pin},
     settings::{Choice, Settings},
@@ -30,8 +31,8 @@ pub struct TileKey {
     pub level: u8,
     pub x: u8,
     pub y: u8,
-    /// On the paper of its zone's tone. Else on a flat colour.
-    pub paper: bool,
+    /// The number of one of `Wanted::looks`.
+    pub look: u32,
 }
 
 /// A small picture for the sheet.
@@ -42,8 +43,9 @@ pub enum Art {
     /// `icons/<name>.svg`, drawn `size` pixels wide and high.
     Icon { name: String, size: u32 },
     /// The picture of a marker: `icons/<name>.svg`, drawn as an icon is, or `icons/<name>.png`, pixel for pixel. A large PNG is
-    /// drawn at half its size, unless `whole`.
-    Marker { name: String, size: u32, whole: bool },
+    /// drawn at half its size, unless `whole`. `scale`: what a PNG is drawn at by that size; `size` has it already. `plate`: what lies
+    /// under it, and how large that is by the longer side of the picture.
+    Marker { name: String, size: u32, whole: bool, scale: f32, plate: Option<(String, f32)> },
     /// One line of text, `size` pixels high (font size). `style` is SVG attributes, such as `font-weight="600"`.
     Text { text: String, size: f32, style: String },
     /// The symbol of a pin, `size` pixels wide and high. `css`: the rules for its colour. With a number, which is one of the
@@ -60,6 +62,10 @@ pub struct ArtRequest {
     pub widget: Widget,
     /// `Files::pictures` of that: another number when a picture or a font changed.
     pub files: u32,
+    /// The kind of zone whose own pictures go over the others. The normal one when the theme has none for it.
+    pub tone: Tone,
+    /// It is for both widgets that show the maps. When it does not fit on one sheet, each of them gets one of its own.
+    pub joined: bool,
     /// Style rules for the icons, the text, the mask and the frame: this is how a theme colours them.
     pub css: String,
     pub items: Vec<Art>,
@@ -72,11 +78,16 @@ pub struct ArtRequest {
 }
 
 impl ArtRequest {
+    /// Whether it asks for the same.
+    pub fn same(&self, other: &Self) -> bool {
+        self.files == other.files && self.tone == other.tone && self.css == other.css && self.items == other.items
+    }
+
     /// Takes over the pictures of another request, which asks for nothing then. False when both do not fit on one sheet, as one
     /// of the pictures is to look different.
     pub fn join(&mut self, other: &mut Self) -> bool {
         let fit = |(a, b): (&Art, &Art)| a == b || *a == Art::None || *b == Art::None;
-        let fits = (self.files, &self.css) == (other.files, &other.css)
+        let fits = (self.files, self.tone, &self.css) == (other.files, other.tone, &other.css)
             && self.items.len() == other.items.len()
             && self.items.iter().zip(&other.items).all(fit);
         if fits {
@@ -86,6 +97,7 @@ impl ArtRequest {
                 *to = from;
             }
             *other = Self { version: other.version, widget: other.widget, ..Self::default() };
+            self.joined = true;
         }
         fits
     }
@@ -119,15 +131,29 @@ pub struct Files {
     pub own: Option<(Name, Settings)>,
     /// How often each of the two was read from its file.
     pub read: [u32; 2],
+    /// There was no file of ours at all: a new player.
+    pub first_start: bool,
 }
 
 /// The theme of a widget.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Worn {
     pub of: Choice,
+    /// With the colours of the maps of a zone with the normal ones.
     pub theme: Arc<Theme>,
+    /// How the maps look in it.
+    pub looks: Arc<Looks>,
     /// Another number when one of its pictures or fonts changed. Two widgets have the same one when theirs are the same.
     pub pictures: u32,
+    /// The kinds of zones that it has pictures of their own for, in the order of `Tone`.
+    pub tones: [bool; Tone::ALL.len()],
+}
+
+impl Worn {
+    /// The kind of zone whose pictures it uses on the maps of this one.
+    pub fn drawn_in(&self, tone: Tone) -> Tone {
+        if self.tones[tone as usize] { tone } else { Tone::Normal }
+    }
 }
 
 /// A theme pack that can be chosen.
@@ -150,13 +176,13 @@ impl Pack {
 /// it could not be drawn, or the largest sheet has no room for it: then the last items of the request are missing, which have an
 /// advance of 0 too.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub struct Place {
+pub struct OnSheet {
     pub x: u32,
     pub y: u32,
     pub w: u32,
     pub h: u32,
     /// Text only: from the start of the line on its base line to the picture's top left corner, and the width to the next
-    /// text on the same line.
+    /// text on the same line. Of a marker: how far its plate goes beyond it on each side.
     pub dx: f32,
     pub dy: f32,
     pub advance: f32,
@@ -176,6 +202,8 @@ pub struct Wanted {
     /// What the player did with the pins, in its order, and is not known to be in the file. The same number with something else is the
     /// same change grown larger.
     pub pins: Arc<Vec<Change>>,
+    /// How the tiles and the paper look that are asked for here, by their numbers.
+    pub looks: Arc<Vec<(u32, MapLook)>>,
     pub paper: PaperRequest,
     /// Find out whether this map can be drawn. `None`: none needed.
     pub map: Option<MapId>,
@@ -199,12 +227,12 @@ pub struct Wanted {
 /// How many tiles the paper without a map has.
 pub const PAPER_PARTS: u8 = 4;
 
-/// The paper of a tone, to be drawn where there is no tile. A new version when it is another tone, or when the texture is lost.
+/// The paper of a look, to be drawn where there is no tile. A new version when it is another one, or when the texture is lost.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct PaperRequest {
     pub version: u32,
-    /// `None`: none needed.
-    pub tone: Option<Name>,
+    /// Its number. `None`: none needed.
+    pub look: Option<u32>,
 }
 
 #[derive(Clone, Debug)]
@@ -225,19 +253,21 @@ pub enum Done {
         widget: Widget,
         version: u32,
         sheet: Pixels,
-        places: Vec<Place>,
+        places: Vec<OnSheet>,
+        /// How many of the pictures had no room on the largest sheet.
+        left_out: usize,
         /// The mask and the frame, if they were asked for.
         around: Option<[Pixels; 2]>,
     },
     Labels {
         version: u32,
         sheet: Pixels,
-        places: Vec<Place>,
+        places: Vec<OnSheet>,
     },
     PinArt {
         version: u32,
         sheet: Pixels,
-        places: Vec<Place>,
+        places: Vec<OnSheet>,
     },
     /// All pins that the file has, at the start and whenever that changed, and which changes are among them: their number and what
     /// they made of the pin.

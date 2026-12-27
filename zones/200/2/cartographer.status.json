@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "43e5cb31bcd8580b9c9daa58ee8192a29f839169",
+    "features.geojson": "c9a3aea40a2e85e968a1bc4cbcd6c00abb51f00a",
+    "frame.json": "9f8c7fbd072de6ff7062c8225f4e98ebb9fc68e7",
+    "trim.json": "c88ae35138e9ab554a1ac8d7fcb8840365136f10",
+    "walkable.geojson": "9b98fd4c4c22b6b90ffc6ee7125fd09348e0ca6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "broken-stairs",
+   "text": "Two flights are broken off, each a 1.8 yalm drop across the whole corridor. People can jump down but not climb back: ledge-ta4b62 at (1133,864), high side west, down to the east; ledge-t1f8a6 at (864,1235), high side south, down to the north. They are ledges, not walls that close the way. Each asks for a one-way arrow (E-09). The game map ends the western way at the first one.",
+   "applies_to": {
+    "box": [
+     1126,
+     856,
+     1140,
+     872
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-stairs-south",
+   "text": "The second broken flight, ledge-t1f8a6: from the passage to 200/3 people drop down north into this map, with no climb back. See broken-stairs.",
+   "applies_to": {
+    "box": [
+     856,
+     1228,
+     872,
+     1240
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "holes-wall-to-wall",
+   "text": "The holes at (862,800) and (928,1005) take the full width of the corridor, seen in 3D; the surveyor's note says people walk past the first. The way round is through the side chambers: by the doorway at (864,822), and by those at (906,992) and (951,992). Below lies a cave of 200/1, so all six holes are marked as holes.",
+   "applies_to": {
+    "box": [
+     852,
+     790,
+     940,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-north",
+   "text": "The corridors north of the gate at (992,770) and the exit corridor are not on the game map. They are real floor and drawn on purpose. The exit lies at y 638; what is north of it is the way past the exit.",
+   "applies_to": {
+    "box": [
+     944,
+     574,
+     1204,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-walls",
+   "text": "The walls between chambers, 2 to 4 px thick in the data, are one line each, as on the game map. Doorways are cut 8 px so that about 5 px stay open between the line ends, their true width of 3 yalm.",
+   "applies_to": {
+    "box": [
+     832,
+     768,
+     1088,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-rock",
+   "text": "A sliver of rock in the tunnel at (1075,1118), about 1.5 by 8 yalm, is left out as too small (W-08); the game map has none either. The dark rings in the two caverns are texture on ground that rises gently: no ledge.",
+   "applies_to": {
+    "box": [
+     1050,
+     924,
+     1188,
+     1122
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs seen on plain floor, by their middle: (1184,680), (1184,717), (1058,736), (1167,736), (1120,790), (1120,848), (1130,864), (1184,911), (1168,928), (1040,800), (1056,818), (1056,1055), (1103,1184), (1120,1168), (864,1239), (880,1248). Check each extent in the texture.",
+   "applies_to": {
+    "box": [
+     850,
+     650,
+     1192,
+     1256
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "43e5cb31bcd8580b9c9daa58ee8192a29f839169",
+    "features.geojson": "c9a3aea40a2e85e968a1bc4cbcd6c00abb51f00a",
+    "frame.json": "9f8c7fbd072de6ff7062c8225f4e98ebb9fc68e7",
+    "trim.json": "c88ae35138e9ab554a1ac8d7fcb8840365136f10",
+    "walkable.geojson": "9b98fd4c4c22b6b90ffc6ee7125fd09348e0ca6a"
+   },
+   "outputs": {
+    "drawing.svg": "55c0cdf6190bde2a88dede51b694c6049d3df9d7"
+   }
+  }
+ ]
+}

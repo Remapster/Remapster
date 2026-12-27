@@ -1,0 +1,15 @@
+# Review r0 of 153/4, The Boyahda Tree
+
+All 19 cells were looked at. One low finding, for the decorator; nothing sends the map back.
+
+## Unsure
+
+- **One-way ledges.** The heights show a drop of about 4 yalm right across both crossings. That nobody can climb back up is read from the heights, not tried in the game. The game map shows neither ledge.
+- **Tunnels the game map leaves out.** The tunnel to Dragon's Aery and the eastern tunnel to the north chamber are drawn from the data alone.
+- **Passage to 153/3.** Past y 1344 this map has no data, so I could not check the bend of the short way on. The cartographer calls it good to a few px.
+- **Height tone.** The walked floor spans about 10 yalm, but the map has nearly one tone. That follows from the tone's minimum range and is no finding; only the ledges and arrows tell the levels apart.
+
+## Checked and left as it is
+
+- The drops with no line that the tool lists (3 yalm at most) are at the feet of the cave walls and along the way past the exit, where compose draws the sides. None crosses a way.
+- The narrow gully in I-9 ends in rock in the 3D view, so it is rightly closed.

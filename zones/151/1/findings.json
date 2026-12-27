@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "151/1",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -29,6 +29,33 @@
     "I-10": "corridor narrows and ends open at (1152,1312) where the data stops; the end is cut hard, see the finding"
    },
    "summary": "The map is complete and matches the data and the game's map: the way in, the great hall, the ring and all corridors are open and joined, and the exit is named. Only two blemishes are left: the rocks in the hall read as hollow rings, and three corridors that lead on stop with a hard edge."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:42Z",
+   "reviewed": {
+    "decor.svg": "d3c1daf0af7ae4a9d305528a8d4d3021079ac40c",
+    "drawing.svg": "34c4c3903c1f5254f1d15154de3782600a89a3f4",
+    "labels.json": "64a62e2a8730d7630887feb6231ecfbaa580fee6",
+    "map.svg": "d854969bc69ecec452da634fd5fa9ad03cece2b9"
+   },
+   "coverage": {
+    "E-8": "exit arrow starts just past the faded end of the way and points west to the name, clear of lines",
+    "F-8": "way out is open, walls straight and joined at the step in width, fade to the west is soft",
+    "G-7": "passage to the west runs on and fades, ring corridor joined and open",
+    "H-7": "corridor corners meet, open down to the hall",
+    "G-8": "west arches open, hall wall uneven and joined; the statue ring in the mouth of the middle arch is bigger than its base, raised",
+    "H-8": "north, east and south arches open; four rocks filled, pillars against the wall kept",
+    "G-9": "south half of the ring corridor joined, both arches into the hall open",
+    "J-8": "thin faint stair lines wall to wall, way runs on past the edge and fades",
+    "I-9": "corridor and south-east octagon closed and joined",
+    "H-9": "hall south wall, octagon with statue and south corridor joined, all openings free",
+    "H-10": "long corridor straight, corners meet",
+    "I-10": "passage to the south-east runs on and fades, step in width joined",
+    "I-8": "corridors, corners and north-east octagon joined and open; the narrow door at (1184,1043) shows as wide as the corridor, raised"
+   },
+   "summary": "The map now follows today's style guide: straight walls at laid floor, an uneven wall and natural ground in the great hall, filled rocks, fading passages and a clean exit label. It matches the data and the game map, and every way is open. Two small blemishes are left: the statue ring crowds the main arch, and one narrow door shows as wide as its corridor."
   }
  ],
  "findings": [
@@ -52,7 +79,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rocks in the great hall read as hollow rings",
@@ -64,6 +91,28 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the six outlines in the great hall now has a flat rm-f-rock shape inside it, kept within the wall line. The outlines are unchanged.",
+     "changed": [
+      "rock-pillar-north",
+      "rock-pillar-west",
+      "rock-pillar-mid",
+      "rock-pillar-east",
+      "rock-low-north",
+      "rock-low-south"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all six rocks have an even rock fill right up to the outline; they read as solid and are lighter than a hole or pit"
     }
    ]
   },
@@ -87,7 +136,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Corridors that lead on end with a hard edge",
@@ -95,6 +144,77 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all three passages run on about 32 px past the edge of the data and fade out softly, ends open"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "G-8/d4",
+   "box": [
+    922,
+    1048,
+    938,
+    1064
+   ],
+   "ids": [
+    "statue-hall-plinth",
+    "statue-hall"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The statue ring crowds the main arch into the hall",
+   "text": "statue-hall-plinth has a radius of 6 px and is about 14 px wide with its line, as wide as the corridor that leads to it. On the whole map it reads as a plug in the main way in. The stone the statue stands on is an octagon only about 8 px across (x 926 to 934, y 1052 to 1060 in the texture and the height map), and people walk past it on both sides. Right would be the same ring at that size, radius 4 px round (930,1056), with a dot of about 1.5 px. The ring in the small room, statue-room-plinth, fits its raised stone and stays.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-8/d3",
+   "box": [
+    1174,
+    1036,
+    1194,
+    1048
+   ],
+   "ids": [
+    "wall-t28eff",
+    "wall-t60f8a",
+    "wall-1",
+    "wall-t57526"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The narrow door shows as wide as its corridor",
+   "text": "Door _470 at (1184,1042) is 8 px wide, x 1180 to 1188, and the corridor 12 px (R-06). In drawing.svg wall-t28eff and wall-t60f8a reach 2 px into the way to show it, but the finished map has lost both ends: the opening is as wide as the corridor behind it. compose cuts an end that sticks out up to 4 px past another line (W-04). Right would be a step on each side that is part of the wall's own line, for instance wall-1 going from (1178,1039) to (1180,1039) and down to (1180,1043) where it meets wall-t28eff, and the same mirrored at x 1188 for wall-t57526 and wall-t60f8a. The way stays open.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

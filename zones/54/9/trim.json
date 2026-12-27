@@ -1,0 +1,105 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the tunnels, the cavern behind the door, and the two wooden lofts in it with their ramps",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa580",
+     "box": [
+      249.4,
+      251.1,
+      254.2,
+      258.2
+     ],
+     "h": [
+      7.2,
+      10.8
+     ]
+    },
+    {
+     "source": "sa580",
+     "box": [
+      257.6,
+      251.1,
+      262.6,
+      258.2
+     ],
+     "h": [
+      7.2,
+      10.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      249.4,
+      251.1,
+      254.2,
+      258.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      257.6,
+      251.1,
+      262.6,
+      258.2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof over the tunnels and the cavern"
+    }
+   ]
+  },
+  {
+   "name": "stores",
+   "why": "the storeroom under each loft, and the ground under the ramps",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sa580",
+     "h": [
+      7.2,
+      10.8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.2,
+     "why": "the rock roof, and the decks of the two lofts at 11.3 yalm over the storerooms at 8.2"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5587",
+      "0:5588",
+      "580:0",
+      "580:22"
+     ],
+     "why": "the two ramps up to the lofts, over the ground beside the storerooms"
+    }
+   ]
+  }
+ ]
+}

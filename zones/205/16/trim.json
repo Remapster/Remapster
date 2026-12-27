@@ -1,0 +1,196 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "all the caves and tunnels, roofs cut away; the bridge at E-10 and the upper tunnel at H-7 on top",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      170,
+      310,
+      182,
+      330
+     ],
+     "h": [
+      -30,
+      -24.05
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      249,
+      207,
+      269,
+      228
+     ],
+     "h": [
+      -52,
+      -30
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      170,
+      314,
+      182,
+      326.5
+     ],
+     "h": [
+      -24.05,
+      -22.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel roofs and the rock over the caves"
+    },
+    {
+     "op": "cut",
+     "h": -24.2,
+     "box": [
+      148,
+      310,
+      163.5,
+      325.2
+     ],
+     "why": "low roof (-23.5) of the short way from the west pit at E-10 to its side cave; its floor is at -28"
+    },
+    {
+     "op": "cut",
+     "h": -24.2,
+     "box": [
+      188.5,
+      314.8,
+      204,
+      330
+     ],
+     "why": "low roof (-23.5) of the short way from the east pit at E-10 to its side cave; its floor is at -28"
+    },
+    {
+     "op": "keep",
+     "box": [
+      222,
+      224,
+      290,
+      290
+     ],
+     "h": [
+      -90,
+      -21
+     ],
+     "why": "the crater's steep inner wall between its ledges and the lava floor: the cut opened gaps in it and it hides no floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:307"
+     ],
+     "why": "second copy of the cave piece at I-10, in the same place as 0:119; all it adds is a stub to the east with no floor, which the game map does not draw"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the floor that runs under other floor: the pits under the bridge at E-10, and the lower tunnel at H-7 to map 205/18",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      148,
+      310,
+      204,
+      330
+     ],
+     "h": [
+      -30,
+      -24.05
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      249,
+      207,
+      269,
+      228
+     ],
+     "h": [
+      -52,
+      -30
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      170,
+      314,
+      182,
+      326.5
+     ],
+     "h": [
+      -24.05,
+      -22.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel roofs, the upper tunnel at H-7 and all rock over the lower floor"
+    },
+    {
+     "op": "cut",
+     "h": -24.2,
+     "box": [
+      148,
+      304,
+      204,
+      336
+     ],
+     "why": "the bridge between the pits at E-10 (-20) and the low roofs of the side caves (-23.5)"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      172.5,
+      315,
+      178,
+      319
+     ],
+     "h": [
+      -24.05,
+      -22.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      174,
+      320.5,
+      180,
+      324.5
+     ],
+     "h": [
+      -24.05,
+      -22.5
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+    "walkable.geojson": "d74e67c1ce78c699c4888fdb9eb38e985dd69c19"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channel",
+   "text": "The channel along the southern tunnels is drawn dry: plain floor runs over it, with one thin line along each side (W-08). The 3D view shows a dark stone bed about 1 yalm down, no water surface, and steps down into it at its east end and in the round hall's doorway. The game map shows no water. If it should be water after all, the cartographer must first cut the bed out of floor-5.",
+   "applies_to": {
+    "box": [
+     812,
+     868,
+     1216,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-walkway",
+   "meant": true,
+   "text": "The walkway in the corner between the west and south dead ends touches the rest only across the channel, so the check calls it an island. It is no mistake: the bed is about 1 yalm lower.",
+   "applies_to": {
+    "box": [
+     816,
+     1156,
+     892,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-ladder",
+   "text": "The ledge inside the round hall's north-west doorway is the 6 yalm drop from the tunnel to the hall. A rope ladder hangs there, at about (772, 772), so the doorway is a way and not a wall. It needs a ladder sign to make sense. That people can climb it is not proven by the data.",
+   "applies_to": {
+    "box": [
+     756,
+     752,
+     792,
+     792
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gutter",
+   "text": "The gutter in the small hall is 2 yalm deep and nobody walks in it, so it is drawn as a pit (W-12). People go round it by the slabs north and west of it. Its two short ends behind those slabs, under 2 yalm each, are left out. The data flags its bed as water; the pictures show none. The three square grates are flat floor.",
+   "applies_to": {
+    "box": [
+     464,
+     464,
+     548,
+     560
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-dais",
+   "text": "The two short lines are the stone blocks beside a ramp up to a shut gate at (1280, 1244). It is a ramp, not stairs, and nothing lies behind the gate on this map.",
+   "applies_to": {
+    "box": [
+     1252,
+     1236,
+     1308,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-steps",
+   "text": "Steps lead down into the channel at its east end, about (1208, 1280), and in the round hall's south-east doorway, about (878, 880).",
+   "applies_to": {
+    "box": [
+     862,
+     860,
+     1216,
+     1290
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beyond-game-map",
+   "text": "The game map ends at the round hall. The tunnels and the small hall north-west of it are drawn from the data, because people walk them. They are open to map 27/2 at (320, 512) and (704, 512).",
+   "applies_to": {
+    "box": [
+     280,
+     464,
+     788,
+     756
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-the-exit",
+   "text": "Past the line to Tavnazian Safehold only a straight way is drawn, as on the game map. The small cave behind it in the data, down to (1320, 1568), is left out on purpose.",
+   "applies_to": {
+    "box": [
+     1252,
+     1380,
+     1332,
+     1580
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+    "walkable.geojson": "d74e67c1ce78c699c4888fdb9eb38e985dd69c19"
+   },
+   "outputs": {
+    "drawing.svg": "ab6377c01a99d86d092d23ac669bfe6d3062caaf"
+   }
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "format": "remapster-findings/2",
+ "map": "162/1",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:37Z",
+   "reviewed": {
+    "decor.svg": "1b629729c21214c5723e277f21dccf7e8132b585",
+    "drawing.svg": "0ea30eb98b58479ec9afe9399250333ba5f532fb",
+    "labels.json": "a63d46fa10f1e5111c6a0c86bda789a75d228e72",
+    "map.svg": "439eb7fdfaff398644ce673909ba5a0fe6597ff6"
+   },
+   "coverage": {
+    "H-6": "stair loop: shape as data and game map, stair lines on both climbing legs, level piece at the far end plain",
+    "G-7": "rooms and the three doors match the texture and the game map",
+    "H-7": "rooms and doors match the data; the east stair leg looks open into the room below at 1003-1013,835: raised",
+    "G-8": "hall's west side and the west link are straight, closed and joined",
+    "H-8": "hall, three north links and corridor mouth open and in place; pillar feet left out as on the game map; the unlined gallery strip is only a slightly lighter tone, its reason is good",
+    "I-8": "corridor's two walls run straight and even, no break",
+    "J-8": "corners join, the way past fades, arrow and label at the true end; the three flights of steps have no stair lines: raised",
+    "G-9": "hall corner, west link and big room match the data, doors open",
+    "H-9": "links and rooms match the data and the game map, doors open, walls join",
+    "G-10": "both rooms and the door between them match the data",
+    "H-10": "rooms and doors match; the south loop has the same false opening at 1003-1013,1277: raised with the north one"
+   },
+   "summary": "The map matches the game map and the data: rooms, all 31 doors, hall, links, corridor and exit label are right. Two faults: the upper ends of both stair loops look open into the rooms below them, where there is no way, and the steps of the corridor to the Baileys are not drawn."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:44Z",
+   "reviewed": {
+    "decor.svg": "bf7ae0307baa27a685969753ae6176974c0cd2c6",
+    "drawing.svg": "c9f7f31153dc0f2974c5b6200e2879e1a65c3eb8",
+    "labels.json": "a63d46fa10f1e5111c6a0c86bda789a75d228e72",
+    "map.svg": "656daab0d78942237c6fdbe941648c06d254b619"
+   },
+   "coverage": {
+    "H-6": "the east leg now fades out before the room, its stair lines stop where the fade starts; the west leg is open as before",
+    "G-7": "unchanged: rooms and doors match the data",
+    "H-7": "wall-33 closes the room fully and joins the outline on both sides; doors unchanged and open",
+    "G-8": "unchanged: hall west side and west link closed and joined",
+    "H-8": "unchanged: hall, links and corridor mouth open and in place",
+    "I-8": "unchanged: corridor walls straight and even",
+    "J-8": "three flights of stair lines, thin and faint, touch no more than the walls; both corners plain; exit arrow clear",
+    "G-9": "unchanged: hall corner, west link and room, doors open",
+    "H-9": "unchanged: links, rooms and doors match the data",
+    "G-10": "unchanged: both rooms and their door",
+    "H-10": "wall-34 closes the room fully, the east leg fades out before it, the west leg is open; a hairline at the fade's end: raised for compose"
+   },
+   "summary": "The map is right and reads well: rooms, 31 doors, hall, links and corridor match the data and the game map. The upper stair ends are now closed to the rooms below, and the corridor's steps are drawn. Only a hairline at zoom 8 is left, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b1",
+   "box": [
+    1001,
+    824,
+    1015,
+    838
+   ],
+   "ids": [
+    "wall-33",
+    "wall-34",
+    "floor-1",
+    "floor-7"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The upper stair ends look open into the rooms below",
+   "text": "The east leg of the north loop ends 16 yalms up, over the room's wall, and there is no way from it into the room below (floor at 0). On the map its floor runs into the room's floor, and wall-33 across it is so faint that it reads as one more stair line. A player in that room would look for stairs here, as at the west leg, which really is open. The game map draws the room's wall solid and dark across this end, and lets the leg fade out before it. Right: a full wall line across, from (1003, 835) to (1013, 835), as the rest of the room's outline, in place of the faint wall-33. The leg should still read as a way that goes on to map 162/2: let its floor fade out short of that wall, as the game map does, for instance with its last piece in context, if that works there. The west leg stays open. Also in: H-10, the south loop, wall-34 from (1003, 1277) to (1013, 1277).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-33 and wall-34 are now full wall lines, so both rooms are closed there. The last piece of each east leg is in context (floor-40, floor-41) and ends 4 px short of the wall; floor and sides fade out before it. The west legs stay open. The decorator's stair lines on the east legs may now reach into the fade; the handoff says where they should stop.",
+     "changed": [
+      "wall-33",
+      "wall-34",
+      "floor-1",
+      "floor-7",
+      "floor-40",
+      "floor-41",
+      "wall-t3aec9",
+      "wall-td58f2",
+      "wall-t4b2b5",
+      "wall-td128e"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-33 and wall-34 are full wall lines that join the rooms' outlines, and both east legs fade out before them, as on the game map. The west legs are open."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "J-8/b3",
+   "box": [
+    1217,
+    985,
+    1280,
+    1062
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The corridor's three flights of steps are not drawn",
+   "text": "The handoff corridor-ramps says these slopes are smooth ramps. In 3D they have steps with clear edges across the way, like those of the stair loops, which have stair lines: see mg view at 1220,1056 yaw 90 pitch -30, at 1248,1052 yaw 0 pitch -20, and at 1277,991 yaw 270 pitch 10. By F-08 stairs are drawn. Right: stair lines across the way, as in stair-north-west, on three flights: going east from about x 1218 to 1241 (0 to -4 yalms), going north from about y 1050 to 999 (-4 to -12), and going east from about x 1255 to 1277 (-12 to -16). The two corners between them are level and stay plain.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "You are right: the views you name show treads across the way, and my handoff corridor-ramps was wrong. It is taken out. Three flights are drawn, lines 5 px apart: x 1219 to 1239, y 1049 to 999, and x 1256 to 1276. Both corners stay plain.",
+     "changed": [
+      "stair-corridor-west",
+      "stair-corridor-north",
+      "stair-corridor-east"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "stair lines stand across all three flights, thin and faint, where the 3D view and the heights have the steps; both corners are plain"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-10/b3",
+   "box": [
+    1002,
+    1279,
+    1014,
+    1283
+   ],
+   "ids": [
+    "floor-41"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A hairline at the end of the south leg's fade",
+   "text": "Where floor-41 ends, at y 1281, a very faint pale line about 10 px long stays after the floor has faded to paper. It shows at zoom 8 and can hardly be seen at normal size. The north leg, floor-40, has none in the same view. Right: the fade ends in plain paper.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+p='scratch/build.py'
+s=open(p).read()
+s=s.replace("    g=Polygon(p.exterior).intersection(poly(f,k,o,np.isfinite(f)).buffer(.3))","""    lab=M.floors(f,1.0); ids,n=np.unique(lab[lab>=0],return_counts=True)
+    turf=poly(f,k,o,lab==ids[n.argmax()])
+    turf=shapely.union_all([Polygon(q.exterior) for q in parts(turf)])
+    turf=turf.buffer(-.7).buffer(.7)
+    turf=max(parts(turf),key=lambda q:q.area)
+    g=Polygon(p.exterior).intersection(turf)
+    print('turf share',round(g.area/p.area,2),[round(v) for v in p.bounds])""")
+s=s.replace("g=max(parts(g.buffer(-1.8).buffer(1.8))","g=max(parts(g.buffer(-1.5).buffer(1.5))")
+s=s.replace("g.buffer(2).buffer(-2)","g.buffer(1.2).buffer(-1.2)")
+open(p,'w').write(s)

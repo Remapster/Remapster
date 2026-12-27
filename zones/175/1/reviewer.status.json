@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8c2c055800d14924a24a0421cc26d36161dbd066",
+      "drawing.svg": "20d252941cc8b71efdd9ae43bf6085eee72094dd",
+      "labels.json": "c8f2b69e5ddc3865259feadcd4bb10fd7bb7b710",
+      "map.svg": "31bd96291bfa5987e908e60b3f71b10c6afc80ef"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-110 shows an open hole where a closed coffin stands"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "49d8962f0aeb57c951690e384772a40ada79c51c",
+      "drawing.svg": "7f3a535f8640874116b03bab0dd7d5232c35e6a1",
+      "labels.json": "c8f2b69e5ddc3865259feadcd4bb10fd7bb7b710",
+      "map.svg": "d19a39576f7f7d8f21f978c4349d519102f784e9"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8566306f3c36f742b3614bea8e33a16f277dc4eb",
+      "frame.json": "fe75f36be47ca72481fad31d03688cc3c7379d3a",
+      "walkable.geojson": "7f78249c72ae3a958c7cd1409b48de34f74c275b"
+     },
+     "cartographer": {
+      "edges.geojson": "969d61b785ab82ea59f4f4f22eb82f345b53e3e3",
+      "features.geojson": "8566306f3c36f742b3614bea8e33a16f277dc4eb",
+      "frame.json": "fe75f36be47ca72481fad31d03688cc3c7379d3a",
+      "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+      "walkable.geojson": "7f78249c72ae3a958c7cd1409b48de34f74c275b"
+     },
+     "decorator": {
+      "drawing.svg": "7f3a535f8640874116b03bab0dd7d5232c35e6a1",
+      "edges.geojson": "969d61b785ab82ea59f4f4f22eb82f345b53e3e3",
+      "features.geojson": "8566306f3c36f742b3614bea8e33a16f277dc4eb",
+      "frame.json": "fe75f36be47ca72481fad31d03688cc3c7379d3a",
+      "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+      "walkable.geojson": "7f78249c72ae3a958c7cd1409b48de34f74c275b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

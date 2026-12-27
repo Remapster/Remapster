@@ -1,0 +1,63 @@
+trim: out/trim.json
+Floor no picture shows: 25 places of 20 m.u.² or more, 2303.1 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+25 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 640,1312 px (box [601, 1301, 679, 1323]): 95.7 m.u.², height -0.1 to -0, under it other floor at -5.4; the data says players reach it
+  at 736,768 px (box [725, 729, 747, 807]): 95.7 m.u.², height -0.1 to -0, under it other floor at -5.4; the data says players reach it
+  at 1312,768 px (box [1301, 729, 1323, 807]): 95.7 m.u.², height -0.1 to -0, under it other floor at -5.4; the data says players reach it
+  at 1408,1312 px (box [1369, 1301, 1447, 1323]): 95.7 m.u.², height -0.1 to -0, under it other floor at -5.4; the data says players reach it
+  at 544,1312 px (box [519, 1293, 569, 1331]): 84.2 m.u.², height -0.1 to -0, under it nothing; the data says players reach it
+  at 736,672 px (box [717, 647, 755, 697]): 84.2 m.u.², height -0.1 to -0, under it nothing; the data says players reach it
+  at 736,1312 px (box [711, 1293, 761, 1331]): 84.2 m.u.², height -0.1 to -0, under it nothing; the data says players reach it
+  at 992,1248 px (box [973, 1223, 1011, 1273]): 84.2 m.u.², height -0.1 to -0, under it other floor at -8.8; the data says players reach it
+  at 1056,1056 px (box [1037, 1031, 1075, 1081]): 84.2 m.u.², height -0.1 to -0, under it other floor at -8.8; the data says players reach it
+  at 1312,672 px (box [1293, 647, 1331, 697]): 84.2 m.u.², height -0.1 to -0, under it nothing; the data says players reach it
+  and 15 smaller, 1415.1 m.u.² in all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 10732.9 | 77.0 | 0.9218 | 0.0146 | 0.0635 | 0.0000 | 2081.0
+spiral-middle | 140.6 | 0.0 | 0.9971 | 0.0029 | 0.0000 | 0.0000 | 197.9
+spiral-bottom | 141.1 | 0.0 | 0.9945 | 0.0028 | 0.0028 | 0.0000 | 6.4
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 10984.7 m.u.² (bare 77.0 left out), visible in a layer 0.9196, in no trim's target 0.0045; by bake {'main': 0.9196}; unreached floor visible in a trim 0.8979
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:38 ii_tua_co1 3.8 [229.9, 261.9, 238.9, 270.9] floor [-0.0, 0.6] surface [2.3, 3.2]
+  0:131 zil_robtua_coi2 3.8 [245.9, 290.8, 250.8, 302.9] floor [-4.0, 0.6] surface [0.0, 3.2]
+  0:27 ii_tua_co1 3.7 [181.9, 309.9, 191.2, 318.9] floor [-0.0, 0.6] surface [2.3, 3.2]
+  0:28 ii_tua_co1 3.7 [320.2, 309.9, 330.1, 318.9] floor [-0.0, 0.6] surface [2.3, 3.1]
+  0:33 ii_tua_co1 3.7 [229.9, 305.1, 238.9, 314.1] floor [-0.0, 0.6] surface [2.3, 3.1]
+  0:37 ii_tua_co1 3.7 [273.1, 305.1, 282.1, 314.1] floor [-0.0, 0.6] surface [2.3, 3.1]
+  0:39 ii_tua_co1 3.7 [273.1, 261.9, 282.1, 270.9] floor [-0.0, 0.6] surface [2.3, 3.1]
+  0:62 ii_tua_co1 3.7 [309.9, 213.9, 318.9, 223.2] floor [-0.0, 0.6] surface [2.3, 3.2]
+  0:1 ii_robtua_coi1 3.6 [240.2, 325.9, 253.2, 330.1] floor [-0.0, 0.6] surface [2.3, 3.2]
+  0:48 ii_robtua_coi1 3.6 [309.6, 224.2, 314.1, 237.2] floor [-0.0, 0.6] surface [2.3, 3.2]
+  0:0 ii_robtua_coi1 3.5 [261.6, 338.8, 266.1, 350.9] floor [-0.1, 0.6] surface [2.3, 3.2]
+  0:23 ii_robtua_coi1 3.5 [213.6, 289.1, 218.3, 301.2] floor [-0.5, 0.6] surface [2.1, 3.2]
+  0:40 ii_robtua_coi1 3.5 [261.6, 242.8, 266.1, 254.9] floor [-0.1, 0.6] surface [2.3, 3.2]
+  0:41 ii_robtua_coi1 3.5 [240.2, 229.9, 253.2, 234.1] floor [-0.0, 0.6] surface [2.3, 3.2]
+  0:44 ii_robtua_coi1 3.5 [272.2, 229.9, 285.2, 234.1] floor [-0.0, 0.6] surface [2.3, 3.2]
+
+spiral-middle: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:123 zil_spiral5 0.2 [260.9, 288.6, 263.1, 291.9] floor [-12.1, -10.7] surface [-9.8, -8.3]
+  0:130 zil_coi2 0.1 [262.1, 290.4, 262.4, 290.9] floor [-12.0, -11.4] surface [-8.8, -7.7]
+  0:132 zil_coi2 0.1 [261.1, 283.1, 261.4, 283.6] floor [-6.2, -6.2] surface [-4.0, -4.0]
+  0:126 zil_spiral5 0.0 [254.8, 294.6, 255.2, 294.9] floor [-14.9, -14.6] surface [-12.8, -12.3]
+
+spiral-bottom: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:141 zil_spiral5 0.1 [260.9, 288.6, 263.1, 291.9] floor [-28.1, -26.7] surface [-25.8, -24.3]
+  0:144 zil_coi2 0.1 [262.1, 290.4, 262.4, 290.9] floor [-28.0, -27.4] surface [-24.8, -23.7]
+  0:149 zil_coi2 0.1 [261.1, 283.1, 261.4, 283.6] floor [-22.2, -22.2] surface [-20.0, -20.0]
+  0:142 zil_spiral5 0.0 [254.8, 294.6, 255.2, 294.9] floor [-30.9, -30.6] surface [-28.8, -28.3]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | box [180, 178, 188, 206] h [-12, -1] | 91.7 | bottom of the pit in the north-west hall: people walk at height -0.1, on a floor the game does not draw
+  halls.ops[2] | box [324, 178, 332, 206] h [-12, -1] | 90.8 | bottom of the pit in the north-east hall: people walk at height -0.1, on a floor the game does not draw
+  halls.ops[3] | box [146, 324, 174, 332] h [-12, -1] | 91.6 | bottom of the pit in the south-west hall: people walk at height -0.1, on a floor the game does not draw
+  halls.ops[4] | box [338, 324, 366, 332] h [-12, -1] | 91.5 | bottom of the pit in the south-east hall: people walk at height -0.1, on a floor the game does not draw
+  halls.ops[5] | box [258, 256, 270, 272] h [-12, -1] | 122.7 | bottom of the pit in the north oval room: people walk at height -0.1, on a floor the game does not draw
+  halls.ops[6] | box [242, 304, 254, 320] h [-12, -1] | 122.8 | bottom of the pit in the south oval room: people walk at height -0.1, on a floor the game does not draw
+  halls.ops[7] | box [100, 226, 412, 400] h [2.4, 19] | 1041.8 | sloping wall faces, wall ledges, door frames, pillar feet and fountain tops south of the ramps; the floor there ends at 2.1
+  halls.ops[8] | box [100, 130, 412, 208] h [2.4, 19] | 418.8 | sloping wall faces, wall ledges, door frames, pillar feet and fountain tops north of the ramps; the floor there ends at 2.1
+  halls.ops[9] | box [178, 208, 334, 226] h [2.4, 19] | 39.6 | sloping wall faces, wall ledges, door frames, pillar feet and fountain tops between the two ramps; the floor there ends at 2.1
+passed (each layer and all floor at least 0.98): False
+cover run 15 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 15` brings it back); this text is in scratch/cover-history/015/cover.txt: read or grep it there rather than run cover again

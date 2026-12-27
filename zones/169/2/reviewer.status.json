@@ -1,0 +1,270 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a5a9aa0665c38d3621fb5f6e647ec23872cdfa1e",
+      "drawing.svg": "f9d8d869ce1f63619f06b394dcc15def0efc59fc",
+      "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+      "map.svg": "0bdfe3eae011613d2cddaede7fce1b8dc9fe862c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-6/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The way past the exit turns east, away from its arrow"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-8/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The sunken floors of the two round halls are not drawn as pits"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-8/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The round room has no south wall under the stairs"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "997da4020c67efaaafb32deafce75df138b42cde",
+      "drawing.svg": "47e88311576d8e659c9d8d805d6c67b18bf1cf24",
+      "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+      "map.svg": "0078419d4e9b2d489cbc6ec640b587b12e0f86fd"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-8/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The sunken floors of the round halls are floor with ways in, not pits"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "4b2de1c513ca5bf28f9d9b6ea2da005118dccc58",
+      "drawing.svg": "f7da5972aaf6f82e8bf2199ecad3ef74f0a87463",
+      "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+      "map.svg": "89704c83c18c069d7bdcbfad5fd062f99465cf18"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "G-8/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Four sunken floors have no shadow at the foot of their drop"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+      "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+      "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+     },
+     "cartographer": {
+      "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+      "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+      "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+      "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+      "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+     },
+     "decorator": {
+      "drawing.svg": "f7da5972aaf6f82e8bf2199ecad3ef74f0a87463",
+      "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+      "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+      "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+      "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+      "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "4714ef3d96f3dbd09d691972db162696d0ba8cc1",
+      "drawing.svg": "92ab0e875074c549cb4ffc1f990067c5e740d232",
+      "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+      "map.svg": "0524063f2373f9b834a1da1a464780a68e2377e3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "G-8/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Four sunken floors have no shadow at the foot of their drop"
+      },
+      {
+       "id": "F009",
+       "role": "data",
+       "cell": "E-9",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The west tunnels keep the plain tone, as the walkable data leaves them out"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+      "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+      "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+     },
+     "cartographer": {
+      "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+      "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+      "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+      "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+      "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+     },
+     "decorator": {
+      "drawing.svg": "92ab0e875074c549cb4ffc1f990067c5e740d232",
+      "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+      "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+      "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+      "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+      "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r2: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

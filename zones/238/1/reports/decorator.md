@@ -1,21 +1,19 @@
 # Decorator, map 238/1, round r0
 
-No feedback and no open findings.
+A run for a regeneration ticket. No open findings; two remarks, both done. Nothing else in the decor was changed.
 
-Drawn: the two ponds and the Blacktea River; the gold buildings (Optistery and Aurastery with their bridges and west stairs, the two Culinarians' Guild shops, Ensasa's Catalyst Shop, tavern and hostelry with their landings, the two Acolyte Hostel buildings); the residential gate's two huts and arch; the stairs of the cartographer's handoff that no gold building covers, and two flights in the residential tunnel; the arrow for the way south. All 13 labels are clear.
+- pond-green-water: done. The Blacktea River (water.blacktea) is now rm-f-pond, like the two ponds; rm-f-water is used nowhere. Shapes and edges are as they were.
+- labels-as-before: done. All 13 labels, their leaders and the exit arrows have the positions, types and wraps of the remark, with today's ids. The second arrow to the south (south.arrow) stays. Every leader's dot stands inside its gold building, clear of its lines. water-names.json was not used, as the remark goes before it.
 
 Kept from earlier runs:
 - F001: the West Sarutabaruta arrow starts north of the road's end and crosses nothing.
-- F003: the Odin's Gate road now has a wall on both sides in the floorplan; nothing to add.
-- F004: the Ensasa's Catalyst Shop label has no line through it.
-- F006: the south road is in the floorplan; the game map's down arrow stands below it.
+- F003: the Odin's Gate road has a wall on both sides.
+- F004: no line runs through the Ensasa's Catalyst Shop label.
+- F006: the south road and the arrow below it are there.
+- F011: the circle in Huntsman's Court is there. The name now lies over it, as labels-as-before asks.
 
 Unsure of:
+- Huntsman's Court: the tip of the apostrophe touches the lower edge of Optistery's east half. I kept the given place; 3 px down would clear it.
+- Odin's Gate: the tops of the tallest letters come right up to the grid line y 576. Kept as given.
+- `svgq.py labels` still names three labels (Odin's Gate, Huntsman's Court, Blacktea River), all for the given places. `decor-check` names the two huts of the residential gate, which stand across the wall as on the game map.
 - The last 80 px of the Blacktea River follow the game map, not the data.
-- The Aurastery's leader crosses the moat's double wall. `leaders` calls that running along it for 19 px; it is two crossings close together.
-- The game map's cross lines at bridge ends are left out, as they would read as walls.
-
-## Round r1
-
-- F011: fixed. The circle in Huntsman's Court is drawn, and the name stands west of the pond with a leader. Its centre is measured from the lower arcs only, as the name covers the rest on the game map; it may be off by 2 or 3 px.
-- The floorplan changed (natural ground, the causeway of the Aurastery, the parapet of the gate). I looked at all my shapes there; none had to move.

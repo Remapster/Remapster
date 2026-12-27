@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3b3809630d35bcfb290922604be025fff4606930",
+    "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only the cave wall here: no water, landmark, tree or name but the title, which mapgen adds. The brief lists no water, rooms or exits, and the one way out is a passage to another map of this zone.",
+   "applies_to": {
+    "box": [
+     742,
+     602,
+     1324,
+     1332
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slope-no-stairs",
+   "text": "No stairs on the slope to the lowest chamber. The lines across it in the texture are a few broken, slanted ribs of rock in sand, not treads from side to side, and the game map draws none.",
+   "applies_to": {
+    "box": [
+     852,
+     1152,
+     936,
+     1248
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelves-no-arrow",
+   "text": "No one-way arrows (E-09) at the two short ledges. People can step off the shelves, but each shelf meets the slope at its north end, so the drop is a side of the same way and leads nowhere else. An arrow of 112 px would be wider than the way.",
+   "applies_to": {
+    "box": [
+     882,
+     1170,
+     918,
+     1268
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3b3809630d35bcfb290922604be025fff4606930",
+    "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   },
+   "outputs": {
+    "decor.svg": "d7f65c0d5c8bdedec3f7599e6a0768cec73a68f1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

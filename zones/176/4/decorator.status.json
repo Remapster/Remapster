@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "afe96939bda2acfbc423642c9fb1fa82292d3962",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "af6b26fe47b065102ae6d771b6f283516e88804e",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aa96d2ebd0152410c74a4b1fe48aee00b839057a",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-west-pool-dry-in-3d",
+   "text": "The south-west pool follows the game map's greener shape (F002). The 3D view shows no water surface there, and the data flags water only down to about y 1463; the burrow south of that is filled as part of the same shape, as on the game map.",
+   "applies_to": {
+    "box": [
+     615,
+     1412,
+     695,
+     1498
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wet-ground-not-drawn",
+   "text": "All water patches of the brief outside the south-west pool are left out on purpose: the game map shows no water there and the texture shows dark pebble ground without a surface.",
+   "applies_to": {
+    "box": [
+     589,
+     865,
+     1547,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-drops",
+   "text": "Eight red arrows, one on each ledge: the seven crossings and the north end of the way to 176/5. The game map shows neither the ledges nor arrows. The data shows only that nobody walks up; that people can jump down is read from the shape of the slopes.",
+   "applies_to": {
+    "box": [
+     610,
+     940,
+     1560,
+     1345
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only the title, the map has no exit to another zone, and passages get no name (E-04).",
+   "applies_to": {
+    "box": [
+     440,
+     512,
+     1720,
+     1536
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "afe96939bda2acfbc423642c9fb1fa82292d3962",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   },
+   "outputs": {
+    "decor.svg": "f7f283fb383682e5f0fde025c7a44a4074df2f78",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "af6b26fe47b065102ae6d771b6f283516e88804e",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   },
+   "outputs": {
+    "decor.svg": "bac8712e2355eae10c76808d001846e70eda0498",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,6 +17,16 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (plaza 0.994, below 0.980; all floor 0.981); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   }
   }
  ],
  "handoff": [
@@ -31,8 +41,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "sunk-embassies",
-   "text": "Rooms 431 to 436 and the three back passages between them lie about 9 yalms under the flat plaza. Take their outlines from below; their walls are no walls on the plaza. The plaza wall lines show some of their edges.",
    "applies_to": {
     "box": [
      221,
@@ -41,6 +49,8 @@
      326
     ]
    },
+   "id": "sunk-embassies",
+   "text": "Rooms 431 to 436 and the three back passages between them lie about 9 yalms under the flat plaza. Take their outlines from below; their walls are no walls on the plaza. The plaza wall lines show some of their edges.",
    "for": [
     "cartographer",
     "reviewer"
@@ -49,8 +59,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "way-under-bridge",
-   "text": "The plaza crosses a walkway here as an arched bridge (top 0 to 2.6). The way under it, at -9, joins the sunk court to the lift side in the east. below shows it.",
    "applies_to": {
     "box": [
      276,
@@ -59,6 +67,8 @@
      302
     ]
    },
+   "id": "way-under-bridge",
+   "text": "The plaza crosses a walkway here as an arched bridge (top 0 to 2.6). The way under it, at -9, joins the sunk court to the lift side in the east. below shows it.",
    "for": [
     "cartographer",
     "reviewer"
@@ -67,8 +77,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "hall-two-floors",
-   "text": "The audience hall has a gallery and throne room at 5 to 8 (plaza) over a floor at -2 (below). The way to the palace runs under the throne room.",
    "applies_to": {
     "box": [
      243,
@@ -77,6 +85,8 @@
      236
     ]
    },
+   "id": "hall-two-floors",
+   "text": "The audience hall has a gallery and throne room at 5 to 8 (plaza) over a floor at -2 (below). The way to the palace runs under the throne room.",
    "for": [
     "cartographer",
     "reviewer"
@@ -86,17 +96,15 @@
   },
   {
    "id": "black-boxes",
-   "text": "Black boxes (meshes dammy_01 to dammy_11) stood round the rooms and hid their floors; they are dropped. Three strips of about 30 to 39 square map units beside rooms 431, 433 and 435 had only such a box as floor. The cover lists them as shown nowhere: at (1046,1295), (894,1194) and (1156,1130) px. They lie outside the drawn walls of the rooms: draw no floor there.",
+   "text": "Black boxes (meshes dammy_01 to dammy_11) stood round the rooms and hid their floors; they are dropped. Three strips of about 30 to 39 square map units beside rooms 431, 433 and 435 had only such a box as floor. The cover lists them as shown nowhere: at map units (261.5, 323.8), (223.5, 298.5) and (289, 282.5). They lie outside the drawn walls of the rooms: draw no floor there.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "room-431-433-door",
-   "text": "Rooms 431 (94%) and 433 (94%) are not fully visible, mainly because the low arch of the entrance covers the floor at the door. The room goes on to its door.",
    "applies_to": {
     "box": [
      223,
@@ -105,6 +113,8 @@
      324
     ]
    },
+   "id": "room-431-433-door",
+   "text": "Rooms 431 (94%) and 433 (94%) are not fully visible, mainly because the low arch of the entrance covers the floor at the door. The room goes on to its door.",
    "for": [
     "cartographer",
     "reviewer"
@@ -113,8 +123,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ring-over-ways",
-   "text": "The game map draws the oval ring round the hall whole. The trims cut it where it passes over the way at the north (v 176 to 186) and south (v 229 to 239), and cut its top deck, as floor lies under it. Its sides stand.",
    "applies_to": {
     "box": [
      216,
@@ -123,6 +131,8 @@
      240
     ]
    },
+   "id": "ring-over-ways",
+   "text": "The game map draws the oval ring round the hall whole. The trims cut it where it passes over the way at the north (v 176 to 186) and south (v 229 to 239), and cut its top deck, as floor lies under it. Its sides stand.",
    "for": [
     "cartographer",
     "reviewer"
@@ -131,8 +141,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "palace-roof",
-   "text": "The roofs of the palace, the hall and rooms 438 and 439 are removed, as floor lies under them. The game map fills the palace and those two rooms with gold.",
    "applies_to": {
     "box": [
      225,
@@ -141,6 +149,8 @@
      212
     ]
    },
+   "id": "palace-roof",
+   "text": "The roofs of the palace, the hall and rooms 438 and 439 are removed, as floor lies under them. The game map fills the palace and those two rooms with gold.",
    "for": [
     "reviewer"
    ],
@@ -148,8 +158,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exit-hall-roof",
-   "text": "The roof over the exit to Upper Jeuno is removed because floor lies under it. Its outer edge stands, as the game map draws the box.",
    "applies_to": {
     "box": [
      247,
@@ -158,6 +166,8 @@
      357
     ]
    },
+   "id": "exit-hall-roof",
+   "text": "The roof over the exit to Upper Jeuno is removed because floor lies under it. Its outer edge stands, as the game map draws the box.",
    "for": [
     "cartographer",
     "reviewer"
@@ -166,8 +176,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "auction-roof",
-   "text": "The auction house roof is removed: it covers the counter and the floor.",
    "applies_to": {
     "box": [
      186,
@@ -176,6 +184,8 @@
      278
     ]
    },
+   "id": "auction-roof",
+   "text": "The auction house roof is removed: it covers the counter and the floor.",
    "for": [
     "reviewer"
    ],
@@ -201,6 +211,42 @@
    ],
    "by": "surveyor",
    "at": "2026-12-23"
+  },
+  {
+   "id": "hall-pits",
+   "applies_to": {
+    "box": [
+     249,
+     206,
+     263,
+     219
+    ]
+   },
+   "text": "For the ticket's pit fill (W-12): two sunk wells in the audience hall, one on each side of the big staircase, west at u 249.3 to 253.2 and east at u 258.8 to 262.7, both v 206 to 218.6 (edge of the walkable floor). Their bottom is at -7, 5 yalms under the hall floor at -2. A railing goes round them, the data has no walkable floor in them, and a pillar stands in each. Both trims show them as dark strips. The game map draws them as two narrow strips beside the stairs. Not tried in the game.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "quadrangle-openings",
+   "applies_to": {
+    "box": [
+     237,
+     266,
+     276,
+     310
+    ]
+   },
+   "text": "Five openings between the walks of the Quadrangle have no ground: the walls go down and end in open air, and the pictures are white there. Nobody walks in them. Boxes in map units (u0 v0 u1 v1), edge of the walkable floor: north-west 237.6 266.4 252.7 292.8 (a planter fills its north-west corner); north-east 259.2 266.4 275.2 281.6 (the top of a small pillar at -9.7 stands in it); east 265.6 288 274.4 292.8; south-west 237.6 299.2 256 309.6; south-east 262.4 300 275.2 309.6. The game map shades them like the land outside, darker than the walks. Whether W-12 means these too, as open shafts, is for the cartographer to read there: the page with W-12 is not in the surveyor's folder.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

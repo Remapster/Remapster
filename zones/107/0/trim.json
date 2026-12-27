@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "land",
+   "why": "the open land, the lighthouse chamber and the two gate tunnels: nearly no floor lies over other floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "box": [
+      395.5,
+      313,
+      405.5,
+      322.5
+     ],
+     "why": "the lighthouse over its walk-in ground floor"
+    },
+    {
+     "op": "cut",
+     "above": 4,
+     "box": [
+      306,
+      214.5,
+      310.5,
+      222.7
+     ],
+     "why": "gate and rock over the tunnel to Bastok Markets"
+    },
+    {
+     "op": "cut",
+     "above": 4,
+     "box": [
+      370,
+      238.5,
+      374.5,
+      246.7
+     ],
+     "why": "gate and rock over the tunnel to Bastok Mines"
+    }
+   ]
+  }
+ ]
+}

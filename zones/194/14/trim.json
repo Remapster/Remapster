@@ -1,0 +1,53 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tower",
+   "why": "the tower chamber, the corridor and the way east, without their ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings and upper walls of the chamber and the corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      144,
+      192,
+      159.4,
+      208
+     ],
+     "h": [
+      0.4,
+      16.5
+     ],
+     "why": "the chamber floor is flat at about 0: what lies higher is the wall ledges at 4 to 5 yalm, the space behind the low grilles in the wall foot, and the machine; nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      159.4,
+      196,
+      166.3,
+      204
+     ],
+     "h": [
+      1.5,
+      16.5
+     ],
+     "why": "ledges high in the vestibule walls, no way up"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 4
+   }
+  }
+ ]
+}

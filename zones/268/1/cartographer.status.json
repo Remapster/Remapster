@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "171d63c00e6ea9c6304704fe87a4b364b30cc13e",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "065eda011126fcb88b0afac0057c79a29e234ee4",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "13bd9419a521056e12d4767da4ef4425455f701a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "climb-walls",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     716,
+     1150,
+     940,
+     1424
+    ]
+   },
+   "text": "The upper caves with exit z7g6 are closed off by two ledges on purpose: ledge-tc9130 at (852, 1156) and ledge-1 at (916, 1219), each about 10 yalm high. People climb them by a vine, at (852, 1152) and (916, 1216), so both work in both directions as far as the brief tells. The game map draws no line there. The two spots need a sign for the vines to make sense.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "isle-south-pool",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1324,
+     1350,
+     1362,
+     1410
+    ]
+   },
+   "text": "The ground east of the south pool is floor nobody reaches; the game map draws it. Its lines are marked as unreached, so they are paler.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "applies_to": {
+    "box": [
+     1276,
+     850,
+     1626,
+     1416
+    ]
+   },
+   "text": "Three pools are left without floor for the decorator's water, each closed by the rock wall and a thin shore line that is already drawn: north pool (1401-1439, 855-910), where the narrow channel in the rock at its north end belongs to the pool as on the game map; east pool (1537-1620, 1028-1155); south pool (1281-1332, 1348-1412), with a shore on both sides. Fill each up to these lines; no second edge is needed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-columns",
+   "applies_to": {
+    "box": [
+     860,
+     780,
+     1515,
+     1280
+    ]
+   },
+   "text": "The big chambers hold rock columns from floor to roof, 6 to 8 px wide, for example at (905, 784), (880, 811), (1264, 995), (1464, 1124), (1507, 1064), (1270, 1241). The game map leaves them out and so does the drawing: plain floor, their traced lines dropped on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "applies_to": {
+    "box": [
+     1060,
+     820,
+     1160,
+     1110
+    ]
+   },
+   "text": "The doors _7g0/_7g1 at (1076, 836) and _7g2/_7g3 at (1140, 1092) stand across the whole tunnel, so the tunnel is simply open there: no jambs, no line.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways",
+   "applies_to": {
+    "box": [
+     416,
+     560,
+     1256,
+     1424
+    ]
+   },
+   "text": "The ways past the five exits follow the bends of the game map, a little past the end of the surveyed ground. They are marked as not covered on purpose: the whole map lies under rock, and the game map draws these sides like the other tunnel walls, fading.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "171d63c00e6ea9c6304704fe87a4b364b30cc13e",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "065eda011126fcb88b0afac0057c79a29e234ee4",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "13bd9419a521056e12d4767da4ef4425455f701a"
+   },
+   "outputs": {
+    "drawing.svg": "6538373e05c94c4c10abb62e2fe38442ce3beeeb"
+   }
+  }
+ ]
+}

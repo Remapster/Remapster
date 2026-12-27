@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "173/1",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -100,6 +100,61 @@
     "C-11": "east side of the same way, unchanged"
    },
    "summary": "All eight findings are settled: the hall has one plain tone, both bridges read as bridges with the hall's edges dashed under them, and the south pit opens into the wall. No new fault was found in the changed cells; the ways are open and the exit is reachable."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:19Z",
+   "reviewed": {
+    "decor.svg": "0b50efd1915c717369af8f5d01a585698dee832b",
+    "drawing.svg": "d26d36d7deaaf03f738c5b1f4b384ee20deffc93",
+    "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43",
+    "map.svg": "6cedad573d62d6800b6aaaa2a9ef7df6f4963569"
+   },
+   "coverage": {
+    "A-9": "north pit ledge-2: one closed line with data-pit (W-12), brown fill up to the line, no arrow; wall-10 meets it; the way west is open and fades",
+    "B-9": "the east side of ledge-2 is closed and meets wall-te35af; hall floor even, bridge edge ledge-1 joins the wall",
+    "A-10": "south pit ledge-3: closed line, filled right up to it, no arrow; wall-tf4e81 ends on it; floor stays open between the two pits",
+    "B-10": "wall-11 ends on the east side of ledge-3; south wall and passage wall join at the bridge, dashes under the bridge show",
+    "C-10": "south hall wall and the passage walls meet the bridge corner ledge-4; dashes of wall-7 under the bridge; the way to map 4 is open",
+    "B-11": "west wall of the passage south runs on and fades, no line across",
+    "C-11": "east wall of the passage south fades at the cut, open",
+    "C-8": "the passage to map 3 is open and fades; both walls smooth",
+    "C-9": "the ledge way runs between wall and ledge edge, bridge corner joined, foot shadow on the low side",
+    "D-8": "ledge-t53f1c marks the drop, the way along the ledge is clear",
+    "D-9": "two rock symbols on the tall outcrops (F004, settled); ledge and hall wall clean, no pit here",
+    "D-10": "south-east bay of the hall: wall closed and joined, no hole or pit",
+    "E-9": "ledge-tc0170 leaves the wall at the corner, passage to the spring cave open",
+    "E-10": "cave wall closed across the dark holes high in it; pools have a thin edge; the strip between west pool and wall is a bank, no way cut",
+    "F-9": "south ledge, bridge corner and its dashes join; the way along the ledge is clear",
+    "F-10": "cave outline closed, shell clear of the pools and no door needed (_4t0 is the clam); pools have the river colour, not the pond colour",
+    "E-8": "north wall and ledge edge run apart with clear walkway between, shadow on the low side only",
+    "F-8": "bridge edge ledge-5 meets the ledge, dashes under the bridge, nothing across the walkway",
+    "G-8": "the north ledge ends at the bridge head, wall and ledge-7 join there; hall wall uneven and closed",
+    "H-8": "north hall wall closed, floor even, no pit",
+    "G-9": "south ledge way clear between ledge-7 and the wall, bridge end joined",
+    "H-9": "south ledge goes on east, wall turns into the loop passage without a gap",
+    "H-10": "outer wall of the loop passage closed",
+    "I-9": "ledge-7 ends on the rock island wall-t1d12d, passage beside it open",
+    "I-10": "loop passage round the island open all the way, both walls joined",
+    "I-8": "hall widens east, wall closed, ramp plain floor without lines",
+    "J-8": "wide way north of the rock island, clear",
+    "J-9": "loop passage between island and outer wall open, lines joined",
+    "K-9": "east wall of the loop passage runs on into the outer wall, no gap",
+    "J-10": "only the outer wall of the loop, closed",
+    "K-7": "west wall of the narrow way north closed",
+    "L-7": "tunnel climbs east, both walls smooth and open between",
+    "K-8": "wide place where the ways meet, all three open",
+    "L-8": "corner of the east wall, closed",
+    "L-6": "west wall of the tunnel bend closed",
+    "M-6": "tunnel turns east, even width, both walls closed",
+    "M-7": "east wall of the bend closed",
+    "N-6": "tunnel turns south, both walls closed",
+    "O-6": "outer wall of the bend closed",
+    "N-7": "exit to Zeruhn Mines open, way runs on dashed and fades, arrow starts below it and points to the name",
+    "O-7": "east side of the exit dashed and faded, nothing across it"
+   },
+   "summary": "The ticket is done: the two west pits are closed lines with the brown pit fill right up to the line, with no arrow and no fill, edge or arrow of the decorator's. They carry data-pit, not the data-hole of the ticket, because W-12 names them as pits. The rest of the map is sound, all ways are open; one low finding on the colour of the spring cave's pools."
   }
  ],
  "findings": [
@@ -497,6 +552,38 @@
    "title": "Only this map has boulders in its hall",
    "text": "Five boulder symbols stand in the great hall. The same low rock mounds lie on the other maps, as on 173/2 at (1510, 1015) and 173/4 at (1385, 985), and none of those draws them; nor does the game's map. Take these five out, so the hall looks the same on both sides of the seam. Also in: D-9, F-9, G-8, H-8.",
    "status": "fixed"
+  },
+  {
+   "id": "F009",
+   "role": "decorator",
+   "cell": "F-10/a4",
+   "box": [
+    661,
+    1277,
+    749,
+    1328
+   ],
+   "ids": [
+    "water.spring-west",
+    "water.spring-south",
+    "water.spring-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The spring cave's pools have the river colour, not the pond colour",
+   "text": "The three small pools in the spring cave are filled with rm-f-water, the colour of sea, lakes and rivers. S-03 gives ponds and springs the greener rm-f-pond. Right: these three shapes, water.spring-west, water.spring-south and water.spring-east, have the class rm-f-pond; their outlines and edges stay as they are. Also in: E-10.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

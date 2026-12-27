@@ -17,12 +17,25 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (upper 0.985, lower 0.984; all floor 0.984); marked not floor, in none of these shares: 287 m.u.² of reached floor: upper.ops[1] 156.4 (flat tops of the six nests built on the arena wall, 73 yalm: 17 yalm over the ground, no way up); upper.ops[2] 17.2 (the two towers at the ends of the east and west bridges); upper.ops[3] 18.5 (top of the parapet behind the north terrace, 77 yalm); lower.ops[3] 15.5 (ground data inside the solid north bridge); lower.ops[4] 26.2 (ground data inside the solid west ramp and its round end); lower.ops[5] 26.2 (ground data inside the solid east ramp and its round end); lower.ops[6] 10.5 (ground data inside the solid steps south of the middle platform); lower.ops[7] 4.5 (ground data inside a solid buttress of the north-west ramp); lower.ops[8] 3.5 (ground data inside a solid buttress of the north-west ramp); lower.ops[9] 4.7 (ground data inside a solid buttress of the north-east ramp); lower.ops[10] 3.8 (ground data inside a solid buttress of the north-east ramp); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "arena-not-on-game-map",
-   "text": "The game map stops just north of the cross halls, at about v 226. The trap room, the round arena and the north corridor are in the data and walked, but the game map does not draw them: take their shape from the pictures. The trim removes no shape the game map draws.",
    "applies_to": {
     "box": [
      227,
@@ -31,6 +44,8 @@
      226
     ]
    },
+   "id": "arena-not-on-game-map",
+   "text": "The game map stops just north of the cross halls, at about v 226. The trap room, the round arena and the north corridor are in the data and walked, but the game map does not draw them: take their shape from the pictures. The trim removes no shape the game map draws.",
    "for": [
     "cartographer",
     "reviewer"
@@ -39,8 +54,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "two-layers",
-   "text": "upper: the entrance corridor, the halls and rooms at about 72 yalm, the trap room, and the arena with every bridge, ramp and the north terrace. lower: the corridor at 55.8 yalm under the trap room, the arena ground, and the passage under the north terrace to the north corridor. The arena, and the corridors north and south of it, show in both pictures: they are one place.",
    "applies_to": {
     "box": [
      227,
@@ -49,12 +62,12 @@
      221
     ]
    },
+   "id": "two-trims",
+   "text": "upper: the entrance corridor, the halls and rooms at about 72 yalm, the trap room, and the arena with every bridge, ramp and the north terrace. lower: the corridor at 55.8 yalm under the trap room, the arena ground, and the passage under the north terrace to the north corridor. The arena, and the corridors north and south of it, show in both pictures: they are one place. Until this run upper showed the ceiling of the north corridor (64 to 70 yalm); now it shows the floor there, 55.8 to 61.8, as lower does.",
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "trap-room",
-   "text": "The room at 72 yalm lies right over the south end of the lower corridor, at 55.8 yalm. On upper the corridor that seems to go on north from the room is the lower one, 16 yalm below: the room has no level way north.",
    "applies_to": {
     "box": [
      243.8,
@@ -63,16 +76,16 @@
      220
     ]
    },
+   "id": "trap-room",
+   "text": "The room at 72 yalm lies right over the south end of the lower corridor, at 55.8 yalm. On upper the corridor that seems to go on north from the room is the lower one, 16 yalm below: the room has no level way north. The dark rectangle in the room (about 246.5 to 249.5 by 214.5 to 217) is the trap floor, door _478, shut in the data: plain floor, not a hole (R-07). The round thing north of it is a statue.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "open-bridges",
-   "text": "The east and west bridges, and the two spurs south-east and south-west of the middle platform, stand open: one walks under them. upper shows them, lower leaves them out to show the ground. The north bridge, the steps south of the platform, the ramps along the wall and their buttresses are solid.",
    "applies_to": {
     "box": [
      228,
@@ -81,6 +94,8 @@
      194
     ]
    },
+   "id": "open-bridges",
+   "text": "The east and west bridges, and the two spurs south-east and south-west of the middle platform, stand open: one walks under them. upper shows them, lower leaves them out to show the ground. The north bridge, the steps south of the platform, the ramps along the wall and their buttresses are solid.",
    "for": [
     "cartographer",
     "reviewer"
@@ -89,8 +104,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "terrace-passage",
-   "text": "The north terrace, 72 yalm, is floor: the ramps along the arena wall climb to it. Under it a passage runs from the door at the end of the north bridge to the north corridor, on lower only. The white areas beside the passage on lower are the solid inside of the terrace, no floor.",
    "applies_to": {
     "box": [
      241.5,
@@ -99,6 +112,8 @@
      174.5
     ]
    },
+   "id": "terrace-passage",
+   "text": "The north terrace, 72 yalm, is floor: the ramps along the arena wall climb to it. Under it a passage runs from the door at the end of the north bridge to the north corridor, on lower only. The white areas beside the passage on lower are the solid inside of the terrace, no floor.",
    "for": [
     "cartographer",
     "reviewer"
@@ -107,8 +122,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "nests",
-   "text": "The six half-round tops along the south half of the arena wall are nests built on the wall, about 73 yalm, 17 over the ground: no floor. Draw no floor on them.",
    "applies_to": {
     "box": [
      228,
@@ -117,16 +130,16 @@
      204
     ]
    },
+   "id": "nests",
+   "text": "The six half-round tops along the south half of the arena wall are nests built on the wall, about 73 yalm, 17 over the ground: no floor. Draw no floor on them. The cover says players reach them, but frame.json has the reach test off, so that is no evidence; in 3D no ramp or stair leads up to them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "lower-ragged-edge",
-   "text": "On lower the arena edge is stepped and has white gaps, most of all in the north-west and north-east: the cut goes through the ramps and walls there. It is no real wall shape: take the round wall from upper.",
    "applies_to": {
     "box": [
      228,
@@ -135,6 +148,8 @@
      204
     ]
    },
+   "id": "lower-ragged-edge",
+   "text": "On lower the arena edge is stepped and has white gaps, most of all in the north-west and north-east: the cut goes through the ramps and walls there. It is no real wall shape: take the round wall from upper.",
    "for": [
     "cartographer"
    ],
@@ -142,8 +157,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "channels",
-   "text": "The two dark strips south of the middle platform are sunk channels with fire bowls on pillars in them. The data has water in them at 55.3 to 55.6 yalm (the water boxes in the brief); the game map does not reach this far, so what it shows there says nothing about it.",
    "applies_to": {
     "box": [
      243.5,
@@ -152,11 +165,66 @@
      204
     ]
    },
+   "id": "channels",
+   "text": "The two dark strips south of the middle platform are sunk channels with fire bowls on pillars in them. The data has water in them at 55.3 to 55.6 yalm (the water boxes in the brief); the game map does not reach this far, so what it shows there says nothing about it.",
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
    "at": "2026-12-22"
+  },
+  {
+   "id": "north-corridor-lines",
+   "applies_to": {
+    "box": [
+     245,
+     143,
+     251,
+     164
+    ]
+   },
+   "text": "The two side walls of the north corridor used to come from upper, traced at its ceiling (wall-t44d77, wall-t8023c). Those two traced lines are gone: lower's wall-ta9850 has both sides now. Its piece across the corridor at v 147 is the 6 yalm drop to map 2, a ledge and no wall; the floor runs on north of it.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ground-kinds",
+   "applies_to": {
+    "box": [
+     227,
+     163,
+     269,
+     204
+    ]
+   },
+   "text": "For F-01 and W-02, as seen in the pictures: the arena's ground at 56 yalm is earth with grass, in the open. Its bridges, ramps, middle platform and terrace, and all corridors and halls, share one bare tan floor texture, with walls of rubble masonry.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slopes",
+   "applies_to": {
+    "box": [
+     245,
+     143,
+     251,
+     292
+    ]
+   },
+   "text": "The entrance corridor falls from 71.8 yalm at v 272 to 62.8 at v 290, and the north corridor climbs from 56 at v 162 to 61.8 at v 148. In the 3D view of the entrance corridor I see a smooth slope and no steps; I did not look for steps in the north corridor from the side.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -171,6 +239,19 @@
    },
    "outputs": {
     "trim.json": "0963c87dece5cc42657ac2b0f2d48ed40a571bbc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   },
+   "outputs": {
+    "trim.json": "3487efe4f17fb5cda3bff952be793016ef3539c1"
    }
   }
  ]

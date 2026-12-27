@@ -1,0 +1,63 @@
+trim: out/trim.json
+Floor no picture shows: 28 places of 20 m.u.² or more, 5353.1 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+5 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1061,863 px (box [1031, 842, 1108, 887]): 110.3 m.u.², height 40.4 to 50.5, under it other floor at 10.4; nobody reaches it, but it crosses from ground to ground
+  at 1128,1058 px (box [1058, 1033, 1211, 1068]): 106.3 m.u.², height 33.8 to 50.2, under it other floor at 25; nobody reaches it, but it crosses from ground to ground
+  at 986,850 px (box [962, 802, 1004, 883]): 85.3 m.u.², height 36.9 to 45, under it other floor at 9.6; nobody reaches it, but it crosses from ground to ground
+  at 1066,1011 px (box [1051, 996, 1079, 1027]): 33.8 m.u.², height 41.1 to 44.2, under it other floor at 35.3; nobody reaches it, but it crosses from ground to ground
+  at 811,1221 px (box [797, 1207, 826, 1234]): 30.2 m.u.², height 17.5 to 20.7, under it other floor at 11.7; nobody reaches it, but it crosses from ground to ground
+23 that nobody reaches, 4987.2 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 672,1120 px (box [576, 1024, 768, 1216]): 1270.8 m.u.², height 21.2 to 39.2, under it nothing; open to the sky untrimmed
+  at 758,779 px (box [704, 704, 832, 832]): 764.7 m.u.², height 31.2 to 49.2, under it nothing; open to the sky untrimmed
+  at 640,928 px (box [576, 896, 704, 960]): 509.6 m.u.², height 21.2 to 39.2, under it nothing; open to the sky untrimmed
+  at 1248,928 px (box [1216, 896, 1280, 960]): 256 m.u.², height 54.4 to 65, under it nothing; open to the sky untrimmed
+  at 1312,736 px (box [1280, 704, 1344, 768]): 256 m.u.², height 54.4 to 64.2, under it nothing; open to the sky untrimmed
+  at 864,1376 px (box [832, 1344, 896, 1408]): 253.8 m.u.², height 21.2 to 37.7, under it nothing; open to the sky untrimmed
+  at 800,1056 px (box [768, 1024, 832, 1088]): 250.4 m.u.², height 21.2 to 37.7, under it nothing; open to the sky untrimmed
+  at 1376,1248 px (box [1344, 1217, 1408, 1280]): 250.4 m.u.², height 11.2 to 27.7, under it nothing; open to the sky untrimmed
+  at 1045,839 px (box [994, 808, 1115, 857]): 169.7 m.u.², height 38.2 to 52, under it nothing; open to the sky untrimmed
+  at 972,818 px (box [946, 768, 998, 883]): 140.1 m.u.², height 29.8 to 45, under it nothing; open to the sky untrimmed
+  smaller, place in px and m.u.²: 1116,584 107.6; 1169,1047 91.6; 1158,1072 88.3; 1099,734 79.1; 1113,1419 75.6; 1227,1383 75.3; 1115,1462 69.9; 1270,1382 69.4; 1055,1057 63; 1093,1047 55.9; 1089,874 41.2; 1139,712 28.6; 1274,1037 20.2
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+outpost | 11275.0 | 0.0 | 0.9938 | 0.0061 | 0.0000 | 0.0000 | 2831.6
+lower | 10554.9 | 0.0 | 0.9976 | 0.0024 | 0.0000 | 0.0000 | 2520.8
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 12057.8 m.u.² (bare 0.0 left out), visible in a layer 0.9975, in no trim's target 0.0000; by bake {'main': 0.9975}; unreached floor visible in a trim 0.3309
+
+outpost: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:57 ghe01_27chip 15.9 [181.9, 245.2, 186.9, 252.8] floor [-3.1, 1.9] surface [3.0, 10.2]
+  0:114 ghe01_40chip 13.5 [289.6, 192.4, 297.1, 207.2] floor [-0.0, 2.6] surface [4.4, 32.5]
+  0:46 ghe01_24chip 9.3 [259.6, 249.6, 265.9, 254.1] floor [1.3, 2.9] surface [4.4, 34.4]
+  0:806 _ghe01_09obj 7.9 [294.9, 182.5, 296.1, 194.0] floor [-0.0, 2.2] surface [27.5, 31.5]
+  0:805 _ghe01_10obj 6.9 [281.4, 206.2, 291.1, 217.4] floor [-0.0, 8.5] surface [29.3, 32.0]
+  0:458 _ghe01_11obj 6.2 [303.1, 263.4, 311.8, 264.6] floor [-1.1, 0.5] surface [17.0, 19.1]
+  0:459 _ghe01_07obj 4.0 [238.7, 231.8, 241.2, 235.1] floor [34.3, 34.8] surface [37.4, 37.6]
+  0:337 _ghe01_07obj 1.5 [204.4, 228.1, 205.8, 229.6] floor [10.2, 10.7] surface [13.2, 13.5]
+  0:808 _ghe01_07obj 0.7 [295.9, 200.8, 297.9, 202.3] floor [32.1, 32.4] surface [35.2, 35.3]
+  0:665 _uge_ie03c 0.6 [264.6, 250.6, 266.1, 251.8] floor [1.5, 2.6] surface [35.2, 35.2]
+  0:806 _ghe01_09obj 0.6 [294.6, 179.4, 296.4, 195.9] floor [1.5, 30.0] surface [32.2, 36.0]
+  0:832 ghe01_15obj 0.5 [303.8, 278.9, 305.1, 279.1] floor [-2.7, -2.0] surface [0.2, 0.6]
+  0:55 ghe01_37chip 0.3 [240.1, 242.8, 244.6, 244.3] floor [5.9, 6.8] surface [8.6, 10.4]
+  0:494 ghe01_15obj 0.3 [212.4, 249.1, 213.3, 249.3] floor [-2.9, -1.8] surface [0.4, 0.8]
+  0:637 _ghe01_07obj 0.3 [220.9, 300.1, 221.6, 301.1] floor [10.2, 10.3] surface [13.1, 13.4]
+
+lower: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:57 ghe01_27chip 15.9 [181.9, 245.2, 186.9, 252.8] floor [-3.1, 1.9] surface [3.0, 10.2]
+  0:458 _ghe01_11obj 6.2 [303.1, 263.4, 311.8, 264.6] floor [-1.1, 0.5] surface [17.0, 19.1]
+  0:337 _ghe01_07obj 1.5 [204.4, 228.1, 205.8, 229.6] floor [10.2, 10.7] surface [13.2, 13.5]
+  0:832 ghe01_15obj 0.5 [303.8, 278.9, 305.1, 279.1] floor [-2.7, -2.0] surface [0.2, 0.6]
+  0:494 ghe01_15obj 0.3 [212.4, 249.1, 213.3, 249.3] floor [-2.9, -1.8] surface [0.4, 0.8]
+  0:637 _ghe01_07obj 0.3 [220.9, 300.1, 221.6, 301.1] floor [10.2, 10.3] surface [13.1, 13.4]
+  0:80 ghe01_48chip_i 0.1 [249.1, 199.0, 249.6, 199.8] floor [17.1, 18.4] surface [19.8, 20.9]
+  0:127 ghe01_55chip_o 0.1 [279.9, 146.3, 286.1, 158.5] floor [-0.0, 0.1] surface [2.2, 2.5]
+  0:138 ghe01_47chip_o 0.1 [303.2, 264.4, 303.4, 264.9] floor [-0.0, -0.0] surface [6.4, 10.3]
+  0:458 _ghe01_11obj 0.1 [301.1, 264.8, 318.1, 264.9] floor [19.9, 20.3] surface [22.9, 23.8]
+  0:48 ghe01_03chip_i 0.0 [242.8, 220.1, 243.1, 220.2] floor [9.7, 9.8] surface [11.8, 11.9]
+  0:81 ghe01_47chip_i 0.0 [301.2, 265.2, 301.4, 265.2] floor [21.6, 21.6] surface [23.7, 23.7]
+  0:81 ghe01_47chip_i 0.0 [301.9, 263.1, 301.9, 263.1] floor [22.5, 22.5] surface [25.0, 25.0]
+  0:90 ghe01_25chip_i 0.0 [257.9, 227.3, 258.4, 229.8] floor [8.4, 8.5] surface [10.6, 10.9]
+  0:110 ghe01_01chip_i 0.0 [245.9, 233.1, 245.9, 233.1] floor [7.6, 7.6] surface [9.8, 9.8]
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

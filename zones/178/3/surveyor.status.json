@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.993; all floor 0.993); marked not floor, in none of these shares: 500.8 m.u.² of reached floor: halls.ops[1] 500.8 (ledges and mouldings of the walls and gate frames, 5 yalms and more over the only floor; nobody can reach them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ceiling-cut",
+   "text": "One cut at -97.6 yalm takes away the ceilings, the upper walls and the tops of the gates, shrines and warp parapets. The halls lie at -100.6 and the warp platforms at -98.1, so no floor is lost. Ledges on the walls from -95.6 up are marked as not floor (500.8 m.u.2): they are mouldings about 5 yalms over the floor. The pieces P78 to P93 in the brief are such mouldings: do not draw them as upper floor.",
+   "applies_to": {
+    "box": [
+     168,
+     142,
+     344,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platforms",
+   "text": "P2 to P5 in the brief are no bridges. Each is the top of a round warp platform (mesh zil_warp), 2.5 yalms over the hall floor, with a short stair towards the middle of its hall and a parapet. The game map draws each as a small circle with a stair. Boxes (map units): [190.6, 147.9, 204.1, 161.4], [307.9, 147.9, 321.4, 161.4], [190.6, 350.6, 204.1, 364.1], [307.9, 350.6, 321.4, 364.1]. The wall preview has no line round them. The hall floor under the platforms shows in no picture; it is solid base and nobody walks there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-channels",
+   "text": "Four dark side channels leave the halls at about (206, 238), (306, 210), (206, 273) and (306, 302). Their bed lies at -103.8, 3.2 yalms below the hall, and the data marks it as water that players do not reach on foot. The game map draws them, in a grey tone unlike the halls: I read that as water, though the brief says it shows none. In the picture the bed is nearly black: that is its texture, not a hole. The far ends are cut off straight and open in the data; where they lead I could not tell from this map.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-rim",
+   "text": "The preview has no line along the rim where a hall floor drops into its side channel. It is a real drop of 3.2 yalms, a curved rim about 7 map units long, for example from (198, 233) over (200, 230) to (203, 230). The same holds at the other three channels. The side walls of the channels are traced unevenly too: at (306, 302) most of them are missing. The four channels have the same shape, mirrored: take the sides from the one at (206, 238).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Eight gates stand across the middle of the corridors, at (176, 192), (224, 208), (288, 240), (336, 192), (176, 320), (224, 304), (288, 272) and (336, 320). The dark strokes there are what the cut leaves of the closed gates: openings, no walls. People walk through them, so halls and corridors are street and no rooms, also in the north half that the brief lists as floor behind a door.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lock-shrines",
+   "text": "The eight doors of 1 x 1 yalm in the brief (_4yw to _4yz, _my0 to _my3) are standing stones with a sign (meshes lock00 to lock02), one in each of the four halls that have a side channel and two in each of the two centre halls. They are no openings in a wall. The trim removes their upper part; a small mark is left. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-halves",
+   "text": "The north and the south half do not join on this map: the game map shows them apart as well.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   },
+   "outputs": {
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16"
+   }
+  }
+ ]
+}

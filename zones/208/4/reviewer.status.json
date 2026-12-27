@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a2249930b6d54e2605a7b306fcd8f783c2503d1c",
+      "drawing.svg": "578e7a9f5a23122b128b3ae1f47378500d415437",
+      "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8",
+      "map.svg": "68fa4daa80e9e610c86f7168ecf1277d0efe4487"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-4/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The rock sill across the north tunnel has no ledge"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The west hall's two walls end cut off square"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-4/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint band of darker tone lies across the tunnels at the exit lines"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "dba17e6fa85220f50c311ebeab3e74394b368d24",
+      "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341",
+      "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8",
+      "map.svg": "c62a3981f96322719021db5a7606caa4f5e65543"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The west hall's two walls end cut off square"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-4/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint band of darker tone lies across the tunnels at the exit lines"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+      "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+      "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+     },
+     "cartographer": {
+      "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+      "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+      "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+      "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+      "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+     },
+     "decorator": {
+      "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341",
+      "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+      "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+      "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+      "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+      "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "05e8c6423bb96f561103d3e020f08768e0b4485f",
+      "drawing.svg": "95c019c197c1b2357f3c0815ba9ca13cbde267e7",
+      "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8",
+      "map.svg": "40bebef7bb40fb9fa689f84a109195d4687f44a6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-4/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint band of darker tone lies across the tunnels at the exit lines"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+      "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+      "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+     },
+     "cartographer": {
+      "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+      "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+      "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+      "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+      "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+     },
+     "decorator": {
+      "drawing.svg": "95c019c197c1b2357f3c0815ba9ca13cbde267e7",
+      "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+      "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+      "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+      "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+      "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

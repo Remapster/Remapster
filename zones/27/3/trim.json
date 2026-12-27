@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the one storey of halls and corridors, with their ceilings off",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "h": 26.7, "why": "ceilings, beams, hanging lamps, tops of the store racks and door heads; the floor lies at 23 to 24, its highest steps and slabs at 26.3"},
+           {"op": "notfloor", "box": [100, 180, 410, 330], "h": [26.8, 40], "why": "tops of the store racks, door heads, wall ledges and beams, 3 yalms and more over the floor; only small ladders lean on the racks"}]}]}

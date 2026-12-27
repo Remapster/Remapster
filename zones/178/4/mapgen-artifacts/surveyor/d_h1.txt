@@ -1,0 +1,39 @@
+trim: scratch/u_h1.json
+Floor no picture shows: 16 places of 20 m.u.² or more, 1662 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+16 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 832,768 px (box [795, 718, 869, 817]): 336.3 m.u.², height -0.1 to 0.9, under it other floor at -8.8; the data says players reach it
+  at 832,1152 px (box [795, 1102, 869, 1201]): 336.3 m.u.², height -0.1 to 0.9, under it other floor at -8.8; the data says players reach it
+  at 1216,1024 px (box [1179, 974, 1253, 1073]): 336.2 m.u.², height -0.1 to 0.9, under it other floor at -8.8; the data says players reach it
+  at 1216,1408 px (box [1179, 1358, 1253, 1457]): 336.2 m.u.², height -0.1 to 0.9, under it other floor at -8.8; the data says players reach it
+  at 829,1024 px (box [818, 1013, 840, 1035]): 27.2 m.u.², height 1.5 to 1.7, under it nothing; the data says players reach it
+  at 957,1280 px (box [946, 1269, 968, 1291]): 27.2 m.u.², height 1.5 to 1.7, under it nothing; the data says players reach it
+  at 1091,896 px (box [1080, 885, 1102, 907]): 26.9 m.u.², height 1.5 to 1.7, under it nothing; the data says players reach it
+  at 1219,1152 px (box [1208, 1141, 1230, 1163]): 26.9 m.u.², height 1.5 to 1.7, under it nothing; the data says players reach it
+  at 832,739 px (box [812, 734, 852, 744]): 26.6 m.u.², height -10 to -8.6, under it nothing; the data says players reach it
+  at 832,1123 px (box [812, 1118, 852, 1128]): 26.6 m.u.², height -10 to -8.6, under it nothing; the data says players reach it
+  and 6 smaller, 155.6 m.u.² in all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 10466.8 | 65.9 | 0.9896 | 0.0000 | 0.0104 | 0.0000 | 0.0
+basins | 1966.9 | 0.0 | 0.8939 | 0.1061 | 0.0000 | 0.0000 | 0.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 13271.7 m.u.² (bare 65.9 left out), visible in a layer 0.9080, in no trim's target 0.0681; by bake {'main': 0.908}; unreached floor visible in a trim 0.0000
+
+basins: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1378 be_room_waku02 13.4 [304.1, 343.5, 309.1, 346.1] floor [-10.0, -8.6] surface [-7.0, -4.8]
+  0:1393 be_room_waku02 13.4 [208.1, 279.5, 213.1, 282.1] floor [-10.0, -8.6] surface [-7.0, -4.8]
+  0:1408 be_room_waku02 13.4 [304.1, 247.5, 309.1, 250.1] floor [-10.0, -8.6] surface [-7.0, -4.8]
+  0:1423 be_room_waku02 13.4 [208.1, 183.5, 213.1, 186.1] floor [-10.0, -8.6] surface [-7.0, -4.8]
+  0:1377 be_room_waku02 13.2 [298.9, 343.5, 303.9, 346.1] floor [-10.0, -8.6] surface [-7.0, -5.1]
+  0:1392 be_room_waku02 13.2 [202.9, 279.5, 207.9, 282.1] floor [-10.0, -8.6] surface [-7.0, -5.1]
+  0:1407 be_room_waku02 13.2 [298.9, 247.5, 303.9, 250.1] floor [-10.0, -8.6] surface [-7.0, -5.1]
+  0:1422 be_room_waku02 13.2 [202.9, 183.5, 207.9, 186.1] floor [-10.0, -8.6] surface [-7.0, -5.1]
+  0:1379 be_room_waku02 13.0 [304.1, 357.9, 309.1, 360.5] floor [-10.0, -8.6] surface [-7.2, -4.8]
+  0:1394 be_room_waku02 13.0 [208.1, 293.9, 213.1, 296.5] floor [-10.0, -8.6] surface [-7.2, -4.8]
+  0:1409 be_room_waku02 13.0 [304.1, 261.9, 309.1, 264.5] floor [-10.0, -8.6] surface [-7.2, -4.8]
+  0:1424 be_room_waku02 13.0 [208.1, 197.9, 213.1, 200.5] floor [-10.0, -8.6] surface [-7.2, -4.8]
+  0:1380 be_room_waku02 12.6 [298.9, 357.9, 303.9, 360.5] floor [-10.0, -8.6] surface [-7.2, -5.1]
+  0:1395 be_room_waku02 12.6 [202.9, 293.9, 207.9, 296.5] floor [-10.0, -8.6] surface [-7.2, -5.1]
+  0:1410 be_room_waku02 12.6 [298.9, 261.9, 303.9, 264.5] floor [-10.0, -8.6] surface [-7.2, -5.1]
+passed (each layer and all floor at least 0.98): False

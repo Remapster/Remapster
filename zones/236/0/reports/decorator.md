@@ -1,21 +1,18 @@
 # Port Bastok, 236/0, round r0
 
-**Feedback gold-buildings: done**
-- Each building the game map fills with gold is one gold shape with its outline, traced from the game map: Air Travel Agency with its four porches and their inner lines, Warehouse 1 and 2, Steaming Sheep Restaurant, Galvin's Travel Gear, the three houses on the eastern terraces.
-- The two ore heaps, the two stores by Harbor Way (now one shape with an inner line) and the seven stalls are traced again in the same way.
-- The stairs inside the agency and the warehouses are removed, and the old open porches with them.
+**Feedback labels-west-side: done**
+- Air Travel Agency, Galvin's Travel Gear and Steaming Sheep / Restaurant have the anchors, offsets, alignment and leaders the remark gives, to the px. Their ids are the same.
+- Each dot stands well inside its gold shape on the preview, clear of its edges. Galvin's leader no longer crosses the river.
+- No other label moved.
 
-**Finding F014: fixed.** The north pool's water ends on its line.
+**Feedback gold-buildings: kept.** It was done in the last run; `decor.svg` is unchanged.
 
-**Also changed**
-- Stairs have a line every 4 to 6 px (F-08); they had 8 to 10.
-- Drawbridge's label stands 3 px clear of the lines on the deck.
-- The land line east of the ore heaps ends on the large heap.
+**Kept from earlier runs**: F002, F004, F006, F007, F008, F010 and F011 are as they were. F009 asked for open porches at the agency; gold-buildings goes before it, so they stay closed.
 
-**Kept from earlier runs**: F002, F004, F006, F007, F008, F010 and F011 are as they were. F009 asked for open porches at the agency; gold-buildings goes before it, so the porches are closed now.
+**Checks**: all 14 labels are clear. The leaders check still names all five building leaders for the lines they cross; three are meant by the remark, the warehouses' two follow the game map.
 
 **Unsure**
+- `water-names.json` suggests Dalha River 42 px farther south. It stays, as the remark says every other label does.
 - The loading platform in the back yard is pale yellow on the game map, between floor and gold. People walk on it, so it stays floor.
-- The leaders of the two warehouses, the agency and the restaurant cross the land edge besides the street edge, as on the game map.
 - Harbor Way, North Gate and Drawbridge have the small door type, to fit between the lines. They are faint.
 - The river's south bank west of x 192 is carried on by eye.

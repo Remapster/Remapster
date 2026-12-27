@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.981; all floor 0.981); marked not floor, in none of these shares: 6065.1 m.u.² of reached floor: cave.ops[1] 5747.4 (the lava surface itself: flat sheets at the bottom of the two gorges and in the pools, in squares that run on past the rock walls. The level ground the data has over the pools lies 1.4 to 3 yalm higher and still counts); cave.ops[3] 173.3 (north gorge: shelves high on the gorge walls, 10 yalm and more over the ledges people walk on, with sheer rock below: nobody reaches them); cave.ops[4] 89.9 (south gorge, north wall: shelves high on the gorge walls, 10 yalm and more over the ledges people walk on, with sheer rock below: nobody reaches them); cave.ops[5] 36.3 (south gorge, south wall west of the ramp: shelves high on the gorge walls, 10 yalm and more over the ledges people walk on, with sheer rock below: nobody reaches them); cave.ops[6] 6.5 (south gorge: shelves in the wall above the top of the ramp, which ends at 28 yalm); cave.ops[7] 11.7 (south gorge: low shelves in the wall 12 yalm and more under the top of the ramp, not joined to any way); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-squares",
+   "text": "The flat orange in the pictures is lava. Its data comes in squares that run on under the rock, so all orange outside the cave walls is no floor and no part of the map: only the lava inside the gorge walls and the pools is seen in the game. It is not water, and mg finds no water on this map. The style guide keeps lava ochre.",
+   "applies_to": {
+    "box": [
+     176,
+     192,
+     304,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-square-lines",
+   "text": "The edges of the lava squares give false straight wall lines, several right across open floor. Cut them (px): y 960 from x 992 to 1056 and x 1104 to 1136; x 960 from y 976 to 1008 and y 1056 to 1120; x 1152 from y 992 to 1056; y 1152 from x 960 to 1024; the corner near 1024,1120; x 832 from y 976 to 1008; y 1024 from x 784 to 816; y 1344 from x 976 to 1008. The way is open at each. They were left because removing the lava leaves floor over the pools with nothing drawn on it.",
+   "applies_to": {
+    "box": [
+     192,
+     240,
+     288,
+     352
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorges",
+   "text": "Two deep gorges with lava 27 yalm under the ways. The game map draws each as one plain long shape and leaves out the bridges and the drop. Floor is only the narrow ledges along the walls near the tunnels, two rock bridges in the north gorge (x 864 and 1056 px), one in the south gorge (x 864 px), and a ramp in the south gorge that climbs from about 6 yalm at 880,1176 px to about 28 yalm at 1004,1204 px. The rock rim to the west and east ends is steep wall, no floor. The wall lines miss most of that rim: take it from the texture picture, or the gorge does not close.",
+   "applies_to": {
+    "box": [
+     176,
+     192,
+     304,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorge-shelves",
+   "text": "The brief lists many small upper pieces in the gorges (P37 to P41, P64, P69 to P106 and others at 24 to 38 yalm, some 'crosses the floor'). They are shelves of rock high in the walls, not bridges, and nobody reaches them. The trim cuts them away: do not draw them.",
+   "applies_to": {
+    "box": [
+     176,
+     192,
+     304,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "The holes in the big hall and in the two small round rooms are lava pools, some with rocks standing in them. The data has level ground over them, at floor height over the small ones and about 1.5 yalm lower over the three big ones, so people may be able to walk on them. The game map draws none of them. Small orange slivers near 972,1101 and 1100,1037 px are gaps in the floor's mesh, no pools.",
+   "applies_to": {
+    "box": [
+     192,
+     240,
+     288,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages",
+   "text": "At the four passages (px 864,1280; 960,1376; 1088,1248; 1408,992) the floor stops where the data was cut. Leave the wall open there, also where the wall lines close it. The game map rounds these ends off.",
+   "applies_to": {
+    "box": [
+     208,
+     240,
+     366,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape the game map draws: only rock ceilings, the upper gorge walls, and four lava squares outside the gorge ends.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714"
+   }
+  }
+ ]
+}

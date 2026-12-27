@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d5cd3b49492c399c135f1aa4fd891d3c18a64a06",
+    "edges.geojson": "024cc22d48a2500978643558e4e59eceeff77f63",
+    "features.geojson": "e87ca0e46115caaf0558c264fc2b5d7ee1817788",
+    "frame.json": "fbaaa700be749a0857000a8385b87cea6c69e43a",
+    "trim.json": "99d5f1aa6a9e9ccaef48fa456e12d05ae0d54734",
+    "walkable.geojson": "97eeeed9dc5d1edcfd04e6a837c5117eeaa54789"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trees-from-the-game-map",
+   "text": "The six trees stand where the game map draws them, up to 10 px aside to keep clear of the roads and of each other. The texture map has its trees in other places, and more of them; the game map does not draw those, so they are left out (L-07).",
+   "applies_to": {
+    "box": [
+     790,
+     610,
+     1365,
+     900
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-over-boulder-outlines",
+   "text": "Rock stencils lie over the five small boulder outlines and cover them on purpose. A rock is larger than the three smallest boulders, as a stencil keeps its own size.",
+   "applies_to": {
+    "box": [
+     636,
+     655,
+     965,
+     1600
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "roads-end-in-the-open",
+   "text": "The roads end in the open grass at (879, 494), (785, 1306), (1082, 975), (1194, 975) and (1359, 618), and the south road has a gap between x 1082 and 1194. Both the texture map and the game map have it so.",
+   "applies_to": {
+    "box": [
+     650,
+     490,
+     1400,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d5cd3b49492c399c135f1aa4fd891d3c18a64a06",
+    "edges.geojson": "024cc22d48a2500978643558e4e59eceeff77f63",
+    "features.geojson": "e87ca0e46115caaf0558c264fc2b5d7ee1817788",
+    "frame.json": "fbaaa700be749a0857000a8385b87cea6c69e43a",
+    "trim.json": "99d5f1aa6a9e9ccaef48fa456e12d05ae0d54734",
+    "walkable.geojson": "97eeeed9dc5d1edcfd04e6a837c5117eeaa54789"
+   },
+   "outputs": {
+    "decor.svg": "1593365a469cacce7ba3803f84d040ecb356d7ee",
+    "labels.json": "8cdcb801c79632ebe61cbbcf96f3621582243a64"
+   }
+  }
+ ]
+}

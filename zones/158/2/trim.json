@@ -1,0 +1,14 @@
+{"format": "remapster-trim/2", "trims": [
+ {"name": "hall", "why": "the eleventh floor: the hall, its three corridors and the four round chambers with their stairs; where the north-east stairs turn over their own chamber, the chamber's floor",
+  "target": [{"source": "main", "level": 0},
+             {"source": "main", "level": 1, "box": [289, 289, 319, 319]},
+             {"source": "main", "level": 1, "box": [193, 289, 208, 304]},
+             {"source": "main", "level": 1, "box": [299, 193, 319, 199.5]},
+             {"source": "main", "level": 1, "box": [315, 199.5, 319, 213]}],
+  "ops": [{"op": "cut", "above": 2, "why": "ceilings (173.7 to 175), the floor above the hall (175.4), pillars and the leaning tops of the corridor walls"},
+          {"op": "notfloor", "box": [211, 215.5, 295.2, 232.2], "h": [164.5, 168.5], "why": "shoulders of the rock wall over the mouths of the two north corridors, 5 to 8 yalm over the floor (160), no way up"},
+          {"op": "notfloor", "box": [215.5, 275, 232.2, 300.6], "h": [164.5, 168.5], "why": "the same wall shoulders at the south-west corridor, no way up"}]},
+ {"name": "upper", "why": "the floor that lies over other floor: the last turn of the north-east stairs, up to 172.8, and the four rims at 175.4 round the holes in the hall's ceiling",
+  "target": [{"source": "main", "level": 1, "box": [297, 199.5, 312, 223]},
+             {"source": "main", "level": 1, "box": [242, 242, 270, 270]}],
+  "ops": [{"op": "cut", "above": 2, "why": "ceilings over the north-east stairs and the shell over the hall (to 191)"}]}]}

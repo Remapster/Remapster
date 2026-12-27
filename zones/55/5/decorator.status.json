@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0ced8cae89adea74d7bc79b371f9f6f769d8ff1d",
+    "edges.geojson": "560d7c07ed7692ce5b5ee6d7b294e99014f5af6e",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "d2a4b35c3fb7e34c2d61965862674b413ecf38c2",
+    "trim.json": "d1cfbac349f75ed8bcb35311ec78bb7e479aed34",
+    "walkable.geojson": "88d9009e208ba48e3cfccb4d4afd9fe61acd9718"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "70a9c0d1cce2cfd0f5da0204ca078e19a330dcbb",
+    "edges.geojson": "aa1fbb04baa4260de15430f0d48491e3f48d43fe",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "6b7eaf4aeb2619f8b9882519d15c81ec0910aa4c",
+    "trim.json": "e2c71d2e7efc62675066ddc4126422335f28ef92",
+    "walkable.geojson": "2055b9b2fa7c4c5d1afc0218b18a74fb867f138e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name but the title, the brief has no exits and no names. So labels.json is empty; this is meant.",
+   "applies_to": {
+    "box": [
+     780,
+     740,
+     1340,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inlet-water",
+   "text": "The closed shape at (1090,1170) is an inlet and has the sea's colour, as on the game map. The pillar south of it and the other closed shapes on land are rock and have none.",
+   "applies_to": {
+    "box": [
+     1068,
+     1149,
+     1111,
+     1206
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-upper-cave",
+   "text": "One arrow stands for the whole ledge of the upper cave. It crosses at (866,1098), a drop of about 5 yalms, because only to the north is there enough land for its head. The data shows an open edge; nobody tried the drop in the game. The short ledges at the two boulders, inside the cave and on the ship have no arrow: a slope or stairs lead round each.",
+   "applies_to": {
+    "box": [
+     845,
+     1035,
+     885,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ship-details",
+   "text": "The three flights and the bowsprit west of the ship are from the texture and the 3D view. The game map draws only the hull. Mast stumps, gratings and driftwood are left out.",
+   "applies_to": {
+    "box": [
+     1140,
+     1012,
+     1262,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0ced8cae89adea74d7bc79b371f9f6f769d8ff1d",
+    "edges.geojson": "560d7c07ed7692ce5b5ee6d7b294e99014f5af6e",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "d2a4b35c3fb7e34c2d61965862674b413ecf38c2",
+    "trim.json": "d1cfbac349f75ed8bcb35311ec78bb7e479aed34",
+    "walkable.geojson": "88d9009e208ba48e3cfccb4d4afd9fe61acd9718"
+   },
+   "outputs": {
+    "decor.svg": "faf7952177d54b0ff019be6de8e788a6505d2aaf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "70a9c0d1cce2cfd0f5da0204ca078e19a330dcbb",
+    "edges.geojson": "aa1fbb04baa4260de15430f0d48491e3f48d43fe",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "6b7eaf4aeb2619f8b9882519d15c81ec0910aa4c",
+    "trim.json": "e2c71d2e7efc62675066ddc4126422335f28ef92",
+    "walkable.geojson": "2055b9b2fa7c4c5d1afc0218b18a74fb867f138e"
+   },
+   "outputs": {
+    "decor.svg": "7324c6ad7f72daee97c927cf17218ccdd9e8d74b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

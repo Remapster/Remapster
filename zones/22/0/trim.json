@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "floor",
+   "why": "the one level of the map: its open grounds and the ways between them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the two storeys of empty tiles 20 and 40 yalms up, the canopies on the pillars, the tree tops and the beams of the arcades: all hang over the floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "h": [
+      -90,
+      -6
+     ],
+     "why": "the storeys of empty tiles 20 and 40 yalms below, what stands on them, and the scraps of ground 8 to 10 yalms down beside the map: nobody gets there, and from above they look like floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "_ut_too*"
+     ],
+     "why": "the Spire of Vahzl, which the game map draws; no floor people walk on lies under it"
+    }
+   ]
+  }
+ ]
+}

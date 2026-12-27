@@ -1,0 +1,69 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ruins",
+   "why": "the one walkable floor: the hall, its stage and the side ways to the teleporters",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, arches and upper walls over the hall and its ways"
+    },
+    {
+     "op": "cut",
+     "h": 7.5,
+     "why": "the ceiling wedges at the arcade and the wall tops and cornices the first cut leaves; the highest floor, the head of the south stairs, is at 5.85"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      212,
+      316,
+      292
+     ],
+     "h": [
+      7.8,
+      17
+     ],
+     "why": "cornices along the walls, arches and door heads 8 to 16 yalms up; no stairs lead there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      242,
+      233.5,
+      249,
+      241
+     ],
+     "h": [
+      3.0,
+      4.2
+     ],
+     "why": "tops of the four posts round the west teleporter"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263,
+      233.5,
+      270,
+      241
+     ],
+     "h": [
+      3.0,
+      4.2
+     ],
+     "why": "tops of the four posts round the east teleporter"
+    }
+   ]
+  }
+ ]
+}

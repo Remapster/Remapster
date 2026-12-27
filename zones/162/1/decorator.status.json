@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0ea30eb98b58479ec9afe9399250333ba5f532fb",
+    "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+    "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+    "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+    "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+    "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c9f7f31153dc0f2974c5b6200e2879e1a65c3eb8",
+    "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+    "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+    "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+    "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+    "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-label-moved",
+   "text": "The exit label and its arrow stand at the open east end of the corridor, not at the zone line (1192, 1056) halfway along it. The floor, the game map and the way past the exit all go on to the east end.",
+   "applies_to": {
+    "box": [
+     1180,
+     980,
+     1770,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-name-for-stairs-up",
+   "text": "The upper ends of the two stair loops lead to map 162/2 and have no label: by E-04 nothing on a map says which map a passage leads to.",
+   "applies_to": {
+    "box": [
+     1001,
+     786,
+     1015,
+     837
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-name-for-stairs-up-south",
+   "text": "The same as no-name-for-stairs-up, for the south loop.",
+   "applies_to": {
+    "box": [
+     1001,
+     1275,
+     1015,
+     1325
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-leg-treads",
+   "text": "The stairs of the east leg go on up to y 826, but the stair lines stop at y 816, where the fade of the leg starts in the preview. Lines past that stood dark in the fade.",
+   "applies_to": {
+    "box": [
+     1001,
+     801,
+     1015,
+     831
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-leg-treads-south",
+   "text": "The same as east-leg-treads, for the south loop: the lines stop at y 1296, the stairs go on to y 1286. In the preview at zoom 8 a very faint pale line shows at about y 1281, the end of floor-41.",
+   "applies_to": {
+    "box": [
+     1001,
+     1281,
+     1015,
+     1311
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0ea30eb98b58479ec9afe9399250333ba5f532fb",
+    "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+    "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+    "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+    "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+    "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+   },
+   "outputs": {
+    "decor.svg": "1b629729c21214c5723e277f21dccf7e8132b585",
+    "labels.json": "a63d46fa10f1e5111c6a0c86bda789a75d228e72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c9f7f31153dc0f2974c5b6200e2879e1a65c3eb8",
+    "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+    "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+    "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+    "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+    "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+   },
+   "outputs": {
+    "decor.svg": "bf7ae0307baa27a685969753ae6176974c0cd2c6",
+    "labels.json": "a63d46fa10f1e5111c6a0c86bda789a75d228e72"
+   }
+  }
+ ]
+}

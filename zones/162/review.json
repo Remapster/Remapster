@@ -1,0 +1,135 @@
+{
+ "format": "remapster-findings/2",
+ "map": "162",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:48Z",
+   "reviewed": {
+    "162/1": "656daab0d78942237c6fdbe941648c06d254b619",
+    "162/2": "9f2b6a784d1cea28e46f54eca80cb0ce182cb47e",
+    "162/3": "b834d771528ee2d20f28af3cb2c1bad6cf8572c5",
+    "162/4": "edc94166da72242e6356c180a1be8c7402c891c3"
+   },
+   "summary": "The four maps fit together: every passage lines up and is open on both sides, and the walls, stairs and tones look like one hand. Map 3 lacks two things that map 4 draws: the round daises in the halls, and the sealed corridor ends.",
+   "taken": 1,
+   "sent": {
+    "162/3": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:11Z",
+   "reviewed": {
+    "162/1": "656daab0d78942237c6fdbe941648c06d254b619",
+    "162/2": "9f2b6a784d1cea28e46f54eca80cb0ce182cb47e",
+    "162/3": "6b6244885926b20f4c2f85d12d89c786d69a9b4c",
+    "162/4": "edc94166da72242e6356c180a1be8c7402c891c3"
+   },
+   "summary": "The four maps fit together. Map 3 now draws the five daises and the nine sealed corridor ends as map 4 does, and its passages to maps 2 and 4 are still open and in line. Nothing new.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "162/3",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    940,
+    1006,
+    1044,
+    1106
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The five daises of the main hall are not drawn, map 4 draws the same ones",
+   "text": "The main hall has five raised round daises with three claws, at about (949, 1016), (1035, 1016), (950, 1096), (1035, 1096) and, in the sunken cross, (992, 1056). The height map shows them as stars, and mg view shows the same thing as at the three places where map 4 has a circle (dais-north, dais-south and dais-hidden on 162/4). On map 3 the hall is empty, so one kind of thing is drawn on one map and left out on the next (Z-01). They also matter here: the cross lies 4 yalms below the four corners, with a ledge all along it and no stairs. Right: a circle at each of the five spots, drawn as on map 4 (rm-s-decoration, r 7, layer decorations), with no label. Centre each on the height map. Also in: G-8, G-9, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Five circles stand on the five daises of the height map, with the class and radius of the three on map 4, clear of every ledge and wall."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "162/3",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    1024,
+    832,
+    1152,
+    938
+   ],
+   "ids": [
+    "wall-t53c27",
+    "wall-t325bb",
+    "wall-t5ef85",
+    "wall-t0846b",
+    "wall-td83e7",
+    "wall-te20b1",
+    "wall-t8ac9a",
+    "wall-td6554",
+    "wall-t7a14c",
+    "wall-tc7d49",
+    "wall-t9aa8d",
+    "wall-te3315",
+    "wall-t1ea78",
+    "wall-tf5fa9",
+    "wall-t7f1bb",
+    "wall-tf4894",
+    "wall-t6017d",
+    "wall-t8b1d3"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The nine sealed corridor ends are not drawn, map 4 draws its six",
+   "text": "Each of the three outer halls has three short corridor ends in the data, 12 px wide and 22 px long, behind its closed wall. North-east hall: west at y 858 to 870, north at x 1114 to 1126, east at y 922 to 934. South-east hall: north at x 1178 to 1190, east at y 1178 to 1190, south at x 1114 to 1126. South-west hall: west at y 1178 to 1190, south at x 858 to 870, east at y 1242 to 1254. Map 4 has the same kind of ends and draws them as floor with paler walls (its group sealed-corridors), as F-03 has it for parts nobody can reach; map 3 leaves them all out (Z-01). Right: the floor of each end, and its two side walls from walls.svg (the ids here) with data-unreached=\"1\". The hall's own wall stays closed. Also in: I-7, I-9, G-9, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All nine ends show their floor and two paler side walls, as the six on map 4 do, and the halls' own walls run closed in front of them."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "162/1",
+  "162/2",
+  "162/3",
+  "162/4"
+ ]
+}

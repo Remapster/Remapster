@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beyond-exits",
+   "text": "The tunnels and chambers in the data past the three exits to Qulun Dome are left out on purpose; only a fading piece of each way is drawn. The burnt hole of the game map is not drawn: no shape in the data matches it.",
+   "applies_to": {
+    "box": [
+     1036,
+     860,
+     1704,
+     1024
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exits-solid",
+   "text": "The ways past the three exits and the four passages are set to data-covered=no: the whole map lies under ground, and the game map draws them all with solid, fading sides. compose would dash some of them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "short-passages",
+   "text": "The passages at (1035, 881) and (1457, 1013) run on for only about 26 px, less than the usual 32: more would run into the exit way beside them. The game map draws them about as short.",
+   "applies_to": {
+    "box": [
+     1028,
+     880,
+     1050,
+     914
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing",
+   "text": "The crossing with doors _43g to _43j is about 3 yalm wide in the data and is drawn that narrow. People walk through it, so it is floor with walls and no room.",
+   "applies_to": {
+    "box": [
+     1672,
+     840,
+     1720,
+     888
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "statues-vents",
+   "text": "Statues (afflictors and mutes) stand in seven chambers, and two steam vents at (1756, 856) and (1768, 872). They stand on plain floor and have no outline in the drawing.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-labels",
+   "text": "At their starting places the Qulun Dome labels of the exits at (1703, 993) and (1504, 1021) lie over tunnels and chambers, and over each other's ways. They need other places.",
+   "applies_to": {
+    "box": [
+     1300,
+     780,
+     1704,
+     1024
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-stairs",
+   "text": "The brief calls the four passages to 147/1 stairs. The pictures show sloping dirt tunnels there and no steps.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   },
+   "outputs": {
+    "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664"
+   }
+  }
+ ]
+}

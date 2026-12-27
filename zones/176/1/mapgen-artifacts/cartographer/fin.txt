@@ -1,0 +1,138 @@
+finish: NOT OK, 2 of 4 checks to look at
+  lint: NOT OK, 1 loose end, 1 stub
+  reach: OK: nothing but 1 place a handoff says is meant
+  doors: OK: all 7 doors open
+  drops: NOT OK, 116 beside walked floor with no drawn line, the tallest 12.2 yalm (35 more with a line just off, 16 elsewhere)
+
+== lint ==
+loose end: ledge-42: a free end at 387,652, no other wall within 26 px and no exit, door or walkway join near it  at 387,652
+stub: ledge-41: a wall 6.0 px long (under 6.4)  at 375,652
+out/drawing.svg: 1 loose end, 1 stub
+
+== reach ==
+reach: OK: nothing but 1 place a handoff says is meant
+  meant: island 212.6 yalm² at C-6/d1 (bounded by lines changed this round: ledge-43) (meant: plank-edge)
+out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
+  way to 176/2: drawn  at 1664,1249 M-10/c2
+  way to 176/2: drawn  at 1727,1312 M-10/d4
+  way to 176/2: drawn  at 1855,1825 N-14/d4
+  way to 176/3: drawn  at 1085,1458 H-11/d4
+  way to 176/3: drawn  at 1088,1439 I-11/a3
+  way to 176/4: drawn  at 1151,1760 I-14/b2
+  way to 176/5: drawn  at 1280,1760 J-14/c2
+  island 212.6 yalm² at C-6/d1, box 393 692.5 442.5 777.5, cells C-5 C-6; walls round it: ledge-43, wall-15, wall-tf35dd; ledge-43 shuts it (people can only drop into it there, 0.9 yalm, not get back); bounded by lines changed this round: ledge-43
+  exit z4w0 to zone 123: reachable  at 1702.8,423 M-3/d4
+  exit z4w2 to zone 252: reachable  at 766.2,174.2 F-1/b4
+  ink: judged by ../preview/map.svg
+  2 exits, 0 not reachable; 1 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: OK: all 7 doors open
+door _4w0 at 1024,736 H-6/c2: open, opening 16.0 of 15.0 px; wall-27 (walls, along), wall-28 (walls, along)
+door _4w2 at 384,864 C-7/c2: open, opening 16.0 of 15.0 px; wall-32 (walls, along), wall-31 (walls, along)
+door _4w1 at 320,1056 C-8/a3: open, opening 16.0 of 15.0 px; wall-29 (walls, along), wall-30 (walls, along)
+door _4wa at 1280,1376 J-11/c2: open, opening 16.0 of 15.0 px; wall-40 (walls, along), wall-39 (walls, along)
+door _4w3 at 1088,1440 I-11/a3: open, opening 16.0 of 15.0 px; wall-33 (walls, along), wall-34 (walls, along)
+door _4w4 at 1152,1760 I-14/c1: open, opening 16.0 of 15.0 px; wall-36 (walls, along), wall-35 (walls, along)
+door _4w5 at 1856,1824 O-14/a3: open, opening 16.0 of 15.0 px; wall-37 (walls, along), wall-38 (walls, along)
+out/drawing.svg: 7 doors: 7 open
+
+== drops ==
+layers caves, under-bridges, box 0 0 2048 2048: 167 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 151, 35 of them with a line just off, the tallest other 12.2 yalm
+beside walked floor, tallest first:
+   12.2 yalm down (-6.9 to -19.2), 6.6 long  (1702, 1704) -> (1720, 1696)  under-bridges
+   12.2 yalm down (-6.9 to -19.2), 4.6 long  (1676, 1746) -> (1662, 1750)  under-bridges
+   12.2 yalm down (-6.9 to -19.2), 3.5 long  (1666, 1724) -> (1672, 1732)  under-bridges
+   12.2 yalm down (-6.9 to -19.2), 1.9 long  (1742, 1700) -> (1740, 1706)  under-bridges
+   12.2 yalm down (-6.9 to -19.2), 1.9 long  (1668, 1774) -> (1674, 1772)  under-bridges
+   12.1 yalm down (-7.1 to -19.2), 8.1 long  (1634, 1774) -> (1656, 1784)  under-bridges
+   12.1 yalm down (-7.1 to -19.2), 7.7 long  (1744, 1666) -> (1752, 1688)  under-bridges
+    6.2 yalm down (-3.8 to -10.0), 9.5 long  (1416, 1372) -> (1398, 1396)  under-bridges
+    5.6 yalm down (-4.4 to -9.9), 6.3 long  (1408, 1400) -> (1410, 1418)  under-bridges
+    4.9 yalm down (-5.0 to -10.1), 2.9 long  (514, 892) -> (512, 900)  under-bridges
+    3.4 yalm down (4.9 to 1.2), 24.6 long  (752, 86) -> (754, 166)  caves
+    3.0 yalm down (4.9 to 1.5), 42.3 long  (650, 0) -> (780, 34)  caves  traced here, not drawn: wall-t77542 (its id is on a line elsewhere)
+    3.0 yalm down (4.2 to 1.2), 29.7 long  (592, 48) -> (686, 46)  caves
+    3.0 yalm down (5.7 to 2.7), 16.7 long  (756, 80) -> (712, 50)  caves
+    2.5 yalm down (-8.9 to -11.5), 1.7 long  (1284, 1592) -> (1282, 1596)  under-bridges
+    2.1 yalm down (6.1 to 4.0), 1.9 long  (782, 36) -> (782, 42)  caves  traced here, not drawn: wall-t77542 (its id is on a line elsewhere)
+    1.6 yalm down (-11.9 to -13.3), 1.6 long  (1654, 1358) -> (1658, 1358)  under-bridges
+    1.5 yalm down (3.4 to 1.5), 7.5 long  (1424, 952) -> (1444, 962)  caves
+    1.5 yalm down (-7.9 to -9.8), 5.3 long  (1012, 1008) -> (1028, 1008)  caves
+    1.5 yalm down (-4.5 to -6.0), 5.3 long  (982, 1048) -> (998, 1050)  caves
+    1.5 yalm down (-27.1 to -28.6), 4.8 long  (390, 662) -> (404, 670)  caves
+    1.5 yalm down (1.9 to 0.0), 3.5 long  (1404, 976) -> (1414, 974)  caves
+    1.5 yalm down (1.2 to -0.3), 3.4 long  (1044, 1108) -> (1050, 1116)  caves
+    1.5 yalm down (1.2 to -0.3), 3.4 long  (1050, 1124) -> (1044, 1132)  caves
+    1.5 yalm down (-6.2 to -7.7), 2.6 long  (864, 588) -> (866, 596)  caves  traced here, not drawn: wall-td1820
+    1.5 yalm down (-6.2 to -7.7), 2.6 long  (798, 876) -> (800, 884)  caves
+    1.5 yalm down (-13.2 to -14.7), 2.5 long  (1528, 1344) -> (1534, 1344)  under-bridges
+    1.5 yalm down (2.3 to 0.8), 2.3 long  (616, 6) -> (610, 8)  caves  traced here, not drawn: wall-t77542 (its id is on a line elsewhere)
+    1.5 yalm down (-9.4 to -10.9), 1.9 long  (932, 690) -> (928, 694)  caves  traced here, not drawn: wall-tec6b3
+    1.5 yalm down (-9.4 to -10.9), 1.9 long  (732, 782) -> (736, 778)  caves  traced here, not drawn: wall-t1ca8e
+    1.5 yalm down (-19.2 to -20.7), 1.9 long  (1572, 1458) -> (1568, 1462)  caves
+    1.5 yalm down (-9.0 to -10.5), 1.7 long  (918, 650) -> (922, 652)  caves
+    1.5 yalm down (-9.0 to -10.5), 1.7 long  (742, 820) -> (746, 822)  caves
+    1.5 yalm down (-27.1 to -28.6), 1.2 long  (400, 714) -> (400, 716)  caves
+    1.5 yalm down (1.2 to -0.3), 1.0 long  (1108, 1334) -> (1106, 1334)  caves
+    1.3 yalm down (-9.5 to -10.9), 3.2 long  (1652, 1412) -> (1642, 1414)  under-bridges
+    1.3 yalm down (-9.0 to -10.5), 3.1 long  (916, 638) -> (916, 646)  caves
+    1.3 yalm down (-9.0 to -10.5), 3.1 long  (748, 826) -> (748, 834)  caves
+    1.3 yalm down (-4.5 to -6.0), 1.4 long  (978, 1046) -> (980, 1048)  caves
+    1.3 yalm down (-17.9 to -19.2), 1.2 long  (1566, 1414) -> (1570, 1414)  caves
+  and 76 more, 1.2 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   13.6 yalm down (-7.1 to -20.7), 2.5 long  (1686, 1814) -> (1692, 1816)  caves  a drawn line 2.7 yalm off
+   13.5 yalm down (-5.7 to -19.2), 7.6 long  (1256, 1548) -> (1272, 1566)  under-bridges  a drawn line 2.9 yalm off
+   13.3 yalm down (-5.0 to -18.7), 18.1 long  (1634, 1302) -> (1674, 1344)  under-bridges  a drawn line 5.2 yalm off
+   13.0 yalm down (-6.2 to -19.2), 2.3 long  (1276, 1578) -> (1274, 1584)  under-bridges  a drawn line 2.5 yalm off
+   12.2 yalm down (-6.9 to -19.2), 8.1 long  (1576, 1718) -> (1560, 1738)  under-bridges  a drawn line 4.5 yalm off
+   12.2 yalm down (-6.9 to -19.2), 7.9 long  (1670, 1676) -> (1648, 1684)  under-bridges  a drawn line 4.2 yalm off
+   12.2 yalm down (-6.9 to -19.2), 5.9 long  (1560, 1782) -> (1572, 1796)  under-bridges  a drawn line 3.9 yalm off
+   12.2 yalm down (-6.9 to -19.2), 4.4 long  (1654, 1808) -> (1668, 1810)  under-bridges  a drawn line 3.3 yalm off
+   12.2 yalm down (-6.9 to -19.2), 4.1 long  (1778, 1686) -> (1776, 1698)  under-bridges  a drawn line 3.3 yalm off
+   11.9 yalm down (-7.3 to -19.2), 7.7 long  (1700, 1590) -> (1696, 1612)  under-bridges  a drawn line 4.7 yalm off
+   10.8 yalm down (-7.3 to -18.2), 14.5 long  (1738, 1590) -> (1770, 1622)  under-bridges  a drawn line 2.8 yalm off
+    6.4 yalm down (-8.2 to -14.6), 6.9 long  (1268, 1522) -> (1248, 1524)  under-bridges  a drawn line 2.7 yalm off
+    5.7 yalm down (-8.1 to -13.8), 5.0 long  (1504, 1572) -> (1504, 1586)  under-bridges  a drawn line 3 yalm off
+    5.7 yalm down (-5.0 to -10.9), 3.5 long  (890, 564) -> (900, 564)  under-bridges  a drawn line 2.4 yalm off
+    5.7 yalm down (-5.0 to -10.9), 3.5 long  (764, 908) -> (774, 908)  under-bridges  a drawn line 2.4 yalm off
+    5.6 yalm down (-5.2 to -10.6), 6.3 long  (308, 1046) -> (310, 1064)  under-bridges  a drawn line 3.3 yalm off
+    5.6 yalm down (-4.4 to -10.0), 1.6 long  (1402, 1440) -> (1400, 1442)  under-bridges  a drawn line 2.1 yalm off
+    5.0 yalm down (-5.2 to -10.2), 1.9 long  (316, 1054) -> (314, 1058)  under-bridges  a drawn line 2.7 yalm off
+    4.8 yalm down (-5.2 to -10.0), 1.9 long  (1022, 730) -> (1026, 732)  under-bridges  a drawn line 2.7 yalm off
+    4.8 yalm down (-5.2 to -10.0), 1.9 long  (1022, 740) -> (1026, 742)  under-bridges  a drawn line 2.7 yalm off
+    4.8 yalm down (-5.2 to -10.0), 1.9 long  (326, 1054) -> (324, 1058)  under-bridges  a drawn line 2.7 yalm off
+    4.8 yalm down (-5.2 to -10.0), 1.9 long  (1094, 1438) -> (1092, 1442)  under-bridges  a drawn line 2.7 yalm off
+    4.5 yalm down (4.9 to 0.8), 3.8 long  (772, 314) -> (760, 316)  caves  a drawn line 2.5 yalm off
+    3.4 yalm down (-23.7 to -27.1), 4.1 long  (402, 692) -> (400, 704)  caves  traced here, not drawn: wall-tc033d  a drawn line 2.7 yalm off
+    3.3 yalm down (-13.8 to -17.0), 1.3 long  (1856, 1822) -> (1856, 1826)  under-bridges  traced here, not drawn: wall-tc22e9  a drawn line 2.2 yalm off
+    3.2 yalm down (-5.1 to -8.3), 2.0 long  (1048, 784) -> (1052, 786)  caves  a drawn line 2.2 yalm off
+    3.0 yalm down (-7.1 to -10.1), 1.3 long  (1090, 1438) -> (1090, 1442)  caves  traced here, not drawn: wall-tc0f9e  a drawn line 2.2 yalm off
+    3.0 yalm down (-16.9 to -19.9), 1.3 long  (1854, 1822) -> (1854, 1826)  caves  traced here, not drawn: wall-tc002a (its id is on a line elsewhere)  a drawn line 2.2 yalm off
+    3.0 yalm down (-7.1 to -10.1), 1.2 long  (1150, 1758) -> (1154, 1758)  caves  a drawn line 2.2 yalm off
+    1.5 yalm down (3.8 to 2.3), 2.5 long  (1054, 1132) -> (1054, 1140)  caves  a drawn line 2.3 yalm off
+    1.5 yalm down (-12.2 to -13.9), 1.9 long  (1062, 946) -> (1064, 942)  caves  a drawn line 2.1 yalm off
+    1.5 yalm down (-6.8 to -8.3), 1.2 long  (936, 696) -> (940, 696)  caves  a drawn line 2.3 yalm off
+    1.5 yalm down (-6.8 to -8.3), 1.2 long  (724, 776) -> (728, 776)  caves  a drawn line 2.3 yalm off
+    1.1 yalm down (-8.6 to -9.8), 1.2 long  (848, 558) -> (850, 560)  caves  a drawn line 2.1 yalm off
+    1.1 yalm down (-8.6 to -9.8), 1.2 long  (814, 912) -> (816, 914)  caves  a drawn line 2.1 yalm off
+elsewhere, tallest first:
+   12.2 yalm down (-6.9 to -19.2), 14.1 long  (1774, 1772) -> (1776, 1816)  under-bridges  a drawn line 3.3 yalm off
+   12.2 yalm down (-6.9 to -19.2), 4.4 long  (1782, 1712) -> (1782, 1726)  under-bridges  a drawn line 2.9 yalm off
+   12.2 yalm down (-6.9 to -19.2), 3.8 long  (1682, 1814) -> (1692, 1814)  under-bridges  a drawn line 3 yalm off
+   12.2 yalm down (-6.9 to -19.2), 3.0 long  (1744, 1808) -> (1750, 1814)  under-bridges  a drawn line 2.3 yalm off
+   12.2 yalm down (-7.0 to -19.2), 2.2 long  (1748, 1788) -> (1746, 1796)  under-bridges
+    2.4 yalm down (-17.9 to -20.3), 1.9 long  (1296, 1526) -> (1300, 1528)  caves  traced here, not drawn: wall-t7c9c2  a drawn line 2.3 yalm off
+    1.9 yalm down (-7.6 to -10.5), 3.2 long  (1630, 1316) -> (1632, 1326)  under-bridges
+    1.9 yalm down (-11.7 to -13.5), 1.0 long  (1060, 902) -> (1062, 902)  caves  a drawn line 2.3 yalm off
+    1.5 yalm down (-12.4 to -13.9), 3.7 long  (1056, 908) -> (1052, 918)  caves
+    1.5 yalm down (-17.7 to -19.6), 2.2 long  (1286, 1526) -> (1292, 1526)  caves
+    1.5 yalm down (-24.5 to -26.0), 2.2 long  (1286, 1530) -> (1292, 1530)  caves  traced here, not drawn: wall-t7c9c2
+    1.5 yalm down (-16.6 to -18.1), 1.0 long  (1666, 1334) -> (1666, 1336)  caves
+    1.3 yalm down (-9.3 to -10.8), 4.4 long  (1664, 1354) -> (1676, 1350)  under-bridges
+    1.1 yalm down (-17.7 to -19.6), 3.6 long  (1650, 1306) -> (1654, 1316)  caves
+    1.1 yalm down (-12.4 to -13.5), 3.0 long  (1042, 928) -> (1038, 936)  caves
+    1.0 yalm down (-13.7 to -14.7), 1.2 long  (1052, 920) -> (1050, 922)  under-bridges
+  left out: 142 yalm of drops that an earlier trim shows too
+  621.6 yalm in all

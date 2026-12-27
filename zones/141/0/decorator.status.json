@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+    "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+    "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+    "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+    "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+    "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "elevator-leader",
+   "text": "The leader of Elevator crosses four lines: the plank bridge north of it (two), the yard's edge and the lift's own side. No free land nearer holds the name: between bridge and lift the grid line y=832 runs through it, and the land to the south is too narrow.",
+   "applies_to": {
+    "box": [
+     890,
+     725,
+     1025,
+     876
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "second-arrow",
+   "text": "The label exit.zone_line:z3x4 has no text on purpose. It only carries the second arrow to the shared name Yughott Grotto of z3x2 (E-05: the two exits are 134 px apart). The label check therefore reports that the two overlap.",
+   "applies_to": {
+    "box": [
+     1382,
+     840,
+     1485,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-exit-arrow",
+   "text": "The arrow of z3x6 starts at the drawn end of the tunnel, crosses the terrace and its south wall, and points to the name on free land. The tunnel itself goes on east under the terrace, where no name fits.",
+   "applies_to": {
+    "box": [
+     1015,
+     1200,
+     1060,
+     1345
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "watchtowers",
+   "text": "13 of the 14 watchtowers are drawn as small six-sided shapes in paper colour, as they block the floor. The game map draws none. The one at 992,1208 is left out because it stands over the dashed sides of the south tunnel. The 19 small raised huts on posts are left out too, to keep the map plain.",
+   "applies_to": {
+    "box": [
+     850,
+     750,
+     1215,
+     1155
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "war-machines",
+   "text": "The six war machines on the south terrace are drawn as plain blocks. The floor is blocked there, and they explain the notches in the south wall. The game map draws none.",
+   "applies_to": {
+    "box": [
+     990,
+     1228,
+     1185,
+     1250
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-water-no-stairs",
+   "text": "No water is drawn: the game map shows none and the river lies far below, out of reach. No stairs are drawn: the climbs are bare ground, so ramps, and the lines on the bridges are planks.",
+   "applies_to": {
+    "box": [
+     704,
+     660,
+     1472,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+    "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+    "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+    "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+    "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+    "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+   },
+   "outputs": {
+    "decor.svg": "83a0fcdbf4eb64f5c8947e66154f660b6c1a3e3c",
+    "labels.json": "627073244d12ec78cd4a60c4b86c3a544f7686f2"
+   }
+  }
+ ]
+}

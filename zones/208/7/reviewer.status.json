@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "72abf74d6271516ee9408a4e92e1737c7dd1b8da",
+      "drawing.svg": "70ecf0580b05acb84095c6edbefebe402fb5cc9a",
+      "labels.json": "d3ab33ca0134cca89020e340656c20e7ba3a2834",
+      "map.svg": "8073e461e07fef93e0ded5035da2eadbf3d6e820"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-5/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The cave has one tone all along its climb of 21 yalms"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "232115ee7d97c1fd6c55cdcb97da5aca464593b4",
+      "frame.json": "28a337bf74bd05789206328288bd289f547f528a",
+      "walkable.geojson": "380570af46c64fc7b471738c3f2e2103c10b611b"
+     },
+     "cartographer": {
+      "edges.geojson": "e1eb43a88db678eca5e4647ca1e0e476bac7b980",
+      "features.geojson": "232115ee7d97c1fd6c55cdcb97da5aca464593b4",
+      "frame.json": "28a337bf74bd05789206328288bd289f547f528a",
+      "trim.json": "f816f07d77dabaa885c88aad6f45274497095a3b",
+      "walkable.geojson": "380570af46c64fc7b471738c3f2e2103c10b611b"
+     },
+     "decorator": {
+      "drawing.svg": "70ecf0580b05acb84095c6edbefebe402fb5cc9a",
+      "edges.geojson": "e1eb43a88db678eca5e4647ca1e0e476bac7b980",
+      "features.geojson": "232115ee7d97c1fd6c55cdcb97da5aca464593b4",
+      "frame.json": "28a337bf74bd05789206328288bd289f547f528a",
+      "trim.json": "f816f07d77dabaa885c88aad6f45274497095a3b",
+      "walkable.geojson": "380570af46c64fc7b471738c3f2e2103c10b611b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

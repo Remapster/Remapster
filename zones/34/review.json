@@ -1,0 +1,120 @@
+{
+ "format": "remapster-findings/2",
+ "map": "34",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:32Z",
+   "reviewed": {
+    "34/1": "920f985b1ab9413cafc7d0e47fc373550a4d8f5a",
+    "34/15": "44273db9ff5effa835b2fac7e4bd4155b062c664",
+    "34/16": "4b97d1701e3abefa89fda5e48e3750c7fced9578"
+   },
+   "summary": "The three maps fit together: titles, names, walls and stairs look like one hand, and the side corridors of 34/1 and the two open corridors of 34/15 are open on both. Two things that 34/15 and 34/16 share are drawn differently: the shaft in the tower centres, whose open corners 34/16 shows as floor, and the ring in the hexagon rooms, which 34/15 lacks.",
+   "taken": 1,
+   "sent": {
+    "34/15": 2,
+    "34/16": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:45Z",
+   "reviewed": {
+    "34/1": "920f985b1ab9413cafc7d0e47fc373550a4d8f5a",
+    "34/15": "54f10af2f73504f2441e91de78f5896d33b7089c",
+    "34/16": "ba51821cf12664f5c4ed983895b043e6ac66f7cb"
+   },
+   "summary": "Both findings are fixed, and nothing new turned up on the changed maps. 34/15 and 34/16 now show the shaft in the tower centres and the ring in the hexagon rooms the same way.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "34/16",
+   "role": "cartographer",
+   "cell": "H-4",
+   "box": [
+    1005,
+    557,
+    1043,
+    595
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The open corners of the shaft in the five tower centres are drawn as floor",
+   "text": "In the middle of each tower, map 34/15 draws the open shaft as a pit (its wall-10, wall-20, wall-30, wall-40, wall-50). Map 34/16 has the same shaft, with a raised square platform and four short bridges over it, but shows one plain floor. Between the bridges four corners stay open: the ground drops about 15 yalms there, with no line and no fill (W-05, W-12). How you can tell: mg view finds no walkable floor at all 40 spots tried in the corners, such as (1009,568), (1039,568), (1015,591) and (1033,591), and 34/16 --at 1004,570 --yaw 60 --pitch -45 looks down into the shaft. The smoothed walkable layer runs over the corners, so go by the texture and the height map. Each corner is an L of about 40 square yalms, round a pillar. In the north tower the north-west one lies within about x 1007 to 1020, y 559 to 572, outside the platform, whose edge runs through (1011,567), (1015,563) and (1020,563); the other three mirror it round (1024,576). Right: four closed rm-s-wall_built outlines with data-pit=\"1\" in each tower, their floor taken out, so that the platform, the four bridges and the way round stay floor. The outer edge should match the pit outline on 34/15, which has the same px here. The square in the middle stays. Also in: D-7, D-8, L-7, L-8, F-12, J-12 and the cells beside them, round the centres (512,960), (1536,960), (768,1536) and (1280,1536), and H-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five tower centres on 34/16 have four closed pit outlines (wall-116 to wall-135) over the open corners of the texture; platform, middle square and the four bridges stay floor. The outer edge lies 18 px from the centre, on 34/15 17 px: 1 px apart, which nobody sees."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "34/15",
+   "role": "decorator",
+   "cell": "G-4",
+   "box": [
+    872,
+    557,
+    909,
+    595
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ring in the five hexagon rooms is on map 34/16 only",
+   "text": "Map 34/16 draws a ring in the middle of each hexagon room at the end of a tower's side corridor (ring-north-tower and four more). The same rooms on 34/15 are empty, though the texture shows the same round thing in all five and the 3D view from (912,576) to the west is the same on both maps. One landmark has one drawing on all maps (Z-01). Right: the same circle as on 34/16, rm-f-paper rm-s-building with r 6 on landmarks, at the same px: (890,576), (512,1094), (1536,826), (902,1536), (1414,1536). Also in: G-5, D-9, L-6, G-12, K-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five hexagon rooms on 34/15 have the ring, with the px, size and classes of 34/16, and it lies on the ring in the texture."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "34/1",
+  "34/15",
+  "34/16"
+ ]
+}

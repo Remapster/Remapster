@@ -1,0 +1,23 @@
+trim: out/trim.json
+Floor no picture shows: 2 places of 20 m.u.² or more, 672.4 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+2 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 896,896 px (box [859, 846, 933, 945]): 336.2 m.u.², height -16.1 to -15.1, under it nothing; the data says players reach it
+  at 896,1152 px (box [859, 1102, 933, 1201]): 336.2 m.u.², height -16.1 to -15.1, under it nothing; the data says players reach it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+palace | 4912.7 | 29.7 | 0.8597 | 0.0016 | 0.1387 | 0.0000 | 218.6
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 4910.6 m.u.² (bare 29.7 left out), visible in a layer 0.8549, in no trim's target 0.0056; by bake {'main': 0.8549}; unreached floor visible in a trim 0.7322
+
+palace: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:278 ii_tua_sco1 3.0 [187.1, 252.7, 198.5, 266.9] floor [-12.5, -9.5] surface [-10.4, -6.7]
+  0:133 ii_tua_sco1 2.4 [187.5, 281.5, 203.5, 292.9] floor [-4.9, -1.2] surface [-2.6, 2.4]
+  0:278 ii_tua_sco1 2.0 [189.3, 250.7, 200.1, 255.3] floor [-12.5, -9.6] surface [-9.0, -7.0]
+  0:133 ii_tua_sco1 0.4 [187.7, 286.5, 190.9, 289.9] floor [-4.2, -1.7] surface [0.3, 0.8]
+  0:322 zil_prison 0.2 [254.9, 254.5, 255.3, 258.1] floor [-15.3, -15.1] surface [-12.5, -12.4]
+  0:322 zil_prison 0.0 [255.7, 257.3, 255.7, 257.3] floor [-15.5, -15.5] surface [-8.9, -8.9]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  palace.ops[1] | box [208.5, 206, 327, 306] h [-13, -7.4] | 298.6 | gate lintels and wall mouldings 3 yalm and more over the halls and corridors: slivers nobody can reach
+passed (each layer and all floor at least 0.98): False
+cover run 5 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 5` brings it back); this text is in scratch/cover-history/005/cover.txt: read or grep it there rather than run cover again

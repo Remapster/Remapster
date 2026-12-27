@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "high-ground-removed",
-   "text": "The cut takes away high ground more than 3 yalm over the floor beside it, so the hills round the valleys are white in the pictures. It is ground no path reaches. The game map draws mountains there; they are to be drawn as stencils from the game map. White beside the floor is rock, not a gap. Straight edges of the white are the ends of the terrain blocks, not walls.",
    "applies_to": {
     "box": [
      110,
@@ -31,6 +39,8 @@
      460
     ]
    },
+   "id": "high-ground-removed",
+   "text": "The cut takes away high ground more than 3 yalm over the floor beside it, so the hills round the valleys are white in the pictures. It is ground no path reaches. The game map draws mountains there; they are to be drawn as stencils from the game map. White beside the floor is rock, not a gap. Straight edges of the white are the ends of the terrain blocks, not walls.",
    "for": [
     "reviewer",
     "cartographer",
@@ -40,8 +50,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "beach-cliffs-removed",
-   "text": "The cover lists the high ground round the beach at K-12 and L-12, 4 to 18 yalm high, as crossing from ground to ground. It is the top of the cliffs, not a bridge, and nobody reaches it.",
    "applies_to": {
     "box": [
      330,
@@ -50,6 +58,8 @@
      382
     ]
    },
+   "id": "beach-cliffs-removed",
+   "text": "The cover lists the high ground round the beach at K-12 and L-12, 4 to 18 yalm high, as crossing from ground to ground. It is the top of the cliffs, not a bridge, and nobody reaches it.",
    "for": [
     "cartographer",
     "reviewer"
@@ -58,8 +68,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "trees-removed",
-   "text": "The large trees are removed, since their crowns lie over the floor. The game map draws trees on the valley floors: take their places from it.",
    "applies_to": {
     "box": [
      160,
@@ -68,6 +76,8 @@
      385
     ]
    },
+   "id": "trees-removed",
+   "text": "The large trees are removed, since their crowns lie over the floor. The game map draws trees on the valley floors: take their places from it.",
    "for": [
     "reviewer",
     "decorator"
@@ -76,8 +86,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "ravine-j9",
-   "text": "The ground the game map hatches in brown is a deep wooded ravine, its bottom at about -24 yalm, with a broken rope bridge over it. The data has no walkable floor in it or on the bridge. The trim keeps both, without the trees.",
    "applies_to": {
     "box": [
      290,
@@ -86,6 +94,8 @@
      286
     ]
    },
+   "id": "ravine-j9",
+   "text": "The ground the game map hatches in brown is a deep wooded ravine, its bottom at about -24 yalm, with a broken rope bridge over it. The data has no walkable floor in it or on the bridge. The trim keeps both, without the trees.",
    "for": [
     "cartographer",
     "reviewer",
@@ -105,8 +115,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "west-pieces",
-   "text": "Two pieces of floor on the west coast stand apart from the rest: one behind door _0p3 and one behind door _0p1. Each is open ground with a tunnel to its door. The game map draws neither.",
    "applies_to": {
     "box": [
      121,
@@ -115,6 +123,8 @@
      350
     ]
    },
+   "id": "west-pieces",
+   "text": "Two pieces of floor on the west coast stand apart from the rest: one behind door _0p3 and one behind door _0p1. Each is open ground with a tunnel to its door. The game map draws neither.",
    "for": [
     "cartographer",
     "reviewer"
@@ -133,8 +143,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "lookout",
-   "text": "The brown wooden thing on the beach at L-12 is a lookout with a platform; it covers about 2 square map units of ground below.",
    "applies_to": {
     "box": [
      380,
@@ -143,12 +151,71 @@
      371
     ]
    },
+   "id": "lookout",
+   "text": "The brown wooden thing on the beach at L-12 is a lookout with a platform; it covers about 2 square map units of ground below.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
    "at": "2026-12-24"
+  },
+  {
+   "id": "sea-bed-under-cliffs",
+   "applies_to": {
+    "box": [
+     305,
+     366,
+     402,
+     405
+    ]
+   },
+   "text": "The cut bares the sea bed under high cliffs at four places round the beach and the south headland, so the picture shows dark water there, and the preview has wall lines round some of it. It is land, no sea: map units (352, 368) to (360, 381), (385, 368) to (400, 382), (320, 384) to (333, 397) and (309, 400) to (316, 403). With nothing removed, high ground up to about 17 yalm covers them. The shore is the outer foot of those cliffs, not the edge of these patches.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-surface-data",
+   "applies_to": {
+    "box": [
+     0,
+     85,
+     512,
+     512
+    ]
+   },
+   "text": "The data has a sea bed only in the south-east, from about (288, 368) to (429, 448) in map units. Its straight ends, and the white gap in it at (352, 432) to (384, 448), are ends of the data, not shores: the sea goes on past them. West and south-west of the coast the data has nothing but rocks in the sea, the largest the islet at (90, 336), which the game map draws too.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sky-rocks-removed",
+   "applies_to": {
+    "box": [
+     10,
+     150,
+     100,
+     258
+    ]
+   },
+   "text": "The cut removes a group of rocks, trees and strips of ground that stand in the untrimmed picture west of the coast. Those probed hang 83 to 342 yalm up in the sky. The game map draws none of them, and there is open sea or paper below, no islands.",
+   "for": [
+    "reviewer",
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

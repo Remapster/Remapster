@@ -1,0 +1,14 @@
+import json
+C=["cartographer","reviewer"]
+h=[
+("corridors-not-on-game-map",C+["decorator"],"The game map draws only the hall with its two short side arms. The data has four corridors more, one from each side (north, east, south, west), all walkable. They are in the trim and are floor to draw.",[223,214,289,288.5]),
+("open-ends",C,"All four corridors end in an open arch, checked in 3D. The traced lines close three of them with a small hook (north, east, west): that is the foot of the end arch, not a wall. Leave the ends open at (256, 214), (288, 256), (256, 288) and (224, 256). The brief lists an exit for the north, east and south sides but none for the west side; the west corridor has the same door and the same open end, so I take it for a passage too.",[223,214,289,288.5]),
+("doorways",C,"The dark strips across the ways at (256, 240), (246, 256), (266, 256) and (256, 272) are the sills of gates, not walls. The first three have a door in the brief, the south one has only the arch. The traced lines leave small jamb hooks there.",[245,239,267,273]),
+("north-neck",["cartographer"],"Between the hall and the north corridor lies a small lobby, y 237 to 239.5, with a narrow neck at its north end (y 236 to 237, about 1.6 map units wide). It is real and at its true width.",[253.5,235.5,258.5,240.5]),
+("pillars",C+["decorator"],"Twelve free-standing pillars in the hall are cut off 2 yalms up and are hollow, so the picture shows only small dark ticks. They stand at x 252.8 and 259.2, y 245.6, 250.4, 253.6, 258.4, 261.6 and 266.4, each about 1.3 by 0.6 map units. The game map does not draw them.",[252,245,260,267]),
+("arches",C,"Each corridor has arches standing across it (three each in the north, east and west ones, two in the south one). The trim removes them above 2 yalms: people walk through under them. Their shoulders counted as floor and are marked as not floor. Dark ticks and grey patches at the corridor sides are what is left of their posts, not walls across the way.",[223,214,289,288.5]),
+("stairs",["cartographer","decorator"],"Flights of steps, two in each corridor: north at y 220.5 to 223.5 and 227 to 230, up to the north, from about 0 to 4 yalms; west at x 230 to 233 and 236.5 to 239.5, down to the west, and east at x 272.5 to 275.5 and 279 to 282, down to the east, both from about -0.4 to -4.4 yalms. The south corridor is level.",[223,214,289,240]),
+("floor-pattern",["cartographer","decorator"],"The white lines along the middle of the hall are a pattern in the floor, flat, not ledges.",[252,240,260,272]),
+("removed-shapes",["reviewer"],"The trim removes no shape the game map draws: the outline of the hall and its side arms stands. The game map draws the hall about 1 map unit further east and wider than the data; the data is right.",[246,239,267,273]),
+]
+json.dump([{"id":i,"for":f,"text":t,"applies_to":{"box":b}} for i,f,t,b in h],open("out/handoff.json","w"),indent=1,ensure_ascii=False)

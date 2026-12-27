@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "31885dea7f29eb88e4afabdc7d78255592835ec0",
+    "features.geojson": "1543e7a558d741c1d3155cbe0a68ae34028a7696",
+    "frame.json": "8c99ec1f7cece3937f267b685a482f2a97683bbd",
+    "trim.json": "a343a336d1348baffba2283ebcc60a3dac7b3cfc",
+    "walkable.geojson": "b8cd063ffafe8f80faa204a35e3661287b0467ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "round-room-pillars",
+   "text": "The eight small closed outlines in the round room are solid rock pillars people walk round. The game map leaves them out; they are drawn on purpose, because eight of them shape the room. They are no holes and have no mark. The rock beam on top of them is not drawn.",
+   "applies_to": {
+    "box": [
+     914,
+     786,
+     1006,
+     878
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lantern-pillars",
+   "text": "A stone pillar with lanterns, candles round its foot, stands in the middle of the round room at about (959, 830). It has no wall: plain floor is left for a landmark, if the decorator wants one. The drops report names it (2.4 yalm), and door _4gb sits at it: it is no doorway. A thinner lantern pillar stands at (1024, 1024).",
+   "applies_to": {
+    "box": [
+     950,
+     820,
+     970,
+     842
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-wall-by-hand",
+   "text": "The west wall of the way north, from (999, 906) to (972, 1007), has no traced line. It was drawn from the texture and the game map, as the end of wall-t5688c.",
+   "applies_to": {
+    "box": [
+     968,
+     900,
+     1012,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-7",
+   "text": "The way to map 160/7 is open at x 1088. The brief calls it stairs, but the 3D view shows a rock slope without steps, climbing about 10 yalm from the crossing: draw no stairs. The way past it runs east and ends short of the fork on map 7.",
+   "applies_to": {
+    "box": [
+     1006,
+     1090,
+     1124,
+     1178
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "31885dea7f29eb88e4afabdc7d78255592835ec0",
+    "features.geojson": "1543e7a558d741c1d3155cbe0a68ae34028a7696",
+    "frame.json": "8c99ec1f7cece3937f267b685a482f2a97683bbd",
+    "trim.json": "a343a336d1348baffba2283ebcc60a3dac7b3cfc",
+    "walkable.geojson": "b8cd063ffafe8f80faa204a35e3661287b0467ed"
+   },
+   "outputs": {
+    "drawing.svg": "20687ad87971041069cf76f6d7520eb1ebf65afd"
+   }
+  }
+ ]
+}

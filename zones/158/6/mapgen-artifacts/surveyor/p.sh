@@ -1,0 +1,1 @@
+for p in "248 256" "256 248" "264 256" "256 264" "242.8 253" "245 257" "255 242.5" "255 269" "269.5 256" "269 253.5"; do echo "== $p"; ./mg extract probe 158/6 --trim base --at $p --r 0.3 | grep 'main |' | awk -F'|' '{printf "L%d:%.1f ",$2,$3}' ; echo; done

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,28 @@
     "trim.json": "751090e15f5b812b2347a7ea80ec4ba75eadadf8",
     "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "adb77e2d35fa05628c948dc4053e386895b9ccc3",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "751090e15f5b812b2347a7ea80ec4ba75eadadf8",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-ring-across-arms",
-   "text": "The game's map draws the round hall as a closed circle, across the mouths of its four arms too. Those four arcs are decor (hall-ring-n, -e, -s, -w), in the thinner brown decoration line so that they do not read as walls: the hall is open to each arm.",
    "applies_to": {
     "box": [
      964,
@@ -47,16 +63,16 @@
      1084
     ]
    },
+   "id": "hall-ring-across-arms",
+   "text": "The game's map draws the round hall as a closed circle, across the mouths of its four arms too (M-03, L-01). Those four arcs are decor (hall-ring-n, -e, -s, -w), in the thinner brown decoration line so that they do not read as walls: the hall is open to each arm, and there is no step or drop at the arcs. If they still read as closed, they can be taken out without touching anything else.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "beaucedine-exit-no-link",
-   "text": "exits.json lists no exits, so the label and arrow to Beaucedine Glacier were made from the game's map. The label has no link: no file here gives the zone id to put in it.",
    "applies_to": {
     "box": [
      800,
@@ -65,12 +81,14 @@
      1596
     ]
    },
+   "id": "beaucedine-exit-no-link",
+   "text": "exits.json lists no exits, so the label and arrow to Beaucedine Glacier were made from the game's map. The label has no link: no file here gives the zone id to put in it. The arrow starts at y 1380, where the drawn corridor has faded out (E-05), as on the game's map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -89,6 +107,23 @@
    "outputs": {
     "decor.svg": "cb7de359412b14db98562d36ee2bdae50504cf54",
     "labels.json": "bc7ea0d3251bffd4caea24b3838f60d781d4f059"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "adb77e2d35fa05628c948dc4053e386895b9ccc3",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "751090e15f5b812b2347a7ea80ec4ba75eadadf8",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   },
+   "outputs": {
+    "decor.svg": "bc07a1b1d667a69365fdceec4ebb0091213a9d58",
+    "labels.json": "6a85528904f775184380b1bf51a632f1856cc352"
    }
   }
  ]

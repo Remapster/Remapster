@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d2a5b42c196beed10fec43e29d207feaed9630f2",
+    "edges.geojson": "62d6686cc56ed31ec7b7bd82dc2b27da928af4a9",
+    "features.geojson": "19fd83f34647cfa26ce2f5f8f8685724c4541165",
+    "frame.json": "00196cf2a43b88b82977bb2d136e13c06fae56dd",
+    "trim.json": "79190c932c312481b1869fd700b20f2e598e3524",
+    "walkable.geojson": "3f9d65ff6418683d317114ab4eb6e87e87504023"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a662681902fc87f503ab9cda571144a3be2a27fc",
+    "edges.geojson": "62d6686cc56ed31ec7b7bd82dc2b27da928af4a9",
+    "features.geojson": "19fd83f34647cfa26ce2f5f8f8685724c4541165",
+    "frame.json": "00196cf2a43b88b82977bb2d136e13c06fae56dd",
+    "trim.json": "79190c932c312481b1869fd700b20f2e598e3524",
+    "walkable.geojson": "3f9d65ff6418683d317114ab4eb6e87e87504023"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beds-left-out",
+   "text": "The game's data has a bed and small things in each of the 19 cells. They are left out on purpose: the game map draws the cells empty, and a bed is only about 5 by 9 px.",
+   "applies_to": {
+    "box": [
+     755,
+     787,
+     1200,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trap-door-stairs-drawn",
+   "text": "The stairs to the trap door room are drawn from the texture and height maps, 24 down to 18 yalm. The game map shows a plain corridor there. The lines are 5 px apart, so there are fewer than real steps (F-08).",
+   "applies_to": {
+    "box": [
+     659,
+     954,
+     755,
+     966
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trap-door-unmarked",
+   "text": "The trap door _4n2 has no sign and no label: the game map names nothing there (R-07).",
+   "applies_to": {
+    "box": [
+     634,
+     947,
+     659,
+     973
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d2a5b42c196beed10fec43e29d207feaed9630f2",
+    "edges.geojson": "62d6686cc56ed31ec7b7bd82dc2b27da928af4a9",
+    "features.geojson": "19fd83f34647cfa26ce2f5f8f8685724c4541165",
+    "frame.json": "00196cf2a43b88b82977bb2d136e13c06fae56dd",
+    "trim.json": "79190c932c312481b1869fd700b20f2e598e3524",
+    "walkable.geojson": "3f9d65ff6418683d317114ab4eb6e87e87504023"
+   },
+   "outputs": {
+    "decor.svg": "1a3a1358b63cda3088aebad3d3393bdaf0e2e069",
+    "labels.json": "90b82d8414107488a4b7fbfa6b93ee625d969440"
+   }
+  }
+ ]
+}

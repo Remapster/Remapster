@@ -1,0 +1,219 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map: one storey of cave halls and tunnels in three heights, no floor over other floor. Fixed heights, because `above` needs reached floor and this map has none in the data",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -37,
+     "why": "cave roof over the upper halls in the west, floor -40"
+    },
+    {
+     "op": "cut",
+     "h": -46.5,
+     "box": [
+      225,
+      180,
+      345,
+      251
+     ],
+     "why": "cave roof over the middle caves in the north, floor -50"
+    },
+    {
+     "op": "cut",
+     "h": -46.5,
+     "box": [
+      236,
+      251,
+      345,
+      312
+     ],
+     "why": "cave roof over the middle hall at 256,264, floor -50"
+    },
+    {
+     "op": "cut",
+     "h": -46.5,
+     "box": [
+      206,
+      262,
+      345,
+      312
+     ],
+     "why": "cave roof over the middle caves in the south, floor -50"
+    },
+    {
+     "op": "cut",
+     "h": -46.5,
+     "box": [
+      193,
+      275.5,
+      345,
+      312
+     ],
+     "why": "cave roof over the bend at 201,283, floor -50"
+    },
+    {
+     "op": "cut",
+     "h": -56.5,
+     "box": [
+      285,
+      180,
+      345,
+      292
+     ],
+     "why": "cave roof over the lower caves in the east, floor -60"
+    },
+    {
+     "op": "cut",
+     "h": -56.5,
+     "box": [
+      270,
+      180,
+      345,
+      206
+     ],
+     "why": "cave roof over the lower chamber at 279,191, floor -60"
+    },
+    {
+     "op": "cut",
+     "h": -56.5,
+     "box": [
+      272,
+      261,
+      345,
+      292
+     ],
+     "why": "cave roof over the lower bend at 283,270, floor -60"
+    },
+    {
+     "op": "cut",
+     "h": -38.5,
+     "box": [
+      225,
+      251,
+      236,
+      262
+     ],
+     "why": "slope from -40 to -50 at 230,254: roof over its upper part"
+    },
+    {
+     "op": "cut",
+     "h": -42.5,
+     "box": [
+      228,
+      251,
+      236,
+      262
+     ],
+     "why": "the same slope: roof over its lower part"
+    },
+    {
+     "op": "cut",
+     "h": -44,
+     "box": [
+      231,
+      251,
+      236,
+      252.5
+     ],
+     "why": "the same slope: roof sliver at 232,251"
+    },
+    {
+     "op": "cut",
+     "h": -40.5,
+     "box": [
+      197,
+      262,
+      206,
+      275.5
+     ],
+     "why": "slope from -40 to -50 at 200,272: roof over its upper part"
+    },
+    {
+     "op": "cut",
+     "h": -42.5,
+     "box": [
+      193,
+      274,
+      206,
+      275.5
+     ],
+     "why": "the same slope: roof over its lower part"
+    },
+    {
+     "op": "cut",
+     "h": -48.5,
+     "box": [
+      272,
+      251,
+      285,
+      261
+     ],
+     "why": "slope from -50 to -60 at 278,257: roof over its upper part"
+    },
+    {
+     "op": "cut",
+     "h": -52.5,
+     "box": [
+      275.5,
+      251,
+      285,
+      261
+     ],
+     "why": "the same slope: roof over its lower part"
+    },
+    {
+     "op": "cut",
+     "h": -54,
+     "box": [
+      279,
+      259,
+      285,
+      261
+     ],
+     "why": "the same slope: roof sliver at 280,260"
+    },
+    {
+     "op": "cut",
+     "h": -48.5,
+     "box": [
+      276,
+      206,
+      285,
+      231
+     ],
+     "why": "slope from -50 to -60 at 281,228: roof over its upper part"
+    },
+    {
+     "op": "cut",
+     "h": -52,
+     "box": [
+      276,
+      206,
+      285,
+      229
+     ],
+     "why": "the same slope: roof over its lower part"
+    },
+    {
+     "op": "cut",
+     "h": -53.5,
+     "box": [
+      283.5,
+      206,
+      285,
+      227
+     ],
+     "why": "the same slope: the roof sinks lowest at its foot"
+    }
+   ]
+  }
+ ]
+}

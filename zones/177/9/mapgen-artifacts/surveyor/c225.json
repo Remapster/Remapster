@@ -1,0 +1,64 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "palace",
+   "why": "the one storey of halls, corridors, small rooms and the stairs in the south",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.25,
+     "why": "ceilings and the upper part of the walls, which lean in over the floor's edges from about 2.4 yalm up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      170,
+      308,
+      303
+     ],
+     "h": [
+      -13,
+      6
+     ],
+     "why": "outer faces of the vaults over the halls, corridors and small rooms: the floor there lies at -16.5 to -15 everywhere, nobody gets onto the vaults"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248,
+      304,
+      264,
+      312
+     ],
+     "h": [
+      -12.3,
+      6
+     ],
+     "why": "outer faces of the vault over the east leg of the stairs, whose steps lie at -16 to -13.5 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216,
+      304,
+      234,
+      312
+     ],
+     "h": [
+      -0.1,
+      8
+     ],
+     "why": "outer faces of the vault over the west leg of the stairs, whose steps lie at -2.7 to 0 here"
+    }
+   ]
+  }
+ ]
+}

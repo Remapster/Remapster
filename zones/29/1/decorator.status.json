@@ -1,0 +1,108 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3fd1ad3719e937e185d94dec16f4e118b82a7cbf",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0c3a0bdd7f5e8a48ff3c9f9c48925fbc6bf0527a",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8d2b87040aa3f472643a6fc03d3b95e2f53b6160",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "knoll-over-west-cave",
+   "text": "The small ring in the southern heights is a knoll, about 10 yalms higher than the ground round it. The game map draws it and the height map shows it at (1232,1200). The blind end of the west cave runs under it, so its outline crosses the dashed lines of the cave on purpose.",
+   "applies_to": {
+    "box": [
+     1218,
+     1184,
+     1248,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names-no-water",
+   "text": "labels.json is empty on purpose. The game map prints no name but its title, the brief lists no exits, and no file here gives a place name. The map has no water, and the game map draws no trees, so none are drawn. There are no stairs: no flight shows in the texture.",
+   "applies_to": {
+    "box": [
+     340,
+     690,
+     1720,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3fd1ad3719e937e185d94dec16f4e118b82a7cbf",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   },
+   "outputs": {
+    "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

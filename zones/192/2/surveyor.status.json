@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ruins 0.985; all floor 0.981); marked not floor, in none of these shares: 84.9 m.u.² of reached floor: ruins.ops[1] 78.7 (built part: railings of the six machines in the hall, wall cornices, the domed machine and the pipe hanging over it; the floor and the platforms people climb end at 2.0); ruins.ops[2] 2.4 (wall cornices at the east passage; the floor below is at about 0); ruins.ops[3] 0.9 (wall cornices at the north-east passage); ruins.ops[4] 1.3 (cornice of the built wall along the cave); ruins.ops[5] 0.4 (cornice of the built wall along the cave); ruins.ops[6] 1.2 (wall cornice of the corridor, whose floor is lower); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+    "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+    "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-pillars",
+   "text": "Six massive pillars stand in the big hall, in two rows of three: about x 127, 136 and 145 at y 324 and y 332 (map units), each about 3 wide. The trim cuts them 3 yalms over the floor, so only their faint outline shows and the wall lines trace them in part only. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     125,
+     322,
+     147,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-machines",
+   "text": "The six small squares in the hall are stone platforms about 2.5 yalms high, each with a flight of steps and two posts with a globe: four in the corners, two in the middle (136,320 and 136,336). The platform tops count as floor. The hidden floor is what lies under them. The wall lines beside them are the sides of the steps.",
+   "applies_to": {
+    "box": [
+     120,
+     312,
+     152,
+     344
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "domed-machine",
+   "text": "In the middle of the round chamber stands a hollow stone dome, about 4 map units wide and closed all round, with six small figures at its foot; a wide pipe hangs over it. The trim cuts the dome's upper part and the pipe, so the picture shows the inside of the dome. Nobody walks in there. The wall preview has no line for the dome. The game map does not draw this chamber.",
+   "applies_to": {
+    "box": [
+     115,
+     371,
+     125,
+     381
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-dwelling",
+   "text": "The small cave at the west end is a furnished dwelling behind a door (_5ca, at 218,264). Table, carpet, crates, stone steps and hangings make many stray wall lines: only the outer rock wall and the door count.",
+   "applies_to": {
+    "box": [
+     207,
+     258,
+     219,
+     270
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-line-gap",
+   "text": "The corridor from the hall to the caves slopes down from about 0 to -8 yalms. In the wall preview its walls have a gap at about x 162 to 174. The walls run on there, straight, on both sides.",
+   "applies_to": {
+    "box": [
+     154,
+     326,
+     184,
+     331
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-on-game-map",
+   "text": "The game map leaves out these parts, which are walkable floor in the data: the cave with the dwelling in the west (207-235, 246-270), and south of the hall the corridors, the square room and the round chamber (115-154, 346-381). They stay in.",
+   "applies_to": {
+    "box": [
+     115,
+     246,
+     235,
+     381
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-of-the-game-map-removed",
+   "text": "The trim removes ceilings, upper walls, the pillars' upper parts and the dome's top. No shape that the game map draws is gone.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+    "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+    "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+   },
+   "outputs": {
+    "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413"
+   }
+  }
+ ]
+}

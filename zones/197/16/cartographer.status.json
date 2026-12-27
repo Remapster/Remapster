@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "70317cbb101c8899a5ecd424aabbb25debb72b91",
+    "features.geojson": "88dfcc2963513382793800f05f0e365a2bbf20a8",
+    "frame.json": "a549fe8be704d13472f8ec5eaca5d936d28e62ae",
+    "trim.json": "7453172524948ed4d7f0fbaed47de3b34d07136c",
+    "walkable.geojson": "663a04ffc1b70264868845fa6ff3361838c33165"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lips",
+   "text": "Where the tunnel from the northeast enters the western and the northern round chamber, and the tunnel from the southeast the southern one, it ends 7 to 9 yalms up in the chamber wall. The curved ledge across each mouth is that lip, meant although the game map draws none. It works one way, from the tunnel down into the chamber: E-09 asks for a red arrow. This entry marks the western one; the others are at (1033..1052, 872..887) and (1097..1113, 1033..1048).",
+   "applies_to": {
+    "box": [
+     902,
+     932,
+     928,
+     956
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lip-north",
+   "text": "Second lip, one way, from the tunnel (northeast) down into the northern round chamber (southwest).",
+   "applies_to": {
+    "box": [
+     1030,
+     868,
+     1056,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lip-south",
+   "text": "Third lip, one way, from the tunnel (southeast) down into the southern round chamber (northwest).",
+   "applies_to": {
+    "box": [
+     1094,
+     1030,
+     1120,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hole",
+   "text": "A hole high in the wall of the west chamber. The game map draws it as an open stub, so it stays, but its mouth lies several yalms up: the ledge across it is meant. It is not known whether anybody gets in. No red arrow here.",
+   "applies_to": {
+    "box": [
+     574,
+     900,
+     616,
+     940
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-east-straight",
+   "text": "The way to Rolanberry Fields runs straight on east from the zone line at x 1164, as on the game map. The data's tunnel bends south there and stops at (1216, 800); that bend lies past the zone line and is left out on purpose, with its traced walls.",
+   "applies_to": {
+    "box": [
+     1160,
+     718,
+     1220,
+     816
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollows-left-out",
+   "text": "The thin hollows high in the walls of the chambers and at the crossings, and the loose lines wall-tc9b9c and wall-t2fda5, are left out on purpose. The wide dead-end arms of the round chambers are floor and stay.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "70317cbb101c8899a5ecd424aabbb25debb72b91",
+    "features.geojson": "88dfcc2963513382793800f05f0e365a2bbf20a8",
+    "frame.json": "a549fe8be704d13472f8ec5eaca5d936d28e62ae",
+    "trim.json": "7453172524948ed4d7f0fbaed47de3b34d07136c",
+    "walkable.geojson": "663a04ffc1b70264868845fa6ff3361838c33165"
+   },
+   "outputs": {
+    "drawing.svg": "0d79e0716199ac721b18a0b6c3c8b6e9ed879059"
+   }
+  }
+ ]
+}

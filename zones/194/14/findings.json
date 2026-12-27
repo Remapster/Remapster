@@ -1,0 +1,55 @@
+{
+ "format": "remapster-findings/2",
+ "map": "194/14",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:25Z",
+   "reviewed": {
+    "decor.svg": "92b490b1de5a37cddcb6f1fee0646c76ff8d886a",
+    "drawing.svg": "111d3fd09f178d736aa8d759bc227cb4974c36c2",
+    "labels.json": "159ee9da2c01670038f9af19221783293bc86c72",
+    "map.svg": "75eafe70b26162b5278402f227015cca934999f3"
+   },
+   "coverage": {
+    "E-6": "Chamber closed all round and open only to the east; walls join at the vestibule and at doorway _5ed, which is open at its true width. Laid floor changes to natural at the door, as in the texture. The machine matches its foot in the data; door _ne4 lies at it and is no doorway, so no opening is right. Amaryllis Tower stands clear above the chamber, and the title does not repeat it. The ring is slightly angular (low).",
+    "F-6": "Both tunnel walls run on past the cut at x 704 and fade out where the game map meets the big cave; the way is open, with no seam in the floor. The cave belongs to 194/5 and is rightly left out. The end of the label is clear of all lines."
+   },
+   "summary": "A small, clear map: the round tower chamber with its machine, the vestibule, and the rock tunnel running east to 194/5, where it fades out open. Walls, floor and the name agree with the data and the game map. Only one blemish: the round wall shows corners when seen close up."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "E-6/a3",
+   "box": [
+    578,
+    770,
+    638,
+    830
+   ],
+   "ids": [
+    "wall-t336c6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The round chamber wall is drawn with corners",
+   "text": "drawing.svg has wall-t336c6 as one true arc of radius 28, but in map.svg it is a chain of short straight pieces, with corners that show when zoomed in. The chamber is round in the data and on the game map. floor-1 keeps its true arc in map.svg, so only the wall line has the corners. Right would be the same smooth curve for the wall. At normal size it reads as a circle.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

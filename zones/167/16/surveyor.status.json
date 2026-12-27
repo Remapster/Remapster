@@ -1,0 +1,161 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (oubliette 0.997; all floor 0.997); marked not floor, in none of these shares: 165.2 m.u.² of reached floor: oubliette.ops[1] 163.7 (tops of door frames, drain outlets high in the walls and wall ledges: east of the entrance stairs the map is walked at -8 to 0.5 yalm, nothing above 3 is a way); oubliette.ops[2] 1.5 (three trap lids at -8.3, off this map: they lie in the floor of 167/17 below); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "broken-corridor-lines",
+   "text": "The traced lines along the narrow sewer corridors are broken into many short pieces. The walls there are straight and unbroken, with openings only where a corridor or chamber joins. The dark strip down the middle of most corridors is a gutter about 1 yalm deep, not a second way.",
+   "applies_to": {
+    "box": [
+     180,
+     228,
+     332,
+     346
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairway-walls-missing",
+   "text": "The tracer gives no wall lines beside the two stairways: the entrance stairs in the west (x 134 to 146, floor rising from 0 to about 18 yalm towards the West Ronfaure exit) and the stairs down to 167/17. Draw both side walls from the floor's edge.",
+   "applies_to": {
+    "box": [
+     134,
+     278,
+     219,
+     314
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-to-17",
+   "text": "The stairs going down from (212, 280) end at (216, 288), at -8 yalm, on the passage to 167/17. The straight end is where the data was cut: leave it open.",
+   "applies_to": {
+    "box": [
+     208,
+     278,
+     219,
+     290
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-basins",
+   "text": "The dark middles of the ring chambers are sunken basins, bottom at -6.2 yalm, about 6 below the ring; the data calls them unreached. They are crossed by a walkway at x 326 to 330 in the oval one. Of the pits in the crossing room at (200, 281), the south one was checked: its bottom is at -2 yalm and the data calls it unreached. Whether any of them holds water was not checked.",
+   "applies_to": {
+    "box": [
+     190,
+     212,
+     346,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-outlets",
+   "text": "Removed: drain outlets 8.5 yalm up in the walls of the oval and the south-east chamber, and wall ledges at 4 to 5 yalm over the chamber mouths. The game map draws none of them and they hid the floor and mouths below. No shape the game map draws was seen to be missing in the trim.",
+   "applies_to": {
+    "box": [
+     246,
+     211,
+     346,
+     330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-lids",
+   "text": "Three trap lids at -8.3 yalm at (247.6, 295.6), (248.4, 324.4) and (247.6, 328.4) were dropped. They lie outside this map's floor and belong to the pits in 167/17 below. walkable.floor-L0.png still shows them as specks: do not draw them.",
+   "applies_to": {
+    "box": [
+     246,
+     294,
+     250,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mouth-slits",
+   "text": "The thin white slits on both sides of the slanting chamber mouths are the door frames, cut open with the ledges over them. They are wall, not gaps: the mouth between them is the opening.",
+   "applies_to": {
+    "box": [
+     246,
+     214,
+     346,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   },
+   "outputs": {
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083"
+   }
+  }
+ ]
+}

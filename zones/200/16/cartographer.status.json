@@ -1,0 +1,244 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "75ec0320f8e9ee47f321641c0be2048480537f20",
+    "features.geojson": "e815389be1f1614c4d5cf400e14bdfe5605b4e04",
+    "frame.json": "6deab51939c4122f361368182c8977952ed6ace9",
+    "trim.json": "f14091980ef4e3095194127ac78367390884aefe",
+    "walkable.geojson": "840fdd7da51413621efc91a73c2c416d70a0b995"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "block-west",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     836,
+     900,
+     892,
+     956
+    ]
+   },
+   "text": "Rock block about 6 yalm over the hall floor, closed ledge ledge-te381f all round as on the game map. The top is floor inside a closed line on purpose. The outline includes the low shoulder on the north-east corner (about 1.5 yalm over the floor); the step of about 1.6 yalm from there up to the top has no line of its own, as the game map draws none and the shoulder is only some 10 px wide. Nobody has tested whether players can climb up.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "block-middle",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     964,
+     900,
+     1020,
+     956
+    ]
+   },
+   "text": "Rock block about 6 yalm over the hall floor, closed ledge ledge-td1695 all round as on the game map. The top is floor inside a closed line on purpose. The outline includes the low shoulder on the south-west corner (about 1.5 yalm over the floor); the step of about 1.6 yalm from there up to the top has no line of its own, as the game map draws none and the shoulder is only some 10 px wide. Nobody has tested whether players can climb up.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "block-east",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1156,
+     964,
+     1212,
+     1020
+    ]
+   },
+   "text": "Rock block about 6 yalm over the hall floor, closed ledge ledge-td8e96 all round as on the game map. The top is floor inside a closed line on purpose. The outline includes the low shoulder on the north-west corner (about 1.5 yalm over the floor); the step of about 1.6 yalm from there up to the top has no line of its own, as the game map draws none and the shoulder is only some 10 px wide. Nobody has tested whether players can climb up.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-west",
+   "applies_to": {
+    "box": [
+     880,
+     915,
+     893,
+     940
+    ]
+   },
+   "text": "The floor has a hole here for the small pool at the foot of the block; until water is drawn it shows bare paper. The hole follows the hollow in the height picture (below -19.95 yalm) and ends on the ledge. The data flags water here and the game map draws a darker shape, but no water shows in the texture. If it is judged dry, the hole in floor-1 must be closed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-middle",
+   "applies_to": {
+    "box": [
+     963,
+     916,
+     977,
+     943
+    ]
+   },
+   "text": "The floor has a hole here for the small pool at the foot of the block; until water is drawn it shows bare paper. The hole follows the hollow in the height picture (below -19.95 yalm) and ends on the ledge. The data flags water here and the game map draws a darker shape, but no water shows in the texture. If it is judged dry, the hole in floor-1 must be closed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-east",
+   "applies_to": {
+    "box": [
+     1155,
+     980,
+     1169,
+     1006
+    ]
+   },
+   "text": "The floor has a hole here for the small pool at the foot of the block; until water is drawn it shows bare paper. The hole follows the hollow in the height picture (below -19.95 yalm) and ends on the ledge. The data flags water here and the game map draws a darker shape, but no water shows in the texture. If it is judged dry, the hole in floor-1 must be closed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-north",
+   "applies_to": {
+    "box": [
+     858,
+     768,
+     935,
+     832
+    ]
+   },
+   "text": "Four flights, seen in the texture picture: x 858-870 from y 774 to 792 (treads run east-west); y 794-806 from x 870 to 890 and from x 903 to 920 (treads run north-south); x 921-935 from y 808 to 826 (treads run east-west). It climbs from the cave to the north end. The landings between are flat.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-north",
+   "applies_to": {
+    "box": [
+     858,
+     736,
+     870,
+     768
+    ]
+   },
+   "text": "The passage to 200/1. The map's data ends at y 768; the floor beyond is the short way past it, 32 px, a little longer than on the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-pillar",
+   "applies_to": {
+    "box": [
+     938,
+     1050,
+     956,
+     1060
+    ]
+   },
+   "text": "wall-1 is a rock pillar from floor to ceiling, people pass on both sides. The game map leaves it out. It is rock, no hole or pit.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-spur",
+   "applies_to": {
+    "box": [
+     982,
+     1040,
+     996,
+     1060
+    ]
+   },
+   "text": "The two walls meet in a thin rock spur, as on the game map; it has true width under 3 px, so it reads as one thick stroke.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inner-bank",
+   "text": "The traced lines just inside the hall walls (wall-t58b8f, wall-t23c4c, wall-t86bd8, wall-t8042e, wall-ta14ee, wall-t66f02, wall-t0f75d, wall-t7ec8d) are left out on purpose: they are steps of 1.1 to 1.4 yalm in the rock bank at the foot of the walls. The game map draws only the outer line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "75ec0320f8e9ee47f321641c0be2048480537f20",
+    "features.geojson": "e815389be1f1614c4d5cf400e14bdfe5605b4e04",
+    "frame.json": "6deab51939c4122f361368182c8977952ed6ace9",
+    "trim.json": "f14091980ef4e3095194127ac78367390884aefe",
+    "walkable.geojson": "840fdd7da51413621efc91a73c2c416d70a0b995"
+   },
+   "outputs": {
+    "drawing.svg": "d2a8129326d9cf29fb936068469026ec533a9537"
+   }
+  }
+ ]
+}

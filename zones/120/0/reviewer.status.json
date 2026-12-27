@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "07b225179bd0deedb0b1a68cd811e63d61c3c7f4",
+      "drawing.svg": "c391d3db9aaf2a54bd86b179e29c9e1945cb7162",
+      "labels.json": "a58fd01077fc35c1cda2aa714c649ff436bc2c8e",
+      "map.svg": "e6cd21db152a382c2c8fb78eb59a3a3b7ed7e938"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "L-7/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The way between the rock and the cliff looks closed"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "J-10/b1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The ledge round the sunken hollow stops half way"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-6/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Six terrace ledges end before the drop does"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "J-13/d1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The south coast ends about 110 px early"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The beaches end in straight darker edges"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "08719080d8884c8bb5410a833fb4bc2cf48c97a1",
+      "drawing.svg": "67a4eb57b3a9548138e20ca5afcb589ce359b5dc",
+      "labels.json": "a58fd01077fc35c1cda2aa714c649ff436bc2c8e",
+      "map.svg": "084811fa5f9667d18ff4aaaf2b17739db49ca837"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The beaches end in straight darker edges"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "G-5/b4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The way between the northern rock and the cliff looks closed"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "08719080d8884c8bb5410a833fb4bc2cf48c97a1",
+      "drawing.svg": "8c2af05fdab1d82a33a9f66e64d8768cc59716af",
+      "labels.json": "a58fd01077fc35c1cda2aa714c649ff436bc2c8e",
+      "map.svg": "dc6cd73e7a398fff3d12d2f97ca8a407ea5b3a91"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The beaches end in straight darker edges"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+      "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+      "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+     },
+     "cartographer": {
+      "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+      "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+      "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+      "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+      "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+     },
+     "decorator": {
+      "drawing.svg": "8c2af05fdab1d82a33a9f66e64d8768cc59716af",
+      "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+      "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+      "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+      "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+      "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r2: no open medium+"
+  }
+ ]
+}

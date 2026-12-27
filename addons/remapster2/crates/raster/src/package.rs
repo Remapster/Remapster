@@ -22,9 +22,11 @@ use std::{
 
 /// The packs of a package.
 const PACKS: usize = 16;
+/// The pictures over the maps in all of them. Each is unpacked once before a theme is worn, which can take a moment.
+const PICTURES: usize = 24;
 const ABOUT: usize = 4 << 10;
-/// Any other text, which nobody writes by hand when it is longer.
-pub const TEXT: usize = 256 << 10;
+/// Any other text. Our longest one has 6 KB. In a text made to do harm two bytes can take 600 in memory, and it is read for each widget.
+pub const TEXT: usize = 16 << 10;
 /// From an outer folder to a picture of a widget.
 const DEEP: usize = 5;
 
@@ -32,22 +34,32 @@ const DEEP: usize = 5;
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Kind {
     Theme,
+    /// The colours of the maps, `map.toml`, or of those of some zones, such as `map-dynamis.toml`.
+    Map,
     Svg,
     Png,
+    /// A picture that lies over the maps.
+    Picture,
     Font,
 }
 
 /// The kind of a file that belongs to a pack. `key`: its name in small letters, such as moon/minimap/icons/gear.svg.
 pub fn kind(key: &str) -> Option<Kind> {
     let mut parts: Vec<_> = key.split('/').skip(1).collect();
+    let has_maps = parts.first() != Some(&Widget::Compass.name());
     if parts.first().is_some_and(|part| FOLDERS.contains(part)) {
         parts.remove(0);
     }
     let ending = key.rsplit('.').next().unwrap_or_default();
     match parts[..] {
         ["theme.toml"] => Some(Kind::Theme),
-        ["icons", _] if ending == "svg" => Some(Kind::Svg),
-        ["icons", _] if ending == "png" => Some(Kind::Png),
+        [name] if has_maps && (name == "map.toml" || name.starts_with("map-") && ending == "toml") => Some(Kind::Map),
+        [folder, _] if folder == "icons" || has_maps && folder.starts_with("icons-") => match ending {
+            "svg" => Some(Kind::Svg),
+            "png" => Some(Kind::Png),
+            _ => None,
+        },
+        ["pictures", _] if has_maps && ["jpg", "jpeg"].contains(&ending) => Some(Kind::Picture),
         ["fonts", _] if ["ttf", "otf", "ttc"].contains(&ending) => Some(Kind::Font),
         _ => None,
     }
@@ -184,7 +196,9 @@ impl Open {
 /// Whether a file is one of those that a package can have.
 fn counts(name: &str) -> bool {
     let ending = name.rsplit('/').next().and_then(|file| file.rsplit_once('.')).map_or("", |(_, ending)| ending);
-    let known = ["toml", "txt", "md", "svg", "png", "ttf", "otf", "ttc"].iter().any(|e| ending.eq_ignore_ascii_case(e));
+    let known = ["toml", "txt", "md", "svg", "png", "jpg", "jpeg", "ttf", "otf", "ttc"]
+        .iter()
+        .any(|e| ending.eq_ignore_ascii_case(e));
     known && !name.split('/').any(is_hidden)
 }
 
@@ -256,6 +270,9 @@ impl Package {
         let (mut wrong, mut broken) = (Vec::new(), Vec::new());
         if folders.len() > PACKS {
             return Err(at("", format!("There are more than {PACKS} theme packs in it.")));
+        }
+        if open.files.keys().filter(|key| kind(key) == Some(Kind::Picture)).count() > PICTURES {
+            return Err(at("", format!("There are more than {PICTURES} files in its folders pictures.")));
         }
         if open.files.contains_key("theme.toml") {
             wrong.extend(at(
@@ -338,7 +355,7 @@ impl Package {
             let (mine, theirs) = (own(key), base.as_deref().map_or([false; FOLDERS.len()], own));
             let all: [bool; FOLDERS.len()] = std::array::from_fn(|n| mine[n] || theirs[n]);
             if all == [false; FOLDERS.len()] {
-                let says = "This pack has no folder minimap, fullmap or compass with a theme.toml or pictures in it, so nobody can choose it.";
+                let says = "This pack has no folder minimap, fullmap or compass with a theme.toml, a map.toml or pictures in it, so nobody can choose it.";
                 wrong.extend(at(key, says.into()));
             }
             let mut has =

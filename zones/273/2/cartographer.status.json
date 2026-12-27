@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "whole-map-one-island",
+   "meant": true,
+   "text": "The map has no exit in the data, so reach calls the whole cave one island. All of it is one connected floor; people come and go by the warp crystals in the two round dead ends.",
+   "applies_to": {
+    "box": [
+     760,
+     730,
+     1280,
+     1316
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bends-that-touch",
+   "text": "The game map draws three open crossings here, at (1015, 994), (895, 1123) and (1087, 1124). In the data each is two separate bends, 10 yalm apart in height, with solid rock between them. The diagonal wall line is drawn on purpose: nobody can cross.",
+   "applies_to": {
+    "box": [
+     880,
+     980,
+     1098,
+     1134
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-bridge",
+   "text": "A natural rock bridge at -33 runs north to south over the chamber floor at -41. The two dashed lines are the walls of the way that runs through below, west to east.",
+   "applies_to": {
+    "box": [
+     867,
+     987,
+     919,
+     1061
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-bridge",
+   "text": "A natural rock bridge at -33 runs west to east over the chamber floor at -41. The two dashed lines are the walls of the way that runs through below, north to south.",
+   "applies_to": {
+    "box": [
+     1083,
+     966,
+     1153,
+     1017
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-ends",
+   "text": "The round dead ends at (1086, 797) and (1022, 1181) hold a warp crystal each. Their walls are closed on purpose; without a landmark or label they look like empty dead ends.",
+   "applies_to": {
+    "box": [
+     1000,
+     777,
+     1102,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-end-closed",
+   "text": "The narrow way ends at rock at (1265, 1072), in the 3D view and on the game map. It is closed on purpose and has no exit.",
+   "applies_to": {
+    "box": [
+     1236,
+     1036,
+     1276,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-shelves",
+   "text": "Most drops that measure drops still lists are the banks and root shelves at the foot of the cave walls, 1 to 4 yalm high and just inside the wall line. They have no line of their own on purpose. The brief says that of the upper pieces only P14 and P15 are bridges.",
+   "applies_to": {
+    "box": [
+     760,
+     730,
+     1280,
+     1316
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   },
+   "outputs": {
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee"
+   }
+  }
+ ]
+}

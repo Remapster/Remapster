@@ -1,10 +1,12 @@
 # Review r0 of 135/0
 
-No findings. The three gone exits were checked against the walkable floor and in 3D: portcullis, dead end and rocks are all there.
+The ticket is met. Nothing is drawn behind the castle gate (D-7) or the rocks (J-9, K-9), and both walls are closed where the walkable floor ends. There are no stairs and no names left to take out.
+
+One low finding, for compose: on the tunnel's closed end (F-7, wall-44) a gap between dashes falls on the tip.
 
 Unsure of:
 
-- The road behind the rocks (K-9) and the hall behind the castle gate (D-7) cannot be reached. They are drawn as unreached parts (F-03). An editor may prefer to leave them out; the hall's fade to the west still looks a little like an exit.
-- The rock symbol (road-rocks) stands on the north part of the gap, about y 1157 to 1172; the gap runs on to about y 1177. The wall closes the road there, so it does not mislead.
-- The marker dynamis_threshold at 1322,1178 lies at the wall line, so its icon will overlap the line.
-- The drops list was read only for its tallest entries. Those are beside lines already drawn, but for two short ones at the castle gate (516,927 and 516,961), at the castle's own walls. The cliffs are taken as the original has them.
+- E-11 says "the wall stands at its end". The tunnel's end has a dashed line of the covered way's own class, as the cartographer's guide tells it. I took that as right; an editor may prefer a solid wall there.
+- The new rocks have no symbol now, only the closed wall. The game map does not draw them, so I raised nothing.
+- The marker dynamis_threshold at 1322,1178 lies at the wall, so its icon will overlap the line. Its position is the data's.
+- I used the pictures and the walkable floor, and did not look in 3D this time.

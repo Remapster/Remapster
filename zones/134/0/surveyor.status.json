@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,6 +17,16 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (glacier 0.996, tower-stairs 0.998; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   }
   }
  ],
  "pending": [
@@ -32,6 +42,156 @@
    "outputs": {
     "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242"
    }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-ranguemont",
+   "text": "Row 2, 4, 7: rocks close the way. The walkable floor ends at px x 694 (y 1352 to 1366): close the wall there. The pictures still show the tunnel behind, px x 652 to 694; leave it out (E-11).",
+   "applies_to": {
+    "box": [
+     162,
+     336,
+     174,
+     343
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-batallia",
+   "text": "Row 1, 6, 12: rocks and a fallen trunk close the way. The trunk is an arch and looks open in 3D, but the walkable floor ends at px y 1421 (x 1063 to 1078): close the wall there. The pictures still show the tunnel behind, px y 1421 to 1459; leave it out (E-11).",
+   "applies_to": {
+    "box": [
+     264,
+     355,
+     271,
+     366
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-xarcabard",
+   "text": "Row 5, 9: a rockfall closes the way. The walkable floor ends at px x 819 (y 807 to 822): close the wall there. The pictures still show the way west of it, px x 703 to 819, and a strip of high ground south of it; leave both out (E-11).",
+   "applies_to": {
+    "box": [
+     175,
+     191,
+     205,
+     212
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-feiyin",
+   "text": "Row 3, 16: a fallen grating closes the mouth of the gate building. The walkable floor ends at px y 583: the straight wall at the front of the building closes it. Leave out the hall behind, px (1238, 512) to (1259, 583) (E-11). With the hall gone, F001 (its sides dashed or solid) has nothing left to apply to.",
+   "applies_to": {
+    "box": [
+     309,
+     127,
+     315,
+     146
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "behind-feiyin-gate",
+   "text": "The strip of snow round the back of the gate building, px (1170, 499) to (1324, 585), has no way in here. By the earlier handoff (feiyin-behind) it had none in the original either. So it is not land people can no longer reach, and F-03 (paler lines) fits better than E-11. It does lie behind the closed gate, though: the reviewer decides.",
+   "applies_to": {
+    "box": [
+     292,
+     124,
+     331,
+     147
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-grilles",
+   "text": "Row 8, 10, 11, 13, 14, 15: the tower stairs. In each tower an iron grille stands across the stairs. People can walk the upper flight as far as the grille, so that piece stays (E-11) and ends with a wall at the grille: northwest px (752, 897), north (1104, 897), middle (1008, 1057), southwest (865, 1200), south (1072, 1311), east (1217, 1040). The tower-stairs picture shows the stairs about 16 px further; leave that part out, floor, sides and steps.",
+   "applies_to": {
+    "box": [
+     186,
+     219,
+     312,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-towers",
+   "text": "The game map draws the six towers. The glacier trim cuts their roofs, and the front of the gate of Fei'Yin, because walkable floor lies under them. They stay landmarks in the drawing.",
+   "applies_to": {
+    "box": [
+     184,
+     132,
+     331,
+     332
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trim-unchanged",
+   "text": "trim.json is the same as in the last run, so pictures and traced lines have not moved. What lies behind the closings is still in the pictures: a trim removes only what hides floor.",
+   "applies_to": {
+    "box": [
+     162,
+     124,
+     347,
+     366
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ]
 }

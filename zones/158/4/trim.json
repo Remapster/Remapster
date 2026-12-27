@@ -1,0 +1,645 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "turn1",
+   "why": "the lowest turn of the spiral ramp, clockwise up from 48 to 64 yalm",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      272
+     ],
+     "h": [
+      46.5,
+      60
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      50.5,
+      64
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      272,
+      256
+     ],
+     "h": [
+      54.5,
+      68
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      272,
+      272
+     ],
+     "h": [
+      58.5,
+      72
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:177",
+      "0:178",
+      "0:179",
+      "0:180",
+      "0:181",
+      "0:182",
+      "0:183",
+      "0:184",
+      "0:185",
+      "0:186",
+      "0:187",
+      "0:188"
+     ],
+     "why": "the other turns of the ramp, which stand exactly over and under this one, each with its tower wall"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the tower wall, which leans in over the outer edge of the ramp"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:176"
+     ],
+     "box": [
+      256,
+      260.4,
+      257,
+      269
+     ],
+     "h": [
+      63,
+      64.5
+     ],
+     "why": "the upper end of this turn: the cut would measure from its low end beside it and open a slit in the ramp"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      243.4,
+      272
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      272,
+      243.4
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "north side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.6,
+      240,
+      272,
+      272
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      268.6,
+      272,
+      272
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "south side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      244.8,
+      247.8
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "north-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      246.3,
+      246.3
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "north-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      247.8,
+      244.8
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "north-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.2,
+      240,
+      272,
+      247.8
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "north-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.7,
+      240,
+      272,
+      246.3
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "north-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264.2,
+      240,
+      272,
+      244.8
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "north-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.2,
+      264.2,
+      272,
+      272
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "south-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.7,
+      265.7,
+      272,
+      272
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "south-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264.2,
+      267.2,
+      272,
+      272
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "south-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      264.2,
+      244.8,
+      272
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "south-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      265.7,
+      246.3,
+      272
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "south-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      267.2,
+      247.8,
+      272
+     ],
+     "h": [
+      46,
+      120
+     ],
+     "why": "south-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5,
+    "shortest_line_yalm": 4
+   }
+  },
+  {
+   "name": "turn2",
+   "why": "the second turn of the spiral ramp, clockwise up from 64 to 80 yalm",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      272
+     ],
+     "h": [
+      62.5,
+      76
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      66.5,
+      80
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      272,
+      256
+     ],
+     "h": [
+      70.5,
+      84
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      272,
+      272
+     ],
+     "h": [
+      74.5,
+      88
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:174",
+      "0:173",
+      "0:175",
+      "0:176",
+      "0:181",
+      "0:182",
+      "0:183",
+      "0:184",
+      "0:185",
+      "0:186",
+      "0:187",
+      "0:188"
+     ],
+     "why": "the other turns of the ramp, which stand exactly over and under this one, each with its tower wall"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the tower wall, which leans in over the outer edge of the ramp"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:180"
+     ],
+     "box": [
+      256,
+      260.4,
+      257,
+      269
+     ],
+     "h": [
+      79,
+      80.5
+     ],
+     "why": "the upper end of this turn: the cut would measure from its low end beside it and open a slit in the ramp"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5,
+    "shortest_line_yalm": 4
+   }
+  },
+  {
+   "name": "turn3",
+   "why": "the third turn of the spiral ramp, clockwise up from 80 to 96 yalm",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      272
+     ],
+     "h": [
+      78.5,
+      92
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      82.5,
+      96
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      272,
+      256
+     ],
+     "h": [
+      86.5,
+      100
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      272,
+      272
+     ],
+     "h": [
+      90.5,
+      104
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:174",
+      "0:173",
+      "0:175",
+      "0:176",
+      "0:177",
+      "0:178",
+      "0:179",
+      "0:180",
+      "0:185",
+      "0:186",
+      "0:187",
+      "0:188"
+     ],
+     "why": "the other turns of the ramp, which stand exactly over and under this one, each with its tower wall"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the tower wall, which leans in over the outer edge of the ramp"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:184"
+     ],
+     "box": [
+      256,
+      260.4,
+      257,
+      269
+     ],
+     "h": [
+      95,
+      96.5
+     ],
+     "why": "the upper end of this turn: the cut would measure from its low end beside it and open a slit in the ramp"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5,
+    "shortest_line_yalm": 4
+   }
+  },
+  {
+   "name": "turn4",
+   "why": "the top turn of the spiral ramp, clockwise up from 96 to 112 yalm",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      240,
+      256,
+      256,
+      272
+     ],
+     "h": [
+      94.5,
+      108
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "h": [
+      98.5,
+      112
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      240,
+      272,
+      256
+     ],
+     "h": [
+      102.5,
+      116
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      272,
+      272
+     ],
+     "h": [
+      106.5,
+      120
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:174",
+      "0:173",
+      "0:175",
+      "0:176",
+      "0:177",
+      "0:178",
+      "0:179",
+      "0:180",
+      "0:181",
+      "0:182",
+      "0:183",
+      "0:184"
+     ],
+     "why": "the other turns of the ramp, which stand exactly over and under this one, each with its tower wall"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the tower wall, which leans in over the outer edge of the ramp"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:188"
+     ],
+     "box": [
+      256,
+      260.4,
+      257,
+      269
+     ],
+     "h": [
+      111,
+      112.5
+     ],
+     "why": "the upper end of this turn: the cut would measure from its low end beside it and open a slit in the ramp"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5,
+    "shortest_line_yalm": 4
+   }
+  }
+ ]
+}

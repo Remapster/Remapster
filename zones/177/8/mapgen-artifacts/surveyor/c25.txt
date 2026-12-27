@@ -1,0 +1,34 @@
+trim: out/trim.json
+Floor no picture shows: 4 places of 20 m.u.² or more, 1343.2 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+4 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 896,896 px (box [846, 859, 945, 933]): 335.8 m.u.², height -16.1 to -16, under it nothing; the data says players reach it
+  at 896,1152 px (box [846, 1115, 945, 1189]): 335.8 m.u.², height -16.1 to -16, under it nothing; the data says players reach it
+  at 1152,896 px (box [1102, 859, 1201, 933]): 335.8 m.u.², height -16.1 to -16, under it nothing; the data says players reach it
+  at 1152,1152 px (box [1102, 1115, 1201, 1189]): 335.8 m.u.², height -16.1 to -16, under it nothing; the data says players reach it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 4408.4 | 44.1 | 0.6777 | 0.0142 | 0.3080 | 0.0000 | 277.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 4393.0 m.u.² (bare 44.1 left out), visible in a layer 0.6733, in no trim's target 0.0065; by bake {'main': 0.6733}; unreached floor visible in a trim 0.8016
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:90 ii_tua_sco1 9.1 [218.5, 186.5, 235.5, 203.5] floor [-4.5, 1.1] surface [-1.9, 5.1]
+  0:178 ii_tua_sco1 8.7 [245.3, 186.5, 261.5, 203.5] floor [-12.5, -6.8] surface [-9.9, -2.8]
+  0:90 ii_tua_sco1 6.6 [219.1, 187.3, 234.9, 203.5] floor [-5.0, -1.0] surface [-2.6, 3.4]
+  0:178 ii_tua_sco1 6.0 [244.1, 187.3, 260.7, 202.9] floor [-12.9, -9.0] surface [-10.5, -4.6]
+  0:187 gar_tua_br_r1 6.0 [240.5, 273.5, 271.5, 285.1] floor [-16.0, -15.5] surface [-13.6, -12.6]
+  0:191 gar_tua_st_r2 6.0 [283.9, 240.5, 285.1, 271.5] floor [-16.0, -15.4] surface [-13.6, -12.6]
+  0:179 gar_tua_br_r1 5.6 [240.5, 209.5, 271.5, 221.1] floor [-16.0, -15.5] surface [-13.6, -12.6]
+  0:184 gar_tua_st_r1 2.9 [219.9, 240.5, 221.1, 271.5] floor [-16.0, -15.5] surface [-13.6, -12.6]
+  0:183 gar_tua_st_r2 1.5 [227.3, 242.1, 228.1, 267.3] floor [-16.0, -15.5] surface [-13.6, -13.0]
+  0:180 gar_tua_st_r1 1.0 [240.5, 227.1, 258.1, 228.1] floor [-16.0, -15.5] surface [-13.6, -12.6]
+  0:319 zil_prison 1.0 [249.9, 254.7, 262.1, 268.3] floor [-16.0, -15.0] surface [-13.3, -12.3]
+  0:189 gar_tua_st_r1 0.8 [240.5, 291.1, 257.3, 292.1] floor [-16.0, -15.5] surface [-13.6, -12.6]
+  0:194 gar_tua_st_r1 0.7 [291.3, 242.1, 292.1, 258.1] floor [-16.0, -15.5] surface [-13.6, -13.1]
+  0:319 zil_prison 0.5 [254.9, 255.5, 257.9, 255.9] floor [-15.5, -15.4] surface [-9.6, -6.2]
+  0:694 be_room_waku01 0.3 [230.3, 294.1, 231.7, 294.5] floor [-16.1, -16.1] surface [-13.8, -13.2]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | box [205, 208.5, 307, 303] h [-13, -8.5] | 345.8 | tops of the door frames, wall bulges and wall mouldings 3 to 7 yalm over the hall floor, too high to step on; the real floor here is at -16
+passed (each layer and all floor at least 0.98): False
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again

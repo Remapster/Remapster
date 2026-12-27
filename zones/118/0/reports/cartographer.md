@@ -1,25 +1,18 @@
 # Buburimu Peninsula (118/0), round r0
 
-There was no feedback and no open finding, so there are no replies.
+A run for a regeneration ticket about the names of the waters and the sea. One finding was open for me; there was no feedback.
 
 ## What I did
-- One floor for all the ground people walk, with its edge on the wall lines. The lines come from the walkable floor and keep the ids of the traced lines along them.
-- The cliffs over the three beaches are one line each, at the top edge, open where people walk down, as on the game map.
-- The ways to Bibiki Bay, the Labyrinth of Onzozo and the Maze of Shakrami, and the way between the two southern beaches, are covered ways with dashed sides.
-- The coast strips and islands nobody reaches are drawn as on the game map. The south coast of the Mhaura land follows the game map, as the data ends there.
-- Twelve mid-sized rocks are outlined; smaller ones are left out.
+- F010, fixed: the cliff line `wall-2` runs on to the west corner of the cave mouth to the Maze of Shakrami, at (760, 731). The west side and the floor of the covered way now end at that corner too. The mouth is open.
+- The ticket: names and water are the decorator's, so I changed nothing for it. I compared the two ends of the coast with the data and the game map; see "Unsure".
+- Everything else in the drawing is as it was, F003, F004 and F005 too.
 
-## Kept from earlier runs
-- F003: the way to the southwest overlook is about 12 px wide and open.
-- F004: the short bank line stands at (701, 1104) to (708, 1105).
-- F005: the bank lines stand only at the breaks in the walkable floor, the four short ones at x 1233 too.
-
-## Moved or left out on purpose
-- Narrow ways are widened to about 12 px.
-- Left out: the edges of the data in the sea, the lines on mountains nobody reaches, the feet of the beach cliffs.
+## Left as they are
+- The loose ends `lint` names are the short bank lines and the open ends of the beach cliffs. The islands `reach` names are the outer lands, the rocks and the outpost. All five exits are reachable.
+- `finish` also lists 1006 drops beside walked floor with no line, the tallest 11.1 yalm. I did not go through them this round.
 
 ## Unsure
-- The shore is drawn where the sand ends, 9 to 12 px past the walkable floor. The water data starts nearer the land.
-- The shore has a line across the open beaches, as the style guide asks. The game map only fades there.
-- The floor past the exits to Bibiki Bay and the Labyrinth of Onzozo hardly shows: compose gives it no thin sides there.
-- The short bank lines on the plain are very small marks. They are true, but may read as specks.
+- The coast ends at about (1286, 522) in the north and (609, 1356) in the southwest, as the game map's land does. A sea that goes on to the edge of the map has no coast line past these points. In the north the data has about 75 px more coast, up to y 448. I left it out, as the game map does; it can be added if the sea needs it.
+- The shore is drawn where the sand ends, 9 to 12 px past the walkable floor, and has a line across the open beaches. The game map only fades there.
+- The floor past the exits to Bibiki Bay and the Labyrinth of Onzozo hardly shows.
+- The short bank lines on the plain are very small and may read as specks.

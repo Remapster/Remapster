@@ -1,0 +1,10 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+caves | 0.0 | 0.0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 6292.1
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 0.0 m.u.² (bare 0.0 left out), visible in a layer 0.0000, in no trim's target 0.0000; by bake {}; unreached floor visible in a trim 0.9941
+passed (each layer and all floor at least 0.98): False
+cover run 5 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 5` brings it back); this text is in scratch/cover-history/005/cover.txt: read or grep it there rather than run cover again

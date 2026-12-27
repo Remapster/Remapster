@@ -1,0 +1,12 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "caves", "why": "the whole cave system on one picture: no floor lies over other floor",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "box": [0, 0, 512, 288.5], "why": "the cave roof, north of the climbing wall at G-9"},
+    {"op": "cut", "above": 3, "box": [221, 288.5, 512, 304.5], "why": "the cave roof, east of the upper caves in the southwest"},
+    {"op": "cut", "above": 3, "box": [236, 304.5, 512, 512], "why": "the cave roof, south and east of the climbing wall at G-10"},
+    {"op": "cut", "h": 24, "box": [170, 288.5, 221, 346.5], "why": "the roof of the upper caves in the southwest, floor 19 to 22, roof from 25: people get there by climbing, so the data calls it unreached and a cut over the floor would go by the lower caves and remove it"},
+    {"op": "cut", "h": 24, "box": [221, 304.5, 236, 346.5], "why": "the same upper caves, south of the climbing wall at G-10"},
+    {"op": "cut", "h": 26.5, "box": [170, 346.5, 236, 350], "why": "the roof over the start of the way out to Foret de Hennetiel, which climbs from 20.5 to 24"},
+    {"op": "cut", "h": 29, "box": [170, 350, 236, 370], "why": "the roof over the next piece of that way, up to 29; the rest lies past the exit"}
+   ]}]}

@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (nest 0.989; all floor 0.989); marked not floor, in none of these shares: 131.3 m.u.² of reached floor: nest.ops[3] 131.3 (tops of the boulders, 2 to 7 yalms up, no way onto them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "boulders-removed",
+   "text": "Ten loose boulders, 5 to 7 yalms high, stand on the floor and are removed from the picture, because they hid floor. The game map draws none of them. Centres in map units: (279,227), (307,279), (246,285), (287,221), (269,220), (238,290), (297,291), (300,265) in the ring, (163,221) in the round chamber in the west, (271,252) in the middle chamber. The pieces of level 1 at these spots in brief.md (P8, P9, P10, P16 to P19, P22, P38, P53) are their tops, not bridges or upper floor: draw none, also where the brief says 'crosses the floor'.",
+   "applies_to": {
+    "box": [
+     160,
+     217,
+     311,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pods-removed",
+   "text": "Eight round pods that hang from the cave roof on strands, low over the floor, are removed (mk_p_has1, mk_p_has2). The game map draws none. Pale discs and rings still in the picture are web and what is left of other things cut at 2 yalms over the floor: no walls and no floor edges.",
+   "applies_to": {
+    "box": [
+     235,
+     220,
+     311,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burrow-holes",
+   "text": "The dark claws south of the small chamber at (217,283) and south-west of the western end chamber at (119,232) are small burrow holes high in the chamber wall, not ways. The game map draws none. Close the wall of the chamber across them; the wall lines there have spikes to cut. The dark spots in the bays of the ring are holes of the same kind.",
+   "applies_to": {
+    "box": [
+     110,
+     225,
+     226,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-passages",
+   "text": "Two ways go on to other maps and stay open where the floor stops: east at (320,264) to 197/14, and at (312,208) to 197/15, at the end of the tunnel that climbs about 16 yalms from the north-east of the ring. The game map does not draw the east one; the data has it.",
+   "applies_to": {
+    "box": [
+     293,
+     196,
+     321,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   },
+   "outputs": {
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46"
+   }
+  }
+ ]
+}

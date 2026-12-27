@@ -1,0 +1,64 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave, its ceilings taken off",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave's ceilings and rock over the ways"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_nor_wakam01",
+      "_nor_wakam02",
+      "_nor_wakam03"
+     ],
+     "why": "seaweed strung from the ceilings over the pool chamber and the northern chamber: no floor, and it breaks up the heights of the pools below"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the lower tunnel (about -19) where the upper one (about -8) crosses over it",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      216,
+      168,
+      246,
+      200
+     ],
+     "h": [
+      -21,
+      -14.5
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:93"
+     ],
+     "why": "the upper tunnel, which lies over the lower one; the cave trim shows it"
+    },
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the ceiling of the lower tunnel"
+    }
+   ]
+  }
+ ]
+}

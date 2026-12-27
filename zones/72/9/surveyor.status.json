@@ -1,0 +1,220 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ruins 0.989; all floor 0.983); marked not floor, in none of these shares: 71.8 m.u.² of reached floor: ruins.ops[2] 62.8 (cornices along the walls, pillar heads and the arcade ornament, 5 yalms and more over the highest floor; no way leads up); ruins.ops[3] 9 (tops of the eight posts at the corners of the two side pools, 2 to 3 yalms over the pool rims); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2510b3646173187d167e146b1bf13304e519b145",
+    "frame.json": "bd826f03867669897bac05d934ffacf0d328cfe5",
+    "walkable.geojson": "8d264b4e31e3394d22ead11f1b01364c0495e0a8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arcade-is-the-edge",
+   "text": "The hall ends in the south at the arcade, as the game map draws it: one bowed line from about (241, 279) through (256, 286) to (271, 279). The arches are open, so the wall lines show only the six pillars there and nothing between them: draw the bow yourself. The terrace outside the arches, its parapet and the grey slope below are scenery nobody walks on: no floor, and their wall lines go.",
+   "applies_to": {
+    "box": [
+     233,
+     276,
+     279,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "background",
+   "text": "The two long dark strips south of the hall are rocks, and the red and violet round shapes between them are a far-off palace. Both are only the view through the arches: not part of the map, and not on the game map.",
+   "applies_to": {
+    "box": [
+     220,
+     283,
+     286,
+     333
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "raised-floor",
+   "text": "The north of the hall, with a round tongue to the south around the middle pool, stands 4.5 to 4.9 yalms over the south of the hall. The edge is a sheer wall: a ledge all the way from the west wall to the east wall, no stairs and no ramp. The game map leaves this ledge out and draws the hall as one. The wall lines have two short gaps in it, near u 246 and u 268: the ledge runs on there.",
+   "applies_to": {
+    "box": [
+     240,
+     269,
+     272,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-hall-reach",
+   "text": "Not certain: whether people can get to the lower south of the hall (height -4.5). The data counts it as one floor with the north, but I found no stairs, and a few spots 4.4 yalms high along the edge could be an unseen barrier. The game map draws it as part of the hall, so it is shown as floor.",
+   "applies_to": {
+    "box": [
+     242,
+     270,
+     270,
+     287
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-and-pools",
+   "text": "The two small hexagons in the wall lines at (249, 273.5) and (263, 273.5) are two free-standing round pillars in the lower hall, cut off at the top. The three round blue faces are shallow pools on low bases, 0.5 to 1 yalm high, with four posts each: at (245.5, 266.5), (266.5, 266.5) and (256, 273). The brief has teleporter markers at both side pools. The dark square grilles in the hall and at the corridor's bends are set into the floor: plain floor.",
+   "applies_to": {
+    "box": [
+     242,
+     259,
+     270,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-narrows",
+   "text": "The corridor narrows to a doorway about 2 map units wide at (256, 248), (256, 232) and (264, 224): open ways, and the wall lines have gaps beside them that are wall. The first is the brief's door _201. Between (256, 237) and (256, 244) are stairs, up from 0 in the south to 4 in the north.",
+   "applies_to": {
+    "box": [
+     253,
+     219,
+     266,
+     257
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-end",
+   "text": "The way to Caedarva Mire leaves through the doorway at (264, 224), where the exit z202 lies. The data has another bend of corridor behind it, up to a closed double door at (272, 216), and the marker zone_5 stands in that bend. The game map lets the corridor run out near u 268 and does not draw the bend. The trim shows it, since it is walkable floor in the data. Not certain: whether people ever walk there, or whether it is only the piece behind the exit.",
+   "applies_to": {
+    "box": [
+     263,
+     215,
+     276,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes ceilings, the metal lattice over the corridor, cornices, the heads of pillars and the arches of the arcade. The game map draws none of these as shapes of their own; the arcade's line stays readable by its pillars and its sill.",
+   "applies_to": {
+    "box": [
+     239,
+     215,
+     276,
+     287
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "brief-p2-is-no-bridge",
+   "text": "The brief lists P2, P19 and P20 as upper floor, and P2 as a bar that crosses the floor. They are cornices along the walls, 9 to 14 yalms high, that nobody can get to. Marked as no floor: draw no bridge, no floor-L1 and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     241,
+     217,
+     274,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lifts-off-the-map",
+   "text": "The brief's floor doors _20r and _20s at px (874, 1962) and (874, 2006) lie far south of everything here, with no floor or geometry of this map near them. Draw nothing for them.",
+   "applies_to": {
+    "box": [
+     216,
+     488,
+     221,
+     504
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2510b3646173187d167e146b1bf13304e519b145",
+    "frame.json": "bd826f03867669897bac05d934ffacf0d328cfe5",
+    "walkable.geojson": "8d264b4e31e3394d22ead11f1b01364c0495e0a8"
+   },
+   "outputs": {
+    "trim.json": "8b9790fc81b65b5fe004b6b313bd86730cab629d"
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+turn1 | 524.0 | 9.2 | 0.9687 | 0.0249 | 0.0064 | 0.0000 | 0.0
+turn2 | 522.2 | 9.0 | 0.9686 | 0.0250 | 0.0064 | 0.0000 | 0.0
+turn3 | 524.0 | 9.2 | 0.9687 | 0.0249 | 0.0064 | 0.0000 | 0.0
+turn4 | 524.0 | 9.2 | 0.9687 | 0.0249 | 0.0064 | 0.0000 | 0.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 2101.5 m.u.² (bare 36.5 left out), visible in a layer 0.9485, in no trim's target 0.0209; by bake {'main': 0.9485}; unreached floor visible in a trim 0.0000
+
+turn1: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:175 zil_sco1 3.4 [256.3, 242.9, 268.9, 254.9] floor [57.0, 60.2] surface [60.0, 62.7]
+  0:173 zil_sco1 3.2 [242.9, 243.1, 254.9, 255.9] floor [53.0, 56.1] surface [56.0, 58.9]
+  0:174 zil_sco1 2.6 [243.1, 257.1, 254.7, 269.1] floor [48.7, 52.7] surface [52.0, 55.5]
+  0:176 zil_sco1 2.5 [257.1, 258.3, 268.7, 268.9] floor [60.7, 64.2] surface [64.3, 66.8]
+  0:173 zil_sco1 0.4 [242.7, 247.9, 244.1, 255.7] floor [54.0, 55.8] surface [57.4, 59.9]
+  0:174 zil_sco1 0.4 [247.9, 267.9, 255.9, 269.3] floor [50.0, 51.8] surface [54.4, 55.3]
+  0:175 zil_sco1 0.3 [256.5, 242.5, 264.3, 244.3] floor [58.0, 59.8] surface [61.4, 62.9]
+  0:176 zil_sco1 0.1 [267.9, 262.5, 268.9, 264.1] floor [63.6, 63.8] surface [66.4, 66.8]
+
+turn2: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:179 zil_sco1 3.4 [256.3, 242.9, 268.9, 254.9] floor [73.0, 76.2] surface [76.0, 78.7]
+  0:178 zil_sco1 3.2 [242.9, 243.1, 254.9, 255.9] floor [69.0, 72.1] surface [72.0, 74.9]
+  0:177 zil_sco1 2.6 [243.1, 257.1, 254.7, 269.1] floor [64.7, 68.7] surface [68.0, 71.5]
+  0:180 zil_sco1 2.5 [257.1, 258.3, 268.7, 268.9] floor [76.7, 80.2] surface [80.3, 82.8]
+  0:177 zil_sco1 0.4 [247.9, 267.9, 255.9, 269.3] floor [66.0, 67.8] surface [70.4, 71.3]
+  0:178 zil_sco1 0.4 [242.7, 247.9, 244.1, 255.7] floor [70.0, 71.8] surface [73.4, 75.9]
+  0:179 zil_sco1 0.3 [256.5, 242.5, 264.3, 244.3] floor [74.0, 75.8] surface [77.4, 78.9]
+  0:180 zil_sco1 0.1 [267.9, 262.5, 268.9, 264.1] floor [79.6, 79.8] surface [82.4, 82.8]
+
+turn3: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:183 zil_sco1 3.4 [256.3, 242.9, 268.9, 254.9] floor [89.0, 92.2] surface [92.0, 94.7]
+  0:182 zil_sco1 3.2 [242.9, 243.1, 254.9, 255.9] floor [85.0, 88.1] surface [88.0, 90.9]
+  0:181 zil_sco1 2.6 [243.1, 257.1, 254.7, 269.1] floor [80.7, 84.7] surface [84.0, 87.5]
+  0:184 zil_sco1 2.5 [257.1, 258.3, 268.7, 268.9] floor [92.7, 96.2] surface [96.3, 98.8]
+  0:181 zil_sco1 0.4 [247.9, 267.9, 255.9, 269.3] floor [82.0, 83.8] surface [86.4, 87.3]
+  0:182 zil_sco1 0.4 [242.7, 247.9, 244.1, 255.7] floor [86.0, 87.8] surface [89.4, 91.9]
+  0:183 zil_sco1 0.3 [256.5, 242.5, 264.3, 244.3] floor [90.0, 91.8] surface [93.4, 94.9]
+  0:184 zil_sco1 0.1 [267.9, 262.5, 268.9, 264.1] floor [95.6, 95.8] surface [98.4, 98.8]
+
+turn4: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:187 zil_sco1 3.4 [256.3, 242.9, 268.9, 254.9] floor [105.0, 108.2] surface [108.0, 110.7]
+  0:186 zil_sco1 3.2 [242.9, 243.1, 254.9, 255.9] floor [101.0, 104.1] surface [104.0, 106.9]
+  0:185 zil_sco1 2.6 [243.1, 257.1, 254.7, 269.1] floor [96.7, 100.7] surface [100.0, 103.5]
+  0:188 zil_sco1 2.5 [257.1, 258.3, 268.7, 268.9] floor [108.7, 112.2] surface [112.3, 114.8]
+  0:185 zil_sco1 0.4 [247.9, 267.9, 255.9, 269.3] floor [98.0, 99.8] surface [102.4, 103.3]
+  0:186 zil_sco1 0.4 [242.7, 247.9, 244.1, 255.7] floor [102.0, 103.8] surface [105.4, 107.9]
+  0:187 zil_sco1 0.3 [256.5, 242.5, 264.3, 244.3] floor [106.0, 107.8] surface [109.4, 110.9]
+  0:188 zil_sco1 0.1 [267.9, 262.5, 268.9, 264.1] floor [111.6, 111.8] surface [114.4, 114.8]
+passed (each layer and all floor at least 0.98): False
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again

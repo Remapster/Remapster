@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "86c0c18af959cc50ddddb27def5d8a7f7a183317",
+    "features.geojson": "97dd33041a9f9632b5f3440c1a773c7f5a1574db",
+    "frame.json": "acd6af5b39b194dceb9ed02023509bb71e129949",
+    "trim.json": "cc3dcc34cd45373f372231384dcfd83934222d6e",
+    "walkable.geojson": "1676a5844f6baf75874c57fc4e933b4cbf6ec904"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-hole",
+   "text": "The hole in the west end chamber is a real shaft: mg view --of zone shows it opening into a timbered chamber of a lower map, and the drop_h marker lies at its rim. It is drawn with data-hole. The game map shows plain floor there. Which map it lands on was not checked.",
+   "applies_to": {
+    "box": [
+     728,
+     984,
+     744,
+     1001
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-notches",
+   "text": "The bare shape at the north end of each of the three pond chambers is the place of the water, up to the chamber's north wall. The middle pond has water too, though the brief calls it unsure: the game map draws it like the others. The pond's edge on the floor side has no line yet: it is the decorator's.",
+   "applies_to": {
+    "box": [
+     808,
+     798,
+     1176,
+     827
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-doors",
+   "text": "Each of the three south tunnels ends at a door about 3.8 yalm wide, narrower than the tunnel, so the walls pinch in at y 1258. That is meant. The way beyond is a tunnel of map 196/15, full width again. The game map fades the three out earlier, near y 1230.",
+   "applies_to": {
+    "box": [
+     945,
+     1240,
+     1038,
+     1294
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-steps",
+   "text": "The drops of 1 to 2 yalm that svgq finish lists without a line are mostly track buffers, carts and loose rock, or the foot of the wall. The shelf along the walls of the pond chambers is a rock slope people walk up. None has a ledge, and the game map draws none.",
+   "applies_to": {
+    "box": [
+     712,
+     796,
+     1220,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "86c0c18af959cc50ddddb27def5d8a7f7a183317",
+    "features.geojson": "97dd33041a9f9632b5f3440c1a773c7f5a1574db",
+    "frame.json": "acd6af5b39b194dceb9ed02023509bb71e129949",
+    "trim.json": "cc3dcc34cd45373f372231384dcfd83934222d6e",
+    "walkable.geojson": "1676a5844f6baf75874c57fc4e933b4cbf6ec904"
+   },
+   "outputs": {
+    "drawing.svg": "96bb8d43c67c6bc1b85aa87aad99adc946fae8ad"
+   }
+  }
+ ]
+}

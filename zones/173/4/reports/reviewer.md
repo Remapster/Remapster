@@ -1,8 +1,8 @@
-# Review 1, map 173/4
+# Review 0, map 173/4
 
-- The two open passages in the north have no exit label: no file here says where they lead. A person who knows could add the names.
-- The pits are filled as dark rock, not water, against the brief's water table. The heights (about 7 yalm down) and the game's map agree with the decorator, so no finding.
-- The game's map shows only the south pool; the other 22 are drawn from the data. They make the narrow tunnels busier, but the ways stay readable.
-- The reach check calls the cave an island only because the brief lists no exits.
-- The drops the check lists were compared with the texture from above (corals, plants, shelves), not each in 3D.
-- Unsure: whether the strip behind the south pool deserves more than `low`. It is 1 to 2 yalm wide and leads nowhere.
+- The ticket's points are met: walls, floor, passages, pits. The map has no labels: the game map prints no name but the title, and both open ends are passages inside the zone.
+- F001, F002 and F003 are fixed. No new finding.
+- Unsure: the ponds have the greener pond colour. Whether the pools on the zone's other maps have the same one cannot be seen from here (Z-01).
+- Unsure: the game map draws only the south pool. The other 22 come from the data; the narrow east tunnels are busier for it, but the ways stay readable.
+- Four pools at the east end are drawn after the dark patch in the texture, larger than the water in the data. The texture agrees, so no finding.
+- The drops check still lists 16 spots. I compared them with the texture and the heights from above, not in 3D: they look like corals, flowers and shelves, which get no line.

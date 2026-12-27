@@ -1,0 +1,35 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the tunnels and the hall, open from above",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      159,
+      191,
+      321,
+      321
+     ],
+     "h": [
+      6,
+      19
+     ],
+     "why": "flat rock tops round and between the tunnels, mostly 12 yalm up, over walls that rise about 10 yalm in 3 to 5; the cave floor lies between -6.6 and 3, its wall niches at 5 to 6"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the two passages and the high parts of the walls; the hall itself has no roof"
+    }
+   ]
+  }
+ ]
+}

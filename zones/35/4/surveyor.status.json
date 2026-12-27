@@ -1,0 +1,268 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.982; all floor 0.982); marked not floor, in none of these shares: 120.6 m.u.² of reached floor: halls.ops[0] 23.7 (south-west hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach); halls.ops[1] 23.7 (south-east hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach); halls.ops[2] 23.7 (north hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach); halls.ops[3] 24 (east hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach); halls.ops[4] 25.6 (west hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "second-arm-list",
+   "text": "The game map draws two arms on each hall, opposite each other. The data has only one: south-west hall east, south-east hall east, north hall west, east hall north, west hall south. Where the second would be there is neither floor nor geometry, in this map or in the rest of the zone; the hall's wall has a closed door plate there. No trim removes it. By F-04 no floor is drawn there.",
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-second-arm-south-west",
+   "text": "south-west hall: the west arm of the game map has no floor in the data (see second-arm-list).",
+   "applies_to": {
+    "box": [
+     152,
+     378,
+     178,
+     390
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-second-arm-south-east",
+   "text": "south-east hall: the west arm of the game map has no floor in the data (see second-arm-list).",
+   "applies_to": {
+    "box": [
+     280,
+     378,
+     306,
+     390
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-second-arm-north",
+   "text": "north hall: the east arm of the game map has no floor in the data (see second-arm-list).",
+   "applies_to": {
+    "box": [
+     270,
+     138,
+     296,
+     150
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-second-arm-east",
+   "text": "east hall: the south arm of the game map has no floor in the data (see second-arm-list).",
+   "applies_to": {
+    "box": [
+     378,
+     254,
+     390,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-second-arm-west",
+   "text": "west hall: the north arm of the game map has no floor in the data (see second-arm-list).",
+   "applies_to": {
+    "box": [
+     122,
+     200,
+     134,
+     226
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-south-west",
+   "text": "The middle of the hall: a low ring, four pillars at its corners and a device in the centre. The pictures show open pits and broken lattice inside and beside the ring, but the data has walkable floor over them at about 4 yalm: floor, not a hole. Removed here: the pillars above 2 yalm over the floor, the upper ring at 14 to 15 yalm and the stack of devices (up to 29 yalm). They hang over the middle and nobody can reach them, so they are not floor. The brief lists the ring as a level 1 piece that crosses the floor (P5 to P9): do not draw it as a bridge.",
+   "applies_to": {
+    "box": [
+     187,
+     379,
+     197,
+     389
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-south-east",
+   "text": "The middle of the hall: a low ring, four pillars at its corners and a device in the centre. The pictures show open pits and broken lattice inside and beside the ring, but the data has walkable floor over them at about 4 yalm: floor, not a hole. Removed here: the pillars above 2 yalm over the floor, the upper ring at 14 to 15 yalm and the stack of devices (up to 29 yalm). They hang over the middle and nobody can reach them, so they are not floor. The brief lists the ring as a level 1 piece that crosses the floor (P5 to P9): do not draw it as a bridge.",
+   "applies_to": {
+    "box": [
+     315,
+     379,
+     325,
+     389
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-north",
+   "text": "The middle of the hall: a low ring, four pillars at its corners and a device in the centre. The pictures show open pits and broken lattice inside and beside the ring, but the data has walkable floor over them at about 4 yalm: floor, not a hole. Removed here: the pillars above 2 yalm over the floor, the upper ring at 14 to 15 yalm and the stack of devices (up to 29 yalm). They hang over the middle and nobody can reach them, so they are not floor. The brief lists the ring as a level 1 piece that crosses the floor (P5 to P9): do not draw it as a bridge.",
+   "applies_to": {
+    "box": [
+     251,
+     139,
+     261,
+     149
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-east",
+   "text": "The middle of the hall: a low ring, four pillars at its corners and a device in the centre. The pictures show open pits and broken lattice inside and beside the ring, but the data has walkable floor over them at about 4 yalm: floor, not a hole. Removed here: the pillars above 2 yalm over the floor, the upper ring at 14 to 15 yalm and the stack of devices (up to 29 yalm). They hang over the middle and nobody can reach them, so they are not floor. The brief lists the ring as a level 1 piece that crosses the floor (P5 to P9): do not draw it as a bridge.",
+   "applies_to": {
+    "box": [
+     379,
+     235,
+     389,
+     245
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-west",
+   "text": "The middle of the hall: a low ring, four pillars at its corners and a device in the centre. The pictures show open pits and broken lattice inside and beside the ring, but the data has walkable floor over them at about 4 yalm: floor, not a hole. Removed here: the pillars above 2 yalm over the floor, the upper ring at 14 to 15 yalm and the stack of devices (up to 29 yalm). They hang over the middle and nobody can reach them, so they are not floor. The brief lists the ring as a level 1 piece that crosses the floor (P5 to P9): do not draw it as a bridge.",
+   "applies_to": {
+    "box": [
+     123,
+     235,
+     133,
+     245
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "moat",
+   "text": "The dark band between the outer ring and the raised middle (about 2.7 yalm) is a sunken moat without walkable floor. Two short ramps cross it: on the north and south sides in the south-west, south-east and north halls, on the west and east sides in the west and east halls. The other two sides only have a bulge towards each other, no crossing.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-lines-corners",
+   "text": "The wall lines square off the outer corners of the halls, where I compared them, or leave them open. The real corners are cut off at an angle, as the walkable floor and the game map show. The outline of the six-sided room at the end of each arm has gaps, and strokes run into the room from it: those are lattice and ring, not walls. Take both outlines from the edge of the walkable floor. A line across the arm about 24 map units from the hall's centre is a door plate: the way is open there.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors",
+   "text": "Black bars in the pictures are door plates. The two on each arm, at the hall and halfway along it, stand on the walkable way: openings. Those on the hall's other three sides have no floor behind them: the wall is closed there, with a shallow niche.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-walls-cut",
+   "text": "The outer walls lean in over the floor from about 2 yalm up, so the cut takes them off above that. The floor's rim now shows; no shape of the game map is lost by it.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   },
+   "outputs": {
+    "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0"
+   }
+  }
+ ]
+}

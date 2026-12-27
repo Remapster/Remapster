@@ -1,0 +1,162 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls, corridors and side chambers of the temple under their ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "ceilings, vaults and door lintels over the halls; the lowest lintel is 3 over its floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      143,
+      337,
+      262,
+      366
+     ],
+     "h": [
+      3.5,
+      30
+     ],
+     "why": "ledges on the walls, pillars and door lintels of the square hall, its corridors and side chambers; the floor here is at 0 to 2"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      276,
+      208,
+      337
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "window sills, pillar tops and the ledge under the roof of the garden; its floor is at -1.5 to 0.7"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      183,
+      212,
+      262,
+      276
+     ],
+     "h": [
+      3,
+      30
+     ],
+     "why": "wall ledges round the eight-sided hall, its corridors and the G-7 crossing; the floor is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      221,
+      203,
+      230,
+      212
+     ],
+     "h": [
+      3.5,
+      30
+     ],
+     "why": "wall ledge and roots at the foot of the northern stairs, floor at 0 to 1"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      276,
+      330,
+      347
+     ],
+     "h": [
+      3,
+      30
+     ],
+     "why": "wall ledges and lintels of the H corridor, its side chambers and the wide halls; the floor is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262,
+      246,
+      330,
+      276
+     ],
+     "h": [
+      3,
+      30
+     ],
+     "why": "wall ledges of the wide hall in I-8/J-8; the floor is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      308,
+      183,
+      366,
+      246
+     ],
+     "h": [
+      3,
+      30
+     ],
+     "why": "wall ledges and roots of the J corridor and the wide hall in J-6; the floor is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      346,
+      107,
+      368,
+      183
+     ],
+     "h": [
+      3.5,
+      30
+     ],
+     "why": "wall ledges and lintels of the K corridor and its two side chambers; the floor is at 0 to 1"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      187,
+      171,
+      210,
+      196
+     ],
+     "h": [
+      11.2,
+      30
+     ],
+     "why": "wall ledges of the upper corridor in F-6; the floor is at 8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      286,
+      80,
+      335,
+      100
+     ],
+     "h": [
+      11.2,
+      30
+     ],
+     "why": "wall ledges of the upper corridor in I-3/J-3; the floor is at 8"
+    }
+   ]
+  }
+ ]
+}

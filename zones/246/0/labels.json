@@ -120,171 +120,167 @@
       "type": "exit"
     },
     {
-      "id": "bridge.harbor",
-      "type": "place",
       "anchor": {
         "map": [
           1300,
           985
         ]
       },
+      "id": "bridge.harbor",
       "label": {
-        "text": "Harbor Bridge",
+        "align": "center",
         "offset": [
           112,
           -50
         ],
-        "align": "center",
+        "text": "Harbor Bridge",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1412, 943)"
+      "note": "gamemap: printed at (1412, 943)",
+      "type": "place"
     },
     {
-      "id": "agency.north",
-      "type": "door",
       "anchor": {
         "map": [
-          1097,
+          1097.5,
           896
         ]
       },
+      "id": "agency.north",
       "label": {
-        "text": "Air Travel Agency",
+        "align": "center",
         "offset": [
           0,
           0
         ],
-        "align": "center",
-        "valign": "middle",
-        "wrap": 105
+        "text": "Air\nTravel\nAgency",
+        "valign": "middle"
       },
-      "note": "gamemap: printed at (1109, 865); there it runs across the walls of both halls, so it stands wrapped, in a smaller type, between the two halls it names"
+      "note": "gamemap: printed at (1109, 865); size, place and line breaks as given in labels-larger-again",
+      "type": "region"
     },
     {
-      "id": "agency.south",
-      "type": "door",
       "anchor": {
         "map": [
-          1097,
+          1097.5,
           1152
         ]
       },
+      "id": "agency.south",
       "label": {
-        "text": "Air Travel Agency",
+        "align": "center",
         "offset": [
           0,
           0
         ],
-        "align": "center",
-        "valign": "middle",
-        "wrap": 105
+        "text": "Air\nTravel\nAgency",
+        "valign": "middle"
       },
-      "note": "gamemap: printed at (1109, 1176); there it runs across the walls of both halls, so it stands wrapped, in a smaller type, between the two halls it names"
+      "note": "gamemap: printed at (1109, 1176); size, place and line breaks as given in labels-larger-again",
+      "type": "region"
     },
     {
+      "anchor": {
+        "map": [
+          994,
+          600
+        ]
+      },
       "id": "dock.sandoria",
-      "type": "water_name",
-      "anchor": {
-        "map": [
-          995,
-          620
-        ]
-      },
       "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
         "text": "San d'Oria",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center",
         "valign": "middle",
         "rotate": -90
       },
-      "note": "gamemap: printed at (994, 576)"
+      "note": "gamemap: printed at (994, 576); size, place and line breaks as given in labels-larger-again",
+      "type": "place"
     },
     {
+      "anchor": {
+        "map": [
+          1194,
+          640
+        ]
+      },
       "id": "dock.kazham",
-      "type": "water_name",
-      "anchor": {
-        "map": [
-          1197,
-          620
-        ]
-      },
       "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
         "text": "Kazham",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center",
         "valign": "middle",
         "rotate": -90
       },
-      "note": "gamemap: printed at (1196, 598)"
+      "note": "gamemap: printed at (1196, 598); size, place and line breaks as given in labels-larger-again",
+      "type": "place"
     },
     {
+      "anchor": {
+        "map": [
+          990,
+          1433
+        ]
+      },
       "id": "dock.bastok",
-      "type": "water_name",
-      "anchor": {
-        "map": [
-          992,
-          1428
-        ]
-      },
       "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
         "text": "Bastok",
-        "offset": [
-          0,
-          0
-        ],
-        "align": "center",
         "valign": "middle",
         "rotate": -90
       },
-      "note": "gamemap: printed at (992, 1432)"
+      "note": "gamemap: printed at (992, 1432); size, place and line breaks as given in labels-larger-again",
+      "type": "place"
     },
     {
-      "id": "dock.windurst",
-      "type": "water_name",
       "anchor": {
         "map": [
-          1195,
-          1428
+          1194,
+          1440
         ]
       },
+      "id": "dock.windurst",
       "label": {
-        "text": "Windurst",
+        "align": "center",
         "offset": [
           0,
           0
         ],
-        "align": "center",
+        "text": "Windurst",
         "valign": "middle",
         "rotate": -90
       },
-      "note": "gamemap: printed at (1195, 1455)"
+      "note": "gamemap: printed at (1195, 1455); size, place and line breaks as given in labels-larger-again",
+      "type": "place"
     },
     {
-      "id": "shop.dutyfree",
-      "type": "building",
       "anchor": {
         "map": [
           1002,
           1037
         ]
       },
+      "id": "shop.dutyfree",
       "label": {
-        "text": "Duty-Free Shop",
+        "align": "right",
         "offset": [
           -140,
           363
         ],
-        "align": "right",
+        "text": "Duty-Free Shop",
         "valign": "middle",
         "wrap": 200
       },
-      "note": "gamemap: printed at (882, 1634); moved up along the same leader, nearer to the shop",
       "leader": {
         "points": [
           [
@@ -295,27 +291,27 @@
         "shape": "elbow",
         "start": "dot"
       },
-      "room": 469
+      "note": "gamemap: printed at (882, 1634); moved up along the same leader, nearer to the shop",
+      "room": 469,
+      "type": "building"
     },
     {
-      "id": "shop.stables",
-      "type": "building",
       "anchor": {
         "map": [
           1228,
           1018
         ]
       },
+      "id": "shop.stables",
       "label": {
-        "text": "Chocobo Stables",
+        "align": "left",
         "offset": [
           192,
           164
         ],
-        "align": "left",
+        "text": "Chocobo Stables",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1627, 1194)",
       "leader": {
         "points": [
           [
@@ -326,7 +322,9 @@
         "shape": "straight",
         "start": "dot"
       },
-      "room": 468
+      "note": "gamemap: printed at (1627, 1194)",
+      "room": 468,
+      "type": "building"
     }
   ],
   "units": "px"

@@ -1,0 +1,200 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (castle 0.983; all floor 0.981); marked not floor, in none of these shares: 934.6 m.u.² of reached floor: castle.ops[3] 322.5 (tops and ledges of the outer walls to the west, north and south, 17 yalms and more over the halls: nobody gets up there); castle.ops[4] 120.1 (top and ledges of the outer wall to the east, 17 yalms and more over the corridor: nobody gets up there); castle.ops[5] 492.1 (tops of the hall walls at 31.5 and the ledges just under them, 2.6 yalms and more over the highest hall floor (24): a rim 1 to 2 yalms wide with nothing leading up to it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fd4d21513d87a015e45ee8621ae50580a323d659",
+    "frame.json": "02f301aafbdb1d68e6efb38030d4b3d9a10a0505",
+    "walkable.geojson": "919ab5fa588f781dd6a03c3ce9db52095ce9e810"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "outer-walls",
+   "text": "The game map draws the outer walls to the west (x 178) and east (x 318), with a bend in to each gate. The trim keeps them, but the wall lines have none there, as no walkable floor lies beside them: take them from the picture.",
+   "applies_to": {
+    "box": [
+     176,
+     170,
+     320,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-walls-north-south",
+   "text": "The outer walls to the north (y 178) and south (y 318) are removed: they stand far from any floor and the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     166,
+     176,
+     298,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-tops",
+   "text": "The tops of the two gates are kept, as the game map draws them. They cover a strip of about 3.5 square map units of floor at each gate. At the west gate the two aisles (floor at 20 yalms) run on under it to 161/2; at the east gate the way to Xarcabard runs under it. The gate top is no wall across these ways.",
+   "applies_to": {
+    "box": [
+     176,
+     234,
+     184,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-gate-front",
+   "text": "The lower front of the west gate is cut at 25 yalms, as it hung over the two aisles. The two white squares at (183.6, 246) and (183.6, 250) are its solid pillars, not holes in the floor.",
+   "applies_to": {
+    "box": [
+     181,
+     241,
+     185,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rooms-behind-doors",
+   "text": "Two square rooms, each with a narrow way to it from a door (_4h5 to the north, _4h0 to the south). The game map does not draw the rooms or the ways. They are real floor at 24 yalms, visible in the trim.",
+   "applies_to": {
+    "box": [
+     211,
+     218,
+     221,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-heights",
+   "text": "In the cross-shaped hall the middle is at 24 yalms and the aisles round it at 20: the inner line is a drop. The north and south halls have a raised middle at 24 too, open to the west by a ramp down to 20.",
+   "applies_to": {
+    "box": [
+     193,
+     209,
+     223,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-lines-uneven",
+   "text": "Some traced lines along straight hall walls lean by 1 to 2 map units or step in and out (east walls of the north, south and cross-shaped halls, both sides of the corridor to the east), because the walls have a bulging foot. In the picture these walls are straight.",
+   "applies_to": {
+    "box": [
+     193,
+     209,
+     315,
+     287
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-tunnel",
+   "text": "The way from the east gate to Xarcabard is a closed tunnel that goes down from 12 to -12 yalms; its ceiling is removed. The game map draws it openly with solid sides. Part of its sides, x 314 to 337, has no traced line.",
+   "applies_to": {
+    "box": [
+     314,
+     262,
+     357,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-tops-not-floor",
+   "text": "The cover lists 5 patches that no picture shows, marked as not floor. Four are the tops of the hall walls, about 7 yalms over the floor, and one is the top of the outer wall in the south-west. Nothing in the views leads up to them.",
+   "applies_to": {
+    "box": [
+     166,
+     205,
+     290,
+     322
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fd4d21513d87a015e45ee8621ae50580a323d659",
+    "frame.json": "02f301aafbdb1d68e6efb38030d4b3d9a10a0505",
+    "walkable.geojson": "919ab5fa588f781dd6a03c3ce9db52095ce9e810"
+   },
+   "outputs": {
+    "trim.json": "b3c3311e453c4b72ad5e3b4fe32c79d4ba711724"
+   }
+  }
+ ]
+}

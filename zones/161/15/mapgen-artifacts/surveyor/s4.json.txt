@@ -1,0 +1,28 @@
+trim: scratch/s4.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+castle | 5281.0 | 33.8 | 0.9784 | 0.0216 | 0.0000 | 0.0000 | 179.4
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 5247.1 m.u.² (bare 33.8 left out), visible in a layer 0.9784, in no trim's target 0.0000; by bake {'main': 0.9784}; unreached floor visible in a trim 0.8927
+
+castle: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:55 c_01c_a 7.0 [273.9, 290.1, 277.4, 293.4] floor [-4.0, 5.7] surface [7.9, 8.1]
+  0:44 c_01c_a 6.9 [218.6, 202.7, 222.1, 206.1] floor [-4.0, 5.7] surface [7.9, 8.1]
+  0:47 c_01c_a 6.9 [273.9, 202.7, 277.4, 206.1] floor [-4.0, 5.7] surface [7.9, 8.1]
+  0:51 c_01c_a 6.8 [218.7, 290.1, 222.1, 293.4] floor [-4.0, 5.7] surface [7.9, 8.1]
+  0:52 c_01d 6.6 [225.9, 282.6, 229.3, 286.1] floor [-4.0, 1.9] surface [3.9, 4.3]
+  0:56 c_01d 6.6 [273.9, 282.6, 277.4, 286.1] floor [-4.0, 1.9] surface [3.9, 4.3]
+  0:48 c_01d 6.5 [266.6, 209.9, 270.1, 213.4] floor [-4.0, 1.9] surface [3.9, 4.3]
+  0:142 c_01d 6.5 [218.7, 209.9, 222.1, 213.4] floor [-4.0, 1.9] surface [3.9, 4.3]
+  0:43 c_01b 5.2 [225.8, 209.8, 229.8, 213.8] floor [-4.0, 6.5] surface [-0.1, 9.0]
+  0:46 c_01b 5.1 [273.8, 209.8, 277.9, 213.8] floor [-4.0, 6.5] surface [-0.1, 9.0]
+  0:50 c_01b 5.0 [218.2, 282.1, 222.2, 286.1] floor [-4.0, 6.2] surface [-0.1, 9.0]
+  0:54 c_01b 5.0 [266.1, 282.1, 270.1, 286.1] floor [-4.0, 6.2] surface [-0.1, 9.0]
+  0:53 c_01a 1.6 [263.4, 291.6, 268.4, 302.1] floor [-4.0, 2.8] surface [4.3, 5.0]
+  0:42 c_01a 1.5 [227.6, 193.9, 232.6, 204.4] floor [-4.0, 2.6] surface [4.3, 5.0]
+  0:49 c_01a 1.4 [227.6, 291.6, 232.6, 302.1] floor [-4.0, 2.5] surface [4.3, 5.0]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  castle.ops[0] | box [176, 176, 320, 320] h [8.5, 30] | 201.0 | tops of ceiling ribs, door lintels, the rotundas' upper rim (24) and an object above the corridor ceiling (20): the highest real floor is 8.05
+passed (each layer and all floor at least 0.98): False

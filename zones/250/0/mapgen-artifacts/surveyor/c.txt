@@ -1,0 +1,68 @@
+trim: out/trim.json
+Floor no picture shows: 72 places of 20 m.u.² or more, 21842.7 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+30 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1039,868 px (box [996, 835, 1088, 908]): 213.5 m.u.², height 15 to 24.3, under it other floor at 6.9; nobody reaches it, but it crosses from ground to ground
+  at 731,1017 px (box [677, 972, 768, 1084]): 209.5 m.u.², height 17 to 22, under it other floor at 10; nobody reaches it, but it crosses from ground to ground
+  at 897,1097 px (box [861, 1072, 925, 1124]): 111.2 m.u.², height 19.3 to 23, under it other floor at 10; nobody reaches it, but it crosses from ground to ground
+  at 1140,1116 px (box [1120, 1077, 1162, 1152]): 110.4 m.u.², height 22.3 to 24.9, under it other floor at 12.9; nobody reaches it, but it crosses from ground to ground
+  at 1004,1273 px (box [988, 1242, 1024, 1316]): 87.4 m.u.², height 20.5 to 25.3, under it other floor at 10.1; nobody reaches it, but it crosses from ground to ground
+  at 556,1038 px (box [524, 1020, 589, 1049]): 85 m.u.², height 18.3 to 20.9, under it other floor at 8.9; nobody reaches it, but it crosses from ground to ground
+  at 1172,1256 px (box [1140, 1240, 1206, 1277]): 81.2 m.u.², height 22.3 to 25.7, under it other floor at 12.6; nobody reaches it, but it crosses from ground to ground
+  at 949,730 px (box [936, 678, 972, 781]): 109 m.u.², height 2.5, under it water at -9.5; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1000,729 px (box [972, 712, 1023, 747]): 94.5 m.u.², height 2.5, under it water at -8; the data says players reach it; marked as not floor
+  at 1136,922 px (box [1099, 916, 1173, 931]): 56.4 m.u.², height 14.1 to 19.2, under it other floor at 8.5; the data says players reach it; marked as not floor
+  and 20 smaller, 782.7 m.u.² in all
+42 that nobody reaches, 19901.9 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1160,1078 px (box [780, 620, 1344, 1472]): 10640.6 m.u.², height 13.8 to 26, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 696,861 px (box [524, 704, 848, 1076]): 3865.3 m.u.², height 13.2 to 22, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 972,1000 px (box [871, 859, 1064, 1102]): 1414.9 m.u.², height 15 to 22.6, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 720,1171 px (box [584, 994, 794, 1344]): 1321.2 m.u.², height 17.6 to 22.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1102,1203 px (box [1006, 1066, 1178, 1292]): 905.2 m.u.², height 18.5 to 26, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1052,1175 px (box [1044, 1138, 1062, 1211]): 70 m.u.², height 18.9 to 22.7, under it other floor at 8.5; open to the sky untrimmed
+  at 1136,1001 px (box [1100, 992, 1172, 1011]): 69.6 m.u.², height 21.9 to 25.7, under it other floor at 11.6; open to the sky untrimmed
+  at 1059,1380 px (box [1050, 1343, 1068, 1416]): 69.2 m.u.², height 21.9 to 25.7, under it other floor at 12; open to the sky untrimmed
+  at 1136,944 px (box [1100, 935, 1172, 953]): 69.2 m.u.², height 21.9 to 25.7, under it other floor at 11.6; open to the sky untrimmed
+  at 1143,1378 px (box [1133, 1343, 1152, 1416]): 67 m.u.², height 21.9 to 26.2, under it other floor at 12; open to the sky untrimmed
+  smaller, place in px and m.u.²: 1012,1108 64; 1012,1137 64; 1012,1167 64; 1012,1196 64; 870,995 53.9; 972,1109 52.5; 972,1137 52.5; 972,1167 52.5; 972,1195 52.5; 1051,1109 52.5; 1051,1137 52.5; 1051,1167 52.5; 1051,1195 52.5; 1199,1192 52.5; 1228,1192 52.5; 1256,1192 52.5; 1284,1192 52.5; 587,986 45; 1256,1160 39.7; 1285,1160 39.7; 582,894 39.1; 1228,1160 38.1; 970,1191 36.6; 1280,1193 36.5; 1199,1162 31.2; 1058,1081 28.4; 580,897 25.9; 1011,1221 24.3; 943,1112 22.1; 765,1128 21.4
+  and 2 more, which are smaller still, marked as not floor or not drawn at all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+street | 6180.8 | 0.0 | 0.9949 | 0.0051 | 0.0000 | 0.0000 | 15128.6
+under-platform | 525.6 | 0.0 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 15326.3
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 6706.4 m.u.² (bare 0.0 left out), visible in a layer 0.9953, in no trim's target 0.0000; by bake {'main': 0.9948, 'sa505': 1.0, 'sa506': 1.0, 'sa507': 1.0, 'sa508': 1.0, 'sa509': 1.0, 'sa510': 1.0, 'sa511': 1.0}; unreached floor visible in a trim 0.4624
+
+street: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:374 ka_h_koya00 4.4 [271.3, 337.1, 271.9, 344.5] floor [11.0, 11.0] surface [13.4, 13.5]
+  0:375 ka_h_koya00 4.3 [278.5, 345.1, 278.9, 352.5] floor [11.0, 11.0] surface [13.4, 13.5]
+  0:376 ka_h_koya00 4.3 [256.1, 285.9, 256.5, 293.3] floor [8.0, 8.0] surface [10.4, 10.5]
+  0:370 ka_h_koya00 4.1 [316.3, 291.3, 323.7, 291.7] floor [14.0, 14.0] surface [16.4, 16.5]
+  0:377 ka_h_koya00 2.8 [249.1, 293.9, 249.3, 301.3] floor [8.0, 8.0] surface [10.4, 10.5]
+  0:1366 ka_shop 1.5 [142.9, 237.7, 143.7, 239.1] floor [10.0, 10.0] surface [12.4, 12.4]
+  0:1374 ka_shop 1.5 [142.9, 231.3, 143.7, 232.7] floor [10.0, 10.0] surface [12.4, 12.4]
+  0:1375 ka_shop 1.5 [142.9, 244.1, 143.7, 245.5] floor [10.0, 10.0] surface [12.4, 12.4]
+  0:442 ka_shop 1.4 [222.1, 209.5, 223.5, 210.5] floor [4.0, 4.3] surface [6.4, 6.4]
+  0:443 ka_shop 1.4 [252.1, 273.5, 253.5, 274.3] floor [8.0, 8.0] surface [10.4, 10.4]
+  0:444 ka_shop 1.2 [274.1, 325.7, 275.5, 326.5] floor [11.0, 11.3] surface [13.4, 13.4]
+  0:444 ka_shop 0.6 [273.3, 325.5, 275.5, 328.1] floor [11.0, 11.1] surface [13.2, 13.4]
+  0:1375 ka_shop 0.4 [142.9, 243.5, 144.3, 246.1] floor [10.0, 10.0] surface [12.2, 12.4]
+  0:751 _ka_w04_h 0.3 [185.9, 276.1, 187.7, 278.9] floor [10.0, 10.0] surface [11.8, 12.4]
+  0:1366 ka_shop 0.3 [142.9, 237.5, 144.1, 239.7] floor [10.0, 10.0] surface [12.2, 12.9]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 0 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa512 0.000 scenery: in no trim
+  sa505 1.000: street 1.000
+  sa506 1.000: street 1.000
+  sa507 1.000: street 1.000
+  sa508 1.000: street 1.000
+  sa509 1.000: street 1.000
+  sa510 1.000: street 1.000
+  sa511 1.000: street 1.000
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  street.ops[2] | box [270, 228, 296, 258] h [13.5, 19.6] | 258.5 | eaves and porch roofs of the two north-east huts, 3 yalms over the platform at 11
+  street.ops[3] | box [235, 280, 271, 304] h [10.2, 14.6] | 244.4 | eaves and porch roofs of the two middle huts, 3 yalms over the platform at 8
+  street.ops[4] | box [257, 331, 293, 355] h [13.2, 17.6] | 255.2 | eaves and porch roofs of the two south huts, 3 yalms over the platform at 11
+  street.ops[5] | box [302, 290, 326, 306] h [16.2, 20.6] | 125.8 | eaves and porch roof of the east hut, 3 yalms over the platform at 14
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

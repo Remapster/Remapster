@@ -91,21 +91,20 @@
       "type": "exit"
     },
     {
-      "id": "place.delkfutts-tower",
-      "type": "building",
       "anchor": {
         "map": [
           700,
           746
         ]
       },
+      "id": "place.delkfutts-tower",
       "label": {
-        "text": "Delkfutt's Tower",
+        "align": "center",
         "offset": [
           -38,
           -213
         ],
-        "align": "center",
+        "text": "Delkfutt's Tower",
         "valign": "middle",
         "wrap": 200
       },
@@ -119,27 +118,24 @@
         "shape": "straight",
         "start": "none"
       },
-      "note": "gamemap: printed at (576, 642); the cave this map adds lies there, so it stands north of the cave with a leader to the tower"
+      "note": "gamemap: printed at (576, 642); the cave this map adds lies there, so it stands north of the cave with a leader to the tower",
+      "type": "building"
     },
     {
-      "id": "water.sea-of-shumeyo",
-      "type": "sea",
       "anchor": {
         "map": [
-          1410,
-          416
+          1414,
+          386
         ]
       },
+      "id": "water.sea-of-shumeyo",
       "label": {
-        "text": "Sea\nof\nShumeyo",
-        "offset": [
-          0,
-          0
-        ],
         "align": "center",
+        "text": "Sea of Shumeyo",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1410, 388); moved down so that no grid line runs through a word"
+      "note": "gamemap: printed at (1410, 388); place, type and line breaks from water-names.json",
+      "type": "sea"
     }
   ],
   "units": "px"

@@ -1,0 +1,262 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+    "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+    "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+    "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+    "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+    "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+    "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+    "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+    "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "holes",
+   "text": "The brown shapes in the corridors are 20 holes in the paving, marked data-hole: floor of map 200/16 lies about 12 yalm below. The game map does not draw them. Some were drawn up to about 2 px smaller so that the narrow way between them stays visible. They need no arrow.",
+   "applies_to": {
+    "box": [
+     920,
+     984,
+     1144,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cell-ways",
+   "text": "Two holes close the corridors at (928, 1056) and (1056, 1056) from side to side; the way round goes through the cells on the outer side. That is why the four doorways from cell to cell are drawn, although the game map leaves them out: (960, 1034), (1024, 1078), (906, 1056), (1078, 1056). The doorways are cut about 7 to 8 px wide in the lines, so that about their true 5 px stays open between the inked ends.",
+   "applies_to": {
+    "box": [
+     896,
+     1024,
+     1088,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hole-doorways",
+   "text": "The holes at (989, 1040) and (992, 1070) lie right at doorways of cells, so their outline runs close to or into the opening. That is so in the data.",
+   "applies_to": {
+    "box": [
+     984,
+     1034,
+     1000,
+     1078
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-stairs",
+   "text": "ledge-1 at y 941 is where the flight has collapsed: about 1.7 yalm down, from north to south. The game map does not show it. F002 asks the decorator for a red arrow here, as on 200/2. Still open: a rubble block about 1 yalm high at the west wall, (1051, 943), may let people climb back up; the pictures do not settle it.",
+   "applies_to": {
+    "box": [
+     1048,
+     934,
+     1064,
+     952
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-16",
+   "text": "The low corridor (height -6) leads on south to 200/16 under the upper corridor. The data ends at y 896; the faded floor starts at y 886, 10 px early, because the preview fades a way only from 32 px of length and with no other floor on it. The two corridors do not join, although the game map lets them run together.",
+   "applies_to": {
+    "box": [
+     920,
+     880,
+     936,
+     924
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-bend",
+   "text": "The exit to Sauromugue Champaign is at the pillars, y 830. The bend to the west north of it is real floor and is drawn as the way past the exit (floor-2, context), fading out at (864, 768) where the data ends, as on 200/2 (F003). The game map leaves the bend out. The exit's arrow can start at the new end.",
+   "applies_to": {
+    "box": [
+     844,
+     764,
+     872,
+     832
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate",
+   "text": "The east wall of the hall is open at the gate _5k0, the passage to 200/2, although the game map draws it closed.",
+   "applies_to": {
+    "box": [
+     1144,
+     1108,
+     1184,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-thickness",
+   "text": "The thin walls between corridor and cells, and between the cells, are one line each, as on the game map; in the data they are 2 to 4 px thick.",
+   "applies_to": {
+    "box": [
+     896,
+     1024,
+     1088,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs left as plain floor, boxes in px: 858-870 x 845-882; 903-920 x 922-934; 922-934 x 935-954; 974-1011 x 858-870; 1050-1062 x 903-921; 1062-1082 x 922-934; and the upper rest of the broken flight, 1050-1062 x 935-941.",
+   "applies_to": {
+    "box": [
+     856,
+     845,
+     1084,
+     956
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-15-end",
+   "text": "wall-15 runs up to (998, 1075) and back down to (998, 1086) on purpose: with a free end there, compose pulls it onto the hole wall-52 and the wall slants.",
+   "applies_to": {
+    "box": [
+     992,
+     1069,
+     1004,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+    "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+    "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+    "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+    "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+   },
+   "outputs": {
+    "drawing.svg": "34a3066d73467bde2b111b10d0085d16243bc47f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+    "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+    "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+    "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+    "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+   },
+   "outputs": {
+    "drawing.svg": "8e48fbc7a9c5a933da23f4a4e02d69824cb19ece"
+   }
+  }
+ ]
+}

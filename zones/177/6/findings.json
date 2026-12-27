@@ -1,0 +1,263 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177/6",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:38Z",
+   "reviewed": {
+    "decor.svg": "a451317ee460558531220a959c739002bf019344",
+    "drawing.svg": "a76ff2722b12a3b18d115d7f24e2db5572b04736",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ccea75cb829f840a924c09e30dece9773e94b4df"
+   },
+   "coverage": {
+    "G-6": "north-west hall, round as in the data; its wall is closed and smooth, the wall pillars are rightly left out",
+    "H-6": "the hall opens into the north corridor at its true width; both corridor walls join the hall",
+    "G-7": "the hall opens into the west corridor, no wall across; walls even and joined",
+    "H-7": "south-east arc of the hall, closed; nothing else in the data here",
+    "I-6": "north corridor turns south in an even bend, both walls joined, floor clean",
+    "I-7": "east corridor with the two small rooms; _mxm and _mxn are open at the door's 12 px; no rooms of their own in the data (R-02), so floor with walls is right; the hanging roots are rightly not drawn (L-09)",
+    "H-8": "the middle corridor runs into the middle hall, open, corners joined and on the edge of the floor",
+    "I-8": "the east corridor runs into the middle hall, open; the corner at (1140, 1072) follows the floor and not the traced line",
+    "G-8": "west corridor with two small rooms; _mxo and _mxp are open at the door's 12 px; the junction with the middle corridor is clean",
+    "G-9": "south-west hall, wall closed but for its mouth; the light disc is the laid hexagon tile of the texture (F-01), without a line as people walk over its edge; _mxq has no line in the check because the corridor itself is the opening, and the way is open",
+    "H-9": "the middle hall opens into the south-west corridor, corners joined, way open",
+    "I-9": "south-east arc of the middle hall is closed; the passage to 177/1 is open and fades out; a sliver of paper at its east wall, raised",
+    "H-10": "the west half of the stairs: steps are there in 3D and in the texture, so stairs and not a ramp (F-08); the way in at y 1216 is open; the inner ends of the lines crowd, raised",
+    "I-10": "the east half of the stairs up to the passage, walls joined, no line across the way; the rock shelves are rightly left out; the inner ends of the lines crowd as in H-10"
+   },
+   "summary": "A small rock dungeon of three round halls, joined corridors and four small rooms, true to the data and close to the game map. Every way is open, the walls join, and the stairs in the south are real. Only two blemishes remain."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:49Z",
+   "reviewed": {
+    "decor.svg": "b8d5e13259b3a5f51cafe151c78179ac80b45239",
+    "drawing.svg": "8dd9c7a811d9ecd3639e462b40f01ded90cfe81d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "05cd14efc54bfdab250ae2c42292328d6b618142"
+   },
+   "coverage": {
+    "G-6": "north-west hall is a smooth round on laid floor, wall closed",
+    "H-6": "hall opens into the straight north corridor, corners cut and joined",
+    "G-7": "hall opens into the straight west corridor, joined, no wall across",
+    "H-7": "south-east arc of the hall, smooth and closed",
+    "I-6": "corridor turns south with cut corners, both walls joined, floor even",
+    "I-7": "two small rooms as straight crosses; _mxm and _mxn open at 12 px; the 3 px jog in each neck keeps the door's true width (R-06), so it stays",
+    "H-8": "straight middle corridor runs into the round middle hall, open and joined",
+    "I-8": "east corridor runs into the middle hall, open, corners joined",
+    "G-8": "two small rooms, _mxo and _mxp open at 12 px; the junction is clean; wall-1 and wall-2 at _mxq are the door's frame",
+    "G-9": "south-west hall is one even round of laid floor, the tiled disc is gone; _mxq is open 20 px between its two short walls, which lint calls stubs but which are meant",
+    "H-9": "middle hall opens into the straight south-west corridor, joined, open",
+    "I-9": "south-east arc of the middle hall is closed; the passage to 177/1 is open, its walls and floor fade out, no sliver of paper left",
+    "H-10": "west half of the stairs, lines evenly fanned and ending at the walls; the walls lie close to the traced ones; the way in is open",
+    "I-10": "east half of the stairs up to the passage, lines even, corners cut and joined, no wall across the way"
+   },
+   "summary": "The map is now drawn as built: laid floor, straight corridors with cut corners, round halls and small rooms as crosses. Every way and door is open and the walls join. The three open findings are fixed and nothing new was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-10/d2",
+   "box": [
+    1046,
+    1250,
+    1130,
+    1264
+   ],
+   "ids": [
+    "stairs-ramp-10",
+    "stairs-ramp-11",
+    "stairs-ramp-12",
+    "stairs-ramp-13",
+    "stairs-ramp-14",
+    "stairs-ramp-15",
+    "stairs-ramp-16",
+    "stairs-ramp-25",
+    "stairs-ramp-26",
+    "stairs-ramp-27",
+    "stairs-ramp-28",
+    "stairs-ramp-29",
+    "stairs-ramp-30",
+    "stairs-ramp-31"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stair lines crowd at the inner bends",
+   "text": "In both bends the inner ends of these lines are about 2 to 4 px apart, where F-08 asks for 4 to 6 px, so they run together into a darker patch at the inner wall. The stairs themselves are right. Right looks like: fewer lines in each bend, still fanned round the corner, with about 4 px between them at the inner wall. Also in: I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Drawn anew, 38 lines on the new walls. The gaps at the inner wall are now 3.8 to 4.7 px, in the middle of the flight 4.0 to 6.4 px. The fan now starts at both ends of the flight and at the middle of the south side, not only at the corners. Fewer lines in the bends alone did not work: where the middle gap passes about 6.5 px, compose adds a line half way, and the inner wall is crowded again. It adds none now. stairs-ramp-39 and stairs-ramp-40 are gone.",
+     "changed": [
+      "stairs-ramp-1",
+      "stairs-ramp-2",
+      "stairs-ramp-3",
+      "stairs-ramp-4",
+      "stairs-ramp-5",
+      "stairs-ramp-6",
+      "stairs-ramp-7",
+      "stairs-ramp-8",
+      "stairs-ramp-9",
+      "stairs-ramp-10",
+      "stairs-ramp-11",
+      "stairs-ramp-12",
+      "stairs-ramp-13",
+      "stairs-ramp-14",
+      "stairs-ramp-15",
+      "stairs-ramp-16",
+      "stairs-ramp-17",
+      "stairs-ramp-18",
+      "stairs-ramp-19",
+      "stairs-ramp-20",
+      "stairs-ramp-21",
+      "stairs-ramp-22",
+      "stairs-ramp-23",
+      "stairs-ramp-24",
+      "stairs-ramp-25",
+      "stairs-ramp-26",
+      "stairs-ramp-27",
+      "stairs-ramp-28",
+      "stairs-ramp-29",
+      "stairs-ramp-30",
+      "stairs-ramp-31",
+      "stairs-ramp-32",
+      "stairs-ramp-33",
+      "stairs-ramp-34",
+      "stairs-ramp-35",
+      "stairs-ramp-36",
+      "stairs-ramp-37",
+      "stairs-ramp-38",
+      "stairs-ramp-39",
+      "stairs-ramp-40"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The stair lines are fanned anew with about 4 to 5 px between them at the inner wall; no dark patch is left in either bend, and they meet the new walls. The slight slant on the straight sides is fine."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-9/c4",
+   "box": [
+    1165,
+    1205,
+    1169,
+    1213
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Sliver of paper inside the passage's east wall",
+   "text": "Between the floor of the passage and its east wall, at about (1167, 1210), a sliver of bare paper under 1 px wide shows on the inner side. The floor keeps its own corner there while the wall line is rounded. Right looks like: the floor's edge runs exactly along the wall line (W-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The passage has straight walls now and its floor runs right up to them; at zoom 14 no paper shows at (1167, 1210) or on the west side."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All floor, the way past the passage too, is rm-f-floor_built and all walls are rm-s-wall_built. Corridors are straight with cut corners, the halls are round without the half columns, the small rooms are straight-edged crosses. The tiled middle (floor-3) is gone. The gate _mxq has a short wall on each side; the height map shows its frame posts there, which I had missed. All five doors and the passage are open. The walls at the stairs moved by up to about 6 px, so the decorator has to fit the stair lines again; the handoff gives the new lines and corrects my r0 note that there were no steps. I could not look at the other maps from this sandbox, so the likeness to 177/2 follows your description.",
+     "changed": [
+      "floor-1",
+      "floor-2",
+      "floor-3",
+      "wall-tb7da6",
+      "wall-te8125",
+      "wall-1",
+      "wall-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All floor, the way past the passage too, is laid floor and all walls are built: straight corridors with cut corners, round halls without half columns, small rooms as straight crosses. The tiled disc is gone, _mxq has its two short walls and stays open 20 px, and every other door and the passage are open."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    837,
+    751,
+    1211,
+    1305
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3",
+    "wall-tb7da6",
+    "wall-te8125",
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "177/6 is drawn as natural ground, the other six maps of the palace as built",
+   "text": "Floor and walls here are natural (rm-f-floor_field, rm-s-wall). My earlier finding F001 asked for the opposite on 177/9 and was wrong: I had seen only the bare corridors of three maps then. All nine maps have the same worn stone, but it is a building. mg view shows bands of six-sided tiles and moulded pillars round the oval halls (177/7 at 896,896, yaw 90), tile bands and ornament on the walls (177/1 at 1024,416, yaw 90) and carved doors (177/3 at 1152,896, yaw 270). The corridors repeat one ribbed piece, and the game map draws them straight. So the ground is laid stone (W-01, W-02, F-01), and 177/1, 177/2, 177/3, 177/4, 177/7 and 177/8 are drawn so. Z-01 wants one hand. Right: all floor as rm-f-floor_built, the short way past the passage too, and all walls as rm-s-wall_built: long straight corridors with cut corners, the halls as smooth rounds without the half columns, the small rooms as straight-edged crosses, as on 177/2. The tiled middles then have the same colour as the floor round them and need no shape of their own. The hall door at (896, 1088) is 18 px wide, with a short wall on each side, as at (832, 1152) on 177/2. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
+   "status": "fixed"
+  }
+ ]
+}

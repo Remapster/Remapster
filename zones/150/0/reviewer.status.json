@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "145d3bd37848c96ee189d7ae7c6a65a11496ab68",
+      "drawing.svg": "68f65b6815859f4468d6222c1b27c1c017276236",
+      "labels.json": "e1953d21360a5ed4585e59a123d1c26cdd0dccd2",
+      "map.svg": "67399352c036170230118f4f48c803461c0f86f5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-7/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Three stalagmites are drawn smaller than they are"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-6/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The one-way arrow touches the ledge and the wall"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The altar stands 2 to 3 px northwest of its place"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "F-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The paper fill of the tube leaves a strip of floor"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+      "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+      "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+     },
+     "cartographer": {
+      "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+      "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+      "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+      "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+      "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+     },
+     "decorator": {
+      "drawing.svg": "68f65b6815859f4468d6222c1b27c1c017276236",
+      "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+      "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+      "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+      "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+      "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 4 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

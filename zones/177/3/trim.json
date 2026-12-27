@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "palace",
+   "why": "the halls, corridors, side rooms and the west ramp: one storey throughout",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1,
+     "why": "ceilings, vaults and the walls that lean in over the edge of the floor; 2 left 2.3 % of it hidden"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208.5,
+      206,
+      327,
+      306
+     ],
+     "h": [
+      -13,
+      -7.4
+     ],
+     "why": "tops of gate lintels and wall mouldings, 3 yalm and more over the floor (-16) of the halls and corridors: thin slivers, no way leads along them"
+    }
+   ]
+  }
+ ]
+}

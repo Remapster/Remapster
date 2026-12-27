@@ -19,12 +19,27 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-stairs-covered",
-   "text": "Six towers, all alike: a round room of laid floor with a porch on one side. Opposite the porch the stairs to Pso'Xja start at the room's centre and go down under the open ground. The part outside the round wall, up to the zone line, is drawn as a covered way with dashed sides. Both openings are meant. The stairs inside the room are left as plain floor for the decorator: they run from the centre toward the dashed piece, about 3 px wide. The hood and the buttresses are left out.",
    "applies_to": {
     "box": [
      740,
@@ -33,6 +48,8 @@
      1328
     ]
    },
+   "id": "tower-stairs-covered",
+   "text": "Six towers, all alike: a round room of laid floor with a porch on one side. Opposite the porch the stairs to Pso'Xja start at the room's centre and go down under the open ground. The part outside the round wall, up to the zone line, is drawn as a covered way with dashed sides. Both openings are meant. The stairs inside the room are left as plain floor for the decorator: they run from the centre toward the dashed piece, about 3 px wide. The hood and the buttresses are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +59,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tower-ways-no-context",
-   "text": "No way past the six Pso'Xja exits is drawn. It lies under floor people walk on, and a faint piece over that floor would look like a path on the ground.",
    "applies_to": {
     "box": [
      740,
@@ -52,6 +67,8 @@
      1328
     ]
    },
+   "id": "tower-ways-no-context",
+   "text": "No way past the six Pso'Xja exits is drawn. It lies under floor people walk on, and a faint piece over that floor would look like a path on the ground.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +77,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "three-pits-holes",
-   "text": "The three closed outlines near (1232,847), (1040,1103) and (944,1327) are pits about 15 yalms deep, holes in the floor on purpose. The game map fills each with a grey-green shape like its water.",
    "applies_to": {
     "box": [
      930,
@@ -70,17 +85,17 @@
      1342
     ]
    },
+   "id": "three-pits-holes",
+   "text": "The three closed outlines near (1232,847), (1040,1103) and (944,1327) are pits about 15 yalms deep, holes in the floor on purpose. The game map fills each with a grey-green shape like its water. They have no data-hole or data-pit mark on purpose: the regeneration ticket says to leave them drawn as ponds until #350 is answered.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "tunnels-covered",
-   "text": "The way to Ranguemont Pass west of x 680 and the way to Batallia Downs south of y 1430 are tunnels under rock, drawn as covered ways. The game map does not show them.",
    "applies_to": {
     "box": [
      556,
@@ -89,6 +104,8 @@
      1590
     ]
    },
+   "id": "tunnels-covered",
+   "text": "The way to Ranguemont Pass west of x 680 and the way to Batallia Downs south of y 1430 are tunnels under rock, drawn as covered ways. The game map does not show them.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "xarcabard-way",
-   "text": "The zone line to Xarcabard is at x 822, so the open canyon west of it, to x 704, is drawn as the way past the exit, faint. The game map draws it with full lines.",
    "applies_to": {
     "box": [
      700,
@@ -108,6 +123,8 @@
      824
     ]
    },
+   "id": "xarcabard-way",
+   "text": "The zone line to Xarcabard is at x 822, so the open canyon west of it, to x 704, is drawn as the way past the exit, faint. The game map draws it with full lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +134,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "feiyin-unreached",
-   "text": "The ground beside and behind the gate of Fei'Yin is out of reach and has lighter lines; svgq reach names it as an island. The data has no ground in the block round the corridor, x 1216 to 1280 and y 512 to 576. Most of it is filled, because the game map shows one plain area; a strip round the corridor stays bare paper, so that the way to Fei'Yin fades out by itself. The gate itself is one straight built wall at y 586, and the two small shapes south of it are its great legs. Smaller pillars and bones are left out.",
    "applies_to": {
     "box": [
      1166,
@@ -127,17 +142,17 @@
      632
     ]
    },
+   "id": "feiyin-unreached",
+   "text": "The ground beside and behind the gate of Fei'Yin is out of reach and has lighter lines. The data has no ground in the block round the corridor, x 1216 to 1280 and y 512 to 576; it is filled, because the game map shows one plain area. The ground reaches both sides of the corridor, x 1240 and 1257, and the end of the way at y 532; only the way itself is pale. In the preview the way is evenly pale past the exit and stops with a straight edge at y 532, without side lines: compose draws that part. The gate itself is one straight built wall at y 586, and the two small shapes south of it are its great legs. Smaller pillars and bones are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "outer-heights-left-out",
-   "text": "The game map also outlines high ground nobody reaches, north of the way to Xarcabard, between the western canyons, west of the Fei'Yin field and in the south-east. These lines are left out: the data given here does not show their true shape, and they would look like ground to walk on.",
    "applies_to": {
     "box": [
      640,
@@ -146,6 +161,8 @@
      1460
     ]
    },
+   "id": "outer-heights-left-out",
+   "text": "The game map also outlines high ground nobody reaches, north of the way to Xarcabard, between the western canyons, west of the Fei'Yin field and in the south-east. These lines are left out: the data given here does not show their true shape, and they would look like ground to walk on.",
    "for": [
     "decorator",
     "reviewer"
@@ -155,8 +172,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "coast-from-game-map",
-   "text": "The coast follows the data beside the floor and from y 864 to 1344. North of y 864 and south of y 1344 the data shows no shore, so the line there follows the game map and is less exact. Its two ends are open on purpose, where the game map's sea ends.",
    "applies_to": {
     "box": [
      1350,
@@ -165,6 +180,8 @@
      1460
     ]
    },
+   "id": "coast-from-game-map",
+   "text": "The coast follows the data beside the floor and from y 864 to 1344. North of y 864 and south of y 1344 the data shows no shore, so the line there follows the game map and is less exact. Its two ends are open on purpose, where the game map's sea ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -174,8 +191,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ramps-open",
-   "text": "Pairs of cliff lines that end free in the floor are the sides of ramps between the terraces. Their ends are open because the ramp comes level with the terrace there. They are slopes without steps.",
    "applies_to": {
     "box": [
      870,
@@ -184,6 +199,8 @@
      1180
     ]
    },
+   "id": "ramps-open",
+   "text": "Pairs of cliff lines that end free in the floor are the sides of ramps between the terraces. Their ends are open because the ramp comes level with the terrace there. They are slopes without steps.",
    "for": [
     "reviewer"
    ],
@@ -206,6 +223,21 @@
    },
    "outputs": {
     "drawing.svg": "5fdfa4f9ea269ddc4c1a4fbec5e1f5c74111aab0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   },
+   "outputs": {
+    "drawing.svg": "eb62d653e0541578534fa2e937fd401af1cd1ce2"
    }
   }
  ]

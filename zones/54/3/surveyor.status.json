@@ -1,0 +1,209 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (reef 1.000; all floor 1.000); marked not floor, in none of these shares: 104.2 m.u.² of reached floor: reef.ops[2] 49.1 (tops of the cliff steps at the north-west end and of the lookout mast before it; nobody can climb there); reef.ops[3] 44 (tops of the cliff steps at the south-west end; nobody can climb there); reef.ops[4] 4.9 (the platform on the lookout mast of the jetty; its rope ladder ends in the air); reef.ops[5] 6.2 (cliff tops and tree tops 60 yalms over the shore); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b7f911550d50c490040797b0e3beb0f71377cf9f",
+    "frame.json": "ef94572004c184ee24b5f3ff33ecd1c900f357d5",
+    "walkable.geojson": "e6581ca4c96ec0d355badb5f79c5436003f64ccf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ship-not-drawn",
+   "text": "walkable.geojson and floor-L0 have a spindle of floor just north of the jetty: the decks of a ship lying there (2 to 12 yalm high). The data has no picture of the ship and the game map draws none, so it is scenery in the trim: draw no floor or walls for it, only water. P17 (level 1) is part of it. Doors _1i0 and _1i1 stand on the ship and the jetty, judged by their place: they need no opening in any wall.",
+   "applies_to": {
+    "box": [
+     229,
+     243,
+     249,
+     249
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lookout-masts",
+   "text": "P79 (on the jetty) and P51 (at the north-west end) are small round platforms on lookout masts, 15 yalm up, with rope ladders that end in the air. Marked as not floor and removed; the game map draws neither. Draw no level 1 bar for them. P51's box is [219, 230, 223, 234].",
+   "applies_to": {
+    "box": [
+     241,
+     250,
+     245,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliff-end-north-west",
+   "text": "The white strip here is a cliff in steps, 12 to 31 yalm high, cut away; its tops (with P29) are hilltops nobody can climb to, though walkable.geojson has them as floor. The shore ends at its south-east foot, as on the game map. The ground north-west of it (box [216, 216, 231, 223]) is real ground in the data, but I see no way to it past the cliff, and the game map leaves it out: if you draw it, use data-unreached. Its straight north edge is where the data ends.",
+   "applies_to": {
+    "box": [
+     216,
+     216,
+     231,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliff-end-south-west",
+   "text": "The same at the south-west end: the white strip is a stepped cliff with hilltops (with P28), cut away. The ground south-east of it (box [238, 282, 249, 296]) has no way to it that I can see and is not on the game map: data-unreached if drawn. Its straight east edge is where the data ends.",
+   "applies_to": {
+    "box": [
+     233,
+     281,
+     249,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "Both tunnels run on past their zone lines (z1i8 at 256,198 and z1i6 at 256,314), round a bend to the west, to 245,192 and 245,320. The trim shows all of it; the wall preview closes both ends. The game map ends the ways open soon after the zone lines, heading north and south, so what lies past them is only the way past an exit.",
+   "applies_to": {
+    "box": [
+     243,
+     188,
+     262,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-to-54-9",
+   "text": "The dark bars across the short way east are the gate _1i2 and its frame, the passage to 54/9. The way is open there; the wall preview closes its east end, where the data was cut.",
+   "applies_to": {
+    "box": [
+     260,
+     236,
+     268,
+     244
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-pillars",
+   "text": "The two white holes in the wide part of the south tunnel are rock pillars that reach the ceiling. The game map leaves them out. The preview has a line round the west one only; the east one needs its line too.",
+   "applies_to": {
+    "box": [
+     266,
+     281,
+     279,
+     293
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "debris-in-the-water",
+   "text": "Planks, crates and single rocks in the bay, and scraps of three ship masts west of 224,270 to 224,293 that the cut left, are debris: no floor and no walls, also where walkable.geojson has small patches on them.",
+   "applies_to": {
+    "box": [
+     205,
+     228,
+     253,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bay-is-water",
+   "text": "The dark ground west of the shore is the sea, seen so in 3D. The brief says the game map shows plain ground there, but it has a grey-blue wash in the bay round the jetty. The square edges of the water are where the data ends, not a shore.",
+   "applies_to": {
+    "box": [
+     216,
+     216,
+     254,
+     296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Nothing the game map draws is removed. Gone are the tunnel ceilings, the trees and cliff tops over the shore, and the two lookout masts.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b7f911550d50c490040797b0e3beb0f71377cf9f",
+    "frame.json": "ef94572004c184ee24b5f3ff33ecd1c900f357d5",
+    "walkable.geojson": "e6581ca4c96ec0d355badb5f79c5436003f64ccf"
+   },
+   "outputs": {
+    "trim.json": "2477b35bbfdf53f6789dc574fce58a5d5f15f666"
+   }
+  }
+ ]
+}

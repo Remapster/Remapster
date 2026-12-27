@@ -1,0 +1,203 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.993; all floor 0.982); marked not floor, in none of these shares: 616.4 m.u.² of reached floor: caves.ops[1] 30.7 (west corridor: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there); caves.ops[2] 16.1 (north-east corridor: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there); caves.ops[3] 56.4 (north-east hall: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there); caves.ops[4] 82.8 (great hall, the corridor north of it and the ledge round its pillars: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there); caves.ops[5] 92.8 (west hall and its side ways: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there); caves.ops[6] 33.1 (square hall in the south-west: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there); caves.ops[7] 45.7 (south hall: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there); caves.ops[8] 47.8 (wooden beams under the ceiling of the south-east chamber); caves.ops[9] 43.9 (poles hung under the ceilings of the two west chambers); caves.ops[10] 38.8 (ledge inside the shaft in the ceiling, 15 yalm over the floor); caves.ops[11] 65.2 (inside of the north brick pillar of the great hall, which is solid); caves.ops[12] 66.7 (inside of the south brick pillar of the great hall, which is solid); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f69cead419ca20317d075889650c00f9ff112fc0",
+    "frame.json": "5ffbf0a1153e0a5995b4fd9a8741f66d240900d8",
+    "walkable.geojson": "9fa3662e415841feb83fc1b057c99f74cfb2a1b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "great-hall-pillars",
+   "text": "Two square brick pillars, about 9 by 9 map units, stand from floor to ceiling in the great hall. The trim cuts them off, so the picture shows floor inside their outlines and walkable.geojson has floor there too. They are solid: draw both as closed walls. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     299,
+     169.5,
+     309,
+     208.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-hall-broken-floor",
+   "text": "The south end of the great hall has caved in: from the slabs at about 8 yalm the ground falls to about 1 yalm, where the two tunnels enter. The lines traced inside the hall here are the edges of the broken slabs, not walls of the hall.",
+   "applies_to": {
+    "box": [
+     284,
+     212,
+     326,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "square-hall-broken-floor",
+   "text": "As in the great hall, the south end of the square hall has caved in, from slabs at about 0 yalm down to about -7 yalm in the south-east corner. The lines inside are edges of broken slabs.",
+   "applies_to": {
+    "box": [
+     156,
+     306,
+     197,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-the-game-map-leaves-out",
+   "text": "Walkable floor in the data that the game map does not draw: the winding tunnel west of the square hall, with the exit to Cloister of Tremors and a home point, the short way south out of the square hall to map 208/2, and the tunnel south of the south hall. It is real floor and shows in the trim.",
+   "applies_to": {
+    "box": [
+     80,
+     216,
+     293,
+     457
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tremors-tunnel-end",
+   "text": "The zone line to Cloister of Tremors lies in the tunnel at about (94, 251). The floor runs on north past it and ends at x 80 in a straight edge, where the data stops. That edge is no wall.",
+   "applies_to": {
+    "box": [
+     80,
+     216,
+     102,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "desert-corridor-ends",
+   "text": "At both exits to Eastern Altepa Desert the corridor runs on past the zone line, which lies at (125, 160) and (384, 143), turns a corner and ends in a straight edge at the end of the data: at y 144 in the west, at x 400 in the east. These edges are open, no walls.",
+   "applies_to": {
+    "box": [
+     91,
+     111,
+     400,
+     165
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-shaft",
+   "text": "The tunnel south of the south hall ends under a round shaft that goes up into the dark, with a ledge about 15 yalm over the floor. The trim removes the shaft and the ledge. The floor below is a plain dead end; it is no pit in the floor. Whether people drop in through the shaft, the data here does not say.",
+   "applies_to": {
+    "box": [
+     279,
+     440,
+     292,
+     458
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "The dark grey shapes on the cave floor are boulders and roots, some with a glowing red hole. The cut at 3 yalm takes the tops off the tall ones, so some look like rings with floor inside: they are solid. The one at (285, 295) reaches up to the cave ceiling, 12 yalm over the floor.",
+   "applies_to": {
+    "box": [
+     225,
+     280,
+     295,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cornices-and-beams",
+   "text": "Nearly all of level 1 is no floor: cornices along the stone walls about 6 yalm up (also where they run across a corridor, as P215, P214, P240 in the brief), the beams under the ceiling of the south-east chamber (P5) and the poles in the two west chambers (P38 to P42). The other pieces are tops of boulders. The trim removes the cornices, beams and poles. None is a bridge: floor-L1 needs no bar and walls-hidden no line for them. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     90,
+     87,
+     401,
+     430
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f69cead419ca20317d075889650c00f9ff112fc0",
+    "frame.json": "5ffbf0a1153e0a5995b4fd9a8741f66d240900d8",
+    "walkable.geojson": "9fa3662e415841feb83fc1b057c99f74cfb2a1b7"
+   },
+   "outputs": {
+    "trim.json": "fb410f629db97ac256f9a67eb6eedd4afedcae20"
+   }
+  }
+ ]
+}

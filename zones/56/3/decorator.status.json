@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "278d54f513b0bcd92bc35212b45a93e435e88e63",
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "982389af77436852eef567741d86a15887e0bf59",
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exit, and passages to other maps of the zone get no label (E-04).",
+   "applies_to": {
+    "box": [
+     640,
+     700,
+     1460,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-drops",
+   "text": "Four red arrows show the drop of about 10 yalm from the terraces to the hall floor. That people can drop there is read from the heights and the floor, not tried in the game. The arrow at (1159, 921) is mirrored and 10 % smaller, to pass between the wall and the rock (F006).",
+   "applies_to": {
+    "box": [
+     832,
+     900,
+     1258,
+     1092
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-cliffs",
+   "text": "The cliffs beside the rocks in the five round chambers, up to about 6 yalm, have no arrow: the floor climbs round the rock a few steps away, and the arrow is as long as the chamber is wide.",
+   "applies_to": {
+    "box": [
+     708,
+     840,
+     1150,
+     1146
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-stairs",
+   "text": "Four store decks have stairs. The deck at (1103, 1253) has none in the texture or the heights, so none are drawn.",
+   "applies_to": {
+    "box": [
+     998,
+     1236,
+     1150,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "278d54f513b0bcd92bc35212b45a93e435e88e63",
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+   },
+   "outputs": {
+    "decor.svg": "553c3ea109a7bda06fb6d38ca0d39670539aedfa",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "982389af77436852eef567741d86a15887e0bf59",
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+   },
+   "outputs": {
+    "decor.svg": "6eed016afe7c5ba22661407cef19d214ebea4754",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

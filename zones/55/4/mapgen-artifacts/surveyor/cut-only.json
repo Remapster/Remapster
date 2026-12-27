@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "atoll",
+   "why": "the beaches, caves and ship decks",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock roofs, cliffs, trees and masts over the ways"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (palace 0.991; all floor 0.991); marked not floor, in none of these shares: 621.4 m.u.² of reached floor: palace.ops[1] 544.8 (no floor: vault ribs and wall ledges at 4 to 8 yalms, stair ceilings, and the storey ledges high in the shaft of the hexagonal room at 354,384, copies of the same wall piece every 16 yalms); palace.ops[2] 76.6 (no floor: wall ledges deep in the shafts under the hexagonal rooms and square wells, copies of the same wall piece every 16 yalms); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+    "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+    "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "All real floor is on one storey, -2 to 3 yalms. Levels 1 to 6 of the brief are not storeys of the map: the nine 6.35 yalm pieces listed as crossing the floor (P83, P84, P87, P89, P91, P92, P95, P97, P98) and the small 6.35 to 7.55 pieces are vault ribs under the ceiling. Do not draw them as bridges or as floor-L1.",
+   "applies_to": {
+    "box": [
+     100,
+     116,
+     412,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "se-shaft",
+   "text": "The hexagonal room at the south-east has floor pieces at -66, -50, -33, -17, 14 to 17 and 62 to 64 yalms in the data. The trim marks them as no floor: the same wall piece is stacked every 16 yalms, the other four hexagonal rooms have the same stack, and the game map draws one plain room. The data does count the 14 to 17 yalm piece over the corridor as reached; I found no stair or ramp to it. Draw this room like the other four.",
+   "applies_to": {
+    "box": [
+     344,
+     379,
+     358,
+     389
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wells",
+   "text": "The four-lobed middle of each of the five square rooms is an open shaft without floor (here the south-east one; the others are at 192,384, 128,240, 384,240 and 256,144). The specks in it are shaft decoration far below. The game map draws the lobed edge, so draw it as the edge of the floor.",
+   "applies_to": {
+    "box": [
+     312,
+     376,
+     328,
+     392
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hexagon-rooms",
+   "text": "In the hexagonal rooms part of the floor has nothing drawn over it in the data, so the picture shows holes, specks and a thin ring, and the traced outline is broken (here the south-west one; the others are at 354,384, 128,273, 384,206 and 223,144). Take the outline from the walkable floor and the game map: one closed hexagon, open to its corridor.",
+   "applies_to": {
+    "box": [
+     216,
+     379,
+     230,
+     389
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-lines",
+   "text": "The traced lines have gaps along the short corridor pieces between the round rooms, and short strokes across some corridors where a door frame stands. The corridors go on through: follow the walkable floor for their sides.",
+   "applies_to": {
+    "box": [
+     100,
+     116,
+     412,
+     412
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-ends",
+   "text": "The two corridors that end in the open at 248,320 and 264,320 climb 2 yalms to the middle by stairs. The floor of this map stops there and so does the game map. The brief has zone lines only on the eastern one (z0y3 and z0y4, near 276,320); the western one has none listed, but it is the same open end.",
+   "applies_to": {
+    "box": [
+     232,
+     316,
+     280,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape the game map draws, only ceilings and the parts of walls and door frames more than 2 yalms over the floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+    "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+    "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+   },
+   "outputs": {
+    "trim.json": "7eae9947d21fbda91979856ad4877e72818edaa2"
+   }
+  }
+ ]
+}

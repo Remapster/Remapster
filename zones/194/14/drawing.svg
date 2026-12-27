@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="tower-chamber" data-name="Tower chamber">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" d="M635,795 A28,28 0 1 0 635,805 L638,805 L643,810 L662,810 L662,790 L643,790 L638,795 Z"/>
+<path id="wall-t336c6" class="rm-s-wall_built" data-layer="walls" d="M635,795 A28,28 0 1 0 635,805"/>
+<path id="wall-t8c59e" class="rm-s-wall_built" data-layer="walls" d="M635,795 L638,795 L643,790 L662,790 L662,795"/>
+<path id="wall-td7a5a" class="rm-s-wall_built" data-layer="walls" d="M635,805 L638,805 L643,810 L662,810 L662,805"/>
+</g>
+<g id="tunnel" data-name="Tunnel">
+<path id="floor-2" class="rm-f-floor_field" data-layer="floor-L0" d="M662,795 L667,792 L673,793 L681,791 L696,793 L704,791 L704,809 L695,806 L682,805 L676,808 L667,808 L662,805 Z"/>
+<path id="floor-3" class="rm-f-floor_field" data-layer="context" d="M704,791 L738,791 L738,809 L704,809 Z"/>
+<path id="wall-1" class="rm-s-wall" data-layer="walls" d="M662,795 L667,792 L673,793 L681,791 L696,793 L704,791"/>
+<path id="wall-2" class="rm-s-wall" data-layer="walls" d="M662,805 L667,808 L676,808 L682,805 L695,806 L704,809"/>
+</g>
+</svg>

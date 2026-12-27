@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a3429ec199bf511e7707b32dd963ae14f2cae7ac",
+    "edges.geojson": "37c9e4502644ea4a694f3a873bcbcb80442924be",
+    "features.geojson": "5841be5b19125e4c66ef24d53e93c8b355b313c0",
+    "frame.json": "f94c104aab1517d54b2ebae57296de9a275a90fd",
+    "trim.json": "57cc6ace414daf7671de0743e4c96052920fa1aa",
+    "walkable.geojson": "b856d355f8bf87864129ea3f727d19aa6738593e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg is empty on purpose. The game map shows no landmark, water or building here, only the tunnels, the arrow and the name Caedarva Mire. The brief lists no water.",
+   "applies_to": {
+    "box": [
+     872,
+     924,
+     1124,
+     1206
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-ramp",
+   "text": "The way up to the wooden deck has no stair lines on purpose: the height map rises evenly and mg view shows a sloping plank ramp with rails, no treads (F-08).",
+   "applies_to": {
+    "box": [
+     1062,
+     990,
+     1076,
+     1002
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-passage-no-stairs",
+   "text": "The brief lists one of the passages to 54/11 at (988, 961) as stairs. mg view with --of zone shows level rock floor and a gate there, so no stair lines are drawn.",
+   "applies_to": {
+    "box": [
+     984,
+     924,
+     1001,
+     972
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "carts-and-crates",
+   "text": "The carts, crates and barrels in the north-east chamber and on the deck are left out: each is about 1 to 5 px wide, and with a 2 px line they would be blots. The game map leaves them out too.",
+   "applies_to": {
+    "box": [
+     1040,
+     970,
+     1084,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a3429ec199bf511e7707b32dd963ae14f2cae7ac",
+    "edges.geojson": "37c9e4502644ea4a694f3a873bcbcb80442924be",
+    "features.geojson": "5841be5b19125e4c66ef24d53e93c8b355b313c0",
+    "frame.json": "f94c104aab1517d54b2ebae57296de9a275a90fd",
+    "trim.json": "57cc6ace414daf7671de0743e4c96052920fa1aa",
+    "walkable.geojson": "b856d355f8bf87864129ea3f727d19aa6738593e"
+   },
+   "outputs": {
+    "decor.svg": "32d86817b741f80c663d69a86a34cbc24830b790",
+    "labels.json": "1cc781a81192dcaa0c0fd939461f9687fdd73efe"
+   }
+  }
+ ]
+}

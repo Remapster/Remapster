@@ -3,13 +3,12 @@
 use crate::{
     board::{self, Board},
     draw::{Argb, Rect, WHITE},
-    input::{Button, Hits, Typed},
+    input::{Area, Button, Hits, Typed},
     menu::place,
     pins::{LETTERS, Pin, PinColour, Symbol, writable},
     sheet::{Icon, Pictures, faint},
     state::Action,
     theme::{Theme, Tint},
-    window::area,
     words::Word,
 };
 
@@ -139,7 +138,7 @@ impl PinWindow {
 
     /// Whether the mouse is on it.
     pub fn has(&self, at: [f32; 2]) -> bool {
-        self.at.is_some_and(|r| area(r).has(at))
+        self.at.is_some_and(|r| Area::of(r).has(at))
     }
 
     /// Another size of the screen: it looks for a new place.
@@ -155,17 +154,17 @@ impl PinWindow {
         let tall = 2.0 * cell;
         let size = [wide + 2.0 * pad, 2.0 * pad + 5.0 * row + tall + 5.0 * gap];
         let edge = px(EDGE);
-        let within = grown(a.within, -edge);
+        let within = a.within.grown(-edge);
         let start = self.at.unwrap_or_else(|| place(a.over, size, within, edge));
         let into = |v: f32, size: f32, from: f32, room: f32| v.min(from + room - size).max(from).round();
         let (x, y) = (into(start.x, size[0], within.x, within.w), into(start.y, size[1], within.y, within.h));
         let all = Rect { x, y, w: size[0], h: size[1] };
         self.at = Some(all);
 
-        hits.panel = Some(area(all));
+        hits.panel = Some(Area::of(all));
         hits.closes = true;
         hits.typing = self.field.is_some();
-        hits.buttons.push(Button { does: Action::Nothing, area: area(all) });
+        hits.buttons.push(Button { does: Action::Nothing, area: Area::of(all) });
         p.stretch(Icon::Menu, all, false, WHITE);
 
         let (left, base) = (all.x + pad, (row / 2.0 + theme.text.size.menu * a.scale * 0.35).round());
@@ -185,7 +184,7 @@ impl PinWindow {
             let (column, line) = ((n % COLUMNS) as f32, (n / COLUMNS) as f32);
             Rect { x: cells.x + column * cell, y: cells.y + line * cell, w: cell, h: cell }
         };
-        let under = |n: usize| a.mouse.is_some_and(|m| area(cell_of(n)).has(m));
+        let under = |n: usize| a.mouse.is_some_and(|m| Area::of(cell_of(n)).has(m));
         let pointed = Symbol::ALL.into_iter().enumerate().find(|(n, _)| under(*n)).and_then(|(_, (_, s))| s.word());
         d.p.entry(pointed.unwrap_or(Word::EditPin), [left + icon + beside, y + base], WHITE);
         let close = Rect { x: left + wide - row, y, w: row, h: row };
@@ -195,7 +194,7 @@ impl PinWindow {
 
         // The symbols lie on the maps' paper, as they will there.
         d.p.fill(cells, theme.colour(Tint::Paper).premultiplied());
-        let ink = theme.colour(Tint::Ink).premultiplied();
+        let [ink, on_ink] = [Tint::Ink, Tint::OnInk].map(|tint| theme.colour(tint).premultiplied());
         for (n, (_, symbol)) in Symbol::ALL.into_iter().enumerate() {
             let at = cell_of(n);
             d.framed(at, Action::PinSymbol(symbol), pin.look.symbol == symbol, ink);
@@ -212,7 +211,7 @@ impl PinWindow {
         for (n, (_, colour)) in PinColour::ALL.into_iter().enumerate() {
             let x = (left + n as f32 * part).round();
             let at = Rect { x, y, w: (left + (n + 1) as f32 * part).round() - x, h: row };
-            d.p.fill(grown(at, -px(5.0)), board::colour(theme, colour));
+            d.p.fill(at.grown(-px(5.0)), board::colour(theme, colour));
             d.button(at, Action::PinColour(colour), pin.look.colour == colour);
         }
         y += row + gap;
@@ -225,7 +224,7 @@ impl PinWindow {
             let digit = [b'0' + n];
             let text = if n == 0 { "-" } else { std::str::from_utf8(&digit).unwrap_or_default() };
             let start = at.middle()[0] - d.p.written(text) / 2.0;
-            d.p.write(text, [start, y + base], WHITE);
+            d.p.write(text, [start, y + base], theme.colour(Tint::Text).premultiplied());
         }
         y += row + gap;
 
@@ -240,10 +239,10 @@ impl PinWindow {
                 if std::mem::take(&mut field.clicked) && clicked {
                     field.caret = a.mouse.map_or(field.caret, |m| field.near(d.p, m[0] - inside.x));
                 }
-                field.draw(d.p, inside, y + base, thin, a.clock);
+                field.draw(d.p, inside, y + base, thin, a.clock, on_ink);
             }
             None if pin.name.is_empty() => _ = d.p.entry(Word::Name, [inside.x, y + base], faint(WHITE, 0.45)),
-            None => d.p.write(&pin.name, [inside.x, y + base], WHITE),
+            None => d.p.write(&pin.name, [inside.x, y + base], on_ink),
         }
         d.p.clip = clip;
         y += row + gap;
@@ -278,7 +277,7 @@ impl Field {
         self.text[..count].iter().map(|c| p.written(c.encode_utf8(&mut [0; 4]))).sum()
     }
 
-    fn draw(&mut self, p: &mut Pictures, inside: Rect, base: f32, thin: f32, clock: f64) {
+    fn draw(&mut self, p: &mut Pictures, inside: Rect, base: f32, thin: f32, clock: f64, color: Argb) {
         let caret = self.width(p, self.caret);
         let hidden = (self.width(p, self.text.len()) + thin - inside.w).max(0.0);
         self.shift = self.shift.clamp(caret + thin - inside.w, caret.max(0.0)).clamp(0.0, hidden).round();
@@ -286,12 +285,12 @@ impl Field {
         for c in &self.text {
             let mut one = [0; 4];
             let one = c.encode_utf8(&mut one);
-            p.write(one, [start, base], WHITE);
+            p.write(one, [start, base], color);
             start += p.written(one);
         }
         if (((clock - self.since) / BLINK) as u64).is_multiple_of(2) {
             let (high, x) = ((inside.h * 0.62).round(), (inside.x - self.shift + caret).round());
-            p.fill(Rect { x, y: inside.y + ((inside.h - high) / 2.0).round(), w: thin, h: high }, WHITE);
+            p.fill(Rect { x, y: inside.y + ((inside.h - high) / 2.0).round(), w: thin, h: high }, color);
         }
     }
 }
@@ -311,8 +310,8 @@ impl Draw<'_, '_> {
     }
 
     fn framed(&mut self, at: Rect, does: Action, chosen: bool, colour: Argb) -> bool {
-        let over = self.mouse.is_some_and(|m| area(at).has(m));
-        self.hits.buttons.push(Button { does, area: area(at) });
+        let over = self.mouse.is_some_and(|m| Area::of(at).has(m));
+        self.hits.buttons.push(Button { does, area: Area::of(at) });
         if chosen || over {
             let (t, color) = (self.thin, faint(colour, if chosen { 1.0 } else { 0.55 }));
             for line in [
@@ -326,10 +325,6 @@ impl Draw<'_, '_> {
         }
         over
     }
-}
-
-fn grown(r: Rect, by: f32) -> Rect {
-    Rect { x: r.x - by, y: r.y - by, w: (r.w + 2.0 * by).max(0.0), h: (r.h + 2.0 * by).max(0.0) }
 }
 
 #[cfg(test)]

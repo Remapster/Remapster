@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.995, lower 0.999; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnels-cross",
+   "text": "Two tunnels cross here and do not meet. The upper one (about -8 yalm) comes from the west and turns south; the lower one (about -18) comes from the north and turns east under it. The cave trim shows the upper one on top, the lower trim shows the lower one whole. The upper tunnel has solid edges, the lower one's walls are dashed under it.",
+   "applies_to": {
+    "box": [
+     218,
+     186,
+     230,
+     197
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-trim-scope",
+   "text": "Use the lower trim only inside this box. Outside it the cave trim shows the same floor better: the lower trim leaves out all higher floor there, and its broken ends elsewhere are from the cut, not from the cave.",
+   "applies_to": {
+    "box": [
+     216,
+     168,
+     246,
+     200
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels-touch",
+   "text": "Two tunnels touch here in the top view but are not joined: the ramp of the western loop is at about -15.7 yalm, the bend of the short western tunnel at about -6. Keep a wall between them.",
+   "applies_to": {
+    "box": [
+     190,
+     185,
+     199,
+     194
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-drops",
+   "text": "At three junctions a steep rock face parts the upper way from the lower one, about 8 to 10 yalm high: near (223,158), (259,253) and (286,352). In the data the face is no walkable floor. It is a ledge, not an open junction. Whether people jump down there, one way, I could not tell from the data.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "The dark ground in five places is the bed of what brief.md lists as water: the northern chamber, the pool chamber near (230,223) and the feet of the three rock faces. The trims show the bed, no water surface; `mg extract water` finds none from above. The game map tints only the pool near (230,223).",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northern-chamber",
+   "text": "The round shapes on the bed of the northern chamber are pedestals of rock with crates and jars on them, not holes or rooms. The small floors in walkable.floor-L0 there are mostly their tops. The game map does not draw this chamber.",
+   "applies_to": {
+    "box": [
+     245,
+     80,
+     272,
+     125
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-leaves",
+   "text": "The thin bar across the way is the shut door _4w6 with its frame, cut 2 yalm over the floor. It is an opening.",
+   "applies_to": {
+    "box": [
+     251,
+     142,
+     261,
+     146
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "data-edges",
+   "text": "Straight ends of the floor at (192,208), (208,224) and (240,352) are where this map's data stops, at the passages to 176/1. They are open, not walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "No shape the game map draws was removed. Taken away: the ceilings, the seaweed strung over the pool chamber and the northern chamber, and in the lower trim the upper tunnel, which the cave trim shows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   },
+   "outputs": {
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8"
+   }
+  }
+ ]
+}

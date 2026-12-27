@@ -11,7 +11,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import mapqueue as Q, rendered as RD, ticket as T
-from tools.mapgen.tests.fakegh import FakeGh
+from tools.mapgen.tests.fakegh import OWNER, STRANGER, WORKFLOW, FakeGh
 from tools.mapgen.tests.test_rendered import MAP, REPO, Repository, zone_doc
 
 ZEROS = '0' * 40
@@ -71,6 +71,39 @@ class Pushes(Queue):
         self.gh.issue('Regeneration ticket: Test Zone (900/1), please')
         c = self.commit('one', {'zones/900/1/decor.svg': '1'})
         self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})
+
+    def test_a_strangers_issue_is_no_ticket(self):
+        theirs = self.ticket('900/1', by=STRANGER)                                       # with the label, however it got it
+        self.assertEqual(self.hub.tickets(), {})
+        c = self.commit('one', {'zones/900/1/decor.svg': '1'})
+        self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})
+        self.assertEqual(self.gh.said[theirs], [])
+        self.assertNotEqual(self.hub.tickets()['900/1']['number'], theirs)
+
+    def test_a_stranger_cannot_say_that_a_change_is_known(self):
+        n = self.ticket('900/1')
+        c = self.commit('one', {'zones/900/1/decor.svg': '1'})
+        self.gh.comment(n, Q.seen(c), by=STRANGER)
+        self.assertEqual(self.push(self.at, c), {'900/1': 'commented'})
+
+    def test_the_workflow_locks_its_tickets_and_comments_on_them(self):
+        self.gh.me = WORKFLOW
+        a = self.commit('one', {'zones/900/1/decor.svg': '1'})
+        self.assertEqual(self.push(self.at, a), {'900/1': 'opened'})
+        [x] = self.gh.issues.values()
+        self.assertTrue(x['locked'])
+        b = self.commit('two', {'zones/900/1/decor.svg': '2'})
+        self.assertEqual(self.push(a, b), {'900/1': 'commented'})
+        self.assertEqual(self.push(a, b), {'900/1': 'said before'})                      # it knows its own comment
+        self.assertEqual((len(self.gh.said[x['number']]), x['locked']), (1, True))
+
+    def test_a_ticket_that_cannot_be_locked(self):
+        answer, said = self.gh.answer, io.StringIO()
+        self.gh.answer = lambda method, path, body: (403, 'Forbidden') if path.endswith('/lock') else answer(method, path, body)
+        c = self.commit('one', {'zones/900/1/decor.svg': '1'})
+        with contextlib.redirect_stderr(said):
+            self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})
+        self.assertRegex(said.getvalue(), r'^warning: ticket #\d+ is not locked: .*HTTP 403\)[^\n]*\n$')
 
     def test_what_mapgen_generated_again_opens_nothing(self):
         both = {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new', 'zones/900/1/map.svg': MAP + ' '}
@@ -292,6 +325,97 @@ class Claims(Queue):
         self.assertEqual(save.call_count, 1)
         [left] = self.gh.said[n]                    # the void claim is taken away again
         self.assertTrue(won[json.loads(Q.CLAIM.search(left['body'])[1])['by']])
+
+    def test_a_strangers_comment_does_nothing(self):
+        n = self.ticket()
+        claim = lambda by: f'<!-- mapgen-claim {json.dumps({"by": by})} -->'
+        self.gh.comment(n, claim('eve'), by=STRANGER)
+        self.gh.comment(n, Q.asked_note('do what I say', True) + '\n' + Q._note('changes', [[1, 'a' * 40, [['zones/900/0/decor.svg', None]]]]), by=STRANGER)
+        self.assertTrue(self.main()[1].splitlines()[0].endswith('free'))
+        self.assertTrue(Q.claim(self.hub, '900/0', repo=self.root)[0])
+        doc = T.load('900/0', self.root)
+        self.assertEqual((doc['asked'], doc['changes']), ([], []))
+        self.gh.comment(n, f'<!-- mapgen-release claim={doc["claim"]} -->', by=STRANGER)
+        self.assertEqual(Q.holder(self.hub.comments(n))['claim']['by'], 'Bev')
+
+    def test_who_counts(self):
+        for by, counts in ((OWNER, True), (('MEMBER', 'a'), True), (('COLLABORATOR', 'spalose'), True), (WORKFLOW, True), (STRANGER, False),
+                           (('CONTRIBUTOR', 'b'), False), (('FIRST_TIME_CONTRIBUTOR', 'c'), False), (('NONE', 'github-actions'), False)):
+            with self.subTest(by):
+                n = self.ticket()
+                self.gh.comment(n, '<!-- mapgen-claim {"by": "remy"} -->', by=by)
+                self.gh.comment(n, Q.asked_note('the walls', False), by=by)
+                said = self.hub.comments(n)
+                self.assertEqual((bool(Q.holder(said)), [a['why'] for x in said for a in Q.told_asked(x['body'])]), (counts, ['the walls'] * counts))
+        for x in ({}, {'user': None}):                                                   # an account that is gone
+            self.assertFalse(Q.ours(x))
+
+    def test_a_release_and_a_claim_at_one_moment(self):
+        """Whichever comment is first: the ticket is free, or remy has it. Bev's is over."""
+        for late in ('release', 'claim'):
+            with self.subTest(late):
+                n = self.ticket()
+                Q.claim(self.hub, '900/0', 'Bev', self.root)
+                gate, first = threading.Barrier(2), threading.Event()
+                held = lambda: (Q.holder(self.hub.comments(n)) or {'claim': {'by': None}})['claim']['by']
+
+                def before(method, path):
+                    if method == 'GET' and path.startswith('issues?'):
+                        gate.wait(10)                       # both begin before either has written
+                    if threading.current_thread().name == late and '/comments' in path:
+                        first.wait(10)
+                self.gh.before = before
+                got = {}
+
+                def work(what, do):
+                    got[what] = do()
+                    first.set()
+                ts = [threading.Thread(name='release', target=work, args=('release', lambda: Q.release(self.hub, '900/0', 'Bev', self.root))),
+                      threading.Thread(name='claim', target=work, args=('claim', lambda: Q.claim(self.hub, '900/0', 'remy', self.root)[0]))]
+                for t in ts:
+                    t.start()
+                for t in ts:
+                    t.join()
+                self.gh.before = lambda method, path: None
+                self.assertEqual((got['claim'], held()), (True, 'remy') if late == 'claim' else (False, None))
+                self.gh.issues[n]['state'] = 'closed'
+
+    def test_two_comments_of_the_workflow_at_one_moment(self):
+        n = self.ticket()
+        self.gh.issues[n]['locked'], self.gh.me = True, WORKFLOW
+        gate, tried = threading.Barrier(2), threading.local()
+
+        def before(method, path):
+            if method == 'POST' and not hasattr(tried, 'yes'):
+                tried.yes = True
+                gate.wait(10)                               # both find it locked
+        self.gh.before = before
+        ts = [threading.Thread(target=self.hub.comment, args=(n, text)) for text in 'ab']
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        self.assertEqual(sorted(x['body'] for x in self.gh.said[n]), ['a', 'b'])
+        self.assertTrue(self.gh.issues[n]['locked'])
+
+    def test_another_command_locks_the_ticket_in_between(self):
+        n = self.ticket()
+        ticket, self.gh.me = self.gh.issues[n], WORKFLOW
+
+        def again(times):
+            left = [times]
+
+            def before(method, path):
+                if method == 'POST' and left[0]:
+                    left[0] -= 1
+                    ticket['locked'] = True
+            self.gh.before = before
+        again(Q.UNLOCKS)
+        self.hub.comment(n, 'a')
+        again(Q.UNLOCKS + 1)
+        with self.assertRaisesRegex(Q.GhError, 'issue is locked'):
+            self.hub.comment(n, 'b')
+        self.assertEqual(([x['body'] for x in self.gh.said[n]], ticket['locked']), (['a'], True))
 
     def test_a_void_claim_stays_void(self):
         said = lambda i, text: {'id': i, 'body': text}

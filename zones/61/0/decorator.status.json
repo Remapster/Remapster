@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1ce330c3560c1ca0bf3e64c69226ef241571c9f6",
+    "edges.geojson": "b56f57aadea3f283ccd66dd0415c0154dbc7ba45",
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+    "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+    "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3b324153c1e8e48d3b98c51d929237cec3824868",
+    "edges.geojson": "b56f57aadea3f283ccd66dd0415c0154dbc7ba45",
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+    "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+    "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-names",
+   "text": "Navukgo Execution Chamber (z1pi, z1pk) stands on Vozold Island below its two tunnels. No place near them holds its three lines between two grid lines clear of coast, canyon and tunnels, so the grid line y=1088 runs through the last line. In the strait it would stand right under the Halvung of z1p6 and read as one name. For the same reason the N of Navukgo touches the dashed chamber of the tunnel.",
+   "applies_to": {
+    "box": [
+     448,
+     970,
+     634,
+     1106
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vozold-volcano-over-tunnels",
+   "text": "The volcano stands where the game map draws it, over the covered ways to Navukgo. Its faces are left out where they would hide the dashed sides.",
+   "applies_to": {
+    "box": [
+     338,
+     836,
+     660,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shared-exit-arrows",
+   "text": "z1pe and z1pg share one label, and so do z1pi and z1pk. A label holds one arrow only, so the second ones are shapes in decor.svg: exit-arrow.z1pg and exit-arrow.z1pi.",
+   "applies_to": {
+    "box": [
+     548,
+     1160,
+     752,
+     1284
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-without-name",
+   "text": "The covered way north of (1454, 712) is drawn past the edge and fades out at (1488, 658), but exits.json has no exit there, so it has no name and no arrow. Is it an exit, or should the way end sooner?",
+   "applies_to": {
+    "box": [
+     1446,
+     648,
+     1494,
+     716
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramparts-have-ramps",
+   "text": "The ways up to the round turrets are smooth ramps in the texture and in 3D, so there are no stair lines. The small circle in each turret is the raised round block in its middle. I found no stairs on this map.",
+   "applies_to": {
+    "box": [
+     916,
+     940,
+     1202,
+     1108
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1ce330c3560c1ca0bf3e64c69226ef241571c9f6",
+    "edges.geojson": "b56f57aadea3f283ccd66dd0415c0154dbc7ba45",
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+    "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+    "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+   },
+   "outputs": {
+    "decor.svg": "77bc822f9e257ecd48e0c5a9d6457fb1bd40111d",
+    "labels.json": "d14ef3fd2c906c2747369a410f439ec2e3962b80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3b324153c1e8e48d3b98c51d929237cec3824868",
+    "edges.geojson": "b56f57aadea3f283ccd66dd0415c0154dbc7ba45",
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+    "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+    "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+   },
+   "outputs": {
+    "decor.svg": "dc72ad7072d6ab61d25ed651813d475514cea39d",
+    "labels.json": "165bac532cd89c9b30c5b9941a876687544afb88"
+   }
+  }
+ ]
+}

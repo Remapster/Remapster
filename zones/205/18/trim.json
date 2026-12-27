@@ -1,0 +1,25 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the whole map: one storey of lava tunnels, with no floor over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling of the tunnels"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4
+   }
+  }
+ ]
+}

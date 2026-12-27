@@ -1,9 +1,19 @@
-# Notes, map 151/6, round 3
+# Notes, map 151/6, round 0 of the run of 2026-12-27
 
-- F007: fixed. The tower's foot on the island is filled with the rock colour, inside the wall ring.
-- The floorplan changed at the bays and the west passage. Nothing of the decor touches the changes; water, palms and the Altar Room label are as in round 2.
+There were no remarks and no open findings. The ticket asks for the style guide of today.
+
+Changed:
+- The drop from the gallery to the garden has a red one-way arrow (E-09), at the south-east, where the garden has the most room.
+- One palm (palm.7) stands about 16 px north-west of its true place, to make room for the arrow.
+
+Looked at and left as it was:
+- Water: the pond colour (S-03), as on the game map. Its shore line is in the floorplan.
+- Label: "Altar Room" is the only one. Its arrow starts at the end of the drawn way (E-05). The game map prints no other name.
+- Palms: small plain stars. The palm stencil was tried and is too large here; it covers the gallery's walls.
+- The tower on the island keeps the rock colour, as settled in F007.
+- Holes and pits: the map has none. Stairs: none found.
 
 Unsure of:
-- whether the tower's fill looks the same as on map 5, which cannot be seen from this folder;
-- whether the palms help on so small a map, as the game's map leaves them out;
-- whether the gallery's open edge should carry a one-way mark: people may be able to jump down anywhere along it.
+- whether people can really go down everywhere along the gallery's edge; the 3D shapes show no railing, but nobody has tried it in the game;
+- whether the arrow is too large for so small a map: it is the stencil's own size, and it crosses the channel;
+- whether the palms should be stars, stencils or left out.

@@ -1,0 +1,23 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "islands",
+   "why": "the floating islands of the site, all in the open",
+   "target": [
+    {
+     "source": "main", "level": -1
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_tu_w01_h"
+     ],
+     "why": "the great trees whose crowns hide the ground of the islands; the game map draws none"
+    }
+   ]
+  }
+ ]
+}

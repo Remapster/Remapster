@@ -1,0 +1,163 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b758ef9ef63a53c1a3dbbb4e19b4d5b80da7042e",
+      "drawing.svg": "ba55401e2df2b12daea9a9f4dfb1c759bc7290a5",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b7e826b7da78c92aac6c8a990ded9f91e7840143"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-8/d1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Two humps nobody can reach are drawn as floor"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+      "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+      "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+     },
+     "cartographer": {
+      "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+      "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+      "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+      "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+      "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+     },
+     "decorator": {
+      "drawing.svg": "ba55401e2df2b12daea9a9f4dfb1c759bc7290a5",
+      "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+      "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+      "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+      "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+      "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b758ef9ef63a53c1a3dbbb4e19b4d5b80da7042e",
+      "drawing.svg": "5d8237e1c12ec5d05baeb8279b7362ee26e17b1f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7b7463ba5a63cd97d1f9effbff5b00ff5bdf0fca"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+      "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+      "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+     },
+     "cartographer": {
+      "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+      "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+      "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+      "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+      "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+     },
+     "decorator": {
+      "drawing.svg": "5d8237e1c12ec5d05baeb8279b7362ee26e17b1f",
+      "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+      "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+      "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+      "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+      "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

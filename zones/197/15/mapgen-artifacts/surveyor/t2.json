@@ -1,0 +1,130 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "nest",
+   "why": "the tunnels and chambers of the nest, all on one level",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the cave's ceiling and the walls that lean in over the edge of the way"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:333",
+      "0:334",
+      "0:336",
+      "0:347",
+      "0:348"
+     ],
+     "why": "the boulders in the round chambers: people walk round them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      197.5,
+      270,
+      218.5,
+      291
+     ],
+     "h": [
+      34.4,
+      60
+     ],
+     "why": "west chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      294,
+      222,
+      314,
+      242
+     ],
+     "h": [
+      34.4,
+      60
+     ],
+     "why": "north chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      326,
+      301.5,
+      346.5,
+      321.5
+     ],
+     "h": [
+      34.4,
+      60
+     ],
+     "why": "south-east chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      297.5,
+      270,
+      313.5,
+      289
+     ],
+     "h": [
+      34.4,
+      60
+     ],
+     "why": "middle chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271,
+      281,
+      290,
+      299
+     ],
+     "h": [
+      35,
+      60
+     ],
+     "why": "small chamber with the comb-like wall: the holes in its wall, 6 to 20 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      229,
+      207.5,
+      244
+     ],
+     "h": [
+      35,
+      60
+     ],
+     "why": "north-west chamber: the holes in its wall, 4 to 20 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      335,
+      247,
+      354,
+      262
+     ],
+     "h": [
+      35.5,
+      60
+     ],
+     "why": "crossing: ledges and holes in the rock over the ways, 4 to 20 yalms up"
+    }
+   ]
+  }
+ ]
+}

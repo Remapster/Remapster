@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+    "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+    "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, and the brief lists no exit, passage or room (N-01).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-middles",
+   "text": "The four-lobed landmark in the middle of each hall follows the game map: a square with a round lobe at each corner. In the data these are the low ring and its four pillars. The lobes are as wide as on the game map, wider than the pillars. The data has walkable floor under the whole of it; the paper fill is that of L-01. The small square inside is the device in the centre.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arm-rings",
+   "text": "The machine in the six-sided room at the end of each arm is not on the game map. It is drawn after F001: a ring open towards the arm, with three legs, from the data of this map. The legs end about 4 px short of the wall in decor.svg and compose runs them on to it; in 3D they reach the wall too. Not compared with the drawing of 35/2, which is not in the sandbox: please compare them (Z-01).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs are drawn: the ways over the moats and up to the rings are ramps, without lines across them in the texture (F-08).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+    "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   },
+   "outputs": {
+    "decor.svg": "04b85ba0818a20948cb5514987cd5de9ad28e7b8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+    "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   },
+   "outputs": {
+    "decor.svg": "db8fe83c9a7ea91534e4513cc64cf18323de6542",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

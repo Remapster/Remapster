@@ -81,7 +81,7 @@ class Package(unittest.TestCase):
     def setUp(self):
         self.data = {
             'data/themes/GUIDE.md': b'# Guide\n', 'data/markers.toml': b'a = 1\n', 'data/themes/paper/package.toml': b'b = 1\n', 'data/themes/paper/PICTURES.md': b'# All\n',
-            'data/themes/paper/paper/theme.toml': b'c = 1\n', 'data/themes/paper/paper/compass/theme.toml': b'c = 1\n', 'data/themes/paper/paper/icons/gear.svg': SVG, 'data/themes/paper/paper/icons/inn.png': png(),
+            'data/themes/paper/paper/theme.toml': b'c = 1\n', 'data/themes/paper/paper/compass/theme.toml': b'c = 1\n', 'data/themes/paper/paper/map.toml': b'd = 1\n', 'data/themes/paper/paper/map-dynamis.toml': b'd = 1\n', 'data/themes/paper/paper/icons/gear.svg': SVG, 'data/themes/paper/paper/icons/inn.png': png(),
             'data/themes/paper/paper/fonts/A[wght].ttf': b'\0\1\0\0font', 'data/themes/paper/paper/fonts/A-OFL.txt': b'OFL\n',
         }
         self.known = {of_repository(path): leaks.git_hash(b) for path, b in self.data.items()} | {'README.md': '0'}

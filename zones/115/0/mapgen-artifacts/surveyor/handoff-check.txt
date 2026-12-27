@@ -1,0 +1,106 @@
+[
+    {
+        "id": "towers-opened",
+        "for": [
+            "cartographer",
+            "decorator",
+            "reviewer"
+        ],
+        "text": "The game map draws three towers, at about (204, 132), (304, 256) and (188, 340). The trims cut their roofs, because people walk on the round floor inside; the field trim shows that floor. Each tower still belongs on the map as a landmark.",
+        "applies_to": {
+            "feature": "the three Horutoto towers"
+        }
+    },
+    {
+        "id": "tower-stairs",
+        "for": [
+            "cartographer",
+            "reviewer"
+        ],
+        "text": "From each tower's floor, stairs lead down to a Horutoto Ruins door (exits z37a, z37c, z37e). They run under the field, a rock or a cliff, so only the tower-stairs trim shows them. That trim leaves out the rest of the map on purpose, and patches of ground beside the towers are left over in it: take only the stairs from it, and all else from the field trim.",
+        "applies_to": {
+            "feature": "the stairs under the three towers"
+        }
+    },
+    {
+        "id": "east-tower-gap",
+        "for": [
+            "cartographer"
+        ],
+        "text": "The empty ring with four spokes around the east tower is its outer wall, cut away. It is no hole in the ground.",
+        "applies_to": {
+            "box": [
+                300,
+                251,
+                310,
+                261
+            ]
+        }
+    },
+    {
+        "id": "tunnels",
+        "for": [
+            "cartographer",
+            "reviewer"
+        ],
+        "text": "The field trim opens three tunnels to exits: to Windurst Waters at (319, 277), to Port Windurst at (293, 327) and to Balga's Dais at (210, 301). The white gap in the cliff beside the last one comes from the cut. In the game a roof or rock lies over all three, and the game map draws none of them.",
+        "applies_to": {
+            "feature": "the tunnels to Windurst Waters, Port Windurst and Balga's Dais"
+        }
+    },
+    {
+        "id": "trees-removed",
+        "for": [
+            "decorator",
+            "reviewer"
+        ],
+        "text": "All trees and palms are out of both trims, since their crowns hid floor. The game map draws a few trees, among them one at Starfall Hillock and some in the west: place them after the game map.",
+        "applies_to": {
+            "feature": "trees"
+        }
+    },
+    {
+        "id": "pit-and-stones",
+        "for": [
+            "cartographer",
+            "decorator",
+            "reviewer"
+        ],
+        "text": "The black patch at (280, 304) is a pit in a gap of the east cliff. Three stone tables stand behind it, on a clearing the data says nobody reaches. The clearing ends straight at x 296 because the data ends there.",
+        "applies_to": {
+            "box": [
+                276,
+                295,
+                297,
+                313
+            ]
+        }
+    },
+    {
+        "id": "sea-without-water",
+        "for": [
+            "cartographer",
+            "decorator",
+            "reviewer"
+        ],
+        "text": "The data has no water surface that shows from above. The dark ground along the south coast looks like the sea bed, and no wall line follows the shore there: take the sea and its shore from the game map. The banks beside it are floor nobody reaches.",
+        "applies_to": {
+            "box": [
+                136,
+                335,
+                313,
+                410
+            ]
+        }
+    },
+    {
+        "id": "outer-cliffs",
+        "for": [
+            "cartographer"
+        ],
+        "text": "The bands of cliff outside the field, north, west and south of it, are scenery without reached floor. They have only scraps of wall lines.",
+        "applies_to": {
+            "feature": "the cliff bands outside the field"
+        }
+    }
+]

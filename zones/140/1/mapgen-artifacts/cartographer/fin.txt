@@ -1,0 +1,173 @@
+finish: NOT OK, 2 of 4 checks to look at
+  lint: NOT OK, 3 loose ends
+  reach: OK: nothing but 5 places a handoff says are meant
+  doors: OK: all 0 doors open
+  drops: NOT OK, 226 beside walked floor with no drawn line, the tallest 3.1 yalm (62 more with a line just off, 100 elsewhere)
+
+== lint ==
+loose end: wall-te3d93: a free end at 1147,782, no other wall within 13 px and no exit, door or walkway join near it  at 1147,782
+loose end: wall-t0ec44.2: a free end at 557,986, no other wall within 13 px and no exit, door or walkway join near it  at 557,986
+loose end: wall-t0ec44.3: a free end at 557,999, no other wall within 13 px and no exit, door or walkway join near it  at 557,999
+out/drawing.svg: 3 loose ends
+
+== reach ==
+reach: OK: nothing but 5 places a handoff says are meant
+  meant: island 2042.0 yalm² at F-10/b2 (meant: south-bowl)
+  meant: island 879.6 yalm² at I-5/a2 (bounded by lines changed this round: wall-tff435.3, wall-tff435.5) (meant: north-tunnel)
+  meant: island 156.8 yalm² at F-7/b4 (bounded by lines changed this round: wall-t5b9c7) (meant: spurs)
+  meant: island 148.8 yalm² at F-9/c4 (bounded by lines changed this round: wall-t98b17) (meant: spur-by-the-hut)
+  meant: island 55.0 yalm² at I-8/b3 (bounded by lines changed this round: wall-3) (meant: plateau-tongue)
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  island 2042.0 yalm² at F-10/b2, box 727 1233 815.5 1320.5, cells F-10; walls round it: wall-22, wall-t2b7f8, wall-t2b7f8.2, wall-tf0871, wall-tf0871.2
+  island 879.6 yalm² at I-5/a2, box 1095 585 1144.5 662.5, cells I-5; walls round it: wall-te28c2.2, wall-tff435.2, wall-tff435.3, wall-tff435.5; bounded by lines changed this round: wall-tff435.3, wall-tff435.5
+  island 156.8 yalm² at F-7/b4, box 730.5 913.5 753.5 945.5, cells F-7; walls round it: wall-t0ec44, wall-t5b9c7; bounded by lines changed this round: wall-t5b9c7
+  island 148.8 yalm² at F-9/c4, box 791 1175.5 817 1207, cells F-9; walls round it: wall-t2b7f8, wall-t42858, wall-t98b17; bounded by lines changed this round: wall-t98b17
+  island 55.0 yalm² at I-8/b3, box 1122 1038 1131.5 1055, cells I-8; walls round it: wall-3, wall-t35a5d, wall-t35a5d.2, wall-ta162b; bounded by lines changed this round: wall-3
+  exit z3w0 to zone 100: reachable  at 1247.6,1417.1 J-11/a3
+  exit z3w2 to zone 142: reachable  at 1075.3,1441.4 H-11/d4
+  exit z3w4 to zone 141: reachable  at 1296.1,1053.5 J-8/c3
+  ink: judged by ../preview/map.svg; 1 gap no wider than a line closed too (--json lists them)
+  not a split: wall-t78cf5, the edge of an upper floor drawn over lower floor
+  not a split: wall-t78cf5.3, the edge of an upper floor drawn over lower floor
+  not a split: wall-20, the edge of an upper floor drawn over lower floor
+  not a split: wall-21, the edge of an upper floor drawn over lower floor
+  not a split: wall-17, the edge of an upper floor drawn over lower floor
+  not a split: wall-18, the edge of an upper floor drawn over lower floor
+  not a split: wall-19, the edge of an upper floor drawn over lower floor
+  not a split: wall-t58953.2, the edge of an upper floor drawn over lower floor
+  3 exits, 0 not reachable; 5 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 8 lines of another level split nothing
+
+== doors ==
+doors: OK: all 0 doors open
+out/drawing.svg: 0 doors
+
+== drops ==
+layers outpost, lower, box 0 0 2048 2048: 388 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 288, 62 of them with a line just off, the tallest other 3.1 yalm
+beside walked floor, tallest first:
+    3.1 yalm down (13.1 to 10.0), 4.7 long  (883, 1202) -> (888, 1207)  outpost
+    3.1 yalm down (35.3 to 32.2), 4.5 long  (1187, 802) -> (1193, 806)  outpost
+    3.0 yalm down (6.3 to 3.5), 2.0 long  (1027, 1175) -> (1026, 1173)  outpost  traced here, not drawn: wall-tcd1a1 (its id is on a line elsewhere)
+    2.8 yalm down (13.1 to 10.3), 6.2 long  (824, 911) -> (820, 919)  outpost
+    2.7 yalm down (-0.0 to -2.9), 3.1 long  (558, 989) -> (558, 994)  outpost
+    2.6 yalm down (4.0 to 1.1), 4.5 long  (1271, 1458) -> (1272, 1464)  lower  traced here, not drawn: wall-tcd1a1 (its id is on a line elsewhere)
+    2.6 yalm down (4.0 to 1.1), 4.5 long  (1010, 1463) -> (1016, 1464)  lower  traced here, not drawn: wall-t8e6ec (its id is on a line elsewhere)
+    2.6 yalm down (3.3 to 0.8), 4.1 long  (1243, 1526) -> (1243, 1532)  outpost
+    2.6 yalm down (35.5 to 33.0), 3.9 long  (1117, 890) -> (1114, 894)  outpost  traced here, not drawn: wall-t58953 (its id is on a line elsewhere)
+    2.5 yalm down (35.2 to 32.5), 4.1 long  (1167, 814) -> (1163, 818)  outpost
+    2.5 yalm down (3.2 to 0.8), 3.8 long  (964, 1435) -> (970, 1435)  outpost  traced here, not drawn: wall-t6674f (its id is on a line elsewhere)
+    2.3 yalm down (2.3 to -0.0), 3.6 long  (1015, 1257) -> (1011, 1261)  outpost
+    2.3 yalm down (3.2 to 0.5), 3.0 long  (1139, 1446) -> (1135, 1447)  outpost
+    2.2 yalm down (34.8 to 32.5), 4.1 long  (1172, 818) -> (1170, 824)  outpost
+    2.1 yalm down (12.1 to 10.0), 3.7 long  (766, 871) -> (761, 873)  outpost
+    2.1 yalm down (12.1 to 10.0), 3.7 long  (766, 874) -> (764, 879)  outpost
+    2.1 yalm down (12.1 to 10.0), 3.6 long  (759, 875) -> (756, 879)  outpost
+    2.1 yalm down (12.1 to 10.0), 3.4 long  (829, 875) -> (832, 879)  outpost
+    2.1 yalm down (2.6 to 0.5), 1.9 long  (1210, 794) -> (1210, 796)  lower  traced here, not drawn: wall-t78cf5 (its id is on a line elsewhere)
+    2.1 yalm down (22.2 to 20.1), 1.3 long  (808, 700) -> (808, 701)  outpost
+    1.9 yalm down (1.9 to -0.0), 3.6 long  (1011, 1296) -> (1014, 1301)  outpost
+    1.8 yalm down (28.1 to 25.8), 7.2 long  (1024, 660) -> (1035, 660)  outpost
+    1.8 yalm down (13.4 to 11.6), 4.2 long  (809, 1225) -> (814, 1221)  outpost
+    1.8 yalm down (-1.3 to -3.2), 3.8 long  (981, 1006) -> (984, 1011)  outpost
+    1.8 yalm down (21.9 to 20.1), 3.7 long  (815, 716) -> (818, 720)  outpost
+    1.8 yalm down (22.0 to 20.1), 3.6 long  (815, 722) -> (819, 726)  outpost
+    1.8 yalm down (21.9 to 20.1), 3.5 long  (811, 715) -> (810, 720)  outpost
+    1.8 yalm down (22.0 to 20.4), 3.0 long  (818, 729) -> (820, 733)  outpost
+    1.8 yalm down (22.2 to 20.2), 2.6 long  (855, 698) -> (857, 701)  outpost
+    1.7 yalm down (2.0 to -0.0), 3.4 long  (1281, 831) -> (1284, 835)  outpost
+    1.7 yalm down (12.1 to 10.0), 2.3 long  (775, 889) -> (773, 892)  outpost
+    1.5 yalm down (18.6 to 16.5), 8.1 long  (813, 686) -> (801, 689)  outpost  traced here, not drawn: wall-t0799b (its id is on a line elsewhere)
+    1.5 yalm down (2.0 to 0.5), 7.8 long  (902, 983) -> (890, 984)  outpost  traced here, not drawn: wall-t25d6b (its id is on a line elsewhere)
+    1.5 yalm down (2.3 to 0.2), 6.2 long  (1207, 809) -> (1211, 800)  outpost  traced here, not drawn: wall-t78cf5 (its id is on a line elsewhere)
+    1.5 yalm down (12.6 to 10.8), 4.4 long  (855, 1199) -> (858, 1205)  outpost
+    1.5 yalm down (36.9 to 35.3), 4.2 long  (1069, 1011) -> (1065, 1016)  outpost
+    1.5 yalm down (1.5 to -0.0), 3.8 long  (1011, 1263) -> (1012, 1269)  outpost
+    1.5 yalm down (2.3 to 0.8), 3.3 long  (1158, 952) -> (1160, 956)  outpost
+    1.5 yalm down (12.6 to 11.1), 2.2 long  (925, 923) -> (922, 922)  outpost
+    1.5 yalm down (12.6 to 10.8), 1.7 long  (740, 1017) -> (742, 1016)  outpost
+  and 186 more, 1.5 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   27.6 yalm down (27.6 to -0.0), 1.5 long  (1181, 746) -> (1183, 748)  outpost  a drawn line 2.3 yalm off
+   27.6 yalm down (27.6 to -0.0), 1.2 long  (1181, 749) -> (1183, 749)  outpost  a drawn line 2.2 yalm off
+   27.6 yalm down (27.8 to 0.2), 1.2 long  (1181, 751) -> (1183, 751)  outpost  a drawn line 2.2 yalm off
+   27.6 yalm down (27.8 to 0.2), 1.2 long  (1181, 752) -> (1183, 752)  outpost  a drawn line 2.2 yalm off
+   27.1 yalm down (27.6 to 0.5), 1.5 long  (1183, 737) -> (1181, 739)  outpost  a drawn line 2.3 yalm off
+   27.1 yalm down (33.5 to 6.4), 1.3 long  (1050, 1006) -> (1050, 1008)  outpost  a drawn line 2.3 yalm off
+   27.1 yalm down (27.6 to 0.5), 1.2 long  (1181, 740) -> (1183, 740)  outpost  a drawn line 2.2 yalm off
+   17.0 yalm down (17.0 to -0.0), 1.3 long  (1238, 1055) -> (1238, 1057)  outpost  a drawn line 2.2 yalm off
+   17.0 yalm down (17.0 to -0.0), 1.3 long  (1239, 1055) -> (1239, 1057)  outpost  a drawn line 2.1 yalm off
+   14.3 yalm down (34.0 to 19.5), 4.7 long  (1185, 777) -> (1186, 784)  outpost  a drawn line 2.6 yalm off
+    5.7 yalm down (15.5 to 9.8), 15.7 long  (1093, 857) -> (1116, 866)  outpost  a drawn line 2.9 yalm off
+    5.7 yalm down (21.9 to 16.2), 2.3 long  (998, 801) -> (1000, 803)  outpost  a drawn line 2.5 yalm off
+    5.4 yalm down (5.1 to -0.3), 3.0 long  (1141, 639) -> (1137, 641)  outpost  a drawn line 2.7 yalm off
+    4.6 yalm down (34.6 to 29.9), 1.2 long  (1181, 719) -> (1183, 719)  outpost  a drawn line 2.2 yalm off
+    3.9 yalm down (31.2 to 27.3), 1.2 long  (1181, 772) -> (1183, 772)  outpost  a drawn line 2.2 yalm off
+    3.9 yalm down (31.2 to 27.3), 1.2 long  (1181, 773) -> (1183, 773)  outpost  a drawn line 2.2 yalm off
+    3.1 yalm down (33.5 to 30.2), 1.0 long  (1108, 674) -> (1108, 675)  outpost  a drawn line 2.3 yalm off
+    3.1 yalm down (14.7 to 11.6), 1.0 long  (802, 1228) -> (803, 1229)  outpost  a drawn line 2.2 yalm off
+    2.8 yalm down (14.4 to 11.6), 4.2 long  (824, 1226) -> (821, 1231)  outpost  a drawn line 2.2 yalm off
+    2.8 yalm down (14.4 to 11.6), 3.4 long  (819, 1213) -> (823, 1216)  outpost  traced here, not drawn: wall-t42858 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
+    2.8 yalm down (37.7 to 34.8), 2.8 long  (962, 933) -> (964, 936)  outpost  a drawn line 2.5 yalm off
+    2.8 yalm down (37.7 to 34.8), 2.4 long  (956, 932) -> (958, 935)  outpost  a drawn line 2.4 yalm off
+    2.8 yalm down (14.4 to 11.6), 1.9 long  (824, 1222) -> (824, 1225)  outpost  a drawn line 2.3 yalm off
+    2.7 yalm down (38.0 to 35.3), 2.1 long  (1074, 1021) -> (1071, 1023)  outpost  a drawn line 2.2 yalm off
+    2.7 yalm down (14.3 to 11.6), 1.9 long  (815, 1234) -> (812, 1234)  outpost  a drawn line 2.1 yalm off
+    2.7 yalm down (38.0 to 35.3), 1.6 long  (1060, 1022) -> (1062, 1022)  outpost  a drawn line 2.4 yalm off
+    2.7 yalm down (38.0 to 35.3), 1.4 long  (1058, 1018) -> (1059, 1019)  outpost  traced here, not drawn: wall-ted20d (its id is on a line elsewhere)  a drawn line 2.1 yalm off
+    2.6 yalm down (8.0 to 5.4), 6.6 long  (1015, 1388) -> (1025, 1388)  outpost  a drawn line 2.4 yalm off
+    2.6 yalm down (37.9 to 35.3), 3.5 long  (1079, 1012) -> (1078, 1017)  outpost  a drawn line 2.3 yalm off
+    2.6 yalm down (37.9 to 35.3), 2.8 long  (1077, 1006) -> (1079, 1009)  outpost  a drawn line 2.3 yalm off
+    2.6 yalm down (3.1 to 0.5), 2.8 long  (1254, 1357) -> (1254, 1361)  outpost  a drawn line 2.5 yalm off
+    2.3 yalm down (2.4 to -0.1), 1.6 long  (1174, 772) -> (1172, 773)  lower  traced here, not drawn: wall-t78cf5 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
+    1.9 yalm down (2.3 to 0.1), 3.1 long  (1155, 793) -> (1155, 798)  outpost  traced here, not drawn: wall-t78cf5 (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    1.8 yalm down (8.0 to 5.4), 11.4 long  (1014, 1172) -> (1031, 1174)  outpost  a drawn line 2.3 yalm off
+    1.8 yalm down (19.6 to 17.8), 1.3 long  (1264, 1055) -> (1264, 1057)  outpost  a drawn line 2.2 yalm off
+    1.7 yalm down (11.6 to 9.8), 2.0 long  (796, 1223) -> (794, 1224)  outpost  traced here, not drawn: wall-t42858 (its id is on a line elsewhere)  a drawn line 2.4 yalm off
+    1.5 yalm down (2.2 to 0.5), 2.3 long  (1145, 860) -> (1143, 863)  outpost  traced here, not drawn: wall-te3d93 (its id is on a line elsewhere)  a drawn line 2.1 yalm off
+    1.5 yalm down (19.3 to 17.8), 1.3 long  (1263, 1055) -> (1263, 1057)  outpost  a drawn line 2.2 yalm off
+    1.5 yalm down (11.6 to 10.0), 1.0 long  (825, 1208) -> (826, 1209)  outpost  a drawn line 2.2 yalm off
+    1.4 yalm down (4.4 to 2.6), 1.6 long  (1029, 1386) -> (1031, 1386)  outpost  a drawn line 2.2 yalm off
+  and 22 more, 1.4 yalm down or less (--top 0: all)
+elsewhere, tallest first:
+   15.7 yalm down (28.4 to 12.6), 4.5 long  (1195, 816) -> (1191, 821)  outpost  a drawn line 2.6 yalm off
+    9.3 yalm down (6.2 to -3.1), 2.5 long  (1246, 640) -> (1250, 640)  outpost  a drawn line 2.5 yalm off
+    9.3 yalm down (32.5 to 23.2), 1.6 long  (1233, 666) -> (1233, 668)  outpost
+    8.8 yalm down (23.2 to 13.9), 2.1 long  (1230, 608) -> (1232, 611)  outpost  traced here, not drawn: wall-t57a42  a drawn line 2.3 yalm off
+    6.7 yalm down (4.9 to -2.3), 2.5 long  (1252, 665) -> (1249, 665)  outpost  traced here, not drawn: wall-t8b944  a drawn line 2.7 yalm off
+    6.5 yalm down (6.4 to -0.0), 5.3 long  (1232, 641) -> (1240, 640)  outpost  traced here, not drawn: wall-t7c0c8
+    6.3 yalm down (6.4 to -0.0), 4.9 long  (1408, 1193) -> (1405, 1200)  outpost  traced here, not drawn: wall-t554a2
+    5.7 yalm down (44.9 to 39.2), 1.9 long  (1225, 653) -> (1225, 655)  outpost
+    5.5 yalm down (3.3 to -2.1), 2.6 long  (1244, 620) -> (1246, 623)  lower  a drawn line 2.3 yalm off
+    4.6 yalm down (1.9 to -2.6), 8.8 long  (1420, 1184) -> (1432, 1191)  outpost
+    4.6 yalm down (2.0 to -2.9), 3.9 long  (1310, 845) -> (1306, 850)  outpost  a drawn line 2.2 yalm off
+    4.1 yalm down (2.0 to -2.1), 4.6 long  (1436, 1194) -> (1440, 1200)  outpost  traced here, not drawn: wall-taa3c6
+    3.4 yalm down (9.0 to 5.1), 5.0 long  (734, 1294) -> (734, 1302)  outpost
+    3.1 yalm down (35.3 to 32.5), 3.5 long  (1229, 660) -> (1230, 665)  outpost
+    2.6 yalm down (18.8 to 16.2), 6.0 long  (810, 670) -> (819, 674)  outpost
+    2.6 yalm down (21.9 to 19.3), 1.0 long  (1265, 1064) -> (1264, 1064)  outpost
+    2.5 yalm down (19.9 to 18.0), 3.0 long  (1260, 1069) -> (1259, 1073)  outpost
+    2.1 yalm down (8.5 to 6.2), 2.9 long  (735, 1309) -> (734, 1305)  outpost
+    2.1 yalm down (22.7 to 20.4), 2.1 long  (1263, 1067) -> (1261, 1070)  outpost
+    1.8 yalm down (18.6 to 16.2), 3.6 long  (807, 670) -> (802, 672)  outpost
+    1.8 yalm down (31.8 to 29.9), 2.8 long  (1164, 724) -> (1168, 724)  outpost
+    1.8 yalm down (30.6 to 28.8), 2.2 long  (1109, 935) -> (1109, 938)  outpost
+    1.8 yalm down (8.2 to 6.2), 1.9 long  (748, 1297) -> (750, 1299)  outpost
+    1.8 yalm down (25.0 to 23.2), 1.0 long  (1267, 1064) -> (1266, 1065)  outpost
+    1.6 yalm down (6.0 to 3.3), 1.0 long  (758, 976) -> (759, 976)  lower
+    1.5 yalm down (14.4 to 11.1), 17.0 long  (1388, 1197) -> (1408, 1216)  outpost
+    1.5 yalm down (13.9 to 12.4), 13.8 long  (1236, 660) -> (1227, 640)  outpost
+    1.5 yalm down (8.5 to 6.4), 7.4 long  (751, 1299) -> (754, 1310)  outpost
+    1.5 yalm down (24.0 to 21.9), 6.9 long  (818, 666) -> (807, 667)  outpost
+    1.5 yalm down (28.6 to 27.1), 3.3 long  (1113, 977) -> (1112, 981)  outpost  a drawn line 2.2 yalm off
+    1.5 yalm down (13.7 to 10.8), 2.4 long  (1379, 1175) -> (1382, 1177)  outpost  a drawn line 2.4 yalm off
+    1.4 yalm down (28.1 to 26.3), 6.7 long  (1111, 984) -> (1109, 994)  outpost
+    1.4 yalm down (-1.4 to -2.9), 2.5 long  (1442, 1208) -> (1442, 1211)  outpost
+    1.3 yalm down (46.7 to 44.6), 40.0 long  (1261, 640) -> (1262, 704)  outpost
+    1.3 yalm down (13.1 to 11.6), 26.8 long  (1236, 661) -> (1233, 704)  outpost
+    1.3 yalm down (47.2 to 41.8), 24.9 long  (1229, 678) -> (1216, 640)  outpost
+    1.3 yalm down (21.5 to 20.1), 11.7 long  (801, 672) -> (798, 690)  outpost
+    1.3 yalm down (8.8 to 7.7), 11.7 long  (736, 1311) -> (754, 1314)  outpost
+    1.3 yalm down (13.1 to 11.6), 10.3 long  (1384, 1192) -> (1369, 1196)  outpost
+    1.3 yalm down (11.1 to 9.0), 8.1 long  (1348, 1199) -> (1361, 1200)  outpost
+  and 60 more, 1.3 yalm down or less (--top 0: all)
+  left out: 1387 yalm of drops that an earlier trim shows too
+  1315.3 yalm in all

@@ -1,0 +1,309 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and corridors of the shrine, with the landing and the first quarter of the central spiral",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -4.2,
+      1.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      164,
+      210,
+      178,
+      226
+     ],
+     "h": [
+      1.5,
+      9.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      334,
+      210,
+      348,
+      226
+     ],
+     "h": [
+      1.5,
+      9.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      210,
+      242,
+      222,
+      254
+     ],
+     "h": [
+      1.5,
+      5.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      290,
+      242,
+      302,
+      254
+     ],
+     "h": [
+      1.5,
+      5.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      210,
+      322,
+      222,
+      334
+     ],
+     "h": [
+      1.5,
+      5.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      290,
+      322,
+      302,
+      334
+     ],
+     "h": [
+      1.5,
+      5.0
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3.0,
+     "why": "ceilings and the walls that lean in over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      152,
+      152,
+      168,
+      180
+     ],
+     "h": [
+      9.7,
+      14.5
+     ],
+     "why": "top of the bulging wall and pillars of the north-west entrance hall, about 10 yalms up with no way to it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      344,
+      152,
+      360,
+      180
+     ],
+     "h": [
+      9.7,
+      14.5
+     ],
+     "why": "top of the bulging wall and pillars of the north-east entrance hall, about 10 yalms up with no way to it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      120,
+      344,
+      148,
+      360
+     ],
+     "h": [
+      9.7,
+      14.5
+     ],
+     "why": "top of the bulging wall and pillars of the west entrance hall, about 10 yalms up with no way to it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232,
+      348,
+      248,
+      376
+     ],
+     "h": [
+      9.7,
+      14.5
+     ],
+     "why": "top of the bulging wall and pillars of the south entrance hall, about 10 yalms up with no way to it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      364,
+      344,
+      392,
+      360
+     ],
+     "h": [
+      9.7,
+      14.5
+     ],
+     "why": "top of the bulging wall and pillars of the east entrance hall, about 10 yalms up with no way to it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      178,
+      188,
+      206
+     ],
+     "h": [
+      -12,
+      -1
+     ],
+     "why": "bottom of the pit in the north-west hall: people walk at height -0.1, on a floor the game does not draw"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      324,
+      178,
+      332,
+      206
+     ],
+     "h": [
+      -12,
+      -1
+     ],
+     "why": "bottom of the pit in the north-east hall: people walk at height -0.1, on a floor the game does not draw"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      146,
+      324,
+      174,
+      332
+     ],
+     "h": [
+      -12,
+      -1
+     ],
+     "why": "bottom of the pit in the south-west hall: people walk at height -0.1, on a floor the game does not draw"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      338,
+      324,
+      366,
+      332
+     ],
+     "h": [
+      -12,
+      -1
+     ],
+     "why": "bottom of the pit in the south-east hall: people walk at height -0.1, on a floor the game does not draw"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258,
+      256,
+      270,
+      272
+     ],
+     "h": [
+      -12,
+      -1
+     ],
+     "why": "bottom of the pit in the north oval room: people walk at height -0.1, on a floor the game does not draw"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      242,
+      304,
+      254,
+      320
+     ],
+     "h": [
+      -12,
+      -1
+     ],
+     "why": "bottom of the pit in the south oval room: people walk at height -0.1, on a floor the game does not draw"
+    }
+   ]
+  },
+  {
+   "name": "spiral-middle",
+   "why": "the second turn of the central spiral, under the landing",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      246,
+      278,
+      266,
+      298
+     ],
+     "h": [
+      -20.2,
+      -3.8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the landing and the first turn over it"
+    }
+   ]
+  },
+  {
+   "name": "spiral-bottom",
+   "why": "the last turn of the central spiral, down to the passage to map 178/15",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      246,
+      278,
+      266,
+      298
+     ],
+     "h": [
+      -36.5,
+      -19.8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the two turns over it"
+    }
+   ]
+  }
+ ]
+}

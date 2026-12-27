@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "40/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -136,6 +136,43 @@
     "cartographer:gone-exit-i9": "followed"
    },
    "summary": "The map reads well and follows its original. The three ways the editors asked to close, at D-7, F-6 and I-9, are now closed where their walkable ground ends, with no fade and no exit label. The gap beside the tunnel mouth at F-6 is closed, and nothing new was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T07:50Z",
+   "reviewed": {
+    "decor.svg": "d7852d86bee452e93aecd388c8c1a9ef5352f854",
+    "drawing.svg": "d9c4118e5aa79af56293456741986967f953dbe1",
+    "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+    "map.svg": "39d54072325f2e504ba9d3ec2b889acf2089aee4"
+   },
+   "coverage": {
+    "S1": "tunnel closed by a dashed line at its far end, mouth open. The walkable data stops at the mouth, but in 3D, from outside and from inside, nothing bars it and the new rocks leave a gap to it; stays",
+    "S2": "blind sea cave, open to the beach, dashed line at its north end. The 3D view shows the hollow and its open mouth, no new barrier; stays, though the walkable data is broken at the mouth",
+    "S3": "way drawn to x 447, but the new rocks close it at about x 558 and the walkable floor ends there: raised",
+    "S4": "west sea cave gone with its floor, dashes and exit; the texture shows closed ground there and the shore line runs through",
+    "S5": "way closed at y 1216 where the walkable floor ends; the low fence at the gate has walkable floor through it, so no line",
+    "whole": "beside its original only the exits, their labels and arrows and the ends of their ways differ; roads, water, hills, buildings and the five names are the same. The game map and the texture show no other change. No exit labels, as there are no exits"
+   },
+   "summary": "The map reads well and follows its original as it is now. One way is drawn too far: at D-7 new rocks stand across it at about x 558, but the map runs on behind them to x 447. The tunnel at F-6, the cave at K-6, the gone cave at F-10 and the closed way at I-9 stand as drawn."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-27T08:02Z",
+   "reviewed": {
+    "decor.svg": "d7852d86bee452e93aecd388c8c1a9ef5352f854",
+    "drawing.svg": "1b0781bd074cb4b9d2ab7729288cdbe643c8766a",
+    "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+    "map.svg": "b7557045fb104e05dab17ac06a63748fd33c2d68"
+   },
+   "coverage": {
+    "D-7": "the way ends at the rocks at about (559,853); both walls meet there without a gap, and nothing is left west of it",
+    "E-7": "wall-td1b43 runs on into wall-t825ef; road, outpost and its leader as in the original",
+    "E-8": "south walls and the leader as in the original; nothing changed here"
+   },
+   "summary": "The map reads well and follows its original. The way at D-7 now ends with a wall at the new rocks, with nothing drawn behind it. No new finding."
   }
  ],
  "findings": [
@@ -185,6 +222,57 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-2 now runs on to (762,735), the end of wall-17, with the floor's edge along it; the mouth between wall-17 and wall-16 is still open."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "D-7/d1",
+   "box": [
+    446,
+    815,
+    572,
+    874
+   ],
+   "ids": [
+    "wall-tccfd0",
+    "wall-td1b43",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The way at D-7 runs on behind the rocks that close it",
+   "text": "The way is drawn as open floor to x 447, some 110 px past the point where a player stops. Place 4 of the table has three new rocks (iwa_p1_m, iwa_p2_m, iwa_p3_m) at (556,848) to (560,856). In the 3D view from (564,853) to the west they stand side by side across the narrow way, from rock wall to rock wall. The walkable floor ends in front of them, at about (560,853), and the brief lists the ground behind, (448,817) to (560,872), as floor no path reaches. The older handoff d7-way-closed says nothing bars the way earlier; these rocks do. Right, by E-11 and the remark gone-exit-d7: a natural wall closes the way along the east side of the rocks, from wall-tccfd0 at about (561,858) by about (559,853) to wall-td1b43 at about (568,847). West of it floor-1 and the parts of wall-tccfd0 and wall-td1b43 go, with nothing paler in their place. The game map still draws the way to about x 460, but it is the event's closing that counts here. Also in: D-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The three rocks close the way, as you say: in 3D they stand from wall to wall and the walkable floor ends at x 560. A natural wall now closes it there: wall-tccfd0 runs from (563,859) by (561,857) to (559,853), and wall-td1b43 meets it there from (567,847). West of it floor-1 and both walls are gone, with nothing in their place.",
+     "changed": [
+      "floor-1",
+      "wall-tccfd0",
+      "wall-td1b43"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tccfd0 and wall-td1b43 meet at (559,853), where the walkable floor ends at the new rocks. The floor and walls west of it are gone, with nothing paler in their place."
     }
    ]
   }

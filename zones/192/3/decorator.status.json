@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1af9a78964b9f555a476207c666a36d92d34c274",
+    "edges.geojson": "df404cafec370cadf06d58a3e754d0e43f47bdfd",
+    "features.geojson": "da238f0205899c1236155b5abea0921d438d42e7",
+    "frame.json": "d1c68dc034cadf628b911df363c5278a722dd7d3",
+    "trim.json": "c54fed1527f770b14439af5ae49898abbba9b215",
+    "walkable.geojson": "b2b38c6127c8efe84dc3f02f78dddb65ca7711da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-arrow-size",
+   "text": "The one-way arrow at the archway is the stencil rm-one-way at 45 % of its size, on purpose, against L-06 (own size). At full size it is 112 px long: its head would lie past the west wall of the small room, which is 32 px wide, and not on the level people get to (E-09). Its light border pales the ledge line in the 12 px archway; the line is in the drawing and in the finished map.",
+   "applies_to": {
+    "box": [
+     1104,
+     1040,
+     1156,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-hall-dome-drawn",
+   "text": "The dome on six feet in the round hall is drawn as a landmark, though the game map leaves it out: it is solid, about 7 yalms high, and people walk round it. Paper fill, as the game map has no gold there.",
+   "applies_to": {
+    "box": [
+     1010,
+     1010,
+     1038,
+     1038
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs",
+   "text": "The third flight, 10 to 14.3 yalms, starts before the zone line at px x 1164 and runs on past it to x 1179. Its lines are drawn over the whole flight, also on the way past the exit.",
+   "applies_to": {
+    "box": [
+     1150,
+     984,
+     1198,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rose-tower-name",
+   "text": "The game map prints ~Rose Tower~ under its title, at about px (1025, 382). It is part of the title, which mapgen adds (N-12), so labels.json has no label for it. The preview shows no title, so I could not check that the name comes with it.",
+   "applies_to": {
+    "box": [
+     860,
+     360,
+     1190,
+     405
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1af9a78964b9f555a476207c666a36d92d34c274",
+    "edges.geojson": "df404cafec370cadf06d58a3e754d0e43f47bdfd",
+    "features.geojson": "da238f0205899c1236155b5abea0921d438d42e7",
+    "frame.json": "d1c68dc034cadf628b911df363c5278a722dd7d3",
+    "trim.json": "c54fed1527f770b14439af5ae49898abbba9b215",
+    "walkable.geojson": "b2b38c6127c8efe84dc3f02f78dddb65ca7711da"
+   },
+   "outputs": {
+    "decor.svg": "d54381330f5a7f9fc920b5ff180e1bc5dd5e7828",
+    "labels.json": "f50bd9ec0ddecfcd2e582d3fddcd5ae0560a3808"
+   }
+  }
+ ]
+}

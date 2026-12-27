@@ -1,0 +1,94 @@
+labels: NOT OK, 5 of 25: place.port-ephramad over water; place.port-al-zahbi over water; teahouse.shararat over water; exit.ferry:north over water; exit.ferry:south over water. To look at: place.port-ephramad is 227 px from what it names, with no leader; place.port-al-zahbi is 241 px from what it names, with no leader; exit.low-gate:north is 401 px from what it names, with no leader; exit.low-gate:south is 359 px from what it names, with no leader
+exit.zone_line:z1e0  "Al Zahbi"  box 238.3 1096.4 407 1146.8  OK
+    exit, class exit_city (48 px), anchor 582.1 1088
+    clearance 72.3 px (to label exit.low-gate:south)
+exit.residential:zmry  "Residential Area"  box 352.5 1354.1 640 1398.2  OK
+    exit, class exit (42 px), anchor 723.2 1344
+    clearance 78 px (to walls wall-tb38ce.1)
+place.philosophers-alley  "Philosopher's Alley"  box 500.8 661.8 762 699.6  OK
+    place, class area (36 px), anchor 736 772
+    clearance 12.2 px (to walls wall-33)
+place.stoneserpent-square  "Stoneserpent Square"  box 681.6 1482.8 966.4 1520.6  OK
+    place, class area (36 px), anchor 774 1440
+    clearance 0 px (to walls wall-311)
+place.balrahn-way  "Balrahn Way"  box 704.2 1048.8 895.8 1086.6  OK
+    place, class area (36 px), anchor 760 1088
+    clearance 5.8 px (to landmarks stall.balrahn-1)
+place.way-of-the-devout  "Way of the Devout"  box 1299.9 1053.6 1530.1 1087.2  OK
+    region, class region (32 px), anchor 1400 1088
+    clearance 3.6 px (to walls wall-169)
+place.serpentking-square  "Serpentking"  box 1033.5 1021.3 1158.5 1048.6  OK
+    door, class door (26 px), anchor 1096 1033
+    clearance 0 px (to walls wall-t18f6d.1)
+place.serpentking-square.2  "Square"  box 1050.9 1128.3 1125.1 1155.6  OK
+    door, class door (26 px), anchor 1088 1140
+    clearance 9.4 px (to walls wall-t221b6.1)
+place.gladiators-alley  "Gladiator's Alley"  box 1452 1426.8 1686.2 1464.6  OK
+    place, class area (36 px), anchor 1440 1420
+    clearance 14 px (to walls wall-t391e6.1)
+place.port-ephramad  "Port Ephramad"  box 1280.1 531.8 1497.9 569.6  NOT OK
+    over water
+    is 227 px from what it names, with no leader
+    place, class area (36 px), anchor 1088 690
+    clearance 51.4 px (to walls wall-t49199.4)
+place.port-al-zahbi  "Port Al Zahbi"  box 712.5 1635.8 899.5 1673.6  NOT OK
+    over water
+    is 241 px from what it names, with no leader
+    place, class area (36 px), anchor 1088 1485
+    clearance 55 px (to label exit.ferry:south)
+place.victory-gate  "Victory Gate"  box 532.8 1009.6 566.4 1166.4  OK
+    region, class region (32 px), anchor 608 1088
+    clearance 0 px (to walls wall-117)
+place.imperial-whitegate  "Imperial Whitegate"  box 1608.8 964.9 1642.4 1211.1  OK
+    region, class region (32 px), anchor 1600 1088
+    clearance 8.8 px (to walls wall-174)
+guild.alchemists  "Alchemists' Guild"  box 362.2 581.7 615 617.4  OK
+    building, class building (34 px), anchor 832 664, room 567
+    leader 832,664 765,597 619.8,597
+    clearance 43.2 px (to decorations coast.north-west)
+auction-house  "Auction House"  box 314 794.7 524 830.4  OK
+    building, class building (34 px), anchor 663 813, room 568
+    leader 663,813 528.8,813
+    clearance 84.7 px (to label exit.low-gate:north)
+temple.walahra  "Walahra / Temple"  box 1414 720.7 1540.1 792.1  OK
+    building, class building (34 px), anchor 1344 953, room 562
+    leader 1344,953 1400,738 1409.2,738
+    clearance 44.9 px (to interiors floor-76)
+chamber.passage  "Chamber of / Passage"  box 1653 730.7 1822.1 802.1  OK
+    building, class building (34 px), anchor 1494 932, room 560, on room 560
+    leader 1494,932 1620,763 1648.2,763
+    clearance 85.4 px (to decorations coast.north-east)
+commissions-agency  "Commissions Agency"  box 1658 1242.7 1961.2 1278.4  OK
+    building, class building (34 px), anchor 1508 1211, room 561, on room 561
+    leader 1508,1211 1600,1258 1653.2,1258
+    clearance 20.6 px (to label place.imperial-whitegate)
+teahouse.shararat  "Shararat / Teahouse"  box 1634 1650.7 1773.6 1722.1  NOT OK
+    over water
+    building, class building (34 px), anchor 1316 1512, room 565
+    leader 1316,1512 1487,1683 1629.2,1683
+    clearance 22.9 px (to decorations coast.south-east)
+way.colosseum  "The Colosseum"  box 1726 1356.7 1945 1392.4  OK
+    building, class building (34 px), anchor 1525 1343
+    leader 1525,1343 1554,1372 1721.2,1372
+    clearance 34.4 px (to label place.gladiators-alley)
+way.pit  "The Pit"  box 1764 1508.7 1868.2 1544.4  OK
+    building, class building (34 px), anchor 1344 1524
+    leader 1344,1524 1759.2,1524
+    clearance 44.5 px (to label place.gladiators-alley)
+exit.low-gate:north  "Bhaflau Thickets"  box 271.9 915.1 570 959.2  OK
+    is 401 px from what it names, with no leader
+    exit, class exit (42 px), anchor 971 913
+    clearance 32.8 px (to walls wall-117)
+exit.low-gate:south  "Wajaom Woodlands"  box 251.2 1219.1 610 1263.2  OK
+    is 359 px from what it names, with no leader
+    exit, class exit (42 px), anchor 969 1265
+    clearance 32 px (to decorations wajaom.arrow.head)
+exit.ferry:north  "Nashmau"  box 1029.8 463.4 1224.2 513.8  NOT OK
+    over water
+    exit, class exit_city (48 px), anchor 1127 628
+    clearance 63.6 px (to label place.port-ephramad)
+exit.ferry:south  "Mhaura"  box 968.7 1675.4 1131.3 1725.8  NOT OK
+    over water
+    exit, class exit_city (48 px), anchor 1050 1548
+    clearance 55 px (to label place.port-al-zahbi)
+20 of 25 labels clear of grid lines, walls, room outlines, decoration (by 3 px), the frame's edge and water

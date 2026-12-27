@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.990; all floor 0.989); marked not floor, in none of these shares: 68.5 m.u.² of reached floor: tunnels.ops[1] 66.4 (patterned cloths hung on ropes under the ceiling, 4 to 5 yalm over the tunnels: nobody walks on them); tunnels.ops[2] 2.1 (a sliver of the ceiling mesh 0:119 over the tunnel, 6 yalm up: no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b25eb61366e1a1d8ab3a402f500d578fa6a1529e",
+    "walkable.geojson": "4320125f43cad9e4dcf54c2892df668f97ef93fc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map is one storey of natural cave tunnels. The level 1 pieces in the brief (P12, P14, P15) are no floor: patterned cloths hung on ropes 4 to 5 yalm over the tunnels, at the two crossings and the tunnel to the pool. Draw no bridge, no bar in floor-L1 and no walls-hidden there. The trim removes them; the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     176,
+     211,
+     261,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-west",
+   "text": "The pool in the west is one water area on the game map, from about x 139 to 168 and y 243 to 264 (map units), up to the rock in the west and south. The brief's water box covers only its eastern side. The wall lines there follow the banks, and one runs over the shallow bed: take the shore from the game map and the dark bed in the picture. The narrow strips of floor along its west and south side are steep banks.",
+   "applies_to": {
+    "box": [
+     138,
+     238,
+     173,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollow-west",
+   "text": "The dark tunnel west of the pool is a closed hollow with its bed about 4 yalm under the pool's rim. Nobody walks there and it leads nowhere: no exit and no passage. The game map draws the pool running into it to a point, so it is water, not floor.",
+   "applies_to": {
+    "box": [
+     138,
+     243,
+     148,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-east",
+   "text": "The straight edge at the top of the east tunnel is where the data is cut, at the passage to map 160/7, not a wall: leave it open. The tunnel climbs about 30 yalm from the crossing to there.",
+   "applies_to": {
+    "box": [
+     314,
+     230,
+     326,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-bulges",
+   "text": "Two rocks bulge from the tunnel wall, at (217, 213) and (259, 241) in map units. They hide a little sloping floor at their foot. They belong to the wall: a small bend in its line is enough.",
+   "applies_to": {
+    "box": [
+     214,
+     211,
+     261,
+     245
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-lanterns",
+   "text": "A stone lantern about one yalm wide and three high stands in the middle of each of two crossings, at (256, 216) and (256, 280) in map units. The game map does not draw them. The floor goes on under them.",
+   "applies_to": {
+    "box": [
+     254,
+     214,
+     258,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b25eb61366e1a1d8ab3a402f500d578fa6a1529e",
+    "walkable.geojson": "4320125f43cad9e4dcf54c2892df668f97ef93fc"
+   },
+   "outputs": {
+    "trim.json": "227bd77586538c0c4c532f7e40a2274215aaa66e"
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole map: one tunnel, one chamber, no floor over other floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling of the tunnel and the chamber, and the top of the gate"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "iwa_m00"
+     ],
+     "h": [
+      -8.5,
+      -5.5
+     ],
+     "why": "the tops of the six roped stone pillars in the chamber, about 9 yalms over its floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "lock_iwa00"
+     ],
+     "h": [
+      -12.5,
+      -9.0
+     ],
+     "why": "the tops of the rocks on both sides of the gate, 4 to 6 yalms over the floor"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}

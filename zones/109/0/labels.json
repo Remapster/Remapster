@@ -1,0 +1,225 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          588.92,
+          1577.56
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 40,
+        "length": 84
+      },
+      "id": "exit.zone_line:z310",
+      "label": {
+        "align": "center",
+        "offset": [
+          3,
+          157
+        ],
+        "text": "Konschtat Highlands",
+        "valign": "top",
+        "wrap": 240
+      },
+      "link": {
+        "zone": 108
+      },
+      "note": "exits.json: the exit label compose generates (rid:z310>z303); gamemap: printed at (592, 1770)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1465,
+          498.36
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 40,
+        "length": 84
+      },
+      "id": "exit.zone_line:z312",
+      "label": {
+        "align": "left",
+        "offset": [
+          171,
+          14
+        ],
+        "text": "Rolanberry Fields",
+        "valign": "middle",
+        "wrap": 260
+      },
+      "link": {
+        "zone": 110
+      },
+      "note": "exits.json: the exit label compose generates (rid:z312>z321); gamemap: printed at (1769, 458), lowered to stand between two grid lines",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1490,
+          1358.28
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 40,
+        "length": 84
+      },
+      "id": "exit.zone_line:z314",
+      "label": {
+        "align": "left",
+        "offset": [
+          168,
+          10
+        ],
+        "text": "Beadeaux",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 147
+      },
+      "note": "exits.json: the exit label compose generates (rid:z314>z431); the game map does not print it",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "id": "region.hoaxmarsh",
+      "type": "region",
+      "anchor": {
+        "map": [
+          578,
+          634
+        ]
+      },
+      "label": {
+        "text": "Hoaxmarsh",
+        "offset": [
+          1,
+          -107
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (579, 527)"
+    },
+    {
+      "id": "region.rotmarsh",
+      "type": "region",
+      "anchor": {
+        "map": [
+          672,
+          1186
+        ]
+      },
+      "label": {
+        "text": "Rotmarsh",
+        "offset": [
+          -82,
+          -71
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (561, 1115); ends where the printed name ends, beside its pool"
+    },
+    {
+      "id": "region.luremarsh",
+      "type": "region",
+      "anchor": {
+        "map": [
+          1250,
+          925
+        ]
+      },
+      "label": {
+        "text": "Luremarsh",
+        "offset": [
+          82,
+          53
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1368, 980); starts where the printed name starts, as our letters are narrower; 2 px higher, clear of the wall below"
+    },
+    {
+      "id": "region.hexmarsh",
+      "type": "region",
+      "anchor": {
+        "map": [
+          1215,
+          1362
+        ]
+      },
+      "label": {
+        "text": "Hexmarsh",
+        "offset": [
+          87,
+          90
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1333, 1452); starts where the printed name starts, as our letters are narrower"
+    },
+    {
+      "id": "region.aughtmarsh",
+      "type": "region",
+      "anchor": {
+        "map": [
+          1510,
+          890
+        ]
+      },
+      "label": {
+        "text": "Aughtmarsh",
+        "offset": [
+          98,
+          -79
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1650, 815); starts where the printed name starts, as our letters are narrower; 4 px higher, clear of the grid line"
+    },
+    {
+      "id": "building.outpost",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1406.5,
+          729.5
+        ]
+      },
+      "label": {
+        "text": "Outpost",
+        "offset": [
+          165,
+          -106
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            113.5,
+            -99.5
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1647, 614); 9 px lower, so that the leader passes between two mounds"
+    }
+  ],
+  "units": "px"
+}

@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.999; all floor 0.999); marked not floor, in none of these shares: 21.1 m.u.² of reached floor: tunnels.ops[54] 11.4 (roots and the outside of the rock wall at the north gate, no bridge); tunnels.ops[55] 9.7 (roots and the outside of the rock wall at the south gate, no bridge); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "103e97349f224356a772aea9559ac345c6902800",
+    "walkable.geojson": "1841d8e6607c968ba0549c872a528db6fb5133d8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-ways",
+   "text": "The preview gives almost no wall lines along the floor the data's walk does not reach; the trim picture and heightmap do show it. The game map draws it all, so trace its walls by hand from the picture: the north arm to Kamihr Drifts, the north cross way and north shaft, the east arm to Yorcia Weald, the west chamber with its way, and the ends of the ways to Cirdas Caverns, Marjami Ravine and in the south-east.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-or-one-way",
+   "text": "Not settled: whether these ways count as unreached (F-03, paler lines). The north and east arms hold the exits z7l8 and z7l2, so people coming in from those zones most likely walk them. They end about 7 to 10 yalm above the middle hall, on ledges at (298-310, 218-222) and (298-310, 226-230). The data shows the drop, not whether people jump down it.",
+   "applies_to": {
+    "box": [
+     284,
+     205,
+     320,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-ledges",
+   "text": "The middle hall lies at -20. The mouths of the north and east arms lie over its north and south edge at about -13 to -10. Draw a ledge there, not one open floor.",
+   "applies_to": {
+    "box": [
+     296,
+     216,
+     312,
+     231
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "box-edges",
+   "text": "Straight edges and thin dark lines across a tunnel are where two cuts of the trim meet, no walls: at x 298.5 (y 217-234), x 157.3 (y 231-237), y 237 (x 141-146), y 140 (x 268-275), y 172 (x 300-307) and a few more in the closed ways. The wall goes on naturally there.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-lines",
+   "text": "Traced lines that are no walls of a walkway: the short stroke at (285-289, 165-171), a drop where the north arm meets the cross way; those at (258-261, 153), rock and ice past the shaft's end; and at (112-118, 252-259), fallen rock in the west chamber. The traced lines also close reached floor at (313, 296), (222, 321) and (240, 344), where the picture shows floor going on.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-bridges",
+   "text": "The level 1 pieces P2 and P3 of the brief are no bridges: they are roots and the outside of the rock wall at the two gates. They are marked notfloor. Draw no floor-L1 for them.",
+   "applies_to": {
+    "box": [
+     257,
+     229,
+     269,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit",
+   "text": "The round dark shape is a rock shaft with its bottom at -50, beside a tunnel at about -30. It has no walkable floor in the data. The game map draws a green disc there. The trim keeps it.",
+   "applies_to": {
+    "box": [
+     295,
+     337,
+     326,
+     367
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shaft-pool",
+   "text": "The north shaft ends in a small ice cave with a pool at about (253, 148); the game map has a small green dot there.",
+   "applies_to": {
+    "box": [
+     249,
+     144,
+     262,
+     156
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "roofs-removed",
+   "text": "The trim removes only the rock roofs and the roots on them. The game map draws none of those.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "103e97349f224356a772aea9559ac345c6902800",
+    "walkable.geojson": "1841d8e6607c968ba0549c872a528db6fb5133d8"
+   },
+   "outputs": {
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028"
+   }
+  }
+ ]
+}

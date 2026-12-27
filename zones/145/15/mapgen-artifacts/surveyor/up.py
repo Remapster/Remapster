@@ -1,0 +1,10 @@
+import json
+h=json.load(open('out/handoff.json')); d={e['id']:e for e in h}
+d['central-cave']['text']+=" People reach it from map 145/1, so it is no unreached part in the sense of F-03: its lines keep their full strength, without data-unreached."
+d['west-chamber-ring']['text']+=" A lower waist_yalm (0.5) was tried: the ring goes, but so does the chamber's north wall, so the setting stays at its default."
+d['built-chambers']['text']="The two north-west chambers and the short ways at them have walls of laid stone; their ground is earth, so natural floor (F-01). The passages south of the door at (200, 208) are rock. The game keeps no room apart behind that door: the chambers are floor with walls, not rooms (R-02). In the west chamber the dark round things are pots; in the middle of each chamber stands a fire stand."
+d['north-stub']['text']="A short way north of the east chamber, ending at y 192, shows in the trim because it is floor in the data. Seen from inside the chamber, solid stone stands across its mouth; the game map does not draw it. It was left out in the last run (F001): keep it out and the chamber's north wall closed."
+d['passage-145-0']['text']="The passage to map 145/0 that the brief lists at (219, 200), height -10.6, lies on the woven canopy that runs round the walls of the east chamber, 6 yalms above the floor. A canopy top is no floor (F-05) and this is no way: leave the chamber's wall closed there."
+h+=[{"id":"no-pits","for":["cartographer","decorator","reviewer"],"text":"The trim's picture shows no hole or pit in the floor of this map. The five small round spots in the east chamber are stone stumps with a bone on top, standing on the floor; the dark hexagons in the west chamber are pots. Draw no pit for them.","applies_to":{"box":[195,195,221,205]}},
+{"id":"canopies-removed","for":["reviewer"],"text":"The trim removes the rock ceiling and the woven canopies round the walls of the two north-west chambers. The game map draws neither; no shape it draws is removed.","applies_to":{"box":[195,195,221,205]}}]
+json.dump(h,open('out/handoff.json','w'),indent=2)

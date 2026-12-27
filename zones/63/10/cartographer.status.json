@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-pools",
+   "text": "F001: the 19 lava pools now have closed wall lines, wall-1 to wall-19, and the floor is cut out inside them. Decorator: take out the thin edges of lava-1 to lava-19, keep the ochre fill (rm-f-canopy) and fit it to these lines, as they differ a little from the texture. The rock inside wall-13 stays floor, without fill. The pools have no data-hole or data-pit mark on purpose: that would fill them brown. The five large pools are one shape, turned and moved, and so are the seven in the small caves. The arms of the large ones are drawn a little wider than they are, so that lava shows between the lines. The six small pools at the hall's walls are drawn up to the cave wall; in the data 1 to 3 px of rock lie between. The game map draws no pools.",
+   "applies_to": {
+    "box": [
+     768,
+     768,
+     1216,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-seams",
+   "text": "The straight traced lines across the tunnels and halls, on multiples of 64 px or 32 px, are edges of the lava sheets under the rock. They are left out on purpose; the ways are open there.",
+   "applies_to": {
+    "box": [
+     768,
+     768,
+     1216,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-open",
+   "text": "The game map closes the three ways at (1088,800), (800,1088) and (1248,1024) with a rounded end. They are passages to map 63/8, so the wall is open there and 32 px of floor goes on past each.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-dead-end",
+   "text": "The small cave here ends in rock on all sides, seen in 3D: a dead end, no passage.",
+   "applies_to": {
+    "box": [
+     972,
+     1228,
+     1018,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sunken-floor",
+   "text": "The floor of the south-east ring and of the small west chamber at (864,1150) dips 2 to 3 yalm in slopes. The walkable floor goes on across them, so they have no ledge.",
+   "applies_to": {
+    "box": [
+     1168,
+     1168,
+     1264,
+     1258
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   },
+   "outputs": {
+    "drawing.svg": "efd69632dc9a62f620420125a5bce6576e3d5a72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   },
+   "outputs": {
+    "drawing.svg": "50eb5f68f4527efd98aa523dd924ece8c4d827de"
+   }
+  }
+ ]
+}

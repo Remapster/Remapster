@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "19f38e2870e71daa784b2c23687f1841a4cfc309",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spire-land-outline",
+   "text": "The pale line round the Spire of Mea is the edge of its land, which the game map shows and nobody walks on. It is open to the north, where the way from the island arrives.",
+   "applies_to": {
+    "box": [
+     1050,
+     790,
+     1316,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label-beside-spire",
+   "text": "The exit label stands beside the tower, about 99 px from its arrow: the tower fills the place south of the arrow. The one name serves both the exit and the landmark.",
+   "applies_to": {
+    "box": [
+     1170,
+     780,
+     1500,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees-from-3d",
+   "text": "The texture map shows no trees, as the trim drops them. They were placed from views of the 3D model: green trees and two palms on the grass, and some of the grey dead trees. Dead ones have the same stencil, as there is no other. A few stand up to about 45 px off so that no crown lies on a wall or pit.",
+   "applies_to": {
+    "box": [
+     530,
+     480,
+     1600,
+     1520
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ruin-pillars",
+   "text": "The small brown squares are the pillars of the ruin, on the floor. The beams they carry are left out, as people walk under them.",
+   "applies_to": {
+    "box": [
+     620,
+     796,
+     800,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "large-pit-colour",
+   "text": "The large pit wall-t6bf9d reads as the heaviest thing on the map, while the game map shows plain paper there. Taking data-pit off that one line, as the cartographer offered, would bring it closer to the game map.",
+   "applies_to": {
+    "box": [
+     846,
+     1241,
+     1063,
+     1458
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "19f38e2870e71daa784b2c23687f1841a4cfc309",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   },
+   "outputs": {
+    "decor.svg": "8855f548dd4564da725199bff6067a4a5bd84cab",
+    "labels.json": "75acbd041fd2725e0816a84d9a6f9e7573b64f2b"
+   }
+  }
+ ]
+}

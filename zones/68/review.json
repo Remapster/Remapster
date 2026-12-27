@@ -1,0 +1,697 @@
+{
+ "format": "remapster-findings/2",
+ "map": "68",
+ "next_id": 18,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:59Z",
+   "reviewed": {
+    "68/1": "bd4889e754249d36e4e200c898ac53159c7d4e88",
+    "68/2": "e5a102c2730660b78ef3b152b9ef39c6889ad2d0",
+    "68/3": "54af4d2c4ae535aa51bcbfb75f0d84ba2d45a7fc",
+    "68/4": "3a48116733146f45ec4ca29a7596a3e73aa1fcf3",
+    "68/5": "30fb1a177df030f4f0eeb9b5732c93abf95bd326",
+    "68/6": "dbeaa64445f95eafaa155b55e948fa3855808bd6",
+    "68/7": "07133d8c712c012fdee0f3fa0dafec21cff5a334"
+   },
+   "summary": "The seven maps fit together: all eleven passages are open on both maps, in the same place and of the same width, names are spelled alike and no floor is missing or drawn twice. But the same things are drawn on some maps and left out on others: the one-way sill between two halls (missing on 68/1 and 68/7), the large pillars (missing on 68/1, 68/2 and 68/4) and the raised banks (only on 68/4).",
+   "taken": 1,
+   "sent": {
+    "68/1": 2,
+    "68/2": 2,
+    "68/3": 2,
+    "68/4": 2,
+    "68/5": 2,
+    "68/6": 2,
+    "68/7": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:23Z",
+   "reviewed": {
+    "68/1": "a76e34112f42928628f50ce19422450f9959e99d",
+    "68/2": "0494aa20af901dcbf99961f48444db60d82901ec",
+    "68/3": "db0cde592fb74d664602bfeeba11482efbc1cbc3",
+    "68/4": "b072172e3f158ec36a3d78c642f9bb9406f22714",
+    "68/5": "469b5a1078529e78c46f9199825498869ca0102c",
+    "68/6": "620897620aa625a57d58632202e0d94f464b4294",
+    "68/7": "26d732b51dac4d5935ae79dfa99d887ba57fe15a"
+   },
+   "summary": "All 16 findings are fixed. The seven maps now draw the one-way drops, pillars, raised banks, ponds and red arrows alike, and all eleven passages are still open and in line on both maps. One small difference is left: 68/4 draws a second line on its raised bank, where the other maps draw one.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "68/1",
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    912,
+    1043,
+    928,
+    1061
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three drops between the halls have no ledge",
+   "text": "Between each small hall and the next hall lies a sill of 1.5 to 2 yalms that people can only jump down. It is the same sill as at 68/2 (1435, 987) and 68/3 (1050, 742), which both have a ledge and a red arrow there. Here the way looks open in both directions. Heights: NW hall -3.0, great hall -1.2; north hall 24.9, small east hall 26.8; small east hall 24.9, east hall 26.8. walls.svg has all three as short lines. Right: a ledge (W-05) from wall to wall at each: (917,1058) (919,1051) (922,1049) to the corner near (925,1045); (1109,994) (1111,987) (1114,985) to the corner near (1117,981); (1173,1058) (1175,1051) (1178,1049) to the corner near (1181,1045). Also in: I-8 (two).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three drops have a ledge from wall to wall, at the same sills as on 68/2 and 68/3."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "68/1",
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    900,
+    1035,
+    940,
+    1072
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three one-way drops need red arrows",
+   "text": "Goes with the finding on the three missing ledges. Each drop works one way, so each needs the stencil rm-one-way (E-09), as on 68/2 and 68/3. Its anchor lies on the new ledge and it points from the higher floor to the lower, here to the north-west at all three: near (920,1052) from the great hall into the NW hall; near (1112,988) from the small east hall into the north hall; near (1176,1052) from the east hall into the small east hall. Also in: I-8 (two).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each of the three new ledges has a red arrow from the higher floor down to the lower, like those on 68/2 and 68/3. They are 10 % smaller, which does not show from map to map."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "68/7",
+   "role": "cartographer",
+   "cell": "K-6",
+   "box": [
+    1436,
+    756,
+    1454,
+    768
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The drop into the round north-east hall has no ledge",
+   "text": "Between the large hall and the round hall lies a sill of about 1.9 yalms (-33.1 above, -35.0 below), the same sill as at 68/2 (1435, 987) and 68/3 (1050, 742), which both have a ledge and a red arrow. Here the way looks open in both directions, and it is the way to 68/6. Right: a ledge (W-05) from the west wall near (1437,759) by (1445,760) and (1449,763) to the south corner near (1452,766).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "A ledge closes the neck between the large hall and the round hall from wall to wall."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "68/7",
+   "role": "decorator",
+   "cell": "K-6",
+   "box": [
+    1425,
+    745,
+    1465,
+    782
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drop into the round hall needs a red arrow",
+   "text": "Goes with the finding on the missing ledge there. People can jump down from the large hall into the round hall and not come back, so the stencil rm-one-way (E-09) belongs on it, as on 68/2 and 68/3: anchor on the new ledge near (1446,761), pointing north-east, from the large hall into the round one.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The red arrow crosses the new ledge from the large hall down into the round one, with its head on open floor."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "68/1",
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    945,
+    1067,
+    1115,
+    1153
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The 6 large pillars are not drawn",
+   "text": "In the great hall stand 6 round stone pillars, 8 to 10 px wide, from floor to roof (mg view shows them; the height map has a ring at each). They are the same pillars that 68/3, 68/5 and 68/7 draw as small closed outlines, so the halls look like two kinds of place (Z-01), and with about 20 square yalms or more each they are over the limit of W-08. Right: a closed rm-s-wall outline of about 8 to 10 px, with the floor taken out, as on 68/7, at (951,1090), (1021,1082), (1079,1073), (1109,1117), (1025,1147), (1086,1147). The thin posts of about 4 px stay out. Also in: G-9, H-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six pillars stand as small closed outlines, like those on 68/5 and 68/7."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "68/2",
+   "role": "cartographer",
+   "cell": "J-8",
+   "box": [
+    1196,
+    863,
+    1436,
+    1175
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The 10 large pillars are not drawn",
+   "text": "In the south-east hall (the first five) and the north-east hall (the other five) stand 10 round stone pillars, 8 to 10 px wide, from floor to roof (mg view shows them; the height map has a ring at each). They are the same pillars that 68/3, 68/5 and 68/7 draw as small closed outlines, so the halls look like two kinds of place (Z-01), and with about 20 square yalms or more each they are over the limit of W-08. Right: a closed rm-s-wall outline of about 8 to 10 px, with the floor taken out, as on 68/7, at (1202,1087), (1217,1127), (1287,1138), (1270,1152), (1213,1169), (1327,893), (1381,869), (1430,931), (1400,954), (1422,971). The thin posts of about 4 px stay out. Also in: I-8, I-9, J-7, J-9, K-7, K-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All ten pillars stand as small closed outlines, like those on 68/5 and 68/7; the red arrow at the round hall keeps clear of them."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "68/4",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1004,
+    999,
+    1107,
+    1103
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The 5 large pillars are not drawn",
+   "text": "In the hall stand 5 round stone pillars, 8 to 10 px wide, from floor to roof (mg view shows them; the height map has a ring at each). They are the same pillars that 68/3, 68/5 and 68/7 draw as small closed outlines, so the halls look like two kinds of place (Z-01), and with about 20 square yalms or more each they are over the limit of W-08. Right: a closed rm-s-wall outline of about 8 to 10 px, with the floor taken out, as on 68/7, at (1010,1016), (1081,1005), (1101,1025), (1025,1063), (1038,1097). The thin posts of about 4 px stay out. Also in: H-9, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five pillars stand as small closed outlines, like those on 68/5 and 68/7."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "68/1",
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    972,
+    1095,
+    1012,
+    1135
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The raised bank has no line, 68/4 draws the same one",
+   "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the bank at the south-west corner of the great hall has none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One line runs along the foot of the bank and ends open where the ground rises gently."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "68/2",
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1222,
+    1090,
+    1275,
+    1142
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The raised bank has no line, 68/4 draws the same one",
+   "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the banks at the inner corners of the south-east hall, round (1250,1115), and of the north-east hall, round (1376,930) have none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks have one line along the foot, open where the ground rises gently."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "68/3",
+   "role": "cartographer",
+   "cell": "G-10",
+   "box": [
+    908,
+    1230,
+    948,
+    1332
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The raised bank has no line, 68/4 draws the same one",
+   "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the two banks beside the shrine in the great chamber, round (925,1250) and (925,1310) have none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks beside the shrine have one line along the foot, open where the ground rises gently."
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "68/5",
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    815,
+    1034,
+    853,
+    1080
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The raised bank has no line, 68/4 draws the same one",
+   "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the bank at the inner corner of the west cavern, round (835,1055) has none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One line runs along the foot of the bank, from the cave wall to its gentle side."
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "68/7",
+   "role": "cartographer",
+   "cell": "K-7",
+   "box": [
+    1290,
+    812,
+    1405,
+    858
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The raised bank has no line, 68/4 draws the same one",
+   "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the two banks at the inner corners of the large hall, round (1310,828) and (1385,838) have none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks have one line along the foot, open where the ground rises gently."
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "68/1",
+   "role": "cartographer",
+   "cell": "F-8",
+   "box": [
+    712,
+    1045,
+    748,
+    1061
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pond has a full wall line toward the floor",
+   "text": "wall-1 runs between the floor and the pond as rm-s-wall, as strong as the cave wall, so the pond looks walled off. The same ponds on 68/2 and 68/6 have the thin edge there, rm-s-water_edge, as S-04 asks for ponds inside the floor. Right: the same line in the class rm-s-water_edge; the cave wall behind the pond stays.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The edge toward the floor is now the thin water edge, as on 68/2 and 68/6."
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "68/3",
+   "role": "cartographer",
+   "cell": "H-10",
+   "box": [
+    1051,
+    1287,
+    1067,
+    1325
+   ],
+   "ids": [
+    "ledge-t504f0"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pond has a full wall line toward the floor",
+   "text": "ledge-t504f0 runs between the floor and the pond as rm-s-wall, as strong as the cave wall, so the pond looks walled off. The same ponds on 68/2 and 68/6 have the thin edge there, rm-s-water_edge, as S-04 asks for ponds inside the floor. Right: the same line in the class rm-s-water_edge; the cave wall behind the pond stays.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The edge toward the floor is now the thin water edge, as on 68/2 and 68/6."
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "68/3",
+   "role": "cartographer",
+   "cell": "H-10",
+   "box": [
+    945,
+    1210,
+    989,
+    1354
+   ],
+   "ids": [
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pillars look heavier than on the other maps",
+   "text": "The five pillars are drawn as rm-s-wall_built, sharp octagons with a thick line that nearly fills them. The same pillars on 68/5 and 68/7 are rm-s-wall: rounder, with a thin line and an open middle (W-01, closed outlines up to 16 px; Z-01). Right: the same outlines as rm-s-wall. Also in: G-10, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The five pillars are round, with a thin line and an open middle, as on 68/5 and 68/7."
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "68/6",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    960,
+    946,
+    1024,
+    972
+   ],
+   "ids": [
+    "oneway.fork"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The red arrow is half the size of those on the other maps",
+   "text": "oneway.fork is 56 by 20 px. The stencil is 112 by 40 px and has that size at the same kind of drop on 68/2 and 68/3 (L-06: a stencil has its own size; Z-01). Right: width 112 and height 40, with the anchor (44, 21) still on ledge-1 near (989,959).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The arrow has the full size of those on 68/2 and 68/3. Its wings lie over the walls of the narrow way, as on those maps."
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "68/4",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1049,
+    1048,
+    1074,
+    1068
+   ],
+   "ids": [
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The raised bank has a second line, the other maps draw one",
+   "text": "ledge-2 draws the upper step of the raised bank, inside ledge-1. The same banks on 68/1, 68/2, 68/3, 68/5 and 68/7 have that upper step too, and there only the outer foot has a line, as a second one so close would crowd the corner (Z-01). Right: take out ledge-2 and keep ledge-1.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "68/1",
+  "68/2",
+  "68/3",
+  "68/4",
+  "68/5",
+  "68/6",
+  "68/7"
+ ]
+}

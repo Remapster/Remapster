@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d2c6ccfc2e41e495daf3948cda82869b6c501ac3",
+    "edges.geojson": "790bf1e698fae7a6923b8a40df719bb6abd9ec90",
+    "features.geojson": "3d5e43734bb0234d48f2b9ae926e21ae227eb262",
+    "frame.json": "e52601365393828c6e12a118ecfa034050ddae14",
+    "trim.json": "b535f200f8bfa228168ca006e46bffd7c7fd7b47",
+    "walkable.geojson": "6dd9cfead54738d26f097315665f427b67ce0ba3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "upper-stairs-fade",
+   "text": "The upper flight climbs on west to x 1096. compose fades the walls there but not the treads, so the last tread stands at x 1116, where the walls start to fade.",
+   "applies_to": {
+    "box": [
+     1096,
+     856,
+     1150,
+     872
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow-west",
+   "text": "The arrow of exit z5c4 points west, as on the game map and as the way runs. The data gives its direction as east (0 degrees).",
+   "applies_to": {
+    "feature": "z5c4"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-landmarks",
+   "text": "The dots on the six platforms are the magic devices, and the double ring in the round chamber is the stone dome. The game map draws neither; they come from the texture and the height map. The six small devices round the dome are left out, too small at this scale.",
+   "applies_to": {
+    "box": [
+     912,
+     984,
+     1200,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lily-tower",
+   "text": "The game map prints ~Lily Tower~ under its title banner, at about (1031, 378). It is not in labels.json: it reads as the second line of the title, which mapgen adds. The preview shows neither. If it is wanted as a label, say so.",
+   "applies_to": {
+    "box": [
+     870,
+     350,
+     1190,
+     405
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d2c6ccfc2e41e495daf3948cda82869b6c501ac3",
+    "edges.geojson": "790bf1e698fae7a6923b8a40df719bb6abd9ec90",
+    "features.geojson": "3d5e43734bb0234d48f2b9ae926e21ae227eb262",
+    "frame.json": "e52601365393828c6e12a118ecfa034050ddae14",
+    "trim.json": "b535f200f8bfa228168ca006e46bffd7c7fd7b47",
+    "walkable.geojson": "6dd9cfead54738d26f097315665f427b67ce0ba3"
+   },
+   "outputs": {
+    "decor.svg": "e4cbd0fb10aadd557116db5a2a6a0cf939350d39",
+    "labels.json": "d6f03c96a6f601240fbb279863ce44e5db20a1ec"
+   }
+  }
+ ]
+}

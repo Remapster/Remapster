@@ -7,12 +7,14 @@
 //! is the first round, to see one again, and `ALL=1` prints every panic, also those that are caught.
 //! `SLOW=1` keeps each package that takes longer than all before it.
 use rm_core::{
+    map_look::{MapLook, Tone},
     settings::{Choice, Settings},
     state::Name,
     widget::{PerWidget, Widget},
-    work::{Art, ArtRequest, Done, Files, Keep, Wanted},
+    work::{Art, ArtRequest, Done, Files, Keep, MapId, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker, zip};
+use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     fs,
@@ -150,6 +152,11 @@ const WORDS: &[&str] = &[
     "a.b.c.d.e.f = 1",
     "\u{0}",
     "shape = \"square\"",
+    "[show]",
+    "trees = false",
+    "[shading]",
+    "strength = 1e30",
+    "wall = \"#00000000\"",
 ];
 
 fn change(chance: &mut Chance, name: &str, data: &mut Vec<u8>) {
@@ -202,6 +209,13 @@ fn good() -> Vec<(String, Vec<u8>)> {
         ("moon/theme.toml".into(), ours("theme.toml")),
         ("moon/minimap/theme.toml".into(), ours("minimap/theme.toml")),
         ("moon/fullmap/theme.toml".into(), ours("fullmap/theme.toml")),
+        ("moon/map.toml".into(), ours("map.toml")),
+        ("moon/map-dynamis.toml".into(), ours("map-dynamis.toml")),
+        ("half/fullmap/map.toml".into(), b"[show]\ntrees = false\n[shading]\nstrength = 0.5\n".to_vec()),
+        ("moon/minimap/map.toml".into(), b"[background]\npicture = \"a.jpg\"\n".to_vec()),
+        ("moon/pictures/a.jpg".into(), include_bytes!("../../../tests/themes/looks/night/pictures/mist.jpg").to_vec()),
+        ("moon/icons-dynamis/armorshop.png".into(), ours("icons/armorshop.png")),
+        ("moon/icons-dynamis/arrow.svg".into(), ours("icons/arrow.svg")),
         ("moon/icons/shop.png".into(), ours("icons/armorshop.png")),
         ("moon/fonts/f.ttf".into(), ours("fonts/UncialAntiqua-Regular.ttf")),
         ("half/theme.toml".into(), b"base = \"moon\"\n".to_vec()),
@@ -211,6 +225,11 @@ fn good() -> Vec<(String, Vec<u8>)> {
     files
 }
 
+const INDEX: &str = r#"{"format":4,"names":{},"tones":{"1":"dynamis"},"zones":{"1":{"type":"city","maps":{"0":{"file":"1-0","name":null,"scale":0.4,"off_x":0,"off_y":0}}}}}"#;
+const MAP: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path class="fill-paper" fill="#b99e80" d="M0 0H512V512H0Z"/>
+    <g class="shading" opacity="1"><path class="fill-white-shadow-20" fill="#808080" d="M9 9H200V200H9Z"/></g><path class="is-tree fill-tree stroke-wall" d="M9 9H20V20H9Z"/>
+    <g id="grid"><path class="fill-grid" fill="#eee" d="M50 0H51V512H50Z"/></g><path class="fill-ground-ground_edge-40-light-10" d="M300 9H400V99Z"/></svg>"##;
+
 const ICONS: [&str; 5] = ["gear", "dot-player", "arrow", "panel", "weather-rain"];
 
 struct Run {
@@ -218,6 +237,8 @@ struct Run {
     wanted: Wanted,
     files: Option<Box<Files>>,
     slowest: Duration,
+    /// How many tiles came.
+    drawn: usize,
 }
 
 impl Run {
@@ -226,7 +247,7 @@ impl Run {
         let folders = Folders { maps: folder("maps"), themes: folder("themes"), settings: folder("settings") };
         let mut worker = Worker::new(folders);
         worker.look_every(Duration::ZERO);
-        let mut run = Self { worker, wanted: Wanted::default(), files: None, slowest: Duration::ZERO };
+        let mut run = Self { worker, wanted: Wanted::default(), files: None, slowest: Duration::ZERO, drawn: 0 };
         run.wanted.me = Name::new("Tester");
         run.go();
         let choice = |pack| Some(Choice { package: Name::new("a"), pack: Name::new(pack) });
@@ -253,6 +274,7 @@ impl Run {
             assert!(n < 10_000, "there is no end to it");
             match self.step() {
                 Some(Done::Files(files)) => self.files = Some(files),
+                Some(Done::Tile { .. }) => self.drawn += 1,
                 Some(_) => {}
                 None if quiet == 3 => break,
                 None => quiet += 1,
@@ -270,13 +292,28 @@ impl Run {
                 .collect();
             let style = theme.style(500.0, rm_core::theme::Tint::Text);
             items.push(Art::Text { text: "A line (H-8)".into(), size: 34.0, style });
-            items.push(Art::Marker { name: "armorshop".into(), size: 40, whole: true });
+            items.push(Art::Marker {
+                name: "armorshop".into(),
+                size: 40,
+                whole: true,
+                scale: theme.markers.size.scale,
+                plate: Some(("arrow".into(), theme.markers.size.plate)),
+            });
             items.push(Art::Icon { name: "arrow".into(), size: 1300 }); // as large as a border on the largest screen
             let version = self.wanted.art[widget].version + 1;
-            Arc::new(ArtRequest { version, widget, css: theme.css(), items, ..Default::default() })
+            Arc::new(ArtRequest { version, widget, tone: Tone::Dynamis, css: theme.css(), items, ..Default::default() })
         };
         self.wanted.art = PerWidget::new(art);
+        // A map in the looks of both.
+        let looks = Widget::MAPS.map(|w| files.worn[w].looks[Tone::Dynamis as usize].clone());
+        let number = self.wanted.looks.last().map_or(0, |(number, _)| *number);
+        self.wanted.looks = Arc::new((number + 1..).zip(looks).collect());
+        let key =
+            |(look, _): &(u32, MapLook)| TileKey { map: MapId { zone: 1, map: 0 }, level: 0, x: 0, y: 0, look: *look };
+        self.wanted.tiles = self.wanted.looks.iter().map(key).collect();
+        self.drawn = 0;
         self.go();
+        assert_eq!(self.drawn, 2, "whatever a theme says, there is a map");
     }
 }
 
@@ -284,17 +321,27 @@ fn number(name: &str) -> Option<u64> {
     std::env::var(name).ok()?.parse().ok()
 }
 
+/// Empty but for one map.
+fn prepare(folder: &Path) {
+    let _ = fs::remove_dir_all(folder);
+    fs::create_dir_all(folder.join("themes")).unwrap();
+    fs::create_dir_all(folder.join("maps")).unwrap();
+    for (name, text) in [("index.json", INDEX), ("1-0.svg", MAP)] {
+        fs::write(folder.join(format!("maps/{name}.zst")), compress_to_vec(text.as_bytes(), Fastest)).unwrap();
+    }
+}
+
 fn fuzz(what: &str, changed: impl Fn(&mut Chance, &[(String, Vec<u8>)]) -> Vec<u8>) {
     let (length, seed) = (Duration::from_secs(number("FUZZ").unwrap_or(3)), number("SEED").unwrap_or(1));
     let folder = std::env::temp_dir().join(format!("remapster2-fuzz-{what}-{}", std::process::id()));
-    let _ = fs::remove_dir_all(&folder);
-    fs::create_dir_all(folder.join("themes")).unwrap();
+    prepare(&folder);
     let (good, file) = (good(), folder.join("themes/a.zip"));
     let (start, mut told, mut rounds, mut worn) = (Instant::now(), Instant::now(), number("FROM").unwrap_or(0), 0_u64);
     let mut slowest = Duration::ZERO;
     let mut run = Run::new(&folder);
     let base = NOW.load(Relaxed);
-    while start.elapsed() < length {
+    // A slow computer has done only a few by then, and of those none may be good enough.
+    while start.elapsed() < length || worn == 0 && rounds < 200 {
         // Each round has a seed of its own, so that it can be done alone.
         let mut chance = Chance((seed << 32 | (rounds + 1)).wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
         // A new session now and then, as at the start more counts than what is all right.
@@ -351,6 +398,49 @@ impl Drop for Kept<'_> {
     }
 }
 
+/// Files that once took all of the memory, or minutes.
+fn known() {
+    let folder = std::env::temp_dir().join(format!("remapster2-known-{}", std::process::id()));
+    let svg = |body: &str| format!("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'>{body}</svg>");
+    let groups = |n: usize| ["<g>", "</g>"].map(|tag| tag.repeat(n)).concat();
+    // Each of its names is a table of its own. With 256 KB of it one file took 143 MB.
+    let names = format!("x = [{}]", format!("{{{}a=1}},", "a.".repeat(74)).repeat(105));
+    assert!((15 << 10..16 << 10).contains(&names.len()));
+    let looks = ["", "minimap/", "fullmap/"].map(|place| {
+        ["map", "map-dynamis", "map-shadowreign", "map-abyssea", "map-escha", "map-woe"]
+            .map(|name| format!("moon/{place}{name}.toml"))
+    });
+    for (what, places, text) in [
+        // With 3000 of them it was 3 GB.
+        (
+            "a group that shows itself",
+            vec!["moon/icons/gear.svg".to_string()],
+            svg(&format!("<g id='a'>{}<use href='#a'/></g>", "<g/>".repeat(300))),
+        ),
+        (
+            "a rule with many ways",
+            vec!["moon/icons/gear.svg".into()],
+            svg(&format!("<style>x g g g{{fill:red}}</style>{}", groups(880))),
+        ),
+        ("a text with many names", looks.concat(), names),
+    ] {
+        prepare(&folder);
+        let mut files = good();
+        files.retain(|(name, _)| !places.contains(name));
+        files.extend(places.into_iter().map(|place| (place, text.clone().into_bytes())));
+        fs::write(folder.join("themes/a.zip"), zip::write(&files)).unwrap();
+        let before = NOW.load(Relaxed);
+        MOST.store(before, Relaxed);
+        let mut run = Run::new(&folder);
+        run.go();
+        run.draw();
+        let most = MOST.load(Relaxed) - before;
+        assert!(most < MEMORY, "{what}: {} MB", most >> 20);
+        assert!(run.slowest < Duration::from_secs(5), "{what}: one step took {:?}", run.slowest);
+    }
+    let _ = fs::remove_dir_all(&folder);
+}
+
 /// One after the other, as the memory is counted for the whole program.
 #[test]
 fn no_package_does_harm() {
@@ -366,6 +456,7 @@ fn no_package_does_harm() {
         }
     }));
     let run = || {
+        known();
         // The zip itself. Its checksums stop nearly all of these, so contents are changed below before they are zipped.
         let whole = zip::write(&good());
         fuzz("zip", |chance, _| {

@@ -1,0 +1,335 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "land-behind",
+   "text": "The grass and hills round the lakes and beside the roads are left bare paper, as on the game map, though the data counts them as floor. So svgq reach finds no floor at two passages to 94/2, at (713, 1567) and (965, 1567): only the road between them, at (832, 1568), leads on.",
+   "applies_to": {
+    "box": [
+     500,
+     1410,
+     1100,
+     1568
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-passages",
+   "text": "The two passages to 94/2 at (1357, 1567) are the river bed and the hill over it, no ways to walk. No floor is drawn there on purpose.",
+   "applies_to": {
+    "box": [
+     1300,
+     1500,
+     1420,
+     1570
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-banks",
+   "text": "South of y 1387 the Blacktea River runs under a hill. Its banks are drawn open, as the game map shows the river, but in the place the data gives them, further east than on the game map. They end at the edge of the data, y 1568; the game map goes on to about y 1720. Let the water fade out there.",
+   "applies_to": {
+    "box": [
+     1240,
+     1380,
+     1375,
+     1570
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gold-optistery",
+   "text": "The Optistery is gold on the game map: two round-ended houses, about (752, 906) to (805, 1022) and (860, 906) to (913, 1022), with outer stairs on their far sides and a bar joining them at y 968 to 983. No outline, stairs or L1 floor is drawn for them (R-06). People walk under the bar between x 820 and 844, so keep that way readable.",
+   "applies_to": {
+    "box": [
+     735,
+     900,
+     930,
+     1025
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gold-aurastery",
+   "text": "The Aurastery is gold on the game map: houses about (1353, 732) to (1407, 849) and (1460, 731) to (1516, 849), joined by a bar at y 770 to 786. In the data the bar is broken in the middle (x 1427 to 1440) and people walk through; the south half of the east house is a ruin at ground level. No outline and no L1 floor is drawn (R-06).",
+   "applies_to": {
+    "box": [
+     1338,
+     728,
+     1523,
+     851
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gold-hostel",
+   "text": "The Acolyte Hostel is gold on the game map. Its two houses stand on raised ground, whose edges are drawn as ledges: x 1394 to 1449 and x 1466 to 1523, y 506 to 621. Fit the gold to these ledges so that no double line shows. The doors _2m5, _2m6 and _2m7 lie inside the gold, so they have no opening and no rooms (R-06).",
+   "applies_to": {
+    "box": [
+     1392,
+     504,
+     1525,
+     624
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gold-in-water",
+   "text": "Gold houses that stand in the water have no floor and no line in the drawing: the Culinarians' Guild (two ovals, a wreck here, round (570, 1097) and (624, 1071)), Ensasa's Catalyst Shop (oval (985, 1070) to (1054, 1118), reached by the short planks at (980, 1094)), the Timbre Timbers Tavern (ring (709, 1196) to (808, 1262), reached by the planks at (770, 1202)) and the Rarab Tail Hostelry (ring (671, 1287) to (770, 1354)). Both short planks look like stubs until the gold is there.",
+   "applies_to": {
+    "box": [
+     535,
+     1035,
+     1060,
+     1360
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plaza-room",
+   "text": "The game map draws a round plaza here. In the data a low room stands on its east side, behind doors _2m3 and _2m4. It is drawn as a room, and its north, east and south sides lie on the edge of the town.",
+   "applies_to": {
+    "box": [
+     972,
+     1184,
+     1030,
+     1288
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "residential-gate",
+   "text": "A stone wall with towers crosses the glade at y 1355, with one gate, _2m0. The game map leaves it out; it is drawn because it is tall and changes how people walk. The two lines at y 1402, each with a bay beside the stairs, are the front terrace, which the game map draws too. The round mounds (1409, 1408) to (1436, 1468) and (1508, 1408) to (1535, 1468) are landmarks.",
+   "applies_to": {
+    "box": [
+     1370,
+     1340,
+     1582,
+     1470
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-road",
+   "text": "The road east is drawn to the edge of the data at x 1728, further than on the game map, and fades out there. The brief names no exit at its end, so it gets no name. The stone gate _2m1 at (1409, 1122) fills the whole road; it has no line, as its door is as wide as the opening. It would do well as a landmark.",
+   "applies_to": {
+    "box": [
+     1400,
+     1095,
+     1728,
+     1268
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen, drawn as plain floor: across the court's east ramp (908 to 972, 1045 to 1070, down to the south); (935 to 954, 928 to 960, down to the south); (885 to 909, 1172 to 1210, down to the east); at the hostel (1304 to 1316, 564 to 590, up to the north), (1449 to 1466 and 1523 to 1539, 506 to 531, up to the north), (1400 to 1432, 608 to 620, up to the east) and (1476 to 1498, 608 to 621, up to the east); the steps into the way to the Residential Area (1462 to 1484, 1402 to 1440).",
+   "applies_to": {
+    "box": [
+     880,
+     500,
+     1545,
+     1445
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out as clutter: the feet of the four tents, benches, broken torch gates, the low fence before the hostel (1422, 649) to (1470, 619), the railing along y 672, the two low fences (1444, 1362 to 1396) and (1500, 1362 to 1396), broken planks of the decks. The pockets beside the towers of Odin's Gate, y 544 to 571, lie inside and behind the gate, and are left out too.",
+   "applies_to": {
+    "box": [
+     680,
+     540,
+     1540,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   },
+   "outputs": {
+    "drawing.svg": "f7b818d291967f73b058f85aefda14dda34c357c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   },
+   "outputs": {
+    "drawing.svg": "76dcc1a68882984bc41fd99d2f937e1643f31772"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   },
+   "outputs": {
+    "drawing.svg": "a059f4929813d165ee4c6a2519c28c0fdfcfee6a"
+   }
+  }
+ ]
+}

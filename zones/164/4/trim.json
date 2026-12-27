@@ -1,0 +1,229 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the caves, the ways between them, and the wooden platforms and stages people stand on",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceilings over the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "db02_koya_a",
+      "db02_koya_b"
+     ],
+     "why": "plank roofs on posts over the open shacks; people walk on the decks below them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "db02_koya_a",
+      "db02_koya_b"
+     ],
+     "why": "canopy tops 4 yalms over the shacks' decks, no way up (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "db02_box_m_g",
+      "db02_box_b"
+     ],
+     "why": "tops of crates (F-05)"
+    }
+   ]
+  },
+  {
+   "name": "under-platforms",
+   "why": "the ground under the five door platforms and the three stages, which the halls trim hides",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      263.5,
+      199.5,
+      268.8,
+      205.5
+     ],
+     "h": [
+      -19.5,
+      -15.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      290.5,
+      199.5,
+      296.5,
+      204.8
+     ],
+     "h": [
+      -19.5,
+      -15.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      306.5,
+      231.7,
+      312.5,
+      236.7
+     ],
+     "h": [
+      -19.5,
+      -15.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      307.3,
+      258.5,
+      312.3,
+      264.5
+     ],
+     "h": [
+      -19.5,
+      -15.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      199.5,
+      243.3,
+      205.5,
+      248.3
+     ],
+     "h": [
+      -19.5,
+      -15.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      211.7,
+      229.4,
+      217.3,
+      235.5
+     ],
+     "h": [
+      -14.5,
+      -11.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      246.5,
+      228.2,
+      252.1,
+      234.5
+     ],
+     "h": [
+      -14.5,
+      -11.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      294.6,
+      245.5,
+      300.2,
+      251.6
+     ],
+     "h": [
+      -14.5,
+      -11.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceilings over the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "db02_koya_a",
+      "db02_koya_b"
+     ],
+     "why": "plank roofs on posts over the open shacks"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "db02_yagura_ba"
+     ],
+     "why": "the platforms before the five iron doors"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "db02_stage_ai",
+      "db02_stage_aa",
+      "db02_stage_ab",
+      "db02_stage_ah"
+     ],
+     "why": "the stages on the three mounds, with their posts and rails"
+    },
+    {
+     "op": "drop",
+     "box": [
+      211.7,
+      229.4,
+      217.3,
+      235.5
+     ],
+     "h": [
+      -11.0,
+      -3.0
+     ],
+     "why": "crates on the west stage"
+    },
+    {
+     "op": "drop",
+     "box": [
+      246.5,
+      228.2,
+      252.1,
+      234.5
+     ],
+     "h": [
+      -11.0,
+      -3.0
+     ],
+     "why": "crates on the middle stage"
+    },
+    {
+     "op": "drop",
+     "box": [
+      294.6,
+      245.5,
+      300.2,
+      251.6
+     ],
+     "h": [
+      -11.0,
+      -3.0
+     ],
+     "why": "crates on the east stage"
+    }
+   ]
+  }
+ ]
+}

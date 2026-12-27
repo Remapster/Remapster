@@ -50,6 +50,11 @@ pub fn version() -> String {
     }
 }
 
+/// Our command, as a player types it.
+pub fn command() -> &'static str {
+    HERE.get().map_or("rmap", |here| here.launcher.command)
+}
+
 /// The map is off after an error, and `what` is for us.
 pub fn off(line: Line, what: String) {
     if let Some(Here { launcher: Launcher { command, folder, .. }, .. }) = HERE.get() {

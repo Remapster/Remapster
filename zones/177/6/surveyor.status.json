@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.996; all floor 0.989); marked not floor, in none of these shares: 289 m.u.² of reached floor: halls.ops[1] 289 (rough shelves of the rock walls, 3.5 yalms and more over the corridors, halls and small rooms, whose floor all lies at -16; nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "One storey, one trim (halls). All floor north of y 304 lies at -16; from there the ramp climbs through the U in the south to about 0 at the passage to 177/1. The level 1 pieces in the brief are rough shelves on the rock walls, not walkways or bridges: draw nothing for them, no floor-L1 and no walls-hidden.",
+   "applies_to": {
+    "box": [
+     205,
+     183,
+     306,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-lines",
+   "text": "Stray wall lines on the ramp: short strokes across the floor near (255, 320), (287, 321), (260, 309) and (266, 316). They come from the sloping floor and the rock shelves; the ramp is open floor from wall to wall. Real walls without a line: the inner side at x 261, y 304 to 314, and the outer corner from (282, 326) to (288, 322). Follow the edge of the floor there.",
+   "applies_to": {
+    "box": [
+     250,
+     304,
+     295,
+     328
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "seam-304",
+   "text": "At y 304 the west corridor widens in one step from the corridor piece to the ramp piece. The way goes on without a break: no line across it. The straight edge at y 304 in the east, x 283 to 293, is the passage to 177/1: open.",
+   "applies_to": {
+    "box": [
+     250,
+     300,
+     295,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-corners",
+   "text": "Where the corridors meet the middle hall, two traced lines cut the corner a little outside the floor: near (258, 277) and (285, 268). The edge of the floor is right.",
+   "applies_to": {
+    "box": [
+     255,
+     262,
+     289,
+     281
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-arcs",
+   "text": "The thin arcs beside the corridor at y 270 to 272 are parts of the gate _mxq outside the walls, no floor and no wall. The gate itself is an opening.",
+   "applies_to": {
+    "box": [
+     217,
+     269,
+     234,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-rooms",
+   "text": "Four small rooms, each behind its own door (_mxm, _mxn, _mxo, _mxp). The data has them as plain floor of the zone, not as rooms of their own. The doorways are narrow and now open to view. In the room at (298, 232) roots hang from the ceiling to the floor on the north side: the dark strokes there are the roots, not walls.",
+   "applies_to": {
+    "box": [
+     209,
+     211,
+     303,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-lost",
+   "text": "The trim removes no shape the game map draws: only ceilings and the upper parts of the walls. The thin dark strokes on the corridor floors, at (257, 297) for instance, are cracks or roots left by the cut, not edges.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   },
+   "outputs": {
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d"
+   }
+  }
+ ]
+}

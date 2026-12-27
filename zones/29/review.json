@@ -1,0 +1,187 @@
+{
+ "format": "remapster-findings/2",
+ "map": "29",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:54Z",
+   "reviewed": {
+    "29/1": "2773bda90b568110c988f154b449f5573dd8971b",
+    "29/2": "eb3dee70736395245974630b05baf100f59c92b0"
+   },
+   "summary": "Both maps show the same picture of the game map: people walk on the central land on 29/1 and on the 16 small islands on 29/2. 29/2 draws the land it has no floor for in pale lines only; 29/1 draws the islands as floor with full walls, so the same islands read as reachable on both maps. No passage is listed, and neither map has a label or an exit.",
+   "taken": 1,
+   "sent": {
+    "29/1": 2,
+    "29/2": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:00Z",
+   "reviewed": {
+    "29/1": "45df1477a22c8c88a94f010521ea9f44833d3926",
+    "29/2": "656a6a7e619cf08211a56c6a9adf2bd913421aa3"
+   },
+   "summary": "The two maps now fit together. 29/1 has floor on the central land only and shows the 16 small islands in pale lines; 29/2 has floor on the islands only and shows the central land in pale lines. The hill lines and the mound south of the central land agree. Nothing new.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "29/1",
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    364,
+    709,
+    1694,
+    1336
+   ],
+   "ids": [
+    "floor-5",
+    "floor-6",
+    "floor-7",
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15",
+    "floor-16",
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-29",
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-33",
+    "wall-34",
+    "wall-35",
+    "wall-36",
+    "wall-37",
+    "wall-38",
+    "wall-39"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The 16 small islands are drawn as reachable floor, but that floor belongs to 29/2",
+   "text": "On 29/1 the islands north, west and east of the central land have natural floor and walls at full strength, just like the land people walk on. walkable.geojson of 29/1 has no floor on them, only one sliver of about 7 by 12 px at 1236,877; the islands around this land are scenery. The floor people walk on is that of 29/2, which has all 16 islands at nearly the same px. So a player on 29/1 takes them for places to reach from here, and the same floor is on two maps (Z-02). 29/2 does it right with the central land, which has pale lines there and no floor. Take out floor-5 to floor-20 and put data-unreached=\"1\" on wall-24 to wall-39 (F-03; no floor where the data has none). Keep the outlines: the game map shows the islands. The main island, the central plateau and the two caves stay as they are. Also in: C-9, C-10, D-6, D-8, E-7, E-8, F-8, I-7, J-6, J-7, K-6, K-7, M-7, M-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The 16 islands on 29/1 have no floor and pale lines, with their outlines kept; the central land is as it was. On the cartographer's question: the home point (672,1036) and the geomagnetic fount (428,1328) belong to 29/2. Both px lie on walkable floor there, and 208 and 484 px from the nearest walkable floor on 29/1. No island needs its floor back on 29/1."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "29/2",
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1262,
+    1196,
+    1331,
+    1244
+   ],
+   "ids": [
+    "wall-18",
+    "wall-25"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two hill lines south of the central land differ from 29/1 and the game map",
+   "text": "The central land is the same place on both maps, and both game maps draw it alike. wall-18, an open bracket round 1296,1200, is on neither the game map nor 29/1: take this one line out. wall-25 at 1455,1325 is a closed loop; the game map and 29/1 (wall-18 there) have an arch open to the south: end it as an open line on both sides at about y 1335. Also in: K-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-18 is gone from 29/2, and wall-25 is an arch open to the south with tapered ends, as on the game map and on 29/1."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "29/2",
+   "role": "decorator",
+   "cell": "J-9",
+   "box": [
+    1220,
+    1189,
+    1393,
+    1333
+   ],
+   "ids": [
+    "mound-ring",
+    "hill-arc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The mound and the hill arc have the line of a building",
+   "text": "mound-ring and hill-arc are natural ground, but have rm-s-building, the outline of landmarks. On 29/1 the same mound (knoll) is rm-s-decoration, thinner and lighter, so one thing is drawn in two ways (Z-01). hill-arc also ends cut off square, where the hill lines beside it taper. Give these two rm-s-decoration as on 29/1 and keep their shape and data-unreached. Also in: K-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "mound-ring on 29/2 has the thin, light decoration line, like knoll on 29/1. hill-arc is replaced by wall-29, a pale hill line that tapers at both ends, like wall-17 on 29/1."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "29/1",
+  "29/2"
+ ]
+}

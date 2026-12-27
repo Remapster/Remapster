@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cavern 0.992; all floor 0.992); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+    "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+    "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "broken-tube",
+   "text": "The two pale shells in the northwest chamber are one huge white tube (break_cry_01 and _02, 0:1139 to 0:1142) that lies across the chamber from rock to rock and is broken open in the middle. The trim cuts its top off, so each half shows as two pale side walls. They are real walls: the data's way between the north and south parts of the chamber is the break, about x 175 to 179, y 197 to 203. The wall preview gives the northeast half a line and the southwest half none; the southwest half needs its two sides too. The data has reached floor inside the southwest half, and unreached floor inside the northeast half (the brief's warning at px 712,773). The shell ends outside the rock wall are only the tube going into the rock. The game map leaves this part blank.",
+   "applies_to": {
+    "box": [
+     164,
+     191,
+     189,
+     209
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "black-ground",
+   "text": "The black patch in the northwest chamber is walkable ground with green crystals standing in it, not water and not a hole. The data has no water on this map. The pale flecks around it are pieces of the tube.",
+   "applies_to": {
+    "box": [
+     172,
+     185,
+     184,
+     207
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-northeast",
+   "text": "A real ledge crosses this small chamber: the west and south side is at about 1.5 yalm, the northeast side at about -3.6, a drop of 5 yalm. It is where the two parts of the floor meet without a way back up. The game map draws a curved line here too. The floor of both sides shows in the one trim.",
+   "applies_to": {
+    "box": [
+     304,
+     195,
+     318,
+     205
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stalagmites",
+   "text": "The small loops in the wall preview of the large east hall are stalagmites, thick rock pillars from the floor to 8 to 17 yalm, cut at 3 yalm over the floor. There are 11; the preview has no line for the one at 335,218. The game map leaves the hall blank. The stalactites over them are cut away and touch no floor.",
+   "applies_to": {
+    "box": [
+     310,
+     215,
+     348,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "altar",
+   "text": "The grey square in the east end chamber is an altar on a low step (0:1029, 0:1030), up to about 3 yalm. The short stroke in the preview there is its edge. The thin sliver at 280,254, south of the chamber, is a scrap of the cave wall and no floor.",
+   "applies_to": {
+    "box": [
+     276,
+     245,
+     288,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blank-on-game-map",
+   "text": "The game map leaves the northwest chamber, the large east hall and the small chamber south of it wholly or partly blank. The data has them whole, with reached floor, and the trim shows them.",
+   "applies_to": {
+    "box": [
+     164,
+     182,
+     349,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+    "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+    "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+   },
+   "outputs": {
+    "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b"
+   }
+  }
+ ]
+}

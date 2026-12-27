@@ -1,0 +1,186 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     1344,
+     1040
+    ]
+   },
+   "arrow": {
+    "angle": 300,
+    "gap": 8,
+    "length": 44
+   },
+   "id": "exit.zone_line:z352",
+   "label": {
+    "align": "center",
+    "offset": [
+     56,
+     -90
+    ],
+    "text": "Valley of Sorrows",
+    "valign": "bottom",
+    "wrap": 200
+   },
+   "link": {
+    "zone": 128
+   },
+   "note": "exits.json: the exit label compose generates (rid:z352>z3k3, z354>z3k1); one label for both exits (E-05); arrow at the end of the north tunnel, as the south one ends at the coast; wrapped to stay on land",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     832,
+     1328
+    ]
+   },
+   "arrow": {
+    "angle": 180,
+    "gap": 8,
+    "length": 40
+   },
+   "id": "exit.zone_line:z350",
+   "label": {
+    "align": "center",
+    "offset": [
+     -60,
+     -22
+    ],
+    "text": "Kuftal Tunnel",
+    "valign": "bottom",
+    "wrap": 160
+   },
+   "link": {
+    "zone": 174
+   },
+   "note": "exits.json: the exit label compose generates (rid:z350>z4u3); arrow starts at the end of the drawn tunnel; the name stands on the land above, wrapped to fit between coast and tunnel, as below lies the sea",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     816,
+     575
+    ]
+   },
+   "arrow": {
+    "angle": 270,
+    "gap": 8,
+    "length": 40
+   },
+   "id": "exit.zone_line:z358",
+   "label": {
+    "align": "center",
+    "offset": [
+     0,
+     -68
+    ],
+    "text": "Cloister of Gales",
+    "valign": "bottom",
+    "wrap": 400
+   },
+   "link": {
+    "zone": 201
+   },
+   "note": "exits.json: the exit label compose generates (rid:z358>z5l1); arrow starts at the end of the drawn tunnel",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1200,
+     639
+    ]
+   },
+   "arrow": {
+    "angle": 270,
+    "gap": 8,
+    "length": 40
+   },
+   "id": "exit.zone_line:z356",
+   "label": {
+    "align": "center",
+    "offset": [
+     0,
+     -68
+    ],
+    "text": "Gustav Tunnel",
+    "valign": "bottom",
+    "wrap": 400
+   },
+   "link": {
+    "zone": 212
+   },
+   "note": "exits.json: the exit label compose generates (rid:z356>z5w1); arrow starts at the end of the drawn tunnel",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1278,
+     1508
+    ]
+   },
+   "id": "water.sea-of-zafmlug",
+   "label": {
+    "align": "center",
+    "text": "Sea\nof\nZafmlug",
+    "valign": "middle"
+   },
+   "type": "sea",
+   "note": "gamemap: position and line breaks from water-names.json"
+  },
+  {
+   "id": "outpost",
+   "type": "building",
+   "anchor": {
+    "map": [
+     867,
+     1077
+    ]
+   },
+   "label": {
+    "text": "Outpost",
+    "offset": [
+     -131,
+     -20
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "note": "gamemap: printed at (660, 1005); moved down so that its leader does not run along the cliff"
+  },
+  {
+   "id": "twilight-beach",
+   "type": "region",
+   "anchor": {
+    "map": [
+     1090,
+     1140
+    ]
+   },
+   "label": {
+    "text": "Twilight\nBeach",
+    "offset": [
+     104,
+     -18
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1138, 1163); region, as its two lines do not fit between beach and tunnel in the place size"
+  }
+ ],
+ "units": "px"
+}

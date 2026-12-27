@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "67967bec25522233e9e7f58d62f382570f443445",
+    "edges.geojson": "03e91bde4892ff51432b2a4ed478aba1af6d2fc4",
+    "features.geojson": "0d36db4cc15acf52732437b0859841dce408e7ae",
+    "frame.json": "f25a6367e5f012ff131ae35121c6310a2fcc32b1",
+    "trim.json": "b559c65ef43d22ef46abad2000302693ada04211",
+    "walkable.geojson": "1a284fcabc89446459f16342679607b6546734bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-ochre",
+   "text": "Lava is filled with rm-f-canopy (#d1ac64), a darker ochre, not with rm-f-lava: that class comes out red in the preview, and M-04 says lava stays ochre. The tokens have no ochre class meant for lava, so this one is borrowed. If the editors want the red, only the class of the 15 lava-* shapes changes.",
+   "applies_to": {
+    "box": [
+     778,
+     832,
+     1183,
+     1344
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits-filled",
+   "text": "The 13 pits in the chambers and at the tunnel mouths are filled as lava, though the game map leaves them out. The data and the 3D view show lava in them. The small rocks in three of them and the four columns in the hall stay paper.",
+   "applies_to": {
+    "box": [
+     778,
+     832,
+     1183,
+     1344
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief has no exits to other zones, only passages, which get no label.",
+   "applies_to": {
+    "box": [
+     778,
+     717,
+     1254,
+     1382
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-ramp",
+   "text": "The tunnel to (1216, 928) climbs about 20 yalm without stairs: the texture shows no lines across it, so it is a ramp and stays plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     1170,
+     915,
+     1220,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "67967bec25522233e9e7f58d62f382570f443445",
+    "edges.geojson": "03e91bde4892ff51432b2a4ed478aba1af6d2fc4",
+    "features.geojson": "0d36db4cc15acf52732437b0859841dce408e7ae",
+    "frame.json": "f25a6367e5f012ff131ae35121c6310a2fcc32b1",
+    "trim.json": "b559c65ef43d22ef46abad2000302693ada04211",
+    "walkable.geojson": "1a284fcabc89446459f16342679607b6546734bc"
+   },
+   "outputs": {
+    "decor.svg": "55c69d4a832c0593795331951a0a60e7b1027bc0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

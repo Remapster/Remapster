@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+    "walkable.geojson": "40d652da441722b135657161866c5d2c1d9fc6ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-gate",
+   "text": "The narrow opening (13 px) is the lattice gate _4g2, open on purpose; the way goes on to map 160/5. The game map closes the chamber here. The four roped stone pillars beside the gate are not drawn.",
+   "applies_to": {
+    "box": [
+     808,
+     732,
+     856,
+     802
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-gate",
+   "text": "The narrowing just past the edge is a gate on map 160/3, about 14 px wide, seen in the 3D view of the zone. It is drawn in the floor past the passage; the game map shows a plain way.",
+   "applies_to": {
+    "box": [
+     1278,
+     1190,
+     1318,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-ledges",
+   "text": "The short lines with free ends in the chamber are ledges of 1.1 to 1.5 yalms, higher on the wall side. They end where the drop fades out. The gap between ledge-2 and ledge-3 at x 860 to 876 is a slope people walk up, left open on purpose. The game map draws none of these ledges.",
+   "applies_to": {
+    "box": [
+     798,
+     874,
+     916,
+     994
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-patch",
+   "text": "The data flags water here. The 3D view shows dark gravel and the game map plain ground, so floor is drawn over it; add no water unless an editor says so.",
+   "applies_to": {
+    "box": [
+     804,
+     916,
+     864,
+     992
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "Solid roped stone pillars about 8 px wide, not drawn as walls: near (816,877), (848,877), (822,894), (842,894) in the chamber and (1118,1146), (1118,1136), (1146,1118), (1138,1118) in the crossing. Two lanterns stand at (822,810) and (842,810): the small doors _4g7 and _4g8 of the brief are at these spots, with no wall to open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-shift",
+   "text": "The game map lies about 4 to 6 px south-east of the data. The drawing follows the data.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ramp",
+   "text": "The tunnel falls from -7 to -26 yalms as a ramp. The dark curves across it are low sills: no stairs, no walls.",
+   "applies_to": {
+    "box": [
+     936,
+     900,
+     1110,
+     1030
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-seam",
+   "text": "In the preview a very faint line about 1.5 px wide crosses the floor at the passages at y 1024, y 1280 and x 1280. The floors meet exactly there; compose lays its height tone twice over the join. Overlapping the floors made it worse.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+    "walkable.geojson": "40d652da441722b135657161866c5d2c1d9fc6ba"
+   },
+   "outputs": {
+    "drawing.svg": "469f6f178f8a5312c43d7a523de4f5a2c4110a86"
+   }
+  }
+ ]
+}

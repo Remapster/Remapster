@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+    "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+    "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+    "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+    "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "staked-bank",
+   "text": "The bank between the corridor at 28 yalm and the middle terrace at 48 is about 45 degrees steep and set with stakes. The walkable data counts parts of it, and some hilltops, as floor. The game map draws them as land between two walls, and so does this drawing.",
+   "applies_to": {
+    "box": [
+     928,
+     885,
+     985,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hilltops",
+   "text": "Straight-edged patches of walkable floor on hilltops (at 896-916,1000-1088; 896-916,960-985; 960-1000,810-845; 1012-1048,1135-1182) are left out on purpose: the game map shows land there.",
+   "applies_to": {
+    "box": [
+     890,
+     805,
+     1050,
+     1185
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift",
+   "text": "The lift: a platform at 961-971,862-873 that goes from the yard (28) up to 52, and a plank bridge east of it to the terrace. Both are one piece on floor-L1, open to the west and the east. It needs the label Elevator, else it looks like a level way. The door check reports the lift's gates here; there is no wall across.",
+   "applies_to": {
+    "box": [
+     958,
+     858,
+     1002,
+     877
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-tunnel",
+   "text": "The way to exit z3x6 is a tunnel that runs under the south terrace. Its dashed sides go on over the terrace floor to show that. The game map leaves the tunnel out.",
+   "applies_to": {
+    "box": [
+     950,
+     1185,
+     1024,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-tunnels",
+   "text": "The ways to z3x0, z3x2 and z3x4, and the short one between the middle and the south terrace, are tunnels in rock, drawn as covered ways. The game map leaves out the first three.",
+   "applies_to": {
+    "box": [
+     1036,
+     1072,
+     1052,
+     1104
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "big-huts",
+   "text": "The six eight-sided huts are drawn, though the game map has none: people go in, and must walk through the two at 1258,857 and 1252,992 to reach the exits. Their free wall ends are the doorways.",
+   "applies_to": {
+    "box": [
+     1050,
+     840,
+     1275,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "towers-left-plain",
+   "text": "The 14 watchtowers, the small six-sided enclosures and the six war machines in the south (about 998, 1023, 1049, 1126, 1152, 1178 at y 1240) are plain floor in the drawing, as on the game map. A few towers could be landmarks.",
+   "applies_to": {
+    "box": [
+     985,
+     1228,
+     1190,
+     1252
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "log-bridges",
+   "text": "Three pairs of logs with hanging vines cross the corridors overhead at 875,906, 875,1078 and 936,1059. They are scenery, nobody walks them, and they are left out.",
+   "applies_to": {
+    "box": [
+     864,
+     900,
+     945,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+    "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+    "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+    "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+    "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+   },
+   "outputs": {
+    "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71"
+   }
+  }
+ ]
+}

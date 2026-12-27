@@ -1,0 +1,31 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "all halls, corridors, ramps and raised balconies, ceilings off",
+   "target": [{"source": "main"}],
+   "exclude": [
+     {"source": "main", "box": [252.6, 124.6, 259.4, 129.5], "h": [-1, 4]},
+     {"source": "main", "box": [252.6, 158.5, 259.4, 163.4], "h": [-1, 4]},
+     {"source": "main", "box": [188.6, 364.6, 195.4, 369.5], "h": [-1, 4]},
+     {"source": "main", "box": [188.6, 398.5, 195.4, 403.4], "h": [-1, 4]},
+     {"source": "main", "box": [316.6, 364.6, 323.4, 369.5], "h": [-1, 4]},
+     {"source": "main", "box": [316.6, 398.5, 323.4, 403.4], "h": [-1, 4]},
+     {"source": "main", "box": [108.6, 236.6, 113.5, 243.4], "h": [-1, 4]},
+     {"source": "main", "box": [142.5, 236.6, 147.4, 243.4], "h": [-1, 4]},
+     {"source": "main", "box": [364.6, 236.6, 369.5, 243.4], "h": [-1, 4]},
+     {"source": "main", "box": [398.5, 236.6, 403.4, 243.4], "h": [-1, 4]}],
+   "ops": [
+     {"op": "notfloor", "names": ["si_tua_p2"], "why": "the ribs under the vault of the corner rooms, 6 yalms up: nobody can stand there"},
+     {"op": "notfloor", "box": [100, 115, 412, 412], "h": [11, 18], "why": "tops of door frames and vaults, 11 yalms and more: the highest floor is at 6"},
+     {"op": "cut", "above": 3, "why": "ceilings and walls that lean in over the halls and corridors"}]},
+  {"name": "under-balconies", "why": "the lower hall floor that runs in under the rim of the ten raised balconies",
+   "target": [
+     {"source": "main", "box": [252.6, 124.6, 259.4, 129.5], "h": [-1, 4]},
+     {"source": "main", "box": [252.6, 158.5, 259.4, 163.4], "h": [-1, 4]},
+     {"source": "main", "box": [188.6, 364.6, 195.4, 369.5], "h": [-1, 4]},
+     {"source": "main", "box": [188.6, 398.5, 195.4, 403.4], "h": [-1, 4]},
+     {"source": "main", "box": [316.6, 364.6, 323.4, 369.5], "h": [-1, 4]},
+     {"source": "main", "box": [316.6, 398.5, 323.4, 403.4], "h": [-1, 4]},
+     {"source": "main", "box": [108.6, 236.6, 113.5, 243.4], "h": [-1, 4]},
+     {"source": "main", "box": [142.5, 236.6, 147.4, 243.4], "h": [-1, 4]},
+     {"source": "main", "box": [364.6, 236.6, 369.5, 243.4], "h": [-1, 4]},
+     {"source": "main", "box": [398.5, 236.6, 403.4, 243.4], "h": [-1, 4]}],
+   "ops": [{"op": "cut", "h": 1, "why": "the balconies and the bulging walls that carry them"}]}]}

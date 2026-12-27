@@ -1,0 +1,220 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (mines 0.996, cavern-upper 0.994; all floor 0.988); marked not floor, in none of these shares: 175.1 m.u.² of reached floor: mines.ops[1] 145.6 (rock shoulders and beams 3 to 6 yalm up the tunnel walls, shed roofs and lookout tops; the floor of these tunnels lies at 59 to 62); mines.ops[2] 29.5 (rock shoulders 3 to 6 yalm up the walls of the entrance tunnel; its floor lies at 68 to 70); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+    "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+    "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cavern-floors",
+   "text": "The great cavern steps down from 60 yalm to 40. The middle tunnel ends on a landing at 60; stairs lead down past the south terrace at 54 to the cavern floor at 40, where the three mine bays lie. The deck along the north side is at 60, with a fenced edge, and the drop below it is 20 yalm. The mines trim shows the lowest floor, cavern-upper the floors above it.",
+   "applies_to": {
+    "box": [
+     232,
+     193,
+     264,
+     232.4
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-tunnel",
+   "text": "Under the landing of the middle tunnel (cavern-upper, 60 yalm) a short real tunnel at 54 yalm joins the west and east halves of the south terrace. The mines trim shows it open. The landing is the upper level: solid edges there, the tunnel's walls dashed under it.",
+   "applies_to": {
+    "box": [
+     244.7,
+     226.5,
+     251,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wooden-bridge",
+   "text": "The wooden bridge at 51 to 52 yalm crosses the cavern over its floor at 40. It shows in cavern-upper only. The mines trim shows its posts, which are no walls. The bridge stands a little apart from the platform at each end: the platforms at 52 yalm are at u 232 to 236 (west, over the cavern floor) and u 259 to 263 (east).",
+   "applies_to": {
+    "box": [
+     232,
+     213,
+     264,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-stubs",
+   "text": "Behind each of the two side platforms a tunnel mouth is blocked by fallen rock and comes to a point. The data has no floor in it beyond the rocks and the game map does not draw it. Its pointed wall lines are no walls of walkable floor.",
+   "applies_to": {
+    "box": [
+     225,
+     214,
+     271,
+     220
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "At the west end (u 176 to 189) and the east end (u 323 to 336) the tunnel floor dips into a pool; the game map draws a small pond at each. The dark straight strip behind it is flooded tunnel without floor. The trims keep both.",
+   "applies_to": {
+    "box": [
+     176,
+     227,
+     336,
+     237
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-doors",
+   "text": "The three doors at the heads of the mine bays, at 40 yalm under the edge of the north deck, lead to map 196/15. From above the deck lies over what is behind them.",
+   "applies_to": {
+    "box": [
+     236,
+     200,
+     260,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-konschtat-exit",
+   "text": "The zone line to Konschtat Highlands is at (257.5, 328), and the game map fades the way out there. The data goes on west and south of it: the fork at (240 to 256, 313) and the tunnel to (272, 360). The mines trim shows that floor, because it is in the data and the cover counts it.",
+   "applies_to": {
+    "box": [
+     238,
+     308,
+     273,
+     363
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-movalpolos-exit",
+   "text": "The zone line to Oldton Movalpolos is at (280, 288), and the game map ends the way there. The data goes on to a fork cut off straight at u 272 and u 288.",
+   "applies_to": {
+    "box": [
+     271,
+     287,
+     289,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The game map draws no bridge, landing or platform in the cavern, only one open floor. What the trims remove besides ceilings: the bridge and landing in mines (they are in cavern-upper). White slits at the foot of the terraces and of the north deck are steep rock faces cut away, not gaps in the floor.",
+   "applies_to": {
+    "box": [
+     232,
+     193,
+     264,
+     232.4
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shoulders-not-floor",
+   "text": "Rock shoulders and beams 3 to 6 yalm up the tunnel walls, shed roofs and lookout tops are marked as no floor. The small level 1 pieces along the tunnels in the brief are these: draw none of them.",
+   "applies_to": {
+    "box": [
+     180,
+     192,
+     332,
+     363
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+    "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+    "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+   },
+   "outputs": {
+    "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4"
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Builds the packages that players install (`addons/remapster2/tools/package.sh`),
 
 ```sh
 PACK="uv run -q --python $(cat tools/mapgen/python-version) --with-requirements tools/addon/requirements.txt python"
-$PACK -m tools.addon.pack                      # composes every finished map (`mg compose-addon`), writes build/maps-pack/
+$PACK -m tools.addon.pack                      # composes every finished map (`mg compose-addon`), writes build/maps-pack/; stops when one is missing
 $PACK -m tools.addon.pack --composed DIR       # takes the files of `mg compose-addon --out DIR`
 $PACK -m unittest discover -s tools/addon/tests -t .
 ```
@@ -35,7 +35,7 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 - `walls` has the wall lines near each place whose name has a leader, so that the addon can keep the name clear of them. Names of exits need none: they have a plate.
 - `arrow` of an exit is the arrow that is drawn beside its name, from its start to its tip. When the addon moves the name in, it stays beyond the tip.
 
-**Themes.** The index has the theme of each zone (`zones/world.json`, by way of mapgen) and for each theme the colour of its paper and its tint. The pack has the paper of every theme, also of those without a finished map. A map whose `map.svg` has the colours of another theme than its zone stops the build, which says what to run. `leaks.py` makes the papers again from the commit and compares them byte for byte, as a picture could be anything.
+**Tones.** The index has the tone of each zone (`zones/world.json`, by way of mapgen, where it is called a theme), unless it is the normal one. How a tone looks is in the addon's theme. The pack has the paper of every tone, also of those without a finished map. A map whose `map.svg` has the colours of another theme than its zone stops the build, which says what to run. `leaks.py` makes the papers again from the commit and compares them byte for byte, as a picture could be anything.
 
 **Zone names.** The index names every zone we know, with or without a map: from `zone.json`, else from `zones/world.json`. The build lists the zones that nothing names.
 
@@ -60,4 +60,4 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 
 **Labels.** When two overlap, the higher priority stays: exit 6, region 5, area 4, building 3, water and sea 2, door 1. Exits are first because a click on them leads somewhere, then what covers more ground.
 
-**Frame.** Each `frame.json` must put its own `bounds` on the corners of the map. Every home point, survival guide and waypoint must be within 24 px of the drawn floor. The repository has no captured world positions of them; the tests compare the lifts of Pso'Xja, whose places come from the game, with the hand-placed markers.
+**Frame.** Each `frame.json` must put its own `bounds` on the corners of the map. Every home point, survival guide and waypoint must be within 24 px of the drawn floor, which is that of `map.svg`: the reached floor of `walkable.geojson` can go on far past the drawing, and leaves out drawn ground that no path in the data reaches. The repository has no captured world positions of them; the tests compare the lifts of Pso'Xja, whose places come from the game, with the hand-placed markers.

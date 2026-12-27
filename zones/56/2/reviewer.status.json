@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3c61be8eeb0396331c8731d0262b07811ed6031b",
+      "drawing.svg": "7547462f4c2e99571199bce48a52cc59be30c066",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "90cd3308ba6721aa29d99a73f152a26124e10825"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-9/b1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The way north-east round pillar wall-30 is nearly shut"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two storage halls have a darker floor than the other five"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3c61be8eeb0396331c8731d0262b07811ed6031b",
+      "drawing.svg": "29c3190c00510789a0027fdde96c5142ec17510a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "379a32d0b3d6a0fa0a09fd7c9acec100cbce9d86"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two storage halls have a darker floor than the other five"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+      "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+      "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+     },
+     "cartographer": {
+      "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+      "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+      "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+      "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+      "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+     },
+     "decorator": {
+      "drawing.svg": "29c3190c00510789a0027fdde96c5142ec17510a",
+      "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+      "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+      "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+      "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+      "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3c61be8eeb0396331c8731d0262b07811ed6031b",
+      "drawing.svg": "13a19eae5dd4cc894d9d5862b6a86411fc400474",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "231b6f8910c0dc41a3c52d570c491603ac33fe6e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two storage halls have a darker floor than the other five"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+      "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+      "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+     },
+     "cartographer": {
+      "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+      "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+      "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+      "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+      "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+     },
+     "decorator": {
+      "drawing.svg": "13a19eae5dd4cc894d9d5862b6a86411fc400474",
+      "edges.geojson": "dd6dd3b2bfaaa3f88f7795733c55d5318ab6005b",
+      "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+      "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+      "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b",
+      "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

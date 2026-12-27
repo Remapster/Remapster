@@ -1,0 +1,115 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (floor 1.000; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "separate-grounds",
+   "text": "The map is five separate grounds on one level, with empty air between them. That is how the data has them: draw no way between them. The brief calls the two eastern ones (px 1187,483 to 1786,953 and 1222,995 to 1721,1437) floor behind a door, to be drawn in `interiors`. They are open grounds, and the game map draws them like the other ones: draw them as floor with walls.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-platforms",
+   "text": "The doors _0m0, _0mc and _0md stand on the big grounds, and each leads over a short neck to a small round platform with a kiosk, at map units (104,183), (312,264) and (440,183). The data finds no way for players onto the round platforms. They show in the trim.",
+   "applies_to": {
+    "box": [
+     96,
+     175,
+     450,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spire",
+   "text": "The round building with rings is the Spire of Vahzl, a tower kept whole in the trim; the game map draws it as a dark spot at the same place. It is a landmark. Its white rings and centre, and the black square in it, are gaps in the model seen from above, not holes in the floor. The exit z0m0 lies at map units (200,264); the neck south of it and the ground with three lobes round the tower are past the exit, and nobody walks there.",
+   "applies_to": {
+    "box": [
+     167,
+     262,
+     233,
+     341
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "edges-are-drops",
+   "text": "There is no rock or wall round the grounds: every outer edge is the ragged rim of the ground over empty air. The white openings inside the grounds at map units (336,192), (280,168), (248,232), (344,280) and (280,344) are real holes in the ground.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-lines",
+   "text": "The stepped wall lines inside the grounds follow snow patches with trees and shrubs, and the feet of ruined arcades. Those round the snow are no walls. In the western ground, near map units (152,212), stands a ruined brick building with a real doorway, and more bits of ruined wall stand near it: look at them with `mg view` before you cut their lines.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed",
+   "text": "Taken away: two storeys of empty tiles 20 and 40 yalms over the map, two as far below, scraps of ground 8 to 10 yalms down, the canopies on the pillars, tree tops, and the upper parts and beams of the ruins and arcades. The brief's floor no path reaches at px (771,674) to (886,746), 7 yalms up, is the top of the arcades. The game map draws none of it, and players reach none of it.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   },
+   "outputs": {
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3"
+   }
+  }
+ ]
+}

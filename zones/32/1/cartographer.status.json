@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7c38ad5313f9324a99f7e5dd2e9499068cc139cc",
+    "features.geojson": "62f2f082d277a44c09b10844bedef8b2d660b0be",
+    "frame.json": "012a02bf24ad0b2f11f1a1035bf616901a140370",
+    "trim.json": "546fbe057080587804c511c20bb1c8ef867c1f94",
+    "walkable.geojson": "f4173a8470f4d4bec24979d55a1d2b8fe7285202"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "quay-south",
+   "text": "The quay is drawn to its true end at y 1471. The game map ends it near y 1285 and draws water over the rest. The ground runs on at the same height (about -138 yalm) with no step, so it is kept as floor: a known difference from the game map. The walkable data stops at y 960, so whether people can get there is not known.",
+   "applies_to": {
+    "box": [
+     1134,
+     1280,
+     1172,
+     1476
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea",
+   "text": "The sea is the open area between wall-1 (west), wall-2 (east), the north bank and the quay's edge. The water needs a fill there, under the docks, with the three rocks left out of it. Both walls end free at y 1600, where the data ends; the game map lets the water fade out there. No wall belongs across it.",
+   "applies_to": {
+    "box": [
+     903,
+     932,
+     1170,
+     1604
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-rocks",
+   "text": "Three rocks in the water, closed outlines without floor: nobody walks there. They are land, neither holes nor pits, and keep the paper colour inside.",
+   "applies_to": {
+    "box": [
+     928,
+     1369,
+     1141,
+     1598
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-edge",
+   "text": "The game map outlines the wooden platform all round. Only its three sides over the water are walls here. Its landward side, x 1160 from y 1126 to 1216, is a step of about 0.4 yalm that people walk over: a thin decoration line there would show what the game map shows.",
+   "applies_to": {
+    "box": [
+     1134,
+     1126,
+     1160,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate",
+   "text": "Door _0w0 is a wooden gate in a stone arch. The way is open there at the door's true width. The game map draws a line across it; it is left out on purpose, as no wall crosses a way people walk.",
+   "applies_to": {
+    "box": [
+     984,
+     792,
+     1014,
+     808
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bank-rocks",
+   "text": "Low rocks lie on the north bank by the water. They are under 9 square yalms and the game map does not draw them, so they have no line and are plain floor.",
+   "applies_to": {
+    "box": [
+     985,
+     920,
+     1055,
+     952
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7c38ad5313f9324a99f7e5dd2e9499068cc139cc",
+    "features.geojson": "62f2f082d277a44c09b10844bedef8b2d660b0be",
+    "frame.json": "012a02bf24ad0b2f11f1a1035bf616901a140370",
+    "trim.json": "546fbe057080587804c511c20bb1c8ef867c1f94",
+    "walkable.geojson": "f4173a8470f4d4bec24979d55a1d2b8fe7285202"
+   },
+   "outputs": {
+    "drawing.svg": "322265612abf2cb8eb6040a91e4fc9f132119319"
+   }
+  }
+ ]
+}

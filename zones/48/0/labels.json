@@ -1,641 +1,742 @@
 {
- "units": "px",
- "labels": [
-  {
-   "anchor": {
-    "map": [
-     1478.76,
-     959.96
-    ]
-   },
-   "arrow": {
-    "angle": 0.0,
-    "gap": 46,
-    "length": 60
-   },
-   "id": "exit.zone_line:z1c4",
-   "label": {
-    "align": "left",
-    "offset": [
-     122,
-     -62
-    ],
-    "text": "Aht Urhgan Whitegate",
-    "valign": "middle",
-    "wrap": 320
-   },
-   "link": {
-    "zone": 50
-   },
-   "note": "exits.json: the exit label compose generates (rid:z1c4>z1e1)",
-   "style": "label.exit.city",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     703.4,
-     870.48
-    ]
-   },
-   "arrow": {
-    "angle": 180.0,
-    "gap": 46,
-    "length": 60
-   },
-   "id": "exit.zone_line:z1c0",
-   "label": {
-    "align": "right",
-    "offset": [
-     -122,
-     24
-    ],
-    "text": "Wajaom Woodlands",
-    "valign": "middle",
-    "wrap": 320
-   },
-   "link": {
-    "zone": 51
-   },
-   "note": "exits.json: the exit label compose generates (rid:z1c0>z1fl)",
-   "style": "label.exit.field",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     870.36,
-     703.96
-    ]
-   },
-   "arrow": {
-    "angle": 270.0,
-    "gap": 46,
-    "length": 60
-   },
-   "id": "exit.zone_line:z1c2",
-   "label": {
-    "align": "center",
-    "offset": [
-     0,
-     -134
-    ],
-    "text": "Bhaflau Thickets",
-    "valign": "bottom",
-    "wrap": 320
-   },
-   "link": {
-    "zone": 52
-   },
-   "note": "exits.json: the exit label compose generates (rid:z1c2>z1g7)",
-   "style": "label.exit.field",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     1216,
-     1324.8
-    ]
-   },
-   "arrow": {
-    "angle": 90.0,
-    "gap": 10,
-    "length": 36
-   },
-   "id": "exit.residential:zmrw",
-   "label": {
-    "align": "center",
-    "offset": [
-     0,
-     57
-    ],
-    "text": {
-     "key": "exit.residential"
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1478.8,
+          960
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 108,
+        "length": 64
+      },
+      "id": "exit.zone_line:z1c4",
+      "label": {
+        "align": "left",
+        "offset": [
+          203.2,
+          -62
+        ],
+        "text": "Aht Urhgan Whitegate",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 50
+      },
+      "note": "exits.json: the exit label compose generates (rid:z1c4>z1e1); feedback: labels-after-sketch, placed as given there",
+      "style": "label.exit.city",
+      "type": "exit"
     },
-    "valign": "top",
-    "wrap": 320
-   },
-   "note": "exits.json: the exit label compose generates (rid:zmrw)",
-   "style": "label.exit.residential",
-   "type": "exit"
-  },
-  {
-   "id": "place.north-gate",
-   "type": "place",
-   "anchor": {
-    "map": [
-     870,
-     740
-    ]
-   },
-   "label": {
-    "text": "North Gate",
-    "offset": [
-     115,
-     -58
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (908, 684); moved right, clear of the way out"
-  },
-  {
-   "id": "place.west-gate",
-   "type": "place",
-   "anchor": {
-    "map": [
-     736,
-     870
-    ]
-   },
-   "label": {
-    "text": "West Gate",
-    "offset": [
-     -54,
-     138
-    ],
-    "align": "center",
-    "valign": "middle",
-    "rotate": -90
-   },
-   "note": "gamemap: printed at (687, 904); moved down, clear of the way out"
-  },
-  {
-   "id": "place.victory-gate",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1465,
-     960
-    ]
-   },
-   "label": {
-    "text": "Victory Gate",
-    "offset": [
-     101,
-     128
-    ],
-    "align": "center",
-    "valign": "middle",
-    "rotate": 90
-   },
-   "note": "gamemap: printed at (1510, 955); moved down and east, clear of the way out"
-  },
-  {
-   "id": "place.moat",
-   "type": "place",
-   "anchor": {
-    "map": [
-     926,
-     810
-    ]
-   },
-   "label": {
-    "text": "Moat",
-    "offset": [
-     0,
-     -1
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (926, 817)"
-  },
-  {
-   "id": "place.bastion",
-   "type": "place",
-   "anchor": {
-    "map": [
-     966,
-     938
-    ]
-   },
-   "label": {
-    "text": "Bastion",
-    "offset": [
-     0,
-     -1
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (966, 945)"
-  },
-  {
-   "id": "place.flameserpent",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1216,
-     620
-    ]
-   },
-   "label": {
-    "text": "Flameserpent Square",
-    "offset": [
-     19,
-     -88
-    ],
-    "align": "center",
-    "valign": "middle",
-    "wrap": 250
-   },
-   "note": "gamemap: printed at (1296, 535)"
-  },
-  {
-   "id": "place.ulthalam",
-   "type": "region",
-   "anchor": {
-    "map": [
-     1262,
-     937
-    ]
-   },
-   "label": {
-    "text": "Ulthalam Parade",
-    "offset": [
-     0,
-     1
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1258, 958); on one line between the grid lines, one type smaller to fit between the walls"
-  },
-  {
-   "id": "building.hall",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1515,
-     704
-    ]
-   },
-   "label": {
-    "text": "Hall of Binding",
-    "offset": [
-     0,
-     -92
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1651, 612); over the hall itself, so no leader"
-  },
-  {
-   "id": "place.chocobo",
-   "type": "place",
-   "anchor": {
-    "map": [
-     864,
-     1140
-    ]
-   },
-   "label": {
-    "text": "Chocobo Alley",
-    "offset": [
-     -24,
-     -9
-    ],
-    "align": "right",
-    "valign": "middle",
-    "wrap": 170
-   },
-   "note": "gamemap: printed at (736, 1180)"
-  },
-  {
-   "id": "place.galeserpent",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1312,
-     1150
-    ]
-   },
-   "label": {
-    "text": "Galeserpent Square",
-    "offset": [
-     28,
-     22
-    ],
-    "align": "left",
-    "valign": "middle",
-    "wrap": 220
-   },
-   "note": "gamemap: printed at (1455, 1175)"
-  },
-  {
-   "id": "place.springserpent",
-   "type": "place",
-   "anchor": {
-    "map": [
-     966,
-     1568
-    ]
-   },
-   "label": {
-    "text": "Springserpent Square",
-    "offset": [
-     0,
-     84
-    ],
-    "align": "center",
-    "valign": "middle",
-    "wrap": 250
-   },
-   "note": "gamemap: printed at (978, 1626)"
-  },
-  {
-   "id": "shop.chocobo",
-   "type": "building",
-   "anchor": {
-    "map": [
-     877,
-     1216
-    ]
-   },
-   "label": {
-    "text": "Chocobo Stables",
-    "offset": [
-     -39,
-     -22
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "brief: marker chocobostables; gamemap: its leader ends here",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.carpenter",
-   "type": "building",
-   "anchor": {
-    "map": [
-     859,
-     1267
-    ]
-   },
-   "label": {
-    "text": "Carpenter",
-    "offset": [
-     -27,
-     0
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "brief: marker carpenter; gamemap: its icon stands here",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.tanner",
-   "type": "building",
-   "anchor": {
-    "map": [
-     859,
-     1421
-    ]
-   },
-   "label": {
-    "text": "Tanner",
-    "offset": [
-     -27,
-     0
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "brief: marker tanner; gamemap: its icon stands here",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.boneworker",
-   "type": "building",
-   "anchor": {
-    "map": [
-     911,
-     1371
-    ]
-   },
-   "label": {
-    "text": "Boneworker",
-    "offset": [
-     -57,
-     -48
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "brief: marker boneworker; gamemap: its icon stands here",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.weaver",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1317,
-     1267
-    ]
-   },
-   "label": {
-    "text": "Weaver",
-    "offset": [
-     27,
-     0
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "brief: marker weaver; gamemap: its icon stands here",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.blacksmith",
-   "type": "door",
-   "anchor": {
-    "map": [
-     967,
-     1177
-    ]
-   },
-   "label": {
-    "text": "Blacksmith",
-    "offset": [
-     35,
-     -76
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "brief: marker blacksmith; gamemap: its leader ends here; one type smaller, to fit between the walls",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.goldsmith",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1232,
-     1224
-    ]
-   },
-   "label": {
-    "text": "Goldsmith",
-    "offset": [
-     -52,
-     136
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "brief: marker goldsmith; gamemap: its leader ends here; one type smaller, to fit between the walls",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot",
-    "attach": "top"
-   }
-  },
-  {
-   "id": "shop.culinarian",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1267,
-     1061
-    ]
-   },
-   "label": {
-    "text": "Culinarian",
-    "offset": [
-     71,
-     48
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "brief: marker culinarian; gamemap: its icon stands below this doorway",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.magic",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1260,
-     1010
-    ]
-   },
-   "label": {
-    "text": "Magic Shop",
-    "offset": [
-     -24,
-     -32
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "brief: marker magicshop; the stall with its sign; one type smaller, to fit between the walls; beside its stall, no leader"
-  },
-  {
-   "id": "shop.item",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1332,
-     1008
-    ]
-   },
-   "label": {
-    "text": "Item Shop",
-    "offset": [
-     34,
-     -30
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "brief: marker itemshop; the stall with its sign; one type smaller, to fit between the walls; beside its stall, no leader"
-  },
-  {
-   "id": "shop.weapon",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1265,
-     908
-    ]
-   },
-   "label": {
-    "text": "Weapon Shop",
-    "offset": [
-     63,
-     -123
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "brief: marker weaponshop; the stall with its sign; one type smaller, to fit between the walls",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.garments",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1332,
-     908
-    ]
-   },
-   "label": {
-    "text": "Garments Shop",
-    "offset": [
-     40,
-     -94
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "brief: marker garmentsshop; the stall with its sign; one type smaller, to fit between the walls",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  }
- ]
+    {
+      "anchor": {
+        "map": [
+          703.4,
+          870.5
+        ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 120,
+        "length": 62
+      },
+      "id": "exit.zone_line:z1c0",
+      "label": {
+        "align": "right",
+        "offset": [
+          -206.4,
+          3.5
+        ],
+        "text": "Wajaom Woodlands",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 51
+      },
+      "note": "exits.json: the exit label compose generates (rid:z1c0>z1fl); feedback: labels-after-sketch, placed as given there",
+      "style": "label.exit.field",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          870.4,
+          704
+        ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 138,
+        "length": 84
+      },
+      "id": "exit.zone_line:z1c2",
+      "label": {
+        "align": "center",
+        "offset": [
+          -0.4,
+          -308
+        ],
+        "text": "Bhaflau Thickets",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 52
+      },
+      "note": "exits.json: the exit label compose generates (rid:z1c2>z1g7); feedback: labels-after-sketch, placed as given there",
+      "style": "label.exit.field",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1216,
+          1324.8
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 10,
+        "length": 36
+      },
+      "id": "exit.residential:zmrw",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          57
+        ],
+        "text": {
+          "key": "exit.residential"
+        },
+        "valign": "top",
+        "wrap": 320
+      },
+      "note": "exits.json: the exit label compose generates (rid:zmrw)",
+      "style": "label.exit.residential",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          870,
+          740
+        ]
+      },
+      "id": "place.north-gate",
+      "label": {
+        "align": "center",
+        "offset": [
+          -3,
+          -91
+        ],
+        "text": "North Gate",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (908, 684); feedback: labels-after-sketch, placed as given there",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          736,
+          870
+        ]
+      },
+      "id": "place.west-gate",
+      "label": {
+        "align": "center",
+        "offset": [
+          -75,
+          11
+        ],
+        "text": "West Gate",
+        "valign": "middle",
+        "rotate": -90
+      },
+      "note": "gamemap: printed at (687, 904); feedback: labels-after-sketch, placed as given there",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1465,
+          960
+        ]
+      },
+      "id": "place.victory-gate",
+      "label": {
+        "align": "center",
+        "offset": [
+          62,
+          0
+        ],
+        "text": "Victory Gate",
+        "valign": "middle",
+        "rotate": 90
+      },
+      "note": "gamemap: printed at (1510, 955); feedback: labels-after-sketch, placed as given there",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          922,
+          816
+        ]
+      },
+      "id": "water.moat",
+      "label": {
+        "align": "center",
+        "text": "Moat",
+        "valign": "middle",
+        "offset": [
+          0,
+          -4
+        ]
+      },
+      "type": "water_name",
+      "note": "gamemap: printed at (926, 817); place, type and id from water-names.json, 4 px up, clear of the grid line at y 832"
+    },
+    {
+      "anchor": {
+        "map": [
+          966,
+          938
+        ]
+      },
+      "id": "place.bastion",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          -1
+        ],
+        "text": "Bastion",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (966, 945)",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1216,
+          620
+        ]
+      },
+      "id": "place.flameserpent",
+      "label": {
+        "align": "center",
+        "offset": [
+          19,
+          -88
+        ],
+        "text": "Flameserpent Square",
+        "valign": "middle",
+        "wrap": 250
+      },
+      "note": "gamemap: printed at (1296, 535)",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1262,
+          937
+        ]
+      },
+      "id": "place.ulthalam",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          1
+        ],
+        "text": "Ulthalam Parade",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1258, 958); on one line between the grid lines, one type smaller to fit between the walls",
+      "type": "region"
+    },
+    {
+      "anchor": {
+        "map": [
+          1515,
+          704
+        ]
+      },
+      "id": "building.hall",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          -92
+        ],
+        "text": "Hall of Binding",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1651, 612); over the hall itself, so no leader",
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          864,
+          1140
+        ]
+      },
+      "id": "place.chocobo",
+      "label": {
+        "align": "right",
+        "offset": [
+          -15,
+          -12
+        ],
+        "text": "Chocobo Alley",
+        "valign": "middle",
+        "wrap": 170
+      },
+      "note": "gamemap: printed at (736, 1180); feedback: labels-after-sketch, placed as given there",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1312,
+          1150
+        ]
+      },
+      "id": "place.galeserpent",
+      "label": {
+        "align": "left",
+        "offset": [
+          28,
+          22
+        ],
+        "text": "Galeserpent Square",
+        "valign": "middle",
+        "wrap": 220
+      },
+      "note": "gamemap: printed at (1455, 1175)",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          966,
+          1568
+        ]
+      },
+      "id": "place.springserpent",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          84
+        ],
+        "text": "Springserpent Square",
+        "valign": "middle",
+        "wrap": 250
+      },
+      "note": "gamemap: printed at (978, 1626)",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          861,
+          1216
+        ]
+      },
+      "id": "shop.chocobo",
+      "label": {
+        "align": "right",
+        "offset": [
+          -168,
+          147
+        ],
+        "text": "Chocobo Stables",
+        "valign": "middle"
+      },
+      "note": "brief: marker chocobostables; feedback: labels-after-sketch, placed as given there",
+      "type": "building",
+      "leader": {
+        "attach": "top",
+        "points": [
+          [
+            -12,
+            12
+          ],
+          [
+            -122.4,
+            12
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          870,
+          1267
+        ]
+      },
+      "id": "shop.carpenter",
+      "label": {
+        "align": "right",
+        "offset": [
+          -146,
+          181
+        ],
+        "text": "Carpenter",
+        "valign": "middle"
+      },
+      "note": "brief: marker carpenter; feedback: labels-after-sketch, placed as given there",
+      "type": "building",
+      "leader": {
+        "attach": "top",
+        "points": [
+          [
+            -82,
+            0
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          870,
+          1420
+        ]
+      },
+      "id": "shop.tanner",
+      "label": {
+        "align": "right",
+        "offset": [
+          -110,
+          221
+        ],
+        "text": "Tanner",
+        "valign": "middle"
+      },
+      "note": "brief: marker tanner; feedback: labels-after-sketch, placed as given there",
+      "type": "building",
+      "leader": {
+        "attach": "top",
+        "points": [
+          [
+            -30,
+            0
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          910,
+          1381
+        ]
+      },
+      "id": "shop.boneworker",
+      "label": {
+        "align": "right",
+        "offset": [
+          -179,
+          175
+        ],
+        "text": "Boneworker",
+        "valign": "middle"
+      },
+      "note": "brief: marker boneworker; feedback: labels-after-sketch, placed as given there",
+      "type": "building",
+      "leader": {
+        "attach": "top",
+        "points": [
+          [
+            -26,
+            -26
+          ],
+          [
+            -107,
+            -26
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1306,
+          1267
+        ]
+      },
+      "id": "shop.weaver",
+      "label": {
+        "align": "left",
+        "offset": [
+          124,
+          99
+        ],
+        "text": "Weaver",
+        "valign": "middle"
+      },
+      "note": "brief: marker weaver; feedback: labels-after-sketch, placed as given there",
+      "type": "building",
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            24,
+            0
+          ],
+          [
+            82,
+            99
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          948,
+          1181
+        ]
+      },
+      "id": "shop.blacksmith",
+      "label": {
+        "align": "right",
+        "offset": [
+          -262,
+          57
+        ],
+        "text": "Blacksmith",
+        "valign": "middle"
+      },
+      "note": "brief: marker blacksmith; feedback: labels-after-sketch, placed as given there",
+      "type": "door",
+      "leader": {
+        "attach": "top",
+        "points": [
+          [
+            -246.4,
+            0
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1245,
+          1212
+        ]
+      },
+      "id": "shop.goldsmith",
+      "label": {
+        "align": "left",
+        "offset": [
+          117,
+          210.6
+        ],
+        "text": "Goldsmith",
+        "valign": "middle"
+      },
+      "note": "brief: marker goldsmith; feedback: labels-after-sketch, placed as given there",
+      "type": "door",
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            104,
+            208
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1267,
+          1051
+        ]
+      },
+      "id": "shop.culinarian",
+      "label": {
+        "align": "left",
+        "offset": [
+          224,
+          67
+        ],
+        "text": "Culinarian",
+        "valign": "middle"
+      },
+      "note": "brief: marker culinarian; feedback: labels-after-sketch, placed as given there",
+      "type": "building",
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            95,
+            67
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1260,
+          1014
+        ]
+      },
+      "id": "shop.magic",
+      "label": {
+        "align": "center",
+        "offset": [
+          -180,
+          57
+        ],
+        "text": "Magic Shop",
+        "valign": "middle"
+      },
+      "note": "brief: marker magicshop; feedback: labels-after-sketch, placed as given there",
+      "type": "door",
+      "leader": {
+        "attach": "top",
+        "points": [
+          [
+            -10,
+            -10
+          ],
+          [
+            -157,
+            -10
+          ],
+          [
+            -176,
+            37
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1331,
+          1011
+        ]
+      },
+      "id": "shop.item",
+      "label": {
+        "align": "center",
+        "offset": [
+          259,
+          57
+        ],
+        "text": "Item Shop",
+        "valign": "middle"
+      },
+      "note": "brief: marker itemshop; feedback: labels-after-sketch, placed as given there",
+      "type": "door",
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            81,
+            57
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1260,
+          908
+        ]
+      },
+      "id": "shop.weapon",
+      "label": {
+        "align": "left",
+        "offset": [
+          77,
+          -123
+        ],
+        "text": "Weapon Shop",
+        "valign": "middle"
+      },
+      "note": "brief: marker weaponshop; feedback: labels-after-sketch, placed as given there",
+      "type": "door",
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            63,
+            -123
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1328,
+          908
+        ]
+      },
+      "id": "shop.garments",
+      "label": {
+        "align": "left",
+        "offset": [
+          147,
+          -93
+        ],
+        "text": "Garments Shop",
+        "valign": "middle"
+      },
+      "note": "brief: marker garmentsshop; feedback: labels-after-sketch, placed as given there",
+      "type": "door",
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            48,
+            -93
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    }
+  ],
+  "units": "px"
 }

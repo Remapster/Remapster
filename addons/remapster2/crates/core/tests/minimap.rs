@@ -1,6 +1,6 @@
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{Core, draw::*, input::Hits, state::*, widget::Widget, work::*};
-use stand_in::*;
 
 const MAP: MapId = MapId { zone: 9, map: 0 };
 /// The middle of the minimap of the theme we ship, and its radius. A map unit takes 2 pixels.
@@ -109,15 +109,19 @@ fn draws_in_order_and_nothing_leaves_the_view_or_the_screen() {
                 .list
                 .batches
                 .iter()
-                .map(|b| if let Tex::Tile(_) = b.tex { "tile".into() } else { format!("{:?}", b.tex) })
+                .map(|b| match b.tex {
+                    Tex::Tile(_) => "tile".into(),
+                    Tex::Paper(_) => "paper".into(),
+                    tex => format!("{tex:?}"),
+                })
                 .collect();
             let mut order = order;
             order.dedup();
-            assert_eq!(order, ["Mask", "tile", "Sheet(Minimap)", "Frame", "Sheet(Minimap)"]);
+            assert_eq!(order, ["paper", "tile", "Sheet(Minimap)", "Frame", "Sheet(Minimap)"]);
             let (left, top) = (1920.0 - 260.0 - 28.0 + over * 118.0, 88.0 - over * 148.0);
             for b in &g.list.batches {
-                let map = matches!(b.tex, Tex::Tile(_) | Tex::Mask);
-                assert_eq!(b.mask.is_some(), matches!(b.tex, Tex::Tile(_)));
+                let map = matches!(b.tex, Tex::Tile(_) | Tex::Paper(_));
+                assert_eq!(b.mask.is_some(), map);
                 for v in &g.list.vertices[b.first as usize..(b.first + b.count) as usize] {
                     assert!((0.0..=1920.0).contains(&v.x) && (0.0..=1080.0).contains(&v.y), "{v:?}");
                     assert!(
@@ -424,7 +428,7 @@ fn every_tile_that_arrives_is_counted_also_one_that_is_dropped() {
     g.settle(&now);
     let before = g.wanted.received;
     assert!(before > 0 && g.core.wanted().is_none());
-    let key = TileKey { map: MapId { zone: 77, map: 0 }, level: 0, x: 0, y: 0, paper: false };
+    let key = TileKey { map: MapId { zone: 77, map: 0 }, level: 0, x: 0, y: 0, look: 0 };
     g.core.done(Done::Tile { key, pixels: Pixels::default() });
     assert_eq!(g.core.wanted().unwrap().received, before + 1);
     assert!(g.core.wanted().is_none());
@@ -439,10 +443,84 @@ fn a_picture_that_could_not_be_drawn_is_left_out() {
     g.core.device_lost();
     g.core.frame(g.clock, g.screen, &now, &mut g.list);
     let request = g.core.wanted().unwrap();
-    let Some(Done::Art { widget, version, sheet, mut places, around }) = g.worker.step(&request) else { panic!() };
-    places[0] = Place::default(); // zoom in
-    g.core.done(Done::Art { widget, version, sheet, places, around });
+    let Some(Done::Art { widget, version, sheet, mut places, left_out, around }) = g.worker.step(&request) else {
+        panic!()
+    };
+    places[0] = OnSheet::default(); // zoom in
+    g.core.done(Done::Art { widget, version, sheet, places, left_out, around });
     g.wanted = request;
     g.settle(&now);
     assert_eq!(g.list.vertices.len(), whole - 6);
+}
+
+/// Everything that the tile thread makes is finished within the same frames: the map is there before the names and the paper.
+#[test]
+fn the_map_itself_comes_before_what_lies_on_it() {
+    let (mut game, now) = (Game::themed(PAPER), snapshot(1, 0.0, 0.0, 0.0));
+    let mut came = vec![];
+    for _ in 0..60 {
+        while let Some(done) = game.worker.step(&game.wanted) {
+            game.core.done(done);
+        }
+        game.frame(&now);
+        came.extend(game.renderer.came.iter().copied());
+    }
+    let first = |of: fn(&Tex) -> bool| came.iter().position(of).unwrap();
+    let map = first(|t| matches!(t, Tex::Tile(_)));
+    assert!(map < first(|t| *t == Tex::Labels) && map < first(|t| matches!(t, Tex::Paper(_))), "{came:?}");
+}
+
+/// What a new player hears. `zone`: where they stand. `None`: nothing in two seconds.
+fn greeting(look: &str, zone: u16, first_start: bool, pack: Option<Done>) -> Option<String> {
+    let mut game = Game::new(look);
+    game.core = Core::new();
+    game.core.command = "/rmap";
+    let Done::Files(mut read) = files(look) else { unreachable!() };
+    read.first_start = first_start;
+    game.core.done(Done::Files(read));
+    let now = Snapshot { zone, ..snapshot(1, 0.0, 0.0, 0.0) };
+    game.frame(&Snapshot { visible: false, ..now });
+    assert_eq!(game.core.chat(), None);
+    (0..60).for_each(|_| _ = game.frame(&now));
+    assert_eq!(game.core.chat(), None, "nobody knows yet whether there is a map");
+    game.core.done(pack.unwrap_or_else(index));
+    (0..60).for_each(|_| _ = game.frame(&now));
+    let said = game.core.chat();
+    (0..60).for_each(|_| _ = game.frame(&now));
+    assert_eq!(game.core.chat(), None, "once");
+    said
+}
+
+#[test]
+fn a_new_player_hears_once_how_to_go_on() {
+    let said = greeting(PAPER, 9, true, None).unwrap();
+    assert!(said.starts_with("Alt+M opens the full map") && said.contains(" /rmap lists"), "{said}");
+    let said = greeting(CHALK, 9, true, None).unwrap();
+    assert!(said.starts_with("F9 opens"), "the player's own key: {said}");
+    let said = greeting(PAPER, 11, true, None).unwrap();
+    assert!(said.starts_with("This zone has no map yet. Alt+M"), "{said}");
+    let broken = Done::Index(Default::default());
+    assert!(greeting(PAPER, 9, true, Some(broken)).unwrap().starts_with("Alt+M"), "chat has another line for that");
+    assert_eq!(greeting(PAPER, 11, false, None), None);
+}
+
+/// The names of the buttons are the only place on the screen that can tell it.
+#[test]
+fn the_button_for_the_full_map_names_the_key() {
+    for (look, key) in [(PAPER, "Alt+M"), (CHALK, "F9")] {
+        let mut game = Game::new(look);
+        game.settle(&snapshot(1, 0.0, 0.0, 0.0));
+        let texts: Vec<_> = game
+            .wanted
+            .art
+            .iter()
+            .flat_map(|(_, art)| &art.items)
+            .filter_map(|art| match art {
+                Art::Text { text, .. } => Some(text.clone()),
+                _ => None,
+            })
+            .collect();
+        assert!(texts.contains(&format!("Full map ({key})")), "{key}");
+        assert!(texts.contains(&"Full map".to_string()), "in the settings it is only the name");
+    }
 }

@@ -1,0 +1,249 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f81a71de7031198cea36a534c38ec828d683b3d0",
+      "drawing.svg": "8ce6c328ad7f89f5776d80425e5519a8331bf238",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6425f8f2c754fa6592d45b567775d16aea596692"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/d4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The high rock on the islet is not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-9/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The beach that runs on to map 55/2 has a wall inside its shore"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-9/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-2 pokes past the coast line"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-11/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The ways past the wreck and the east bridge end in a hard edge on the water"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a8f25aaf160483d1a1bb83e1d2b0f8fd2fdf59a7",
+      "drawing.svg": "bf2a48363f9fa3677228fc68ee9671d6db1d654e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a158748495001cb56b3f638f24eef6e6fe5b18e3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-11/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The ways past the wreck and the east bridge end in a hard edge on the water"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "E-7/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "A high rock in the west cave is not drawn"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+      "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+      "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+     },
+     "cartographer": {
+      "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+      "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+      "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+      "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+      "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+     },
+     "decorator": {
+      "drawing.svg": "bf2a48363f9fa3677228fc68ee9671d6db1d654e",
+      "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+      "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+      "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+      "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+      "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "1d0282a2cb1e8a742ec0cfa8c9472e663ac29f1b",
+      "drawing.svg": "ad63712578d9d8409329e20e068264aa845f8931",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3f9728fc39a1cb6f304d8d9255acf29717478d5d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-11/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The ways past the wreck and the east bridge end in a hard edge on the water"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "F-9/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The south-west coast jumps from dark to pale"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+      "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+      "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+     },
+     "cartographer": {
+      "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+      "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+      "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+      "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+      "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+     },
+     "decorator": {
+      "drawing.svg": "ad63712578d9d8409329e20e068264aa845f8931",
+      "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+      "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+      "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+      "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+      "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}
