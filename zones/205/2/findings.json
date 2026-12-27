@@ -52,6 +52,45 @@
     "I-12": "passage to 205/4 open and fading, clean"
    },
    "summary": "A clear map: the ring round the shaft, its eight open passages and both real breaks in the ring are true to the data and close to the game map. Only the two small outlines of rock humps nobody can reach are a blemish."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:35Z",
+   "reviewed": {
+    "decor.svg": "b758ef9ef63a53c1a3dbbb4e19b4d5b80da7042e",
+    "drawing.svg": "5d8237e1c12ec5d05baeb8279b7362ee26e17b1f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7b7463ba5a63cd97d1f9effbff5b00ff5bdf0fca"
+   },
+   "coverage": {
+    "E-6": "unchanged bend, clean",
+    "F-6": "unchanged bend, clean",
+    "E-7": "the passage to 205/16 now has solid sides that fade, like the others",
+    "F-7": "the pit is filled right up to its line, no floor strip; the way stays open on both sides of it",
+    "G-6": "unchanged, clean",
+    "G-7": "unchanged ring and side tunnel, clean",
+    "H-7": "unchanged, the path stays open above the shaft",
+    "I-7": "unchanged, clean",
+    "J-7": "unchanged, clean",
+    "I-8": "the hump is gone, outline and floor; the ring's closed ends and the shaft's line are whole; the drop listed at the hump needs no line, as nobody gets there",
+    "J-8": "unchanged, clean",
+    "E-8": "the ramp's walls run on solid into the passage without a break, clean",
+    "F-8": "tunnel walls whole, clean",
+    "F-9": "bend whole, clean",
+    "G-8": "ring and tunnel mouth whole; door _5p4 beside it in H-8 lies at the shaft's bottom and needs no opening",
+    "G-9": "ring and tunnel mouth whole, clean",
+    "H-9": "the second hump is gone; the ring's closed ends and the shaft's line are whole",
+    "I-9": "unchanged; altar and ring clean",
+    "J-9": "unchanged, clean",
+    "I-10": "unchanged, clean",
+    "E-10": "passage to 205/5 open and fading, clean",
+    "F-10": "bend whole, clean",
+    "G-10": "the second pit is filled right up to its line; the way stays open round it",
+    "H-10": "unchanged, clean",
+    "G-11": "unchanged, clean"
+   },
+   "summary": "All three open findings are fixed and nothing else moved. The ring, its two breaks and the eight passages read clearly, and the two pits now read as drops."
   }
  ],
  "findings": [
@@ -73,7 +112,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two humps nobody can reach are drawn as floor",
@@ -98,6 +137,13 @@
       "wall-td5a7f",
       "floor-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both humps are gone in I-8 and H-9, outline and floor; the ring's closed ends and wall-1 are whole."
     }
    ]
   },
@@ -130,6 +176,13 @@
       "floor-1",
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both pits, in F-7 and G-10, carry data-pit and are filled brown right up to their lines, with no strip of floor, and the ways round them stay open."
     }
    ],
    "role": "cartographer",
@@ -148,7 +201,7 @@
    "category": "missing",
    "title": "Two pits have an outline but no fill",
    "text": "At (772,883) and (909,1284) the ground drops from about 0 to -4.1 yalms (height map; mg view shows steep sides all round). The outlines have no mark, so the pits look like raised rocks on flat floor. The same kind of pit on map 16, at (1275,1165), and on maps 3, 5 and 17 is filled. No floor leads on at the bottom, so it is a pit (W-12). Right: data-pit=\"1\" on both closed lines, and the floor taken out inside. Also in: F-7, G-10.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -176,6 +229,13 @@
      "changed": [
       "floor-13"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides of the passage in E-7 go on solid from the tunnel walls and fade out, like those of the other passages."
     }
    ],
    "role": "cartographer",
@@ -193,7 +253,7 @@
    "category": "design",
    "title": "The passage to map 16 is dashed, every other passage is solid",
    "text": "The sides of the way past the edge at (640,940) are dashed. Map 16 draws the same way with solid sides, and so do both maps at each of the other passages, though all are tunnels in rock. No other way of this map lies over it. Right: data-covered=\"no\" on this floor (E-02), so that the sides go on solid.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
