@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "184/2",
- "next_id": 4,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -264,6 +264,111 @@
      "text": "The wall runs straight from (1168,880) to (1168,911)."
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-10",
+   "box": [
+    1160,
+    1216,
+    1274,
+    1274
+   ],
+   "ids": [
+    "floor-6",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "the stairs up to 184/3 are closed at their foot",
+   "text": "ledge-4 closes the mouth of the east corridor and ledge-5 the foot of the stairs, so no way leads onto the stairs to 184/3. In the data the south-east quarter, x 1216 to 1270, y 1219 to 1270, is floor at 16 yalms, level with the corridors, and the stairs start from it at (1252, 1216), going up north, west, then south. The flight drawn over that quarter (floor-6) is the last one, 28 to 32 yalms; it belongs to 184/3, which draws it. Right: that quarter is plain main floor, open to the east corridor and to the foot of the stairs. The west corridor runs under the upper flight to it, as the west corridor of 184/1 runs under its stairs at (670, 1216): the flight's edge stays there, and the covered walls below are dashed. The stair lines on that quarter go too (the decorator's). The game map draws the circle closed, but no wall may cross a way people walk (W-04, E-01, Z-02).",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    488,
+    484,
+    1560,
+    1556
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "the tower's outline has another line style than on the other maps",
+   "text": "The faint outline of the tower is rm-s-slope here, and rm-s-decoration with data-unreached=\"1\" on 184/1, 184/3 and 184/15. Right: the same class and mark as on those (Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    900,
+    390,
+    1150,
+    440
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "the name Second Floor is missing",
+   "text": "The game map prints ~Second Floor~ under its title, near (1024, 416). 184/15 has its own, Basement, as a place label at (1024, 416); 184/1, 184/2 and 184/3 have none. Right: \"Second Floor\" in the same type at the same position as Basement on 184/15 (N-03, Z-01).",
+   "status": "open"
   }
  ]
 }
