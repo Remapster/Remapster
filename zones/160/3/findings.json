@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "160/3",
- "next_id": 1,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -38,5 +38,108 @@
    "summary": "A small, clean cave map: the walls are closed, all five ways to the other maps are open and fade out, and every part can be reached. The two ledges into the low hall stand on real rock faces, each with its one-way arrow. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    782,
+    1130,
+    826,
+    1172
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The stone ruin of the low hall is not drawn as on 160/1 and 160/2",
+   "text": "The low hall has the same ruin as the halls of 160/1 (I-9) and 160/2 (G-11, ids stone-m1 to stone-m5): a big square block with a round pillar on it and four smaller stones round it. Here only one uneven rock is drawn (wall-3), so one landmark is shown in two ways (Z-01), and two of its stones are missing. The heights show the five parts, at the same distances from each other as on 160/2. Right is the drawing of 160/2, stone-m1 to stone-m5 with stone-m4-top, moved by -146, -191: round stones at about (819, 1137) and (795, 1166), small squares at about (787, 1151) and (819, 1157), the big square with its circle at about (807, 1161). The cartographer takes wall-3 out.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-9",
+   "box": [
+    790,
+    1152,
+    825,
+    1172
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "wall-3 draws a stone ruin as one natural rock",
+   "text": "wall-3 is no rock. It runs round three separate stones of a ruin (big square block, small square to its east, round stone to its west). On 160/1 and 160/2 the same ruin stands on plain floor and the decorator draws its stones. Take out wall-3 and close the hole it leaves in floor-1, so that the floor runs on under the stones. The decorator has a finding to draw them.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    901,
+    944,
+    911,
+    976
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The two lanterns at the gate are not drawn, as they are on 160/2",
+   "text": "At the gate of 160/2 (E-5) the lanterns on their posts are drawn as small circles (lantern-1 to lantern-4). The same lanterns stand on both sides of this gate, at (906, 949) and (906, 971) (doors.md: _4ga, _4g9; the 3D view shows them), and are missing. One kind of thing has one style on all maps (Z-01). Draw both as on 160/2, circles of radius 3 with rm-f-paper rm-s-decoration.",
+   "status": "open"
+  }
+ ]
 }
