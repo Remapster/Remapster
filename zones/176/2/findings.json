@@ -1,0 +1,80 @@
+{
+ "format": "remapster-findings/2",
+ "map": "176/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:14Z",
+   "reviewed": {
+    "decor.svg": "1885f56c55bcbd7fa03ed545f22e203223bea88f",
+    "drawing.svg": "ecc4e61bd91d5845c12932121966ffb44b651477",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f48348613dbdecc4d55c1aa19b687a79cf1dbde8"
+   },
+   "coverage": {
+    "H-3": "northern chamber follows the data; pedestals closed, with jars that explain them; the eastern pair joins the wall",
+    "G-4": "only the rounded north end of the dead-end tunnel, clean",
+    "H-4": "south end of the chamber and its neck, walls meet, the pedestal with jar-11 and jar-12 joins the wall; way open",
+    "F-5": "west loop's bend, both walls smooth and in place",
+    "E-6": "west tunnel's closed end, floor and wall as in the data (not on the game map)",
+    "F-6": "the west tunnel and the loop touch and share one wall; they lie about 10 yalm apart, so the wall between them is right",
+    "G-5": "ledge-1 stands at the top of the rock face, wall to wall, its shadow on the low western side; the height map agrees",
+    "H-5": "door _4w6 open at its true width between two wall stubs; hall follows the data",
+    "G-6": "crossing reads right: upper tunnel solid on top, the lower one's west wall dashed under it and solid again beside it; the lower trim confirms the course",
+    "H-6": "bend of the lower way, both walls in place",
+    "F-7": "both passages to 176/1 open; the shared floor past them fades out as E-02 and E-03 ask. The game map has a wall on the south-west side; in 3D there is rock with what look like openings behind seaweed, so the fade is left as it is",
+    "G-7": "pool at the right place and joined to the wall, but its shore on the floor side is a sharp angle; see the finding",
+    "G-8": "tunnel south of the pool chamber, both walls whole, way open",
+    "H-7": "lower way going south, both walls whole and in place",
+    "H-8": "ledge-8 closes the rock face from wall to wall, shadow on the lower side in the north-east; upper way passes free to the south",
+    "I-8": "closed end of the side tunnel, as in the data",
+    "H-9": "bend of the south hall, walls whole",
+    "I-9": "narrow neck stays open, corner at (1115,1176) joined",
+    "I-10": "hall and the mouth of the eastern side tunnel open, long west wall as on the game map",
+    "J-10": "eastern side tunnel, narrowing as on the game map, clean",
+    "K-10": "its closed, rounded end, clean",
+    "G-11": "passage to 176/1 at door _4w5 open over its full 11 yalm; way past it 36 px long, fades out as asked (the game map ends there)",
+    "H-11": "tunnel to the passage, both walls whole",
+    "I-11": "ledge-9 closes the rock face from the hall's corner to wall-10, shadow on the lower south-western side; ring open to the east",
+    "J-11": "ring's wide eastern side, walls whole",
+    "I-12": "ring's lower bend, walls whole, way open",
+    "J-12": "ring closes on itself, inner wall joined at its corner"
+   },
+   "summary": "The map is complete and reads well: every way is open, walls join, the crossing tunnels and the three rock faces are clear, and door and passages have their true width. The parts the game map leaves out are drawn where the data has them. Only a blemish is left: the hard-cornered shore of the pool."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-7/c2",
+   "box": [
+    894,
+    855,
+    930,
+    936
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pool's shore is a hard-cornered polygon",
+   "text": "On the floor side the pool runs in four nearly straight strokes to a sharp point at (897,892), beside walls that are all rounded and uneven, so it looks cut with a ruler. The texture shows the dark bed with a soft, rounded west side there. Cut the edge of floor-4 between (926,857) and (928,934) with a few more points, rounded at (897,892), keeping both ends on wall-7. The decorator's water.pool and water.pool-edge then have to follow the same points; the decorator offers this in pool-shore-angular.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
