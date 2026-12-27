@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "200/14",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -89,6 +89,41 @@
      "text": "In the finished map 7 px are clear between the inked ends of wall-3 and wall-4, y 1052.5 to 1059.5, and at normal size the arch reads as open. Both stubs still show it as narrower than the corridor."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-8/b4",
+   "box": [
+    1244,
+    1044,
+    1284,
+    1068
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The piece of 200/3's corridor is too wide and looks like a cave",
+   "text": "floor-1 is the corridor of 200/3 west of the opening at x 1280. The two maps have the same px here. On 200/3 it is laid stone between straight walls at y 1050 and 1062; here it runs from y 1048 to 1064, and on the finished map it has the tone of natural ground and uneven walls. Right: floor-1 from y 1050 to 1062, as on 200/3, with the built look its class asks for. If compose takes the natural look from wall-1 and wall-2 next to it, and the drawing cannot change that, say so in the reply.",
+   "status": "open"
   }
  ]
 }
