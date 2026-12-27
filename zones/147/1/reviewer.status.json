@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "aa12a37c46bba6c5ceb7741365e6c3048d575a53",
+      "drawing.svg": "bc2e2215aeec7683652523661e0e6416c647d6ed",
+      "labels.json": "56992de34514f1c36bba7e883814d44af00fc6e0",
+      "map.svg": "8e1102a8f3452f58bffa4053bb6a829eb8d0d77d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-9/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-46 closes the islet that a ramp leads up to"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-8/c1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The covered ways to map 147/15 end square, with a pale strip behind"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-10/b1",
+       "severity": "low",
+       "category": "missing",
+       "title": "Small islets with steep sides have no line"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "E-10/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The mud fill leaves pale slivers along the banks"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The mud fill does not fade at the west exit"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
