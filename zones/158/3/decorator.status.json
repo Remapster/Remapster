@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9ce162f4345823a2b439c20d366bb187e6ef730c",
+    "edges.geojson": "cfc76bbfdc8b3cb0de6020b4e44ae4d57b95e2ad",
+    "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+    "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+    "trim.json": "2c9416824c09fba434775d1e95a3c3739cd0f16a",
+    "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline-from-game-map",
+   "text": "The large scalloped line round the floor is the tower's outer outline. The game map draws it, but the data has no such wall, so it is traced from the game map. There its middle is at about 1018,1018, some 6 px north-west of the hall's middle at 1024,1024; that offset is the game map's own.",
+   "applies_to": {
+    "box": [
+     484,
+     484,
+     1552,
+     1552
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platform-rings",
+   "text": "The two rings are the raised warp platform and the small flight that leads up to it from the north-east, drawn as the game map draws them and placed by the data, 2 to 4 px off the game map's rings. The small ring stands for the flight, so it has no step lines.",
+   "applies_to": {
+    "box": [
+     792,
+     1212,
+     836,
+     1255
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-steps",
+   "text": "Step lines are drawn in the south-west quarter of the north-east stair and the north-west quarter of the south-east stair, up to x 1216, where this map's data stops. 12 even treads stand for the climb of 4 yalm; the real treads were not counted. The game map's line at y 832 is the top step.",
+   "applies_to": {
+    "box": [
+     1156,
+     772,
+     1276,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9ce162f4345823a2b439c20d366bb187e6ef730c",
+    "edges.geojson": "cfc76bbfdc8b3cb0de6020b4e44ae4d57b95e2ad",
+    "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+    "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+    "trim.json": "2c9416824c09fba434775d1e95a3c3739cd0f16a",
+    "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+   },
+   "outputs": {
+    "decor.svg": "b6a26cf3645def600b754a12d7a77638c6be3220",
+    "labels.json": "ba83a85546534bbade4926cdea961693435a6e5d"
+   }
+  }
+ ]
+}
