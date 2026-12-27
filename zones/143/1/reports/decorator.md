@@ -11,3 +11,7 @@ Unsure:
 - whether the channel should have the greener pond colour;
 - whether the small brick pier south of the lift should be drawn; it is about 5 by 10 px;
 - whether people can jump from the south hall into the water hall. There is a fence, so no red arrow.
+
+## Round r1
+
+No findings for the decorator. The floorplan now closes four tunnels at heaps of rock (F001). The water, both labels and the leader still fit, and nothing of mine changed. No rock is drawn in the gaps: the game map shows none there. The handoffs still hold.
