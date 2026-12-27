@@ -73,6 +73,16 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added the stencil rm-one-way in its own size, pointing up across the ledge east of the balcony at x 1063, tail on the hall and head on the lower hall, clear of both platforms. Its anchor lies at y 979, 15 px south of the ledge: with the anchor on the ledge the head would run through the north wall, as the lower hall is only about 53 px deep there. Whether the game lets people jump down is still not confirmed (F001); if it does not, the arrow must go.",
+     "changed": [
+      "one-way-court"
+     ]
     }
    ],
    "role": "decorator",
@@ -107,6 +117,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both platforms are now plain 20 px squares with rm-f-paper and rm-s-decoration. The cut corners and the inner circles are gone. I cannot see the other maps from here, so I followed the finding's description.",
+     "changed": [
+      "platform-teleporter",
+      "platform-balcony",
+      "platform-teleporter-disc",
+      "platform-balcony-disc"
      ]
     }
    ],
@@ -143,6 +166,20 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All five stair lines now run from x 1014 to 1034, wall to wall.",
+     "changed": [
+      "stair-corridor-1",
+      "stair-corridor-2",
+      "stair-corridor-3",
+      "stair-corridor-4",
+      "stair-corridor-5"
      ]
     }
    ],

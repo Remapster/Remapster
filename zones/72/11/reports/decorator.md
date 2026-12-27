@@ -1,15 +1,12 @@
-# Decorator, map 72/11, r0
+# Decorator, map 72/11, r1
 
-There were no findings and no feedback.
+- **F002**, fixed: a red one-way arrow across the ledge east of the balcony, from the hall down to the lower hall. It stands 15 px farther south than its anchor asks, so that its head stays clear of the north wall.
+- **F003**, fixed: both platforms are plain squares with a paper fill and a thin brown outline.
+- **F004**, fixed: the five stair lines run from wall to wall.
 
-- **Water**: none. The game map shows none and there is no water picture.
-- **Landmarks**: the game map draws none.
-- **Stairs**: five lines in the corridor, y 1078 to 1098, x 1018 to 1030, seen in the texture, the heights and the 3D view.
-- **Decorations**: the teleporter platform at (982, 982) and the like one on the balcony at (1024, 955), each a square with cut corners and a circle.
-- **Labels**: only "Mount Zhayolm", at (1024, 1373) where the game map prints it. Its arrow runs from y 1228 to 1320, as on the game map. The game map names nothing else but the title.
+Unchanged from r0: the label "Mount Zhayolm" and its arrow, where the game map prints them. There is no water, and the game map draws no landmarks.
 
 ## Unsure
 
-- Whether people can jump from the hall down to the lower hall. I drew no red arrow.
-- The two platforms are not on the game map. If the editors want only what it draws, take out the four `platform-*` shapes.
-- The exit's arrow lies on the grid line x 960, because the exit does. The game map has it there too.
+- Whether people can really jump down to the lower hall (F001). If the game stops them at the edge, take out `one-way-court`.
+- I cannot see the other maps of the zone, so the match with them rests on the findings' descriptions.
