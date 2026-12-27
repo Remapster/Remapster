@@ -3,7 +3,7 @@
 There were no remarks and no findings.
 
 **Drawn**
-- The mud ways and mud flats, as a flat green fill, as the game map has them. The fill follows the cartographer's banks, stays just inside them, and leaves out the bridges and the two islets.
+- The mud ways and mud flats, as a flat green fill, as the game map has them. The fill follows the cartographer's banks, stays just inside them, and leaves out the bridges, the ramp and the islets.
 - The five furnace huts on the south island, as a landmark (two circles each). They are not on the game map.
 - The exit label Pashhow Marshlands, the only name on this map. Its arrow now starts where the drawn mud way ends.
 
@@ -17,3 +17,9 @@ There were no remarks and no findings.
 - The green ends in a straight edge at the west exit, while the ground beside it fades.
 - Whether the furnace huts should stay, as the game map does not show them.
 - The game map prints "Pashhow Swamp"; the label has the zone's name from `exits.json`.
+
+# Round r1
+
+- F004, partly: the mud fill is drawn anew from the cartographer's own points. The wide pale gaps are gone. Hairlines under about 1 px remain in places, because compose paints this fill over the walls and wobbles only the walls. The rest is compose's part (handoff `mud-over-walls`).
+- The fill leaves the new ramp and the six new islets free.
+- Labels, furnace huts and the ways down are unchanged.

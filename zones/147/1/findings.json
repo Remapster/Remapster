@@ -250,6 +250,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "The three fills are drawn anew from the points of the drawn mud floor, so the wide gaps at the bends and the gaps along the bridges are gone. The edge is not on the wall line but at the inner edge of the wall (1.4 px in): compose paints decorations over the walls, and in a test with the edge on the wall line every bank and bridge line turned half green. Hairlines under about 1 px stay in places, where compose wobbles the bank and not the fill, and in places the fill still touches the wall a little. Removing them needs a change in compose, see the handoff mud-over-walls. The fill also leaves the new ramp and the six new islets free. decor-check lists those six islets: their lines are thinner, so I let the fill go 0.6 px closer there on purpose.",
+     "changed": [
+      "mud.north-west",
+      "mud.east",
+      "mud.south"
+     ]
     }
    ]
   },

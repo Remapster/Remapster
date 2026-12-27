@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "26b03145c6bc436d91a4a7b1671823b15ce5bbed",
+    "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "mud-tint",
-   "text": "The game map fills the mud ways with a yellowish green. They are mud people walk on, not water in the data, and no class is made for mud. I drew them as a flat fill in rm-f-pond on decorations, the class nearest the game map's colour; rm-f-vegetation is the bluer alternative. The fill stops short of the banks and leaves out the bridges.",
+   "text": "The game map fills the mud ways with a yellowish green. They are mud people walk on, not water in the data, and no class is made for mud. I drew them as a flat fill in rm-f-pond on decorations, the class nearest the game map's colour; rm-f-vegetation is the bluer alternative. The fill follows the drawn floor of the mud ways up to the inner edge of the bank lines, and leaves the bridges, the ramp and all islets free.",
    "applies_to": {
     "box": [
      574,
@@ -113,6 +131,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "mud-over-walls",
+   "text": "For F004: compose paints decorations over the walls, so a fill that reaches the wall line tints the wall green. compose also gives the banks a slight hand-drawn wobble that the fill does not get, so hairlines under about 1 px can stay. I tried the same fill on the other layers: on water the floor hides it, on stairs it lies under the walls and fits exactly. I did not use stairs, as mud is not stairs. The full cure is in compose: paint such a ground fill between floor and walls.",
+   "applies_to": {
+    "box": [
+     574,
+     724,
+     1460,
+     1390
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -130,6 +166,23 @@
    },
    "outputs": {
     "decor.svg": "aa12a37c46bba6c5ceb7741365e6c3048d575a53",
+    "labels.json": "56992de34514f1c36bba7e883814d44af00fc6e0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "26b03145c6bc436d91a4a7b1671823b15ce5bbed",
+    "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   },
+   "outputs": {
+    "decor.svg": "bbcba81061b10bbc5d6fe835b5d667cebb4b2239",
     "labels.json": "56992de34514f1c36bba7e883814d44af00fc6e0"
    }
   }
