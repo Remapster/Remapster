@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (castle 0.986; all floor 0.983); marked not floor, in none of these shares: 129.6 m.u.² of reached floor: castle.ops[3] 2.1 (tops and ledges of the outer walls to the west, north and south, 17 yalms and more over the halls: nobody gets up there); castle.ops[4] 0 (top and ledges of the outer wall to the east, 17 yalms and more over the corridor: nobody gets up there); castle.ops[5] 127.5 (tops of the hall walls at 31.5 and the ledges just under them, 2.6 yalms and more over the highest hall floor (24): a rim 1 to 2 yalms wide with nothing leading up to it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "caf8363b3f9eed5085ac6f09a31fcaeb7b79150a",
+    "frame.json": "8e754dca4453e7936b1a39bfadd1e2c134520689",
+    "walkable.geojson": "98ca49da4f0792d4f37ed2d0167d45530ae6ab48"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-side-ways-shut",
+   "text": "The two low side ways beside the west gate (floor at 20) are shut in this zone: a door object (zva_door01) fills each at x 733 px, and there is no floor behind it (places 2 and 3 of the brief's table). They end at a wall there, and nothing is drawn behind it. The gate in the middle, floor at 24, stays open as the passage to 138/2. The game map still draws lines for the side ways further west.",
+   "applies_to": {
+    "box": [
+     176,
+     241,
+     184,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-stub-lines",
+   "text": "Two thin lines run west from the gate, from x 184 to 176 at y 241.5 and 254.5. They are the side walls of the shut side ways, not walls of this map's floor.",
+   "applies_to": {
+    "box": [
+     176,
+     241,
+     184,
+     255
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-longer",
+   "text": "The tunnel to Xarcabard [S] has a new last piece (0:4175 c_03, place 1 of the table): its floor runs on to x 1491 px, at height -12, and is open at the east end. The trim shows it. The zone line lies much nearer, at x 1304 px, and the game map draws the way only to about x 1350 px. How far to draw it is for you to judge by the style guide's rule for exits.",
+   "applies_to": {
+    "box": [
+     320,
+     262,
+     373,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-lines",
+   "text": "The traced lines of the tunnel have gaps: the sides are missing from about x 1261 to 1331 px and from about 1434 to 1478 px. The walls are there in the data, at y 1050 and 1062 px. The traced line across the east end (x 1491 px) and the one across the gate (x 1256 px, door _3u0) are not walls: both are open.",
+   "applies_to": {
+    "box": [
+     313,
+     262,
+     373,
+     266
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-wall-west",
+   "text": "The game map draws a long outer wall to the west, at about x 710 px. In this zone it belongs to the data of another map, so the pictures here show only its two slanting ends beside the gate. Keep the line the drawing has from the original: with --of zone the wall still stands there (a_16_h, x 707 to 714 px).",
+   "applies_to": {
+    "box": [
+     175,
+     165,
+     184,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-wall-east",
+   "text": "The outer wall to the east is kept in the picture because the game map draws it as a line. The small squares along it are spikes and buttresses, not floor.",
+   "applies_to": {
+    "box": [
+     312,
+     180,
+     321,
+     343
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-things",
+   "text": "Cages, banners, lamps, pillars, crates and jars are new in many places of the table (4 to 17). They are things in the halls and corridors, not walls or floor. The small level 1 and 2 pieces on them (tops of cages, crates and lamps) need no drawing. The gone ground at places 4 and 6 lies at the cages; the corridor floor under them is whole.",
+   "applies_to": {
+    "box": [
+     181,
+     205,
+     322,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes the upper walls, the front of the west gate and the tunnel's ceiling. No floor people reach lies on them. The walls the game map draws there still show as the edges of the floor.",
+   "applies_to": {
+    "box": [
+     181,
+     205,
+     374,
+     290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "caf8363b3f9eed5085ac6f09a31fcaeb7b79150a",
+    "frame.json": "8e754dca4453e7936b1a39bfadd1e2c134520689",
+    "walkable.geojson": "98ca49da4f0792d4f37ed2d0167d45530ae6ab48"
+   },
+   "outputs": {
+    "trim.json": "ecce246f8b36cb1bf6d8d003ab4f543b0fd0eef3"
+   }
+  }
+ ]
+}
