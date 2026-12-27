@@ -205,6 +205,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow of z3h0 now points straight down, as on the game map, and its tip ends just above its own name, Eastern Altepa Desert. The name of z3hk moved left, under its own arrow. The shaft passes about 10 px to the right of that name, as the gap between the cliff and the arrow is no wider.",
+     "changed": [
+      "exit.zone_line:z3h0",
+      "exit.zone_line:z3hk"
+     ]
     }
    ]
   },
@@ -236,6 +247,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Every way now has its own arrow or leader. z3hq has an arrow; the shared name of z3ho moved up between the two ways, and both arrows point at it. z3hs has a leader of its own to the name it shares with z3he. z3hu lies too far off to share, so it has its own name on the paper to the west, with a leader. A label can hold only one arrow or leader, so the second one of a shared name is a label with an empty text.",
+     "changed": [
+      "exit.zone_line:z3ho",
+      "exit.zone_line:z3hq",
+      "exit.zone_line:z3hs",
+      "exit.zone_line:z3hu"
+     ]
     }
    ]
   },

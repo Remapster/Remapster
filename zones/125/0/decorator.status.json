@@ -20,63 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a9baea913581adbad068f4c0426d8682bbc424f0",
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "ponds-need-holes",
-   "text": "Both ponds are drawn in decor.svg but do not show on the map: floor-1 (floor-L0, desert) lies over them, and compose puts water under the floor. Please cut a hole in floor-1 along the outline of the pond (its edge line is mine). Oasis of Hubol, water.oasis: M584 1172 Q585 1165 592 1163 Q600 1159 606 1164 Q608 1170 612 1171 Q616 1166 625 1166 Q634 1167 635 1175 Q635 1181 629 1181 Q621 1180 616 1177 Q612 1183 610 1192 Q607 1198 600 1198 Q594 1193 590 1188 Q583 1182 584 1172 Z",
-   "applies_to": {
-    "box": [
-     583,
-     1160,
-     636,
-     1199
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "rock-pond-needs-hole",
-   "text": "The same for the pond on Revelation Rock, water.rock-pond: cut floor-1 along M900 853 Q907 854 914 855 L926 853 L936 850 L942 854 L940 859 L941 866 L934 866 L931 876 L925 876 L923 869 L917 868 L917 877 L907 873 L909 883 L902 889 Q895 891 891 886 L888 879 L892 874 L903 869 L905 863 Z . It touches the line of the sheer top (wall-143) near (941, 858) and (918, 877); there the water should end at that line.",
-   "applies_to": {
-    "box": [
-     887,
-     849,
-     944,
-     891
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "quicksand-names-far",
-   "text": "The names of exits z3hm and z3he (with z3hs and z3hu) stand on the paper north of the cliffs with a leader and no arrow: a name 300 px wide has no clear room on the sand between the ruins, the rock and the cliffs.",
-   "applies_to": {
-    "box": [
-     600,
-     470,
-     1080,
-     740
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "id": "oasis-leader",
    "text": "The Oasis of Hubol has a leader although pond names usually have none (N-08): its given position lies 270 px from the pond, and the game map draws a leader too.",
@@ -130,6 +94,60 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "quicksand-names-far",
+   "text": "The names of exits z3hm, z3he with z3hs, and z3hu stand on the paper outside the cliffs with leaders and no arrows: a name 300 px wide has no clear room on the sand between the ruins, the rock and the cliffs.",
+   "applies_to": {
+    "box": [
+     325,
+     470,
+     1080,
+     945
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shared-name-blank-labels",
+   "text": "A label holds one arrow or leader. The second one of a shared name is therefore a label with an empty text: exit.zone_line:z3hq (arrow, name of z3ho) and exit.zone_line:z3hs (leader, name of z3he). The label checks list the empty boxes as crossing lines or names; nothing is printed there.",
+   "applies_to": {
+    "box": [
+     350,
+     528,
+     905,
+     1370
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "z3hk-name-box",
+   "text": "The check says the name at z3hk crosses wall-136. Only the empty corner of its box does; the letters stand clear of the cliff. It cannot go farther right without touching the arrow of z3h0.",
+   "applies_to": {
+    "box": [
+     1240,
+     998,
+     1436,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -148,6 +166,23 @@
    "outputs": {
     "decor.svg": "e50b9e25e15df3a6d7f2160263d32ba710797fc9",
     "labels.json": "598151230490c0966c273e9d7d23799f84b1d30b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a9baea913581adbad068f4c0426d8682bbc424f0",
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   },
+   "outputs": {
+    "decor.svg": "2d20295a8ae9899ee4edd1302d9cacae46a24b7e",
+    "labels.json": "ade7c4fd26429a5298eab1e56c3dee9057d58d6d"
    }
   }
  ]

@@ -1,22 +1,19 @@
-# Western Altepa Desert, 125/0, decorator, round r0
+# Western Altepa Desert, 125/0, decorator, round r1
 
-No remarks and no findings came with this round.
+## Findings
+- F003, fixed: the arrow to Eastern Altepa Desert points straight down at its own name; the name Quicksand Caves beside it stands under its own arrow.
+- F004, fixed: the ways of z3hq, z3hs and z3hu have an arrow, a leader, and a name with a leader. The second arrow or leader of a shared name is a label with an empty text, as a label holds only one.
 
-## Drawn
-- Water: the Oasis of Hubol and the pond on Revelation Rock, both in the pond colour with a thin edge. **They do not show yet**: the floor of the desert lies over them. The outlines to cut are in `handoff.json` (ponds-need-holes, rock-pond-needs-hole).
-- Stairs: the low flights in the ruin trenches, two lines each, and the steps round the central court. The rubble ramps stay plain, and the stairs under the sand are left out.
-- Two palms at the oasis, and one red arrow for the drop from the high plateau to Scorchvale.
-- No other trees or tufts: the game map draws none.
+## Also changed
+- Both ponds follow the holes the cartographer cut, and now show. The rock's pond ends at the line of the sheer top.
 
-## Names
-- From the game map: Revelation Rock, Scorchvale, The Oasis of Hubol (with its leader), and the exits Rabao and Eastern Altepa Desert.
-- The other exits, Quicksand Caves, Kuftal Tunnel and Korroloka Tunnel, are not on the game map; their names come from `exits.json`.
-- The game map has one name for the two exits to Eastern Altepa Desert. They lie far apart, so each has its own here.
-- Scorchvale is smaller than usual for a region, to fit between the cliffs.
+## As before
+- Stairs in the ruin trenches and round the central court, two palms at the oasis, one red arrow from the high plateau. No other trees: the game map draws none.
+- Names from the game map: Revelation Rock, Scorchvale, The Oasis of Hubol, Rabao, Eastern Altepa Desert. The other exits have their names from `exits.json`.
 
 ## Unsure
-- Two Quicksand Caves names (exits z3hm, and z3he with z3hs and z3hu) stand north of the cliffs with a leader, as there is no clear room beside their roads. The leader of z3he crosses two lines, the cliff and the side of its own covered way.
-- The red arrow rests on the heights and the cartographer's note; the game map does not show the plateau at all.
-- The palms come from the texture, not from the game map.
+- The gap for the name at z3hk is tight: the cliff is on its left and the arrow of z3h0 on its right, about 10 px away.
+- The labels with an empty text show rightly in the preview; whether they do any harm on the finished map, where exits are links, is not tried.
+- The leader of z3he crosses two lines, the cliff and the side of its own covered way.
+- The red arrow rests on the heights and the cartographer's note, and the palms on the texture; the game map shows neither.
 - The game map hints at the land of Rabao in very pale lines round (1420, 500). It is left out.
-- The name at exit z3hk is wrapped into the gap beside the cliff. The label check reports that the corner of its box touches the cliff line; the letters stand clear of it.

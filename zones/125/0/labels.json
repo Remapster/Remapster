@@ -3,21 +3,21 @@
   {
    "anchor": {
     "map": [
-     1440,
-     982
+     1441,
+     984
     ]
    },
    "arrow": {
-    "angle": 50,
+    "angle": 90,
     "gap": 0,
-    "length": 55
+    "length": 84
    },
    "id": "exit.zone_line:z3h0",
    "label": {
     "align": "center",
     "offset": [
-     62,
-     132
+     56,
+     130
     ],
     "text": "Eastern Altepa Desert",
     "valign": "middle",
@@ -256,8 +256,8 @@
    "label": {
     "align": "center",
     "offset": [
-     29,
-     97
+     7,
+     101.5
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
@@ -310,20 +310,20 @@
    "anchor": {
     "map": [
      424,
-     1352
+     1350
     ]
    },
    "arrow": {
-    "angle": 160,
+    "angle": 212,
     "gap": 0,
-    "length": 46
+    "length": 52
    },
    "id": "exit.zone_line:z3ho",
    "label": {
     "align": "right",
     "offset": [
-     -72,
-     44
+     -74,
+     -70
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
@@ -401,6 +401,105 @@
    "note": "exits.json: the exit label compose generates (rid:z3h4>z6v1)",
    "style": "label.exit",
    "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     395,
+     1212
+    ]
+   },
+   "id": "exit.zone_line:z3hq",
+   "label": {
+    "text": "",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "link": {
+    "zone": 208
+   },
+   "note": "exits.json: the name is that of z3ho, which compose lets several exits share | ",
+   "style": "label.exit",
+   "type": "exit",
+   "arrow": {
+    "angle": 140,
+    "gap": 0,
+    "length": 30
+   }
+  },
+  {
+   "anchor": {
+    "map": [
+     849,
+     762
+    ]
+   },
+   "id": "exit.zone_line:z3hs",
+   "label": {
+    "text": "",
+    "offset": [
+     -39,
+     -211
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "link": {
+    "zone": 208
+   },
+   "note": "exits.json: the name is that of z3he, which compose lets several exits share | ",
+   "style": "label.exit",
+   "type": "exit",
+   "leader": {
+    "points": [
+     [
+      -39,
+      -34
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "bottom"
+   }
+  },
+  {
+   "anchor": {
+    "map": [
+     744,
+     881
+    ]
+   },
+   "id": "exit.zone_line:z3hu",
+   "label": {
+    "text": "Quicksand Caves",
+    "offset": [
+     -179,
+     34
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "link": {
+    "zone": 208
+   },
+   "note": "exits.json: the name is that of z3he, which compose lets several exits share | ",
+   "style": "label.exit",
+   "type": "exit",
+   "leader": {
+    "points": [
+     [
+      -14,
+      24
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   }
   },
   {
    "id": "relief.revelation-rock",
