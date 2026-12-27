@@ -40,6 +40,27 @@
     "D-12": "round chamber and its corridor match the data, door _5c6 is open, the dome reads as a solid landmark; the listed drops there are the dome and low steps; clean"
    },
    "summary": "The map follows the data and the game map closely: every way is open, the three passages run on, and the parts the game map leaves out fit in well. One fault needs work: the dwelling in G-8 has a gallery about 4 yalms over its floor, and its edge has no line. The subtitle is a question for the editors."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:13Z",
+   "reviewed": {
+    "decor.svg": "88ade04b4e5bde1dc47fd956ecc9844a77edd178",
+    "drawing.svg": "2b1df5167ccf9826245c3287485d6c16ca04d9cc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a59c1eae2e2d579d7958ae8836ba3e653c3f724f"
+   },
+   "coverage": {
+    "G-7": "round cave unchanged and closed; clean",
+    "H-7": "round cave edge unchanged; clean",
+    "G-8": "the gallery's ledge follows its edge, joins the rock wall on both sides of the way in and is open at the steps; door _5ca is open; clean",
+    "H-8": "rock block, paving and ways unchanged; clean",
+    "F-9": "dead-end cave unchanged; clean",
+    "H-9": "both corridors unchanged and open; clean",
+    "H-2": "the subtitle still says Map #2, F002 stays open for the editors"
+   },
+   "summary": "The dwelling's gallery now has its ledge, open at the steps and at the way in, and nothing else changed. The ways are open and the map follows the data and the game map. Only the subtitle is left, a question for the editors."
   }
  ],
  "findings": [
@@ -58,7 +79,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gallery in the dwelling has no ledge",
@@ -81,6 +102,13 @@
       "ledge-t9f112",
       "ledge-t5b761"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t9f112 and ledge-t5b761 follow the edge of the gallery in the height map, meet the outer rock wall on both sides of the way in, and leave the steps and the way in open. Leaving out the narrow arch over the way in is right."
     }
    ]
   },
@@ -108,6 +136,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The subtitle still says Map #2 and Beetle's Burrow is nowhere on the map. It waits for the editors."
     }
    ]
   }

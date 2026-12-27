@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "88ade04b4e5bde1dc47fd956ecc9844a77edd178",
+      "drawing.svg": "2b1df5167ccf9826245c3287485d6c16ca04d9cc",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a59c1eae2e2d579d7958ae8836ba3e653c3f724f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-2/c1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The game map's subtitle Beetle's Burrow is not on the map"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+      "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+      "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+     },
+     "cartographer": {
+      "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+      "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+      "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+      "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+      "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+     },
+     "decorator": {
+      "drawing.svg": "2b1df5167ccf9826245c3287485d6c16ca04d9cc",
+      "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+      "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+      "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+      "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+      "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +113,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
