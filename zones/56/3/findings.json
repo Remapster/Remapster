@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/3",
- "next_id": 4,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -133,6 +133,157 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    806,
+    935,
+    1240,
+    1050
+   ],
+   "ids": [
+    "wall-tb2c06",
+    "wall-te8fec",
+    "wall-te6e8e",
+    "wall-t0cd82",
+    "wall-tf5b8f",
+    "wall-tbf768",
+    "wall-t204a0",
+    "wall-t38937"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The basins of both halls are marked as pits, but hold water",
+   "text": "These eight outlines have data-pit, so compose fills them brown as dry pits (W-12). In 3D the basin at 825,1024 has a water surface at its bottom, like the basins of 56/9, and 56/4 to 56/10 draw the same basins under the same rope bridges as water. W-11: with water in it, it is water. Take data-pit off these eight and keep their lines; the decorator adds the water.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/b2",
+   "box": [
+    806,
+    935,
+    1240,
+    1050
+   ],
+   "ids": [
+    "wall-tb2c06",
+    "wall-te8fec",
+    "wall-te6e8e",
+    "wall-t0cd82",
+    "wall-tf5b8f",
+    "wall-tbf768",
+    "wall-t204a0",
+    "wall-t38937"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "Water is missing in the basins of both halls",
+   "text": "Goes with the finding for the cartographer on the same eight outlines. The four large basins and the four small pools beside the two rope bridges hold water. Draw it as rm-f-pond inside the outlines, as 56/4, 56/5 and 56/9 do (S-03).",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7/c4",
+   "box": [
+    1105,
+    915,
+    1205,
+    950
+   ],
+   "ids": [
+    "drop-east-south"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The north bank of the east hall has no arrow",
+   "text": "The other three banks at this map's bridges have a red arrow. The bank at 1188,932 is the same: floor at about 15 yalms, the hall's floor west of it at about 5. Add one rm-one-way across its ledge (E-09), clear of the bridge and the rock at 1150,935.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8/d2",
+   "box": [
+    916,
+    878,
+    1196,
+    1106
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _1ky at 1184,890, _jk0 at 928,1094.",
+   "status": "open"
   }
  ]
 }
