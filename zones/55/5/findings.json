@@ -34,6 +34,38 @@
     "I-10": "east side of the south stack, larger than on the game map but as in the data; the rest is sea"
    },
    "summary": "The map is close to the game map and reads well: coast, islets, bridges, tunnels, upper cave and ship are in place and every part can be reached. Two boulders at the foot of the rock walls, beside the plank heaps _jj1 and _jj2, were cut away in the pictures and are drawn as open floor. One small gap in the ledge on the ship remains."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:52Z",
+   "reviewed": {
+    "decor.svg": "7324c6ad7f72daee97c927cf17218ccdd9e8d74b",
+    "drawing.svg": "70a9c0d1cce2cfd0f5da0204ca078e19a330dcbb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c6ac7bb595d397fea9fb6bc4a0cc68f72e85c60c"
+   },
+   "coverage": {
+    "G-6": "unchanged: faded end of the bridge to 55/6 and sea, clean",
+    "H-6": "unchanged: islet, its pointed rock and both bridges right",
+    "I-6": "unchanged: boulder and the bridge to 55/7, open and fading out",
+    "J-6": "unchanged: faded end of the bridge to 55/8, clean",
+    "H-7": "wall-29 now goes round the boulder, the way to the stack stays open; tunnel and coast unchanged and right",
+    "G-8": "unchanged: coast, tunnel mouths and arrow head right",
+    "H-8": "unchanged: middle islet and both its bridges right",
+    "I-7": "east side of the boulder at wall-29 now follows the rock and joins the wall; the rest unchanged and right",
+    "J-7": "unchanged: north-east islet and both its bridges right",
+    "I-8": "unchanged: south coast, plank and the two west flights right; ledge-101 starts at the ship side",
+    "J-8": "ledge-101 and the new ledge-102 stand on both sides of the east flight, which stays open",
+    "F-9": "unchanged: faded end of the bridge to 55/2, clean",
+    "G-9": "unchanged: upper cave, its ledge and arrow, coast and both bridges right",
+    "G-10": "unchanged: south-west islet and its bridge right",
+    "H-9": "wall-13 goes round the boulder as in the height map, the way past _jj1 to the stack is open; the rest unchanged and right",
+    "I-9": "unchanged: rock, pillars, inlet and east shore right",
+    "H-10": "unchanged: south side of the two stacks, clean",
+    "I-10": "unchanged: east side of the south stack, clean"
+   },
+   "summary": "The map is right and reads well. Both boulders are rock again in the pictures and in the drawing, the ways past them are open, and the ledges on the ship meet the flight. No open finding is left."
   }
  ],
  "findings": [
@@ -53,7 +85,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two solid boulders are cut away and show as floor",
@@ -84,6 +116,13 @@
       "shore.ops[24]",
       "shore.ops[25]"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both boulders are back in the height and texture maps, and the walkable floor stops at their foot; the ways to the stacks are still floor."
     }
    ]
   },
@@ -103,7 +142,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-13 and wall-29 leave out a boulder each, floor is drawn in its place",
@@ -128,6 +167,13 @@
       "floor-1",
       "floor-21"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-13 and wall-29 follow the foot of the boulders in the new height map and agree with the bulges on the game map; both ways to the stacks are open."
     }
    ]
   },
@@ -146,7 +192,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-101 stops short of the flight to the east deck",
@@ -169,6 +215,13 @@
       "ledge-101",
       "ledge-102"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-101 reaches the north side of the flight, ledge-102 closes the south side up to wall-55, and the flight is open between them. Leaving out the narrow strip outside the rails is fine at this scale."
     }
    ]
   }
