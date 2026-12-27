@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3f1442aab164b1693ecdc67a88286d5e1e58becb",
+    "edges.geojson": "567b302e4fc687740ae2db22abdabacc0ec0c4db",
+    "features.geojson": "f22cd75385ed8fb16226dd0a53f25ab2ee77778b",
+    "frame.json": "89332fd5ab37ba20e5b26af318b2fbe4d87cecca",
+    "trim.json": "f7cdd519fa80dbf7765b349b3d8bc130e50cf939",
+    "walkable.geojson": "e3b2ee191097d9e870a56ab771024f36b50e6b69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "covered-ways-are-ramps",
+   "text": "The four covered ways to map 92/15 are called stairways in the brief, but the texture and the height map show a smooth earth slope from about -2 to -14 yalm, with no steps. By F-08 they are ramps, so no stair lines are drawn.",
+   "applies_to": {
+    "box": [
+     720,
+     752,
+     1488,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "green-ways-no-water",
+   "text": "The game map tints the sunken ways and the basin green. The data has no water there (no water picture, none in the brief): it is walkable dark mud and earth. So no water or pond is drawn, and the ways differ from the high ground only by compose's darker ground. If the editors want the green, that is a decision about the style.",
+   "applies_to": {
+    "box": [
+     576,
+     720,
+     1480,
+     1390
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-in-basins",
+   "text": "Four rock stencils stand on rock pillars that people cannot walk through; the game map has none of them. The stencil is larger than the pillars (about 6 to 10 px), so those in the narrow ways, at (1447, 867), (1187, 1020) and (1240, 913), are left out: a stencil there would seem to block the way.",
+   "applies_to": {
+    "box": [
+     680,
+     740,
+     1310,
+     1380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-ne-touches-way",
+   "text": "Small: the faded end of the north-east covered way (x 1327, y 783 to 815) runs into the wall of the sunken way beside it.",
+   "applies_to": {
+    "box": [
+     1318,
+     780,
+     1342,
+     818
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3f1442aab164b1693ecdc67a88286d5e1e58becb",
+    "edges.geojson": "567b302e4fc687740ae2db22abdabacc0ec0c4db",
+    "features.geojson": "f22cd75385ed8fb16226dd0a53f25ab2ee77778b",
+    "frame.json": "89332fd5ab37ba20e5b26af318b2fbe4d87cecca",
+    "trim.json": "f7cdd519fa80dbf7765b349b3d8bc130e50cf939",
+    "walkable.geojson": "e3b2ee191097d9e870a56ab771024f36b50e6b69"
+   },
+   "outputs": {
+    "decor.svg": "b6127fee4ee6bf3a2d3860d01e5f3b657a1de6c5",
+    "labels.json": "ae3e85f258821e1fa1d2a3361102c10f7d2e589e"
+   }
+  }
+ ]
+}
