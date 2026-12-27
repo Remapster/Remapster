@@ -17,6 +17,21 @@
     "H-8": "ring closed and clean, shaft rightly a pit, no line at the seam is right; the steps of the spiral stairs are missing"
    },
    "summary": "The ring, its shaft and the faint outline of the tower are all there, at the right place and as the game map has them. One thing is missing: the way round the shaft is a spiral staircase with real steps, and the map shows it as plain floor."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:53Z",
+   "reviewed": {
+    "decor.svg": "81af5472781ba2dd8ca25f1318fab8afc948af79",
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0f7d86c494efa0c0270b3239a06c667ea76fe4e2"
+   },
+   "coverage": {
+    "H-8": "36 stair lines fan evenly round the ring, meet both walls and stay clear of each other at the shaft; no line stands out at the seam; walls and shaft clean"
+   },
+   "summary": "The spiral now reads as a staircase round an open shaft, with thin, even lines from the shaft to the outer wall. The ring, the shaft and the faint outline of the tower are unchanged and right. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -35,7 +50,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The spiral is a staircase, but no stairs are drawn",
@@ -92,6 +107,13 @@
       "stair-35",
       "stair-36"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "36 thin stair lines run round the whole ring, each towards the centre and from wall-1 to wall-t282ce, evenly across the seam too. They are fewer than the 64 steps, as asked, and read as stairs, not as walls."
     }
    ]
   }
