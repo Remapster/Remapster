@@ -1,15 +1,15 @@
-# Windurst Waters [S], map 94/1: the cartographer, r1
+# Windurst Waters [S], map 94/1: the cartographer, r2
 
 ## This round
 
-- F004, fixed: the front terrace before the Residential Area has its two bays again (ledge-102, ledge-103). Nothing else in the drawing changed.
-- The brief changed only by taking up the handoff of r0; it asked for nothing new.
+- F005, fixed: the roads of earth and grass are natural ground, as on 94/2: the road from Odin's Gate, the road south, the path between the lakes, the crossroads, the road east and the glade before the Residential Area. The hall of the gate and the front terrace are split off and stay laid, as do the town, the decks and the plank bridges.
+- The brief changed only by taking up the last handoff and the settled findings.
 
 ## What is drawn
 
 - The town on the west lake, its decks and jetties, the paths between the lakes, the crossroads, the Aurastery with its narrow walk round the moat, the Acolyte Hostel, the glade before the Residential Area, and the shores of both lakes and the Blacktea River.
 - What the game map stresses is kept; shapes and places are those of the data. The two differ in places: the court, the plaza and the river's southern run.
-- Floor is the laid class everywhere, as cobbles or planks cover the ways. Walls beside rock and grass are natural, the others built.
+- Floor is laid in the town, on decks and bridges and in the Aurastery and the hostel; the roads between the hills are natural ground. Walls beside rock and grass are natural, the others built.
 
 ## Moved or left out on purpose
 
@@ -21,7 +21,6 @@
 ## Unsure
 
 - Whether the land behind the shores should stay out. The data calls it reached; I did not find where people would get up there.
-- Floor class of the roads between the hills: cobbles in the middle, grass along the sides. I took laid floor.
 - The Blacktea River south of y 1387: the banks follow the data, not the game map, and stop at y 1568.
 - The road east: the brief names no exit or passage at its end.
 - The low fences left out in the glade close off its two side parts; a reviewer may want them drawn.
