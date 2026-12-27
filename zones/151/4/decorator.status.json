@@ -69,6 +69,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1ca7c637465e5c1be5eeb1faf3df27f4db99aadc",
+    "edges.geojson": "9f86db9a46b7ea5bf000b2e7da05234440a315d4",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "trim.json": "3487efe4f17fb5cda3bff952be793016ef3539c1",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -82,7 +100,7 @@
      1050
     ]
    },
-   "text": "The game map stops at about y 904 and shows no landmarks, water or names, only its title. The channels, fire bowls and statue come from the pictures and the 3D view. The map has no labels: the game map prints none, the brief lists no exits, and passages get none (E-04).",
+   "text": "The game map stops at about y 904 and shows no landmarks, water or names, only its title. The fire bowls and the statue come from the pictures and the 3D view. The map has no labels: the game map prints none, the brief lists no exits, and passages get none (E-04).",
    "for": [
     "reviewer"
    ],
@@ -109,7 +127,7 @@
    "at": "2026-12-27"
   },
   {
-   "id": "channel-water-unsure",
+   "id": "channels-dry",
    "applies_to": {
     "box": [
      974,
@@ -118,10 +136,9 @@
      816
     ]
    },
-   "text": "The two channels are filled as water because the data flags it at 55.3 to 55.6 yalm and the cartographer cut them out as water. In the 3D view they look like dark, dry trenches with no water surface, so the water is unsure. If the reviewer judges them pits, the water shapes go and the cartographer marks them as pits. The two small water boxes at y 774 to 778 lie under the block north of the channels and are not drawn.",
+   "text": "The two channels have no water, though the brief's water table lists them: they are dry, with a bare earth bottom at the height of the data's water (F006). The floor runs on through them, and the six fire bowls stand in them.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -233,6 +250,23 @@
    },
    "outputs": {
     "decor.svg": "5b0d8f2f3e269ca73fe683eee2af923a2db0c979",
+    "labels.json": "3be6c05cee00cb94c2db58e2e31eb581683dad11"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1ca7c637465e5c1be5eeb1faf3df27f4db99aadc",
+    "edges.geojson": "9f86db9a46b7ea5bf000b2e7da05234440a315d4",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "trim.json": "3487efe4f17fb5cda3bff952be793016ef3539c1",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   },
+   "outputs": {
+    "decor.svg": "17fdf0ad6c77e69bfc8739dd1bf3db8373b25000",
     "labels.json": "3be6c05cee00cb94c2db58e2e31eb581683dad11"
    }
   }
