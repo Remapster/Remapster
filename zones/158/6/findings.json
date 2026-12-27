@@ -1,0 +1,69 @@
+{
+ "format": "remapster-findings/2",
+ "map": "158/6",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:57Z",
+   "reviewed": {
+    "decor.svg": "894e33cb2f8fb1d367995afa9b3be92f9e28196c",
+    "drawing.svg": "ce12ec6cd944e7b4e2d79007b97e821439bf3834",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a6bf2f03601d0b8d3db8a8737066568ebd63336f"
+   },
+   "coverage": {
+    "H-8": "one ring as on the game map; its line stands at the foot of the rock on turn2 and turn5, the shaft is filled up to its line, the way to the corridor is open; no line at the seam in the north is right",
+    "I-8": "corridor and faint stair lines are right, the low rock beside the steps is rightly outside the walls; the doorway of _4e1 at the east edge is missing, see the finding in J-8",
+    "J-8": "the doorway of _4e1 at a3 is not drawn; the hall's west wall is clean",
+    "K-6": "the tower outline follows the game map; paper only, nothing missing",
+    "J-7": "the hall's north-west wall follows the data without the small pillars, clean",
+    "K-7": "the north corridor is open where the data ends, walls join the hall cleanly",
+    "L-7": "the north-east corridor is open at its end; the tower outline stops at its walls and leaves the way free",
+    "M-7": "paper only; the corridor ends with the data at the west edge, rightly nothing beyond",
+    "K-8": "the hall's floor has one even tone, the south-east wall follows the rock; clean",
+    "L-8": "the east corridor is open at its end, the tower outline stops at its walls; clean",
+    "M-8": "paper only; the corridor ends with the data at the west edge, rightly nothing beyond",
+    "I-9": "paper only; the south-west corridor ends with the data at the east edge",
+    "J-9": "the south-west corridor is open at its end; the scallops of the south wall are small nooks and rightly left out",
+    "K-9": "the south-east corridor is open towards L-9, the walls are clean",
+    "L-9": "the south-east corridor's open end at the west edge and the tower outline, both clean"
+   },
+   "summary": "A calm, readable map: the tower's ring round its shaft, the corridor with its stairs and the whole hall with five corridors, inside the tower's faint outline from the game map. Every spot can be reached, walls join and the walls stand at the foot of the rock. One fault: the doorway of _4e1 is not drawn, the corridor runs through it at full width."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-8/a3",
+   "box": [
+    1206,
+    1004,
+    1226,
+    1044
+   ],
+   "ids": [
+    "wall-1",
+    "wall-6"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The doorway of _4e1 is not drawn",
+   "text": "wall-1 and wall-6 run straight past the door _4e1 at x 1216, so the corridor is open there at its full 28 px and nothing shows the only door of the map. The game map marks the spot with a line across the corridor. The handoff door-4e1 says that the height map shows no narrower frame, but there is one: in base, pieces 0.7 yalm and more over the floor stand at x 1214 to 1217 on both sides, about y 1011 to 1017 and 1031 to 1036 (the trim cuts them off low), and the 3D view from (1200, 1024) at yaw 90 shows a rock frame on both sides of a narrower door. The brief gives the door as 5.8 yalm, about 19 px. R-06 asks for a doorway's true width, also where the game map draws it as wide as the corridor. Right would be: a short jamb from wall-1 down to about y 1015 and one from wall-6 up to about y 1033, both at x 1216, with the 19 px between them open and no door symbol. Also in: I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
