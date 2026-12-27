@@ -1,0 +1,256 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-halves",
+   "text": "The north and south halves do not join on this map; the game map shows them apart too. This is the south half.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     680,
+     1070,
+     1366,
+     1470
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-halves-north",
+   "text": "The north half, apart from the south half on purpose. People walk through its gates, so it is street and no room, though the brief lists it as floor behind a door.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     680,
+     578,
+     1366,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-nw",
+   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too.",
+   "applies_to": {
+    "box": [
+     790,
+     916,
+     857,
+     985
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-ne",
+   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too.",
+   "applies_to": {
+    "box": [
+     1191,
+     807,
+     1258,
+     876
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-sw",
+   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too.",
+   "applies_to": {
+    "box": [
+     790,
+     1063,
+     857,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-se",
+   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too.",
+   "applies_to": {
+    "box": [
+     1191,
+     1172,
+     1258,
+     1241
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-nw",
+   "text": "Round warp platform, 2.5 yalms over the hall, with a ledge round it. The two short lines are the side walls of its stair, open at the foot on purpose. Decorator: the stair goes between them, across the climb towards the platform.",
+   "applies_to": {
+    "box": [
+     758,
+     598,
+     810,
+     650
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-ne",
+   "text": "Round warp platform, 2.5 yalms over the hall, with a ledge round it. The two short lines are the side walls of its stair, open at the foot on purpose. Decorator: the stair goes between them, across the climb towards the platform.",
+   "applies_to": {
+    "box": [
+     1238,
+     598,
+     1290,
+     650
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-sw",
+   "text": "Round warp platform, 2.5 yalms over the hall, with a ledge round it. The two short lines are the side walls of its stair, open at the foot on purpose. Decorator: the stair goes between them, across the climb towards the platform.",
+   "applies_to": {
+    "box": [
+     758,
+     1398,
+     810,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-se",
+   "text": "Round warp platform, 2.5 yalms over the hall, with a ledge round it. The two short lines are the side walls of its stair, open at the foot on purpose. Decorator: the stair goes between them, across the climb towards the platform.",
+   "applies_to": {
+    "box": [
+     1238,
+     1398,
+     1290,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "smooth-walls",
+   "text": "The wall pillars (about 2 to 2.5 yalms deep and 3 wide, so over the limit of W-07) and the zigzag of the corridor walls are left out on purpose: the game map draws plain circles and straight corridors. Corridors are drawn 9.4 yalms wide, the middle of the zigzag. The eight gates are 7 yalms wide in frames about 8 yalms wide; the difference is too small to draw, so no line narrows the corridor there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lock-shrines",
+   "text": "The eight 1 x 1 yalm doors of the brief are standing stones in the halls, no openings. Nothing is drawn for them, as on the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   },
+   "outputs": {
+    "drawing.svg": "9db897d112bf393068f3f621aec0be431026808f"
+   }
+  }
+ ]
+}
