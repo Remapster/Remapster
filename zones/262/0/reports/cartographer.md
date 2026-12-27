@@ -1,6 +1,9 @@
-# Foret de Hennetiel, 262/0, round r0
+# Foret de Hennetiel, 262/0, round r1
 
-First round: no remarks and no findings to answer.
+## Changed in r1
+- F001: wall-91 ends at the coast corner (1352,1425); the piece that ran north into the land is gone.
+- F002: the shaft at the south end of the sand clearing is a pit (wall-101), cut out of floor-2.
+- F003: the free coast wall-26 has an inlet at about (703,1450), so the two tips of the game map show.
 
 ## What I drew
 - Floor: the sunken reddish paths, clearings, landings and beaches, taken from the texture and the heights, then simplified. Walls run along the foot of the bank. The land between stays paper, as the surveyor advised and as on the game map.
@@ -18,5 +21,5 @@ First round: no remarks and no findings to answer.
 
 ## Unsure
 - Whether people can climb the banks onto the green land. The data says yes, the pictures say no.
-- The funnel at the south end of the sand clearing (828,1486): no floor is known below, and it has no mark.
+- The free coast in the south-west: the inlet follows the game map, but the data has nothing there to check it against.
 - Whether the lighter shore line is right at the five river crossings, or whether they should be open.

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -202,7 +219,7 @@
   },
   {
    "id": "coast-south-west",
-   "text": "The data ends straight here. The coast from (524,1440) to (860,1500) is drawn freely, to close the land as the game map does. The game map lets a channel run to the sea between (690,1430) and (720,1500); in the data the river ends at a bank at y 1430, so it is closed here.",
+   "text": "The data ends straight here. The coast from (524,1440) to (860,1500) is drawn freely, after the game map, with an inlet between the two tips at about (703,1450). On the game map a channel runs through there to the river; in the data the river ends at a bank at y 1430, so a narrow land bridge stays between the river and the inlet. The inlet is sea.",
    "applies_to": {
     "box": [
      520,
@@ -221,7 +238,7 @@
   },
   {
    "id": "open-coasts",
-   "text": "The banks end open where the data ends: rivers in the north, west and east, the west coast at (523,1286) and the south-east coast at (1354,1354). Let water fade out there, and land run on behind the south-east coast as on the game map.",
+   "text": "The banks end open where the data ends: rivers in the north, west and east, and the west coast at (523,1286). Let water fade out there. In the south-east my coast ends at the corner (1352,1425), where coast.south-east carries it on; the land runs on behind it as on the game map.",
    "applies_to": {
     "box": [
      444,
@@ -240,7 +257,7 @@
   },
   {
    "id": "sand-clearing-added",
-   "text": "The sand clearing and its path are real floor that the game map leaves out (it has trees there). Keep trees off it. The funnel at its south end (828,1486) drops to about -7 yalms and leads to no known floor; it is not marked as a pit.",
+   "text": "The sand clearing and its path are real floor that the game map leaves out (it has trees there). Keep trees off it. The shaft at its south end (828,1486) drops to about -7 yalms and leads to no known floor: it is marked as a pit.",
    "applies_to": {
     "box": [
      752,
@@ -329,6 +346,21 @@
    },
    "outputs": {
     "drawing.svg": "9c8cb0f287fd8f687433697b1cccaa22b5eff670"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   },
+   "outputs": {
+    "drawing.svg": "811ca8fdbde7875c7b6a523696f0e9f0798fc751"
    }
   }
  ]
