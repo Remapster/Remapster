@@ -19,13 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "south-strait",
-   "meant": true,
-   "text": "The southern beach is two pieces of floor with shallow water between them. People wade across, so the strait is water, not floor, and its two shores have the lighter water edge and no wall.",
+   "text": "The southern beach is one floor from north to south. People wade through the shallows in its middle (about y 1337 to 1351, 0.4 yalm deep), so the floor goes on over them and water there lies under it. The shore lines at x 986 and 1094 stand where the deep bays begin.",
    "applies_to": {
     "box": [
      984,
@@ -45,13 +61,13 @@
   {
    "id": "no-exit",
    "meant": true,
-   "text": "The map has no exit, so svgq.py reach counts all of its floor as an island. All clearings and beaches but the far southern piece hang together through the tunnels.",
+   "text": "The map has no exit, so svgq.py reach counts all of its floor as an island. All clearings and beaches hang together through the tunnels.",
    "applies_to": {
     "box": [
      796,
      912,
      1212,
-     1340
+     1400
     ]
    },
    "for": [
@@ -82,7 +98,7 @@
   },
   {
    "id": "coast",
-   "text": "The coast is taken from the outer edge of the rock in the texture. Sea lies between the outer and the inner coast line; nobody walks there. The four beaches have a wall line at the water as the shore; the shallows in front of them are water.",
+   "text": "The coast is taken from the outer edge of the rock in the texture. Sea lies between the outer and the inner coast line; nobody walks there. The four beaches have a wall line at the water as the shore; the shallows in front of the north, east and west beaches are water.",
    "applies_to": {
     "box": [
      640,
@@ -139,7 +155,7 @@
   },
   {
    "id": "isles",
-   "text": "Ten small isles are drawn as closed coast lines; they are land in the sea, not holes. A tiny rock at 904,949 and one at 1062,764 are left out, as the game map does not show them.",
+   "text": "Ten small isles are drawn as closed coast lines; they are land in the sea, not holes. A tiny rock at 904,949 and one at 1062,764 are left out, as the game map does not show them. Nobody reaches them, so their lines are lighter.",
    "applies_to": {
     "box": [
      760,
@@ -208,6 +224,21 @@
    },
    "outputs": {
     "drawing.svg": "3bd3890b5c9378277dee57453ca5ca5d9daa94cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+   },
+   "outputs": {
+    "drawing.svg": "b9aa0d0aeb4753e28690c08c07603bb031e34335"
    }
   }
  ]
