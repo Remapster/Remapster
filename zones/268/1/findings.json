@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "268/1",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -63,6 +63,30 @@
     "K-11": "ground behind the pool nobody reaches, paler lines, reason of isle-south-pool holds"
    },
    "summary": "The caves, their five exits and three pools match the game map and the data; the walls join and every way is open. One fault: the two climbing walls carry a two-headed arrow that is reserved for another zone."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:40Z",
+   "reviewed": {
+    "decor.svg": "dfa1b7e4086ea4b67e208161d143418bc37cfcb1",
+    "drawing.svg": "6538373e05c94c4c10abb62e2fe38442ce3beeeb",
+    "labels.json": "d5864d98ce9c74920287600d331819a813d036e1",
+    "map.svg": "76664ad393a87dffd710dd563c2bd705c6f0816c"
+   },
+   "coverage": {
+    "F-9": "upper western cave unchanged, clean",
+    "G-9": "arrow gone, ledge-tc9130 in full ink from wall to wall",
+    "F-10": "upper cave with its three ways, unchanged, clean",
+    "G-10": "arrow gone, ledge-1 in full ink from wall to wall",
+    "G-8": "tunnel towards the west climb unchanged, clean",
+    "H-8": "middle chamber and tunnel unchanged, clean",
+    "H-9": "crossing unchanged, all four ways open, clean",
+    "F-11": "way to exit z7g6 unchanged, open and fading, clean",
+    "H-10": "bend towards exit z7g4 unchanged, walls whole, clean",
+    "H-11": "way past exit z7g4 unchanged, fades out before its arrow, clean"
+   },
+   "summary": "F001 is fixed: the arrows are gone and both ledges run whole from wall to wall. New, for compose: the two ledges have no shadow on their lower side. Nothing is left for the roles."
   }
  ],
  "findings": [
@@ -82,7 +106,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two-headed red arrows at the two climbing walls",
@@ -105,6 +129,44 @@
       "climb.west",
       "climb.east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "climb.west and climb.east are gone; ledge-tc9130 and ledge-1 are in full ink from wall to wall."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-9/a3",
+   "box": [
+    832,
+    1124,
+    944,
+    1220
+   ],
+   "ids": [
+    "ledge-tc9130",
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "No shadow at the foot of the two climbing walls",
+   "text": "H-06 wants a soft shadow on the lower ground along the foot of every drop. ledge-tc9130 (y 1156) and ledge-1 (y 1219) each stand on a drop of about 10 yalm, the lower floor in the north, but the ground north of them has the plain floor colour, and the group shading.gen.drops in map.svg is empty. Both are plain rm-s-wall lines on the walls layer, as they should be. Without the shadow nothing shows which side is the high one. Right: a shadow north of each line that fades out within about 32 px. It was so in r0 as well and was missed there. Also in: G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

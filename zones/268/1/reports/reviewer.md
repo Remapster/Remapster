@@ -1,10 +1,11 @@
-# Review r0 of 268/1, Sih Gates
+# Review r1 of 268/1, Sih Gates
 
-All 47 cells looked at. The caves, exits, pools and names match the game map and the data. One finding, medium, for the decorator: the two-headed red arrows at the two climbing walls.
+The 10 cells of this round looked at. F001 is fixed. One new finding, medium, for compose, so for the editors: no shadow at the foot of the two climbing walls. It was there in r0 too, and r0 missed it.
 
 Unsure:
 
-- **The arrows.** The style guide's pages do not name the two-way stencil; only the stencil's own title keeps it to the geysers of Dangruf Wadi. Without a sign the two ledges look like plain drops, and the upper caves like a part people reach only from Foret de Hennetiel. If the editors want a sign for climbing walls, they may allow the stencil here. That people can also climb back down is the roles' reading; the brief does not say so.
-- **Height tone.** The floor runs from about -1 to 42 yalm, but the map looks almost even: with the default heights one step of tone is 15 yalm, so the 10 yalm at the climbing walls do not show. The three heights are the cartographer's choice, so this is no finding.
-- **Rock columns.** The small columns in the big chambers are left out, as on the game map. They measure about 10 to 16 square yalms in the brief, a little over the 9 of W-08.
-- **Tools.** `doors` flags _7g0 and _7g2, but the wider doors _7g1 and _7g3 at the same places are open. The drops with no line are 2.1 yalm at most and short: rock columns and uneven ground at the walls, so none is raised.
+- **Why the shadow is missing.** The drop group in `map.svg` is empty and both ledges are drawn as the guide asks. The cause inside compose cannot be seen from here. The south side of both ledges is the upper floor, which the data calls unreached; that may play a part, but it is a guess.
+- **A sign for climbing walls.** Without one, nothing on the drawing says that people can climb here, and the upper caves look closed off from the north. The brief lists a climbing marker beside each wall. The editors may want to allow the two-way stencil here; its title now keeps it to Dangruf Wadi. The brief does not say whether people can climb back down.
+- **Height tone.** One step of tone is 15 yalm with the default heights, so the 10 yalm at these walls do not show in the floor colour either. The heights are the cartographer's choice: no finding.
+- **Rock columns.** Left out, as on the game map, though at 10 to 16 square yalms they are a little over the 9 of W-08.
+- **Tools.** `doors` flags _7g0 and _7g2, but the wider doors _7g1 and _7g3 at the same places are open. The drops with no line are 2.1 yalm at most and short.
