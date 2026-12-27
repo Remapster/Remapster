@@ -1,6 +1,6 @@
 alternate 99/5 of 151/5, layout 1
 drawing.svg   from 12b1982e8589d54c9811fc46d46631d219b117af gives 9d6cea297e7e8e29b11c0b1bef6d3915843451a5
-decor.svg     from f3e3f17ea6870fc58a7b428a0f6be8124071351b gives b567ed2d6c6614942f12c99b2ba4c2f59652b387
+decor.svg     from f3e3f17ea6870fc58a7b428a0f6be8124071351b gives 776a877d5d6ca46158118cc7ec343a92f96e36bf
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 --- 151/5/drawing.svg
 +++ 99/5/drawing.svg
@@ -544,11 +544,10 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
  L1097,1006
  L1101,1013
  L1097,1020
-@@ -144,6 +131,15 @@ <path id="water.pool" data-layer="water" class="rm-f-pond" d="
- L1048,949
+@@ -145,8 +132,17 @@ <path id="water.pool" data-layer="water" class="rm-f-pond" d="
  L1053,940
  L1053,928
-+Z
+ Z
 +M1075,980
 +L1068,973
 +L1044,973
@@ -557,10 +556,26 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 +L1044,1011
 +L1068,1011
 +L1075,1004
- Z
++Z
  "/>
- <path id="pool-edge-north" data-layer="water" class="rm-s-water_edge" d="
-@@ -194,22 +190,32 @@ <path id="pool-edge-south" data-layer="water" class="rm-s-water_edge" d="
+-<path id="pool-edge-north" data-layer="water" class="rm-s-water_edge" d="
++<path id="pool-edge" data-layer="water" class="rm-s-water_edge" d="
+ M1060,928
+ L1060,937
+ L1067,944
+@@ -157,9 +153,8 @@ <path id="pool-edge-north" data-layer="water" class="rm-s-water_edge" d="
+ L1104,971
+ L1104,983
+ L1102,988
+-"/>
+-<path id="pool-edge-south" data-layer="water" class="rm-s-water_edge" d="
+-M1098,996
++L1101,995
++L1098,1000
+ L1097,1006
+ L1101,1013
+ L1097,1020
+@@ -194,22 +189,32 @@ <path id="pool-edge-south" data-layer="water" class="rm-s-water_edge" d="
  L1053,928
  "/>
  <use id="palm-1" data-layer="decorations" height="47.8" href="#rm-palm" width="44.2" x="1055.9" y="1033"/>
