@@ -255,7 +255,7 @@ The same point of your picture stands on the place as of the one before: the foo
 A `theme.toml` can change all markers together. Write `[markers]` on a line of its own, and below it what you want of these:
 
 - `scale = 1.4` makes all of them larger, the ways out too. It goes from 0.5 to 2. With another number than 1 a PNG is no longer drawn pixel for pixel and looks a little softer.
-- `plate = "coin"` puts your picture `coin.svg` from the folder `icons` under each of them, which helps on a dark or a busy map. The plain arrows of the ways out get none.
+- `plate = "coin"` puts your picture `coin.svg` from the folder `icons` under each of them, which helps on a dark or a busy map. The plain arrows of the ways out get none. It is drawn many times, so keep it simple: with more than about 500 points it is left out, and chat says so.
 - `plate-size = 1.3` is how large that is, by the longer side of the marker on it. It goes from 1 to 1.5.
 
 A name or another marker that has no room beside a large one only shows when the player zooms in, so look at a town on the full map before you share it.

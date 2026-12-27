@@ -38,6 +38,8 @@ pub static PLAIN: LazyLock<FontdbResolver> = LazyLock::new(|| compose(Widget::Fu
 const PACK: &str = "paper";
 /// What the pictures of one theme weigh together at most, as `svg::check` counts.
 const WEIGHT: usize = 16 << 20;
+/// The same for the one under the markers, which is drawn again for each of them, up to 90 times: 500 points, or 8 large shapes.
+const PLATE: usize = 256 << 10;
 
 /// The contents of a file. They are in memory once, however many themes have them.
 #[derive(Clone, Debug)]
@@ -218,19 +220,19 @@ pub struct Icons {
 
 impl Icons {
     pub fn get(&self, name: &str) -> Result<&[u8], String> {
-        self.found(name, self.svg.get(&name.to_ascii_lowercase()))
+        self.found(name, self.svg.get(&name.to_lowercase()))
     }
 
     /// The picture of a marker. Of two in one folder the SVG counts.
     pub fn marker(&self, name: &str) -> Result<&[u8], String> {
-        let key = name.to_ascii_lowercase();
+        let key = name.to_lowercase();
         let both = [self.svg.get(&key), self.png.get(&key)];
         self.found(name, both.into_iter().flatten().min_by_key(|(far, _)| *far))
     }
 
     /// The mistake is empty when somebody heard of the file's own one.
     fn found<'a>(&self, name: &str, found: Option<&'a (usize, Bytes)>) -> Result<&'a [u8], String> {
-        let known = || if self.wrong.contains(&name.to_ascii_lowercase()) { String::new() } else { "missing".into() };
+        let known = || if self.wrong.contains(&name.to_lowercase()) { String::new() } else { "missing".into() };
         found.map(|(_, bytes)| bytes.as_ref()).ok_or_else(known)
     }
 }
@@ -493,6 +495,9 @@ pub fn compose(widget: Widget, of: Option<Of>) -> Composed {
             if weight > WEIGHT {
                 let says = "The pictures of this theme have too many shapes together. This one is left out.".into();
                 (mistake, bytes) = (Some(Mistake { line: 0, says }), None);
+            } else if content.weight > PLATE && theme.markers.plate.to_lowercase() == name {
+                let says = "This picture lies under every marker and has too many shapes for that. Draw a simpler one.";
+                (mistake, bytes) = (Some(Mistake { line: 1, says: says.into() }), None);
             }
             // The dots, which nobody may hide: the ring around a watched name belongs to a dot that shows.
             if name.starts_with("dot-")

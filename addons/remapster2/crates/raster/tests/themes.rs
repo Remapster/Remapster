@@ -1345,3 +1345,47 @@ fn zips_of_other_programs() {
     here.write("b.zip", file("password"));
     here.start().says(&["themes/a.zip: The map cannot use this zip: ", "themes/b.zip: The map cannot use this zip: "]);
 }
+
+/// It is drawn for each marker, so what is fine for one picture is too much there.
+#[test]
+fn a_heavy_plate_is_left_out() {
+    let here = Here::new("heavy-plate");
+    let heavy = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='#f00' d='M0 0{}z'/></svg>",
+        "L8 1 0 7 8 8".repeat(300)
+    );
+    let files = [("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", "")];
+    here.package("a", &files);
+    here.write("a/moon/icons/coin.svg", &heavy);
+    here.write("a/moon/icons-dynamis/coin.svg", &heavy);
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&[]);
+    here.write("a/moon/theme.toml", "[markers]\nplate = \"Coin\"\n");
+    run.says(&["icons/coin.svg, line 1: This picture lies under every marker", "icons-dynamis/coin.svg, line 1: This"]);
+    here.write("a/moon/theme.toml", "");
+    run.says(&["coin.svg is right again", "coin.svg is right again"]);
+}
+
+#[test]
+fn a_plate_can_have_any_name() {
+    let here = Here::new("plate-name");
+    let files = [
+        ("moon/theme.toml", "[markers]\nplate = \"MÜNZE\"\n"),
+        ("moon/minimap/theme.toml", ""),
+        ("moon/fullmap/theme.toml", ""),
+    ];
+    here.package("a", &files);
+    here.write("a/moon/icons/Münze.svg", square("#320000"));
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&[]);
+    let mark = |plate: &str| Art::Marker {
+        name: "homepoint-1".into(),
+        size: 20,
+        whole: true,
+        scale: 1.0,
+        plate: Some((plate.into(), 1.5)),
+    };
+    let (with, without) = (run.drawn(MINI, mark("MÜNZE")), run.drawn(MINI, mark("no\u{202e}gvs")));
+    assert!(with.data[2] == 0x32 && with != without);
+    run.says(&["needs a picture nogvs.svg in its folder icons"]);
+}

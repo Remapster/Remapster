@@ -240,8 +240,8 @@ impl Worker {
         for name in missing {
             if self.missing.insert(name.clone()) {
                 let of = art.widget.called();
-                self.out
-                    .push_back(Done::Say(format!("The theme of the {of} needs a picture {name} in its folder icons.")));
+                let says = format!("The theme of the {of} needs a picture {name} in its folder icons.");
+                self.out.push_back(Done::Say(files::plain(says))); // a theme can have any name in it
             }
         }
         done

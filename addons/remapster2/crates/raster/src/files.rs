@@ -553,7 +553,7 @@ impl Files {
 }
 
 /// As a line for chat, cut when a file has something endless in it.
-fn plain(mut line: String) -> String {
+pub fn plain(mut line: String) -> String {
     // Some have a meaning for the game's chat, and some turn the direction of the text. A line can have pieces of a file.
     line.retain(|c| {
         !c.is_control() && !matches!(c, '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{206f}')
