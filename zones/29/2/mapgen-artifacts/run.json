@@ -1,0 +1,44 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "29/2",
+ "run": "2026-12-27T04:45:50",
+ "ended": "2026-12-27T05:06:17",
+ "outcome": "failed",
+ "end": null,
+ "mapgen": "db041381",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "surveyor", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-27T04:46:24", "s": 225.0, "api_s": 85.2, "turns": 32, "tokens": {"input": 26, "cache_write": 81471, "cache_read": 495005, "output": 9506, "thinking": 2362}, "cost_usd": 0.9412, "refused": true, "crashed": []},
+  {"role": "surveyor", "round": 1, "part": 1, "why": "refused", "new_session": false, "model": "claude-opus-5-6", "start": "2026-12-27T04:50:22", "s": 10.8, "api_s": 8.6, "turns": 2, "tokens": {"input": 6, "cache_write": 1979, "cache_read": 170607, "output": 856, "thinking": 73}, "cost_usd": 0.0671, "refused": false, "crashed": []},
+  {"role": "surveyor", "round": 2, "part": 1, "why": "cover", "new_session": false, "model": "claude-opus-5-6", "start": "2026-12-27T04:51:36", "s": 42.1, "api_s": 20.7, "turns": 4, "tokens": {"input": 10, "cache_write": 5558, "cache_read": 356331, "output": 2113, "thinking": 375}, "cost_usd": 0.158, "refused": false, "crashed": []},
+  {"role": "surveyor", "round": 3, "part": 1, "why": "cover", "new_session": false, "model": "claude-opus-5-6", "start": "2026-12-27T04:56:14", "s": 18.8, "api_s": 7.6, "turns": 2, "tokens": {"input": 6, "cache_write": 1320, "cache_read": 185446, "output": 654, "thinking": 27}, "cost_usd": 0.0608, "refused": false, "crashed": []},
+  {"role": "surveyor", "round": 4, "part": 1, "why": "cover", "new_session": false, "model": "claude-opus-5-6", "start": "2026-12-27T04:59:33", "s": 5.7, "api_s": 3.9, "turns": 1, "tokens": {"input": 4, "cache_write": 626, "cache_read": 93630, "output": 341, "thinking": 0}, "cost_usd": 0.0306, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "setup", "start": "2026-12-27T04:45:51", "s": 32.5, "ok": true, "parts": {"brief": 0.1, "floor": 2.4, "geometry": 7.4, "texture": 22.3}},
+  {"step": "commit", "start": "2026-12-27T04:46:23", "s": 0.1},
+  {"step": "agent-in", "role": "surveyor", "start": "2026-12-27T04:46:23", "s": 0.1},
+  {"step": "lock wait", "role": "surveyor", "start": "2026-12-27T04:50:10", "s": 11.8},
+  {"step": "refresh", "role": "surveyor", "start": "2026-12-27T04:50:21", "s": 0.1},
+  {"step": "lock wait", "role": "surveyor", "start": "2026-12-27T04:50:33", "s": 59.5},
+  {"step": "agent-out", "role": "surveyor", "start": "2026-12-27T04:51:33", "s": 2.7},
+  {"step": "commit", "start": "2026-12-27T04:51:36", "s": 0.1},
+  {"step": "refresh", "role": "surveyor", "start": "2026-12-27T04:51:36", "s": 0.2},
+  {"step": "lock wait", "role": "surveyor", "start": "2026-12-27T04:52:19", "s": 37.7},
+  {"step": "agent-out", "role": "surveyor", "start": "2026-12-27T04:52:56", "s": 2.5},
+  {"step": "commit", "start": "2026-12-27T04:52:59", "s": 0.1},
+  {"step": "refresh", "role": "surveyor", "start": "2026-12-27T04:52:59", "s": 0.1},
+  {"step": "agent wait", "role": "surveyor", "start": "2026-12-27T04:53:00", "s": 194.2},
+  {"step": "agent-out", "role": "surveyor", "start": "2026-12-27T04:56:34", "s": 5.3},
+  {"step": "commit", "start": "2026-12-27T04:56:39", "s": 0.1},
+  {"step": "refresh", "role": "surveyor", "start": "2026-12-27T04:56:39", "s": 0.2},
+  {"step": "agent wait", "role": "surveyor", "start": "2026-12-27T04:56:40", "s": 173.2},
+  {"step": "agent-out", "role": "surveyor", "start": "2026-12-27T04:59:40", "s": 2.6},
+  {"step": "commit", "start": "2026-12-27T04:59:42", "s": 0.1},
+  {"step": "debrief", "start": "2026-12-27T04:59:48", "s": 376.1, "ok": true, "cost_usd": 0.047951, "sessions": 1, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [],
+ "files": {
+  "surveyor": {"run": "2026-12-27T04:45:50", "files": {"try-level.json": 400}, "left_out": {}, "left_out_n": 0}
+ }
+}
