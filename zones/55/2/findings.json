@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/2",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -200,6 +200,78 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9/a3",
+   "box": [
+    1056,
+    1140,
+    1152,
+    1204
+   ],
+   "ids": [
+    "ledge-8",
+    "ledge-9",
+    "ledge-10"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The wreck has no ledge across at its stern stairs and is drawn unlike the others",
+   "text": "The wreck is the same ship as on the other maps. Here ledge-8, ledge-9 and ledge-10 run along its sides, as a second outline, and nothing crosses the ship at the stern stairs (about 1114,1184), where the stern deck lies about 3 yalms above the middle deck. 55/4, 55/5, 55/7 and 55/9 have one line across there, open at the stairs, and nothing along the sides. Right: the same drawing here, with both gangways left open.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-4/b4",
+   "box": [
+    985,
+    540,
+    999,
+    578
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strip north to 55/6 has solid sides; 55/6 draws the same tunnel with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "status": "open"
   }
  ]
 }
