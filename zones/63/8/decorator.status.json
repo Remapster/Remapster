@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "36e2f4dbea56d9b8ebd2e5007fcc1114c4bf258b",
+    "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-no-names",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the tunnels, the hall and the chambers: no landmark, no water, no name but the title. The brief lists no exits, so there are no exit labels.",
+   "applies_to": {
+    "box": [
+     560,
+     520,
+     1480,
+     1580
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slopes-no-stairs",
+   "text": "The steep tunnels are bare rock without treads, in the texture and in the 3D views taken of most of them, so they are ramps and stay plain floor: both sides of the western loop near y 1312, the tunnels to the two end chambers, and the way over the chasm.",
+   "applies_to": {
+    "box": [
+     600,
+     908,
+     1424,
+     1500
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "end-chamber-mounds-west",
+   "text": "The texture shows four small glowing spots on the floor of the western end chamber. They match the low rock mounds seen in 3D in the eastern one. The game map does not draw them, so they are left out.",
+   "applies_to": {
+    "box": [
+     580,
+     1508,
+     636,
+     1564
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "end-chamber-mounds-east",
+   "text": "Low rock mounds with glowing cracks stand on the floor of the eastern end chamber. The game map does not draw them, so they are left out.",
+   "applies_to": {
+    "box": [
+     1412,
+     1380,
+     1468,
+     1436
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chasm-lava-brown",
+   "text": "The lava of the chasm and of the two chamber pits has no fill from the decorator: the cartographer marked them as pits, and compose fills them brown (W-11, W-12).",
+   "applies_to": {
+    "box": [
+     736,
+     908,
+     1184,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-dashes",
+   "text": "In the preview the sides of four passages are dashed past the cut, at (896, 576), (1024, 576), (1120, 1120) and (1280, 1344), and those of the other four are solid. compose does this, not the decor. If all eight should look alike, data-covered on their context floor sets it (E-02).",
+   "applies_to": {
+    "box": [
+     699,
+     539,
+     1348,
+     1408
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "36e2f4dbea56d9b8ebd2e5007fcc1114c4bf258b",
+    "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   },
+   "outputs": {
+    "decor.svg": "540ba345ac7830b65d937e63d199793d83a851d0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
