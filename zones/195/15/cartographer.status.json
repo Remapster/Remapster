@@ -1,0 +1,292 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cadecc43f0b29df0e3cc344ae5ac9b72e70e6a0a",
+    "features.geojson": "f20761cc1bdb5879e41f98ea7b9231499e99f3df",
+    "frame.json": "1e323593d91e0a8499560df699b2cb2de7fc71ff",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "027a714817d639b12009faa5ed6f3d434ff558bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-north",
+   "text": "The north large hall is sunken: floor at 28 yalm, a strip at 30 and niches at 32 round it, all behind one ledge line at the 28/30 edge. The two drops lie 2 to 3 px apart, so one line stands for both. The piers between the niches (about 5 px wide) are left out on purpose: the game map shows a plain square. reach calls the niches islands; that is meant. No red arrow: they are niches, not a way.",
+   "applies_to": {
+    "box": [
+     882,
+     754,
+     974,
+     846
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-west",
+   "text": "The west large hall is sunken: floor at 28 yalm, a strip at 30 and niches at 32 round it, all behind one ledge line at the 28/30 edge. The two drops lie 2 to 3 px apart, so one line stands for both. The piers between the niches (about 5 px wide) are left out on purpose: the game map shows a plain square. reach calls the niches islands; that is meant. No red arrow: they are niches, not a way.",
+   "applies_to": {
+    "box": [
+     690,
+     946,
+     782,
+     1038
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-east",
+   "text": "The east large hall is sunken: floor at 28 yalm, a strip at 30 and niches at 32 round it, all behind one ledge line at the 28/30 edge. The two drops lie 2 to 3 px apart, so one line stands for both. The piers between the niches (about 5 px wide) are left out on purpose: the game map shows a plain square. reach calls the niches islands; that is meant. No red arrow: they are niches, not a way.",
+   "applies_to": {
+    "box": [
+     1074,
+     946,
+     1166,
+     1038
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-south",
+   "text": "The south large hall is sunken: floor at 28 yalm, a strip at 30 and niches at 32 round it, all behind one ledge line at the 28/30 edge. The two drops lie 2 to 3 px apart, so one line stands for both. The piers between the niches (about 5 px wide) are left out on purpose: the game map shows a plain square. reach calls the niches islands; that is meant. No red arrow: they are niches, not a way.",
+   "applies_to": {
+    "box": [
+     882,
+     1138,
+     974,
+     1230
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-ramps",
+   "text": "Where the corridors enter the four large halls the floor goes down 4 yalm, from 32 to 28, on stairs about 6 px long, between the ends of the corridor walls. Plain floor in the drawing. Twelve spots, three per hall.",
+   "applies_to": {
+    "box": [
+     688,
+     752,
+     1168,
+     1232
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-wall-north",
+   "text": "Closed on purpose, as on the game map: a broken wall stands in this doorway. Its hole begins 3 yalm or more over the ring's floor and over 1 yalm above the other side, more than people climb. walkable.geojson joins the floor through it all the same.",
+   "applies_to": {
+    "box": [
+     920,
+     912,
+     936,
+     924
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-wall-south",
+   "text": "Closed on purpose, as on the game map: a broken wall stands in this doorway. Its hole begins 3 yalm or more over the ring's floor and over 1 yalm above the other side, more than people climb. walkable.geojson joins the floor through it all the same.",
+   "applies_to": {
+    "box": [
+     920,
+     1060,
+     936,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-wall-west",
+   "text": "Closed on purpose, as on the game map: a broken wall stands in this doorway. Its hole begins 3 yalm or more over the ring's floor and over 1 yalm above the other side, more than people climb. walkable.geojson joins the floor through it all the same.",
+   "applies_to": {
+    "box": [
+     848,
+     984,
+     860,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-wall-east",
+   "text": "Closed on purpose, as on the game map: a broken wall stands in this doorway. Its hole begins 3 yalm or more over the ring's floor and over 1 yalm above the other side, more than people climb. walkable.geojson joins the floor through it all the same.",
+   "applies_to": {
+    "box": [
+     996,
+     984,
+     1008,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-52",
+   "text": "Ledge at 52 yalm over the hall floor at 48. The way from 195/17 comes in at 48, climbs stairs of 4 yalm (x 1280 to 1292) and ends on this ledge; from it people drop into the hall, 4 yalm, and cannot get back up. It wants stairs in the doorway and one red arrow across the ledge, pointing east. It is floor-L1, not a bridge, so there is nothing on walls-hidden.",
+   "applies_to": {
+    "box": [
+     1280,
+     1098,
+     1304,
+     1142
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-straight",
+   "text": "The way past the exit is drawn straight south, as on the game map. In the data the corridor bends east from y 1230 on, past the zone line.",
+   "applies_to": {
+    "box": [
+     1304,
+     1216,
+     1346,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "levers",
+   "text": "The eight small doors of the game's list (_5fl to _5fs, 0.9 yalm wide) are not doorways: they stand free on the floor, in the side niches and beside the broken walls. No opening belongs to them. The four doors _5f1 to _5f4 are open gaps, 8 px wide, where the game map shows a closed line.",
+   "applies_to": {
+    "box": [
+     840,
+     904,
+     1016,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-nooks",
+   "text": "The four small chambers are plain rectangles (corner notches of 2 yalm left out), and the shallow pier in one side of each of the two eastern halls is left out. Bone beds, slabs and coffins are plain floor.",
+   "applies_to": {
+    "box": [
+     840,
+     860,
+     1332,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cadecc43f0b29df0e3cc344ae5ac9b72e70e6a0a",
+    "features.geojson": "f20761cc1bdb5879e41f98ea7b9231499e99f3df",
+    "frame.json": "1e323593d91e0a8499560df699b2cb2de7fc71ff",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "027a714817d639b12009faa5ed6f3d434ff558bc"
+   },
+   "outputs": {
+    "drawing.svg": "785cce5c2a866a52ae4eddf71f045af4c49e00b9"
+   }
+  }
+ ]
+}
