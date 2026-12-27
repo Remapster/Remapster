@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "145/15",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -47,6 +47,32 @@
     "H-7": "walls and ways are right; ledge-2 is at a real bank and its free ends run out into the slope, but it still looks like a blot (F002)"
    },
    "summary": "The stub north of the east chamber is gone and its wall is closed. The map matches the floor and the game map, every way is open and the walls join. Only the blotchy look of the two short ledges is left, a low finding for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:26Z",
+   "reviewed": {
+    "decor.svg": "3d7ce26e7895a24193f90b8c524e5f95d58af58d",
+    "drawing.svg": "ec7f31fb8c200d35c14e4e841a69b9a64546b09a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d64bb4421ad3deabf2c1b7fe3e01daef63282612"
+   },
+   "coverage": {
+    "F-6": "west chamber matches the floor and the game map; baskets, pots and fire stand clear of the wall; the short way south to the door is open",
+    "G-6": "east chamber closed all round, the stub to the north stays left out (F001), nothing at the canopy passage to 145/0, as the handoffs say; fire stand in the middle",
+    "F-7": "door _410 is open at its true width, the passage bends as on the game map, walls join",
+    "G-7": "walls follow the floor and the game map, rock and fire stand sit on the floor, ledge-1 stands at the drop of the outer bank",
+    "F-8": "the way bends round to the passage to 145/1 and fades out at its open end, walls on both sides",
+    "G-8": "the small chamber matches the floor, its walls join, both ways out of it are open",
+    "H-7": "ways open and walls joined; ledge-2 stands at the right drop, but its north end stays blunt (new low finding)",
+    "H-8": "the central cave's passage runs straight through the notch and fades out to 145/1, both sides at full strength",
+    "I-7": "the fork is open on all three sides, walls follow the floor and the game map",
+    "I-8": "the south way ends in its closed chamber; the passage to 145/1 from the east fades out as it should",
+    "J-7": "the outer and inner wall follow the bend of the floor and of the game map",
+    "J-8": "the way turns west to the passage to 145/1, open, with both walls going on"
+   },
+   "summary": "The map matches the floor and the game map: every way is open, the walls join, the door has its width and the three passages to 145/1 fade out. It follows the style guide of today; the map has no exits, no holes or pits and no names to draw. One blemish: the north end of ledge-2 stays blunt."
   }
  ],
  "findings": [
@@ -117,7 +143,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two short ledges look like blots",
@@ -136,6 +162,43 @@
      "by": "reviewer",
      "status": "open",
      "text": "both ledges are drawn as before, swelling to about 6 px with blunt, slanted ends; it is for compose, so no role had it to fix"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the ledges no longer swell to blots: both are slim strokes and three of their four ends taper to a point. The fourth, the north end of ledge-2, is a new finding for the cartographer, as its place seems to be the cause"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    1036,
+    898,
+    1058,
+    920
+   ],
+   "ids": [
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The north end of ledge-2 is blunt",
+   "text": "ledge-2 ends in the open at (1044, 902), but that end is round and at full width, while its other end and both ends of ledge-1 run to a point (W-10). The likely cause: the end is exactly 6 px from the wall wall-t06624 (x 1038), and an end within 6 px of another line counts as meeting it. Right: the end lies a little more than 6 px from the wall, for example at (1045, 902), which is still on the edge of the hollow in the height map; then it should taper like the others.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
