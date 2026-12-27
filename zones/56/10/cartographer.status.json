@@ -1,0 +1,251 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "259a68071bbebf6fb0826df3d6d3fd2a5d2df489",
+    "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+    "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+    "trim.json": "a2ff64cf89c10df710d235351e966043c77d3528",
+    "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sea-inlet",
+   "text": "One piece of sea water runs in from the east and on under the banks and rope bridges. I drew its whole shore as walls, the pools beside the bridges included, as the game map does. The pools need water, and no second edge of their own.",
+   "applies_to": {
+    "box": [
+     870,
+     960,
+     1112,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "big-sea",
+   "text": "The open sea lies between the two beaches, east and south of them. It has no line where the data ends at x 1408 and y 1472.",
+   "applies_to": {
+    "box": [
+     1080,
+     1095,
+     1408,
+     1472
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-pillars",
+   "text": "Solid stone pillars, drawn as closed outlines with no floor inside: at (1065,1197), at (1107,1117), and the lower boulder at (878,1234), which the game map draws as a ring. None is a hole or pit. A fourth pillar stands in the water at (1130,1218) and a fifth on the north edge of the island at (1196,1226): I drew neither; they could be landmarks.",
+   "applies_to": {
+    "box": [
+     866,
+     1108,
+     1210,
+     1246
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-rooms",
+   "text": "Three caves have a boulder in the middle. The floor winds down round it, and a wall line from the boulder to the cave wall marks the drop from the upper to the lower part, at (986,1133), (1050,1327) and (943,1369). The game map leaves these lines out. They are drops, not walls across the way: the way goes round the other side of the boulder.",
+   "applies_to": {
+    "box": [
+     900,
+     1092,
+     1084,
+     1402
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "store-platforms",
+   "text": "Two wooden platforms 3 yalms over the cave floor; the game map draws neither. A flight of steps goes up to the south one from the north, over x 929-936, y 1449-1459: its edge is open there. The north one has no steps.",
+   "applies_to": {
+    "box": [
+     904,
+     1412,
+     940,
+     1468
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islands",
+   "text": "Islands in the sea that nobody reaches, drawn paler. The game map leaves them out.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1155,
+     1215,
+     1280,
+     1402
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beaches-cut-off",
+   "text": "The sea inlet and the raised banks cut the beach into parts, so reach calls them islands. Under each rope bridge two parts meet on dry ground. The long east beach and the long south beach join the rest only through water about 1 yalm deep. Whether people can wade there is not known; their lines are at full strength, as on the game map.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     840,
+     930,
+     1410,
+     1474
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beach-ends",
+   "text": "The last 40 px of the east and the south beach are on the context layer so that they fade out, as on the game map, which stops them sooner. There is no passage there.",
+   "applies_to": {
+    "box": [
+     1090,
+     1090,
+     1410,
+     1474
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-strip",
+   "text": "Under the north side of the bank a strip of low beach leads to map 56/8 and tapers off between cliff and water. Its way on is a short tapering piece.",
+   "applies_to": {
+    "box": [
+     1034,
+     926,
+     1070,
+     984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-boulders",
+   "text": "Single boulders 2 to 3 yalms high and up to 11 px wide stand on the floor at (1254,1015), (798,996), (944,1187), (921,1172) and (816,1006). They are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     790,
+     990,
+     1262,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-water",
+   "text": "Three of the ways to 56/8 the brief lists, at (1076,960), (1088,940) and (1098,896), lie in the water of the inlet. They have no floor on purpose; the water runs on north there.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1070,
+     888,
+     1106,
+     966
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "259a68071bbebf6fb0826df3d6d3fd2a5d2df489",
+    "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+    "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+    "trim.json": "a2ff64cf89c10df710d235351e966043c77d3528",
+    "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+   },
+   "outputs": {
+    "drawing.svg": "9d6a3838c926f7878d6cf22e63e9c57f51517a3c"
+   }
+  }
+ ]
+}
