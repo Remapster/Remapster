@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f811e07f53dee9c6a4b5eb6f674d0aad44ff0206",
+    "edges.geojson": "98d36a2c05a7e9a555d379b4eed4a1a9ebcb490d",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -60,24 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hills-moved-for-names",
-   "text": "Hills and the northern mountain near the Jade Sepulcher name stand up to about 65 px from where the game map has them, because the name needs that land; two or three small hills there are left out. The hills east of the mainland's Mamook name moved about 15 px.",
-   "applies_to": {
-    "box": [
-     1080,
-     960,
-     1460,
-     1260
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
    "id": "one-tent-for-two",
    "text": "The camp's two tents are about 5 px wide on this map. One tent stencil stands for both, about 15 px south-east of them so that it keeps clear of the wall. The game map draws no tent.",
    "applies_to": {
@@ -90,25 +90,6 @@
    },
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "islet-ledge-no-arrow",
-   "text": "No red arrow at ledge-t1ce37: neither the pictures nor the data prove that people can jump down there.",
-   "applies_to": {
-    "box": [
-     784,
-     755,
-     802,
-     792
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -131,6 +112,43 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "woods-moved-for-name",
+   "text": "Two woods and the northern mountain stand off their game map place because the Jade Sepulcher name needs that land: thicket-m-5 about 30 px south, thicket-m-6 about 25 px north, mountain-1 about 30 px south.",
+   "applies_to": {
+    "box": [
+     1080,
+     925,
+     1300,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-drop-inferred",
+   "text": "The red arrow at ledge-t1ce37 rests on the height map (about 20 to 16 yalms) and on the walkable floor, which runs up to the lip. That people can drop there is likely, not proved by the data.",
+   "applies_to": {
+    "box": [
+     714,
+     731,
+     822,
+     800
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -148,6 +166,23 @@
    },
    "outputs": {
     "decor.svg": "42b455ff9b27ac24728281dc48e78d5a57dfdc29",
+    "labels.json": "48ffea97348bf7b9d71000fb04a9267f9e0457fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f811e07f53dee9c6a4b5eb6f674d0aad44ff0206",
+    "edges.geojson": "98d36a2c05a7e9a555d379b4eed4a1a9ebcb490d",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+   },
+   "outputs": {
+    "decor.svg": "411eb3b48a71cfeefea3ac9981e01866e1bdd3f9",
     "labels.json": "48ffea97348bf7b9d71000fb04a9267f9e0457fb"
    }
   }
