@@ -1,0 +1,170 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "built-walls",
+   "text": "Since F003 the whole map is drawn as built, like the other maps of the palace: laid floor, straight walls, round halls. This replaces what the entry rock-walls said in r0. The 3 to 4 px scallops along the corridors and the half columns in the hall walls are left out on purpose (W-07), as on the game map.",
+   "applies_to": {
+    "box": [
+     836,
+     748,
+     1212,
+     1306
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "paved-disc",
+   "text": "The tiled middle of the south-west hall has the colour of the floor round it and no shape of its own (F003). Three pillars about 3 yalms wide stand on it at (878, 1133), (915, 1133) and (896, 1164); they are under 9 square yalms and left out (W-08).",
+   "applies_to": {
+    "box": [
+     860,
+     1116,
+     932,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-rooms",
+   "text": "The four small rooms are floor with walls, not interiors: the game does not keep them apart (R-02). They are crosses in the data, round on the game map; the data's shape is drawn. The openings at _mxm, _mxn, _mxo and _mxp are 12 px wide, the width of the door.",
+   "applies_to": {
+    "box": [
+     836,
+     844,
+     1212,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-mxq",
+   "text": "The two short walls at the gate _mxq stand for the posts of its frame and leave the door's width open. lint calls them stubs; they are meant.",
+   "applies_to": {
+    "box": [
+     878,
+     1082,
+     914,
+     1094
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp",
+   "text": "Correction: the U in the south has real steps from -16 up to about 0 at the passage to 177/1. My r0 entry said it had none and that there were no stairs to draw; that was wrong, keep the stairs. The walls there moved by up to about 6 px in r1: they are now x 1004 and 1044 in the west, y 1258 and 1301 in the south, x 1132 and 1172 in the east, with cut corners. The stair lines have to be made to end on them again. The level 1 pieces in the brief are shelves on the walls and stay left out.",
+   "applies_to": {
+    "box": [
+     1000,
+     1212,
+     1178,
+     1306
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   },
+   "outputs": {
+    "drawing.svg": "a76ff2722b12a3b18d115d7f24e2db5572b04736"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   },
+   "outputs": {
+    "drawing.svg": "8dd9c7a811d9ecd3639e462b40f01ded90cfe81d"
+   }
+  }
+ ]
+}

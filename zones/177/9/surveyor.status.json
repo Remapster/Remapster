@@ -1,0 +1,237 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (palace 0.994; all floor 0.989); marked not floor, in none of these shares: 318.4 m.u.² of reached floor: palace.ops[1] 294.2 (outer faces of the vaults over the halls, corridors and small rooms: the floor there lies at -16.5 to -15 everywhere, nobody gets onto the vaults); palace.ops[2] 8.4 (outer faces of the vault over the east leg of the stairs, whose steps lie at -16 to -13.5 here); palace.ops[3] 15.8 (outer faces of the vault over the west leg of the stairs, whose steps lie at -2.7 to 0 here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+    "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+    "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-walls",
+   "text": "The wall lines traced on the southern stairs are poor: one side of the east leg has none, and there are short strays across the way. The data's floor runs on under the walls there, about 1 to 2 map units too far, and the pictures show the outer side of the walls beyond the true ones. The true walls are the pale crease inside. Read by eye from the picture, in px: west leg, x about 881 and 911 at y 1232; middle, y about 1264 and 1294 at x 960; east leg, x about 1008 and 1040 at y 1232. The outer corners are cut off at a slant.",
+   "applies_to": {
+    "box": [
+     216,
+     303,
+     264,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "This whole U is one long flight of steps, from -16 yalm at the top of the east leg (1024, 1216 px) up to 0 at the passage to 177/1 (896, 1216 px).",
+   "applies_to": {
+    "box": [
+     218,
+     304,
+     262,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-cut",
+   "text": "The straight edge at y 1216 px is where the data was cut at the passage to 177/1. It is open, about 26 px wide between the walls; a traced line across part of it is wrong. The east leg (1024, 1216 px) is open too: there two pieces of this map meet, and the step in width is only floor under the walls.",
+   "applies_to": {
+    "box": [
+     219,
+     303,
+     230,
+     306
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-end",
+   "text": "The corridor ends here in a wall, on the game map too. It does not join the stairs south of it.",
+   "applies_to": {
+    "box": [
+     219,
+     276,
+     229,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ribs",
+   "text": "The corridor walls are a row of shallow bays between ribs, and the round halls have half columns along the wall. The traced lines follow each one; the game map draws them as plain smooth lines and circles.",
+   "applies_to": {
+    "box": [
+     219,
+     177,
+     293,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-columns",
+   "text": "Free columns from floor to ceiling, cut off at 2 yalm, so only a faint ring or nothing shows: one in the middle of the north-west hall (960, 832 px) and of the south-east hall (1088, 1088 px), three in the north-east hall (1152, 742; 1128, 780; 1176, 780 px). The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     238,
+     182,
+     296,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-grating",
+   "text": "The dark disc in the north-east hall is a floor of hexagonal slabs about 0.4 yalm lower than the ring round it. It is walked on like the rest, no hole and no water.",
+   "applies_to": {
+    "box": [
+     279,
+     183,
+     297,
+     201
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-door-frame",
+   "text": "The thin double arcs beside the way are the ends of the door frame, which stand inside the rock: no walls. Door _mx2 is here; the opening is as wide as the door.",
+   "applies_to": {
+    "box": [
+     281,
+     207,
+     295,
+     210
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-rooms",
+   "text": "The four small cross-shaped rooms each lie behind their own door (_4xy, _4xz, _mx0, _mx1). The data has them as part of the main floor, not as rooms, so the room list is empty.",
+   "applies_to": {
+    "box": [
+     209,
+     211,
+     303,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vaults-no-floor",
+   "text": "All floor the brief lists on level 1 is the outer face of vaults and walls, over the halls and corridors, where nobody gets. There is one storey only: no bridge and no upper floor to draw. The trim marks most of it as no floor; the small scraps left along the stairs are the same.",
+   "applies_to": {
+    "box": [
+     209,
+     177,
+     303,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape the game map draws: only ceilings, the upper part of the walls, the columns above 2 yalm and what hangs from the ceilings.",
+   "applies_to": {
+    "box": [
+     209,
+     177,
+     303,
+     326
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+    "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+    "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+   },
+   "outputs": {
+    "trim.json": "30971ae377da7a901611326e87de449c16dfa9a5"
+   }
+  }
+ ]
+}

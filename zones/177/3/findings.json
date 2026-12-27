@@ -1,0 +1,120 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:11Z",
+   "reviewed": {
+    "decor.svg": "59ffd44dacb36b23dcb4fdd03f24edd9bfca7cd5",
+    "drawing.svg": "2d26d08d05d0ec45a15f9cc1c1abffd67eaea442",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5780311b5ac2d662fcbfc6ed4d32174a636dc338"
+   },
+   "coverage": {
+    "F-8": "ramp walls follow the walkable floor and the game map; the treads are real steps in 3D. The drops listed here are the leaning rock of the side walls, inside the drawn line",
+    "G-8": "T of the corridors open on all three sides, corners simplified as on the game map",
+    "F-9": "ramp runs on past the passage to map 1 and fades, open at its end; the short piece is right, as the south oval lies beside it. The drops listed here are the leaning side walls",
+    "G-9": "south oval closed to the west, open north and east at the true width; no link to the ramp, which is right",
+    "G-6": "only the top niche of the north oval, closed as on the game map",
+    "G-7": "north oval closed all round but for its south and east gates; plain floor in the middle is right",
+    "H-7": "both small chambers open at their doors, corridor straight as on the game map",
+    "I-7": "corridor opens into the great hall at full width, the corner at 1178,920 matches the game map",
+    "J-7": "round north-east side of the hall follows the game map, pillar bays left out as they should be",
+    "H-8": "coffer chamber has its shape from the game map, open at its door; the short stubs lint names (wall-12, wall-13) are the door jambs and right",
+    "I-8": "way from the hall to the coffer chamber open, pillars stand where the height map has them",
+    "H-9": "both small chambers open at their doors, corridor clear",
+    "I-9": "south corridor opens into the great hall at full width, mirror of the north side",
+    "J-8": "east bay round as on the game map, three free pillars where the height map has them",
+    "J-9": "south-east side of the hall follows the game map, closed",
+    "G-10": "only the bottom niche of the south oval, closed as on the game map"
+   },
+   "summary": "The map agrees with the game map and the walkable floor in every cell: all ways, the five doors and the passage to map 1 are open, and walls join. The pillars and the steps of the west ramp are in the data. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:47Z",
+   "reviewed": {
+    "decor.svg": "59ffd44dacb36b23dcb4fdd03f24edd9bfca7cd5",
+    "drawing.svg": "2cf790da85eb47595c8368b202db6bab52cb3fc5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c2fec42f4e3c617e7496840c25288a0c14509e92"
+   },
+   "coverage": {
+    "G-6": "top niche of the north oval, unchanged and closed",
+    "G-7": "north oval unchanged, gates open to the south and east",
+    "H-7": "both small rooms are now crosses that fit the texture, open to the corridor at their doors",
+    "G-8": "corridors unchanged, all three ways open",
+    "H-8": "coffer chamber unchanged, eight-sided as on the game map, open at its door; the stubs lint names are the door sides",
+    "I-7": "corridor and hall corner unchanged, open at full width",
+    "I-8": "way to the coffer chamber and the pillars unchanged",
+    "H-9": "both small rooms are now crosses on the traced walls, open to the corridor at their doors",
+    "I-9": "south corridor and hall corner unchanged, open at full width",
+    "G-9": "south oval unchanged, closed to the west beside the end of the ramp",
+    "G-10": "bottom niche of the south oval, unchanged and closed"
+   },
+   "summary": "The four small rooms are now crosses, as the data has them, and stay open to the corridors. Nothing else changed: all ways, the five doors and the passage to map 1 are open. No new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F007",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four small rooms are now straight-edged crosses with four short, blunt arms, after the traced walls. The openings to the corridor are unchanged, 12 px wide. I could not see 177/2 from this sandbox, so please compare the two.",
+     "changed": [
+      "wall-7",
+      "wall-9",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four small rooms are straight-edged crosses with short, blunt arms that fit the texture and the traced walls; their openings to the corridor are still 12 px wide."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    972,
+    839,
+    1076,
+    1209
+   ],
+   "ids": [
+    "wall-7",
+    "wall-9",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The small rooms of 177/3 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (992, 854), (1056, 854), (992, 1190) and (1056, 1190) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "status": "fixed"
+  }
+ ]
+}
