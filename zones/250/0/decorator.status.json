@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eacdcf7c0d3cb49bd372032990a03ea3f4b86495",
+    "edges.geojson": "2cad5ac5c20d51ce1a3808a73acf0c58254e0b6e",
+    "features.geojson": "8b873cad4564650c1ee17d40b2e66476ad36315b",
+    "frame.json": "9e18c6235e345384f3bb365366137883197f2d8a",
+    "trim.json": "e496833c2fe61411fb04aeff70fa8a409f087218",
+    "walkable.geojson": "471743ad540f72d16733f06a7e15d206718f1ccc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ryuhkowa-leader",
+   "text": "The leader of Ryuhkowa's Mercenary Merchandise crosses the two dashed sides of the south-east tunnel besides the clearing's edge. The clearings and tunnels round this hut leave no way to the free land east without crossing one of them; the game map takes the same way.",
+   "applies_to": {
+    "box": [
+     1080,
+     1160,
+     1240,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "agency-name-on-water",
+   "text": "Air Travel Agency stands on the open water because the game map prints it there and the land beside the quay has no room for it. It is clear of the name of the straits.",
+   "applies_to": {
+    "box": [
+     840,
+     660,
+     1100,
+     710
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wooden-ramps",
+   "text": "The plank ways between the platforms and the tunnels climb evenly in the height map, without treads. They are ramps and have no stair lines. Only the flight from the quay to the village has clear treads; the short stair of the east landing is drawn as the cartographer reported it.",
+   "applies_to": {
+    "box": [
+     540,
+     890,
+     1320,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out-scenery",
+   "text": "The moored boat west of the quay, the airship, the large rock island in the north of the straits (about 750, 150 to 975, 345) and the shore rocks other than the four in the drawing are in the data but not on the game map. They are left out.",
+   "applies_to": {
+    "box": [
+     480,
+     140,
+     1344,
+     930
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-past-the-coast",
+   "text": "The data's land ends at x 576 and x 1344 while its sea goes on to both sides. No coast line is drawn there, as none is known; the water ends softly.",
+   "applies_to": {
+    "box": [
+     64,
+     560,
+     1984,
+     710
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "eacdcf7c0d3cb49bd372032990a03ea3f4b86495",
+    "edges.geojson": "2cad5ac5c20d51ce1a3808a73acf0c58254e0b6e",
+    "features.geojson": "8b873cad4564650c1ee17d40b2e66476ad36315b",
+    "frame.json": "9e18c6235e345384f3bb365366137883197f2d8a",
+    "trim.json": "e496833c2fe61411fb04aeff70fa8a409f087218",
+    "walkable.geojson": "471743ad540f72d16733f06a7e15d206718f1ccc"
+   },
+   "outputs": {
+    "decor.svg": "04eabc38c0af9ecff3ab65e5495288e44a29cdec",
+    "labels.json": "454cf3c8b86f20a7b6d1db612998dcf018dd26ac"
+   }
+  }
+ ]
+}
