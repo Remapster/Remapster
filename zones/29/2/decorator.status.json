@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,30 @@
     "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
     "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9880c751365ef7d453d1c7afac323fbbf08deb6d",
+    "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "mound-ring",
-   "text": "The game map draws a small ring at 1231,1206. In the data it is a stepped mound with its top at about 1232,1200, on the central land where nobody walks. The floorplan has no line for it, so the decor draws one at the place of the data, a few px north of the game map's.",
+   "text": "The game map draws a small ring at 1231,1206. In the data it is a stepped mound with its top at about 1232,1200, on the central land where nobody walks. The decor draws it at the place of the data, a few px north of the game map's, as rm-s-decoration like the knoll on 29/1 (F010). It is meant to be thinner and paler than the hill lines beside it, which are walls.",
    "applies_to": {
     "box": [
      1218,
@@ -48,26 +66,6 @@
     ]
    },
    "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "hill-arc",
-   "text": "F006: please draw this line as a natural wall (rm-s-wall on walls, data-unreached=\"1\", in central-land), so that compose tapers its two open ends. No decor class does that: rm-s-decoration was tried on water, landmarks and decorations and stays an even stroke. Course, place and shape as the reviewer accepted them: M1350,1316 L1358,1311 L1364,1303 L1371,1296 L1381,1294 L1389,1297 L1393,1308 L1391,1318 L1391,1323 L1393,1333. It is the north foot of a hill on the game map: east of x 1376 it follows the height map, west of that the geometry is cut off and it follows the game map alone. The decor's hill-arc stays until the wall is in the floorplan, so that the hill is not missing; the decorator then takes it out.",
-   "applies_to": {
-    "box": [
-     1346,
-     1290,
-     1397,
-     1337
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -126,6 +124,23 @@
    },
    "outputs": {
     "decor.svg": "32a93a9de355a28e566fd967202772e78fe9af9f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9880c751365ef7d453d1c7afac323fbbf08deb6d",
+    "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   },
+   "outputs": {
+    "decor.svg": "ceb28a1e2573df2cbc5d296a693a8ecebbef85c3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
