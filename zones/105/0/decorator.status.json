@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "39bb955001a404c8a487e179d195f5c972fb76c5",
+    "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "shared-necropolis-name",
-   "text": "Exits z2xa, z2xe and z2xg share the label exit.zone_line:z2xa, as exits.json merges them. Its anchor, arrow and leader are at z2xg (908, 1012), the nearest to the free ground south of the wall. z2xa (918, 854) and z2xe (980, 972) have no arrow of their own.",
+   "text": "Exits z2xa, z2xe and z2xg share the label exit.zone_line:z2xa, as exits.json merges them. Its anchor, arrow and leader are at z2xg. A label carries one arrow only, so those of z2xa and z2xe are shapes in decor.svg (arrow.z2xa, arrow.z2xe).",
    "applies_to": {
     "box": [
      780,
@@ -43,7 +61,7 @@
   },
   {
    "id": "necropolis-leaders",
-   "text": "Four Eldieme Necropolis names stand outside the downs with a leader, two of them on the sea, as nothing that size fits between mounds, ruins and roads. The leader of z2x8 crosses three lines and that of z2xa two: their own barrow, the mound's arch and the outer wall.",
+   "text": "Four Eldieme Necropolis names stand outside the downs with a leader, two of them on the sea, as nothing that size fits between mounds, ruins and roads. The leaders of z2x8 and z2xa each cross their own burrow's side and the outer rock wall, which N-11 allows; svgq leaders counts that as one too many. The anchors of the four are in the middle of the burrows, not on the exit points.",
    "applies_to": {
     "box": [
      690,
@@ -151,7 +169,7 @@
   },
   {
    "id": "trees-moved",
-   "text": "Trees follow the game map, but five are moved to clear ledges or a leader; the largest move is about 90 px. They are leafy stencils, the game's are bare: there is no stencil for a bare tree.",
+   "text": "Trees follow the game map, but four are moved to clear ledges or a leader, by about 60 px at most. They are leafy stencils, the game's are bare: there is no stencil for a bare tree.",
    "applies_to": {
     "box": [
      615,
@@ -202,6 +220,23 @@
    "outputs": {
     "decor.svg": "550db6269ff7e9a2c5f36cc23240de21f064676e",
     "labels.json": "c75184ed599d4054eb14c9230a58755c6b0f606d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "39bb955001a404c8a487e179d195f5c972fb76c5",
+    "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   },
+   "outputs": {
+    "decor.svg": "c1cb5534cb49ac3579095edbb71b148a5a1ceae6",
+    "labels.json": "bbb27ed03c8e1e6401af2221ee8851f8a7b0a619"
    }
   }
  ]

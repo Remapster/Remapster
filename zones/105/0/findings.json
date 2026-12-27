@@ -129,6 +129,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Drawn anew as a bare dead tree: a slim dark trunk that runs out into roots, no line across its foot, forked bare branches at the top and sides. It stays inside the rock edge, where the game map lets it reach over, so that no branch crosses the wall. The name has not moved.",
+     "changed": [
+      "arbor.trunk",
+      "arbor.branches"
+     ]
     }
    ]
   },
@@ -159,6 +170,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved to (729, 746), the game map's place, on the free ground between the exit arrow, the ruin wall and the ledge south of it.",
+     "changed": [
+      "tree.3"
+     ]
     }
    ]
   },
@@ -267,6 +288,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader now leaves the name from below, runs down at x 758 between the arch and tree.1 and bends once into the burrow. It crosses the rock wall and the burrow's side only. The name moved up 11 px and left 2 px to give it room, away from the tunnel to Beaucedine Glacier.",
+     "changed": [
+      "exit.zone_line:z2x8"
+     ]
     }
    ]
   },
@@ -297,6 +328,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader ends at (1138, 845) in the middle of the chamber and crosses the side once, from the east. The leader of z2xi got the same: its end was beside the burrow's side too.",
+     "changed": [
+      "exit.zone_line:z2xc",
+      "exit.zone_line:z2xi"
+     ]
     }
    ]
   },
@@ -327,6 +369,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "A label can carry only one arrow, so the two others are drawn in decor.svg in the size and shape compose gives the arrow of z2xg: south-east at the open end of the burrow of z2xa, south-west at that of z2xe. Both are clear of ruin walls and trees. They do not follow if the label moves. The name stays; its leader now ends in the middle of the burrow of z2xg, 3 px further west.",
+     "changed": [
+      "arrow.z2xa.shaft",
+      "arrow.z2xa.head",
+      "arrow.z2xe.shaft",
+      "arrow.z2xe.head",
+      "exit.zone_line:z2xa"
+     ]
     }
    ]
   },
@@ -358,6 +414,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each gatehouse is now two piers with the floor open between them, about 8 px clear, and no line across. svgq reach reports no ink closing either way. The piers of the Artisan Bridge stand about 5 px north-west of the data's, to keep clear of the coast; those of the other bridge join the rock at the bridge head.",
+     "changed": [
+      "gatehouse.artisan.north",
+      "gatehouse.artisan.south",
+      "gatehouse.bolieevre.west",
+      "gatehouse.bolieevre.east"
+     ]
     }
    ]
   },
