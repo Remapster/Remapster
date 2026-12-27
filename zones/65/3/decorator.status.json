@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62",
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -54,45 +72,6 @@
    },
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "streams-need-floor-cut",
-   "text": "For F006 the two streams are drawn as water.stream-west and water.stream-east, but floor-1 lies over them and hides them. Please cut them out of floor-1, with no wall or ledge along them: the thin edge is mine. The bridges floor-2 and floor-3 stay whole above the east one. West: M773,1049 L777,1053 L787,1053 L794,1047 L794,1037 L784,1027 L787,1012 L792,1002 L807,997 L813,988 L824,974 L837,967 L842,952 L861,944 L877,948 L886,952 L891,967 L896,973 L911,980 L916,980 L916,977 L904,966 L902,954 L897,948 L874,940 L866,931 L855,931 L842,936 L833,945 L827,954 L825,964 L816,970 L813,980 L804,986 L793,987 L784,994 L776,1002 L771,1018 L772,1036 Z East: M1111,996 L1124,999 L1130,1008 L1139,1011 L1146,1021 L1144,1030 L1131,1032 L1130,1040 L1125,1046 L1125,1066 L1130,1072 L1130,1079 L1144,1083 L1147,1095 L1152,1101 L1172,1108 L1170,1101 L1160,1094 L1156,1079 L1144,1077 L1131,1062 L1131,1053 L1139,1040 L1152,1034 L1158,1028 L1157,1018 L1147,1010 L1134,1001 L1127,987 L1114,985 L1105,973 L1100,973 Z",
-   "applies_to": {
-    "box": [
-     771,
-     931,
-     1172,
-     1108
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "closed-houses",
-   "meant": true,
-   "text": "The four stilt houses, which nobody enters, are half circles with a ring, as F008 asks. They cover the bulge of the court wall, the short front walls (wall-36, wall-37, wall-53, wall-54) and a few px of the terrace under the overhanging house. So decor-check reports their fill on those walls: that is meant.",
-   "applies_to": {
-    "box": [
-     876,
-     904,
-     1172,
-     1144
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -134,6 +113,44 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "closed-houses",
+   "meant": true,
+   "text": "The four stilt houses, which nobody enters, are drawn as on 65/1, after F008: round side into the hill, shallow front to the court. They cover the bulge of the court wall, and the court wall reaches each of them on both sides. decor-check reports their fill on those walls: that is meant.",
+   "applies_to": {
+    "box": [
+     877,
+     893,
+     1174,
+     1156
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "house-fronts-doubled",
+   "text": "Each house now draws its own front, so the short front walls wall-36, wall-37, wall-53 and wall-54 lie about 1 px beside it and make the front look thicker than the rest. They can go, if nothing else needs them.",
+   "applies_to": {
+    "box": [
+     883,
+     910,
+     1165,
+     1138
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -168,6 +185,23 @@
    },
    "outputs": {
     "decor.svg": "672d2ee57ac98e2cb8e43c2ddbe30b7e77019183",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62",
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "decor.svg": "eb8c0d5792c4df413c99bf97aa5edb7c3ad0c700",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
