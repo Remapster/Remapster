@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "965a3747f32dc26ce75fcf9ee5b0b89f6004983d",
+      "drawing.svg": "a426f65f74c7d67e3304245d426fc421fbf70540",
+      "labels.json": "1a403db9e6921ff30579d43b2cfeef44d4c36bd7",
+      "map.svg": "daed10bc6ffa6fd4bef79206bc21d23133e6bb82"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "M-10/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The lighthouse tower runs into the coast and into the wall of its chamber"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "L-10/d2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The opening of the lighthouse chamber is twice as wide as its arch"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "L-10/d2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The steps at the arch of the lighthouse are not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "J-8/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The ledge at the north-east ramp of Vomp Hill ends in a blunt stub"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "format": "remapster-findings/2",
+ "map": "107/0",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:01Z",
+   "reviewed": {
+    "decor.svg": "965a3747f32dc26ce75fcf9ee5b0b89f6004983d",
+    "drawing.svg": "a426f65f74c7d67e3304245d426fc421fbf70540",
+    "labels.json": "1a403db9e6921ff30579d43b2cfeef44d4c36bd7",
+    "map.svg": "daed10bc6ffa6fd4bef79206bc21d23133e6bb82"
+   },
+   "coverage": {
+    "H-5": "the way north bends west and fades open as in the height map; sides match the cliff foot, arrow clear of the opening",
+    "H-6": "both cliff lines follow the foot of the bank, the way stays open; road begins where the texture has it",
+    "E-6": "the west way to North Gustaberg turns west and fades open, on the low ground of the height map; the tall drop near (575, 775) lies past the drawn way",
+    "E-7": "both sides follow the cliff foot, the west nook is on the game map too, road starts as in the texture",
+    "F-7": "only the corner of the cliff line, joined and on the bank",
+    "G-7": "west cliff on the bank foot, road as in the texture",
+    "F-8": "cliff, one pit with its rock, the green rock closed as on the game map; road fits the texture",
+    "G-8": "road fork right, the cliff spur is open to the south and as wide as in the height map",
+    "H-7": "cliffs and road fit; the fork to the north way is clear",
+    "I-7": "cliff and the north foot of Vomp Hill on the height step; the wide road fits the texture; the fence near (1130, 890) is rightly left out",
+    "H-8": "closed rock hill as in the height map (game map has its arc); west ramp of Vomp Hill at d4 has its gap and outer line, open to the south",
+    "I-8": "three terraces with a ledge at each step, tone lighter upward; no line across a way",
+    "J-7": "gate to Bastok Markets open at its mouth with steps and dashed sides, road runs into it; cliff on the bank",
+    "K-7": "cliff only, right; the straight traced lines are data edges, left out",
+    "J-8": "both north-east ramps have their gap and outer line, free of ink; the short end of wall-ta21ee at (1244, 985) is blunt; Vomp Hill stands beside the hill, clear of the ledge and the cliff, and no place on the hill holds the name",
+    "K-8": "cliff bulge and the closed hill match the height map; no way up it, so paper inside is right",
+    "L-7": "coast on the bank edge, its north end fades open as on the game map; arrow clear of the tunnel",
+    "M-7": "open sea only, the wash fades softly to the north as on the game map",
+    "L-8": "gate to Bastok Mines open with steps and dashed sides; the land wall joins the coast, water stops at the shore line",
+    "D-8": "The Fumaroles stands on paper beside the pits, clear of the wall and near its place on the game map",
+    "E-8": "pits brown up to their line, rocks beside them open, each on its dark spot in the texture; road clear of them",
+    "D-9": "the way to Dangruf Wadi bends as on the game map and fades open; the seam at x 540 does not show",
+    "E-9": "pits and rocks in place, dry as the texture shows; cliff lines on the bank foot",
+    "F-9": "south cliff on the bank foot, jogs kept simple",
+    "G-9": "both sides of the spur joined at the bank foot; the low ground south of it is scenery no path reaches and stays paper, as on the game map",
+    "H-9": "road and south cliff fit; the foot of the west ramp opens between its outer line and the ledge",
+    "I-9": "three ledges on their height steps; the south ramp onto the top has its gap and outer line",
+    "H-10": "cliff corner on the bank foot, the tilted scenery behind it left out",
+    "I-10": "bay in the cliff as on the game map, road widens to the east as in the texture",
+    "J-9": "east side of Vomp Hill on its steps, wide road as in the texture",
+    "K-9": "road fork to the lighthouse right; the south-east hill has one closed ledge on this side, on its step",
+    "J-10": "bay in the cliff right, the fence near (1310, 1250) rightly left out",
+    "K-10": "ramp of the south-east hill has its gap and outer line; the inlet is as wide as in the height map, coast and cliff join at (1396, 1296)",
+    "L-9": "coast on the bank edge, the rock in the sea is there as on the game map; road right",
+    "L-10": "road ends as in the texture, coast right; the west wall of the lighthouse chamber is missing beside its arch, and the arch's steps are not drawn",
+    "M-10": "the lighthouse tower touches the coast line and lies over the chamber's east wall, which shows as a dark lump; the coast itself is right",
+    "D-10": "only the faded tip of the way to Dangruf Wadi, bare paper else, as on the game map",
+    "D-11": "west end of the coast fades open and the sea thins out softly, as on the game map",
+    "E-11": "coast follows the game map, no data here to hold it against",
+    "H-11": "bare paper right up to the coast line at its foot; the tilted scenery is rightly left out",
+    "H-12": "coast along the game map line, water stops at it",
+    "I-12": "the pointed headland as on the game map, one even line",
+    "J-11": "coast on the bank edge of the height map, which goes before the game map here; no gap at the joins",
+    "K-11": "coast on the bank edge, joined to the corner in J-11",
+    "J-12": "coast goes over from the data to the game map line without a step; sea in full colour",
+    "E-12": "coast on the game map line, sea thins out softly to the west",
+    "F-12": "coast on the game map line, no gap",
+    "G-12": "coast on the game map line, bay right",
+    "F-13": "the south headland as on the game map; sea in full colour round it"
+   },
+   "summary": "South Gustaberg reads clearly: cliffs, road, the terraces of Vomp Hill, pits, coast, gates and exits fit the data and the game map, and every spot can be reached. What is wrong sits at Morhen Lighthouse: the tower runs into the coast and its chamber's wall, and the chamber is open twice as wide as its arch."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "M-10/a2",
+   "box": [
+    1594,
+    1236,
+    1624,
+    1292
+   ],
+   "ids": [
+    "lighthouse",
+    "lighthouse-gallery",
+    "lighthouse-band"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The lighthouse tower runs into the coast and into the wall of its chamber",
+   "text": "Two places make Morhen Lighthouse hard to make out. 1) The right side of the tower lies nearly on the chamber's east wall wall-t4b00b: between (1617, 1268) and (1622, 1283) only a dark lump sticks out beside the tower, and nobody can tell it is a wall. 2) The right end of the gallery, at (1616, 1248), touches the coast line wall-5 at (1618, 1250), so the two run together. Right looks like this: the tower stays whole and upright, with its foot on the closed part south of wall-11; its outline keeps clear paper or floor, about 3 px or more, from the coast; and the east wall of the chamber is either plainly seen as a line of its own or wholly behind the tower. A slimmer tower, or one a few px farther west, may do it. The game map (box 1584 to 1622, 1226 to 1276) draws a slim tower on a wide round base, which is also how it looks in 3D. The arch in the north-west has to stay in sight.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "L-10/d2",
+   "box": [
+    1582,
+    1254,
+    1592,
+    1272
+   ],
+   "ids": [
+    "wall-t4b00b",
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The opening of the lighthouse chamber is twice as wide as its arch",
+   "text": "wall-t4b00b leaves the chamber open from (1587, 1257) to (1585, 1270), about 13 px. In the texture (with --filter dark) and in 3D (mg view at 1576,1254, yaw 125) the arch is only the north-west face, from about (1589, 1256) to (1585, 1261), some 6 to 7 px. South of it the stone wall goes on, along the west side from about (1585, 1261) to (1585, 1270); walkable.geojson has its gap there too. Right looks like this: the wall runs on from (1585, 1270) north to about (1585, 1261), and the chamber is open only at the arch, with floor-2 following that edge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "L-10/d2",
+   "box": [
+    1583,
+    1254,
+    1591,
+    1263
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The steps at the arch of the lighthouse are not drawn",
+   "text": "A short flight leads up through the arch into the chamber: the 3D view at 1576,1254, yaw 125, shows about four steps, and the texture has their lines from about (1585, 1261) to (1589, 1256). F-08 asks for stairs that lead into a building, and both Bastok gates on this map have theirs. Right looks like this: one or two rm-s-stair lines across the climb, in the arch only, once the cartographer has set its width.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "J-8/a1",
+   "box": [
+    1238,
+    976,
+    1248,
+    989
+   ],
+   "ids": [
+    "wall-ta21ee"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ledge at the north-east ramp of Vomp Hill ends in a blunt stub",
+   "text": "wall-ta21ee turns back at (1240, 979) and stops at (1244, 985) with a thick round end, while the other ledge ends at the hill's ramps run out to a point (W-10). The last piece is only about 7 px long. Right looks like this: the end tapers like the one across the gap at (1231, 985), for instance with a somewhat longer or softer last bend; the gap of the ramp stays as wide as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
