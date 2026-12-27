@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.997; all floor 0.994); marked not floor, in none of these shares: 49.9 m.u.² of reached floor: tunnel.ops[2] 23.4 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -37 to -32); tunnel.ops[3] 5.1 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -34 to -30, the west shelf of the cave included); tunnel.ops[4] 6.9 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -34 to -30); tunnel.ops[5] 0 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -31 to -27); tunnel.ops[6] 1.1 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -28 to -21); tunnel.ops[7] 1.9 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -22 to -13); tunnel.ops[8] 2.3 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -16 to -12); tunnel.ops[9] 0.3 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -13 to -10); tunnel.ops[10] 1 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -10 to -5); tunnel.ops[11] 7.8 (back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -5 to -1); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c48fe8c2c1faac091bd1b823158ae847283ae60b",
+    "frame.json": "8cf9ee300d59cc979877ae84722c542d36d6a6d7",
+    "walkable.geojson": "92a32ada98c7820af50528f4d5abfe0d18ca51ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "fork-ledge",
+   "text": "A ledge crosses the fork, and the wall lines do not have it: no tracing setting gives it. The south-west side (the passage to 68/7 and the dead end south) lies at -33 yalm, the north-east side at -36.3. The drop is about 3.5 yalm along its whole length, with no ramp, so it seems to work one way only, from the south-west down to the north-east. Its line in px: 986,949 986,954 987,957 992,962 999,969 1005,972",
+   "applies_to": {
+    "box": [
+     245,
+     236,
+     252.5,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool",
+   "text": "The dark ground east in the north chamber is the bed of a pool, not floor; the game map draws it as water. mg extract water finds no water from above, though the brief lists it. The bank is at -35.8 yalm, the bed at -37.5 to -39.4. The wall lines have neither its shore nor the rock wall round its east side. Shore in px: 988,876 989,880 993,884 995,889 993,893 992,899 994,904 997,906 1001,906. Rock wall in px: 1001,906 1008,902 1012,898 1014,894 1013,890 1010,888 1007,881 1005,878 1001,877 993,876 988,876. The thin shapes over it are roots and water plants.",
+   "applies_to": {
+    "box": [
+     247,
+     218.5,
+     254,
+     227
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-shelf",
+   "text": "The cave has a low, sloping shelf along its west wall, at -32.5 to -30 yalm over a floor at -33.7. It is floor of the cave, and the wall stands behind it. Its edge is a step of 1 to 2 yalm without a line of its own; in px: 1046,1015 1049,1021 1049,1024 1046,1031 1044,1040 1044,1042. The game map draws no edge there.",
+   "applies_to": {
+    "box": [
+     259.5,
+     253,
+     262.5,
+     261.5
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-on-game-map",
+   "text": "The game map leaves out two ways that have real floor: the passage west to 68/7, cut straight at px x 960 and to be left open, and the dead end south of the fork, closed by rock and roots at px 992,1003.",
+   "applies_to": {
+    "box": [
+     239.5,
+     237.5,
+     250.5,
+     251.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-past-exit",
+   "text": "The exit to Wajaom Woodlands is at px 1024,1152, where the game map lets the tunnel fade out. The data's floor goes on past it, east and then north, to a straight cut at px y 1120. That is the way past the exit, not a second way of this map. The cut is open; no other map of the zone joins it.",
+   "applies_to": {
+    "box": [
+     256,
+     279.5,
+     268,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceiling-pieces",
+   "text": "The upper floor pieces in the brief (levels 1 and 2, bridges and bars such as P29, P28, P5 and P10) are no floor and no bridges: they are the back of the tunnel's rock ceiling, 8 to 11 yalm over the floor. Draw none of them and no walls-hidden under them. The map has one storey.",
+   "applies_to": {
+    "box": [
+     239.5,
+     217.5,
+     269.5,
+     292.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes the rock ceiling and what hangs from it. The game map draws none of that; every shape it draws is still there.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c48fe8c2c1faac091bd1b823158ae847283ae60b",
+    "frame.json": "8cf9ee300d59cc979877ae84722c542d36d6a6d7",
+    "walkable.geojson": "92a32ada98c7820af50528f4d5abfe0d18ca51ce"
+   },
+   "outputs": {
+    "trim.json": "cd221690c0699c501e123aba4cb786436283cb02"
+   }
+  }
+ ]
+}

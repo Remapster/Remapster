@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "99097195efddde001aa90cd7d7a391f38c89dcdd",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c17d2e7cee91c01fe6620f0a67dde2c88da847dd",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6ffe34bcf4b9191cbf221210ffbac3d3d86c6228",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-label-three-exits",
+   "text": "The three ways to Wajaom Woodlands share one label, as on the game map, though they are a little over the 160 px of E-05 apart (the road ends are about 190 and 275 px apart). There is no room for a label of its own beside the two western ones. exit.zone_line:z1wc and exit.zone_line:z1wi therefore have an arrow and an empty text on purpose; the text is on exit.zone_line:z1wg.",
+   "applies_to": {
+    "box": [
+     920,
+     740,
+     1450,
+     970
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow-directions",
+   "text": "The arrows of the three Wajaom Woodlands exits start at the open ends of their roads and point at the shared label, not west and east as on the game map. That of exit.zone_line:z1wc is steep, to pass clear of the round hall.",
+   "applies_to": {
+    "box": [
+     920,
+     740,
+     1260,
+     970
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-drops",
+   "text": "Four red arrows, at the ledges that run the full width: (1055,1117), (1378,1056), (927,668), (1049,739). The heights and the 3D view show a bank of about 2 to 3.5 yalms at each. That people cannot get up again is judged from the height, not tested in the game. The two half-width ledges have a way past and so no arrow. The stencil is wider than the tunnels, so its head overlaps their walls; it keeps its own size as L-06 asks.",
+   "applies_to": {
+    "box": [
+     880,
+     620,
+     1420,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shrine-tower",
+   "text": "The game map does not draw the tower. It is added as a landmark, because it is the end of the stairway. Its flat back at x 861 is where the data stops, not a measured wall. Its front lies on wall-2 on purpose; decor-check reports that.",
+   "applies_to": {
+    "box": [
+     858,
+     1258,
+     920,
+     1302
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "end-pond",
+   "text": "The east half of the end chamber is drawn as a pond: the 3D view shows a level waterline, lily pads and reeds. The game map does not have this chamber.",
+   "applies_to": {
+    "box": [
+     1050,
+     1286,
+     1082,
+     1326
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-pools",
+   "text": "The dark hollows in the great chamber hold a little shallow water with lily pads in the 3D view. They are not drawn: the game map shows plain ground there, and brief.md does not list them as water. The two round chambers stay plain for the same reason.",
+   "applies_to": {
+    "box": [
+     880,
+     1180,
+     1002,
+     1380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "99097195efddde001aa90cd7d7a391f38c89dcdd",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   },
+   "outputs": {
+    "decor.svg": "b195352f726dd8fed343806b89ac766053cc76c2",
+    "labels.json": "33f902d90ddc5fc25e9e880048d8b03732c91153"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c17d2e7cee91c01fe6620f0a67dde2c88da847dd",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   },
+   "outputs": {
+    "decor.svg": "b195352f726dd8fed343806b89ac766053cc76c2",
+    "labels.json": "c39a9f9496ee0e304cc6417da066f2188dad5b40"
+   }
+  }
+ ]
+}
