@@ -1,0 +1,37 @@
+usage: mg trim [-h] [--file FILE] [--dry-run] [--cover]
+               map
+               {show,validate,add-op,rm-op,set,unset,add-sel,rm-sel,add,rm,restore,history}
+               [args ...]
+
+`mg trim <map> <action> ...` (also `mg extract trim`): schema-checked edits of the surveyor's trim.
+
+positional arguments:
+  map
+  {show,validate,add-op,rm-op,set,unset,add-sel,rm-sel,add,rm,restore,history}
+  args                  add-op L JSON [AT] | rm-op L I | set PATH JSON | unset
+                        PATH | add-sel L target|exclude JSON | rm-sel L
+                        target|exclude I | add NAME [JSON] | rm NAME | restore
+                        N | show [L]. A PATH names a trim first: L0.why,
+                        L0.ops[2].above, L0.target[0].h, L0.tracing.waist_yalm
+
+options:
+  -h, --help            show this help message and exit
+  --file FILE           the trim to edit (default out/trim.json in the
+                        surveyor's sandbox)
+  --dry-run             print the diff, write nothing
+  --cover               run cover on the result (and keep it in the history)
+
+Settings of a trim's walls, all optional (saved in the trim as <trim>.tracing.<name>). Those that begin with city_ are the city-wall-tracer's (built walls), the others the ray-tracer's (natural walls and cliffs):
+  tracers  which tracers run on the trim: "both", or "city-wall-tracer" alone (no natural lines) (default both; both or city-wall-tracer)
+  city_shortest_line_yalm  a built line standing alone and shorter than this goes (a crate, a stall); the limits for lines that touch others and for loops follow it (default 4; 2 to 8 yalm)
+  city_deepest_line_yalm  a built line further than this under the trim's top surface goes: it belongs to a floor below (default 8; 5 to 20 yalm)
+  waist_yalm  height over the floor of the level rays: a natural wall lower than this gives no line (default 1; 0.3 to 5 yalm)
+  cliff_drop_yalm  how far the ground must fall past the floor's edge to be a cliff (default 1; 0.5 to 10 yalm)
+  cliff_run_yalm  how far out it may take to fall that much: smaller asks for steeper cliffs (default 1; 0.25 to 5 yalm)
+  reach_yalm  how far past the floor's edge a wall or a cliff is looked for (default 2; 0.5 to 8 yalm)
+  gap_yalm  a gap along the floor's edge with nothing hit that a line still runs over (default 3; 0 to 20 yalm)
+  jump_yalm  two neighbouring hits further apart than this break the line (default 3; 0.5 to 20 yalm)
+  shortest_line_yalm  a natural line standing alone and shorter than this goes; the limits for pieces, loops and clutter follow it (default 8; 4 to 40 yalm)
+  ignore_objects_sq_yalm  a hole in the floor smaller than this is a thing standing on it (a rock, a crate), not a wall (default 40; 0 to 400 square yalm)
+  smoothing_px  how far each way along a natural line its points are averaged (default 6; 0 to 20 px of the 2048 px frame)
+  ray_spacing_yalm  distance between rays along the floor's edge (default 0.25; 0.1 to 1 yalm)
