@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "cf57df1a30dd900dd76240967c4df3af5e7dbcf9",
+      "drawing.svg": "ad8e79798b63d8807ed09134f3067f595890c035",
+      "labels.json": "0b1df792e4268927ae1d65d7df213793bc46b580",
+      "map.svg": "7edf8c8f1adf41ca997ad07e78a57357339512c1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-7/a3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No one-way arrow at ledge-2"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Head of the north arrow touches the cliff"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arrow's light border pales the ledge and the cliffs"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "J-9/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The beach tunnel's exit has no arrow"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-9/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two small rocks are square on two sides and off their place"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
