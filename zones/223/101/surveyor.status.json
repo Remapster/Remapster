@@ -1,0 +1,186 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cabins 0.995; all floor 0.995); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ff6b9c77857a130935854776189257b5e63ca248",
+    "walkable.geojson": "041504c6b061eff5598015aa872b081469e371b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bow-behind-rail",
+   "text": "The bow of the bridge, north of the rail at y 134 to 138, is floor nobody reaches (heights -5.3 to -4.5). The picture shows it, and the wall lines give only the steering stand in its middle (x 244 to 268, y 108 to 138). Its outer wall is the arc under the slanted windows: take it from the texture and height maps. The dark blue panes are windows, not water.",
+   "applies_to": {
+    "box": [
+     218,
+     82,
+     294,
+     138
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-stairs",
+   "text": "These stairs climb north from -1.0 at y 262 to 3.1 at y 218 and lead to the Main Deck (223/0). The way is open at the top, the north end. The short lines across them in the wall preview (y 222 to 233) are steps, not walls. The strip at the top, x 244 to 268 and y 217 to 220, lies over the edge of the landing at -2.0 below: this is the only walkable floor the trim hides, and level L1 is this top step only.",
+   "applies_to": {
+    "box": [
+     244,
+     218,
+     268,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-stairs",
+   "text": "Two short flights lead down from the side rooms (-1.0) to the landing in the middle (-2.0), and one flight leads north from the landing to the bridge (about -4). They are open to walk: the wall lines at x 234 and x 278, y 200 to 223, lie on the steps of the short flights and are not walls.",
+   "applies_to": {
+    "box": [
+     230,
+     172,
+     282,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "solid-blocks",
+   "text": "The two pale gaps beside the deck stairs (x 230 to 243 and x 269 to 282, y 223 to 236) have no floor in the data. They are solid, not rooms the trim opened.",
+   "applies_to": {
+    "box": [
+     229,
+     223,
+     283,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors",
+   "text": "Doors stand between the side rooms and the corridor (y 235, x 208 to 227 and x 285 to 304) and before the saloon (y 314, x 246 to 266). The floor runs through them, so the ways are open. The narrow loops in the wall preview beside them are the open door leaves.",
+   "applies_to": {
+    "box": [
+     205,
+     224,
+     307,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boarding-doors",
+   "text": "Closed double doors end the two side arms, at x 175 and x 337. Outside each is a small platform on the hull, which belongs to the Main Deck map (223/0); the brief lists no passage here, and this map's floor ends at the doors. The four dark bars outside (x 161 to 171 and x 341 to 351) are the supports under those platforms: neither floor nor wall of this map.",
+   "applies_to": {
+    "box": [
+     161,
+     250,
+     351,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "saloon-furniture",
+   "text": "The counters along both long walls of the saloon (x 218 to 224 and x 288 to 294, y 355 to 389) are furniture nobody walks on. The wall preview follows their front; the room's wall stands behind them, at x 218 and x 294.",
+   "applies_to": {
+    "box": [
+     217,
+     350,
+     295,
+     394
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-desks",
+   "text": "The desks (x 220 to 226 and x 286 to 292, y 134 to 172) and the pipes and gauges (x 207 to 218 and x 294 to 305, y 173 to 198) stand on the bridge's floor before its walls. The preview follows the front of the desks; the wall is behind them, at x 218 and x 294.",
+   "applies_to": {
+    "box": [
+     207,
+     134,
+     305,
+     198
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ff6b9c77857a130935854776189257b5e63ca248",
+    "walkable.geojson": "041504c6b061eff5598015aa872b081469e371b3"
+   },
+   "outputs": {
+    "trim.json": "298503745f69df52023ac073a4b9a406a534c4ac"
+   }
+  }
+ ]
+}

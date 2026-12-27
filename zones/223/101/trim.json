@@ -1,0 +1,21 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cabins",
+   "why": "the whole deck of cabins below the main deck: bridge, corridors, stairs and saloon",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "ceilings of the cabins, about 3 yalms over their floor"
+    }
+   ]
+  }
+ ]
+}
