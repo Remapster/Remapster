@@ -61,6 +61,112 @@
     ],
     "outputs": "f9db64ffe93056aa"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caverns 0.982; all floor 0.982); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "upper-levels-no-floor",
+   "text": "Levels 1 and 2 (the pieces the brief lists as bridges, arches and ledges, P86 'crosses the floor' among them) are no storeys and no bridges. As far as I looked they are tops of roots and rock shelves on the cave walls. They count as floor because the path search is off for this map (reach: off in frame.json), so every flat face counts. Draw one level only: no bars, no dashed lines under them. The cave floor lies at about -31.3 to -26.3; level 0 higher than that is rock wall too.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-is-reached",
+   "text": "The cave is entered by warps only and has no exit on foot. I take it as ordinary floor and not as a part players cannot reach (F-03), since the game map draws all of it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-north",
+   "text": "A warp (mesh warp22) stands on the floor in the middle of the small north chamber. The cave has no opening there.",
+   "applies_to": {
+    "box": [
+     246,
+     190,
+     248,
+     192
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-south",
+   "text": "A warp (mesh warp21) stands on the floor in the middle of the small chamber at the south-west end. The cave has no opening there.",
+   "applies_to": {
+    "box": [
+     229,
+     301,
+     232,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-rock-patches",
+   "text": "The dark patches on the tunnel floors, here and in other tunnels, are grey rock level with the floor: no holes and no water. The map has no water.",
+   "applies_to": {
+    "box": [
+     262,
+     234,
+     290,
+     242
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   },
+   "outputs": {
+    "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e"
+   }
   }
  ]
 }

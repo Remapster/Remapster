@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "caverns", "why": "the whole cave: one floor, no storey over another",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "cut", "h": -25.2, "why": "the rock ceiling over tunnels and chambers. A fixed height, since `above` would follow the root tops and rock shelves the data counts as floor; the cave floor lies at -31.3 to -26.3"},
+           {"op": "drop", "names": ["root_pla4_6"], "why": "thick roots on the tunnel walls that hang over the edge of the floor"}]}]}
