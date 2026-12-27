@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "pool-shore",
-   "text": "The pool against the east wall of the pool chamber is cut out of the floor, as the game map tints it. It needs its water and, on the side of the floor, its edge: 926,857 914,866 905,879 897,892 904,908 914,926 928,934. On the east it reaches the wall. Until the water is drawn the cut-out looks like bare paper.",
+   "text": "The pool against the east wall of the pool chamber is cut out of the floor, as the game map tints it. Its shore was rounded in r1 (F001): the water and its edge have to follow the new points on the side of the floor: 926,857 920,859 914,865 908,872 903,879 899,885 897,890 897,895 899,901 903,907 907,914 911,921 916,928 922,933 928,934. On the east it reaches the wall.",
    "applies_to": {
     "box": [
      896,
@@ -54,7 +71,7 @@
   },
   {
    "id": "rock-faces",
-   "text": "Three ledges part the upper way from the lower one, 8 to 10 yalm high: (874,668) to (921,607), (996,1001) to (1057,1049), (1120,1383) to (1181,1427). The game map draws the last one as an open junction and leaves out the lower way at the other two. The line stands at the top edge of the rock. Whether people jump down there is not known from the data, so no one-way arrow is asked for.",
+   "text": "Three ledges part the upper way from the lower one, 8 to 10 yalm high: (874,668) to (921,607), (996,1001) to (1057,1049), (1120,1383) to (1181,1427). The game map draws the last one as an open junction and leaves out the lower way at the other two. The line stands at the top edge of the rock. The data does not say whether people jump down there; the arrows are the decorator's, by F002.",
    "for": [
     "decorator",
     "reviewer"
@@ -102,7 +119,7 @@
   },
   {
    "id": "pedestals",
-   "text": "The outlines in the northern chamber are pedestals of rock, about 1.6 yalm high and more, with crates and jars on them. They are not holes, and their tops are left out of the floor. Pairs that touch are one outline.",
+   "text": "The mounds of rock in the northern chamber, about 1.6 yalm high and more, with crates and jars on them, have no outline in my drawing since r1 (F003): plain floor lies there, for the decorator's circles. Centres and radii in px, from the texture: (1007,378) 6, (1019,377) 6, (1009,407) 6, (1010,435) 6, (1037,443) 8, (1055,422) 8, (1034,405) 7, (1031,415) 7, (1058,399) 7, (1068,398) 6, (1054,470) 6, (1054,479) 6. They are no holes. The missing ledge lines round them are meant.",
    "applies_to": {
     "box": [
      1000,
@@ -164,6 +181,21 @@
    },
    "outputs": {
     "drawing.svg": "ecc4e61bd91d5845c12932121966ffb44b651477"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   },
+   "outputs": {
+    "drawing.svg": "16dba9b647e59fbc459082d2b659d02982059064"
    }
   }
  ]

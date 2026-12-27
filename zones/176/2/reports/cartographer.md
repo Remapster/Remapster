@@ -1,10 +1,13 @@
-# Report, map 176/2, round r0
+# Report, map 176/2, round r1
 
-No remarks and no findings were open.
+## This round
+- F001: the shore of the pool is rounded; the ends stay on the wall.
+- F003: the eight outlines of the mounds in the northern chamber are out, plain floor lies there. The decorator draws the circles.
+- Nothing else changed. The drops check now also lists the sides of the mounds; that is meant.
 
 ## What I drew
 - All walls as natural rock, following the traced lines, with fewer points and closed corners. Floor is natural ground throughout.
-- Three ledges at the rock faces, the crossing of the two tunnels on two levels, the opening of door _4w6 at its true width, the pedestals in the northern chamber.
+- Three ledges at the rock faces, the crossing of the two tunnels on two levels, the opening of door _4w6 at its true width.
 - The parts the game map leaves out: northern chamber, northern hall, lower way, west tunnel.
 
 ## Moved or left out on purpose
