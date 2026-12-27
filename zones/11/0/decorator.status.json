@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c6db6731d246006fbbc0266853457e50e6f38e6a",
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -76,6 +94,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "small-one-way-arrows",
+   "text": "The two one-way arrows in the timber hall are smaller than the stencil's own size (L-06) on purpose. At full size each would cover the whole hall and its head would miss the lower deck, which E-09 asks for.",
+   "applies_to": {
+    "box": [
+     1398,
+     1276,
+     1450,
+     1366
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -93,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "60859dde446b6324c0434f6befd51507e3114f1f",
+    "labels.json": "63e3768ed7cb9b9f797db1e6b12c4cd00cb07f1e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c6db6731d246006fbbc0266853457e50e6f38e6a",
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   },
+   "outputs": {
+    "decor.svg": "a99013ac15089e7a3b6e23a91e13f50628da1f80",
     "labels.json": "63e3768ed7cb9b9f797db1e6b12c4cd00cb07f1e"
    }
   }
