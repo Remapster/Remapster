@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/7",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -68,6 +68,35 @@
     "F-11": "unchanged, dead end closed"
    },
    "summary": "The map is sound and ready but for one thing no role can change: the floor has a single tone though it climbs 50 yalm, which is now a finding for compose. The exit arrow points at its name, and the four thick columns in the big hall are drawn as small closed walls."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:17Z",
+   "reviewed": {
+    "decor.svg": "3f655cf9e52a38e1a8c183891f5a9c418c191228",
+    "drawing.svg": "90fe2be3e5b4961d6322927ff9528d1ed6c11109",
+    "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796",
+    "map.svg": "26d732b51dac4d5935ae79dfa99d887ba57fe15a"
+   },
+   "coverage": {
+    "J-6": "ledge-2 along the foot of the west bank: step of 1.5 yalm or more there, end open and tapered where the ground rises gently",
+    "J-7": "ledge-2 joins the cave wall and follows the foot of the bank; columns clear",
+    "K-7": "ledge-3 joins the rock and ends open on the gentle side; way past the column free",
+    "K-6": "ledge-1 crosses the neck from corner to corner at the 1.9 yalm sill, arrow crosses it the right way; its light border pales the ledge and the neck's walls (finding for compose); ledge-3 follows the foot of the east bank; column clear of the arrow",
+    "K-5": "top of the round hall as before; nothing of the arrow shows here",
+    "L-5": "tunnel to 68/6 open and fading, untouched by the arrow",
+    "L-6": "arrow's head lies on the floor of the round hall with room round it, clear of the walls and of the way to 68/6",
+    "I-6": "ledge-4 joins the west wall and follows a drop of 1.5 to 3 yalm; the easy side to the east stays open, so the way between 68/2 and both tunnels is free",
+    "I-7": "unchanged, both tunnels open and joined",
+    "H-7": "unchanged, west end of the tunnel closed",
+    "I-8": "unchanged, east end of the tunnel closed",
+    "E-10": "unchanged, clean; still the same tone as the hall (F004)",
+    "F-10": "unchanged, exit arrow and fading way fine",
+    "E-11": "unchanged, no change of tone on the slope (F004)",
+    "F-11": "unchanged, dead end closed"
+   },
+   "summary": "The sill into the round north-east hall now has its ledge and red arrow, and the banks in the big hall and the drop by the way to 68/2 have their lines. All ways are open and joined. What is left is for compose: one tone for the whole floor, and the arrow's light border that pales the lines beside it."
   }
  ],
  "findings": [
@@ -240,6 +269,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the hall and the exit tunnel, 50 yalm apart in height, have the same colour in map.svg, and there is one tone shape. It waits for compose."
     }
    ]
   },
@@ -269,6 +305,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 runs from the west wall to the south corner of the neck and meets both. Measured across it, the floor falls from -33.15 to -34.98 yalm just at the line."
     }
    ],
    "role": "cartographer",
@@ -286,7 +329,7 @@
    "category": "missing",
    "title": "The drop into the round north-east hall has no ledge",
    "text": "Between the large hall and the round hall lies a sill of about 1.9 yalms (-33.1 above, -35.0 below), the same sill as at 68/2 (1435, 987) and 68/3 (1050, 742), which both have a ledge and a red arrow. Here the way looks open in both directions, and it is the way to 68/6. Right: a ledge (W-05) from the west wall near (1437,759) by (1445,760) and (1449,763) to the south corner near (1452,766).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -314,6 +357,13 @@
      "changed": [
       "one-way.round-hall"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The red arrow crosses ledge-1 to the north-east, from the big hall down into the round one; its tail and head lie on the floor of the right halls and the red touches no wall. That its light border pales the lines is a finding of its own, for compose."
     }
    ],
    "role": "decorator",
@@ -328,7 +378,7 @@
    "category": "missing",
    "title": "The one-way drop into the round hall needs a red arrow",
    "text": "Goes with the finding on the missing ledge there. People can jump down from the large hall into the round hall and not come back, so the stencil rm-one-way (E-09) belongs on it, as on 68/2 and 68/3: anchor on the new ledge near (1446,761), pointing north-east, from the large hall into the round one.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -358,6 +408,13 @@
       "ledge-3",
       "ledge-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-2 and ledge-3 follow the outer foot of the two banks, where the floor rises 1.5 to 2 yalm within about 1 yalm. They join the cave wall, and end open where the ground rises gently. One line on each bank is what was asked for."
     }
    ],
    "role": "cartographer",
@@ -375,7 +432,40 @@
    "category": "missing",
    "title": "The raised bank has no line, 68/4 draws the same one",
    "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the two banks at the inner corners of the large hall, round (1310,828) and (1385,838) have none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "K-6/d2",
+   "box": [
+    1434,
+    752,
+    1454,
+    776
+   ],
+   "ids": [
+    "one-way.round-hall",
+    "ledge-1",
+    "wall-te0102",
+    "wall-t8f886"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The one-way arrow's light border pales the ledge and the walls beside it",
+   "text": "In the neck between the big hall and the round north-east hall, about 12 px wide, the light border of one-way.round-hall lies over ledge-1 and over the walls on both sides, so the ledge and some 15 px of each wall are drawn washed out, while the lines round them are full brown. L-06 has the halo round a symbol take away fills but no line. Right: the border only lightens the floor, and ledge-1 and the walls keep their full colour, with the red arrow on top. The arrow's place and direction are right, and the decorator cannot make the stencil smaller, so nothing is to be moved.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

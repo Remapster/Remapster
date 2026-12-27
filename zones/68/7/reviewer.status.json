@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -116,7 +116,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3f655cf9e52a38e1a8c183891f5a9c418c191228",
+      "drawing.svg": "90fe2be3e5b4961d6322927ff9528d1ed6c11109",
+      "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796",
+      "map.svg": "26d732b51dac4d5935ae79dfa99d887ba57fe15a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "E-10/d3",
+       "severity": "medium",
+       "category": "design",
+       "title": "Connected floor gets one tone, though it climbs from -34 to 16 yalm"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "K-6/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The one-way arrow's light border pales the ledge and the walls beside it"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -131,7 +162,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     },
+     "cartographer": {
+      "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     },
+     "decorator": {
+      "drawing.svg": "90fe2be3e5b4961d6322927ff9528d1ed6c11109",
+      "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -159,6 +218,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

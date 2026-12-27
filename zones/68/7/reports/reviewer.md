@@ -1,13 +1,15 @@
-# Review r1 of map 68/7, Aydeewa Subterrane
+# Review r0 after the zone review, map 68/7, Aydeewa Subterrane
 
-The arrow and the four columns are put right. Nothing is left for a role; one finding goes to the editors, for compose.
+The three findings of the zone review are put right. Two findings are open, both for compose.
+
+I had missed the sill into the round north-east hall in my first two reviews: `measure.py drops` listed two short pieces of it, and I put them down as folds at the cave wall. I had also called the drop by the way to 68/2 (ledge-4) a slope; on its west side it falls 1.5 to 3 yalm, so the line is right.
 
 ## What I am unsure of
 
-- **One tone for all heights** (medium, compose). I saw the single tone in the finished map myself. That neither tone points nor a divided floor help, and that walls across the ways bring the shades out, is what the cartographer reports from its own tests; I did not repeat them. If it holds, other caves and dungeons with one connected floor should show the same fault.
-- **The four columns in the big hall** are drawn now, by their size (W-08). The game map draws none, so an editor may still prefer them gone (M-03).
-- **The round cave at (832, 1248)**: still no finding. The data flags water there and has no walkable floor in the middle, and the ground is darker than its rim, so it could be a shallow pool. The game map draws plain ground, and S-01 goes by that. Somebody who knows the place in the game could settle it.
+- **The upper step of the two banks in the big hall** has no line. By the cartographer's measure it is 1.5 to 2 yalm too and steep in part. The zone review asked for one plain line, as on 68/4, so I left it at that.
+- **The shelf in the small cave (H-8)** has no line. In the middle of its front it goes up in steps of about 1 yalm, right at the limit; at its ends it is steeper. I find it right without one.
+- **One tone for all heights** (F004): that compose is the cause rests on the cartographer's tests, which I did not repeat.
+- **The four columns in the big hall** are drawn by their size (W-08), though the game map has none.
+- **The round cave at (832, 1248)** could be a shallow pool. The game map draws plain ground, so there is no finding.
 
-## Drops with no line
-
-The nine that `measure.py drops` still lists are thin columns in the north-east cave, narrow folds at the cave wall, and two slopes with an easier side, at (1181, 823) and in the small cave in H-8. None needs a line.
+I saw this map only. I did not compare the ledges and the arrow with those on 68/2, 68/3 and 68/4.
