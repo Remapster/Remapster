@@ -1,0 +1,60 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the one floor of the tree's caves, under the roof of the trunk and tunnels",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "cave ceilings, trunk and upper walls over the floor"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:2842",
+      "0:165"
+     ],
+     "why": "the two great trees on the islands: nobody walks on the tops of their branches, 5 to 10 yalms over the ground"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_bo_w03_h"
+     ],
+     "why": "moss-topped nests on thin feet, 10 yalms and more over the ground: nobody gets on top"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2842",
+      "0:2843",
+      "0:2844",
+      "0:607",
+      "0:619"
+     ],
+     "box": [
+      122,
+      178,
+      140,
+      194
+     ],
+     "h": [
+      -1,
+      12
+     ],
+     "why": "the tip of a branch, its nests and two bushes left hanging 10 to 15 yalms over the water"
+    }
+   ],
+   "tracing": {
+    "cliff_drop_yalm": 0.5
+   }
+  }
+ ]
+}
