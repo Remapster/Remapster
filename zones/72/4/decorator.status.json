@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e7320914f2ca44c5527fa2c617fc6bc00a3f2f4c",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-without-arrow",
+   "text": "The ledge between hall and low court is a 4.5 yalm drop with only a low curb, so by E-09 it would get a one-way arrow. It was tried and left out: at its fixed size (112 px) the arrow lies over a teleporter platform and a column base, and its head on the outer wall. Nor do the files show whether the game lets people jump down there.",
+   "applies_to": {
+    "box": [
+     960,
+     868,
+     1088,
+     936
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "subtitle-not-a-label",
+   "text": "The only name on the game map is the line ~Silver Sea Remnants~ under the title, printed at about (1024, 385). It belongs to the title, which mapgen adds (N-12), so it is no label; labels.json is empty on purpose. The preview shows no title, so whether the finished title carries this second line could not be checked.",
+   "applies_to": {
+    "box": [
+     760,
+     360,
+     1290,
+     415
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-landmarks",
+   "text": "The three teleporter platforms and the four column bases are not on the game map. They come from the texture and height maps and are drawn because they are what a player sees first in the hall. The round tops are platforms, not water. The west and east markers lie about 4 px beside the middle of their platforms; the platforms stand where the data has them.",
+   "applies_to": {
+    "box": [
+     968,
+     912,
+     1080,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e7320914f2ca44c5527fa2c617fc6bc00a3f2f4c",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   },
+   "outputs": {
+    "decor.svg": "269e39a17b42b3a42b8bf9a7cd4eb6eb786b2b67",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
