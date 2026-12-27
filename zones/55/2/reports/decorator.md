@@ -1,6 +1,11 @@
-# Decorator report, 55/2, round r0
+# Decorator report, 55/2, round r1
 
-There were no remarks and no findings.
+## This round
+
+- F003: the east arrow is moved 8 px north, so its head has clear floor.
+- The floorplan changed at the wreck: the stern deck has its front line, open at the steps. My steps fit that opening and stay as they were. The line I asked for is drawn, so that handoff is gone.
+
+There are no remarks.
 
 ## Drawn
 
@@ -16,4 +21,3 @@ Loose planks in the water are left out, as the game map leaves them out.
 
 - The arrows: that people can only drop from the plateaus is the cartographer's finding. I saw the height difference (about 15 against 5 to 7 yalm) and the steep side in 3D, but did not test the way. The arrows are large for the narrow ring.
 - How far the sea should show in the west: the real coasts go on on other maps, the game map shows nothing there.
-- The south-east deck of the wreck lacks a short edge line beside its steps (handoff `wreck-deck-edge`).
