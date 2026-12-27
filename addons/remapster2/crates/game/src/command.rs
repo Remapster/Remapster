@@ -2,6 +2,7 @@
 use rm_core::{
     behaviour::{CONE_FROM, TURNINGS},
     read::find,
+    settings::old,
     state::{Action, Layer, Name},
     widget::Widget,
 };
@@ -74,7 +75,7 @@ fn read(line: &str) -> Command {
         ("edit", "") => Command::Act(Action::Edit),
         ("theme" | "themes", _) => theme(rest),
         // What was called so before there were themes. It says which there are.
-        ("skin" | "layout", _) => Command::Act(Action::Themes),
+        (word, _) if old::is_command(word) => Command::Act(Action::Themes),
         ("share", "") => Command::Act(Action::Share),
         ("reset", "") => Command::Act(Action::Reset),
         ("reset", all) if all.eq_ignore_ascii_case("all") => Command::Act(Action::ResetAll),
