@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "38865b9a702fc9274e24eeb0d883d02e9c8c425c",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline",
+   "text": "The scalloped line round the whole map is the tower's outline from the game map. The data has no geometry for it, so it is traced from the game map, in the pale class rm-s-slope because the game map draws it thinner and paler than the walls. It is no wall and no ledge, and nobody gets there.",
+   "applies_to": {
+    "box": [
+     488,
+     484,
+     1560,
+     1553
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no place names, only the title and the line 'Second Floor' under it, and the brief lists no exit to another zone. The passages to 184/1 and 184/3 get no name (E-04).",
+   "applies_to": {
+    "box": [
+     488,
+     484,
+     1560,
+     1553
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-treads",
+   "text": "The treads are spaced for reading, 7.5 degrees apart, not one per step of the game. They close up to about 2.5 px at the inner rim because the flights are fanned. On both stairs down they stop at x=704, where this map's data ends; the fading piece past it is left plain.",
+   "applies_to": {
+    "box": [
+     640,
+     768,
+     1276,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "38865b9a702fc9274e24eeb0d883d02e9c8c425c",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "decor.svg": "2cc67331f1937b260925505e23c4998835622540",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
