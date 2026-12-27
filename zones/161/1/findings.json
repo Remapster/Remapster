@@ -1,0 +1,75 @@
+{
+ "format": "remapster-findings/2",
+ "map": "161/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:16Z",
+   "reviewed": {
+    "decor.svg": "cef820475f6bb9168ad64f6ebc18c77d6d866fcb",
+    "drawing.svg": "097a6eecd14b79f3921a1af3f73bc004424e6e29",
+    "labels.json": "b4c115aa9a14fca3db3d194b3c682761f4f465ff",
+    "map.svg": "e2bad9ec2cc28f75e42e3b704626a035d7c278c8"
+   },
+   "coverage": {
+    "F-6": "the west outer wall alone, tapering at its free north end as on the game map: clean",
+    "F-7": "north hall: raised middle, its stairs from the west and the way south to the cross-shaped hall match the heights and the game map; joins are closed",
+    "G-7": "north corridor with its corner chamber, and the north room behind _4h5, open 6 px as the way itself is wide: clean",
+    "J-6": "the east outer wall alone, tapering at its free north end as on the game map: clean",
+    "I-7": "the corridor's north-east corner, square and closed: clean",
+    "J-7": "the east outer wall runs straight through: clean",
+    "E-8": "the three west ways fade out as they should; the middle one (floor-11) should not be here, see the finding in F-8; the pale sliver at y 997 is under 1 px and only shows zoomed in",
+    "F-8": "cross-shaped hall, its raised middle and the two aisles match the heights; the middle way at the west gate is drawn open through a closed grille: finding",
+    "G-8": "the aisles end closed at x 889, the raised way runs on to the corridor crossing; south room fine: clean",
+    "H-7": "corridor corners square, six lines for the stairs from 24 to 20: clean",
+    "H-8": "corridor bend, closed on both sides: clean",
+    "I-8": "stairs from 20 to 16 and from 16 to 12 lie where the game map marks them: clean",
+    "J-8": "east gate: the way runs on open between the two towers, stairs before it as on the game map, outer walls meet the towers: clean",
+    "K-8": "the tunnel fades out before the arrow; arrow and name clear: clean",
+    "F-9": "south hall mirrors the north one, stairs and raised middle right: clean",
+    "G-9": "south corridor with its corner chamber; _4h0 is open 6 px, the true width of the way: fine",
+    "F-10": "the west outer wall tapers at its free south end, as on the game map: clean",
+    "J-9": "the east outer wall with its bend to the gate: clean",
+    "J-10": "the east outer wall tapers at its free south end, as on the game map: clean"
+   },
+   "summary": "The map is faithful to the game map and the data: halls, ledges, stairs, rooms and the east gate are right, walls join, and the exit is clear. One fault misleads: the middle way at the west gate is drawn open, though a closed grille stands across it. The ways to the next map are the two aisles beside it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8/a2",
+   "box": [
+    672,
+    979,
+    734,
+    1005
+   ],
+   "ids": [
+    "floor-9",
+    "floor-11",
+    "wall-t26cf2",
+    "wall-1"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The middle way at the west gate is drawn open through a closed grille",
+   "text": "The map shows three open ways west. In 3D (mg view 161 1 --at 733,992 --yaw 270 --pitch -15 --height 25.5) a grille fills the middle one at x 728 from side to side: its lowest rail is about 1 yalm over the floor, with posts down to the floor. The brief lists no door there, so nothing in the data opens it. The game map has a line across at this place, the traced wall-t26cf2 also closes at x 728, and the markers for the next map (map_a, map_b) stand in the two aisles only. The brief's passage at (726, 992) and the walkable floor say only that floor lies on both sides; the floor on this side ends at x 726. As drawn, a player walks west along the raised middle and is stopped at the grille, when the way on is through the north or south hall, down the stairs and along an aisle. Right would be: the raised floor ends at the gate with one plain built wall across it, joined to ledge-t2c978 at y 979 and to ledge-1 at y 1005 (at about x 728 to 732, in place of the two small corners wall-t26cf2 and wall-1); floor-9 ends at that wall, and floor-11, the way past it, goes. The two aisles with floor-10 and floor-12 stay open as they are. If you have proof that players can pass the grille, say so and leave it. Also in: E-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

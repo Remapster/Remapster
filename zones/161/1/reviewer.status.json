@@ -1,0 +1,56 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "cef820475f6bb9168ad64f6ebc18c77d6d866fcb",
+      "drawing.svg": "097a6eecd14b79f3921a1af3f73bc004424e6e29",
+      "labels.json": "b4c115aa9a14fca3db3d194b3c682761f4f465ff",
+      "map.svg": "e2bad9ec2cc28f75e42e3b704626a035d7c278c8"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8/a2",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The middle way at the west gate is drawn open through a closed grille"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, sent back from the cartographer"
+  }
+ ]
+}
