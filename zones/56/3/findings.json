@@ -38,6 +38,42 @@
     "I-10": "third store room; the west deck has no steps, so nobody gets up, yet its line is at full strength"
    },
    "summary": "The map shows every way of the game map with true shapes: all passages are open, both halls have their terraces, bridges and pits, and no wall closes a way. Only three blemishes are left: the terraces and the hall floor below them have nearly the same tone, the flights of the store decks have the colour of natural ground, and one deck nobody can reach is drawn at full strength."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:12Z",
+   "reviewed": {
+    "decor.svg": "6eed016afe7c5ba22661407cef19d214ebea4754",
+    "drawing.svg": "982389af77436852eef567741d86a15887e0bf59",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a2dd6519d33277ad9596937e3a9c4ea76f84ef92"
+   },
+   "coverage": {
+    "G-6": "passage north to 56/1 open and fading, as before",
+    "F-7": "low corridor now a shade darker than the chamber's high end; the step across the ramp is faint and fits H-02",
+    "G-7": "same soft step in the round chamber; north room unchanged",
+    "J-6": "unchanged, passage west open",
+    "K-6": "unchanged, passage east open",
+    "J-7": "hall floor a step darker, the basin has pond water up to its line; a thin lighter sliver along the wall at b4 is hardly visible",
+    "K-7": "unchanged, clean",
+    "F-8": "hall floor a step darker, basin filled with pond water right up to its line",
+    "G-8": "terraces read lighter than the hall; water in the two large and two small basins; bridge and both ways open",
+    "H-7": "passage east open, chamber unchanged, basin edge filled with water",
+    "I-7": "doorway _1ky has its two short walls; the new arrow leads from the north terrace down to the hall between wall corner and rock",
+    "H-8": "water in both basins that reach in; hall floor a step darker, middle room unchanged",
+    "I-8": "south terrace lighter than the hall, small basin with water, passage south open",
+    "J-8": "basin has water up to its line; hall floor a step darker, two faint lighter slivers along the outer wall, too weak to disturb",
+    "E-9": "unchanged, passage west open and fading",
+    "F-9": "unchanged, corridor and room clean",
+    "G-9": "doorway _jk0 has two short walls that join the tunnel walls; junction and corridor clean",
+    "H-9": "faint tone step in the round chamber on its ramp, junctions unchanged",
+    "G-10": "unchanged, passage west open",
+    "H-10": "the three flights now have the deck's laid floor to their foot, stair lines on them",
+    "I-9": "unchanged, junction and passage east clean",
+    "I-10": "the deck without steps has a pale line, its room wall stays full; the east flight has laid floor"
+   },
+   "summary": "All seven open findings are put right. The hall floors are now a step darker than the terraces, all eight basins hold water, the two inner doors are drawn as doorways, and the north terrace of the east hall has its arrow. Every passage is open, no wall closes a way, and nothing new is wrong."
   }
  ],
  "findings": [
@@ -56,7 +92,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The terraces and the hall floor below have nearly the same tone",
@@ -78,6 +114,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen on the whole map and close up: both hall floors are a visible step darker than the terraces, and the step lies on the cliffs. The small lighter patches at the outer walls are too faint to disturb."
     }
    ]
   },
@@ -99,7 +142,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The flights up to the store decks have the colour of natural ground",
@@ -124,6 +167,13 @@
       "floor-6",
       "floor-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The laid floor of all four decks runs over the flight to its foot, and no tone edge is left at the top step."
     }
    ]
   },
@@ -142,7 +192,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The deck without steps is drawn like one people can reach",
@@ -164,6 +214,13 @@
      "changed": [
       "ledge-t8a7b4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The deck's line is pale, and the room's own wall beside it keeps its full strength."
     }
    ]
   },
@@ -200,6 +257,13 @@
       "wall-t204a0",
       "wall-t38937"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No outline has data-pit any more, the brown fill is gone, and the lines are whole."
     }
    ],
    "role": "cartographer",
@@ -224,7 +288,7 @@
    "category": "wrong",
    "title": "The basins of both halls are marked as pits, but hold water",
    "text": "These eight outlines have data-pit, so compose fills them brown as dry pits (W-12). In 3D the basin at 825,1024 has a water surface at its bottom, like the basins of 56/9, and 56/4 to 56/10 draw the same basins under the same rope bridges as water. W-11: with water in it, it is water. Take data-pit off these eight and keep their lines; the decorator adds the water.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -259,6 +323,13 @@
       "pond-east-3",
       "pond-east-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight basins have the pond colour right up to their line, with no strip of floor between and none on the terraces or bridges."
     }
    ],
    "role": "decorator",
@@ -283,7 +354,7 @@
    "category": "missing",
    "title": "Water is missing in the basins of both halls",
    "text": "Goes with the finding for the cartographer on the same eight outlines. The four large basins and the four small pools beside the two rope bridges hold water. Draw it as rm-f-pond inside the outlines, as 56/4, 56/5 and 56/9 do (S-03).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -311,6 +382,13 @@
      "changed": [
       "drop-east-north"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts on the north terrace, crosses its west ledge and ends on the hall floor. It lies on neither the rock nor the wall, only its light border reaches them."
     }
    ],
    "role": "decorator",
@@ -328,7 +406,7 @@
    "category": "missing",
    "title": "The north bank of the east hall has no arrow",
    "text": "The other three banks at this map's bridges have a red arrow. The bank at 1188,932 is the same: floor at about 15 yalms, the hall's floor west of it at about 5. Add one rm-one-way across its ledge (E-09), clear of the bridge and the rock at 1150,935.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -364,6 +442,13 @@
       "wall-t05400",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both doorways have a short built wall from each side that joins the tunnel wall, and the way between them is open."
     }
    ],
    "role": "cartographer",
@@ -378,7 +463,7 @@
    "category": "correctness",
    "title": "Inner doors are drawn as wide as the tunnel",
    "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _1ky at 1184,890, _jk0 at 928,1094.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
