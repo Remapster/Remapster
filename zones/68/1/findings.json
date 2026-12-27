@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/1",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -33,6 +33,37 @@
     "H-9": "the stone platform with its water stands in the right place, its corner blocks are too heavy; the great cave's six big pillars are not drawn; its walls and dead end are right"
    },
    "summary": "The map is clean and true to the data: all ways, junctions and both exits are open, the walls join, the pond and both labels are right. Two ramps the game map leaves out are drawn, as the floor data has them. What is left is the height tone, which is the same for caves about 28 yalm apart, and two blemishes in the great cave."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:20Z",
+   "reviewed": {
+    "decor.svg": "712fdab87fb7c1335292843d8ad18b7e5bddb29d",
+    "drawing.svg": "aabcd237ca277473f27581db2610504fb4f1bd42",
+    "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc",
+    "map.svg": "a76e34112f42928628f50ce19422450f9959e99d"
+   },
+   "coverage": {
+    "F-7": "unchanged: the west exit is open and fades, its arrow in line",
+    "G-7": "unchanged: the climbing tunnel and its bend are whole",
+    "F-8": "the pond now has the thin water edge toward the floor, and the cave wall behind it stays; it meets the wall at both ends",
+    "G-8": "the sill to the great cave has its ledge from wall to wall and a red arrow down into the west chamber; the arrow's light border pales the ledge and both corners",
+    "H-7": "the north loop is unchanged; the head of the red arrow lands free in the north cave",
+    "I-7": "dead end and north cave corner unchanged and whole; nothing lies over them",
+    "H-8": "the ramp is open as before; two of the big pillars stand in the great cave as small closed outlines",
+    "I-8": "both sills have a ledge from wall to wall and a red arrow to the north-west, the way the ground drops; the chamber between is now lighter than its neighbours at the same height (F001)",
+    "J-7": "the east exit is open and fades; the way to it is lighter now, together with the north-east chamber",
+    "J-8": "both tunnels are whole; the small east cave needs no ledge, as most of its terrace front goes down in two low steps",
+    "F-9": "unchanged: the tunnel bend is whole",
+    "G-9": "the pillar at the west end of the great cave stands free of the walls, the way past it is open on all sides",
+    "H-9": "the bank has its ledge, joined to the wall in the south and tapering out in the north-west where the slope is gentle; pillars are closed and clear of it; the platform's blocks are lighter now",
+    "I-9": "the ramp and both tunnels south are open; two pillars stand clear of the walls",
+    "J-9": "unchanged: the east side of the south-east cave is whole",
+    "I-10": "unchanged: the south ramp and its bend are whole",
+    "J-10": "unchanged: the dead end is closed"
+   },
+   "summary": "Everything the roles were asked to fix is fixed: three one-way sills have their ledge and red arrow, the six pillars, the bank and the pond's edge are right, and the platform's blocks are lighter. Two things are left, both for compose: the height tone, now lighter in one of the three upper caves only, and the arrows' light border, which pales the ledges they cross."
   }
  ],
  "findings": [
@@ -64,6 +95,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so, and it now misleads: the north-east chamber and the way to the east exit are one step lighter (#edd095), as the new ledges close them off, while the north cave and the south-east cave at the same 25 to 27 yalm keep the tone of the great cave at -2 (#eac883). The chamber looks far higher than its neighbours, though the sills are only 1.5 to 1.9 yalm. Areas joined by a ramp need a tone each."
     }
    ]
   },
@@ -85,7 +123,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The four corner blocks of the platform are too heavy",
@@ -110,6 +148,13 @@
       "block.se",
       "block.sw"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The blocks have the lighter line and rounded outer corners, stand in the same place, and no longer outweigh the platform."
     }
    ]
   },
@@ -128,7 +173,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The six big pillars of the great cave are not drawn",
@@ -156,6 +201,13 @@
       "wall-7",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six pillars are small closed outlines with no floor inside, on the rings of the height map."
     }
    ]
   },
@@ -187,6 +239,13 @@
       "ledge-t329bf",
       "ledge-tb9dca"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three ledges run from wall to wall on the step in the height map: -1.2 to -3.0 in the west, 26.8 to 24.9 at the two in the east."
     }
    ],
    "role": "cartographer",
@@ -204,7 +263,7 @@
    "category": "missing",
    "title": "Three drops between the halls have no ledge",
    "text": "Between each small hall and the next hall lies a sill of 1.5 to 2 yalms that people can only jump down. It is the same sill as at 68/2 (1435, 987) and 68/3 (1050, 742), which both have a ledge and a red arrow there. Here the way looks open in both directions. Heights: NW hall -3.0, great hall -1.2; north hall 24.9, small east hall 26.8; small east hall 24.9, east hall 26.8. walls.svg has all three as short lines. Right: a ledge (W-05) from wall to wall at each: (917,1058) (919,1051) (922,1049) to the corner near (925,1045); (1109,994) (1111,987) (1114,985) to the corner near (1117,981); (1173,1058) (1175,1051) (1178,1049) to the corner near (1181,1045). Also in: I-8 (two).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -234,6 +293,13 @@
       "drop.north-east-chamber",
       "drop.south-east-cave"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each arrow crosses its ledge near the middle and points north-west, from the higher floor to the lower, with its head free of walls. The border over the ledges is a new finding for compose."
     }
    ],
    "role": "decorator",
@@ -248,7 +314,7 @@
    "category": "missing",
    "title": "The three one-way drops need red arrows",
    "text": "Goes with the finding on the three missing ledges. Each drop works one way, so each needs the stencil rm-one-way (E-09), as on 68/2 and 68/3. Its anchor lies on the new ledge and it points from the higher floor to the lower, here to the north-west at all three: near (920,1052) from the great hall into the NW hall; near (1112,988) from the small east hall into the north hall; near (1176,1052) from the east hall into the small east hall. Also in: I-8 (two).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -282,6 +348,13 @@
       "wall-7",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The same six pillars as in F003: closed, about 9 px wide, in the right places, the thin posts left out."
     }
    ],
    "role": "cartographer",
@@ -299,7 +372,7 @@
    "category": "missing",
    "title": "The 6 large pillars are not drawn",
    "text": "In the great hall stand 6 round stone pillars, 8 to 10 px wide, from floor to roof (mg view shows them; the height map has a ring at each). They are the same pillars that 68/3, 68/5 and 68/7 draw as small closed outlines, so the halls look like two kinds of place (Z-01), and with about 20 square yalms or more each they are over the limit of W-08. Right: a closed rm-s-wall outline of about 8 to 10 px, with the floor taken out, as on 68/7, at (951,1090), (1021,1082), (1079,1073), (1109,1117), (1025,1147), (1086,1147). The thin posts of about 4 px stay out. Also in: G-9, H-8, I-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -327,6 +400,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ledge follows the steep edge of the bank and joins the wall in the south. Its open end in the north-west is right: at (975, 1105) the ground goes down gently, in steps under 1 yalm."
     }
    ],
    "role": "cartographer",
@@ -344,7 +424,7 @@
    "category": "missing",
    "title": "The raised bank has no line, 68/4 draws the same one",
    "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the bank at the south-west corner of the great hall has none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F008",
@@ -372,6 +452,13 @@
      "changed": [
       "wall-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The edge toward the floor is the thin water edge, the cave wall behind the pond is unchanged, and both ends meet it."
     }
    ],
    "role": "cartographer",
@@ -389,7 +476,42 @@
    "category": "design",
    "title": "The pond has a full wall line toward the floor",
    "text": "wall-1 runs between the floor and the pond as rm-s-wall, as strong as the cave wall, so the pond looks walled off. The same ponds on 68/2 and 68/6 have the thin edge there, rm-s-water_edge, as S-04 asks for ponds inside the floor. Right: the same line in the class rm-s-water_edge; the cave wall behind the pond stays.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "I-8/d3",
+   "box": [
+    1168,
+    1040,
+    1190,
+    1064
+   ],
+   "ids": [
+    "drop.south-east-cave",
+    "drop.north-east-chamber",
+    "drop.great-cave",
+    "ledge-tb9dca",
+    "ledge-t329bf",
+    "ledge-t86552"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The red arrows' light border pales the ledges and wall corners",
+   "text": "The light border of rm-one-way is laid over the wall lines (mix-blend-mode: screen). At these three narrow mouths it covers the whole ledge, which turns from dark brown to a pale grey-brown, and the ends of the walls on both sides of it. So the line that says people cannot walk back up is the weakest line on the map, and the walls look worn away there. By L-06 the soft light round a symbol takes nothing from a line. Right would be: the border lightens the floor only, and ledge and walls keep their full colour right up to the red. Also in: I-8/a1, G-8/c3.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
