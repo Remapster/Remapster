@@ -1,4 +1,4 @@
-# Decorator, map 29/1 (Riverne - Site #B01), r0 and r1
+# Decorator, map 29/1 (Riverne - Site #B01), r0 to r2
 
 There were no remarks and no findings.
 
@@ -18,3 +18,6 @@ There were no remarks and no findings.
 
 ## r1
 The cartographer added the cleft round the central plateau (F001) and closed the shelf in the northeast bay (F002). Both were on my list of unsure points, and I took that entry out of the handoff. Nothing of mine touches the changed lines, so the decor stays as it was.
+
+## r2
+The cartographer took the floor out of the sixteen small islands and made their outlines pale (F004). I had drawn and named nothing on them, so the decor and the labels stay as they were.
