@@ -1,0 +1,31 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+citadel | 3698.6 | 44.1 | 0.9843 | 0.0153 | 0.0003 | 0.0000 | 418.7
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 3658.7 m.u.² (bare 44.1 left out), visible in a layer 0.9832, in no trim's target 0.0011; by bake {'main': 0.9832}; unreached floor visible in a trim 0.9160
+
+citadel: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:137 t_11 3.2 [233.2, 240.4, 239.6, 255.6] floor [0.0, 3.9] surface [3.3, 7.0]
+  0:142 s_04 3.1 [273.4, 275.9, 284.6, 287.9] floor [-8.0, -4.9] surface [-4.8, -1.0]
+  0:69 t_11 2.8 [208.1, 201.2, 223.6, 207.5] floor [0.0, 4.4] surface [3.4, 7.0]
+  0:140 s_04 2.8 [257.4, 208.1, 268.6, 222.4] floor [-8.0, -4.9] surface [-4.8, -1.0]
+  0:102 t_10 2.0 [224.4, 297.4, 239.6, 303.6] floor [0.0, 3.7] surface [3.4, 7.0]
+  0:74 t_10 1.9 [224.4, 201.4, 239.6, 207.5] floor [0.0, 3.7] surface [3.4, 7.0]
+  0:106 t_10 1.9 [256.4, 297.4, 271.6, 303.6] floor [0.0, 3.7] surface [3.4, 7.0]
+  0:145 s_06 1.9 [259.4, 272.1, 269.9, 284.6] floor [-7.4, -4.3] surface [-4.9, -1.1]
+  0:23 t_20 1.8 [214.4, 256.4, 223.6, 267.1] floor [0.0, 4.4] surface [3.5, 7.0]
+  0:101 t_10 1.7 [224.1, 288.4, 239.6, 294.9] floor [0.0, 3.5] surface [3.4, 7.0]
+  0:139 t_11 1.7 [224.6, 240.1, 230.8, 255.4] floor [0.0, 4.4] surface [3.4, 7.0]
+  0:141 s_05 1.7 [251.3, 212.9, 254.4, 218.9] floor [-5.0, -2.3] surface [-1.9, 0.1]
+  0:118 t_20 1.6 [240.1, 256.2, 249.6, 267.1] floor [0.0, 3.7] surface [3.6, 7.0]
+  0:105 t_10 1.5 [256.1, 288.4, 271.6, 294.9] floor [0.0, 3.5] surface [3.4, 7.0]
+  0:68 t_10 1.4 [208.4, 192.4, 223.6, 198.4] floor [0.0, 3.5] surface [3.4, 7.0]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  citadel.ops[2] | names ["x_01", "x_02", "x_03", "x_04", "x_05", "x_06", "x_07", "x_08", "x_09", "x_10", "x_11", "x_12", "x_13", "x_14", "x_15", "x_16"] | 448.9 | tops of the same rubble and crates: clutter, no floor; the paving under it stays floor
+  citadel.ops[4] | box [244, 192, 252, 199] h [5.5, 12.5] | 4.1 | ledges and beams over the north gate, 6 yalm and more above the hall, no way up
+  citadel.ops[5] | box [244, 296.5, 252, 304.2] h [5.5, 12.5] | 4.1 | ledges and beams over the south gate, 6 yalm and more above the hall, no way up
+passed (each layer and all floor at least 0.98): True
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again

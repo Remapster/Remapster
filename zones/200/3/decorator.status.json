@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a0d6a0a218aa6fd35e4c0cf5bd3da5cfb07b2ffc",
+    "edges.geojson": "75da4093a05acf9039aa1fbfab72ce7f877a7636",
+    "features.geojson": "8b587e864958e0e2338850aed7595aa078ad8f18",
+    "frame.json": "d4c39e1ca173f441a6edf3ead4f7d4751732bd99",
+    "trim.json": "0130e6e1da1646ac8fd65859570406d570270eb8",
+    "walkable.geojson": "1d026db4fcfac67a3ae42945def5833419c4485b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose: the game map prints no name but the title, and the brief has no exits, only passages to maps of the same zone.",
+   "applies_to": {
+    "box": [
+     664,
+     834,
+     1312,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "furnace-drawn",
+   "text": "The furnace at (1184, 858) is not on the game map. It is drawn as a small plain circle because people walk round it; the four pillars beside it are too small (2 to 3 px) and left out. If the game map alone is to count, take out the shape furnace.",
+   "applies_to": {
+    "box": [
+     1176,
+     850,
+     1192,
+     866
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-west-end",
+   "text": "The west flight is drawn from x 845 to 880, not to 896 as the cartographer noted: the texture and the height map show level paving from about x 882 on.",
+   "applies_to": {
+    "box": [
+     844,
+     984,
+     898,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a0d6a0a218aa6fd35e4c0cf5bd3da5cfb07b2ffc",
+    "edges.geojson": "75da4093a05acf9039aa1fbfab72ce7f877a7636",
+    "features.geojson": "8b587e864958e0e2338850aed7595aa078ad8f18",
+    "frame.json": "d4c39e1ca173f441a6edf3ead4f7d4751732bd99",
+    "trim.json": "0130e6e1da1646ac8fd65859570406d570270eb8",
+    "walkable.geojson": "1d026db4fcfac67a3ae42945def5833419c4485b"
+   },
+   "outputs": {
+    "decor.svg": "97698e20c63a4032c680a2106ade69c867a8acfd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

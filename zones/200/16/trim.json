@@ -1,0 +1,25 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map: one level of halls and tunnels, no floor over floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings of the halls and tunnels"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2
+   }
+  }
+ ]
+}
