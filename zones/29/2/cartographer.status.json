@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -363,7 +380,7 @@
   },
   {
    "id": "south-lines",
-   "text": "The coast south-west of 946,1244 and the open line round 1050,1300 follow the game map alone: the geometry of this map is cut off at y 1248. The other open line ends in the south also stop at that cut, as the game map lets its lines run out.",
+   "text": "South of y 1248 the geometry of this map is cut off. The coast south-west of 946,1244, the hill line from 970,1240 to 962,1335 and the open line round 1050,1300 follow the game map alone there. The other open line ends in the south (at 1263,1244, 1328,1244, 1478,1399 and 1518,1398) stop at the cut.",
    "applies_to": {
     "box": [
      830,
@@ -419,7 +436,7 @@
   },
   {
    "id": "stone-platform",
-   "text": "The geomagnetic fount stands at the south edge of a small paved platform, about 27 by 10 px. It is drawn as part of the natural floor, being so small, and its south edge is set 2 px out so that the marker lies on floor.",
+   "text": "The geomagnetic fount stands on a small paved platform at the south edge of the island: laid floor with a straight built edge. That edge is set 2 px out so that the marker lies on floor. The platform's rise of about 1 yalm has no ledge, as people walk on from its level east end and the walkable floor goes on over the kerb.",
    "applies_to": {
     "box": [
      418,
@@ -470,6 +487,21 @@
    },
    "outputs": {
     "drawing.svg": "d8c1508bf57bfbd5e4eb0911d55a274f0bad01cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   },
+   "outputs": {
+    "drawing.svg": "22fc6d6f4895e9f50e1444581443cac325f44a3b"
    }
   }
  ]
