@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/8",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -60,6 +60,34 @@
     "H-9": "Unchanged and clean: the way to 56/10 fades, both storehouse decks as before."
    },
    "summary": "The caves, tunnels, gully and storehouses follow the data and the game map, every way and passage is open, and the water and drops are right. The loose dashes on the rope bridge are gone and nothing else changed; no finding is open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:11Z",
+   "reviewed": {
+    "decor.svg": "f6db41ceb0caf6cd3640702c0c28a37a0dd5ec4a",
+    "drawing.svg": "efa34fbc560d533df8f68ec551f43121db085669",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "df6532ecfefde376a0f309f81f1fef9e0a13e88e"
+   },
+   "coverage": {
+    "F-7": "Unchanged and clean: three decks with their stairs, all ways open.",
+    "G-7": "The pool now has the greener pond colour, right up to its line. The rest is as before.",
+    "F-8": "Unchanged and clean: junctions, pillars and tunnels.",
+    "G-8": "Both one-way arrows cross only their own ledge, tail on the high bank and head on the hall's floor, clear of water and walls. The pools beside the bridge have the pond colour, the lake keeps the water colour. _jko is the trap door in the bridge and needs no line.",
+    "H-7": "Unchanged and clean: ledge, rock and open ramp in the north round hall.",
+    "I-7": "Unchanged and clean: ring tunnel round the large pillar.",
+    "H-8": "wall-70 and wall-71 make the doorway of _jk4 at the gate the height map shows; both join the tunnel's walls and the way stays open. wall-71 is short because the tunnel leaves only 3 px there. The rest is as before.",
+    "F-9": "Unchanged and clean: the way to 56/10 is open and fades.",
+    "G-9": "Unchanged and clean: the lake keeps the water colour of a lake; rocks, pale shore and the two ways south as before.",
+    "H-9": "The south deck's outline wall-68 has full lines now, as the other decks have; it stays closed, as its stairs are broken. The way to 56/10 fades as before.",
+    "I-8": "Unchanged and clean: south round hall with its ledge, rock and open ramp.",
+    "J-8": "Unchanged and clean: ring of tunnels and pillars.",
+    "I-9": "wall-69 has full lines now, as the other decks have. The north deck is shut off from its stairs by a line up to the cave wall: a finding. I missed it in the earlier reviews.",
+    "J-9": "Unchanged and clean: the dead end is closed."
+   },
+   "summary": "The four findings of the zone review are fixed: pond colour, one-way arrows, the doorway of _jk4 and the full deck lines. One fault remains that earlier reviews missed: at the north-east storehouse the line beside the stairs runs up to the cave wall and shuts the deck off."
   }
  ],
  "findings": [
@@ -140,6 +168,13 @@
       "water.stream-east",
       "water.stream-west"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The basin and both pools beside the bridge have the greener pond colour up to their lines; the lake keeps the water colour."
     }
    ],
    "role": "decorator",
@@ -159,7 +194,7 @@
    "category": "design",
    "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
    "text": "The same basins under the same rope bridges are the greener rm-f-pond on 56/4, 56/5, 56/7 and 56/9, and rm-f-water here. Ponds have the greener colour (S-03), and one kind of thing has one style on all maps (Z-01). These three are the enclosed basin and the pools beside the bridge. Make them rm-f-pond. water.lake stays rm-f-water, as on 56/10, where the same lake is water.inlet-north.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -188,6 +223,13 @@
       "drop.west",
       "drop.east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One arrow on each bank, west over ledge-3 and east over ledge-4: tail on the high bank, head on the hall's floor, clear of water and walls."
     }
    ],
    "role": "decorator",
@@ -202,7 +244,7 @@
    "category": "missing",
    "title": "The one-way drops of the halls have no arrow",
    "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 7. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: west at 865,988 and east at 926,1050. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -231,6 +273,13 @@
       "wall-70",
       "wall-71"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-70 and wall-71 make the doorway at (966, 1056), where the height map shows the gate; both join the tunnel's walls and the way is open. That wall-71 is only 3 px long comes from the tunnel's width there."
     }
    ],
    "role": "cartographer",
@@ -245,7 +294,7 @@
    "category": "correctness",
    "title": "Inner doors are drawn as wide as the tunnel",
    "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk4 at 966,1056.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -274,6 +323,13 @@
       "wall-68",
       "wall-69"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-68 and wall-69 are drawn in full like the other decks."
     }
    ],
    "role": "cartographer",
@@ -292,7 +348,37 @@
    "category": "design",
    "title": "Two decks without stairs have pale lines, on other maps full ones",
    "text": "data-unreached makes these two outlines half as strong. The same decks without stairs are drawn in full on 56/1 (right deck of the north hall at 1040,800), 56/7 and 56/10 (north deck of the store at 925,1420). F-03 is for a whole part of a map nobody reaches, not for a deck in a chamber people walk in. Take data-unreached off both.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "I-9/d1",
+   "box": [
+    1174,
+    1093,
+    1187,
+    1112
+   ],
+   "ids": [
+    "wall-66"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "wall-66 shuts the deck off from its stairs",
+   "text": "On the finished map the line between the stairs and the deck at u 1184 runs from (1184, 1110) right up to the cave wall, so the stairs stairs.se-right lead to nothing and the deck has no way in. In drawing.svg wall-66 ends at (1184, 1101), but the cave wall is so near there that compose closes the rest: it closes gaps of up to 6 px. The height map (street) has the landing at deck height, about 19 yalms, from the cave wall down to v 1101, with no rail across it, and mg view shows it open. The other four decks with stairs are open there, such as wall-64 at (1056, 1101). Right is the same opening here: end wall-66 a little sooner, at about (1184, 1103), so that the gap stays over 6 px, and look at the finished map to see that it stays open.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
