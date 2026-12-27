@@ -18,6 +18,18 @@
     "167/15": 2,
     "167/16": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:37Z",
+   "reviewed": {
+    "167/15": "469d5538446cac93a29a49ffd9e5b076da300b1d",
+    "167/16": "3d0876ebf6f6c9fd1cf7a6a70a82f4c0f78c89c0",
+    "167/17": "8b825434f5b2f9253a5d5db496cba08b4e25e60c"
+   },
+   "summary": "The three maps now look as if one hand drew them: the cross walls with a narrow doorway are on all three. The stairs between 167/16 and 167/17 still line up and are open on both. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -34,7 +46,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cross walls with a doorway are left out, though 167/15 and 167/17 draw them",
@@ -46,6 +58,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All 26 cross walls stand on 167/16, each from the correct side wall. Six in the two wide halls show both sides, the 20 in the narrow corridors the long side only, as the finding allows. Every doorway is open, and they look like those of 167/17."
     }
    ]
   },
@@ -66,7 +85,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gate wall before the stairs to Chateau d'Oraguille is not drawn",
@@ -78,6 +97,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The gate wall stands at y 784 with two short lines, open between, the same as at y 1007. The way to Chateau d'Oraguille is open."
     }
    ]
   }
