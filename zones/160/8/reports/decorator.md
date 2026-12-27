@@ -7,3 +7,7 @@
 - No stairs on the way to map 7: it is a rock slope without steps.
 
 Unsure of: whether the two lantern pillars are wanted, as the game map does not draw them. The one in the crossing is about 4 px wide in the data and is drawn 8 px wide so that it can be seen.
+
+## Round r1
+
+- F001: fixed. The lantern pillar of the round room has a radius of 7 and no dot in it, to match 160/1. I followed the finding's measures; 160/1 itself is not in my folder. The thinner pillar in the crossing is unchanged.
