@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (fort 0.995, lower 0.989; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+    "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+    "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "fort is the whole map. lower shows only two small places that lie under it: the tunnel to the south exit z3x6, and the foot of the lift. Take from lower only the lines in the boxes 236,294 to 257,305 and 240,215 to 243,219 (map units); all its other lines repeat fort or are strays.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-tunnel",
+   "text": "The way to exit z3x6 (floor at 19 to 21) runs under the south terrace (44 to 48) and shows only in lower. In fort the terrace and its rock lie over it. The game map does not draw the tunnel: it ends the yard at a wall there.",
+   "applies_to": {
+    "box": [
+     236,
+     294,
+     257,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift",
+   "text": "A lift goes from the yard at 26 to a stop at 52, and a plank bridge leads east from the stop to the terrace. fort shows the platform at its upper stop and the bridge, as the game map does; its winch is removed. lower shows the foot of the shaft, a square open to the yard on the west. The slope under the bridge is cliff, not a way.",
+   "applies_to": {
+    "box": [
+     240,
+     214.5,
+     250.5,
+     219
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-tunnel",
+   "text": "A short tunnel through rock joins the middle terrace (48) and the way south of it. fort shows it open because the rock over it is cut; the white strips beside it are that cut, not floor. The game map draws it as a narrow way with two thin lines.",
+   "applies_to": {
+    "box": [
+     258,
+     266.5,
+     263.5,
+     276.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-tunnels",
+   "text": "The ways to exits z3x0, z3x4 and z3x2 are tunnels in the rock. Their roofs are cut in fort, so the white ground beside them is cut rock and the straight lines at its edges are the ends of the data, no walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "big-huts",
+   "text": "Six big eight-sided huts have floor inside that people reach; their roofs are cut in fort, about 4 yalm over the floor. The one at 314,214 leads on to exit z3x4 and the one at 313,248 to exit z3x2: people walk through both, and each is open on two sides. The other four, at 267,248, 288,235, 288,261 and 297,299, show one opening. The game map draws none of the six.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "watchtowers",
+   "text": "14 watchtowers stand on the floor, centred at (map units) 215,205; 215,242; 215,253; 233,279; 243,242; 245,254; 248,302; 250,286; 256,211; 268,240; 269,256; 299,252; 300,189; 301,242. Their platforms, about 10 yalm up, and the raised huts and ramps joined to six of them are cut in fort, because floor lies under their rims. Each tower's foot is solid, but its walls are so thin that the picture shows plain floor there and the preview has no line. Nobody gets in or up. The game map draws none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "land-outside",
+   "text": "The green water in the north and south-west, and the wide green field south of y 320, lie far below the fort and are out of reach. They are no floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-caves",
+   "text": "Several cave mouths in the rock end in black after a few yalms: for instance at 260,248 under the upper terrace and at 285,295 north of the south terrace. They are scenery, no way on: the data gives them no floor people reach beyond the mouth and no exit, and the game map draws none. The wall runs on across them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+    "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+    "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+   },
+   "outputs": {
+    "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226"
+   }
+  }
+ ]
+}
