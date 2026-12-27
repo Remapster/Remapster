@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/5",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -260,6 +260,38 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/b2",
+   "box": [
+    970,
+    965,
+    1075,
+    1065
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 8 to 11. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: west at 985,981 and east at 1062,1042. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "status": "open"
   }
  ]
 }
