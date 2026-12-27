@@ -1,16 +1,16 @@
 # Decorator report, 134/0, round r0
 
-There were no remarks and no findings.
+There were no remarks and no findings for me. `decor.svg` and `labels.json` are unchanged: what the ticket asks of my files is already so.
 
-This map is an alternate of 111/0. The decor (sea, three ponds, buttresses and stairs of the six towers) is the original's and is unchanged. I compared the preview with the game map over the whole floor, and looked closely at the four closed ways and the six towers.
+- **Behind the closings (E-11):** I compared the four closed ways and the six towers with the preview and the texture. No stairs, names or arrows of mine lie behind a closing. The two stair lines in each tower are before the grille, where people can still walk, so they stay. They do not show on the finished map, as compose leaves out stairs inside a room.
+- **Names of buildings (N-15):** the map has none, so there was none to take out.
+- **Sea of Shumeyo:** it has the type `sea` and a line break after each word. There is no `water-names.json` for this map, so it keeps its place.
+- **Exits:** there are none, so no exit labels or arrows.
+- **Handoff:** the entry on the pale frame at Fei'Yin is gone, because the cartographer took out the hall. Two entries on the towers are new.
 
-- Exits: all ten are gone, so there are no exit labels or arrows.
-- Closed ways (rows 1 to 6): the cartographer's walls show them closed. I added no rocks: the stencil is wider than the ways.
-- Label: "Sea of Shumeyo" stays. Its note was wrong for this map and is corrected.
-
-The label, leader and decor checks are clean. The six areas that `reach` lists are all marked as meant by the cartographer.
+The label, leader and decor checks are clean. `reach` lists only the snow behind the gate of Fei'Yin, which the cartographer marked as meant.
 
 ## Unsure of
 
-- "Sea of Shumeyo" is not on this zone's game map. I kept it as the original's name (T-03); I had only the original's label to go by, not its game map.
-- A paler rectangle shows round the hall behind the gate of Fei'Yin. It comes from the floorplan; see `feiyin-pale-frame` in the handoff.
+- The end lines at the six grilles are dashed and 6 px long. In the preview they look like two corners with a gap, not like a closed end. They are the cartographer's; see `grille-end-line-broken` in the handoff.
+- "Sea of Shumeyo" is not printed on this zone's game map. I kept it as the original's name (T-03).
