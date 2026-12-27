@@ -20,6 +20,24 @@
     "H-9": "only the south passage: open, dashed under the rock, fades out; clean"
    },
    "summary": "The caves, corridors, gates, rock pillars and the three open passages follow the data and read well. On two of the three wooden platforms the cells below are drawn as solid as walls on the deck, so half of each deck looks like rooms on the deck's own level."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:24Z",
+   "reviewed": {
+    "decor.svg": "1169d71ca2d32bc2dd978538fd1f39bee22c714a",
+    "drawing.svg": "902887929e73f599978dfb0ddc8a6cd3e0388c60",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c93c7998b3668aaea9e2393cce1f4c1469800946"
+   },
+   "coverage": {
+    "H-7": "unchanged: the north passage is open and fades out; clean",
+    "H-8": "the cells' back walls and partitions are faint now, the deck edges, ramp sides and six door gaps stay; the drops the check lists are crates and goods; clean",
+    "I-8": "unchanged: the east cave, its rock pillar, the gate and the passage; clean",
+    "H-9": "unchanged: the south passage is open and fades out; clean"
+   },
+   "summary": "The three decks now read as open floors, with the cells faint below two of them and all six cell doors open. The caves, gates, rock pillars and passages are as before and follow the data. Nothing is left to change."
   }
  ],
  "findings": [
@@ -39,7 +57,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cells under two decks are drawn as walls on the deck",
@@ -72,6 +90,13 @@
       "wall-14",
       "wall-15"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The back walls and partitions are thin, faint lines, clearly weaker than the deck edges, so each deck reads as one floor up to the cave wall. The edges, the ramp sides and the six door gaps are still there. That the room outline no longer encloses the cells follows from this and is fine."
     }
    ]
   }
