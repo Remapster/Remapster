@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,22 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cross 1.000, pit 0.997; all floor 0.987); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "walkable.geojson": "b81e7b099420e7909ce9e5e57851191c596b7105"
+   }
   }
  ],
  "handoff": [
   {
    "id": "invisible-hall-floor",
-   "text": "The walkable data has a full disc at -16.8 yalms across the round hall, but no surface is drawn there. What one sees at -16 is four ledges along the wall, the bridge from the west and the round platform; between them the picture looks down to the foot of the hall at -32. The game's map draws the hall as one plain circle.",
+   "text": "The walkable data has a full disc at -16.8 yalms across the round hall, but no surface is drawn there, so no trim can show it (the cover lists it as bare). What one sees at -16 is four ledges along the wall, the bridge and the round platform; between them one looks down to the foot of the hall at -32. The game map draws the hall as one plain circle.",
    "applies_to": {
     "box": [
      241,
@@ -36,11 +46,29 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-ledges",
+   "text": "The four ledges at -16 are separate: north-west (one passage, and the bridge starts here), north-east, south-east and south-west (two passages each). Along the open side each has a low stone parapet, top at -15 to -14, so 1 to 2 yalms high; the bridge has a low kerb. Beyond is a drop of 16 yalms. Between the bridge and the south-west ledge there is a gap down to the foot, about 1.5 map units wide. The trace breaks the parapets near the hall wall; the ledges' edges really run on to the wall.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   },
   {
    "id": "pit-under-hall",
-   "text": "The pit layer shows the floor at the foot of the hall (-32 yalms), under the ledges, bridge and platform of the cross layer. The round hole in its middle is open in this map's data: the way on belongs to map 9/0, and the lift @092 stands there. Marker map_g lies in this hole.",
+   "text": "The pit trim shows the floor at the foot of the hall (-32 yalms). It runs on under the ledges, bridge and platform of the cross trim, so it is a floor below with an upper level over it, not a hole without a bottom. Only the round opening in the middle, about 6.8 map units wide, has no floor in this map's data: it is the shaft of lift @092 to map 9/0. Marker map_g lies in it.",
    "applies_to": {
     "box": [
      241,
@@ -54,11 +82,11 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "lift-rooms",
-   "text": "The four darker squares are lift cages, drawn at their low stop. The cross layer shows the cage floor at -16 yalms, level with the rooms beside it: draw them as rooms, as the game's map does. The cage walls stand a little inside the shaft. The squares at -20 yalms in the pit layer are only the shaft bottoms under the cages, not rooms. Centres in map units: (264,216), (296,264), (248,296), (216,264).",
+   "text": "The four darker squares are lift cages to map 9/3, at their low stop. The cross trim shows the cage floor at -16 yalms, level with the rooms beside it: floor with walls like those, as the game map draws them. The cage walls stand a little inside the shaft. The squares at -19 to -20 yalms in the pit trim are only the shaft bottoms under the cages, not rooms: do not draw them. Centres in map units: (264,216), (296,264), (248,296), (216,264).",
    "applies_to": {
     "box": [
      209,
@@ -69,14 +97,15 @@
    },
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "hall-wall-gaps",
-   "text": "In the cross layer the traced wall of the round hall is in pieces, with short strokes across some passage mouths near the pillars. The full circle is in the pit layer. The passages into the hall are open at the -16 level: do not close the circle across them there.",
+   "text": "In the cross trim the traced wall of the round hall is in pieces, with short strokes across some passage mouths near the pillars. The full circle is in the pit trim. The seven passages into the hall are open at the -16 level: do not close the circle across them there.",
    "applies_to": {
     "box": [
      238,
@@ -89,11 +118,11 @@
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "bare-wedges",
-   "text": "The walkable data has thin wedges just outside the hall wall, between the passages, with nothing drawn on them even untrimmed. They lie behind the wall: do not draw them as floor.",
+   "text": "The walkable data has thin wedges just outside the hall wall, between the passages, with nothing drawn on them even untrimmed. They lie behind the wall: do not draw them as floor. The small pairs of strokes outside the wall at (256,241), (256,271) and (246,245) are wall fittings, no ways.",
    "applies_to": {
     "box": [
      238,
@@ -107,16 +136,33 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "laid-floor",
+   "text": "All floor of this map is laid stone, and all walls are masonry: nothing here is natural ground.",
+   "applies_to": {
+    "box": [
+     209,
+     209,
+     303,
+     303
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   },
   {
    "id": "game-map-shapes",
-   "text": "The trim removes no shape that the game's map draws. It takes only ceilings, cage roofs and the walls from 2 yalms over the floor up.",
+   "text": "The trims remove no shape that the game map draws. They take only ceilings, cage roofs and the walls from 2 yalms over the floor up.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
