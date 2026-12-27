@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2d1b3087887bb01627011f51e6291fea77ca0265",
+    "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the zone's title, the map has no exit to another zone, and the brief gives no names of places. The lift is not drawn on this map, so it has no label either.",
+   "applies_to": {
+    "box": [
+     700,
+     700,
+     1350,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-extent",
+   "text": "The water follows the data, so it also shows in the crescent north of the lower floor and beside the east bank, where the game map paints none. South of y 954 the data has only scraps of water; it is drawn on to y 970, between the two wall lines that run into the rock, and ends there with a straight edge.",
+   "applies_to": {
+    "box": [
+     1100,
+     836,
+     1146,
+     972
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mill-over-edge",
+   "text": "The refining machine lies over the gallery's inner edge at y 867 on purpose: it stands on the lower floor and rises past the gallery. decor-check reports it. It has its size from the data, 8 by 20 px, and is squarer than on the game map.",
+   "applies_to": {
+    "box": [
+     1114,
+     859,
+     1126,
+     883
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-strip-over-water",
+   "text": "The strip of the gated passage to map 3 (floor-8, y 896 to 928) covers the middle of the channel just where the game map paints its green water, and the game map draws no way there. The strip follows E-02, so I left it. If the water should show more, a shorter strip would do it.",
+   "applies_to": {
+    "box": [
+     1110,
+     896,
+     1127,
+     928
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gallery-drop",
+   "text": "No one-way arrow at the gallery's inner edge. The floor below lies about 15 yalm lower, and fences stand along the edge on both sides with a gap between them. The files do not say whether people can jump down there.",
+   "applies_to": {
+    "box": [
+     1100,
+     836,
+     1142,
+     870
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2d1b3087887bb01627011f51e6291fea77ca0265",
+    "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   },
+   "outputs": {
+    "decor.svg": "c8c1eef65674c67a9f4f317425bf4386d485a7f3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
