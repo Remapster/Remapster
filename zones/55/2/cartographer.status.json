@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "94cd266e15dd669a82a6124ecdbd5a2993734a18",
+    "features.geojson": "74593fc033f2895fea31a78d87b1d136e46227db",
+    "frame.json": "5fa48c45881387d73089b71d34f805edd42de0a2",
+    "trim.json": "c7613aa8b3c356e30f810bb9fb775c0f0ab73719",
+    "walkable.geojson": "5f1dd3694be420a0c199a65f610eac5dc47c7d58"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -134,7 +151,7 @@
   },
   {
    "id": "wreck-steps",
-   "text": "The lines inside the wreck are the edges of its two raised decks. Steps join both to the low deck in the middle, at about (1090,1163) and (1113,1177): the open sides of the lines.",
+   "text": "The line across the wreck is the front of its stern deck, about 3 yalm up: a cabin wall and the mast's base. It is open at the steps, about (1110,1183). The bow deck is joined by steps on both sides of the mast at about (1090,1163), so it has no line. The rails along the sides are left out, as on the zone's other maps with this ship.",
    "applies_to": {
     "box": [
      1054,
@@ -144,7 +161,8 @@
     ]
    },
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -184,6 +202,21 @@
    },
    "outputs": {
     "drawing.svg": "3decd710dbab9018444b41020102741a24a91870"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "94cd266e15dd669a82a6124ecdbd5a2993734a18",
+    "features.geojson": "74593fc033f2895fea31a78d87b1d136e46227db",
+    "frame.json": "5fa48c45881387d73089b71d34f805edd42de0a2",
+    "trim.json": "c7613aa8b3c356e30f810bb9fb775c0f0ab73719",
+    "walkable.geojson": "5f1dd3694be420a0c199a65f610eac5dc47c7d58"
+   },
+   "outputs": {
+    "drawing.svg": "04c9de1222202e1315656fe95334cc38036a4b09"
    }
   }
  ]

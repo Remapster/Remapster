@@ -1,11 +1,14 @@
-# Ilrusi Atoll, map 55/2, round r0
+# Ilrusi Atoll, map 55/2, round r1
 
-No remarks and no findings to answer: first round.
+## Changed in r1
+- F006, F001: the wreck has one line across at the front of its stern deck, open at the steps, and none along its sides.
+- F002, F007: the passage north from the north cave has dashed sides, as rock lies over it.
+- Nothing else was touched.
 
 ## Drawn
 - Shores, caves and islets follow the walkable floor, with loose planks and wreckage cut off. The walls were drawn afresh along that edge, so the traced ids are not kept.
 - Natural lines and floor everywhere, except the plank ways and the wreck: laid floor with straight edges.
-- Ledges round the two high plateaus, at the crests in the caves behind them, at two mounds, and at the wreck's raised decks.
+- Ledges round the two high plateaus, at the crests in the caves behind them, at two mounds, and at the front of the wreck's stern deck.
 - Passages open: west cave, north cave, the gap north between two rocks, and plank ways east, south and to a second wreck. Two ends of neighbouring shores (west, south-east) are drawn up to the cut.
 
 ## Different from the game map, on purpose
