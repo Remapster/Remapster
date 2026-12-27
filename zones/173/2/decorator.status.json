@@ -38,12 +38,28 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6499286a34ea0b7b78d91cb33a7b7dc5d52836f8",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-pools",
-   "text": "The seven small pools are filled as water although the game's map does not draw them: the textures and the measured water show them, and the floorplan has holes there. Checked again in mg view with the dark filter: those seen (the hall, the passage, the shell cave's east side) are blue-green water, unlike the two pits at the east end.",
    "applies_to": {
     "box": [
      904,
@@ -52,6 +68,8 @@
      1328
     ]
    },
+   "id": "decor-pools",
+   "text": "The seven small pools are filled as water although the game's map does not draw them: the textures and the measured water show them, and the floorplan has holes there. Checked again in mg view with the dark filter: those seen (the hall, the passage, the shell cave's east side) are blue-green water, unlike the two pits at the east end.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "decor-pits",
-   "text": "The two openings at the east end are filled as dry pits, after finding F005. The brief lists them as a stream, but mg view shows bare rock at the bottom. The fill stops about 1 px inside the outlines, so that it covers little of the walls and leaves only hairline gaps.",
    "applies_to": {
     "box": [
      1694,
@@ -70,16 +86,16 @@
      1008
     ]
    },
+   "id": "decor-pits",
+   "text": "The two dry pits at the east end have no fill, edge or red arrow in decor.svg any more (ticket #350, W-12, E-09). compose fills them from the cartographer's closed lines wall-5 and wall-t3089e; the preview shows both filled. They stay pits, not water, as finding F005 asked, though the brief's water table lists them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "decor-shell",
-   "text": "The small fan shape is the giant shell (door _4t2). The game's map does not draw it. It is about 12 px wide, a little over its true size, so that it can be read. It has no label, as no name for it is printed.",
    "applies_to": {
     "box": [
      1098,
@@ -88,6 +104,8 @@
      1270
     ]
    },
+   "id": "decor-shell",
+   "text": "The small fan shape is the giant shell (door _4t2). The game's map does not draw it. It is about 12 px wide, a little over its true size, so that it can be read. It has no label, as no name for it is printed.",
    "for": [
     "reviewer"
    ],
@@ -128,6 +146,23 @@
    },
    "outputs": {
     "decor.svg": "b2cda1eb33628beeb9affda6daf564a1146509d5",
+    "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6499286a34ea0b7b78d91cb33a7b7dc5d52836f8",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   },
+   "outputs": {
+    "decor.svg": "5ce015ce51e585933f298faf334c533ca7686c89",
     "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
    }
   }

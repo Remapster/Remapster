@@ -17,12 +17,25 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.992, cavern 0.999; all floor 0.993); marked not floor, in none of these shares: 385.5 m.u.² of reached floor: tunnel.ops[1] 277.7 (giant clam shells on the cavern walls, up to 14 yalms up: nobody walks there); tunnel.ops[2] 258.4 (small dark holes high in the sheer wall of the cavern, and scraps of rock beside them, 4 yalms and more over its floor: nobody can get up there); tunnel.ops[3] 41.3 (the same dark holes high in the wall of the south-west chamber (its floor is at 5): nobody can get up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "e52b9fdfca64b70d582a1850ebaa20446e207871",
+    "walkable.geojson": "574ebcb15b4c210274abedb70222b5da2807c548"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "rock-bridge",
-   "text": "A rock bridge carries the north-south tunnel over the cavern, about 5 yalms (h 4.6 to 4.8) over the cavern floor (h -1.4). The cavern goes on under it, with about 5 yalms of headroom. Layer tunnel shows the bridge, layer cavern the floor below. The brief and walkable.geojson know one level only and do not list the bridge deck. In the top view the bridge has nearly the colour of the floor: its two edges are faint curves near x 262 and x 266. The game's map draws the tunnel straight through the cavern.",
    "applies_to": {
     "box": [
      258,
@@ -31,17 +44,17 @@
      316
     ]
    },
+   "id": "rock-bridge",
+   "text": "A rock bridge carries the north-south tunnel over the cavern, about 5 yalms (h 4.6 to 5.0) over the cavern floor (h -1.4). The cavern goes on under it, with headroom. Trim tunnel shows the bridge, trim cavern the floor below. It is piece P2 of level 1 in the brief: plain floor on the upper level with solid edges, the cavern's walls dashed under it (F-07). In the top view the bridge has nearly the colour of the floor, but the wall preview traces both edges. The game map draws the tunnel straight through the cavern.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "cavern-east-line",
-   "text": "The line of layer cavern that closes its east end (near x 300, y 284 to 298) is no wall: the picture ends there because the floor climbs out of the layer. The floor goes on without a break into the hall to the east; layer tunnel shows it.",
    "applies_to": {
     "box": [
      294,
@@ -50,16 +63,16 @@
      300
     ]
    },
+   "id": "cavern-east-line",
+   "text": "The line of trim cavern that closes its east end (near x 300, y 284 to 298) is no wall: the picture ends there because the floor climbs out of the trim. The floor goes on without a break into the hall to the east; trim tunnel shows it.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "wall-holes-cavern",
-   "text": "The narrow black spikes round the west part of the cavern are dark holes in the rock, most of them high in the wall (floor h about 6 to 12, the cavern floor is near 0). The data counts some of their floor as walkable, but they look out of reach, and the game's map does not draw them. Their lines are not the cavern's wall.",
    "applies_to": {
     "box": [
      194,
@@ -68,16 +81,16 @@
      326
     ]
    },
+   "id": "wall-holes-cavern",
+   "text": "The narrow black spikes round the west part of the cavern are small dark holes high in the sheer rock wall (floor h about 5 to 9, the cavern floor is near 0). Seen in 3D, nobody can get up to them, and the game map does not draw them. They are now marked as no floor: draw nothing for them, and no hole or pit either. They still show in the picture of trim tunnel; one near (240, 321) also shows in the wall preview, without a line.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "wall-holes-south",
-   "text": "The same black holes round the south-west chamber (floor h about 8 to 17, the chamber floor is near 5). They look out of reach, and the game's map does not draw them.",
    "applies_to": {
     "box": [
      210,
@@ -86,16 +99,16 @@
      372
     ]
    },
+   "id": "wall-holes-south",
+   "text": "The same dark holes high in the wall of the south-west chamber (floor h about 8 to 17, the chamber floor is near 5). Now marked as no floor as well: draw nothing for them. One near (218, 345) still shows in the wall preview, without a line.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "shelf-fungi",
-   "text": "The pale discs along the cavern walls are shelf fungi growing out of the rock. They are marked as no floor; the higher ones are cut away, some low ones still show.",
    "applies_to": {
     "box": [
      198,
@@ -104,27 +117,27 @@
      320
     ]
    },
+   "id": "wall-shells",
+   "text": "The pale discs along the cavern walls are giant clam shells growing out of the rock (the last run called them shelf fungi, id shelf-fungi). They are marked as no floor; the higher ones are cut away, some low ones still show.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "pools",
-   "text": "The dark patches are water. The game's map draws the two in the north-west and north rooms, near (194, 199) and (238, 185), in green, and shades one in the south-west chamber. The brief calls these places plain ground, but the pictures show pools.",
+   "text": "The dark patches on the floor are water, not holes or pits: the ones seen close up in 3D in the cavern and the south-west chamber are dark pools. The game map draws the two in the north-west and north rooms, near (194, 199) and (238, 185), in green, and one at the west end of the south-west chamber. The brief says 'no water' for most of them, but the pictures show pools. The two green ones step down under water, from about h 10 at the rim to 5.5, to a black opening at the foot of the rock, near (199, 192) and (234, 191). Nothing is behind it in the data: it belongs to the water and is no way on, no exit and no pit.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "west-exit",
-   "text": "The zone line to Western Altepa Desert is near (117, 128), where the game's map ends the tunnel with an arrow. The rock tunnel goes on past it to (95, 92); the trim leaves that piece in, and the game's map does not draw it.",
    "applies_to": {
     "box": [
      88,
@@ -133,6 +146,8 @@
      134
     ]
    },
+   "id": "west-exit",
+   "text": "The zone line to Western Altepa Desert is near (117, 128), where the game's map ends the tunnel with an arrow. The rock tunnel goes on past it to (95, 92); the trim leaves that piece in, and the game's map does not draw it.",
    "for": [
     "cartographer",
     "decorator",
@@ -142,8 +157,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "south-exit",
-   "text": "The tunnel ends in a straight cut at y 368: the edge of this map's data, not a wall. The game's map leaves it open too. The brief lists no exit here.",
    "applies_to": {
     "box": [
      290,
@@ -152,12 +165,50 @@
      369
     ]
    },
+   "id": "south-exit",
+   "text": "The passage to map 173/2. The tunnel ends in a straight cut at y 368: the edge of this map's data, not a wall, though the wall preview draws a line across it. The way goes on beyond, and the game map leaves it open too.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "clam-south",
+   "applies_to": {
+    "box": [
+     222,
+     352,
+     232,
+     360
+    ]
+   },
+   "text": "The small round object near (227, 356) is a giant blue clam standing on the floor. The brief's door _4t3 lies on it: there is no doorway or wall here. The floor runs on under it.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-wall-lines",
+   "applies_to": {
+    "box": [
+     170,
+     164,
+     264,
+     214
+    ]
+   },
+   "text": "In the wall preview two tunnel walls have no line although the rock wall is there: the east side of the way near (173, 178) and the west side near (259, 203). The walls round the two pool corners, near (199, 194) and (234, 189), are broken as well. Take them from the pictures.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -172,6 +223,19 @@
    },
    "outputs": {
     "trim.json": "06861badbbef19fa39c1a02ef23603e4ebe2dbad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "e52b9fdfca64b70d582a1850ebaa20446e207871",
+    "walkable.geojson": "574ebcb15b4c210274abedb70222b5da2807c548"
+   },
+   "outputs": {
+    "trim.json": "c866c07b1e35176f1c41dcdeb152a58733f70883"
    }
   }
  ]

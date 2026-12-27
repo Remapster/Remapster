@@ -14,3 +14,13 @@ Unsure:
 ## Round 2
 
 - F001: the two rock columns at (1241,877) and (1318,1043) are drawn as small closed outlines with no floor inside. The shelf line `ledge-5` now ends on the second one.
+
+## Run of 2026-12-27, round r0 (ticket #350)
+
+- The four pits near x 1280 are each one closed line now (`ledge-1` to `ledge-4`), also along the cave wall. The tunnel walls are cut there and end on the pits' corners, so no second line runs along them: `wall-t67aab` is three pieces now, `wall-t576cc` and `wall-t3ccc3` two each.
+- They have `data-pit="1"`, not the ticket's `data-hole="1"`. The style guide goes before the ticket: a hole has floor people walk below it (W-11), a pit has none (W-12). The 3D view of the whole zone shows only short dead ends under the rock, and W-12 names the like pits of the main hall as its example.
+- The wall side of the north pit of the upper tunnel has one new point, (1291,857), to follow the opening in the texture.
+- The rest of the drawing is as it was. No findings and no feedback to answer.
+
+Unsure:
+- Pit or hole: the data cannot show whether the game moves a player who falls in to another place. If it does, change `data-pit` to `data-hole` on the four lines; nothing else changes.

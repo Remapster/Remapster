@@ -20,12 +20,34 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6c5a29aa4fbda71a40e20dbd26d9b4a3f005679f",
+    "edges.geojson": "139144c75710a3cb68498aaaeca4cc9d88bdc49c",
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c2d99a757f55db9e6323cf39f6b0ec6ed3afda38",
+    "trim.json": "848a553b252bf3d9f246edd44315183e821ae30b",
+    "walkable.geojson": "439b4c54a9ea2b0d29bf3836343634d73eaad65e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "chasm-fill",
-   "text": "The two pits across the big chamber have a dark rock fill, not water. The brief lists them as water, but the 3D view shows a bare rock floor about 7 yalm down. The game's map fills them as two dark bars.",
    "applies_to": {
     "box": [
      1000,
@@ -34,16 +56,16 @@
      1008
     ]
    },
+   "text": "The two pits across the big chamber are holes about 7 yalm deep, not water, though the brief lists them as water. The decor draws nothing there: compose fills them from the floorplan's data-pit mark (W-11, W-12).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "pools-drawn",
-   "text": "The 23 small pools are filled as water inside the floorplan's outlines, as the brief and the cartographer ask. The game's map shows only the one at the south end.",
    "applies_to": {
     "box": [
      660,
@@ -52,16 +74,34 @@
      1200
     ]
    },
+   "text": "The 23 small pools are filled inside the floorplan's outlines, as the brief and the cartographer ask. They now have the greener pond colour rm-f-pond (S-03), being small, still pools inside the floor. The game map shows only the one at the south end. If the pools on the zone's other maps have the water colour, one of the two has to change (Z-01); this folder does not show them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-pools-filled",
+   "applies_to": {
+    "box": [
+     840,
+     1144,
+     952,
+     1208
+    ]
+   },
+   "text": "water-pool-10, water-pool-12 and water-pool-14 follow the closed outlines from the cartographer's handoff south-pools (F002) and reach the chamber wall. They cover the narrow rock bank before the wall and the coral shelf in pool 12 on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   },
   {
    "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game's map prints no name but the zone title, and the brief lists no exits. The two open passages in the north have no exit label because no file here says where they lead.",
    "applies_to": {
     "box": [
      620,
@@ -70,12 +110,13 @@
      962
     ]
    },
+   "text": "labels.json is empty on purpose: the game map prints no name but the zone title, and the brief lists no exits. The two open ways in the north are passages to maps 173/2 and 173/1 of this zone, and nothing on a map says where a passage leads (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -93,6 +134,40 @@
    },
    "outputs": {
     "decor.svg": "b33b284e8c2a5b12c764d362bf656032a409bec2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0bbf37cb5621ffd09b819657bf32b5aeb78989a9",
+    "edges.geojson": "139144c75710a3cb68498aaaeca4cc9d88bdc49c",
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c2d99a757f55db9e6323cf39f6b0ec6ed3afda38",
+    "trim.json": "848a553b252bf3d9f246edd44315183e821ae30b",
+    "walkable.geojson": "439b4c54a9ea2b0d29bf3836343634d73eaad65e"
+   },
+   "outputs": {
+    "decor.svg": "4b5b97e53b9767cf25bc41835a3debeffa30770a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6c5a29aa4fbda71a40e20dbd26d9b4a3f005679f",
+    "edges.geojson": "139144c75710a3cb68498aaaeca4cc9d88bdc49c",
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c2d99a757f55db9e6323cf39f6b0ec6ed3afda38",
+    "trim.json": "848a553b252bf3d9f246edd44315183e821ae30b",
+    "walkable.geojson": "439b4c54a9ea2b0d29bf3836343634d73eaad65e"
+   },
+   "outputs": {
+    "decor.svg": "5b4c05da2f4ec288f2cd1c59e413f457d9aba530",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

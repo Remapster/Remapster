@@ -1,11 +1,12 @@
-# Decorator notes, 173/4, round 1
+# Decorator report, 173/4, run of 2026-12-27, round r0
 
-- No notes or findings to answer.
-- Water: the 23 shallow pools, each filled to the floorplan's outline.
-- Landmark: the two chasm pits, dark rock fill. In the 3D view their floor is bare rock, though the data flags it as water.
-- Labels: none. The game's map prints only the zone title, and no exits are listed.
-- Left out: corals, sea plants and coral shelves. The game's map does not draw them.
+- F001, fixed: the decor has no fill in the two pits. The old fills were already gone from the file when this round began. compose now fills the pits, and in the preview the fill meets the line all round.
+- Water: all 23 pools have the pond colour of the style guide (S-03) in place of the lake and river colour.
+- The three pools at the south end follow the cartographer's new outlines and reach the chamber wall (F002).
+- The style block in decor.svg is the one of today's tokens.css.
+- Labels: none. The game map prints only the zone title, there are no exits, and passages get no name (E-04).
+- Left out: corals, sea plants and coral shelves. The game map does not draw them.
 
 Unsure of:
-- Where the two open passages in the north lead; they may deserve labels.
-- Whether so many small pools help, as the game's map shows only the south one.
+- Pond or water colour: the pools on the other maps of the zone should match, and they cannot be seen from here.
+- Whether so many small pools help, as the game map shows only the south one.

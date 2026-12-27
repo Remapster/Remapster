@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,6 +17,16 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.998; all floor 0.996); marked not floor, in none of these shares: 174.7 m.u.² of reached floor: tunnel.ops[1] 38.6 (giant clam shells fixed to the walls, 3 to 7 yalm over the floor); tunnel.ops[3] 83.9 (burrows in the walls of the west chamber, their mouths 4 yalm and more over the floor: nobody gets in); tunnel.ops[4] 12.8 (the two burrows in the north wall of the middle chamber, as in the west chamber); tunnel.ops[5] 39.4 (burrows in the walls of the north-east chamber, as in the west chamber); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+    "walkable.geojson": "79a63e6e4b3d9381f4c1a56d771dd7071484b9bf"
+   }
   }
  ],
  "handoff": [
@@ -31,8 +41,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "pits",
-   "text": "Four deep pits, about 6 yalm below the floor, pinch the two tunnels near u 320; the way runs between each pair. The game's map draws them as grey shapes. The dark stubs beyond the wall line (v 209-215, 232-238, 242-248, 265-271) are the pits going on under the rock: no floor.",
    "applies_to": {
     "box": [
      313,
@@ -41,12 +49,15 @@
      271
     ]
    },
+   "id": "pits",
+   "text": "Four deep pits, their bottoms about 5 to 8 yalm below the floor, pinch the two tunnels; the way runs between each pair. All four open into the cave wall, so each is one closed line whose outer side runs along the wall (ticket #350, W-11). Corners of their openings, in map units, about 0.5 exact: upper tunnel north (318,214) to (323,223), wall side near (321,214); upper tunnel south (314,226) to (320.5,233), wall side near (317,233); lower tunnel north (319.5,247) to (326,254), wall side near (323,247); lower tunnel south (317,257) to (322,265.5), wall side near (319,265). The dark stubs beyond the wall line are the pits going on under the rock: no floor, and not part of the opening. The wall preview runs round some of these stubs: do not use those lines. The branching shape in the upper south pit is a coral, not floor. The game's map draws the pits as grey shapes.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "pools",
@@ -59,8 +70,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "north-east-wall",
-   "text": "The wall preview has no line on the north and east side of this chamber, where pools lie at the foot of the wall. The wall is real: take it from the edge of the picture, behind the pools.",
    "applies_to": {
     "box": [
      340,
@@ -69,6 +78,8 @@
      193
     ]
    },
+   "id": "north-east-wall",
+   "text": "The wall preview has no line on the north and east side of this chamber, where pools lie at the foot of the wall. The wall is real: take it from the edge of the picture, behind the pools.",
    "for": [
     "cartographer"
    ],
@@ -86,8 +97,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "clam-door",
-   "text": "The small blue domed thing at (348,187) stands where the data has door _4t1. It stands free on the floor by the pool: no wall and no opening there.",
    "applies_to": {
     "box": [
      346,
@@ -96,6 +105,8 @@
      189
     ]
    },
+   "id": "clam-door",
+   "text": "The small blue domed thing at (348,187) stands where the data has door _4t1. It stands free on the floor by the pool: no wall and no opening there.",
    "for": [
     "cartographer"
    ],
