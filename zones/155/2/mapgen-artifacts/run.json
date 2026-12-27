@@ -1,0 +1,36 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "155/2",
+ "run": "2026-12-27T06:29:29",
+ "ended": "2026-12-27T06:38:48",
+ "outcome": "ended",
+ "end": "r0: no open medium+",
+ "mapgen": "7d3ea159",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "decorator", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-27T06:32:02", "s": 88.8, "api_s": 47.2, "turns": 34, "tokens": {"input": 20, "cache_write": 93338, "cache_read": 435168, "output": 4935, "thinking": 302}, "cost_usd": 0.9325, "refused": false, "crashed": []},
+  {"role": "reviewer", "round": 0, "part": 1, "why": "review", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-27T06:33:56", "s": 283.7, "api_s": 235.2, "turns": 31, "tokens": {"input": 24, "cache_write": 80987, "cache_read": 446815, "output": 5232, "thinking": 452}, "cost_usd": 0.842, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "setup", "start": "2026-12-27T06:29:29", "s": 138.2, "ok": true, "parts": {"brief": 49.3, "floor": 12.1, "geometry": 7.9, "texture": 67.9}},
+  {"step": "commit", "start": "2026-12-27T06:31:48", "s": 0.3},
+  {"step": "agent-in", "role": "decorator", "start": "2026-12-27T06:31:49", "s": 12.1},
+  {"step": "agent-out", "role": "decorator", "start": "2026-12-27T06:33:30", "s": 0.1},
+  {"step": "commit", "start": "2026-12-27T06:33:30", "s": 0.2},
+  {"step": "compose", "start": "2026-12-27T06:33:31", "s": 10.1, "ok": true},
+  {"step": "commit", "start": "2026-12-27T06:33:41", "s": 0.2},
+  {"step": "agent-in", "role": "reviewer", "start": "2026-12-27T06:33:42", "s": 2.9},
+  {"step": "cells", "role": "reviewer", "start": "2026-12-27T06:33:45", "s": 9.4},
+  {"step": "agent-out", "role": "reviewer", "start": "2026-12-27T06:38:38", "s": 0.1},
+  {"step": "commit", "start": "2026-12-27T06:38:38", "s": 0.1},
+  {"step": "picture", "start": "2026-12-27T06:38:38", "s": 9.5, "ok": true},
+  {"step": "debrief", "start": "2026-12-27T06:47:28", "s": 42.9, "ok": true, "cost_usd": 0.090446, "sessions": 2, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 1, "round": 0, "open": {"critical": 0, "high": 0, "low": 0, "medium": 0}, "sent_back_to": null, "sends": 1, "cells_needed": 3, "cells_opened": 3}
+ ],
+ "files": {
+  "decorator": {"run": "2026-12-27T06:29:29", "files": {}, "left_out": {}, "left_out_n": 0},
+  "reviewer": {"run": "2026-12-27T06:29:29", "files": {}, "left_out": {}, "left_out_n": 0}
+ }
+}
