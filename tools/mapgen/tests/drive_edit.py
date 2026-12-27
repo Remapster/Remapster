@@ -190,6 +190,10 @@ class Drive:
         if not test:
             self.shot('failed')
             raise AssertionError(what)
+        wide = self.js("typeof tab === 'undefined' ? null : [document.querySelector('#panel'), ...document.querySelectorAll('dialog[open]')].map(e => [e.scrollWidth, e.clientWidth]).find(([a, b]) => a > b)")
+        if wide:
+            self.shot('failed')
+            raise AssertionError(f'{what}; but the panel or a dialog is wider than its place: {wide}')
         print(f'  {time.time() - T0:5.1f} s  {what}', flush=True)
 
     def shot(self, name):
@@ -838,7 +842,6 @@ class Drive:
             b.key('Enter')
         self.quiet()
         self.ok('the texts of the banner', js("/Sandy/i.test(drawn.get(tab.state.title).svg) && /The lower town/.test(drawn.get(tab.state.title).svg)"))
-        self.ok('the panel is not wider than its place', js("$('panel').scrollWidth <= $('panel').clientWidth"))
         self.shot('title-texts')
         want = js('({title: tab.state.title, compass: tab.state.compass})')
         self.composing()
@@ -1032,8 +1035,10 @@ class Drive:
         self.open('82', '82/0')
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('alternate')
+        self.b.size(1366, 768)
         self.b.key('?')
         self.shot('keys')
+        self.ok('all keys are seen at once', self.js("(d => d.scrollHeight <= d.clientHeight)(document.querySelector('dialog[open]'))"))
 
 
 def main():
