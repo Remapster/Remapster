@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "12dfc7e7c0e4d65846cef6f4473a7589be20a423",
+    "edges.geojson": "9f76b46346a1abc3e0ff1a2b2760722946e26d8c",
+    "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+    "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+    "trim.json": "7eae9947d21fbda91979856ad4877e72818edaa2",
+    "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "hexagon-ring",
-   "text": "In 3D the middle of the south-east hexagon room is an open shaft: the floor slopes down to it and a ring on struts, about 12 px wide, hangs over it. The texture and height maps show the same ring and slope in the other hexagon room I looked at closely, (891, 576), and the overview of the heights shows it in all five. The walkable data counts the middle as floor and the game map draws the rooms plain, so I drew nothing. Whether the middle should be a pit like the wells (W-12) is for you to decide.",
+   "text": "Each of the five hexagon rooms has a ring in its middle, drawn as on map 34/16 (F001). The game map does not draw it. In 3D the ring hangs over an open shaft in the south-east room, and the height map looks the same in the other four, while the walkable data counts the middle as floor. Whether the middle should be a pit like the wells (W-12) is for you to decide.",
    "applies_to": {
     "box": [
      1398,
@@ -112,6 +130,23 @@
    },
    "outputs": {
     "decor.svg": "7159f082f32a91a430dc81e62acfbd89704f73b2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "12dfc7e7c0e4d65846cef6f4473a7589be20a423",
+    "edges.geojson": "9f76b46346a1abc3e0ff1a2b2760722946e26d8c",
+    "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+    "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+    "trim.json": "7eae9947d21fbda91979856ad4877e72818edaa2",
+    "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+   },
+   "outputs": {
+    "decor.svg": "f12ef5a3edff952267a1249145509429b89ab741",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
