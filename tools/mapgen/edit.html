@@ -48,8 +48,10 @@ svg.i { width: 18px; height: 18px; display: block; fill: none; stroke: currentCo
 [hidden] { display: none !important; }
 
 #tabs { grid-column: 1 / -1; display: flex; align-items: stretch; background: var(--bar); border-bottom: 1px solid var(--line); min-width: 0; }
-#tablist { display: flex; align-items: stretch; min-width: 0; overflow: hidden; flex: 0 1 auto; }
-.tab { display: flex; align-items: center; gap: 7px; padding: 0 5px 0 12px; border-right: 1px solid var(--line); cursor: pointer; min-width: 74px; max-width: 250px; flex: 0 1 auto; color: var(--muted); position: relative; border-radius: 0; }
+#tablist { display: flex; align-items: stretch; min-width: 0; overflow: auto hidden; scrollbar-width: none; flex: 0 1 auto; }
+#tablist.before { mask-image: linear-gradient(90deg, #0004, #000 40px); } #tablist.after { mask-image: linear-gradient(270deg, #0004, #000 40px); }
+#tablist.before.after { mask-image: linear-gradient(90deg, #0004, #000 40px calc(100% - 40px), #0004); }
+.tab { display: flex; align-items: center; gap: 7px; padding: 0 5px 0 12px; border-right: 1px solid var(--line); cursor: pointer; min-width: 74px; max-width: 250px; flex: none; color: var(--muted); position: relative; border-radius: 0; }
 .tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tab:hover { background: var(--hover); }
 .tab.sel { background: var(--bg); color: var(--text); box-shadow: inset 0 2px 0 var(--accent); }
@@ -129,6 +131,7 @@ pre.said { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.45 ui-mo
 dialog { background: var(--panel); color: var(--text); border: 1px solid #4a4f57; border-radius: 10px; padding: 18px 20px; box-shadow: 0 16px 60px #000c; max-width: min(560px, 92vw); max-height: 88vh; }
 dialog::backdrop { background: #0009; }
 dialog h1 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+dialog h1:focus-visible { outline: none; }
 dialog p { margin: 0 0 10px; }
 dialog .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
 dialog.tall .acts { flex-direction: column; } dialog.tall .acts button { text-align: left; padding: 8px 12px; }
@@ -259,7 +262,7 @@ const shortName = m => m.name + (m.line ? ' ' + (m.line.match(/#\d+/) || ['(' + 
 
 const newTab = key => ({
   map: key, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, view: null,
-  shown: { label: {} }, wrong: new WeakSet(), dirty: false, kept: null, job: null, result: null, compare: false, split: SIDE / 2, busy: '',
+  shown: { label: {} }, order: [], wrong: new WeakSet(), dirty: false, kept: null, job: null, result: null, compare: false, split: SIDE / 2, busy: '',
 });
 
 function select(t, keys, nodeAt = null) {
@@ -291,6 +294,7 @@ function step(t, from, to) {                             // undo and redo
   if (t.before) settle(t);
   const s = t[from].pop();
   if (!s) return;
+  if (t.compare) { t.compare = false; cursor(); }        // what changes is seen
   t[to].push({ state: t.state, sel: t.sel, node: t.node });
   t.state = s.state; t.sel = s.sel.filter(k => exists(t, k)); t.node = null; t.merge = null;
   changed(t);
@@ -409,6 +413,7 @@ function takeDoc(t, doc, state) {                        // a tab's files are as
   t.dirty = !same(t.state, t.base.state);
   t.sel = t.sel.filter(k => exists(t, k));
   t.stage = null;
+  t.order.push(...[...t.base.state.labels, ...t.state.labels].map(e => e.id).filter((id, i, all) => all.indexOf(id) === i && !t.order.includes(id)));
 }
 // Whether two states are the same but for the marks that a save sets
 const plain = e => without(e, 'by_hand', '_from');
@@ -568,6 +573,12 @@ function dropTab(t) {
   tabs.splice(i, 1); keepTabs();
   if (tab === t) show(tabs[Math.min(i, tabs.length - 1)] || null); else paintTabs();
 }
+function tabEnds() {                                     // where the row goes on beyond its place, it fades
+  const e = $('tablist'), at = e.scrollLeft;
+  e.classList.toggle('before', at > 1); e.classList.toggle('after', at < e.scrollWidth - e.clientWidth - 1);
+}
+$('tablist').addEventListener('scroll', tabEnds);
+$('tablist').addEventListener('wheel', ev => { ev.preventDefault(); $('tablist').scrollLeft += (ev.deltaX || ev.deltaY) * (ev.deltaMode ? 30 : 1); }, { passive: false });
 let tabSign = '';
 function paintTabs() {                                   // built anew only when something of it changed: a button that goes while it is pressed is not clicked
   const waits = t => t.dirty || !t.doc && START.drafts.some(d => d.map === t.map), sign = tabs.map(t => [t.map, t === tab, !!(t.saving || t.job), waits(t)]).join(';');
@@ -581,6 +592,8 @@ function paintTabs() {                                   // built anew only when
         h('span', {}, shortName(m)),
         h('button', { cls: 'x', tip: 'Close this map', onmousedown: ev => ev.stopPropagation(), onclick: () => closeTab(t) }, icon('close')));
     }));
+    if (paintTabs.at !== tab) { paintTabs.at = tab; $('tablist').querySelector('.sel')?.scrollIntoView({ inline: 'nearest' }); }
+    tabEnds();
   }
   document.title = (tab ? (tab.dirty ? '• ' : '') + shortName(mapOf(tab.map)) + ' - ' : '') + 'Map editor';
   const no = !tab?.state || !!tab.saving || !!tab.job;
@@ -931,6 +944,7 @@ KINDS.label = {
   },
   async align(t, id, k, v) {                             // the text stays where it is: only the side from which it grows changes. The server says how far it would go
     const e = entry(t, id), next = setLabel(e, { [k]: v });
+    if ((e.label[k] || { align: 'center', valign: 'middle' }[k]) === v) return;
     try {
       const d = (await call('POST', `/api/draw/${t.map}`, { labels: [without(next, '_from')] })).labels[id];
       if (d.error || entry(t, id) !== e) return;
@@ -966,7 +980,7 @@ for (const k of ONES) KINDS[k] = {                       // the title and the co
   panel: t => onePanel(t, k),
 };
 const kindOf = key => { const [k, id] = splitKey(key); return [KINDS[k], id]; };
-const ORDER = ['compass', 'title', 'label'];             // what lies on top is hit first
+const ORDER = ['label', 'compass', 'title'];             // what is hit first: a label under an empty corner of the compass or banner
 function hitAt(p) {
   const tol = 7 / tab.view.z;
   for (const k of ORDER) { const id = KINDS[k].hit(tab, p, tol); if (id !== undefined) return `${k}:${id}`; }
@@ -1012,6 +1026,8 @@ function snap(box, marks, axes = [0, 1], far = 0) {      // -> {by, lines}: how 
   for (const [a, v, lo, hi] of marks) if (axes.includes(a) && at(now, a).some(p => Math.abs(p - v) < .05)) lines.push([a, v, Math.min(lo, now[1 - a]), Math.max(hi, now[3 - a])]);
   return { by, lines };
 }
+const middles = t => t.sel.filter(key => { const [K, id] = kindOf(key); return K.geom(t, id); }).map(key => boxNow(t, key)).map(b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
+const within = (mids, by) => by.map((v, a) => clamp(v, Math.min(0, -Math.min(...mids.map(m => m[a]))), Math.max(0, SIDE - Math.max(...mids.map(m => m[a])))));       // no middle leaves the map
 const free = ev => !snaps || ev.ctrlKey || ev.metaKey;
 function overlaps(g, box) {                              // whether a frame touches a text, turned or not: no side of one of them lies between the two
   const f = [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]], own = p => turned(p, g.at, -g.turn), span = (ps, a) => [Math.min(...ps.map(p => p[a])), Math.max(...ps.map(p => p[a]))];
@@ -1069,7 +1085,7 @@ function cursor() {
     else {
       const hd = gesture?.type === 'handle' ? gesture.hd : handleAt(mouse);
       hover = hd || gesture ? null : hitAt(toMap(mouse));
-      if (hd) { c = hd.cur || 'pointer'; tip = hd.tip; } else if (gesture?.type === 'move' || hover) { c = 'move'; tip = (hover || tab.sel[0])?.startsWith('label:') ? 'Drag to move. Double click to change the text' : 'Drag to move. Click to change it at the right'; }
+      if (hd) { c = hd.cur || 'pointer'; tip = hd.tip; } else if (gesture?.type === 'move' || hover) { c = 'move'; tip = (hover || tab.sel[0])?.startsWith('compass') ? 'Drag to move. Click to change it at the right' : 'Drag to move. Double click to change the text'; }
     }
   }
   $('view').style.cursor = c;
@@ -1120,7 +1136,7 @@ function drag(g) {
     const alone = tab.sel.length === 1 && kindOf(tab.sel[0])[0].grid?.(tab);        // where the middle of a compass is: it stands on crossings of the grid
     g.box ||= alone ? [...alone, ...alone] : round(tab.sel.map(key => boxNow(tab, key))); g.marks ||= alone ? gridMarks() : marksOf(tab, tab.sel);
     const s = free(g.ev) ? { by: [0, 0], lines: [] } : snap(g.box.map((v, i) => v + by[i % 2]), g.marks, axes, alone ? 65 : 0);
-    g.lines = s.lines; by = add(by, s.by).map(r2);
+    g.lines = s.lines; by = within(g.mids ||= middles(tab), add(by, s.by)).map(r2);
     live(tab, tab.sel.reduce((s, key) => { const [k, id] = kindOf(key); return k.move(s, tab, id, ...by); }, g.state));
   } else if (g.type === 'handle') {
     const [k, id] = kindOf(g.hd.key);
@@ -1156,7 +1172,7 @@ $('view').addEventListener('auxclick', ev => ev.preventDefault());
 $('view').addEventListener('dblclick', ev => {
   if (!tab?.state || tab.compare || tool !== 'select' || ev.target.closest('#notes, #empty, #typing, #divider')) return;
   const key = hitAt(toMap(inView(ev)));
-  if (key?.startsWith('label:') && !handleAt(inView(ev))) typeText(tab, key.slice(6));
+  if (key && !handleAt(inView(ev))) changeText(tab, key);
 });
 // A wheel zooms, two fingers on a touchpad move the map, a pinch (which comes as Ctrl+wheel) zooms.
 let wheel = { at: 0, pad: false };
@@ -1174,7 +1190,7 @@ $('view').addEventListener('wheel', ev => {
 }, { passive: false });
 $('divider').addEventListener('pointerdown', ev => { $('divider').setPointerCapture(ev.pointerId); ev.preventDefault(); });
 $('divider').addEventListener('pointermove', ev => { if ($('divider').hasPointerCapture(ev.pointerId)) { tab.split = clamp(toMap(inView(ev))[0], 0, SIDE); paintCompare(tab); } });
-new ResizeObserver(() => { if (tab?.view) { if (tab.view.fit) fit(); else paintView(); if (tab.stage) paintCompare(tab); } }).observe($('view'));
+new ResizeObserver(() => { if (tab?.view) { if (tab.view.fit) fit(); else paintView(); if (tab.stage) paintCompare(tab); } tabEnds(); }).observe($('view'));
 
 // ---- what one can do with labels -------------------------------------------------------------------------------------------------
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'label';
@@ -1186,6 +1202,8 @@ const styleOf = e => START.styles.find(s => s.type === e.type && (s.style || nul
 const withStyle = (e, s) => ({ ...(s.style ? { ...e, style: s.style } : without(e, 'style')), type: s.type });
 
 async function newLabel(from, to) {                      // `to`: the drag of a line ended there, where the text goes
+  const on = p => p?.map(v => clamp(v, 0, SIDE));
+  from = on(from); to = on(to);
   const t = tab, s = START.styles.find(s => s.id === last.style) || START.styles[0], id = freeId(t.state, s.type, 'new label');
   if (!to && last.line) to = add(from, [70, from[1] > 200 ? -70 : 70]);
   const by = to ? sub(to, from).map(Math.round) : [0, 0], flat = Math.abs(by[0]) >= Math.abs(by[1]) * .6;
@@ -1213,9 +1231,11 @@ function dropNode(t, id, i) {
   t.node = null;
   commit(t, change(t.state, id, e => ({ ...e, leader: { ...e.leader, points: e.leader.points.filter((_, n) => n !== i) } })));
 }
-function bringBack(t, id) {
-  const e = t.state.removed.find(e => e.id === id), left = t.state.removed.filter(x => x !== e);
-  commit(t, { ...t.state, labels: [...t.state.labels.filter(x => x.id !== id), e], removed: left }, ['label:' + id]);
+function bringBack(t, id) {                              // to where it stood among the labels, exactly as the files have it if they do
+  const [e] = ownMarks(t.state.removed.filter(e => e.id === id), t.base.state.labels), labels = t.state.labels.filter(x => x.id !== id);
+  const order = [t.base.state.labels.map(x => x.id), t.order].find(ids => ids.includes(id)), before = new Set(order?.slice(0, order.indexOf(id)));
+  labels.splice(order ? labels.findLastIndex(x => before.has(x.id)) + 1 : labels.length, 0, e);
+  commit(t, { ...t.state, labels, removed: t.state.removed.filter(x => x.id !== id) }, ['label:' + id]);
 }
 let clip = null;                                         // {map, labels, times}
 function copySel(t) {
@@ -1242,6 +1262,19 @@ function addLine(t, id) {                                // the text stays; the 
   if (!e.arrow && inBox(g, a, 20)) { const to = [centre(g)[0], low < 1900 ? low + 70 : high - 70]; state = change(state, id, x => shiftAnchor(x, s.d, sub(to, a).map(Math.round))); }
   commit(t, change(state, id, x => ({ ...x, leader: { points: [], shape: 'straight', start: 'dot' } })));
 }
+function addArrow(t, id) {                               // from the exit to the text, which stays. An exit that has its text on it gets a place beside it
+  const HEAD = 8, LONG = 84, AIR = 7, e = entry(t, id), s = shownOf(t, e), g = geomOf(e, s), c = corners(g), a = anchorOf(e, s.d), up = centre(g)[1] < SIDE / 2;
+  const v = sub(g.at, a), way = Math.hypot(...v), u = v.map(x => x / way);
+  let room = 0, state = t.state, angle = way ? Math.round(Math.atan2(v[1], v[0]) * 180 / Math.PI) : up ? 270 : 90;
+  while (room < way && !inBox(g, [a[0] + u[0] * room, a[1] + u[1] * room], AIR)) room++;
+  if (!e.leader && room < 20 + 20 + HEAD) {              // the arrow points out of the map, so the exit is on the side of the middle
+    const to = [centre(g)[0], up ? Math.max(...c.map(p => p[1])) + AIR + HEAD + LONG + 20 : Math.min(...c.map(p => p[1])) - AIR - HEAD - LONG - 20];
+    state = change(state, id, x => shiftAnchor(x, s.d, sub(to, a).map(Math.round)));
+    room = LONG + HEAD + 20; angle = up ? 270 : 90;
+  }
+  const length = Math.round(clamp(room - HEAD - 20, 20, LONG));
+  commit(t, change(state, id, x => ({ ...x, arrow: { angle: (angle + 360) % 360, gap: Math.round(Math.max(0, room - HEAD - length)), length } })));
+}
 
 // ---- typing on the map ---------------------------------------------------------------------------------------------------------
 let typed = null;                                        // {t, id, fresh, was}
@@ -1252,6 +1285,13 @@ function typeText(t, id, fresh = false) {
   t.sel = ['label:' + id]; t.node = null;
   a.value = said(t, e); a.hidden = false;
   paintNow(); a.focus(); a.select(); cursor();
+}
+function changeText(t, key) {                            // of a label on the map, of the banner in its panel
+  const [k, id] = splitKey(key);
+  if (k === 'label') return typeText(t, id);
+  if (k !== 'title') return;
+  t.sel = [key]; paintNow();
+  const f = $('panel').querySelector('input'); f.focus(); f.select();
 }
 function placeTyping() {
   if (!typed) return;
@@ -1341,13 +1381,14 @@ addEventListener('keydown', ev => {
   if (k === 't') return setTool('label');
   if (k === 's') return setSnaps(!snaps);
   if (k === 'Delete' || k === 'Backspace') { did(); return removeSel(tab); }
-  if (k === 'Enter' && !ev.target.closest('button') && tab.sel.length === 1 && tab.sel[0].startsWith('label:')) { did(); return typeText(tab, tab.sel[0].slice(6)); }
+  if (k === 'Enter' && !ev.target.closest('button') && tab.sel.length === 1) { did(); return changeText(tab, tab.sel[0]); }
   const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
   if (by && tab.sel.length && !ev.target.closest('input')) {
     did();
     const n = ev.shiftKey ? 10 : 1;
     if (tab.node !== null && tab.sel.length === 1) return commit(tab, change(tab.state, splitKey(tab.sel[0])[1], e => ({ ...e, leader: { ...e.leader, points: e.leader.points.map((p, i) => i === tab.node ? add(p, by.map(v => v * n)) : p) } })), tab.sel, 'nudge');
-    commit(tab, tab.sel.reduce((s, key) => { const [K, id] = kindOf(key); return K.move(s, tab, id, by[0] * n, by[1] * n); }, tab.state), tab.sel, 'nudge' + tab.sel);
+    const go = within(middles(tab), by.map(v => v * n)).map(r2);
+    commit(tab, tab.sel.reduce((s, key) => { const [K, id] = kindOf(key); return K.move(s, tab, id, ...go); }, tab.state), tab.sel, 'nudge' + tab.sel);
   }
 });
 addEventListener('keyup', ev => { if (ev.key === ' ') { space = false; cursor(); } });
@@ -1380,6 +1421,11 @@ function paintPanel() {
 }
 const sync = f => { syncs.push(f); };
 const section = (name, ...kids) => h('section', {}, name && h('h2', {}, ...[name].flat()), ...kids);
+function number(field, take) {                           // a field for a number: `take` gets it when the field is left, NaN when it is empty. Letters change nothing
+  field.addEventListener('change', () => { const v = parseFloat(field.value.replace(',', '.')); if (isFinite(v) || !field.value.trim()) take(v); });
+  field.addEventListener('blur', () => panelSync());
+  field.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === 'Escape') { ev.preventDefault(); $('view').focus({ preventScroll: true }); } });
+}
 // A slider with its number and the button that takes the value off the entry. get() is null when it is as the style has it.
 function slider(t, { name, get, set, plain, lo, hi, log, unit = '%', tip, reset = 'As the style', resetTip }) {
   const to = v => log ? Math.log2(v) : v, back = v => log ? 2 ** v : v, stepBy = log ? .01 : (hi - lo) / 200;
@@ -1388,8 +1434,7 @@ function slider(t, { name, get, set, plain, lo, hi, log, unit = '%', tip, reset 
   range.addEventListener('input', () => { let v = r2(back(+range.value)); if (Math.abs(v - plain()) < (hi - lo) * .012) v = plain(); set(v === plain() ? undefined : v); });
   range.addEventListener('change', () => settle(t));
   range.addEventListener('pointerup', () => setTimeout(() => $('view').focus({ preventScroll: true })));      // the arrow keys move the label again
-  num.addEventListener('change', () => { const v = parseFloat(num.value.replace(',', '.')); if (isFinite(v)) { const x = r2(clamp(v / 100, lo, hi)); set(x === r2(plain()) ? undefined : x); settle(t); } panelSync(); });
-  num.addEventListener('keydown', ev => { if (ev.key === 'Enter') num.blur(); });
+  number(num, v => { if (isFinite(v)) { const x = r2(clamp(v / 100, lo, hi)); set(x === r2(plain()) ? undefined : x); settle(t); } });
   sync(() => {
     const v = get(), now = v ?? plain();
     if (document.activeElement !== range || Math.abs(back(+range.value) - now) > .02) range.value = to(now);
@@ -1448,11 +1493,9 @@ function labelPanel(t, id) {
   sync(() => { const v = said(t, e()); if (document.activeElement !== text && text.value !== v) text.value = v; });
   const turn = h('input', { cls: 'num', type: 'text', inputMode: 'numeric', tip: 'Turned by, in degrees', 'aria-label': 'Turned by, in degrees' });
   const turnTo = v => { const s = shownOf(t, e()); if (s) commit(t, K.turn(t.state, t, id, v, geomOf(e(), s), s.d)); };
-  turn.addEventListener('change', () => { const v = parseFloat(turn.value.replace(',', '.')); if (isFinite(v)) turnTo(v); });
-  turn.addEventListener('keydown', ev => { if (ev.key === 'Enter') turn.blur(); });
+  number(turn, v => { if (isFinite(v)) turnTo(v); });
   const wrap = h('input', { cls: 'num', inputMode: 'numeric', placeholder: 'no', tip: 'The widest a line may be, in px. Empty: lines break only where you begin a new one', 'aria-label': 'Widest line in px' });
-  wrap.addEventListener('change', () => { const v = parseFloat(wrap.value); set(x => isFinite(v) && v > 0 ? setLabel(x, { wrap: Math.round(clamp(v, 30, 1600)) }) : { ...x, label: without(x.label, 'wrap') }); });
-  wrap.addEventListener('keydown', ev => { if (ev.key === 'Enter') wrap.blur(); });
+  number(wrap, v => set(x => v > 0 ? setLabel(x, { wrap: Math.round(clamp(v, 30, 1600)) }) : { ...x, label: without(x.label, 'wrap') }));
   const wrapOff = h('button', { cls: 'reset', tip: 'Lines break only where you begin a new one', onclick: () => set(x => ({ ...x, label: without(x.label, 'wrap') })) }, 'Off');
   const turnOff = h('button', { cls: 'reset', tip: 'Level', onclick: () => turnTo(0) }, 'Level');
   sync(() => { const l = lb(); if (document.activeElement !== turn) turn.value = r2(l.rotate || 0); if (document.activeElement !== wrap) wrap.value = l.wrap ? Math.round(l.wrap) : ''; wrapOff.disabled = !l.wrap; turnOff.disabled = !l.rotate; });
@@ -1476,6 +1519,8 @@ function labelPanel(t, id) {
         ['Meets text', seg([['auto', 'Auto', 'At the nearest side'], ['left', 'sleft', 'At its left side'], ['right', 'sright', 'At its right side'], ['top', 'stop', 'At its top'], ['bottom', 'sbottom', 'At its bottom']], () => e().leader?.attach || 'auto', v => set(x => ({ ...x, leader: v === 'auto' ? without(x.leader, 'attach') : { ...x.leader, attach: v } })), 'Side of the text')],
       ].map(([word, what]) => h('div', { cls: 'row' }, h('span', { cls: 'word' }, word), h('div', { cls: 'grow' }, what))))
       : section([h('span', {}, 'Line'), h('button', { cls: 'reset', tip: 'A thin line from the text to what it names', onclick: () => addLine(t, id) }, 'Add a line')]),
+    e().type === 'exit' && section([h('span', {}, 'Arrow'), e().arrow ? h('button', { cls: 'reset', tip: 'Take the arrow away. The name stays', onclick: () => set(x => without(x, 'arrow')) }, 'Remove the arrow')
+      : h('button', { cls: 'reset', tip: 'An arrow from the exit to its name', onclick: () => addArrow(t, id) }, 'Add an arrow')]),
     section(null, h('button', { cls: 'line', tip: 'Delete', onclick: () => { t.node = null; removeSel(t); } }, e().type === 'exit' ? 'Remove this name' : 'Remove this label'),
       e().type === 'exit' && h('p', { cls: 'small muted' }, 'The exit itself stays.')),
   ];
@@ -1484,18 +1529,22 @@ const ONE_NAME = { title: 'Banner', compass: 'Compass' };
 const drawnBy = (t, k) => t.doc.generated?.[k] || {};    // what the tools worked out for it: what stands where nothing is by hand
 function onePanel(t, k) {
   const v = () => t.state[k] || {}, put = (more, off = []) => live(t, { ...t.state, [k]: without({ ...v(), ...more }, ...off) });
-  const field = (key, name, tip, none) => {              // empty: automatic again
-    const f = h('input', { type: 'text', spellcheck: false, tip, 'aria-label': name, placeholder: drawnBy(t, k)[key] || none });
+  const field = (key, name, tip, none, more) => {        // empty: automatic again
+    const f = h('input', { type: 'text', spellcheck: false, tip, 'aria-label': name });
     f.addEventListener('input', () => f.value.trim() ? put({ [key]: f.value.trim() }) : put({}, [key]));
     f.addEventListener('blur', () => { if (t.before) settle(t); panelSync(); });
     f.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === 'Escape') { ev.preventDefault(); $('view').focus(); } });
-    sync(() => { if (document.activeElement !== f) f.value = v()[key] ?? ''; });
-    return h('div', { cls: 'row' }, h('span', { cls: 'word' }, name), h('div', { cls: 'grow' }, f));
+    sync(() => { if (document.activeElement !== f) f.value = v()[key] ?? ''; f.placeholder = v()[key] !== '' && drawnBy(t, k)[key] || none; });
+    return h('div', { cls: 'row' }, h('span', { cls: 'word' }, name), h('div', { cls: 'grow' }, f), more);
   };
+  const line = k === 'title' && drawnBy(t, k).line && h('button', { cls: 'reset', onclick: () => { v().line === '' ? put({}, ['line']) : put({ line: '' }); settle(t); } });
+  if (line) sync(() => { const off = v().line === ''; line.textContent = off ? 'Automatic' : 'No line'; line.title = off ? 'Line below: automatic' : 'Take the line below the name off the banner'; });
+  const wide = k === 'title' && h('p', { cls: 'small', style: 'color:var(--warn)' }, 'The banner is wider than the map. Give it a shorter name or a smaller size.');
+  if (wide) sync(() => { const g = KINDS.title.geom(t); wide.hidden = !g || g.box[2] - g.box[0] <= 1888; });       // FIELD of title.py
   const own = h('button', { cls: 'line', tip: 'Forget all that was changed here by hand: place, size' + (k === 'title' ? ' and texts' : ''), onclick: () => commit(t, { ...t.state, [k]: {} }) }, 'Automatic again');
   sync(() => { own.disabled = !Object.keys(v()).length; });
   return [section(ONE_NAME[k], h('p', { cls: 'small muted' }, k === 'title' ? 'Drag it to where it should be. An empty field takes the automatic text.' : 'Drag it to where it should be. It stops at the crossings of the grid; hold ' + CTRL + ' to drag it freely.'),
-    k === 'title' && field('title', 'Name', 'The name on the banner. Empty: the name of the zone', 'the name of the zone'), k === 'title' && field('line', 'Line below', 'The line below the name. Empty: automatic', 'none'),
+    k === 'title' && field('title', 'Name', 'The name on the banner. Empty: the name of the zone', 'the name of the zone'), k === 'title' && field('line', 'Line below', 'The line below the name. Empty: automatic', 'none', line), wide,
     slider(t, { name: 'Size', get: () => v().size, set: s => s === undefined ? put({}, ['size']) : put({ size: s }), plain: () => drawnBy(t, k).size ?? 1, lo: .3, hi: 2, log: true, tip: 'Size', reset: 'Automatic', resetTip: 'Size: automatic' }),
     h('div', { cls: 'row' }, h('button', { cls: 'line grow', tip: 'Take it off the map (Delete). The panel of the map brings it back', onclick: () => removeSel(t) }, 'Hide it'), own))];
 }
@@ -1505,7 +1554,7 @@ function showOne(t, k) {                                 // back on the map; whe
   commit(t, { ...t.state, [k]: v }, [k + ':']);
 }
 function moveEach(t, bys) {                              // bys: {key: [dx, dy]}
-  commit(t, Object.entries(bys).reduce((s, [key, by]) => { const [K, id] = kindOf(key); return K.move(s, t, id, ...by.map(r2)); }, t.state));
+  commit(t, Object.entries(bys).reduce((s, [key, by]) => { const [K, id] = kindOf(key); return K.move(s, t, id, ...by.map(v => Math.abs(v) < .02 ? 0 : r2(v))); }, t.state));
 }
 function alignSel(t, a, where) {                         // a: 0 across, 1 down; where: 0 the first edge, .5 the middle, 1 the last edge
   const all = round(t.sel.map(k => boxNow(t, k))), at = b => b[a] + (b[a + 2] - b[a]) * where;
@@ -1581,6 +1630,7 @@ function ask(title, body, buttons, cls = '') {           // -> the value of the 
       h('div', { cls: 'acts' }, buttons.map(([name, value, look]) => h('button', { cls: look || 'line', autofocus: look === 'main', onclick: () => { d.value = value; d.close(); } }, name))));
     d.addEventListener('close', () => { d.remove(); $('view').focus({ preventScroll: true }); done(d.value ?? null); });
     document.body.append(d); d.showModal();
+    if (d.scrollHeight > d.clientHeight) { const top = d.querySelector('h1'); top.tabIndex = -1; top.focus(); d.scrollTop = 0; }       // read from its top, not from its button
   });
 }
 function busy(text) {                                    // nothing else can be done until the function it gives is called
