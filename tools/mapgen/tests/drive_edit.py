@@ -4,7 +4,7 @@ It opens maps of a throwaway checkout and does with the mouse and the keys what 
 undo, switch tabs, reload, save, compose. After each step it looks at the page's state, at what is drawn and at the files, and takes
 screenshots. It needs `chromium` (or $CHROMIUM) and nothing beside Python: a small client of the DevTools protocol is below.
 
-It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0 and 82/0. With changes in zones/ it
+It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0 and 245/0. With changes in zones/ it
 refuses, unless `--reset` lets it put zones/ back to git and clear the drafts. It never touches the checkout that it is run from.
 """
 import argparse
@@ -23,7 +23,7 @@ import time
 import urllib.request
 
 HERE = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-KEYS = {'Enter': 13, 'Escape': 27, 'Delete': 46, 'ArrowLeft': 37, 'ArrowUp': 38, 'ArrowRight': 39, 'ArrowDown': 40, ' ': 32}
+KEYS = {'Backspace': 8, 'Enter': 13, 'Escape': 27, 'Delete': 46, 'ArrowLeft': 37, 'ArrowUp': 38, 'ArrowRight': 39, 'ArrowDown': 40, ' ': 32}
 ALT, CTRL, SHIFT = 1, 2, 8
 
 
@@ -116,13 +116,13 @@ class Browser:
             self.mouse('Pressed', p, button, clicks=n, mods=mods, buttons={'left': 1, 'middle': 4}[button])
             self.mouse('Released', p, button, clicks=n, mods=mods)
 
-    def drag(self, a, b, mods=0, button='left', steps=8, hold=None):
+    def drag(self, a, b, mods=0, button='left', steps=8, hold=None, pause=.012):
         bit = {'left': 1, 'middle': 4}[button]
         self.mouse('Moved', a, mods=mods)
         self.mouse('Pressed', a, button, mods=mods, buttons=bit)
         for i in range(1, steps + 1):
             self.mouse('Moved', [a[k] + (b[k] - a[k]) * i / steps for k in (0, 1)], button, mods=mods, buttons=bit)
-            time.sleep(.012)
+            time.sleep(pause)
         if hold:
             hold()
         self.mouse('Released', b, button, mods=mods)
@@ -280,6 +280,7 @@ class Drive:
         self.typed()
         self.answers()
         self.title()
+        self.slowly()
         self.snapping()
         self.several()
         self.arrow()
@@ -893,6 +894,69 @@ class Drive:
         self.quiet()
         self.ok('all automatic', js('KINDS.title.geom(tab).at') == self.file('230/0', 'title.json')['generated']['at'])
         self.saving()
+
+    def slowly(self):
+        """A banner and a compass that nobody has moved yet stay under the mouse, also when the server draws them during the drag; and
+        what is typed when the first draft of a map is kept goes on."""
+        b, js = self.b, self.js
+        for key, side in (('230/0', 'center'), ('245/0', 'left')):
+            if key == '245/0':
+                self.open('245', key)
+            b.key('Escape')
+            z = js('tab.view.z')
+            for k in ('title', 'compass'):
+                self.ok(f'{key}: the {k} has no place by hand', js(f'!tab.state.{k}.at'))
+                box = lambda: js(f'KINDS.{k}.geom(tab).box')
+                p, was, seen = self.at(f'centre(KINDS.{k}.geom(tab))'), box(), []
+                b.drag(p, [p[0] - 30, p[1] + 20], mods=CTRL, pause=.15, hold=lambda: seen.append(box()))
+                self.quiet()
+                off = [abs(q[i] - was[i] - (-30, 20)[i % 2] / z) for q in (*seen, box()) for i in range(4)]
+                self.ok(f'{key}: the {k} is where the mouse has it, within {max(off):.1f} px', max(off) < 2)
+                if k == 'title':
+                    self.ok('with the side that it was set by', js('tab.state.title.align') == side)
+                    self.shot(f'banner-{side}')
+                b.key('z', CTRL)
+                self.quiet()
+                self.ok('and undone', box() == was and not js('tab.dirty'))
+                sizes = []
+                for pause in (.012, .15):
+                    b.click(p)
+                    h = self.at(f'KINDS.{k}.handles(tab)[2].p')
+                    b.drag(h, [h[0] - 20, h[1] - 8], pause=pause)
+                    self.quiet()
+                    sizes.append((js(f'tab.state.{k}.size'), box()))
+                    b.key('z', CTRL)
+                    self.quiet()
+                self.ok(f'{key}: a corner of the {k}, fast and slowly: {[v for v, _ in sizes]}', sizes[0] == sizes[1] and sizes[0][0] < 1)
+                if side == 'left' and k == 'title':
+                    self.ok('its left edge stays', abs(sizes[0][1][0] - was[0]) < 2)
+                b.click(p)
+                b.key('ArrowRight')
+                self.quiet()
+                self.ok('an arrow key moves it by 1 px', max(abs(q - w - (1, 0)[i % 2]) for i, (q, w) in enumerate(zip(box(), was))) < .1)
+                b.key('z', CTRL)
+                self.quiet()
+        self.wait('!tab.touched && !tab.keeping && !tab.hasDraft', 'no draft')
+        i = 'shop.gems'
+        b.click(self.middle(i))
+        old = self.label(i)
+        self.field('Text')
+        b.key('a', CTRL)
+        b.type('One')
+        self.wait("$('kept').textContent.includes('Draft kept') && START.drafts.some(d => d.map === '245/0')", 'the first draft of the map')
+        time.sleep(.3)
+        b.type(' and two')
+        self.ok('typing goes on when the first draft is kept', self.label(i)['label']['text'] == 'One and two' and js("document.querySelector('#panel textarea').value") == 'One and two')
+        for _ in 'One and two':
+            b.key('Backspace')
+        self.ok('the field is empty', js("document.activeElement.value") == '')
+        b.key('Escape')
+        self.quiet()
+        self.ok('a text that was emptied is as before', self.label(i) == old and js("document.querySelector('#panel textarea').value") == old['label']['text'] and not js('tab.dirty'))
+        self.wait('!tab.touched && !tab.keeping', 'no draft')
+        b.click(js("(() => { const r = [...document.querySelectorAll('.tab.sel .x')].at(-1).getBoundingClientRect(); return [r.left + 8, r.top + 8]; })()"))
+        self.wait("tab.map !== '245/0'", 'the tab is closed')
+        self.open('230', '230/0')
 
     def composing(self):
         self.b.key('s', CTRL | SHIFT)
