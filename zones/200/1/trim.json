@@ -1,0 +1,61 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the entrance way, corridors and halls of the citadel: one storey, all under ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings over the corridors and halls"
+    },
+    {
+     "op": "cut",
+     "h": 2.5,
+     "box": [
+      224,
+      256,
+      272,
+      272
+     ],
+     "why": "the lintels over the doorways between the cells and the corridors, 3.3 to 4.6 over a floor at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282.3,
+      277.1,
+      287.7,
+      283.3
+     ],
+     "h": [
+      6.35,
+      7.25
+     ],
+     "why": "the beam over the gate and along the wall of the east hall, 7 over the floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.4,
+      258.1,
+      240.6,
+      259.0
+     ],
+     "h": [
+      4.15,
+      4.85
+     ],
+     "why": "the top of the arch over a cell doorway"
+    }
+   ]
+  }
+ ]
+}
