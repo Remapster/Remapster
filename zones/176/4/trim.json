@@ -1,0 +1,63 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "grotto",
+   "why": "the whole cave: one level of floor under a rock ceiling",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the tunnels and chambers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      291.6,
+      302.2,
+      292.8,
+      307.4
+     ],
+     "h": [
+      -6.32,
+      -4.72
+     ],
+     "why": "a bulge of the tunnel wall (0:62 kurista_14), 3 yalm over the tunnel floor: rock nobody walks on, no bridge"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220.9,
+      280.5,
+      222.3,
+      282.1
+     ],
+     "h": [
+      -13.12,
+      -11.22
+     ],
+     "why": "seaweed hanging from the ceiling (0:1816 _nor_wakam02)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180.1,
+      322.4,
+      181.4,
+      323.8
+     ],
+     "h": [
+      -35.02,
+      -33.22
+     ],
+     "why": "seaweed hanging from the ceiling (0:1387 _nor_wakam02)"
+    }
+   ]
+  }
+ ]
+}
