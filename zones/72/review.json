@@ -1,0 +1,1208 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72",
+ "next_id": 38,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:28Z",
+   "reviewed": {
+    "72/1": "d27d00a3723f0899b6606723eb42131ebb255151",
+    "72/10": "6af036e4485207a3af7fead467167ab2d3006011",
+    "72/11": "b2d21ccdbdc232fa19ac5e58ee55c8a49678cbd9",
+    "72/12": "64b5aca12a4ed75324cbfdcf2e44481a1c605f2b",
+    "72/2": "c36d57e5a2c09a30d7449ededb2a5eb29fbad884",
+    "72/3": "851818e6c3875a68c290c6fcc32e0b27b5ca0752",
+    "72/4": "3c69a419e3e86352677fbdb545f9feac14838c48",
+    "72/5": "886a42955db0c223b34a83217de159c390d523f6",
+    "72/6": "6b805c6700ef3cfb1c4466ed933fd9a57e6095c9",
+    "72/7": "863b82e27ec5d4a68e04d2102c1bd7ec1703b7a0",
+    "72/8": "42b98b6617b42e6caed1164d6ea1e0960e55c020",
+    "72/9": "edf04c4478533fe79f769237e39edb1df0af14f9"
+   },
+   "summary": "The twelve maps do not touch: no passage leads from one to another, no floor is on two maps, and the exits are open with one spelling. The halls are alike in the game but not in the drawing: two maps lack their name, four show the platforms as ponds, and only three of twelve mark the one-way drop. The rest is smaller differences in platforms, columns, stairs and doorways.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "72/1",
+   "role": "decorator",
+   "cell": "H-3/c3",
+   "box": [
+    830,
+    340,
+    1220,
+    430
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Zhayolm Remnants is missing",
+   "text": "The game map prints ~Zhayolm Remnants~ under the title, at about (1024, 384). This map has no such label, while 72/2, 72/3 and 72/5 have theirs (Arrapago Remnants, Bhaflau Remnants, Nyzul Isle) at the same place. Without it a player cannot tell which of the look-alike maps this is (Z-01, N-03). Right: the label \"Zhayolm Remnants\", type place, centred at (1024, 384), without the flourishes, as on 72/2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "72/4",
+   "role": "decorator",
+   "cell": "H-3/c3",
+   "box": [
+    830,
+    340,
+    1220,
+    430
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Silver Sea Remnants is missing",
+   "text": "The game map prints ~Silver Sea Remnants~ under the title, at about (1024, 384). This map has no such label, while 72/2, 72/3 and 72/5 have theirs (Arrapago Remnants, Bhaflau Remnants, Nyzul Isle) at the same place. Without it a player cannot tell which of the look-alike maps this is (Z-01, N-03). Right: the label \"Silver Sea Remnants\", type place, centred at (1024, 384), without the flourishes, as on 72/2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "72/2",
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    970,
+    911,
+    1078,
+    962
+   ],
+   "ids": [
+    "basin-north-water",
+    "basin-west-water",
+    "basin-east-water"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The discs of the platforms are filled as ponds",
+   "text": "The turquoise disc is the top of a low platform that people step on: the walkable floor runs across it, and the game map shows no water here (S-01). The same platforms are drawn without water on 72/1, 72/4, 72/5, 72/8, 72/9, 72/10, 72/11 and 72/12, so one thing reads as a pond here and as a platform there (Z-01). Right: these circles as plain rm-s-decoration rings without the pond fill, as on 72/1 (platform-west-disc). Keep their place and size.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "72/3",
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    970,
+    1086,
+    1078,
+    1136
+   ],
+   "ids": [
+    "basin.west.water",
+    "basin.east.water",
+    "basin.balcony.water"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The discs of the platforms are filled as ponds",
+   "text": "The turquoise disc is the top of a low platform that people step on: the walkable floor runs across it, and the game map shows no water here (S-01). The same platforms are drawn without water on 72/1, 72/4, 72/5, 72/8, 72/9, 72/10, 72/11 and 72/12, so one thing reads as a pond here and as a platform there (Z-01). Right: these circles as plain rm-s-decoration rings without the pond fill, as on 72/1 (platform-west-disc). Keep their place and size.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "72/6",
+   "role": "decorator",
+   "cell": "H-8/a2",
+   "box": [
+    943,
+    970,
+    994,
+    1036
+   ],
+   "ids": [
+    "basin-round-water",
+    "basin-north-water"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The discs of the platforms are filled as ponds",
+   "text": "The turquoise disc is the top of a low platform that people step on: the walkable floor runs across it, and the game map shows no water here (S-01). The same platforms are drawn without water on 72/1, 72/4, 72/5, 72/8, 72/9, 72/10, 72/11 and 72/12, so one thing reads as a pond here and as a platform there (Z-01). Right: these circles as plain rm-s-decoration rings without the pond fill, as on 72/1 (platform-west-disc). Keep their place and size.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "72/7",
+   "role": "decorator",
+   "cell": "H-8/a3",
+   "box": [
+    943,
+    1012,
+    994,
+    1078
+   ],
+   "ids": [
+    "basin-terrace-water",
+    "basin-south-water"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The discs of the platforms are filled as ponds",
+   "text": "The turquoise disc is the top of a low platform that people step on: the walkable floor runs across it, and the game map shows no water here (S-01). The same platforms are drawn without water on 72/1, 72/4, 72/5, 72/8, 72/9, 72/10, 72/11 and 72/12, so one thing reads as a pond here and as a platform there (Z-01). Right: these circles as plain rm-s-decoration rings without the pond fill, as on 72/1 (platform-west-disc). Keep their place and size.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "72/1",
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    961,
+    1090,
+    1087,
+    1178
+   ],
+   "ids": [
+    "ledge-taf043"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the south side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing down, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "72/2",
+   "role": "decorator",
+   "cell": "H-7/c3",
+   "box": [
+    961,
+    871,
+    1087,
+    958
+   ],
+   "ids": [
+    "ledge-t9e50b"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the north side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing up, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "72/3",
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    961,
+    1090,
+    1087,
+    1178
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the south side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing down, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "72/4",
+   "role": "decorator",
+   "cell": "H-7/c3",
+   "box": [
+    961,
+    870,
+    1087,
+    958
+   ],
+   "ids": [
+    "ledge-ted8fb"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the north side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing up, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "72/5",
+   "role": "decorator",
+   "cell": "K-9/a1",
+   "box": [
+    1310,
+    1024,
+    1404,
+    1152
+   ],
+   "ids": [
+    "ledge-119",
+    "ledge-121",
+    "ledge-120"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the end of each of the three halls (north, east and south) the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing out of the hall, one arrow in each, in its own size, with its tail on the hall and its head on the court, clear of the platforms. Also in: H-6, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "72/7",
+   "role": "decorator",
+   "cell": "G-8/d3",
+   "box": [
+    902,
+    960,
+    990,
+    1088
+   ],
+   "ids": [
+    "ledge-t2edbc"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the west side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing left, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "72/8",
+   "role": "decorator",
+   "cell": "I-8/a3",
+   "box": [
+    1060,
+    960,
+    1147,
+    1088
+   ],
+   "ids": [
+    "ledge-t30bee"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the east side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing right, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "72/11",
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    961,
+    902,
+    1087,
+    990
+   ],
+   "ids": [
+    "ledge-t87428"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the north side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing up, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "72/12",
+   "role": "decorator",
+   "cell": "G-7/c3",
+   "box": [
+    833,
+    866,
+    959,
+    954
+   ],
+   "ids": [
+    "ledge-te06c7",
+    "ledge-taf7a6"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the end of both halls (south of the north-west one, west of the south-east one) the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing out of the hall, one arrow in each, in its own size, with its tail on the hall and its head on the court, clear of the platforms. Also in: I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "72/10",
+   "role": "decorator",
+   "cell": "H-9/d1",
+   "box": [
+    1034,
+    1064,
+    1080,
+    1114
+   ],
+   "ids": [
+    "one-way-hall"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way arrow is half as large as on the other maps",
+   "text": "one-way-hall is 56 by 20 px; on 72/6 and 72/9 the same arrow at the same drop has the stencil's own size, 112 by 40 px (L-06: a stencil stands in its own size; Z-01). Right: its own size, across the ledge as on 72/9, whose hall has the same shape, clear of the platforms and the column.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "72/2",
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    970,
+    911,
+    1078,
+    962
+   ],
+   "ids": [
+    "basin-north",
+    "basin-west",
+    "basin-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the outline is the dark rm-s-building, as heavy as a wall. Right: rm-s-decoration.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "map": "72/3",
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    970,
+    1086,
+    1078,
+    1136
+   ],
+   "ids": [
+    "basin.west.base",
+    "basin.east.base",
+    "basin.balcony.base"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the outline is the dark rm-s-building, as heavy as a wall. Right: rm-s-decoration.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "map": "72/4",
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    970,
+    911,
+    1078,
+    962
+   ],
+   "ids": [
+    "teleporter-west",
+    "teleporter-east",
+    "teleporter-middle"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the outline is the dark rm-s-building, as heavy as a wall. Right: rm-s-decoration.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "map": "72/5",
+   "role": "decorator",
+   "cell": "I-9/a1",
+   "box": [
+    820,
+    1012,
+    1360,
+    1164
+   ],
+   "ids": [
+    "platform-west",
+    "platform-nw",
+    "platform-sw",
+    "platform-ne",
+    "platform-se",
+    "platform-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the squares have no fill, so the floor shows through. Right: rm-f-paper on them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F021",
+   "map": "72/6",
+   "role": "decorator",
+   "cell": "H-8/a2",
+   "box": [
+    943,
+    970,
+    994,
+    1036
+   ],
+   "ids": [
+    "basin-round-base",
+    "basin-north-base"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the corners are cut off. Right: a plain square.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F022",
+   "map": "72/11",
+   "role": "decorator",
+   "cell": "H-8/b1",
+   "box": [
+    970,
+    943,
+    1036,
+    994
+   ],
+   "ids": [
+    "platform-teleporter",
+    "platform-balcony"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the corners are cut off and there is no fill. Right: a plain square with rm-f-paper.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F023",
+   "map": "72/4",
+   "role": "decorator",
+   "cell": "H-8/c2",
+   "box": [
+    995,
+    961,
+    1053,
+    1023
+   ],
+   "ids": [
+    "column-1",
+    "column-2",
+    "column-3",
+    "column-4",
+    "column-5",
+    "column-6",
+    "column-7",
+    "column-8",
+    "column-9",
+    "column-10",
+    "column-11",
+    "column-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Dots in the column bases that the other maps do not have",
+   "text": "The four three-cornered bases carry three dark dots each. The same bases on 72/3 and 72/5 have the same three columns in the texture and are drawn empty (Z-01: one level of detail). Right: the bases columns-nw, columns-ne, columns-sw and columns-se as they are, without these twelve dots.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F024",
+   "map": "72/2",
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    1012,
+    1108,
+    1036,
+    1132
+   ],
+   "ids": [
+    "stair-south-1",
+    "stair-south-2",
+    "stair-south-3",
+    "stair-south-4",
+    "stair-south-5",
+    "stair-south-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stair lines stop short of the walls",
+   "text": "The lines are 12 px long in a corridor of 24 px. The height map climbs across the whole width, and the same flight goes from side to side on 72/1, 72/4, 72/5, 72/6, 72/7, 72/8, 72/9, 72/10 and 72/12 (F-08, Z-01). Right: each line from wall to wall, x 1014 to 1034.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F025",
+   "map": "72/3",
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    1012,
+    916,
+    1036,
+    940
+   ],
+   "ids": [
+    "stairs.north.1",
+    "stairs.north.2",
+    "stairs.north.3",
+    "stairs.north.4",
+    "stairs.north.5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stair lines stop short of the walls",
+   "text": "The lines are 12 px long in a corridor of 24 px. The height map climbs across the whole width, and the same flight goes from side to side on 72/1, 72/4, 72/5, 72/6, 72/7, 72/8, 72/9, 72/10 and 72/12 (F-08, Z-01). Right: each line from wall to wall, x 1014 to 1034.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F026",
+   "map": "72/11",
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1012,
+    1076,
+    1036,
+    1100
+   ],
+   "ids": [
+    "stair-corridor-1",
+    "stair-corridor-2",
+    "stair-corridor-3",
+    "stair-corridor-4",
+    "stair-corridor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stair lines stop short of the walls",
+   "text": "The lines are 12 px long in a corridor of 24 px. The height map climbs across the whole width, and the same flight goes from side to side on 72/1, 72/4, 72/5, 72/6, 72/7, 72/8, 72/9, 72/10 and 72/12 (F-08, Z-01). Right: each line from wall to wall, x 1014 to 1034.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F027",
+   "map": "72/1",
+   "role": "cartographer",
+   "cell": "H-9/c2",
+   "box": [
+    991,
+    1121,
+    1057,
+    1131
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 1126), (1052, 1126).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F028",
+   "map": "72/2",
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    991,
+    917,
+    1057,
+    927
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 922), (1052, 922).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F029",
+   "map": "72/3",
+   "role": "cartographer",
+   "cell": "H-9/c2",
+   "box": [
+    991,
+    1121,
+    1057,
+    1131
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 1126), (1052, 1126).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F030",
+   "map": "72/4",
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    991,
+    917,
+    1057,
+    927
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 922), (1052, 922).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F031",
+   "map": "72/5",
+   "role": "cartographer",
+   "cell": "K-9/a1",
+   "box": [
+    1345,
+    1055,
+    1355,
+    1121
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (1350, 1060), (1350, 1116). The north and south halls have such a pair on each side of their balcony too, at x 935 and 985, y about 762 and 1415: treat them alike. Also in: H-6, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F032",
+   "map": "72/6",
+   "role": "cartographer",
+   "cell": "G-8/d3",
+   "box": [
+    949,
+    991,
+    959,
+    1057
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (954, 996), (954, 1052).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F033",
+   "map": "72/7",
+   "role": "cartographer",
+   "cell": "G-8/d3",
+   "box": [
+    949,
+    991,
+    959,
+    1057
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (954, 996), (954, 1052).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F034",
+   "map": "72/9",
+   "role": "cartographer",
+   "cell": "H-9/c1",
+   "box": [
+    991,
+    1089,
+    1057,
+    1099
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 1094), (1052, 1094).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F035",
+   "map": "72/12",
+   "role": "cartographer",
+   "cell": "G-7/c3",
+   "box": [
+    863,
+    897,
+    929,
+    907
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (868, 902), (924, 902), (1146, 1124), (1146, 1180). Also in: I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F036",
+   "map": "72/2",
+   "role": "cartographer",
+   "cell": "G-8/d4",
+   "box": [
+    826,
+    978,
+    1038,
+    1190
+   ],
+   "ids": [
+    "wall-t9e50b",
+    "wall-t3e85d",
+    "wall-tc94d1",
+    "wall-td87b6",
+    "wall-t7efe8",
+    "wall-t2d97a",
+    "wall-t7d070"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The doorways are drawn as necks, on the other maps as a gap in one wall",
+   "text": "Each doorway here has two walls 5 px apart with a neck between them. On the other eleven maps the same doorway is one wall line with a gap (for instance wall-1 and wall-2 on 72/10), and 72/3, whose rooms are the same turned over, looks plainly different beside this map (Z-01). Right: one line with the gap at each doorway. Keep every opening where it is and as wide as it is. Also in: F-9, G-9, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F037",
+   "map": "72/12",
+   "role": "cartographer",
+   "cell": "G-6/b1",
+   "box": [
+    862,
+    690,
+    866,
+    718
+   ],
+   "ids": [
+    "wall-t114d2",
+    "wall-tf6eab"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The doorways at both exits are missing",
+   "text": "The texture shows a narrow doorway at each exit, at (864, 704) and at (1344, 1120), like those inside the corridors. 72/6, 72/7, 72/8, 72/9, 72/10 and 72/11 draw it at the same spot of their exits; here the corridor runs out at its full width (R-06 on the dungeon page, Z-01). Right: two short jambs at each, x 864 from y 692 to 699 and from 709 to 716, and y 1120 from x 1332 to 1339 and from 1349 to 1356. Keep the way open. Also in: K-9 (wall-t75481, wall-tcae56).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "72/1",
+  "72/2",
+  "72/3",
+  "72/4",
+  "72/5",
+  "72/6",
+  "72/7",
+  "72/8",
+  "72/9",
+  "72/10",
+  "72/11",
+  "72/12"
+ ]
+}
