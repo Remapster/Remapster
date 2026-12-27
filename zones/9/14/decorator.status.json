@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,6 +51,11 @@
     "trim.json": "8199b580208cdbbd76d28202303746815760d520",
     "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -159,6 +164,23 @@
    },
    "outputs": {
     "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d9eee3bc8d1a10c76b6a32b271a48318af1013d9",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "decor.svg": "559985b363b1bbba76951f228efb92014bf4a84c",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
