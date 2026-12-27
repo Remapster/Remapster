@@ -1,0 +1,181 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.993, cells 0.998; all floor 0.991); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b56d3a8fd5e244adf7f6a91d6658984f63b4b079",
+    "frame.json": "3ed52941cfe584c21ac07bad68cf2a8f52083268",
+    "walkable.geojson": "d8e831338c343c851138b6aec2b0df649f1f00de"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platforms-over-cells",
+   "text": "Three wooden platforms stand in the two west caves, decks at 19.3 yalm over cave ground at 15.3, each with one ramp up its east end (u 248.1 to 249.8). The halls trim shows decks and ramps; the cells trim shows what lies under them. The decks are walked on, so their edges are drops of about 4 yalm. The game map draws neither the platforms nor the cells.",
+   "applies_to": {
+    "box": [
+     243,
+     241.5,
+     250.2,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "six-cells",
+   "text": "Room 579 is not one room: under two of the platforms are three separate cells each, side by side, with solid plank walls between them, behind them and at the ends, and one door each. mg view from inside shows the walls; from above they are too thin to see and the traced lines miss them. Read from the pictures, to about 0.2 map units: north cave u 243.4, 244.9, 246.4, 247.9 and v 250.5 to 252.0, doors on the north side (_1is, _1it, _1iu); south cave u 243.2, 244.7, 246.2, 247.7 and v 260.0 to 261.5, doors on the south side (_1ip, _1iq, _1ir). The cell floor is at 16.2, with small steps up to each door. The cells lie under the decks.",
+   "applies_to": {
+    "sub_area": "579"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "behind-the-cells",
+   "text": "The boarded space behind the cells (v 252.0 to 254.4 in the north cave, 257.6 to 260.0 in the south cave) shows plank floor in the cells trim, but the data reaches it from nowhere.",
+   "applies_to": {
+    "box": [
+     243.2,
+     252,
+     250,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "third-platform",
+   "text": "The platform in the north-west corner has no cells and no doors, only stored goods below. The room data calls its deck unreached because it has no door to start from; its ramp does lead up to it, like the other two, so I kept the deck in the halls trim. Treat it as walkable. The store space under it is unreached in the data.",
+   "applies_to": {
+    "box": [
+     243.4,
+     241.6,
+     250,
+     246
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The holes in the floor of the two east caves are solid rock from floor to ceiling, people walk round them: three in the north cave, one large one in the east cave. The game map leaves them out. The two small white pockets beside the north gate, at (261.5, 241.5) and (266.5, 241.5), are hollows in the gate's rock mesh, no floor and no pillars.",
+   "applies_to": {
+    "box": [
+     260.5,
+     240,
+     283,
+     269.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "The traced lines run across the three passages to 54/11: north (264, 240), south (264, 272), east (288, 264). Open them there. The game map closes the south and the east one.",
+   "applies_to": {
+    "box": [
+     262,
+     239.5,
+     288.5,
+     272.5
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doubled-lines",
+   "text": "The rock between the west caves and the north-south corridor is traced twice, once in each trim, and the loop from the halls trim cuts straight across to (249, 256). The line that follows the floor's edge is the one from the cells trim. Lines on the decks at v 254 and v 258 follow rock that hangs over the planks.",
+   "applies_to": {
+    "box": [
+     248,
+     249,
+     263,
+     263
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "markers-off-floor",
+   "text": "By their positions in the brief, marker map_h (278.8, 266.5) falls inside the large pillar of the east cave, and zone_2 (233, 300.5) lies outside this map's floor altogether. No floor was removed at either spot.",
+   "applies_to": {
+    "box": [
+     232,
+     265,
+     280,
+     302
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove no shape the game map draws: only cave ceiling, and in the cells trim the decks, their goods and the ramps, which the halls trim shows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b56d3a8fd5e244adf7f6a91d6658984f63b4b079",
+    "frame.json": "3ed52941cfe584c21ac07bad68cf2a8f52083268",
+    "walkable.geojson": "d8e831338c343c851138b6aec2b0df649f1f00de"
+   },
+   "outputs": {
+    "trim.json": "47297462b1a79a39e31d9f4232ce2410a6b21904"
+   }
+  }
+ ]
+}
