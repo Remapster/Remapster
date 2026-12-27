@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/6",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -40,6 +40,42 @@
     "H-11": "decks, hatches and stairs are where the texture has them; ledge-7 stops at the mast's foot beside the stairs"
    },
    "summary": "The map follows the data and the game map closely: caves, lagoon, islets, plank bridges and the wreck are all there and can be followed. One high rock on the islet at G-8 is missing; the rest are blemishes at the south-west beach and at two open ends over water."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:51Z",
+   "reviewed": {
+    "decor.svg": "a8f25aaf160483d1a1bb83e1d2b0f8fd2fdf59a7",
+    "drawing.svg": "bf2a48363f9fa3677228fc68ee9671d6db1d654e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a158748495001cb56b3f638f24eef6e6fe5b18e3"
+   },
+   "coverage": {
+    "F-8": "unchanged to the eye; caves, pillars and the beach wall follow the data",
+    "G-8": "the rock on the islet is now a closed outline, with floor all round it and the bridge end free",
+    "F-9": "beach and coast share one line now, the knob is gone; way to 55/2 fades out",
+    "G-9": "west shore and plank bridge join well",
+    "E-7": "caves follow the data; a rock about 5 yalm high at d4 is not drawn, as the cartographer's handoff says",
+    "E-8": "dead end, cave and ledge-3 as before and right",
+    "F-7": "cave wall and shore as before and right",
+    "F-6": "way to 55/9 open at its door, fades out",
+    "G-6": "T-shaped tunnel follows the data",
+    "G-7": "as before: caves and pillars right, beach pinched shut below the terrace where the cliff meets the water",
+    "H-6": "lagoon arm, beach and tunnel as before and right",
+    "I-6": "way to 55/10 open, fades out",
+    "H-7": "both shores and the terrace's ledge as before and right",
+    "I-7": "beach wall and tunnel bend as before and right",
+    "I-8": "cave, beach and shore as before and right",
+    "J-8": "way to 55/7 open; boulder and pale coast as before",
+    "H-8": "open lagoon and the boulder's north side as before",
+    "H-9": "way under the scaffold open, walls as before and right",
+    "I-9": "three plank bridges open; the way east still ends hard on the water; reach's spots at c1 and d1 are sea bed",
+    "G-10": "shore and inner rocks as before and right",
+    "H-10": "shore, inner rock and plank to the wreck as before and right",
+    "G-11": "way past the stern still ends hard on the water; reach's spots there are sea bed and driftwood"
+   },
+   "summary": "The rock on the islet is drawn, and the south-west beach and its coast are one clean line. The changes broke nothing around them. What is left is low: a rock in the west cave that is not drawn, and two ways that end in a hard edge on the water."
   }
  ],
  "findings": [
@@ -59,7 +95,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The high rock on the islet is not drawn",
@@ -82,6 +118,13 @@
       "wall-45",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-45 is a closed line round the rock's foot with paper inside; the floor is open all round it and at the bridge."
     }
    ]
   },
@@ -100,7 +143,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The beach that runs on to map 55/2 has a wall inside its shore",
@@ -122,6 +165,13 @@
      "changed": [
       "floor-15"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wall of floor-15 and coast-south lie on each other from (810, 1152) to (826, 1184); the strip of bare paper is gone and the line reads as one shore."
     }
    ]
   },
@@ -140,7 +190,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-2 pokes past the coast line",
@@ -164,6 +214,13 @@
       "wall-40",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The line now ends on the coast at (802, 1114) with nothing past it. It was wall-3, as the cartographer says, not wall-2."
     }
    ]
   },
@@ -192,6 +249,43 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: the pale square ends still stand on the water past the stern at (943, 1432) and past the east bridge at (1200, 1119)."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "E-7/d4",
+   "box": [
+    671,
+    933,
+    684,
+    946
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A high rock in the west cave is not drawn",
+   "text": "In the middle of the south part of the cave stands a free rock, about 9 by 9 px, from (673, 935) to (682, 944), some 25 square yalms. Its top is at 20.8 yalm, the floor round it at 15.3, so nobody walks over it (W-05). mg view from (665, 948) at yaw 45 shows it. I missed it in the last review; the cartographer's handoff cave-rock names it. It should be a closed natural line with paper inside and floor all round, like wall-45 on the islet. The two smaller rocks near (671, 916) and (657, 943) are only 2 to 3.5 yalm high and about 6 px wide; they can stay out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -65,8 +65,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a8f25aaf160483d1a1bb83e1d2b0f8fd2fdf59a7",
+      "drawing.svg": "bf2a48363f9fa3677228fc68ee9671d6db1d654e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a158748495001cb56b3f638f24eef6e6fe5b18e3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-11/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The ways past the wreck and the east bridge end in a hard edge on the water"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "E-7/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "A high rock in the west cave is not drawn"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+      "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+      "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+     },
+     "cartographer": {
+      "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+      "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+      "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+      "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+      "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+     },
+     "decorator": {
+      "drawing.svg": "bf2a48363f9fa3677228fc68ee9671d6db1d654e",
+      "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+      "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+      "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+      "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+      "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -79,6 +137,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
