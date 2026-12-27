@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/2",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -87,6 +87,77 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    755,
+    864,
+    928,
+    1303
+   ],
+   "ids": [
+    "ledge-t38a64",
+    "ledge-tfbbfe"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "Two pits have an outline but no fill",
+   "text": "At (772,883) and (909,1284) the ground drops from about 0 to -4.1 yalms (height map; mg view shows steep sides all round). The outlines have no mark, so the pits look like raised rocks on flat floor. The same kind of pit on map 16, at (1275,1165), and on maps 3, 5 and 17 is filled. No floor leads on at the bottom, so it is a pit (W-12). Right: data-pit=\"1\" on both closed lines, and the floor taken out inside. Also in: F-7, G-10.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "E-7",
+   "box": [
+    618,
+    912,
+    662,
+    962
+   ],
+   "ids": [
+    "floor-13"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The passage to map 16 is dashed, every other passage is solid",
+   "text": "The sides of the way past the edge at (640,940) are dashed. Map 16 draws the same way with solid sides, and so do both maps at each of the other passages, though all are tunnels in rock. No other way of this map lies over it. Right: data-covered=\"no\" on this floor (E-02), so that the sides go on solid.",
+   "status": "open"
   }
  ]
 }
