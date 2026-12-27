@@ -1,0 +1,66 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:21Z",
+   "reviewed": {
+    "decor.svg": "9ff6d89e4e5e803693eb33b590e8636cf0540ab9",
+    "drawing.svg": "f4045c6fc3dd026aaeff57f577685017af0f325e",
+    "labels.json": "b7a986c210776478ecf103576ccb557c566aa8b4",
+    "map.svg": "c36d57e5a2c09a30d7449ededb2a5eb29fbad884"
+   },
+   "coverage": {
+    "G-7": "bare paper only, right: the outer arc and parapet are a view outside the arches (handoff outer-arc), no floor in the data and none on the game map",
+    "H-7": "arches, ledge round the northern platform and the three basins stand where heights and texture have them; no red arrow is right, as nothing shows a one-way jump; two columns on the low floor are missing (raised)",
+    "G-8": "bend, corridor and north chamber match the heights; doorways are narrow as R-06 wants; door _206 is open",
+    "H-8": "great hall, its four columns, east stub and south corridor match texture and game map; the drops listed along the walls are pilasters and mouldings; _20u is the lid in the floor at the open door _20o and needs no opening of its own",
+    "I-7": "bare paper, right: only the end of the outer arc lies here, a view with no walkable floor",
+    "I-8": "the east corridor stub is shut at x 1117, as on the game map; closed door with no floor behind it",
+    "F-8": "the upper west bend meets heights and game map; its doorways to both chambers are open and narrow",
+    "F-9": "west chamber and lower west bend join, both doorways open; the shallow door niches in the outer walls are rightly left out",
+    "G-9": "middle corridor, south chamber and the bends match the heights, every doorway open, corners closed",
+    "H-9": "south corridor beyond the door is walkable floor though the game map stops at the door; six stair lines lie where texture and heights have the flight, end wall at the closed door"
+   },
+   "summary": "The map has every hall, bend and doorway of the data in its place, all ways are open, and the drop at the north end has its ledge and shadow. The south stairs, basins and hall columns add to what the game map shows. One blemish: the two free-standing columns on the low floor under the arches are missing."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-7/b3",
+   "box": [
+    990,
+    916,
+    1058,
+    928
+   ],
+   "ids": [
+    "column-nw",
+    "column-ne",
+    "column-sw",
+    "column-se"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two columns on the low floor under the arches are not drawn",
+   "text": "Two thick columns stand free on the low floor of the north end, one on each side of the northern platform, at about (996, 921) and (1052, 921). The 3D view shows them rising from the floor to the ceiling (./mg view 72 2 --at 1000,880 --yaw 150), and walls.svg traces them as wall-tde62f and wall-t62f72, about 6 px wide. The texture and height maps hardly show them, as the trim cuts them away. The map draws the four columns of the great hall (the ids listed, which stay as they are) but plain floor here. Right would be two more circles in the same style, at these two spots and about 3 px in radius, their true size.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
