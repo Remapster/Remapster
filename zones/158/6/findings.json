@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/6",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -54,6 +54,36 @@
     "K-9": "the south-east corridor and its walls as before, clean"
    },
    "summary": "The doorway of _4e1 now stands across the corridor as two short jambs with an open way between them, and nothing else changed. The map shows the ring, the corridor with its stairs and the whole hall clearly, and every spot can be reached. Nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:17Z",
+   "reviewed": {
+    "decor.svg": "eed8ee3ad821152ca1afef82f0cd19fdbd5b5580",
+    "drawing.svg": "dfeb6171e45f07f7335f4627a7aa32f16c932601",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d561efba585e7b3ff6415948d45fda8b80eb71b3"
+   },
+   "coverage": {
+    "H-4": "only the tower outline, now at half opacity, smooth and pale",
+    "K-6": "the tower outline's scallop, now pale; the square ends of the north corridor's walls reach in at the south edge, see the new finding",
+    "J-7": "the hall's north-west bay is one clean curve, about 1 yalm outside the floor's edge at most",
+    "K-7": "north corridor straight and centred, joins two even bays; its open ends are cut off square, see the new finding",
+    "L-7": "north-east corridor straight and open, the pale tower outline stops at its walls; square ends, see the new finding",
+    "M-7": "paper only, but for the square wall ends that reach in at the west edge",
+    "H-8": "the ring is a clean circle round the filled shaft as on the game map, joined to the corridor without a seam",
+    "I-8": "straight walls; the 11 stair lines reach from wall to wall and stand for real steps",
+    "J-8": "the doorway of _4e1 is still there, way open; the hall's west bays are even curves",
+    "K-8": "even light floor, the two south-east bays follow the data; the small notch between them is a rock corner in the data",
+    "L-8": "east corridor straight and open, the pale tower outline stops at its walls; square ends, see the new finding",
+    "M-8": "paper only, but for the square wall ends that reach in at the west edge",
+    "I-9": "paper only, but for the square wall ends of the south-west corridor at the east edge",
+    "J-9": "south-west corridor straight and open at its end, joins the hall cleanly; square ends, see the new finding",
+    "K-9": "south-east corridor straight, joins the hall cleanly",
+    "L-9": "the pale tower outline and the square wall ends of the south-east corridor at the west edge"
+   },
+   "summary": "The map is now drawn as laid stone: a round ring, straight corridors and a hall with even curved bays, close to the data and much nearer to the game map's look. The tower's outline steps back as it should, and every spot can be reached. Only one blemish is left, for compose: the open ends of the corridor walls are cut off square."
   }
  ],
  "findings": [
@@ -144,6 +174,13 @@
       "wall-7",
       "wall-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both floors are laid floor and every wall is built; the ring is a clean circle, the corridors are straight and the hall's bays are even curves that stay within about 1 yalm of the floor's edge in the data"
     }
    ],
    "role": "cartographer",
@@ -169,7 +206,7 @@
    "category": "wrong",
    "title": "Hall, corridors and ramp are drawn as a cave",
    "text": "The hall, its corridors and the ring are natural ground with uneven walls; only the doorway and the shaft are built. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. Also in: H-8, I-8, K-7, L-7, L-8, I-9, J-9, K-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -207,6 +244,13 @@
       "stair-10",
       "stair-11"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "the decorator is right: the steps are real. The base heights stay flat for 3 to 4 px and then rise 0.15 to 0.3 yalm, 12 times from x 1090 to 1132, and the 3D view from (1080, 1024) at yaw 90 shows a riser across the whole corridor each time. F-08 asks for lines there. This says nothing about the ramps of the other maps"
     }
    ],
    "role": "decorator",
@@ -234,7 +278,7 @@
    "category": "wrong",
    "title": "Step lines on the smooth slope of the corridor",
    "text": "In 3D this stretch of the corridor is a smooth slope of about 3 yalms, no stairs, so F-08 leaves it plain floor. The game map draws only one line across at each end of it, no steps. Right: take these lines out, together with the step lines on the ramps of 158/1 to 158/5.",
-   "status": "open"
+   "status": "withdrawn"
   },
   {
    "id": "F004",
@@ -263,6 +307,13 @@
       "tower-outline",
       "tower-outline-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tower-outline and tower-outline-east carry the mark and are drawn at half opacity, pale as on the game map; the shape is unchanged"
     }
    ],
    "role": "decorator",
@@ -281,7 +332,41 @@
    "category": "design",
    "title": "The tower outline is stronger than on the other maps",
    "text": "The faint line round the tower is the same landmark on all six maps. 158/1, 158/2, 158/4 and 158/5 draw it at half opacity (data-unreached=\"1\"), as pale as the game map has it. Here it lacks that mark and stands out about twice as strong. Right: the same mark and look as on 158/2.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "L-8/d3",
+   "box": [
+    1570,
+    1004,
+    1604,
+    1044
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Open wall ends of the corridors are cut off square",
+   "text": "The ten wall ends at the open ends of the five corridors, where the data ends, stop at full width with a square end that reaches 1.5 px past the floor. W-10 says that a wall line that ends in the open tapers to a point and is never cut off square, and its picture shows this for a straight wall too. While these walls were natural, compose tapered the same ends; since they are rm-s-wall_built it does not. Right would be the same taper over the last 28 px. If compose takes a corridor's end for an opening in a built wall, which keeps its full width, the editors should say which of the two holds where a map ends with the data. The ends are at (1395, 832), (1421, 832), (1600, 882), (1600, 910), (1600, 1010), (1600, 1038), (1216, 1138), (1216, 1166), (1472, 1138) and (1472, 1166); the jambs of the door, wall-9 and wall-10, are right as they are. Also in: K-6, K-7, L-7, M-7, M-8, I-9, J-9, L-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
