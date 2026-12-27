@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "76f2fa1a7de02fa4f587521db9d9d67f72f9d49e",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f540ec6f537afc38542ec341d44dfb2e74eccbf9",
+    "trim.json": "e93c6220301770e10855652c2bc409e525298085",
+    "walkable.geojson": "cb096132dc928f664d75fa3ab05562b188348ee3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ship-no-exits",
+   "text": "The map is one ship. The data has no exits, so the outline is closed all round on purpose.",
+   "applies_to": {
+    "box": [
+     666,
+     531,
+     1382,
+     1402
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cabin-closed",
+   "text": "The cabin has no way in; its door is only a picture on the west wall. Its lines are paler on purpose, with no door gap. The step inside it is left out.",
+   "applies_to": {
+    "box": [
+     1146,
+     1120,
+     1312,
+     1402
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cabin-walkway",
+   "text": "The walkway round the cabin lies about 1.5 yalm over the deck: a ledge on its north side and at the north end of its west side. South of y 1136 people step on to it from the ramp, so that opening is meant. The data reaches its east side only down to y 1190; the planks go on to the stern, so the floor does too.",
+   "applies_to": {
+    "box": [
+     1114,
+     1094,
+     1344,
+     1402
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-ledge",
+   "text": "The middle of the deck climbs south as a ramp without steps, from 2.05 to 3.25 yalm. The ledge on its west side begins at y 1172, where the drop passes 1 yalm, so its free end is meant.",
+   "applies_to": {
+    "box": [
+     922,
+     1094,
+     1114,
+     1299
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "paddle-wheel",
+   "text": "The gap in the stern is the place of the paddle wheel, its two side frames and the wall behind the cabin. They are no floor and are not drawn here; without the wheel as a landmark the gap makes no sense.",
+   "applies_to": {
+    "box": [
+     896,
+     1299,
+     1306,
+     1574
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bow-steps",
+   "text": "Low steps lead from the bow deck (2.75 yalm) down to the middle deck (2.05), between x 922 and 1126. On both sides of them the deck slopes without steps.",
+   "applies_to": {
+    "box": [
+     922,
+     787,
+     1126,
+     838
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-things",
+   "text": "Not drawn: the logs along both sides, the beams, the lamp posts and bollards at the deck's edge, and the white squares painted at the bow.",
+   "applies_to": {
+    "box": [
+     666,
+     470,
+     1382,
+     1466
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "76f2fa1a7de02fa4f587521db9d9d67f72f9d49e",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f540ec6f537afc38542ec341d44dfb2e74eccbf9",
+    "trim.json": "e93c6220301770e10855652c2bc409e525298085",
+    "walkable.geojson": "cb096132dc928f664d75fa3ab05562b188348ee3"
+   },
+   "outputs": {
+    "drawing.svg": "67d2bd51b8c2e0b27c80a5d8aea5a54accd53caa"
+   }
+  }
+ ]
+}
