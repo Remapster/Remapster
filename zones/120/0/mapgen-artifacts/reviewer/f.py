@@ -1,0 +1,3 @@
+import json,sys
+p='out/review-delta.json'; d=json.load(open(p))
+f=json.load(sys.stdin); d['new'].append(f); json.dump(d,open(p,'w'),indent=1); print(len(d['new']),'findings')

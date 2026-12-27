@@ -1,0 +1,256 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "coast-from-game-map",
+   "text": "The coast is traced by eye from the game map, as the data has no ground there. It joins the data's shore between (1237,662) and (1390,661), and the west edge of the two beaches. The south coast fades out at (1346,1625), above the name Meriphataud Mountains; the game map draws it fainter to about y 1712, behind its own exit name. The east coast fades out at (1955,540), as on the game map. The sea lies outside these lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beaches-west",
+   "text": "The two beaches below the bridges are walkable floor in the data and lie past the zone lines. They are drawn as floor, open at y 640, 768, 832 and 928, where the data ends. The game map shows only the south one. Only the bridges are the way past.",
+   "applies_to": {
+    "box": [
+     520,
+     636,
+     676,
+     932
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridges-west",
+   "text": "Harbor Bridge is drawn to x 448 and Great Jeuno Bridge to (424,973), as far as the data has walkable floor. The two extra bridge arms at the west end of Harbor Bridge are left out: nobody reaches them and the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     420,
+     690,
+     600,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-ledges",
+   "text": "The short curved lines in the field are terrace steps people cannot walk up. Between them the slope can be walked, so the gaps are meant. The game map does not draw them. Single breaks under 14 px are left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "forts",
+   "text": "Twenty ruined forts are drawn as one wall line each, with an open gate of about 10 px; the real one is about 11 px between the middles of its walls. Inside most there is a paved upper walk along the back wall with a flight of stairs up to it. Neither the walk nor its edge is drawn; the stairs are yours if they fit.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "towers",
+   "text": "Six closed hexagons are stone towers nobody enters: (898,798), (1218,861), (962,992), (1343,1022), (1394,1136), (1164,1214). The game map draws small dark squares near these.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rampart-arches",
+   "text": "The south rampart crosses the way from Great Jeuno Bridge. Its middle stands on open arches, so only its closed ends are drawn. The middle opening was measured from a 3D view and may be a few px off.",
+   "applies_to": {
+    "box": [
+     704,
+     820,
+     744,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-headland",
+   "text": "The data counts the top of the headland between the two bridges as floor. It is a cliff top nobody reaches and stays out; the wall follows the foot of the cliff.",
+   "applies_to": {
+    "box": [
+     586,
+     712,
+     724,
+     858
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crystals-and-craters",
+   "text": "Not drawn: the crystal ridges from (1100,1132) to (1156,1292), a thin broken line on the game map, and from (852,836) to (976,976). Also the round craters the game map shows as small circles: (1267,724), (1292,716), (1362,716), (1260,755), (1356,813), (1388,851). They are shallow and can be walked through. The road and fallen logs are not drawn either.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-cave",
+   "text": "A covered way to a small dead-end chamber, with no exit. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1572,
+     1278,
+     1602,
+     1336
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "drawing.svg": "c391d3db9aaf2a54bd86b179e29c9e1945cb7162"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "drawing.svg": "67a4eb57b3a9548138e20ca5afcb589ce359b5dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "drawing.svg": "8c2af05fdab1d82a33a9f66e64d8768cc59716af"
+   }
+  }
+ ]
+}
