@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/6",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -108,6 +108,130 @@
      "text": "wall-9 and wall-10 stand at x 1216, join wall-1 and wall-6 without poking out, and leave the way open at about the door's width, 18 px between their ends"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-8",
+   "box": [
+    974,
+    832,
+    1600,
+    1168
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Hall, corridors and ramp are drawn as a cave",
+   "text": "The hall, its corridors and the ring are natural ground with uneven walls; only the doorway and the shaft are built. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. Also in: H-8, I-8, K-7, L-7, L-8, I-9, J-9, K-9.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    1091,
+    1005,
+    1131,
+    1043
+   ],
+   "ids": [
+    "stair-1",
+    "stair-2",
+    "stair-3",
+    "stair-4",
+    "stair-5",
+    "stair-6",
+    "stair-7",
+    "stair-8",
+    "stair-9",
+    "stair-10",
+    "stair-11"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "Step lines on the smooth slope of the corridor",
+   "text": "In 3D this stretch of the corridor is a smooth slope of about 3 yalms, no stairs, so F-08 leaves it plain floor. The game map draws only one line across at each end of it, no steps. Right: take these lines out, together with the step lines on the ramps of 158/1 to 158/5.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    490,
+    490,
+    1562,
+    1560
+   ],
+   "ids": [
+    "tower-outline",
+    "tower-outline-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The tower outline is stronger than on the other maps",
+   "text": "The faint line round the tower is the same landmark on all six maps. 158/1, 158/2, 158/4 and 158/5 draw it at half opacity (data-unreached=\"1\"), as pale as the game map has it. Here it lacks that mark and stands out about twice as strong. Right: the same mark and look as on 158/2.",
+   "status": "open"
   }
  ]
 }
