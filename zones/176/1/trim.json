@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "caves", "why": "the whole grotto as people walk it, with the two rock bridges of the south chamber in place",
+   "target": [{"source": "main"}, {"source": "sub"}],
+   "ops": [{"op": "cut", "above": 3, "why": "cave ceilings and rock over the tunnels and chambers"}]},
+  {"name": "under-bridges", "why": "the floor of the south chamber (I-12 to K-13) where it runs on under its two rock bridges",
+   "target": [{"source": "main", "box": [305, 362, 335, 418], "h": [-12, -6.5]}],
+   "ops": [{"op": "cut", "above": 3, "why": "cave ceilings and rock over the tunnels and chambers"},
+           {"op": "drop", "ids": ["0:185", "0:186"], "box": [310, 368, 319, 380], "h": [-9.7, -1.5], "why": "the north rock bridge, over the lower floor at -11"},
+           {"op": "drop", "ids": ["0:186", "0:178"], "box": [321, 401, 330.5, 416], "h": [-9.5, -1.5], "why": "the south rock bridge, over the lower floor at -11"}]}]}
