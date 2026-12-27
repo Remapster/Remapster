@@ -76,6 +76,80 @@
     "K-13": "Foot of the south-east corner room, closed"
    },
    "summary": "The walls, ways, doors, ledges and shafts follow the data and the game map in all six buildings, and every spot is reachable or meant as an island. One piece of walked floor is missing: the ramp and platform in the central shaft. The rest is small: the ring platforms read as not walked on, their ramps lack side lines in the towers, and three storeys share nearly one tone."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:34Z",
+   "reviewed": {
+    "decor.svg": "0cbb5ebb49c3f73b7385ad26b01305c7f87d86a2",
+    "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "31a426ef6cc963ead1e1d1572c46baf33b3388ef"
+   },
+   "coverage": {
+    "G-4": "Ring open to its ramp, ledge-127 beside it clear of the hexagon wall; the rest as before",
+    "G-5": "ledge-128 mirrors it, the floor beside the ramp stays reachable",
+    "H-4": "Unchanged: halls, small rooms and the shaft right",
+    "H-5": "Unchanged: closet door _0zb open",
+    "I-4": "Ring opens west to its ramp, ledge-125 ends clear of the wall",
+    "I-5": "ledge-126 mirrors it; corner room unchanged",
+    "D-6": "Ring opens south to its ramp and joins ledge-129 and ledge-130",
+    "D-7": "Ends of the two ramp lines stay clear of the hexagon walls; rest unchanged",
+    "E-7": "Unchanged: corner room and closet joined",
+    "L-6": "Ring opens south to its ramp and joins ledge-135 and ledge-136",
+    "L-7": "Ramp lines end clear of the hexagon walls; halls unchanged",
+    "M-7": "Unchanged: corner room ramp open",
+    "C-7": "Unchanged: outer wall and ramp right",
+    "C-8": "Unchanged: outer wall and ramp right",
+    "F-7": "Unchanged: plaza corner joined; tone as in F004",
+    "G-7": "Unchanged: ramp room and small rooms right; tone as in F004",
+    "F-8": "Unchanged: ramp room and corridor right; tone as in F004",
+    "G-8": "Unchanged: plaza tone as before, settled in F004; walls right",
+    "H-7": "Unchanged: long hall and shaft right",
+    "I-7": "Unchanged: corner and ramp rooms right",
+    "H-8": "North half of the new shaft outline wall-148 closed, platform light inside; doors open",
+    "I-8": "Unchanged: plaza side and ramp rooms right",
+    "J-7": "Unchanged: plaza edge joined",
+    "K-7": "Unchanged: corner room and closet right",
+    "J-8": "Unchanged: ramp room and gallery room right",
+    "K-8": "Unchanged: corner room and closet right",
+    "D-8": "ledge-131 and ledge-132 flank the ramp, clear of the hexagon walls; rest unchanged",
+    "E-8": "Unchanged: corner room and closet right",
+    "D-9": "Ring opens north to its ramp, floor shows inside",
+    "L-8": "ledge-133 and ledge-134 flank the ramp, clear of the hexagon walls; rest unchanged",
+    "M-8": "Unchanged: corner room ramp open",
+    "L-9": "Ring opens north to its ramp, floor shows inside",
+    "F-9": "Unchanged: gallery platforms and arrows right",
+    "G-9": "Unchanged: split hall ledges leave both ramps open",
+    "F-10": "Unchanged: ramp room right",
+    "G-10": "Unchanged: plaza and ramp rooms right; tone settled in F004",
+    "H-9": "Ramp between the two halves of wall-148 is floor and open to the ring room at the south; split hall unchanged",
+    "I-9": "Unchanged: split hall and bridge right",
+    "H-10": "Unchanged: south shaft and door _0zv right",
+    "I-10": "Unchanged: plaza and ramp rooms right",
+    "J-9": "Unchanged: gallery rooms and arrows right",
+    "J-10": "Unchanged: ramp room edge joined",
+    "E-11": "Unchanged: corner room closed",
+    "E-12": "Ring opens east to its ramp, ledge-139 and ledge-140 clear of the walls",
+    "F-11": "Unchanged: closet and corner rooms right",
+    "G-11": "Unchanged: corner room closed",
+    "F-12": "Unchanged: ring room, shaft and door _0ze right",
+    "G-12": "Ring opens west to its ramp, ledge-137 and ledge-138 clear of the walls",
+    "I-11": "Unchanged: corner room closed",
+    "I-12": "Ring opens east to its ramp, ledge-143 and ledge-144 clear of the walls",
+    "J-11": "Unchanged: closet and corner rooms right",
+    "K-11": "Unchanged: corner room closed",
+    "J-12": "Unchanged: ring room, shaft and door _0zd right",
+    "K-12": "Ring opens west to its ramp, ledge-141 and ledge-142 clear of the walls",
+    "E-13": "Unchanged: foot of the corner room closed",
+    "F-13": "Unchanged: south edge and both ramps right",
+    "G-13": "Unchanged: foot of the corner room closed",
+    "I-13": "Unchanged: foot of the corner room closed",
+    "J-13": "Unchanged: south edge and both ramps right",
+    "K-13": "Unchanged: foot of the corner room closed"
+   },
+   "summary": "The ramp and platform in the central shaft are now floor, the eleven rings are open to their ramps, and the ramps in the hexagons have side lines. Nothing else changed, and no new fault came with it. The tone of the three storeys stays nearly even, because mapgen allows no narrower scale."
   }
  ],
  "findings": [
@@ -95,7 +169,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ramp and platform in the central shaft are not drawn",
@@ -118,6 +192,13 @@
       "wall-148",
       "floor-6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-148 runs along both sides of the ramp and round the platform; both are light floor, joined to the ring room at the south rim, as in the walkable data."
     }
    ]
   },
@@ -146,7 +227,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ring platforms are filled with paper, though people walk on them",
@@ -178,6 +259,13 @@
       "southeast-tower-machine-e",
       "central-machine"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eleven rings show the floor's colour inside and are open where their ramp comes up; the legs are kept."
     }
    ]
   },
@@ -196,7 +284,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The ramps to the rings in the hexagons have no side lines",
@@ -237,6 +325,13 @@
       "ledge-143",
       "ledge-144"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "ledge-125 to ledge-144 stand along the ramps in all ten hexagons where the drop is highest. They end about 5 px short; what is left without a line is about 1.6 yalms high and 1.6 long at each side. At full length compose would shut the way to the floor beside the ramp, so the shorter line is better."
     }
    ]
   },
@@ -255,7 +350,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "Three storeys of the main building have nearly the same tone",
@@ -274,6 +369,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "I tried it and cannot do it with mg tone. Set to -6, 0 and 6 it answers that the scale is at least 120 yalms from lowest to highest and 30 on each side of the main floor, and uses -60, 0 and 60. The closest setting for the low floor that keeps the main floor at 0 is -30, 0 and 90; at the points I compared on the main building it changed no colour. So I took the heights out again. A stronger tone needs another minimum in mapgen, which is for the coordinator or the editors. Without one, the ledges are what shows the storeys."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The cartographer cannot do it: mg tone keeps at least 120 yalms from lowest to highest, so -6, 0 and 6 have no effect. The style guide has a map with little height hardly change colour, and the ledges show the storeys. A narrower scale is for the editors."
     }
    ]
   }
