@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "147/1",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,65 @@
     "H-11": "south-east corner clean"
    },
    "summary": "The map is close to the game map and reads well: faces, mud ways, bridges, all 16 burrows, exit and label are in place. One islet that people walk up to by a ramp is drawn as closed, and the four covered ways down to map 147/15 end square with a stray pale strip behind them instead of fading out. The rest are blemishes in the mud fill."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:57Z",
+   "reviewed": {
+    "decor.svg": "bbcba81061b10bbc5d6fe835b5d667cebb4b2239",
+    "drawing.svg": "26b03145c6bc436d91a4a7b1671823b15ce5bbed",
+    "labels.json": "56992de34514f1c36bba7e883814d44af00fc6e0",
+    "map.svg": "addad872607e8e0335c71ff3e2ce2bc1cafa2380"
+   },
+   "coverage": {
+    "I-5": "unchanged, face clean",
+    "J-5": "unchanged, face and chamber tops clean",
+    "I-6": "unchanged, west face clean",
+    "J-6": "mud fill sits closer on the banks; covered way bends clear of wall-15 now",
+    "K-5": "unchanged, face corner clean",
+    "K-6": "covered way goes on past the cut with dashed sides, no fade at its end",
+    "E-6": "unchanged, north face fades out toward the exit",
+    "D-7": "unchanged, label and arrow clear",
+    "E-7": "fill closer to the banks; still a straight green edge at x 575",
+    "F-6": "burrow of _431 open, fill meets its mouth",
+    "F-7": "basin right; the wide gaps in the fill are gone",
+    "G-6": "fill follows the banks",
+    "H-6": "burrow of _433 open",
+    "G-7": "blind arms closed, fill right",
+    "H-7": "covered way goes on with dashed sides and an open end, no fade",
+    "L-6": "unchanged, face clean",
+    "K-7": "mud loop and bridge right, fill meets the bridge",
+    "L-7": "unchanged, bight in the face clean",
+    "I-7": "bridge at d3 free of the fill, bands beside it gone",
+    "J-7": "central island and burrow of _43e right",
+    "I-8": "fill follows the banks, burrow of _43b open",
+    "J-8": "bridge at b2 free, fill right",
+    "E-8": "unchanged, west face clean",
+    "F-8": "covered way's far piece has dashed sides, no fade; bridge free",
+    "E-9": "unchanged, west face clean",
+    "F-9": "islet open at its ramp, ramp and islet free of the fill; burrow of _434 open",
+    "G-8": "unchanged, both faces of the tongue clean",
+    "H-8": "unchanged, clean",
+    "G-9": "two new islets with closed lines, clear of each other; bridge free of the fill",
+    "H-9": "burrows of _438 and _439 open, fill right",
+    "K-8": "covered way's far piece bends clear of both mud ways, sides dashed, no fade; bridge right",
+    "L-8": "unchanged, east face clean",
+    "K-9": "unchanged, south face clean",
+    "L-9": "unchanged, corner clean",
+    "I-9": "unchanged, neck between the plateaus open",
+    "J-9": "unchanged, south face clean",
+    "I-10": "unchanged, south-east face clean",
+    "E-10": "wide bands at the bend c1-c2 gone, hairlines only",
+    "F-10": "three new islets closed and free of the fill; slanted bridge free",
+    "E-11": "burrow of _435 open, fill right",
+    "F-11": "islet at a1 has its line; burrow of _436 open",
+    "G-10": "slanted bridge and furnace huts right, fill follows the banks",
+    "H-10": "burrow of _437 open, fill right",
+    "G-11": "unchanged, south face clean",
+    "H-11": "unchanged, corner clean"
+   },
+   "summary": "The map is right in every way people walk: the north islet is open at its ramp, the six small islets have their lines, and the covered ways to map 147/15 run on between dashed sides. Nothing is left for the roles. Three low blemishes stay with compose: no fade on the covered ways, the mud fill painted over the walls, and the hard end of the mud at the west exit."
   }
  ],
  "findings": [
@@ -80,7 +139,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-46 closes the islet that a ramp leads up to",
@@ -107,6 +166,13 @@
       "floor-1",
       "floor-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-46 is open on the north-west side, the ramp floor-40 leads in between its two edges with a clear mouth at the mud, and reach no longer lists the islet."
     }
    ]
   },
@@ -128,7 +194,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The covered ways to map 147/15 end square, with a pale strip behind",
@@ -161,6 +227,13 @@
       "wall-92",
       "wall-93"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four pieces have the paper colour and dashed sides, follow a bend and keep clear of wall-15; the far ends are open. I checked the bend at (775,978) in the 3D view of the zone: the way turns south-west there, as drawn. What is left, the fade, is compose's and has its own new finding."
     }
    ]
   },
@@ -184,7 +257,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Small islets with steep sides have no line",
@@ -218,6 +291,13 @@
       "floor-45",
       "floor-46"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six islets have a closed line and their own floor, clear of the banks and of each other, and the mud fill leaves them free."
     }
    ]
   },
@@ -238,7 +318,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The mud fill leaves pale slivers along the banks",
@@ -262,6 +342,13 @@
       "mud.east",
       "mud.south"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wide bands at the bends and along the bridges are gone. Hairlines of about 1 px stay in places because compose shifts the bank and not the fill, and paints the fill over the walls: the decorator's reason is good, and the rest is a new finding for compose."
     }
    ]
   },
@@ -289,6 +376,78 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the green ends in a straight edge at x 575 at full strength while ground and banks fade. It waits for compose."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "F-8/c1",
+   "box": [
+    752,
+    973,
+    787,
+    1000
+   ],
+   "ids": [
+    "floor-33",
+    "floor-34",
+    "floor-35",
+    "floor-36"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The covered ways to map 147/15 do not fade out",
+   "text": "Past the cut each way goes on for about 35 px in an even paler tone, with dashes at full strength, and stops square; a straight tone seam shows where the context piece begins. E-02, E-03: it fades out softly to nothing at the open end. The cartographer drew floor and sides, but the fade that the west exit gets does not come here; it seems to be skipped where the way runs under floor of this map. Also in: H-7/c2, J-6/d3 and K-6/a4, K-8/d2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "F-10/a2",
+   "box": [
+    640,
+    1220,
+    760,
+    1300
+   ],
+   "ids": [
+    "mud.south",
+    "mud.north-west",
+    "mud.east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A ground fill on decorations lies over the walls and misses their wobble",
+   "text": "The mud fill is painted over the bank lines, which look half green where they touch, and it does not get the slight shift that compose gives the banks, so pale hairlines of about 1 px stay at some bends, such as at (731,1238) and (729,1265). Right: such a fill lies between floor and walls, so that it can run to the wall line and the wall covers its edge (S-01). See the handoff mud-over-walls. It shows only up close, along most mud banks.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
