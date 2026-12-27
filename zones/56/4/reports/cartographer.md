@@ -1,4 +1,8 @@
-# Periqia, map 56/4: cartographer, r1
+# Periqia, map 56/4: cartographer, r2
+
+## Round r2
+
+- F006: the door _jk2 at (1056, 1094) has its true width of 8 px, between two short built walls. The tunnel is only 12 px wide there, so they are 2 px long each. `lint` names them as stubs; they are meant.
 
 ## Round r1
 
@@ -26,13 +30,13 @@ There were no remarks and no findings. The map was drawn from scratch.
 - The four passages are open; the game map closes them.
 - Rock columns, the pillar, the ramp ledges and the storehouse decks are added.
 - Boulders are left out, as on the game map.
-- The posts of the gate at (1056, 1094) are smoothed away.
+- The niches beside the gate at (1056, 1094) are smoothed away; its doorway is drawn since r2.
 
 ## Checks
 
 - `reach`: every passage is reached, no islands.
 - `lint`: four free ends, the ramp ledges, meant.
-- `doors`: it names the doors _1kb, _1kc and _1kg because the game's box for each is as wide as its tunnel; no line crosses the way. The other two have no line at them.
+- `doors`: it names the doors _1kb, _1kc and _1kg because the game's box for each is as wide as its tunnel; no line crosses the way. _jkf lies in the floor and has no line. _jk2 is open at its true width.
 - `drops`: what is left is mostly boulders, crates, door frames, the ramp humps and rough ground.
 
 ## Unsure

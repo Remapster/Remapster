@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -146,6 +163,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "inner-door",
+   "text": "The two short walls at (1051,1094) and (1061,1094) are the sides of the door _jk2, 8 px wide in a tunnel of 12 px. They are short on purpose.",
+   "applies_to": {
+    "box": [
+     1048,
+     1090,
+     1064,
+     1098
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -177,6 +213,21 @@
    },
    "outputs": {
     "drawing.svg": "82b3b69adacef9dbc0c0d6bb380a6fabaae58d2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   },
+   "outputs": {
+    "drawing.svg": "a7298bd3fc7f78c0df15cd9a453206afc5ea43ea"
    }
   }
  ]
