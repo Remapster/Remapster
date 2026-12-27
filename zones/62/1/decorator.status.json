@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "30f9ea9cd1f80f0f0e4614b859fd787048efe031",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-on-walls",
+   "text": "The gold lava (lava-north-a, -b, lava-east-a, -b, lava-bridge-a, -b) has its edge on the walls and ledges round it on purpose, so that only one line shows. decor-check lists it for that reason.",
+   "applies_to": {
+    "box": [
+     928,
+     470,
+     1600,
+     1056
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-lava-pools",
+   "text": "Only the six lava areas the game map fills are gold. The game map leaves out the other 21 small pools; they keep the cartographer's rim and get no fill, and the lava in the two chasms is plain as on the game map.",
+   "applies_to": {
+    "box": [
+     500,
+     590,
+     1680,
+     1720
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-name-two-arrows",
+   "text": "The exits z1q8 and z1qa are 160 px apart and share the name Mount Zhayolm, as the game map has it. A label holds one arrow, that of z1qa; the arrow of z1q8 is the shape arrow-z1q8 in decor.svg. It stands beside its road, where the game map prints it, because the lower tunnel lies right at the road's end.",
+   "applies_to": {
+    "box": [
+     1050,
+     800,
+     1310,
+     910
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "aydeewa-not-on-game-map",
+   "text": "The game map prints no name or arrow at the southern exit. Aydeewa Subterrane comes from exits.json. Its arrow points east, as the drawn way bends there, while the zone line itself faces south.",
+   "applies_to": {
+    "box": [
+     950,
+     1760,
+     1330,
+     1860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "30f9ea9cd1f80f0f0e4614b859fd787048efe031",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "decor.svg": "1576c773fdb6962a22157ec37f6e77c9ca17a740",
+    "labels.json": "a4a2d9e3c3020c18e1ecb51c58b1ec5dfe702d7d"
+   }
+  }
+ ]
+}
