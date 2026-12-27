@@ -1,10 +1,9 @@
-# Review r0 of map 65/3 (Mamook), after the zone review
+# Review r0 of map 65/3 (Mamook), after the second zone review
 
-Seven findings are fixed. Two stay open: F001 (the arrow, for the editors) and F006 (the streams). One is new, medium, for the `cartographer`: cut the streams out of floor-1, which hides them.
+F008, F010 and F011 are fixed. F006 stays open for one point, the colour of the streams (`rm-f-pond`, as on 65/1). F001, the arrow, waits for the editors. One new low finding: the old front walls double the fronts of the houses.
 
 What I am unsure of:
 
-- **Whether the streams should be water.** The data flags them and 65/1 draws them, but the game map shows none and in 3D the beds look like dark, leafy mud. I followed the zone review.
-- **Likeness to 65/1.** My sandbox holds 65/3 only. The rings of the houses, the creases of the rock and the jar huts are checked here, but not against 65/1.
-- **The jar huts (I-7, I-8).** They are 7 px wide, and with their openings the pair looks more like two hooks than two huts. The size is true, and F007 asks for this drawing, so I raised nothing.
-- **The arrow (F001).** It needs a smaller size, which the style guide does not have.
+- **The south-east side of the west stream (F-8).** With the water drawn, about 900 square yalms of the court look out of reach: the stream lies on one side, the 2 yalm bank wall-31 and the terrace on the others. In my last review I wrote that the court stays in one piece; that was wrong. By the heights the banks of the bed are gentle, so people may well wade across, but the data has no walked floor in the bed. Somebody should try it in the game.
+- **Whether the streams should be water at all.** The game map shows none. I follow the zone review.
+- **Likeness to 65/1.** My sandbox holds 65/3 only, so I checked the houses against the description in F008, not against the other map.

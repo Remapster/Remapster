@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -174,7 +174,46 @@
    "at": "2026-12-27",
    "why": "zone review r1",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "eb8c0d5792c4df413c99bf97aa5edb7c3ad0c700",
+      "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "cc16b620066f3168d0f2f09c9c02df3d8af550b6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-9/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrow is too big for the chamber and bleaches the lines under it"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "G-7/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The streams in both courts are not drawn, though 65/1 has them"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "G-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The old front walls double the new fronts of the four houses"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -189,7 +228,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "the one review after zone review r1, open: 1 medium, 1 low",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     },
+     "cartographer": {
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     },
+     "decorator": {
+      "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62",
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -227,6 +294,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 3 started: zone review r1; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: the one review after zone review r1, open: 1 medium, 1 low"
   }
  ]
 }

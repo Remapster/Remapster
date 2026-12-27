@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/3",
- "next_id": 12,
+ "next_id": 13,
  "rounds": [
   {
    "loop": 1,
@@ -66,6 +66,37 @@
     "K-9": "the arrow is anchored on the bank now, but still too big and still pales the lines, see F001; the way at 1408,1152 is dashed"
    },
    "summary": "The passages, the four houses, the two jar huts and the rock are put right. The two streams are drawn but do not show, because the floor lies over them: the cartographer has to cut them out. The one-way arrow is still too big for its chamber, which only the editors can settle. Everything else is as sound as before."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T11:24Z",
+   "reviewed": {
+    "decor.svg": "eb8c0d5792c4df413c99bf97aa5edb7c3ad0c700",
+    "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "cc16b620066f3168d0f2f09c9c02df3d8af550b6"
+   },
+   "coverage": {
+    "E-6": "clean: floor-4 as before, dashed and fading",
+    "F-6": "clean: floor-5 as before, dashed, the two ways meet at their faded ends",
+    "E-7": "clean: as before",
+    "F-7": "the west stream shows now, its edge right along the bank; the rest as before",
+    "G-7": "the stream shows; house-north stands the right way round, its front thickened by wall-36, see the new finding",
+    "H-7": "clean: the tunnel to the east court as before",
+    "I-7": "clean: tiers and jar huts as before; the stream starts south of the huts",
+    "E-8": "clean: the cave and the dais as before",
+    "F-8": "the stream shows; the ground south-east of it is closed off in the drawing by the stream and wall-31, which the heights bear out",
+    "G-8": "the stream ends right at wall-32; house-south stands right, its front thickened by wall-37, see the new finding",
+    "H-8": "house-west stands right, its front thickened by wall-53, see the new finding",
+    "I-8": "the east stream shows and runs under both plank bridges, which stay whole",
+    "J-8": "clean: terrace strip, tier and tunnel as before",
+    "H-9": "clean: terrace corner and tier as before",
+    "I-9": "the stream ends right at wall-47; house-east stands right, its front thickened by wall-54, see the new finding",
+    "J-9": "clean but for the pale tunnel wall at the east edge, see F001",
+    "K-9": "the arrow is unchanged, see F001; the rest is clean"
+   },
+   "summary": "Both streams show now, cut cleanly out of the floor and running under the plank bridges, and the four houses stand the right way round. The streams still have the colour of a river where 65/1 has that of a pond. The one-way arrow waits for the editors."
   }
  ],
  "findings": [
@@ -103,6 +134,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The arrow has the same size: its head lies in the narrow tunnel south of the chamber, and its border still pales wall-57, wall-17, wall-18 and wall-25. With the anchor moved, its tail now starts a little past the edge of the map. It waits for the editors: a smaller size for narrow places, and a border that lies under the lines."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed: the arrow has the same size, its head lies in the narrow tunnel, and its border pales wall-57, wall-17, wall-18 and wall-25. It waits for the editors."
     }
    ]
   },
@@ -374,6 +412,13 @@
       "water.stream-west",
       "water.stream-east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Both streams show on the finished map, with a thin edge, along the banks in the texture and under the plank bridges. One point of the zone review is left: water.stream-west and water.stream-east still have the class rm-f-water, and 65/1 has rm-f-pond. Both beds are closed at each end, so they are standing water. Right: rm-f-pond as the fill of both; the shapes and the edge class stay."
     }
    ],
    "role": "decorator",
@@ -508,6 +553,13 @@
       "house-dome-west",
       "house-dome-east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four houses have the round side in the hill and the shallow front to the court, with a paler ring of radius 6 in the middle, as the zone review describes. The court wall reaches each on both sides. The doubled fronts are a new finding for the cartographer."
     }
    ],
    "role": "decorator",
@@ -528,7 +580,7 @@
    "category": "design",
    "title": "The four big huts are drawn otherwise than the same huts on 65/1",
    "text": "The huts built into the hillside round the courts look the same in the texture of both maps, and in 3D (here at (895, 985)) show a round front with a door under a wide roof. 65/1 draws each as a half circle about 40 px wide, outlined with `rm-s-building`, with a small ring for the dome (`house.f8`, `house-dome.f8`). Here each is a flat paper lens about 25 px wide with no outline of its own and no ring, and does not read as a hut. Z-01: one drawing for one landmark. Right: the drawing of 65/1 at all four, turned to its own side of the court. Also in: G-8, H-8, I-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F009",
@@ -598,7 +650,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "floor-1 hides the two streams: they must be cut out of it",
@@ -620,6 +672,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-1 has a hole for each stream, and it matches the drawn water: no paper and no strip of floor shows at the banks. floor-2 and floor-3 are whole. This is not the point of F007, which is about the jar huts; only the boxes overlap. I was wrong that the west court stays in one piece: the ground south-east of the stream is closed off in the drawing. The heights bear that out, as wall-31 is a bank about 2 yalm high, so nothing is to change."
     }
    ]
   },
@@ -649,6 +708,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The same fault as F010, and put right by the same cut: both streams show, and the plank bridges stay whole over the east one."
     }
    ],
    "role": "cartographer",
@@ -666,7 +732,40 @@
    "category": "missing",
    "title": "floor-1 lies over both streams, so none shows",
    "text": "The decorator has drawn `water.stream-west` and `water.stream-east` along the banks (F004), but floor-1 is one whole piece over them and compose puts water under the floor. The finished map still shows plain floor in both courts. On 65/1 floor-1 has a hole for each stream, and there they show. Nobody walks in the beds: the walkable floor has a gap there. Right: cut the outlines of the two streams out of floor-1 (`fill-rule=\"evenodd\"`, as on 65/1). The walkways floor-2 and floor-3 stay whole over them. If this is already raised on the map itself, it is the same fault.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F012",
+   "role": "cartographer",
+   "cell": "G-7/c3",
+   "box": [
+    883,
+    910,
+    909,
+    920
+   ],
+   "ids": [
+    "wall-36",
+    "wall-37",
+    "wall-53",
+    "wall-54"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The old front walls double the new fronts of the four houses",
+   "text": "Each house has its own outline now, with the front to the court. The short walls wall-36, wall-37, wall-53 and wall-54 lie about 1 px beside those fronts, so each front looks up to twice as thick as the rest of the outline and has uneven steps, clearest at house-north from 886,914 to 904,919. Right: these four walls go, as the decorator asks in the handoff house-fronts-doubled. The court walls wall-21, wall-11, wall-13 and wall-15 and the floor stay as they are; the houses' paper fill covers what lies behind. Also in: G-8, H-8, I-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
