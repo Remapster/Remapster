@@ -1,6 +1,12 @@
-# Decorator, map 169/2, round r0
+# Decorator, map 169/2, round r1
 
-There were no remarks and no findings.
+There were no remarks, and no findings for the decorator.
+
+## Changed in r1
+
+- The upper flight down to the south-east round hall has one tread less, spaced so that none runs along the new covered wall at y 1075.
+- The way past the exit now goes straight north and ends just below the arrow, so the label and arrow stay, and the handoff entry on it is gone.
+- The stairs round the new pits in the two round halls still fit and are unchanged.
 
 ## Drawn
 
@@ -17,5 +23,5 @@ There were no remarks and no findings.
 ## Unsure
 
 - **One-way arrows in the two big halls**: people can drop into the channel there, but the stencil is far too large for the place.
-- **The way past the exit**: it turns east as in the data, while the game map draws it straight north. The arrow starts above the bend.
 - **Steps in the canal beds**: only two or three low steps each. They could go if the beds look too busy.
+- **The covered wall at y 1075**: it shows as one solid, darker line across the stairs, as it is too short for dashes. It could be taken for a step.
