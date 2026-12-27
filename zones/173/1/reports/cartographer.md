@@ -15,3 +15,12 @@ Unsure: the exact west wall line and pit shapes; whether the boulder plates shou
 - F005: hand-set tone heights cleared; the hall is plain, as on map 173/2.
 - F002: the wall now meets the south rim of the south pit.
 - F006: dashed hall edges added under both rock bridges.
+
+# Regeneration ticket #350
+
+- The two west pits are the only holes or pits on this map. Each is now one closed line, along the cavern wall too; the cavern wall's own line stops at the pit on both sides, so no line is there twice.
+- They carry data-pit="1", not the data-hole="1" of the ticket. The style guide goes first, and W-12 names these two pits. In 3D views of the whole zone both open into one closed gully about 8 yalms down, with dark ends and no way on.
+- The south rim of the south pit moved up to 4 px south, to where the 3D view shows it.
+- Everything else is as it was.
+
+Unsure: how far the north pit runs in under the cavern wall. Its line stays on the wall, about 10 px north of the rim the surveyor read, so that no strip of floor is left between them.
