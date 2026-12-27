@@ -1,0 +1,124 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the whole cave: tunnels, chambers and the bridges over the three chasms",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      3,
+      20
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "names": [
+      "mag_camid"
+     ],
+     "why": "flat square lava sheets under the chambers and at the bottom of the chasms, running on through the rock; nobody walks on them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      162,
+      183,
+      174,
+      201
+     ],
+     "h": [
+      5.9,
+      6.2
+     ],
+     "why": "flat invisible sheet of the collision data 2 yalms over the drawn lava, straight-edged and running on under the rock: the lava pools beside the causeway, which the game map leaves out of the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      162,
+      215,
+      174,
+      233
+     ],
+     "h": [
+      5.9,
+      6.2
+     ],
+     "why": "flat invisible sheet of the collision data 2 yalms over the drawn lava, straight-edged and running on under the rock: the lava pools beside the causeway, which the game map leaves out of the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      194,
+      295,
+      206,
+      313
+     ],
+     "h": [
+      5.9,
+      6.2
+     ],
+     "why": "flat invisible sheet of the collision data 2 yalms over the drawn lava, straight-edged and running on under the rock: the lava pools beside the causeway, which the game map leaves out of the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      311,
+      274,
+      329,
+      286
+     ],
+     "h": [
+      5.9,
+      6.2
+     ],
+     "why": "flat invisible sheet of the collision data 2 yalms over the drawn lava, straight-edged and running on under the rock: the lava pools beside the causeway, which the game map leaves out of the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209,
+      302,
+      226,
+      318
+     ],
+     "h": [
+      7.3,
+      7.45
+     ],
+     "why": "the same flat sheet over the lava of the pit with the rock island"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "eli3_gake_n1",
+      "eli3_gake_s3a"
+     ],
+     "why": "crags in the upper chasm walls, 14 yalms and more over the ledges: nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208,
+      192,
+      304,
+      289
+     ],
+     "h": [
+      20,
+      40
+     ],
+     "why": "the other crags high in the chasm walls (nga, sga), 14 yalms and more over the ledges: nobody reaches them"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceilings over the tunnels, chambers and chasms"
+    }
+   ]
+  }
+ ]
+}
