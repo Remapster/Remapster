@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "12dfc7e7c0e4d65846cef6f4473a7589be20a423",
+    "edges.geojson": "9f76b46346a1abc3e0ff1a2b2760722946e26d8c",
+    "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+    "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+    "trim.json": "7eae9947d21fbda91979856ad4877e72818edaa2",
+    "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, exits.json lists no exit, and the brief's zone lines lead inside this zone or to this zone itself. Nothing on a map says which map a passage leads to (E-04).",
+   "applies_to": {
+    "box": [
+     928,
+     1264,
+     1120,
+     1296
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-open-ends",
+   "text": "Each open-ended corridor has one flight of about 2 yalms, x 954 to 966 and x 1082 to 1094. The treads are cut only in the middle strip, y 1277 to 1283, with smooth slopes beside them; the lines run from side to side as F-08 asks. They stand 4 px apart so that none falls on the grid lines at x 960 and 1088.",
+   "applies_to": {
+    "box": [
+     950,
+     1270,
+     1098,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hexagon-ring",
+   "text": "In 3D the middle of the south-east hexagon room is an open shaft: the floor slopes down to it and a ring on struts, about 12 px wide, hangs over it. The texture and height maps show the same ring and slope in the other hexagon room I looked at closely, (891, 576), and the overview of the heights shows it in all five. The walkable data counts the middle as floor and the game map draws the rooms plain, so I drew nothing. Whether the middle should be a pit like the wells (W-12) is for you to decide.",
+   "applies_to": {
+    "box": [
+     1398,
+     1516,
+     1434,
+     1556
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "well-pillars",
+   "text": "Four pillars stand at the corners of the pit in each square well room, and a low block about 1 yalm high stands at the end of many alcoves. The game map draws none of them, so they are left out.",
+   "applies_to": {
+    "box": [
+     990,
+     544,
+     1058,
+     608
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "12dfc7e7c0e4d65846cef6f4473a7589be20a423",
+    "edges.geojson": "9f76b46346a1abc3e0ff1a2b2760722946e26d8c",
+    "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+    "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+    "trim.json": "7eae9947d21fbda91979856ad4877e72818edaa2",
+    "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+   },
+   "outputs": {
+    "decor.svg": "7159f082f32a91a430dc81e62acfbd89704f73b2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
