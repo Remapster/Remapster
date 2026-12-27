@@ -1,6 +1,8 @@
-# Report: 164/4, round r0
+# Report: 164/4, round r1
 
 There was no feedback and no finding to answer.
+
+In r1 the cartographer redrew the five door decks with their side wings. No stairs of mine touch them, so the decor and the labels stay as they were in r0.
 
 ## Drawn
 - The built stairway in the north: four flights, faint lines 4 px apart, level at the corners and in the middle of the leg from east to west.
@@ -15,4 +17,4 @@ There was no feedback and no finding to answer.
 
 ## Unsure
 - Whether the editors want the hollows beside the mounds shown, as the game map does.
-- The five door decks are reached by a ladder, which is not drawn: there is no symbol for one.
+- The five door decks are reached by a ladder, which is not drawn: there is no symbol for one. With the decks' new lines, nothing on the map shows the way up from the hall.

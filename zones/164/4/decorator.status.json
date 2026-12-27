@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f33d2c3ae5103c1197b39c70587e90b9adfe903a",
+    "edges.geojson": "3f3b68d64bb847ed1890e65e005c351914e51812",
+    "features.geojson": "cd4bc39e8c787c98cfed26f89e47f44e815be6b8",
+    "frame.json": "4f982d0ccbac038c5dba4fa0b6c10d9ab22752dd",
+    "trim.json": "a0ca7b0d6b3c78114a4c79897a0b34e9183c23dc",
+    "walkable.geojson": "23768d7a189f6f7a658b71ce71a33c79f5cdad13"
+   }
   }
  ],
  "handoff": [
@@ -68,6 +81,24 @@
      912,
      1202,
      1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-ladders",
+   "text": "The line of each of the five door decks has no gap towards the hall, and the ladder up to it is not drawn: there is no symbol for a ladder, and rm-s-stair is for stairs. By the cartographer's door-decks note the ladder stands on the deck's edge beside the wing.",
+   "applies_to": {
+    "box": [
+     786,
+     786,
+     1262,
+     1069
     ]
    },
    "for": [
