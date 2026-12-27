@@ -1,12 +1,10 @@
-# Mamook, map 65/3, round r2
+# Mamook, map 65/3, round r3
 
-There is no feedback. Two findings, answered in replies.json.
+There is no feedback. One finding, answered in replies.json.
 
-- F006, fixed: both streams show, along the cartographer's cut in the floor, and run under the walkways.
-- F008, fixed: the four stilt houses stand with the round side in the hill and a shallow front to the court, with a paler ring.
+- F006, fixed: both streams have the green of ponds, as on 65/1. The shapes and the thin edge are unchanged. This was asked for before round r2 and missed then.
 
 ## Unsure
-- The fronts of the houses look a little thick, as the cartographer's short walls lie beside them (see the handoff).
+- The fronts of the houses still look a little thick, until the cartographer takes out the old front walls (F012).
 - In 3D the stream beds look like mud, and the game map shows no water. They are drawn to match 65/1.
-- The stream closes off the south-west ground of the west court on the map. People can probably cross the bed, but nobody tried it in the game.
-- The one-way arrow is still too large for its place (F001), and the drop is not tried in the game.
+- The one-way arrow is still too large for its place (F001, for the editors), and the drop is not tried in the game.
