@@ -74,6 +74,40 @@
     "K-10": "unchanged: passage to 55/2 stays open, accepted as a door (F003)"
    },
    "summary": "The map is ready as far as I can see: the ship now shows its one way up, the ramps to it have their ledges, and both island rocks are drawn. The passage to 55/2 stays open, because the boulders in it are most likely a door. Nothing new was found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:17Z",
+   "reviewed": {
+    "decor.svg": "d425d0f3c84e71225c7c7db4932c80da2c97869d",
+    "drawing.svg": "2db58189508bc8d8c38271527716f9bb7a2b8543",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7529ad865c839562fa96f0798c00c945348f9a71"
+   },
+   "coverage": {
+    "J-9": "unchanged: side of the ship and sea",
+    "J-10": "beach, way south and cave are as before",
+    "K-10": "the way south is now the gap x 1375 to 1387; walls, strip and coast join without a gap",
+    "H-9": "unchanged: middle rocks, islands and bridges",
+    "I-9": "one line across at the stern deck from hull to hull, open at the stairs; ramp ledges unchanged",
+    "H-10": "unchanged: south gate, bay and beach",
+    "I-10": "beach and inland wall as before",
+    "G-5": "unchanged: coast line fading out and sea",
+    "H-5": "the tunnel north has dashed sides that fade out and join the solid walls",
+    "G-6": "north beach and coast as before",
+    "H-6": "winding tunnel and beach as before",
+    "I-5": "the tunnel east has dashed sides that fade out",
+    "I-6": "unchanged: only the faint end of the coast line",
+    "G-7": "unchanged: island and bridges open",
+    "H-7": "unchanged: round island with its rock, bridges open",
+    "H-8": "unchanged: tunnel, beach and bay",
+    "I-7": "unchanged: beach point and gate boulder",
+    "I-8": "unchanged: east gate open, north ramp with its ledges",
+    "J-8": "unchanged: shore boulder, bow of the ship, sea",
+    "J-11": "south end of the cave as before"
+   },
+   "summary": "The three points of the zone review are done: the way to 55/2 has the width asked for, the ship has one line across at its stern deck, and both cave tunnels have dashed sides. Nothing else changed that a player would see, and nothing new was found."
   }
  ],
  "findings": [
@@ -299,6 +333,13 @@
       "wall-t1b839",
       "wall-tdb7f9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The way narrows to x 1375 to 1387 from about y 1268 on, and floor-22 goes on at that width. The walls on both sides and the coast join it without a gap. I judged the width by the numbers in the finding, as I do not have 55/2's drawing."
     }
    ],
    "role": "cartographer",
@@ -316,7 +357,7 @@
    "category": "correctness",
    "title": "The passage south to 55/2 is twice as wide as on 55/2",
    "text": "Map 1 leaves the mouth about 28 px wide (x 1358 to 1386). 55/2 draws the same mouth as a gap of about 13 px between two rocks (its px 991 to 1003, y 1200), which is x 1375 to 1387 here. The rocks are in 55/2's height map and in the 3D view of the whole zone, seen from this side; the data of map 1 alone does not have them. Right: the way narrows to the gap between the rocks, x 1375 to 1387 at y 1264, and the strip past it (floor-22) goes on at that width.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -345,6 +386,13 @@
       "ledge-tf1f29",
       "wall-38"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The lines along the sides are gone. One line runs across from hull to hull, open only at the stairs, so the stern deck does not look open at the sides either."
     }
    ],
    "role": "cartographer",
@@ -363,7 +411,7 @@
    "category": "design",
    "title": "The wreck has extra lines along its stern deck",
    "text": "The wreck is the same ship as on 55/4, 55/5, 55/7 and 55/9, which draw its hull, the stairs and one line across at the stern deck. Here ledge-tf1f29 and the long part of wall-38 also run along the sides, like a cabin. One drawing for one landmark: leave the line across, open at the stairs, and take out the lines named here that run along the sides.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -392,6 +440,13 @@
       "floor-20",
       "floor-21"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both strips have dashed sides that start at the ends of the solid walls and fade out."
     }
    ],
    "role": "cartographer",
@@ -410,7 +465,7 @@
    "category": "design",
    "title": "Tunnel passages solid here, dashed on the other map",
    "text": "The strips north to 55/9 and east to 55/2 have solid sides; 55/9 and 55/2 draw the same two tunnels with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
