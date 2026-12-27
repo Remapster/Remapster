@@ -90,6 +90,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "The cartographer has not run since: wall-1 and wall-2 are the same straight pieces and still show corners all the way round."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both round walls are now true arcs of radius 57 px, meeting the landing at (1000, 937) and (1048, 937) and the walkway's foot at (952, 952) and (1096, 952). Each is now one closed line with the walkway and the ring, as the shaft is marked as a pit (W-12); this takes in the old lines wall-t286a6 and wall-t0311e. The piece of the circle under the landing is its own line, wall-3 and wall-4. The ring and the lift's edge are arcs too, to match. The landing's edge is as it was.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-t286a6",
+      "wall-t0311e",
+      "wall-t18d87",
+      "wall-t68ae8",
+      "floor-1",
+      "floor-2"
+     ]
     }
    ]
   },
