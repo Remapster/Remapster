@@ -1,6 +1,10 @@
-# Decorator, map 68/2, round r0
+# Decorator, map 68/2, round r1
 
 There were no remarks and no findings.
+
+## Changed in r1
+- The cartographer added ten pillars and two banks in the eastern halls. The one-way arrow at the round east chamber ran through two of the pillars, so it is turned to pass below them. Nothing else of the decor or the labels was touched by the change.
+- The two banks get no arrow: people walk up beside them.
 
 ## Drawn
 - The pool in the dead-end cave (E-8), in the pond colour, up to the cartographer's shore line. The game map gives it no name, so it has none.
@@ -9,7 +13,6 @@ There were no remarks and no findings.
 
 ## Left out
 - Stairs: the passages to 68/5 slope evenly, with no steps in the texture.
-- The stone pillars in the eastern chambers: the game map shows none.
 - Other names: the game map prints none inside the caves.
 
 ## Unsure
