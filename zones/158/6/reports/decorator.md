@@ -21,3 +21,8 @@ The cartographer drew the doorway of _4e1 at x 1216. Nothing of the decor touche
 - **F003, refused**: the corridor has real low steps, in the height map (12 rises between x 1090 and 1132) and in 3D. The treads stay, fitted to the cartographer's new straight walls.
 - **F004, fixed**: the tower outline is at half opacity.
 - Unsure: whether the whole zone should leave such low steps out. The other maps are not in this folder, so the reviewer has to decide.
+
+## Round r3
+
+- **F006, fixed**: the spiral way up is stairs. The ring has 36 step lines, one every 10 degrees, from the shaft to the outer wall. This replaces what rounds r0 to r2 said about a plain ramp.
+- Unsure: the lines are 3.3 px apart at the shaft, closer than the 4 to 6 px of F-08. The finding asked for about 36, as on 158/5, which is not in this folder.

@@ -51,6 +51,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dfeb6171e45f07f7335f4627a7aa32f16c932601",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -104,8 +122,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ramp-plain",
-   "text": "The spiral way up has no stair lines: its texture shows none across the climb, and the game map draws none. The height map does have low rises there, 0.2 to 0.3 yalm each.",
+   "id": "ring-stairs",
+   "text": "The spiral way up is stairs, not a ramp as this handoff said before (F006). The ring has 36 step lines, one every 10 degrees, on the stairs layer. The data has 64 low rises in a full turn, 0.16 to 0.34 yalm each; one line for each would stand under 2 px apart at the shaft.",
    "applies_to": {
     "box": [
      968,
@@ -154,6 +172,23 @@
    },
    "outputs": {
     "decor.svg": "eed8ee3ad821152ca1afef82f0cd19fdbd5b5580",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dfeb6171e45f07f7335f4627a7aa32f16c932601",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   },
+   "outputs": {
+    "decor.svg": "77754d53469a27f072cf5190be6589bb40da42e4",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
