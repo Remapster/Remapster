@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,22 +17,30 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (lower-halls 1.000; all floor 1.000); marked not floor, in none of these shares: 283.3 m.u.² of reached floor: lower-halls.ops[1] 283.3 (no floor: tops of the arched stone cage around each lift (-8, 0.4), door lintels and pillars (-12 to -10), wall tops by the ceilings (-2) and a few slivers at 2 and 18 on the shaft walls; the one floor is at -16); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   }
   }
  ],
  "handoff": [
   {
    "id": "one-floor",
-   "text": "The map has one floor, at about -16 yalms. The level 1 and 2 pieces in the brief are not walkways, bridges or bars: P2, P3, P100 and P107 are tops of the arched stone cage round each lift, the others are door lintels, corridor pillars and wall tops. They are marked notfloor; draw none of them as floor and no hidden walls under them.",
+   "text": "The map has one floor, at about -16 yalms, of laid stone throughout. The higher pieces listed under Not floor in the brief are not walkways, bridges or bars: those round the lifts are tops of the arched stone cage, the others are door lintels, pillars, wall tops and edges of the rooms above. Draw none of them as floor and no hidden walls under them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "west-lift",
-   "text": "The white disc in the middle of the west hall is the lift shaft (lift @096), open in the data, not missing floor. A low stone kerb runs round it and carries the feet of the cage; the four short arcs in the wall lines are that kerb and the feet. The game's map draws neither shaft nor cage.",
    "applies_to": {
     "box": [
      235,
@@ -41,16 +49,17 @@
      229
     ]
    },
+   "id": "west-lift",
+   "text": "The white disc in the middle of the west hall is the lift shaft (lift @096), open in the data because the platform moves; it is not missing floor and not a pit. Style guide E-10 asks for a plain platform with the label Elevator. A low stone kerb, about 1 yalm high, runs round it and carries the four feet of the cage; the four short arcs in the wall lines are parts of that kerb. The game's map draws neither shaft nor cage.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "east-lift",
-   "text": "The same shaft, kerb and cage as in the west hall (lift @095).",
    "applies_to": {
     "box": [
      267,
@@ -59,41 +68,46 @@
      229
     ]
    },
+   "id": "east-lift",
+   "text": "The white disc in the middle of the east hall is the lift shaft (lift @095), open in the data because the platform moves; it is not missing floor and not a pit. Style guide E-10 asks for a plain platform with the label Elevator. A low stone kerb, about 1 yalm high, runs round it and carries the four feet of the cage; the four short arcs in the wall lines are parts of that kerb. The game's map draws neither shaft nor cage.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "floor-holes",
-   "text": "Small square white holes with a low carved kerb, at map units (200, 216), (216, 232), (296, 216) and (312, 232), are real openings in the floor. They are at the markers drop_u, drop_t, drop_w and drop_v. They are not pillars. The game's map does not draw them.",
+   "text": "Small square white holes with a low carved kerb, at map units (200, 216), (216, 232), (296, 216) and (312, 232), are real openings in the floor, at the markers drop_u, drop_t, drop_w and drop_v. Each goes down a short shaft into the ceiling of a room of map 9/14 straight below, whose floor is at about -32, so people fall about 16 yalms. They are not pillars. By style guide E-09 a hole has no red arrow. The game's map does not draw them.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "ceiling-hatches",
-   "text": "The two south rooms have a carved square hatch in the ceiling at (232, 264) and (280, 264), over the markers land_p and land_q. It is removed with the ceiling; the floor under it is plain.",
+   "text": "The two south rooms have an open square hatch in the ceiling at map units (232, 264) and (280, 264), over the markers land_p and land_q. Above each is a hole in the floor of a room of map 9/12, at about 0: people fall in here. The hatch goes with the ceiling; the floor under it is plain, with no hole.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "door-necks",
-   "text": "In the wall line preview the short necks between rooms lack some side lines: both sides at box 212.9 223 219.1 225.6, the east side at box 292.9 222.4 299.1 224.9. The walls are there; take them from the floor's edge.",
+   "text": "In the wall line preview the short necks between rooms lack some side lines: both sides at box 212.9 223 219.1 225.6, the east side at box 292.9 222.4 299.1 224.9. Short pieces of room wall beside some doors are missing too, as at (222.5, 229), (222.5, 235), (289.5, 229) and (289.5, 235). The walls are there; take them from the floor's edge. The small slanted hooks at (206, 212), (292, 222) and (306, 236) are stray lines.",
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "removed-shapes",
@@ -103,6 +117,26 @@
    ],
    "by": "surveyor",
    "at": "2026-12-22"
+  },
+  {
+   "id": "door-width",
+   "text": "Each door between a room and its neck or corridor is a stone frame about 3 yalms wide, narrower than the neck. The floor in the pictures shows this true width; by the dungeon page of the style guide (R-06) it is drawn so, also where the game's map draws the way wider.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-pillars",
+   "text": "The small round bites in the sides of the two south corridors, at y 244 and 252 in map units, are half pillars against the wall, not niches or doors. The wall lines run straight past them. The game's map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
