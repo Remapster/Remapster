@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="south-west" data-name="South west">
+</g>
+<g id="north-west" data-name="North west">
+<circle id="machine-north-west" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="704" cy="864" r="7"/>
+<path id="pillar-1" data-layer="landmarks" data-unreached="1" class="rm-f-paper rm-s-building" d="M594,860 C593.2,863.2 590.2,867.4 587,869 C583.8,870.6 580.6,870.2 578,868 C575.4,865.8 573.8,861.2 574,858 C574.2,854.8 575.6,853.0 579,852 C582.4,851.0 588.0,851.4 591,853 C594.0,854.6 594.8,856.8 594,860 Z"/>
+</g>
+<g id="south-hall" data-name="South hall">
+<circle id="machine-south" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="768" cy="1312" r="7"/>
+</g>
+<g id="north-rings" data-name="North rings">
+<path id="pillar-2" data-layer="landmarks" data-unreached="1" class="rm-f-paper rm-s-building" d="M849,845 C848.8,848.0 847.4,849.0 844,850 C840.6,851.0 835.0,852.0 832,850 C829.0,848.0 828.4,843.4 829,840 C829.6,836.6 831.8,834.0 835,833 C838.2,832.0 842.2,832.6 845,835 C847.8,837.4 849.2,842.0 849,845 Z"/>
+</g>
+<g id="centre" data-name="Centre">
+<path id="pillar-3" data-layer="landmarks" data-unreached="1" class="rm-f-paper rm-s-building" d="M845,1049 C844.4,1052.2 842.2,1055.8 839,1057 C835.8,1058.2 831.8,1056.8 829,1055 C826.2,1053.2 824.6,1051.2 825,1048 C825.4,1044.8 827.6,1040.4 831,1039 C834.4,1037.6 839.2,1039.0 842,1041 C844.8,1043.0 845.6,1045.8 845,1049 Z"/>
+<path id="pillar-4" data-layer="landmarks" data-unreached="1" class="rm-f-paper rm-s-building" d="M872,1089 C871.8,1092.0 869.8,1094.6 867,1096 C864.2,1097.4 860.6,1098.0 858,1096 C855.4,1094.0 853.6,1089.2 854,1086 C854.4,1082.8 857.2,1081.0 860,1080 C862.8,1079.0 865.6,1079.2 868,1081 C870.4,1082.8 872.2,1086.0 872,1089 Z"/>
+<use id="one-way-deck" data-layer="decorations" href="#rm-one-way" x="856" y="1114" width="112" height="40"/>
+<use id="one-way-deck-ledge" data-layer="decorations" href="#rm-one-way" x="841" y="1025" width="112" height="40" transform="rotate(280 885 1046)"/>
+</g>
+<g id="south-rings" data-name="South rings">
+</g>
+<g id="far-east" data-name="Far east">
+</g>
+<g id="east" data-name="East">
+<circle id="machine-east" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="1280" cy="1056" r="7"/>
+<path id="pillar-5" data-layer="landmarks" data-unreached="1" class="rm-f-paper rm-s-building" d="M1139,1037 C1138.4,1040.0 1136.0,1043.0 1133,1044 C1130.0,1045.0 1126.4,1043.8 1124,1042 C1121.6,1040.2 1120.4,1038.2 1121,1035 C1121.6,1031.8 1124.0,1027.2 1127,1026 C1130.0,1024.8 1133.6,1026.8 1136,1029 C1138.4,1031.2 1139.6,1034.0 1139,1037 Z"/>
+<path id="pillar-6" data-layer="landmarks" data-unreached="1" class="rm-f-paper rm-s-building" d="M1203,1014 C1202.6,1017.2 1199.8,1018.8 1197,1020 C1194.2,1021.2 1191.4,1021.8 1189,1020 C1186.6,1018.2 1184.8,1014.2 1185,1011 C1185.2,1007.8 1187.2,1005.4 1190,1004 C1192.8,1002.6 1196.4,1002.0 1199,1004 C1201.6,1006.0 1203.4,1010.8 1203,1014 Z"/>
+<path id="pillar-7" data-layer="landmarks" data-unreached="1" class="rm-f-paper rm-s-building" d="M1245,972 C1244.8,974.8 1242.6,977.0 1240,978 C1237.4,979.0 1234.2,978.4 1232,977 C1229.8,975.6 1228.8,973.6 1229,971 C1229.2,968.4 1230.6,965.4 1233,964 C1235.4,962.6 1238.6,962.4 1241,964 C1243.4,965.6 1245.2,969.2 1245,972 Z"/>
+<path id="pillar-8" data-layer="landmarks" data-unreached="1" class="rm-f-paper rm-s-building" d="M1458,1023 C1457.8,1027.2 1454.8,1031.2 1451,1033 C1447.2,1034.8 1442.4,1034.8 1439,1032 C1435.6,1029.2 1433.6,1023.2 1434,1019 C1434.4,1014.8 1437.4,1012.4 1441,1011 C1444.6,1009.6 1448.6,1009.6 1452,1012 C1455.4,1014.4 1458.2,1018.8 1458,1023 Z"/>
+<use id="one-way-mine-shaft" data-layer="decorations" href="#rm-one-way" x="1204" y="843" width="112" height="40" transform="rotate(180 1248 864)"/>
+<use id="one-way-east-walk" data-layer="decorations" href="#rm-one-way" x="1172" y="1132" width="112" height="40" transform="rotate(90 1216 1153)"/>
+<use id="one-way-north-walk" data-layer="decorations" href="#rm-one-way" x="1162" y="938" width="112" height="40" transform="rotate(262 1218 959)"/>
+</g>
+</svg>
