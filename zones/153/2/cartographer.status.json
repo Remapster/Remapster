@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "14c85f53aed18f8403cb9ede76440a1cb4f1e943",
+    "features.geojson": "eede12d102f49281702cded303b2231b4aa63834",
+    "frame.json": "1f771e882d8fb9f693f1c00be15341bf089a6553",
+    "trim.json": "034770d49ea524519e188b16b6082dcdc9ec43cc",
+    "walkable.geojson": "fa404b6bcde60372a2bad9244c54a1163a1d39ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond-cut-out",
+   "text": "The pond and its four streams are cut out of the floor, down to the lip of the north, west and east passages and to the rock in the south basin. The banks have no wall line: they are edges of water inside the floor, so the shore line and the water are the decorator's. Without them this area looks like bare paper. The game map draws no water here, but the 3D shows it. The water data ends at the straight lines x 768, y 768 and x 1280; the 3D shows the water going on to the lips at about y 750, x 750 and x 1299, so please fill it up to there.",
+   "applies_to": {
+    "box": [
+     748,
+     748,
+     1300,
+     1412
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "across-the-water",
+   "text": "The northeast floor and the island touch no other floor: water lies on every side. The passages in the north, west and east also open only onto the streams. No bridge was found, so players must wade. That the water can be waded is assumed from this, not measured.",
+   "applies_to": {
+    "box": [
+     974,
+     750,
+     1300,
+     1076
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-tree",
+   "text": "The island is plain floor on purpose. The ring of traced lines on it is the foot of the great tree's trunk, about 50 px across round 1026,1022, and is left out. The tree needs a landmark there, or the island makes no sense.",
+   "applies_to": {
+    "box": [
+     974,
+     972,
+     1078,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "steep-passages",
+   "text": "In the north, west and east passages the ground falls from about 16.5 to 6 yalms within some 30 px, just past the lip. About 13 px of it is too steep for the walkable floor data. The traced lines across are left out, so that the ways stay open. Whether players can climb back up is not known, so no one-way arrow is asked for.",
+   "applies_to": {
+    "box": [
+     704,
+     704,
+     1344,
+     1042
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-cloister",
+   "text": "The exit to Cloister of Storms lies across the tunnel at about x 1270. Behind it only a short piece is drawn, round the bend to y 1616, fading out. The data has more floor on to a chamber at y 1728; it is left out on purpose, as the zone line fills the tunnel. The tunnel turns south there, while the exit's arrow points east.",
+   "applies_to": {
+    "box": [
+     1216,
+     1520,
+     1310,
+     1730
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-basin-wall",
+   "text": "The basin's wall runs along the foot of the rock, where the water ends. The game map's outline lies up to 40 px farther south there.",
+   "applies_to": {
+    "box": [
+     1008,
+     1290,
+     1130,
+     1416
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "14c85f53aed18f8403cb9ede76440a1cb4f1e943",
+    "features.geojson": "eede12d102f49281702cded303b2231b4aa63834",
+    "frame.json": "1f771e882d8fb9f693f1c00be15341bf089a6553",
+    "trim.json": "034770d49ea524519e188b16b6082dcdc9ec43cc",
+    "walkable.geojson": "fa404b6bcde60372a2bad9244c54a1163a1d39ae"
+   },
+   "outputs": {
+    "drawing.svg": "f8ca8b7ddce6299503603cefb40016b03f99b07d"
+   }
+  }
+ ]
+}
