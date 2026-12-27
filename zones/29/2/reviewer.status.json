@@ -32,9 +32,19 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ],
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -189,7 +199,30 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ceb28a1e2573df2cbc5d296a693a8ecebbef85c3",
+      "drawing.svg": "9880c751365ef7d453d1c7afac323fbbf08deb6d",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "656a6a7e619cf08211a56c6a9adf2bd913421aa3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "data",
+       "cell": "M-9/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "two zone markers but no exit in the data"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -204,7 +237,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+      "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+     },
+     "cartographer": {
+      "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+      "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+      "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+     },
+     "decorator": {
+      "drawing.svg": "9880c751365ef7d453d1c7afac323fbbf08deb6d",
+      "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+      "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+      "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+     }
+    }
+   }
   }
  ]
 }

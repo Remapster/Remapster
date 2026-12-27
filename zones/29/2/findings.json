@@ -125,6 +125,42 @@
     "M-11": "south-east corner of the coast closed, as before"
    },
    "summary": "The map is sound: 16 closed islands on their true rims, and the central land now reads as natural rock and runs out in the south as on the game map. Five of the seven findings are fixed. What is left is one short hill line with square ends, and the editors' question about the two zone markers."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:57Z",
+   "reviewed": {
+    "decor.svg": "ceb28a1e2573df2cbc5d296a693a8ecebbef85c3",
+    "drawing.svg": "9880c751365ef7d453d1c7afac323fbbf08deb6d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "656a6a7e619cf08211a56c6a9adf2bd913421aa3"
+   },
+   "coverage": {
+    "E-8": "island-12 unchanged and closed; F007 waits for the editors",
+    "F-8": "island-14 unchanged and closed",
+    "G-8": "coast and hill line unchanged, unbroken",
+    "H-8": "coast and hill line unchanged, apart",
+    "G-9": "coast unchanged",
+    "H-9": "hill lines and the west end of the double line unchanged",
+    "I-8": "coast and top of the double line unchanged",
+    "J-8": "coast, hill line and plateau unchanged",
+    "I-9": "double line round the plateau unchanged, closed",
+    "J-9": "wall-18 is gone: the bay is real in the data, but nobody reaches it and the game map leaves it out; mound-ring is thinner and lighter now and still clear to see",
+    "K-8": "plateau in its bay and coast unchanged",
+    "L-8": "north-east coast unchanged",
+    "K-9": "round hills and long hill line unchanged",
+    "L-9": "east bay unchanged",
+    "M-8": "south tip of island-3 unchanged",
+    "M-9": "island-6 unchanged and closed; F007 waits for the editors",
+    "I-10": "foot of the low ground and the end of wall-27 unchanged",
+    "K-10": "both hill arches open to the south and taper like the game map's; wall-29 is there once, the decor shape is gone",
+    "L-10": "east side of the arch wall-25 tapers clear of the hill line; coast unchanged",
+    "M-10": "east coast unchanged",
+    "L-11": "both line ends taper apart, unchanged",
+    "M-11": "south-east corner of the coast unchanged"
+   },
+   "summary": "The map is sound and no fault is left for a role: 16 closed islands on their true rims, and a central land whose hill lines now run out in the south as on the game map. Only the editors' question about the two zone markers is open."
   }
  ],
  "findings": [
@@ -446,6 +482,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "exits.json is still empty and the two zone markers still stand in the open air; it waits for the editors"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json is still empty and the two zone markers still stand in the open air; it waits for the editors"
     }
    ]
   },
@@ -464,7 +507,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "hill-arc needs to be a wall line to taper",
@@ -486,6 +529,13 @@
      "changed": [
       "wall-29"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the line is wall-29 now and tapers at both ends; the decor shape hill-arc is gone, so it is drawn once"
     }
    ]
   },
@@ -516,6 +566,13 @@
       "wall-18",
       "wall-25"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-18 is gone, and wall-25 is an arch open to the south that tapers at 1418,1336 and 1497,1335, as on the game map; map 29/1 is not in this folder, so the match with it is not checked. Leaving out the bay that south-bay names is fine, as nobody reaches it and the game map does not draw it"
     }
    ],
    "role": "cartographer",
@@ -534,7 +591,7 @@
    "category": "wrong",
    "title": "Two hill lines south of the central land differ from 29/1 and the game map",
    "text": "The central land is the same place on both maps, and both game maps draw it alike. wall-18, an open bracket round 1296,1200, is on neither the game map nor 29/1: take this one line out. wall-25 at 1455,1325 is a closed loop; the game map and 29/1 (wall-18 there) have an arch open to the south: end it as an open line on both sides at about y 1335. Also in: K-10.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F010",
@@ -563,6 +620,13 @@
       "mound-ring",
       "hill-arc"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "mound-ring is rm-s-decoration, thinner and lighter than the hill lines, with its shape kept; hill-arc needs no class any more, as wall-29 took its place and tapers, which rm-s-decoration would not have done"
     }
    ],
    "role": "decorator",
@@ -581,7 +645,7 @@
    "category": "design",
    "title": "The mound and the hill arc have the line of a building",
    "text": "mound-ring and hill-arc are natural ground, but have rm-s-building, the outline of landmarks. On 29/1 the same mound (knoll) is rm-s-decoration, thinner and lighter, so one thing is drawn in two ways (Z-01). hill-arc also ends cut off square, where the hill lines beside it taper. Give these two rm-s-decoration as on 29/1 and keep their shape and data-unreached. Also in: K-10.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
