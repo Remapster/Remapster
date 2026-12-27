@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "143/1",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -123,6 +123,41 @@
      "text": "At (928,971), (968,992), (992,907) and (1147,992) the tunnel now ends in a rounded natural wall on each side of the heap, the floor between is out, and the walls join. reach finds the exit and all three ways to other maps. The fifth heap, at (972,1056), stays open because the game map leaves a gap there: a fair reason, and the handoff heap-open says so."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    1111,
+    1010,
+    1290,
+    1057
+   ],
+   "ids": [
+    "lift.elevator"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The same lift is labelled in two styles on maps 1 and 3",
+   "text": "The lift is one thing on both maps, but its label Elevator has type building on map 1 (upright, 34 px, strong) and type door on map 3 (italic, 26 px, pale). Z-01 asks for one style for one kind of thing. On map 3 the larger type does not fit between the two bridges, where the label stands, and N-03 allows the smaller one there. So map 1 is the one to change: type door for lift.elevator, with its place and leader kept.",
+   "status": "open"
   }
  ]
 }
