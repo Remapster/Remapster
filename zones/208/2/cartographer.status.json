@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+    "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "trap-pits",
-   "text": "The two round pits in the caves at E-11 and M-9 are trap floors (_5so, _5sp): plain floor by R-07, with no hole and no line. The one at E-11 drops into the lower tunnels, the one at M-9 into map 208/1. Nothing on the drawing shows them; whether they get a label is for the decorator (R-07: only where the game map or a remark names it).",
+   "text": "The two round pits in the caves at E-11 and M-9 are trap floors (_5so, _5sp): plain floor by R-07, no hole. The one at E-11 drops into the lower tunnels, the one at M-9 into map 208/1. The lines round them are the rims of the sand bowls (ledges, about 3 to 4 yalm down to the trap floor). Each rim is open for about 20 px where the slope is gentler. Whether the trap floors get a label is for the decorator (R-07: only where the game map or a remark names it).",
    "applies_to": {
     "box": [
      608,
@@ -139,7 +156,7 @@
   },
   {
    "id": "cave-rocks",
-   "text": "Loose rocks stand in all four caves, three or four in each, and rock heads with red eyes lean on the walls. They have no outline; the game map draws none. The larger ones, near (993,960), (573,1318), (1578,1212) and (791,1804), may serve as landmarks.",
+   "text": "The seven rocks in the caves from about 15 square yalms and 3 yalms tall have a closed outline, wall-10 to wall-16, as on map 208/1: rocks, not holes. Smaller ones, and the rock heads with red eyes on the walls, are left out. The game map draws none.",
    "for": [
     "decorator",
     "reviewer"
@@ -200,6 +217,21 @@
    },
    "outputs": {
     "drawing.svg": "02829e69933671f2b631c047d0cf5716201d8eff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+    "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+   },
+   "outputs": {
+    "drawing.svg": "e92e96c86dbda6b855aa812d37cb498fbd4d23da"
    }
   }
  ]
