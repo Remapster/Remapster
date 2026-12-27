@@ -93,6 +93,7 @@ svg text { text-rendering: geometricPrecision; }        /* as wide at every zoom
 .note { background: #101214f2; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 7px 8px 7px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 4px 16px #0008; }
 .note.bad { border-left-color: var(--bad); } .note.good { border-left-color: var(--good); }
 .note span { white-space: pre-wrap; max-height: 30vh; overflow: auto; }
+.note button { white-space: nowrap; flex: none; }
 
 #panel { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; }
 #panel section { padding: 8px 14px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 7px; grid-template-columns: minmax(0, 1fr); }
@@ -277,7 +278,7 @@ const mapOf = key => START.maps.find(m => m.map === key) || { map: key, name: ke
 const shortName = m => m.name + (m.line ? ' ' + (m.line.match(/#\d+/) || ['(' + m.line + ')'])[0] : '');
 
 const newTab = key => ({
-  map: key, mode: 'labels', nodes: null, made: null, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, homes: {}, view: null,
+  map: key, mode: 'labels', nodes: null, made: null, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, homes: {}, slips: new Set(), view: null,
   shown: { label: {} }, order: [], wrong: new WeakSet(), dirty: false, kept: null, job: null, result: null, compare: false, split: SIDE / 2, busy: '',
 });
 
@@ -518,44 +519,51 @@ async function save(t, compose) {
   if (!t?.state || t.saving) return;
   soFar(t);
   if (t.job) return note('This map is being composed. Save again when it is done.');
-  if (!remarksReady(t)) return;
-  const only = onlyRemarks(t);
+  const held = heldBack(t), wrote = withoutHeld(t, whole(t), held), only = onlyRemarks(t);
+  missing?.remove(); missing = null;
+  if (held.length && !compose && same(wrote, t.base.state)) return sayMissing(t, held, true);
   t.saving = compose ? 'Saving and composing' : 'Saving'; paintTabs();
   const sent = t.state;                                  // what is typed from here on is a change after the save
-  t.sent = whole(t);
+  t.sent = wrote;
   await hush(t);
   try {
-    const r = await call('POST', `/api/save/${t.map}`, signed(t, { state: t.sent, base: t.base, compose: !!compose }));
-    adopt(t, r.doc, sent);
+    const body = signed(t, { state: wrote, base: t.base, compose: !!compose });
+    if (held.length) aside.put(t.map, { ...signed(t, { state: whole(t), base: t.base }), sent: wrote });      // the save puts the draft away, and these are not in the files
+    const r = await call('POST', `/api/save/${t.map}`, body);
+    adopt(t, r.doc, sent, wrote);
     t.kept = null; t.saving = null; t.hasDraft = false; t.touched = false;
     if (t.dirty) changed(t); else aside.drop(t.map);
+    sayMissing(t, held);
     if (r.job) { t.compare = false; watch(t, r.job); }
     else note(`${shortName(mapOf(t.map))} is saved. ${only ? 'Remarks are not in the picture of the map, so there is nothing to compose.' : 'The picture of the map is made by Save and compose.'}`, { good: true });
+    if (t.dirty) await keepDraft(t);
     lists();
   } catch (e) {
     t.saving = null; t.touched = true;
     if (e.code === 409) { paintTabs(); await behind(t, e.body.files || []); }
     else {
+      const n = e.message.match(/^Remark (\d+)/), r = n && remarksOf(wrote)[n[1] - 1];
+      if (r && remark(t, idOf(r))) e.message = e.message.replace(/\d+/, numberOf(t, idOf(r)));       // the server counts what it was sent
       failed('Not everything could be saved. Your changes are kept, save again.', e); keepDraft(t);
-      const n = e.message.match(/^Remark (\d+)/), r = n && remarksOf(t.state)[n[1] - 1];
-      if (r && t === tab) showRemark(t, idOf(r));
+      if (r && t === tab && remark(t, idOf(r))) showRemark(t, idOf(r));
     }
   }
   paint(); paintTabs();
 }
-function adopt(t, doc, sent) {                           // after a save: the new files, with what was changed since it was sent
-  const now = t.state, base = doc.base.state, was = new Set(sent.labels), by = new Map(base.labels.map(e => [e.id, e]));
-  let state = base;
-  if (now !== sent) {
-    state = { ...base };
+function adopt(t, doc, sent, wrote = sent) {             // after a save of the state `sent`, of which `wrote` went into the files: those, with what is not in them
+  const base = doc.base.state, was = new Set(sent.labels), by = new Map(base.labels.map(e => [e.id, e]));
+  const since = now => {
+    if (now === sent && wrote.remarks === sent.remarks) return base;
+    const state = { ...base };
     for (const k of Object.keys(now)) if (now[k] !== sent[k]) state[k] = now[k];
     if (now.labels !== sent.labels) state.labels = now.labels.map(e => was.has(e) && by.get(e.id) || e);
-    if (now.remarks !== sent.remarks) state.remarks = savedRemarks(now.remarks, sent, base);
-  }
+    if (now.remarks !== wrote.remarks) state.remarks = savedRemarks(now.remarks, wrote, base);
+    return state;
+  };
   if (typed?.t === t && was.has(typed.was)) typed.was = by.get(typed.was.id) || typed.was;
-  t.sel = t.sel.map(k => idAfterSave(k, sent, base));
-  takeDoc(t, doc, state);
-  if (t.before) t.before = { ...t.before, state: t.before.state === sent ? t.base.state : t.before.state, sel: t.before.sel.map(k => idAfterSave(k, sent, base)) };
+  t.sel = t.sel.map(k => idAfterSave(k, wrote, base));
+  if (t.before) t.before = { ...t.before, state: t.before.state === sent ? since(sent) : t.before.state, sel: t.before.sel.map(k => idAfterSave(k, wrote, base)) };
+  takeDoc(t, doc, since(t.state));
 }
 async function watch(t, job) {
   t.job = { id: job, state: 'waits', seconds: 0 }; paintTabs();
@@ -1373,20 +1381,20 @@ const idOf = r => `${r.role}:${r.id}`, remarksOf = state => state.remarks || [];
 const remark = (t, id, state = t.state) => remarksOf(state).find(r => idOf(r) === id);
 const setRemark = (state, id, f) => ({ ...state, remarks: state.remarks.map(r => idOf(r) === id ? f(r) : r) });
 const numberOf = (t, id) => remarksOf(t.state).findIndex(r => idOf(r) === id) + 1;
-function withRemark(t, state, r) {                       // by role, then as the files have them, then the new ones
-  const was = new Map(remarksOf(t.base.state).map((x, i) => [idOf(x), i])), at = x => [ROLES.findIndex(([k]) => k === x.role), was.get(idOf(x)) ?? 1e5 + (+x.id.slice(1) || 0)];
-  const all = remarksOf(state), a = at(r), i = all.findIndex(x => { const b = at(x); return b[0] > a[0] || b[0] === a[0] && b[1] > a[1]; });
-  return { ...state, remarks: i < 0 ? [...all, r] : [...all.slice(0, i), r, ...all.slice(i)] };
+function inOrder(remarks, base) {                        // by role, then as the files have them, then the new ones
+  const was = new Map(remarksOf(base).map((x, i) => [idOf(x), i])), at = x => ROLES.findIndex(([k]) => k === x.role) * 1e6 + (was.get(idOf(x)) ?? 1e5 + (+x.id.slice(1) || 0));
+  return [...remarks].sort((a, b) => at(a) - at(b));
 }
+const withRemark = (t, state, r) => ({ ...state, remarks: inOrder([...remarksOf(state), r], t.base.state) });
 const saidBy = r => ({ role: r.role, by: r.by, text: r.text.trim(), pin: r.pin || null, drawings: r.drawings || [] });          // what a save leaves as it is
 function savedAs(r, sent, base) {                        // the remark of the files that `r` of what was sent became: a new one got its id
   const own = s => remarksOf(s).filter(x => x.role === r.role), now = own(base)[own(sent).findIndex(x => x.id === r.id)];
   return now && now.text === remarksOf(sent).find(x => idOf(x) === idOf(r)).text.trim() ? now : null;
 }
-const savedRemarks = (remarks, sent, base) => remarks.map(r => {               // `remarks` after a save of `sent`, with what was changed since
+const savedRemarks = (remarks, sent, base) => inOrder(remarks.map(r => {       // `remarks` after a save of `sent`, with what was changed since
   const was = remarksOf(sent).find(x => idOf(x) === idOf(r)), now = was && savedAs(was, sent, base);
   return !now ? r : same(was, r) ? now : { ...r, id: now.id, at: r.at ?? now.at, _more: now._more };
-});
+}), base);
 function idAfterSave(k, sent, base) {
   const r = remarksOf(sent).find(r => k === 'remark:' + idOf(r)), now = r && savedAs(r, sent, base);
   return now ? 'remark:' + idOf(now) : k;
@@ -1406,26 +1414,42 @@ async function newRemark(t, p) {
   const name = await writer();
   if (!name || tab !== t) return;
   const r = { id: newRemarkId(t.state), role: 'decorator', by: name, text: '', pin: onMap(p).map(Math.round), drawings: [] };
-  delete t.homes[r.id];
+  delete t.homes[r.id]; t.slips.add(r.id);
   commit(t, withRemark(t, t.state, r), ['remark:' + idOf(r)]);
   t.node = null;
   setTool('select'); typeRemark(t);
 }
 const typeRemark = t => { paintNow(); $('panel').querySelector('textarea.remark')?.focus(); };
 const unwritten = r => r.id.startsWith('_') && !r.text.trim() && !r.drawings.length;
-function dropUnwritten(t, stay = []) {                   // a pin without a word or a drawing was a slip
-  const gone = remarksOf(t.state).filter(r => unwritten(r) && !stay.includes('remark:' + idOf(r)));
+function dropUnwritten(t, stay = []) {                   // a new pin without a word or a drawing was a slip, unless a save has said that it is kept
+  const gone = remarksOf(t.state).filter(r => t.slips.has(r.id) && unwritten(r) && !stay.includes('remark:' + idOf(r)));
   if (!gone.length || t.before) return;
   const state = { ...t.state, remarks: t.state.remarks.filter(r => !gone.includes(r)) }, was = t.undo.at(-1);
   if (was && same(was.state, state)) { t.undo.pop(); t.state = was.state; changed(t); } else commit(t, state, t.sel.filter(k => !gone.some(r => k === 'remark:' + idOf(r))));
 }
-function remarksReady(t) {                               // before a save: each has a text
-  dropUnwritten(t, inField(document.activeElement) ? t.sel : []);       // not the one that somebody is about to write
-  const was = new Map(remarksOf(t.base.state).map(r => [idOf(r), r])), r = remarksOf(t.state).find(r => !r.text.trim() && !same(r, was.get(idOf(r))));
-  if (!r) return true;
-  showRemark(t, idOf(r)); typeRemark(t);
-  note(`Remark ${numberOf(t, idOf(r))} has no text yet. Write what should be done there, then save again.`, { bad: true });
-  return false;
+// A save leaves out the remarks that a person has not given a text yet, or took it from. They stay on the page and in the draft.
+let missing = null;                                      // the note that says so
+function heldBack(t) {
+  dropUnwritten(t, t.sel);
+  const was = new Map(remarksOf(t.base.state).map(r => [idOf(r), r])), held = remarksOf(t.state).filter(r => !r.text.trim() && !same(r, was.get(idOf(r))));
+  for (const r of held) t.slips.delete(r.id);
+  return held;
+}
+function inFile(t, r) {                                  // the remark of the files that `r` is, also when it is for another role now
+  const all = remarksOf(t.base.state), home = t.homes[r.id];
+  return all.find(x => idOf(x) === idOf(r)) || all.find(x => (home ? idOf(x) === `${home.role}:${home.id}` : x.id === r.id) && !remark(t, idOf(x)));
+}
+function withoutHeld(t, state, held) {                   // the state as a save writes it: the files keep what they have of those
+  if (!held.length) return state;
+  return { ...state, remarks: inOrder(state.remarks.flatMap(r => held.includes(r) ? inFile(t, r) || [] : [r]), t.base.state) };
+}
+function sayMissing(t, held, alone) {                    // `alone`: there was nothing else to save
+  const now = held.map(r => remark(t, idOf(r))).filter(r => r && !r.text.trim());
+  if (!now.length) return;
+  const go = () => { if (t !== tab) show(t); if (remark(t, idOf(now[0]))) { showRemark(t, idOf(now[0])); typeRemark(t); } };
+  if (alone) go();
+  missing = note(now.map(r => `Remark ${numberOf(t, idOf(r))} ${alone ? 'has no text yet. Write what should be done there, then save again.' : inFile(t, r) ? 'has no text any more, so its file keeps the old one until you write another.' : 'has no text yet, so it is not saved. It is kept here as a draft.'}`).join('\n'),
+    { bad: true, act: alone ? null : ['Show it', go] });
 }
 const onlyRemarks = t => !!t?.state && t.dirty && [...new Set([...Object.keys(t.state), ...Object.keys(t.base.state)])].every(k => k === 'remarks' || same(t.state[k], t.base.state[k]));
 

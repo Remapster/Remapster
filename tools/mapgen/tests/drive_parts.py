@@ -17,7 +17,7 @@ from .drive_edit import ALT, CTRL, SHIFT, Drive, until
 
 
 class Parts(Drive):
-    PARTS = (('remarks', 'remarks_there', 'older_draft', 'bad_file', 'over_a_save', 'left'),
+    PARTS = (('remarks', 'remarks_there', 'older_draft', 'bad_file', 'over_a_save', 'without_text', 'left'),
              ('older_shapes', 'shapes', 'nodes', 'new_shapes', 'compose', 'alternate', 'left_shape'))
 
     def pictures(self):
@@ -304,6 +304,137 @@ class Parts(Drive):
         self.shot('pasted')
         b.key('z', CTRL)
         js("document.querySelectorAll('.note').forEach(e => e.remove())")
+
+    def without_text(self):
+        """A remark that has no text yet, or lost it, stops no save: all the rest is saved, and it stays on the page and in the draft."""
+        b, js = self.b, self.js
+        i, never = 'place.manor', 'new Promise(() => {})'
+        self.open('230', '230/0')
+        self.wait('!tab.dirty && !tab.keeping && !tab.saving', 'nothing is changed')
+        filed = lambda role='decorator': self.file('230/0', f'{role}.feedback.json')['remarks']
+        notes = lambda: js("$('notes').textContent")
+        asked = lambda: js("!!document.querySelector('dialog[open]')")
+        saves = lambda: js("performance.getEntriesByType('resource').filter(r => /api.save/.test(r.name)).length")
+
+        def nudge():
+            b.key('Escape')
+            b.key('Escape')
+            b.key('0')
+            self.quiet()
+            b.click(self.middle(i))
+            b.key('ArrowRight')
+            return self.label(i)['label']
+
+        def pin(at):
+            b.key('Escape')
+            b.key('Escape')
+            b.key('r')
+            b.click(self.at(at))
+            self.wait("document.activeElement.classList.contains('remark')", 'a new remark')
+
+        def in_draft(test):
+            self.wait('!tab.saving && !tab.keeping && !tab.touched && !aside.maps().length', 'the draft is kept')
+            return test in [(r['id'], r['text'], len(r['drawings'])) for r in (self.draft('230/0') or {'state': {'remarks': []}})['state']['remarks']]
+
+        def again():
+            b.call('Page.navigate', url='about:blank')
+            time.sleep(.3)
+            b.call('Page.navigate', url=self.server.url)
+            self.wait("typeof tab !== 'undefined' && tab?.map === '230/0' && !!tab.state", 'the page', 20)
+            self.quiet()
+        pin('[900, 1500]')
+        self.draw('Circle', '[900, 1500]', '[960, 1500]')
+        empty = js('oneRemark(tab).id')
+        pin('[1200, 1500]')
+        self.keys('Raise it')
+        want, n = nudge(), len(filed())
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !!missing', 'the save says what is missing')
+        self.ok('the rest is saved', self.saved('230/0', i)['label'] == want and [r['text'] for r in filed()][n:] == ['Raise it'])
+        self.ok('the remark without a text stays, with its pin and drawing', js(f"tab.state.remarks.filter(r => r.id === '{empty}' && r.pin && r.drawings.length === 1).length") == 1 and js('tab.dirty && onlyRemarks(tab)') and not asked())
+        self.ok(f'the note names its number: {notes()}', f"Remark {js(f'''numberOf(tab, 'decorator:{empty}')''')} has no text yet, so it is not saved" in notes() and 'is saved.' in notes())
+        self.ok('it is in the draft', in_draft((empty, '', 1)))
+        self.shot('without-text')
+        remarks = js('tab.state.remarks')
+        b.key('z', CTRL)
+        self.ok('undo goes on', self.label(i)['label'] != want)
+        b.key('y', CTRL)
+        self.ok('and redo', self.label(i)['label'] == want)
+        self.ok('the page is as it was', remarks == js('tab.state.remarks') and js('onlyRemarks(tab)'))
+        again()
+        self.ok('it is back after closing the page', js(f"!!remark(tab, 'decorator:{empty}')") and js('onlyRemarks(tab)') and not asked())
+        k = saves()
+        b.key('s', CTRL)
+        self.wait('!!missing', 'a note')
+        self.ok('nothing else to save: only that the text is missing', 'has no text yet. Write' in notes() and 'is saved' not in notes() and saves() == k and js("document.activeElement.classList.contains('remark')"))
+        self.keys('Fill the holex')
+        b.key('Backspace')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        got = next((r for r in filed() if r['text'] == 'Fill the hole'), None)
+        self.ok('with a text it is saved, with its drawing', got and len(got['drawings']) == 1 and not notes().count('no text') and self.draft('230/0') is None)
+
+        js("showRemark(tab, 'decorator:raise-it')")
+        self.quiet_frame()
+        self.field('Text of the remark')
+        b.key('a', CTRL)
+        b.key('Backspace')
+        want = nudge()
+        js("showRemark(tab, 'decorator:raise-it')")
+        self.quiet_frame()
+        self.field('Text of the remark')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !!missing', 'saved but for that')
+        self.ok(f'a text that was emptied: the file keeps the old one: {notes()}', self.saved('230/0', i)['label'] == want and any(r['id'] == 'raise-it' and r['text'] == 'Raise it' for r in filed()) and 'has no text any more' in notes())
+        self.ok('it is empty on the page and in the draft', js("remark(tab, 'decorator:raise-it').text") == '' and js('onlyRemarks(tab)') and in_draft(('raise-it', '', 0)))
+        self.keys('Raise it upx')
+        b.key('Backspace')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('the field stayed, and the new text is in the file', [r['text'] for r in filed() if r['id'] == 'raise-it'] == ['Raise it up'])
+
+        js("(e => { e.value = 'reviewer'; e.dispatchEvent(new Event('change')); })($('panel').querySelector('select'))")
+        self.quiet_frame()
+        self.field('Text of the remark')
+        b.key('a', CTRL)
+        b.key('Backspace')
+        want = nudge()
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !!missing', 'saved but for that')
+        self.ok('emptied and given to another role: the file of the old one keeps it', self.saved('230/0', i)['label'] == want and any(r['id'] == 'raise-it' for r in filed()) and js("!!remark(tab, 'reviewer:raise-it') && !remark(tab, 'decorator:raise-it')"))
+        js("showRemark(tab, 'reviewer:raise-it')")
+        self.quiet_frame()
+        b.key('Delete')
+        self.wait("!remark(tab, 'reviewer:raise-it')", 'removed')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('removed, it goes from the file', not any(r['id'] == 'raise-it' for r in filed()))
+
+        pin('[1100, 1600]')
+        empty = js('oneRemark(tab).id')
+        b.key('s', CTRL | SHIFT)
+        self.wait('!!tab.job', 'compose begins, with nothing but a pin without a text')
+        self.wait('!tab.job', 'compose ends', 90)
+        self.ok('the pin stays over the compose', js('tab.result.state') == 'done' and js(f"!!remark(tab, 'decorator:{empty}')") and js('tab.dirty') and 'has no text yet' in notes())
+        self.ok('also in the draft', in_draft((empty, '', 0)))
+        for arrives in (True, False):
+            want = nudge()
+            js(f"window.real = fetch; window.fetch = (u, o) => /api.save/.test(u) ? ({'real(u, o), ' if arrives else ''}{never}) : real(u, o)")
+            b.key('s', CTRL)
+            self.wait('!!tab.saving && aside.maps().length === 1', 'saving; the pin is set aside before the answer comes')
+            if arrives:
+                until(lambda: self.saved('230/0', i)['label'] == want, 'the file has the label')
+            again()
+            self.ok(f'closed during such a save, which {"arrived" if arrives else "did not arrive"}: the pin is there', js(f"!!remark(tab, 'decorator:{empty}')") and self.label(i)['label'] == want and js('onlyRemarks(tab)') is arrives and not asked())
+            self.ok('and in the draft', in_draft((empty, '', 0)))
+        b.key('Escape')
+        b.click(self.middle(i))
+        self.ok('a click elsewhere does not take it away', js(f"!!remark(tab, 'decorator:{empty}')"))
+        js(f"showRemark(tab, 'decorator:{empty}')")
+        b.key('Delete')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('removed, all is saved', self.draft('230/0') is None and not js('missing'))
 
     def left(self):
         """The page is closed while a new remark is being saved, and the save arrives: it is there once, also when it was changed after that."""
