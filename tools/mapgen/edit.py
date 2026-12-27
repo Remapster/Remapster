@@ -472,12 +472,12 @@ class Server(http.server.ThreadingHTTPServer):
     def __init__(self, port, editor):
         super().__init__(('127.0.0.1', port), Handler)
         self.editor = editor
+        self.url = f'http://127.0.0.1:{self.server_address[1]}/'
 
     def handle_error(self, request, client_address):
         """A page that is closed or loaded again drops what it asked for. That is no fault, and a traceback looks like a crash."""
         if not isinstance(sys.exc_info()[1], ConnectionError):
             super().handle_error(request, client_address)
-        self.url = f'http://127.0.0.1:{self.server_address[1]}/'
 
 
 # ---- the command ------------------------------------------------------------------------------------------------------------
