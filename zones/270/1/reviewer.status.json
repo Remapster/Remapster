@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "804573777fb36ae944caec3d368202aa0e237b7b",
+      "drawing.svg": "482625c2c41152ee2b2e4084c077bea98e1c14c2",
+      "labels.json": "aa1e024be0fd23bb5015011378f7cb64f2bdd635",
+      "map.svg": "54bbd640ce7c8e30f9419d27b5f7c990bd34e758"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-9/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The low dead end is paler than the high floor, and the cliff's shadow lies on the high side"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-4/a3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two cliffs have no shadow at their foot"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-8/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The label Yorcia Weald covers a piece of wall-t7d3e2"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+      "frame.json": "809a226e9b8b5701e3de454f8058fb1742a31b2c",
+      "walkable.geojson": "e1c5a46b7420a4830dde81f6c34f5c769827e38b"
+     },
+     "cartographer": {
+      "edges.geojson": "9edef328cde4b1390601daed2a733657e26acea3",
+      "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+      "frame.json": "809a226e9b8b5701e3de454f8058fb1742a31b2c",
+      "trim.json": "2037fd2816ea44f2209ffeba81e16c21e544389a",
+      "walkable.geojson": "e1c5a46b7420a4830dde81f6c34f5c769827e38b"
+     },
+     "decorator": {
+      "drawing.svg": "482625c2c41152ee2b2e4084c077bea98e1c14c2",
+      "edges.geojson": "9edef328cde4b1390601daed2a733657e26acea3",
+      "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+      "frame.json": "809a226e9b8b5701e3de454f8058fb1742a31b2c",
+      "trim.json": "2037fd2816ea44f2209ffeba81e16c21e544389a",
+      "walkable.geojson": "e1c5a46b7420a4830dde81f6c34f5c769827e38b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
