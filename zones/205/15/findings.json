@@ -132,6 +132,21 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The two caves are now natural floor on floor-L0 (floor-6, floor-7) with solid natural walls (wall-t2931d, wall-t2931d.1). The pit's walls run on under the bridge as wall-1 and wall-2 on walls-hidden. Those two lines were taken out for F001, and the reviewer agreed then; they are back because this finding asks for them. The holes of F001 stay as they are, so the line at each cave mouth stays too: it is the hole's edge and the chamber's wall over the mouth. The ground in the caves is at about -29 in the height map; the -24 is the flat floor of the walkable data, which nothing in the geometry shows. I went by the finding's text, as map 16's drawing is not in my folder.",
+     "changed": [
+      "floor-6",
+      "floor-7",
+      "wall-t2931d",
+      "wall-t2931d.1",
+      "wall-1",
+      "wall-2"
+     ]
     }
    ],
    "role": "cartographer",

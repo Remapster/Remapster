@@ -36,12 +36,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f4e7f3a6bba9f42f4ccb84cc62b1587efd37a231",
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "pit-two-storeys",
-   "text": "The two openings beside the rock bridge are holes (data-hole, F001): the pit's floor lies about 9 yalms below the chamber, on this map. The pit's walls are no longer dashed under the bridge, as nothing of the pit's floor is drawn beside it now and the dashes would look like bars across the bridge.",
+   "text": "The two openings beside the rock bridge are holes (data-hole, F001): the pit's floor lies about 9 yalms below the chamber, on this map. The two dashed lines across the ends of the bridge are the pit's walls running on under it (F002, F-07), no bars: the bridge is open floor from the north chamber to the south one. They had been taken out for F001 and are back because F002 asks for them.",
    "applies_to": {
     "box": [
      1030,
@@ -61,7 +78,7 @@
   {
    "id": "west-cave",
    "meant": true,
-   "text": "The dashed shape west of the pit is a small cave at the pit's level, closed at its far end, under rock. The game map leaves it out. People get in from the pit's floor: the line at its mouth is the chamber's wall, which stands over the mouth. svgq reach lists it as an island; that is meant.",
+   "text": "The small cave west of the pit is floor at the pit's level (about -29), closed at its far end. The game map leaves it out. People get in from the pit's floor: the line at its mouth is the chamber's wall, which stands over the mouth, and the hole's edge. svgq reach lists it as an island; that is meant.",
    "applies_to": {
     "box": [
      974,
@@ -81,7 +98,7 @@
   {
    "id": "east-cave",
    "meant": true,
-   "text": "The dashed shape east of the pit is a small cave of the same kind as west-cave: entered from the pit's floor, under the chamber's wall. svgq reach lists it as an island; that is meant.",
+   "text": "The small cave east of the pit is of the same kind as west-cave: floor at the pit's level, entered under the chamber's wall. svgq reach lists it as an island; that is meant.",
    "applies_to": {
     "box": [
      1138,
@@ -160,6 +177,21 @@
    },
    "outputs": {
     "drawing.svg": "9c9f195f4a24740e63d50045337ab814c58507bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f4e7f3a6bba9f42f4ccb84cc62b1587efd37a231",
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   },
+   "outputs": {
+    "drawing.svg": "39063aea9539ff7a79e5d904cdf3f665c96789f0"
    }
   }
  ]
