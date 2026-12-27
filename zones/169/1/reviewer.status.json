@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -105,8 +105,90 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3e4ae6d149d71b13754813938b2d5460099ce683",
+      "drawing.svg": "5b9a215708f4826946bcf4a21342f10b8715d125",
+      "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85",
+      "map.svg": "11f6c9ab9160189a621284e948743d5e2a9051bf"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "H-9/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The canal's shadow spills onto the higher landing"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-9/b2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A darker bar lies across the floor where the passage begins"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "F-5/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Walls past two exits have a small kink at the corner"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "F-5/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The light border of the red arrow washes out the walls and the ledge"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "G-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The outer wall past z4p4 is pale up to its corner, the inner one is not"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+     },
+     "cartographer": {
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+     },
+     "decorator": {
+      "drawing.svg": "5b9a215708f4826946bcf4a21342f10b8715d125",
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -119,6 +201,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 3 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

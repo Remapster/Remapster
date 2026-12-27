@@ -1,11 +1,10 @@
-# Review r0 of map 169/1
+# Review r1 of map 169/1
 
-The map is sound: walls, canals, tunnels and hall fit the data, and all ways are open. Three medium findings send it back: two at the exits in F-5, one on the tone of the low tunnels.
+All five findings for the cartographer and the decorator are fixed. What is left is low and for compose: F006 to F009, and one new finding on the pale outer wall past z4p4.
 
 Unsure:
 
-- Exit z4p6: that people can only drop in there, from west to east, is judged from the heights (-12 over -16), as the surveyor and the cartographer did. Nobody has checked it in the game. If it holds, the exit's name and arrow stand at a way nobody can take from this map; the style guide has no rule for that, so it is not raised.
-- Tone: the style guide says a map with little height hardly changes colour, and this one has 17 yalms. I raised it because the two levels lie side by side and cannot be told apart. The heights I name are a suggestion that I have not tried out.
-- Hall, low walls at y 1103 and 1137: left out by the cartographer. I agree, as the step is 1 yalm and the lines would crowd the hall.
-- No water: I agree. The game map shows none and the bed looks dry in the pictures.
-- The name Inner Horutoto Ruins comes from the data; the game map prints Horutoto Ruins.
+- Exit z4p6: that people can only drop in there is judged from the heights, not checked in the game. If it holds, the exit's name and arrow mark a way nobody can take from this map; the style guide has no rule for that.
+- Tone: the cartographer had to set the main floor at -12.5, above the walkways at -16, as the tone scale must span 120 yalms. The result looks right. The editors may want to know of the workaround.
+- The way on to the zone's other map at (1088,1184) keeps the plain tone though it lies at -21.5. I accept it, as the data has only 2 px of floor there.
+- The hall's low walls and the water are left out, as before; I agree with both.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "169/1",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,44 @@
     "H-10": "only the south wall of the landing from H-9 reaches in; clean"
    },
    "summary": "The walls, canals, tunnels and the great hall fit the data, and every way is open. What misleads is the spot in F-5 where the two exits meet: the red arrow starts in the wrong way and the way past z4p6 stops short. The low tunnels also have the same tone as the walkways above them, so the two levels are hard to tell apart."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:28Z",
+   "reviewed": {
+    "decor.svg": "3e4ae6d149d71b13754813938b2d5460099ce683",
+    "drawing.svg": "5b9a215708f4826946bcf4a21342f10b8715d125",
+    "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85",
+    "map.svg": "11f6c9ab9160189a621284e948743d5e2a9051bf"
+   },
+   "coverage": {
+    "E-5": "the arrow and name of Inner Horutoto Ruins moved 6 px west with the way's end; clear of all lines",
+    "F-5": "the lower way now passes under the upper one and comes out south, and the red arrow starts on the right side of the upper way's wall; its light border still fades the lines",
+    "F-6": "arrow and name of z4p6 stand at the end of the new way south; clean",
+    "G-5": "tip of the red arrow now ends before the corner and the corridor stays clear; its border still fades the walls",
+    "G-6": "canal with its sunk end, corridor and gated alcove as before, the bed one shade darker; name clear of lines",
+    "H-6": "canal bed one shade darker than the walkways, small bridge plain; reads well",
+    "I-6": "unchanged but for the darker bed; canal end and stairs fit",
+    "I-7": "junctions and small bridge as before, bed and walkways now clearly apart",
+    "J-7": "unchanged walls; the bed and the way on past the walkway share one dark tone, as they should",
+    "G-7": "sides of the way past z4p4 are solid now; the kink at its inner corner (858,934) is still there",
+    "H-7": "walls unchanged; the canal's end and the tunnel under it now read as one low level",
+    "G-8": "tunnel now darker than the walkway round the canal's end, so the two levels are clear",
+    "H-8": "tunnels and round chamber one shade darker than the walkways; clean",
+    "K-7": "way on to the zone's other map fades out as before; clean",
+    "F-8": "round chamber and lower flight now darker than the hall's walkway, the climb reads; walls unchanged",
+    "E-9": "round chamber one shade darker, as the bed; clean",
+    "F-9": "walls and stairs unchanged; the canal through the hall is now the darkest floor in the middle basin",
+    "I-8": "walls unchanged, bed one shade darker; the west tunnel's end under the ring now reads as the lower level",
+    "J-8": "unchanged walls; the round chamber at -16 rightly keeps the walkway's tone",
+    "I-9": "unchanged walls; the way on at (1088,1184) stays plain, as the data has 2 px of floor there, which is acceptable",
+    "J-9": "top tread at y 1100 is gone, the flight lies between its walls; the bar at x 1279 is still there",
+    "G-9": "walls unchanged, canal bed one shade darker; clean",
+    "H-9": "top tread at y 1204 is gone; the canal's shadow still darkens the higher landing",
+    "H-10": "only the south wall of the landing from H-9; clean"
+   },
+   "summary": "The map is now sound throughout. The two exits in F-5 read as two ways, one under the other, the red arrow starts on the right side, and the low tunnels stand out from the walkways by their tone. Only small blemishes are left, all of them for compose."
   }
  ],
  "findings": [
@@ -56,7 +94,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The red one-way arrow starts in the way to Inner Horutoto Ruins",
@@ -78,6 +116,13 @@
      "changed": [
       "drop-fountain"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the tail starts at about (753,677) on the steps to the landing past z4p6, east of the upper way; the arrow crosses ledge-9 and its tip ends before the corner"
     }
    ]
   },
@@ -96,7 +141,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way past z4p6 stops short, and its exit arrow leaves through the wall",
@@ -128,6 +173,13 @@
       "wall-13",
       "wall-14"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the way runs west, under the way past z4p0 with its sides hidden there, and out south to y 712; the upper way is whole and the exit arrow starts at the lower way's end. That the crossing is map floor and not context is fine, as is the 6 px that floor-19 goes past the data"
     }
    ]
   },
@@ -146,7 +198,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tunnels at bed level have the same tone as the walkways 6 yalms above",
@@ -165,6 +217,13 @@
      "by": "cartographer",
      "reply": "fixed",
      "text": "Heights set with mg tone: lowest -42.5, main -12.5, highest 77.5. The proposed -16 and -40 is refused by mg tone as too close, and with main -16 and lowest -46 only the floor at -24 got darker, not the tunnels at -21.5. Measured in the preview now: tunnels, round chambers and the chamber in F-8 228,204,151; walkways 241,218,164 as before. The canal bed is a little darker still, 221,191,136, by the shadow at its walls. One place stays nearly plain, 239,216,161: the short way past to 169/2 at (1088,1184), where the data has only 2 px of floor."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "measured: tunnels and round chambers 228,204,151, walkways 241,218,164, bed 221,191,136; the two levels are now easy to tell apart. The short way on at (1088,1184) stays plain, which is fine with 2 px of floor in the data"
     }
    ]
   },
@@ -183,7 +242,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Only the way past z4p4 is dashed",
@@ -205,6 +264,13 @@
      "changed": [
       "floor-20"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides of floor-20 are solid like those of the other ways"
     }
    ]
   },
@@ -224,7 +290,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The top tread sticks out past its flight",
@@ -247,6 +313,13 @@
       "stairs-bed-south-west",
       "stairs-bed-south-east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both treads are gone, the three left in each flight lie between the walls"
     }
    ]
   },
@@ -274,6 +347,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the landing round (1056,1206) is still darker, 236,211,156 against 241,218,164 on the walkways"
     }
    ]
   },
@@ -304,6 +384,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the bar at x 1279 is still there, 203,170,116 against 221,192,136 beside it. A fainter one lies across the way past z4p4 at y 951 to 952, where floor-1 meets floor-20 (G-7)"
     }
    ]
   },
@@ -335,6 +422,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "gone in F-5, where the wall is now drawn whole; the inner corner past z4p4 at (858,934) still slants from x 852 on"
     }
    ]
   },
@@ -362,6 +456,43 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the light border still turns the corridor's walls and ledge-9 grey, now 10 px farther east"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "compose",
+   "cell": "G-7/b3",
+   "box": [
+    836,
+    918,
+    874,
+    932
+   ],
+   "ids": [
+    "floor-20"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The outer wall past z4p4 is pale up to its corner, the inner one is not",
+   "text": "The outer side of floor-20 is already half faded at its corner (870,922) and along its whole north side, while the inner side is at full strength up to about x 852. The two sides of one way look like two kinds of line. Right: both sides keep their full strength up to the same distance from the open end, then fade together (E-02).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
