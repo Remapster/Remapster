@@ -508,6 +508,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-32 and floor-33 have data-covered=\"yes\": their sides are dashed now, as at the other tunnel ends.",
+     "changed": [
+      "floor-32",
+      "floor-33"
+     ]
     }
    ]
   },
@@ -526,6 +537,27 @@
      "zone": [
       1,
       1
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each of the four doors has two short built lines from the sides, 6 px apart. At _1t5 I also set the tunnel mouth to its true width of 12 px, as my outline had narrowed it to 9 px, and moved its end 1 px south onto the door.",
+     "changed": [
+      "wall-106",
+      "wall-107",
+      "wall-108",
+      "wall-109",
+      "wall-110",
+      "wall-111",
+      "wall-112",
+      "wall-113",
+      "wall-12",
+      "wall-13",
+      "floor-1",
+      "floor-9"
      ]
     }
    ],

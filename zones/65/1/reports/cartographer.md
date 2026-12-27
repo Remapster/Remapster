@@ -1,6 +1,10 @@
-# Report: 65/1, r1
+# Report: 65/1, r2
 
 ## This round
+- F008, fixed: floor-32 and floor-33 have data-covered="yes": their sides are dashed now, as at the other tunnel ends.
+- F009, fixed: Each of the four doors has two short built lines from the sides, 6 px apart. At _1t5 I also set the tunnel mouth to its true width of 12 px, as my outline had narrowed it to 9 px, and moved its end 1 px south onto the door.
+
+## The round before (r1)
 - F001, fixed: Both tunnels are open and about 13 px wide up to x 864 and x 928, with a short way beyond as context floor. wall-38 is now in three parts.
 - F002, fixed: A ledge now runs from (1113, 928) down to wall-58 at (1107, 939).
 - F003, fixed: One line now goes round the corner, open in the east at (1164, 881). ledge-45 is part of ledge-30.
@@ -50,4 +54,4 @@ With these ledges, some terraces at I-7 and K-9 have drops all round and no way 
 ## Checks
 - `reach` and `lint` still list things. The shelves are meant (see the handoff), and most loose ends are ledges that run out where a ramp begins or are partial drops in a tunnel.
 - `drops` still lists the water's edges and the rock shelves behind the walls.
-- `doors` names _1t1 and _1t3. The tunnel there is about 10 px wide and the door 6 px. The wall lines take up most of the difference, so I drew no door posts.
+- `doors`: all 18 doors are open. `lint` calls the eight short lines at the four big doors stubs; they are meant.
