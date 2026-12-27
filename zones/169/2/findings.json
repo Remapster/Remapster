@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "169/2",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -76,6 +76,34 @@
     "I-10": "unchanged, clean"
    },
    "summary": "The way past the exit and the covered wall under the stairs are right now. The pits in the two round halls came from my own finding F002, and that finding was wrong: the sunken floors are built floor with ramps down to them. One new finding sets that right; the rest of the map is clean."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-27T08:39Z",
+   "reviewed": {
+    "decor.svg": "4b2de1c513ca5bf28f9d9b6ea2da005118dccc58",
+    "drawing.svg": "f7da5972aaf6f82e8bf2199ecad3ef74f0a87463",
+    "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+    "map.svg": "89704c83c18c069d7bdcbfad5fd062f99465cf18"
+   },
+   "coverage": {
+    "F-7": "unchanged, clean",
+    "G-7": "unchanged, clean",
+    "H-7": "unchanged, clean",
+    "F-8": "unchanged, clean",
+    "G-8": "sunken floors plain again, both kerb gaps open, covered lines under the two walkways in place; the north and west floors lack the shadow of their drop: low finding for compose",
+    "H-8": "unchanged, clean",
+    "I-8": "unchanged, clean",
+    "F-9": "unchanged, clean",
+    "G-9": "unchanged, clean",
+    "H-9": "as G-8, turned by 180 degrees: gaps open, covered lines right; the south and east floors lack the shadow",
+    "I-9": "unchanged, clean",
+    "G-10": "unchanged, clean",
+    "H-10": "unchanged, clean",
+    "I-10": "unchanged, clean"
+   },
+   "summary": "The sunken floors of the two round halls are floor again, open at the four gaps in the kerb and joined under the walkways. No finding is left for a role. One low finding for compose remains: two of the four sunken floors in each round hall have no shadow at the foot of their drop."
   }
  ],
  "findings": [
@@ -266,7 +294,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The sunken floors of the round halls are floor with ways in, not pits",
@@ -309,6 +337,46 @@
       "wall-120",
       "wall-121"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the brown fill is gone, all four kerb gaps are open on the finished map, and faint covered lines show the ways under the walkways in both halls"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "G-8/c2",
+   "box": [
+    863,
+    991,
+    914,
+    1042
+   ],
+   "ids": [
+    "ledge-t180d3",
+    "ledge-t892c8",
+    "ledge-td8376",
+    "ledge-t9421b"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "Four sunken floors have no shadow at the foot of their drop",
+   "text": "In the north-west round hall the floors inside ledge-t180d3 and ledge-t892c8 lie at about -24.4, up to 4.4 yalms below the walkways round them, and have the same even tone as those walkways. The two floors beside them, inside ledge-42 and ledge-43, do have the soft shadow. By H-06 every drop has one on the lower ground along its foot. The height tone alone cannot show the drop, as one step of it is 15 yalms here. Right: the same shadow inside these outlines as inside ledge-42 and ledge-43. Perhaps it is missing because the walkable data has no floor there and the outline is closed; I have not checked how compose decides. Also in: H-9, inside ledge-td8376 and ledge-t9421b.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
