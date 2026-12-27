@@ -1,22 +1,20 @@
-# Review r0 of map 35/3, The Garden of Ru'Hmet
+# Review r0 of map 35/3, The Garden of Ru'Hmet, after the zone review
 
-All 44 drawn cells looked at. Two low findings, both for compose; nothing for the surveyor, cartographer or decorator.
+All 44 cells looked at again. F003, F004, F005, F007 and F008 are fixed. F001, F002 and F006 stay open, all low. No new findings.
+
+## Corrections to my last report
+
+- **South bridge.** I wrote that no floor there was right, as the 3D view shows only two rails. The walkable floor in the data has the bridge and the platform, and F004 is right.
+- **Shafts.** I left open whether they are holes or pits. F003 settles it as pits, by the walkable floor of all four maps. The 3D view does show ring rooms further down the shafts, but I have only this map's walkable floor and could not repeat that check.
 
 ## Unsure
 
-- **Shafts, hole or pit.** The 3D view of the zone shows floors of other maps below the ring rooms, so the hole (W-11) fits what can be seen. Whether a player can really drop in was not checked in the game. If not, the shafts in the five wings and in the middle building are pits (W-12) and need `data-pit`.
-- **North corridor of the middle building.** It is not on the game map, but it is walkable floor in the data. It ends open at v 800, and the data lists no exit or passage there. The 3D view shows an arch at that end and nothing beyond it. Where it leads, if anywhere, is not known.
-- **Height tone.** The floors at 6 yalms have nearly the same tone as those at 0, as one step of tone is 15 yalms here. The style guide says a map with little height hardly changes colour, so this is no finding. The editors may want the ring rooms and balconies lighter.
-
-## Handoffs judged
-
-- **south-shaft-bridge**: agreed. The 3D view shows two rails with open shaft between them, so no floor is right.
-- **small-room-corner-spurs**: raised, for compose, as the lines share their end points in the drawing.
-- **The buildings standing alone**: agreed, as on the game map.
-- **rings-not-on-game-map**: the ring in the south shaft is in the 3D view. Its drawn size differs from the true one a little, to keep the lines apart.
+- **Machines (F006).** Nobody has compared them with 35/2: its drawing is not in this folder or in the decorator's. The legs are nearly as strong as walls, so at the wing tips they look a little like walls that divide the hexagon. In the texture they do run nearly to the wall.
+- **Arrow size (F005).** The arrows are at 28 % of the stencil's size. They read well here, but I cannot tell whether 35/2 has the same size.
+- **North corridor.** Where it leads is still not known. The brief lists no passage there.
 
 ## Checks
 
-- Doors: all 13 open. Reach: only the six buildings that stand alone, as meant. Labels and leaders: none on this map.
-- Lint's loose ends are door sides, the ramp sides (raised) and the north corridor's open end. Its stubs are the short wall pieces beside doorways.
-- Drops without a line: 105 in the tool's list, none raised. 74 are at the devices in the wing tips, where the game map has plain floor. The other 31 are in and round the ring rooms and the middle building. I looked up 12 of them: under the ring room floors, at the rim of the shafts, at the ring in the south shaft, and at the four round blocks in the middle room, whose steps are 0.93 yalm. The rest I judged by their like places in the other wings.
+- Doors: all 13 open. Reach: only the six buildings that stand alone, as meant. Decor-check: OK.
+- Lint: 40 loose ends, two fewer than before, as the north corridor now goes on. The others are door sides and the ramp sides (F002).
+- Drops without a line: the tool counts 90 beside walked floor, 92 before. I did not go through the list again.
