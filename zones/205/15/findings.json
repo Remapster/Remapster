@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/15",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -115,6 +115,42 @@
      "text": "Both openings are closed outlines with data-hole, filled dark up to the line, with no floor inside. The bridge is light and joined to the chamber at both ends. Taking out the dashed lines under it is right, as they would look like bars across it."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    975,
+    922,
+    1202,
+    997
+   ],
+   "ids": [
+    "wall-t2931d",
+    "wall-t2931d.1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The side caves of the twin holes are drawn otherwise than on map 16",
+   "text": "The caves west and east of the two holes are floor at about -24 yalms, reached by dropping in. Map 16 has the same place at (700,1280), and draws it with floor, solid walls beside the upper room, and dashes only under the rock bridge. Here the caves have thin brown dashes and no floor, so they read as a covered way or as nothing. Right, as on map 16 and F-07: their floor, on the lower level, with solid walls beside the room, and between the two holes the walls under the bridge in walls-hidden (Z-01, F-02). Also in: H-7, I-7.",
+   "status": "open"
   }
  ]
 }
