@@ -1,0 +1,187 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 0.995, tunnels 0.995; all floor 0.995); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "field is the land with nothing removed. tunnels opens the seven tunnels from above. Its straight-edged cuts beside the tunnels are the boxes of the operations, not real edges: take only the tunnels from it, and all cliffs and hills from field.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels-covered",
+   "text": "The tunnels run under rock, and the game map shows none of them: covered ways (style guide, Rooms and exits). Map units: west tunnel (204,188) to (204,228), which joins the north-west field to the main field; to the Cloister of Gales from (196,157) north; dead end from (228,172) to (234,163); to Gustav Tunnel from (292,180) to (300,160); to the Valley of Sorrows from the east field (308,260) to (336,260), and from the beach (285,294) to (312,300); to Kuftal Tunnel from (220,316) to (208,332).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-end-tunnel",
+   "text": "This tunnel ends in a closed end piece (mesh ri_tua_ed3) at about (234,163). The data lists no exit there, so its end is closed.",
+   "applies_to": {
+    "box": [
+     226,
+     162,
+     238,
+     174
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-west-field",
+   "text": "The game map does not draw this field, but the data has it as reached floor, through the west tunnel. It holds home point 1 and the way to the Cloister of Gales. Draw it.",
+   "applies_to": {
+    "box": [
+     192,
+     152,
+     232,
+     192
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hilltops",
+   "text": "The walkable data counts the green tops of the cliffs as floor, right out to the straight edges of the terrain tiles. They are high ground with cliffs round them, and the game map leaves them out. The real edge is the foot of the cliffs. The straight pink lines along tile edges, and the lines on the outer side of the hills, are no walls of the field. They are still in the count: no operation marks them as not floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "behind-the-hills",
+   "text": "Sand strips and lone hills behind the cliffs, such as (216,192) to (240,200), (208,232) to (232,248), (288,264) to (296,280), (192,272) to (208,296) and (296,216) to (312,232), are scenery seen over the cliffs; the game map draws none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore",
+   "text": "The data has no water surface here. The sand falls from about -0.3 at y 280 to -4 at y 288 and then to -10: that dark ground is the sea bed. The walkable floor stops at a straight line at about y 289, which is no real edge. The shore follows the bend of the wet sand, about (262,291), (272,291), (277,296), (278,300), (283,300). No wall line stands there; the game map shows sea.",
+   "applies_to": {
+    "box": [
+     252,
+     284,
+     288,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-ledges",
+   "text": "Rock steps on the open sand, seen in the picture as grey streaks: about (226,246) to (236,270) and (237,229) to (254,224). They have no wall line, and waist_yalm 0.5 or cliff_drop_yalm 0.5 brought none worth having. They fade into sand slopes, so people get round them: draw ledges only where the height map shows a drop.",
+   "applies_to": {
+    "box": [
+     224,
+     196,
+     258,
+     272
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outpost-house",
+   "text": "The grey block is the guard house of the outpost (mesh guard_house). It is no hill and no hole in the floor.",
+   "applies_to": {
+    "box": [
+     215.5,
+     267.5,
+     218.1,
+     270.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trims remove no shape the game map draws. tunnels cuts tunnel ceilings and the hills over them, and field shows those hills whole.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-not-shown",
+   "text": "Three patches nobody reaches stay hidden, at px (902,910), (1135,1018) and (944,1178). They are ground of one terrain tile buried under the hill of the next.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   },
+   "outputs": {
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407"
+   }
+  }
+ ]
+}
