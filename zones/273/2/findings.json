@@ -69,6 +69,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "Checked in the 3D view and the height map: all three are open edges with a drop of about 10 yalm. Each has the red arrow now, in its own size, from north to south across the line, tail on the high side and head on the low side; the lines stay. The ways are about as wide as the head, so it has little room: about 2 px at wall-24, under 1 px at wall-25, and at wall-26 it just touches the wall's line. Every other angle I tried at full size was tighter there. To keep the heads off the walls, the anchors of drop-north and drop-east are moved 20 to 29 px along the arrow, away from the edge; the shafts still cross it. The handoff one-way-size asks the editors about a smaller arrow.",
+     "changed": [
+      "drop-north",
+      "drop-west",
+      "drop-east"
+     ]
     }
    ]
   }
