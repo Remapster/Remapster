@@ -1,0 +1,134 @@
+{
+ "format": "remapster-findings/2",
+ "map": "65/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:33Z",
+   "reviewed": {
+    "decor.svg": "360affb60956cb82c08af6c2b8ebff9764b96f51",
+    "drawing.svg": "6aad1c376743f7ae44f75394d03845c0952d5629",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dd060542dc29214a9475f17fed2bab43523fb7a6"
+   },
+   "coverage": {
+    "E-6": "clean: the west way past the passage runs on north and fades",
+    "F-6": "clean: the second way past leans aside and fades, meant (passages-north-west)",
+    "E-7": "clean: the side chamber's top and tunnel follow the data",
+    "F-7": "wall-59 stands on a real step that runs out into a slope, so its open end is right; the terrace and its middle tier fit the heights",
+    "E-8": "the cave, its three alcoves and the dais with its steps fit the data",
+    "F-8": "door _1t2 is open; terrace ledges and the south-west tier fit the heights; the dark strip stays ground, as on the game map",
+    "G-7": "wall-35 and wall-32 end in the open at the ramp before the north house, right by the heights; tier fits",
+    "H-7": "clean: the tunnel to the east court follows the data",
+    "G-8": "wall-31, wall-29 and wall-32 end at two ramps, right by the heights; the dead end at the south is floor",
+    "H-8": "clean: both chambers and their tunnels follow the data",
+    "I-7": "terraces and both corner tiers fit the heights; door _1tj belongs to a jar cage, an object on the ground, so no line is right",
+    "I-8": "bridges and platform sit and join right; wall-42 ends on the bridge, south of it the bank is a slope; door _1tk is a jar cage, no line needed",
+    "H-9": "clean: terrace corner and its tier follow the data",
+    "I-9": "wall-47 and wall-49 end in the open at the ramp before the south house, right by the heights",
+    "J-8": "terrace strip, corner tier, tunnel and door _1t6 are right; the way past the passage at 1344,1088 fades as it should",
+    "J-9": "wall-58 stands on a real step that runs out into a slope; the arrow drop-bank bleaches the tunnel walls at the east edge, see findings",
+    "K-8": "clean: only the way past the passage, open and fading",
+    "K-9": "drop-bank is too big for its chamber and hides the bank it stands for, see findings; the passage at 1408,1152 is open"
+   },
+   "summary": "The map is sound: walls, terraces, ramps, bridges, doors and passages fit the heights, and every way is open. The one real fault is the one-way arrow at the bank in K-9: it is far bigger than the chamber, and its border bleaches the lines round it. What the terrace in the north-west corner of the west court shows is right: its ends stand 5 to 7 yalm over the ground, so the ledge stays closed."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "K-9/a2",
+   "box": [
+    1328,
+    1088,
+    1362,
+    1190
+   ],
+   "ids": [
+    "drop-bank"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way arrow is too big for the chamber and bleaches the lines under it",
+   "text": "The arrow drop-bank is about 96 px long and the chamber below the bank only about 35 px from north to south. So its head does not lie in the chamber with room round it (E-09) but at the far end of the tunnel south of it, 1346,1165 to 1347,1187, wider than that tunnel. It reads as if the tunnel worked one way; its floor is level with the chamber, about -14.6. The light border also bleaches the ledge wall-57, the very bank it explains, and the walls wall-17, wall-18 and wall-25 beside it to grey, though a halo should take away no line (L-06). The decorator cannot mend this: a stencil keeps its own size (L-06), and no turn I tried on paper is clearly better. Right would be a shorter arrow for narrow places, its tail near 1348,1106 and its head near 1342,1136, and a border that lies under the wall lines. The editors decide whether there is to be a smaller size. Also in: J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "K-9/a2",
+   "box": [
+    1340,
+    1112,
+    1356,
+    1132
+   ],
+   "ids": [
+    "drop-bank"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow's anchor lies 7 px south of the bank",
+   "text": "The arrow drop-bank is anchored at 1347,1127, but the ledge wall-57 passes x 1347 at y 1120, and the heights drop there too (-10.9 at y 1118, -14.4 at y 1122). E-09 puts the anchor where the arrow crosses the edge. Right: the anchor at 1347,1120, with the same turn, which also brings the head a little out of the way in the south.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "G-7/c3",
+   "box": [
+    884,
+    905,
+    908,
+    919
+   ],
+   "ids": [
+    "house-north",
+    "house-south",
+    "house-west",
+    "house-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Slivers of floor show between the houses' fill and their walls",
+   "text": "The paper fill of the four closed houses stops short of the wall lines, so thin darker wedges of floor show at their corners, clearest in house-north at 887,908 and 905,913. Inside a house nobody enters there should be paper only (L-01). Right: the edge of each fill runs along the middle of the wall lines round it, wall-21 and wall-36 for house-north, wall-11 and wall-37 for house-south, wall-13 and wall-53 for house-west, wall-15 and wall-54 for house-east. Also in: G-8, H-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

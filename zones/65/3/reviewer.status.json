@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "360affb60956cb82c08af6c2b8ebff9764b96f51",
+      "drawing.svg": "6aad1c376743f7ae44f75394d03845c0952d5629",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "dd060542dc29214a9475f17fed2bab43523fb7a6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-9/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrow is too big for the chamber and bleaches the lines under it"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "K-9/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The arrow's anchor lies 7 px south of the bank"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "G-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Slivers of floor show between the houses' fill and their walls"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     },
+     "cartographer": {
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     },
+     "decorator": {
+      "drawing.svg": "6aad1c376743f7ae44f75394d03845c0952d5629",
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
