@@ -1,0 +1,73 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "faf7952177d54b0ff019be6de8e788a6505d2aaf",
+      "drawing.svg": "0ced8cae89adea74d7bc79b371f9f6f769d8ff1d",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "125c916e86315b5afc54406c1f3f8dcced8591b7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "surveyor",
+       "cell": "H-9/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two solid boulders are cut away and show as floor"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-9/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-13 and wall-29 leave out a boulder each, floor is drawn in its place"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-8/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "ledge-101 stops short of the flight to the east deck"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 1 low, sent back from the surveyor"
+  }
+ ]
+}

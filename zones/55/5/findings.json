@@ -1,0 +1,133 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/5",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:42Z",
+   "reviewed": {
+    "decor.svg": "faf7952177d54b0ff019be6de8e788a6505d2aaf",
+    "drawing.svg": "0ced8cae89adea74d7bc79b371f9f6f769d8ff1d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "125c916e86315b5afc54406c1f3f8dcced8591b7"
+   },
+   "coverage": {
+    "G-6": "only the faded end of the bridge to 55/6, its sides run out softly; the rest is sea",
+    "H-6": "islet outline follows the data and the game map, pointed rock closed, bridge south open; the bridge west is not on the game map, but the 3D view of the zone shows it whole",
+    "I-6": "boulder and the bridge to 55/7, open at the boulder and fading out to the north-east",
+    "J-6": "only the faded end of the bridge from the north-east islet to 55/8, clean",
+    "H-7": "coast and tunnel right, the 3D view shows daylight through it; wall-29 leaves out the boulder north of door _jj2, see the finding there",
+    "G-8": "coast right, tunnel at (956,1057) open at both mouths; the head of the drop arrow lies on the shore",
+    "H-8": "both bridges to the middle islet open, its pointed rock closed; east coast right",
+    "I-7": "boulder with its two ledges and the bridge to 55/7 right; the east part of the missing boulder at wall-29 lies here",
+    "J-7": "north-east islet right, both its bridges open",
+    "I-8": "south coast right; plank to the ship open, two flights right; ledge-101 stops short of the east flight",
+    "J-8": "stern right; lint's loose end of ledge-101 is at the cell's west edge, raised",
+    "F-9": "only the faded end of the bridge to 55/2, which the 3D view shows",
+    "G-9": "upper cave right in 3D: way up from the south, open edge over the shore, one arrow at the ledge; door _1j4 is flagged only for the covered shore line under the bridge",
+    "G-10": "south-west islet as in the data and on the game map, its bridge north open",
+    "H-9": "wall-13 leaves out the boulder north of door _jj1, floor is drawn in its place; stack, inlet and coast right",
+    "I-9": "rock, pillars, inlet and east shore right; two ledges at the boulder by the ship with the way up between them",
+    "H-10": "only the south side of the two stacks, closed and right; the rest is sea",
+    "I-10": "east side of the south stack, larger than on the game map but as in the data; the rest is sea"
+   },
+   "summary": "The map is close to the game map and reads well: coast, islets, bridges, tunnels, upper cave and ship are in place and every part can be reached. Two boulders at the foot of the rock walls, beside the plank heaps _jj1 and _jj2, were cut away in the pictures and are drawn as open floor. One small gap in the ledge on the ship remains."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "surveyor",
+   "cell": "H-9/b3",
+   "box": [
+    1000,
+    1156,
+    1040,
+    1189
+   ],
+   "ids": [
+    "shore.ops[5]",
+    "shore.ops[6]"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two solid boulders are cut away and show as floor",
+   "text": "shore.ops[6] removes the rock at (1004,1156) to (1032,1189) as 'rock over the hollow', and the picture then shows ground at about 6 to 7 yalms there. There is no hollow to walk in: in mg view from the west (990,1172, yaw 90), from the east (1048,1172, yaw 270) and from above, a boulder stands out from the rock wall, closed down to the ground, about as far south as y 1186. The game map draws the same bulge. The ground under it is inside solid rock, as in the stacks that already have a notfloor. Right: the boulder stays in the picture as rock and the ground inside it is no floor. The same at the northern boulder, box (1072,908) to (1103,930), cut by shore.ops[5]: views from (1062,920, yaw 90) and (1112,926, yaw 280) show it closed. Only the boulders' own ground is meant; the way between each boulder and its stack, with the planks of _jj1 and _jj2, is real floor and stays. Also in: H-7, I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-9/b3",
+   "box": [
+    1000,
+    1156,
+    1040,
+    1189
+   ],
+   "ids": [
+    "wall-13",
+    "wall-29"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-13 and wall-29 leave out a boulder each, floor is drawn in its place",
+   "text": "Between about (1003,1160) and (1039,1164) wall-13 runs straight, but a solid boulder stands out from it to the south. The game map draws it and the 3D view shows it closed to the ground. Right: the wall goes out round it, roughly (1002,1163), (1005,1175), (1010,1183), (1017,1187), (1026,1183), (1032,1174), (1037,1164), and the floor stops there. The way to the stack at (1019,1208) is then about 10 px wide instead of 30, and stays open. The same at wall-29 between about (1072,913) and (1103,916): the boulder reaches south to about y 928, roughly (1074,917), (1079,926), (1086,929), (1093,928), (1099,924), (1103,917), and the way to the stack at (1088,950) stays open, about 10 px wide. The points are read from the pictures: take the exact foot of the rock from the 3D view and the game map. Also in: H-7, I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "I-8/d3",
+   "box": [
+    1216,
+    1026,
+    1232,
+    1056
+   ],
+   "ids": [
+    "ledge-101"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-101 stops short of the flight to the east deck",
+   "text": "ledge-101 ends in the open at (1220,1042), also flagged by lint. The front of the raised east deck, about 3 yalms high, goes on past the mast's base to the north side of the flight at about (1222,1045), and south of the flight from about (1226,1051) to the ship's side at about (1229,1056). Now it looks as if one could walk up beside the steps. Right: the ledge reaches the flight, and a short piece closes the south side from the flight to wall-55. The flight itself stays open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
