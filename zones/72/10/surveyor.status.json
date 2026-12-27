@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.997; all floor 0.996); marked not floor, in none of these shares: 101.8 m.u.² of reached floor: halls.ops[0] 92.7 (cornices, vaults, arch tops and the roof over the hall and the corridor: no stairs or ramp lead up); halls.ops[1] 9.1 (tops of the eight posts at the two side teleporters); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "073371fadca567a92f2a4b43972bf626f8121d71",
+    "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+    "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "balcony-outside",
+   "text": "The curved walk and parapet south of the arches show in the picture and have wall lines, but the data has no walkable floor there and the game map ends at the arches. Do not draw it as floor: close the hall along the line of the arches, as the game map does, and leave out the two outer curves, the straight ends and the strokes at the six piers.",
+   "applies_to": {
+    "box": [
+     233,
+     277,
+     279,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-drop",
+   "text": "The hall has two heights the game map does not show: the north part at 0 yalm, with a round tongue to the south, and the south part at -4.5. Between them is a sheer drop of 4.5 yalm with no stairs or ramp, from wall to wall round the tongue: a ledge. The traced line has small gaps near (247, 271) and (267, 271); the drop goes on there.",
+   "applies_to": {
+    "box": [
+     242,
+     270,
+     270,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teleporters",
+   "text": "The three blue discs on low square bases, at (245.6, 266.6), (266.4, 266.6) and (256, 273), are platforms 0.5 to 1 yalm high that people step onto, not pools. The two at the sides stand at the markers teleporter_l and teleporter_j and have four posts each, 4 yalm high. The dark round and square grilles are floor.",
+   "applies_to": {
+    "box": [
+     242,
+     263,
+     270,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-north",
+   "text": "The zone line to Caedarva Mire lies at (224, 232), in the narrow doorway. The floor beyond it goes north and then turns west to a closed double door at (216, 224). The game map shows no such turn: its walls run north, open, and end near v 226, with the arrow above. Treat the floor north of the doorway as the way past the exit.",
+   "applies_to": {
+    "box": [
+     215,
+     220,
+     228,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor",
+   "text": "The corridor is at 0 yalm in the east and 4 in the west; the ribbed part from u 237 to 243 is the stairway between them. The narrow necks at (224, 232), (232, 240), (248, 240) and (256, 248) are doorways about 2.5 map units wide or less; only the last has a door in the data (_202). The gaps in the traced lines beside the necks are wall, not openings.",
+   "applies_to": {
+    "box": [
+     220,
+     220,
+     260,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-pieces",
+   "text": "Every level 1 and level 2 piece in the brief, P2 'crosses the floor' among them, is a cornice, a vault, an arch top or the top of a post, and nothing leads up to them. There is no bridge: draw no floor-L1 or floor-L2 and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     214,
+     219,
+     281,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes nothing the game map draws. Gone are the ceilings, vaults and upper walls, and the rocks and towers in the sea south of the hall, which have no floor.",
+   "applies_to": {
+    "box": [
+     214,
+     219,
+     285,
+     331
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "073371fadca567a92f2a4b43972bf626f8121d71",
+    "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+    "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+   },
+   "outputs": {
+    "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6"
+   }
+  }
+ ]
+}
