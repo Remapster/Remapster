@@ -2,6 +2,9 @@
 
 First drawing: main hall, north and south corridors, oval room, four cells, west chamber, and the ramp with the passage to 177/1. There were no findings and no feedback.
 
+## Round r1
+- F001, fixed: the four cells are straight-edged crosses after the traced walls, no longer rounds. Their openings are unchanged. Nothing else in the drawing changed.
+
 ## Moved or left out on purpose
 - Walls run straight past the small pillars and nooks along them (W-07), as on the game map.
 - Left out: the six pillars of the hall, the four tubes at the oval room, the ledges on the ramp's wall (P358, P360), and the traced lines round the blank floor of the oval room.
