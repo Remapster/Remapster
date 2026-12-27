@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "18/0",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -100,6 +100,84 @@
     "G-14": "south end closed, platform above it; clean"
    },
    "summary": "The five parts, their ways, pits and the exit follow the data well, and the map reads clearly. The three doorways are too wide, one long broken wall and four ruined mill towers are missing, and many free wall ends are cut off square. The rest is small."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:50Z",
+   "reviewed": {
+    "decor.svg": "2c6cc9f1815c54a82dbe02459dacec1f27e9060c",
+    "drawing.svg": "85c364ea2cda7e4eb5147955cf2e128a54e575b1",
+    "labels.json": "ff1bf239d45b9b80ea15af8927a900124c7bcf6f",
+    "map.svg": "80d95db32042f1ab675d0ed79e11c0eeedfa24b2"
+   },
+   "coverage": {
+    "K-3": "unchanged, outline fits; clean",
+    "L-3": "unchanged north tip; clean",
+    "F-4": "unchanged, bay open; clean",
+    "E-5": "unchanged west edge; clean",
+    "F-5": "wall-4 still cut square at its north end, see F007; the rest clean",
+    "H-4": "unchanged, platform right; clean",
+    "G-5": "wall-5 now has its real length; east end still square, see F007",
+    "H-5": "unchanged; clean",
+    "J-4": "ring with four posts now drawn in the middle of the round place, F005 fixed here; clean",
+    "K-4": "door _0id has its two short walls and an opening of about 10 px, F001 fixed here; clean",
+    "J-5": "unchanged; clean",
+    "K-5": "wall-10 at its real start; clean",
+    "L-4": "unchanged; clean",
+    "L-5": "wall-8 and wall-9 at their real length now; free ends of wall-8 and wall-10 still square, see F007",
+    "M-5": "unchanged; clean",
+    "E-6": "unchanged; clean",
+    "F-6": "wall-16 added and wall-3 at its full length, F002 and F003 fixed here; square free ends stay, see F007",
+    "E-7": "unchanged; clean",
+    "F-7": "unchanged; clean",
+    "G-6": "wall-16 stands on the real broken wall, F002 fixed; wall-3 and wall-16 now also end square, see F007",
+    "H-6": "door _0ic has its two short walls and an open way of about 10 px, F001 fixed here; clean",
+    "G-7": "unchanged; clean",
+    "H-7": "unchanged; clean",
+    "I-6": "ring with four posts in the round place now, F005 fixed here; clean",
+    "J-6": "unchanged; clean",
+    "I-7": "unchanged; clean",
+    "J-7": "unchanged; clean",
+    "K-6": "wall-11 with its foot at full length, F003 fixed; square ends stay, see F007",
+    "L-6": "foot of wall-11 reaches its real end, F003 fixed; clean apart from F007",
+    "K-7": "mill-2 on its gap in the data, F004 fixed here; clean",
+    "L-7": "mill-1 and mill-2 right in place and size, way round them open, F004 fixed here; clean",
+    "M-6": "unchanged; clean",
+    "M-7": "unchanged, only the edge line; clean",
+    "D-8": "unchanged; clean",
+    "E-8": "unchanged; clean",
+    "D-9": "unchanged; clean",
+    "E-9": "mill-4 on its gap in the data, F004 fixed here; clean",
+    "F-8": "unchanged; clean",
+    "G-8": "unchanged; clean",
+    "F-9": "unchanged; clean",
+    "G-9": "unchanged; clean",
+    "H-8": "arrow slants off the grid line and stands clear of both walls, F006 fixed; the gate at y 992 is not drawn, see new finding",
+    "I-8": "arrow head clear; the gate at y 992 is not drawn, see new finding",
+    "H-9": "unchanged, Spire whole; clean",
+    "I-9": "unchanged; clean",
+    "J-8": "unchanged; clean",
+    "K-8": "mill-3 on its gap in the data, F004 fixed here; clean",
+    "J-9": "unchanged; clean",
+    "K-9": "unchanged; clean",
+    "L-8": "unchanged; clean",
+    "L-9": "unchanged; clean",
+    "D-10": "ring with four posts drawn, F005 fixed; door _0i0 has its two short walls, F001 fixed",
+    "E-10": "both short walls of door _0i0 join the outline and leave the way open; mill-4 clear of the pit; clean",
+    "D-11": "unchanged; clean",
+    "E-11": "unchanged; clean",
+    "F-10": "unchanged; clean",
+    "F-11": "unchanged; clean",
+    "F-12": "unchanged; clean",
+    "G-12": "unchanged; wall-13 still ends square, see F007",
+    "F-13": "unchanged; clean",
+    "G-13": "wall-15 at its real end; square ends of wall-12 to wall-15 stay, see F007",
+    "H-12": "unchanged; clean",
+    "H-13": "unchanged; clean",
+    "G-14": "unchanged; clean"
+   },
+   "summary": "All six findings for the cartographer and the decorator are fixed, and nothing else got worse. The gate at the exit to the Spire could be drawn like the three doors, which is small. The square wall ends are left for compose."
   }
  ],
  "findings": [
@@ -120,7 +198,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three doorways are as wide as the ground, not as the door",
@@ -147,6 +225,13 @@
       "wall-21",
       "wall-22"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three doors have a short built wall on each side that joins the outline, and an opening about 10 px wide. reach still gets through."
     }
    ]
   },
@@ -162,7 +247,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A broken wall 18 yalm long has no line",
@@ -184,6 +269,13 @@
      "changed": [
       "wall-16"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-16 stands on the gap in the walkable floor, from (829,752) to (858,752)."
     }
    ]
   },
@@ -204,7 +296,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three broken walls are drawn shorter than they are",
@@ -232,6 +324,13 @@
       "wall-11",
       "wall-15"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3, wall-8 and wall-11 run to their real ends, and the other walls the cartographer corrected fit their gaps too."
     }
    ]
   },
@@ -247,7 +346,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four ruined mill towers are not drawn",
@@ -272,6 +371,13 @@
       "mill-3",
       "mill-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four mill towers are drawn as small circles with paper inside, each on its gap in the data and in its size."
     }
    ]
   },
@@ -287,7 +393,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three structures of the same kind as the round platforms have no symbol",
@@ -311,6 +417,13 @@
       "round-place-north-west",
       "round-place-west"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three rings with four posts are drawn, in place and size as in the height map."
     }
    ]
   },
@@ -329,7 +442,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The exit arrow lies on a grid line",
@@ -351,6 +464,13 @@
      "changed": [
       "exit.zone_line:z0i0"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow slants across the grid line, reads well at normal size and is clear of both walls."
     }
    ]
   },
@@ -390,6 +510,43 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: many free ends are still square. wall-3, which tapered at both ends before, and the new wall-16 are now square at both ends too. The free ends beside the three doors are rightly square."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "H-8/d2",
+   "box": [
+    1072,
+    986,
+    1102,
+    998
+   ],
+   "ids": [
+    "wall-t4f240"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The gate at the exit to the Spire has no side walls",
+   "text": "Your handoff spire-gate asks about this. The height map and the 3D view show the same gate at the exit as at the three doors: a thin wall across the neck at y 992 with an opening between two posts. One kind of thing is drawn in one way (Z-01), so it should get the same two short built walls: from the outline at about x 1075 to 1083, and from about x 1093 to the outline at about x 1099. The way between them, about 10 px, stays open, as an exit must (E-01). Leave the outline and the floor past the exit as they are. Also in: I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
