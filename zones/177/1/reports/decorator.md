@@ -1,9 +1,8 @@
-# Decorator, map 177/1, r1
+# Decorator, map 177/1, r2
 
-This round:
+This round there were no open findings. The new floorplan adds one wall line across the end of six stairways. None touches a tread, a name or an arrow, so the decor and the labels are unchanged.
 
-- **F002, fixed:** the names of the west and east exits are 41 px higher, clear of the lone round rooms.
-- **New floorplan:** the stairs now end earlier at some exits and two passages are longer. No tread lies past the new ends, so the stairs are unchanged. The northwest and northeast arrows start 12 px farther out, clear of the longer passages.
+Round r1: F002 fixed (the west and east exit names raised 41 px); the northwest and northeast arrows start 12 px farther out, clear of the longer passages.
 
 The map as a whole:
 
