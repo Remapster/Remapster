@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "basement", "why": "the whole map: one floor that goes down from the passage to the halls below",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "cut", "h": -15, "box": [214, 208, 338, 306], "why": "halls"},
+           {"op": "cut", "above": 1, "box": [214, 182, 264, 208], "why": "ramp"}]}]}

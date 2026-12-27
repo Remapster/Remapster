@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "basement", "why": "the whole map: one floor, from the passage down the stairs to the halls and cells",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "notfloor", "box": [214, 208, 338, 306], "h": [-14, 0], "why": "bulges of the rock walls and the lintels of the cell doors, 2 yalm and more over the floor at -16; nobody can stand there"},
+           {"op": "cut", "above": 3, "why": "the rock ceilings, and the walls where they lean in over the edge of the floor"}]}]}
