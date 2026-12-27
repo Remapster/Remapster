@@ -91,16 +91,24 @@
 <path id="dais-steps" data-layer="stairs" class="rm-s-stair" d="M648,989 L648,995 M652,989 L652,995 M656,989 L656,995"/>
 </g>
 <g id="west-court" data-name="West court">
-<path id="house-north" data-layer="landmarks" class="rm-f-paper" d="M886,912 L891,907 L901,907 L906,911 L903,914 L899,917 L893,917 L889,914 Z"/>
-<path id="house-south" data-layer="landmarks" class="rm-f-paper" d="M886,1009 L889,1006 L893,1003 L899,1003 L903,1006 L906,1009 L901,1013 L891,1013 Z"/>
+<path id="house-south" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M876,1016 A20,20 0 0 1 916,1016 Z"/>
+<circle id="house-dome-south" data-layer="landmarks" class="rm-s-building" cx="896" cy="1007" r="5"/>
+<path id="house-north" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M876,904 A20,20 0 0 0 916,904 Z"/>
+<circle id="house-dome-north" data-layer="landmarks" class="rm-s-building" cx="896" cy="913" r="5"/>
+<path id="water.stream-west" data-layer="water" class="rm-f-water rm-s-water_edge" d="M773,1049 L777,1053 L787,1053 L794,1047 L794,1037 L784,1027 L787,1012 L792,1002 L807,997 L813,988 L824,974 L837,967 L842,952 L861,944 L877,948 L886,952 L891,967 L896,973 L911,980 L916,980 L916,977 L904,966 L902,954 L897,948 L874,940 L866,931 L855,931 L842,936 L833,945 L827,954 L825,964 L816,970 L813,980 L804,986 L793,987 L784,994 L776,1002 L771,1018 L772,1036 Z"/>
 </g>
 <g id="middle-caves" data-name="Middle caves">
 </g>
 <g id="east-court" data-name="East court">
-<path id="house-west" data-layer="landmarks" class="rm-f-paper" d="M1071,982 L1074,985 L1076,989 L1076,995 L1074,999 L1071,1002 L1068,997 L1067,992 L1068,987 Z"/>
-<path id="house-east" data-layer="landmarks" class="rm-f-paper" d="M1142,1137 L1145,1134 L1149,1132 L1155,1132 L1159,1134 L1162,1137 L1158,1140 L1147,1141 Z"/>
+<path id="rock-hilltop" data-layer="landmarks" class="rm-f-rock rm-s-building" d="M1142,1060 L1143,1052 L1148,1047 L1161,1046 L1164,1050 L1159,1059 L1158,1066 L1152,1069 L1146,1066 Z"/>
+<path id="rock-crease-hilltop" data-layer="landmarks" class="rm-s-decoration" d="M1149,1051 L1151,1056 L1148,1061 M1158,1050 L1155,1055 L1155,1062"/>
+<path id="house-east" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1132,1144 A20,20 0 0 1 1172,1144 Z"/>
+<circle id="house-dome-east" data-layer="landmarks" class="rm-s-building" cx="1152" cy="1135" r="5"/>
+<path id="house-west" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1064,972 A20,20 0 0 1 1064,1012 Z"/>
+<circle id="house-dome-west" data-layer="landmarks" class="rm-s-building" cx="1073" cy="992" r="5"/>
+<path id="water.stream-east" data-layer="water" class="rm-f-water rm-s-water_edge" d="M1111,996 L1124,999 L1130,1008 L1139,1011 L1146,1021 L1144,1030 L1131,1032 L1130,1040 L1125,1046 L1125,1066 L1130,1072 L1130,1079 L1144,1083 L1147,1095 L1152,1101 L1172,1108 L1170,1101 L1160,1094 L1156,1079 L1144,1077 L1131,1062 L1131,1053 L1139,1040 L1152,1034 L1158,1028 L1157,1018 L1147,1010 L1134,1001 L1127,987 L1114,985 L1105,973 L1100,973 Z"/>
 </g>
 <g id="east-tunnels" data-name="East tunnels">
-<use id="drop-bank" data-layer="decorations" href="#rm-one-way" x="1303" y="1106" width="112" height="40" transform="rotate(90 1347 1127)"/>
+<use id="drop-bank" data-layer="decorations" href="#rm-one-way" x="1303" y="1099" width="112" height="40" transform="rotate(90 1347 1120)"/>
 </g>
 </svg>

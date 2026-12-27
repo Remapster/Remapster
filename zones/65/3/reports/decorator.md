@@ -1,18 +1,17 @@
-# Mamook, map 65/3, round r0
+# Mamook, map 65/3, round r1
 
-There was no feedback and there were no findings.
+There is no feedback. Five findings, answered in replies.json.
 
-## Drawn
-- Steps on the east side of the dais in the west cave.
-- The four closed stilt houses, filled with the paper colour, as nobody enters them.
-- A one-way arrow at the bank below the passage at (1344,1090).
+- F006, partly: both streams are drawn, but the floor hides them until the cartographer cuts them out of floor-1.
+- F008 and F003, fixed: the four stilt houses are half circles with an outline and a ring, and no floor shows in them.
+- F002, fixed: the arrow's anchor lies on the bank.
+- F009, fixed: the rock on the mound has the rock colour and two creases.
 
-## Left out
-- Water: the game map shows none, and the stream beds are dark mud in 3D.
-- Names: the game map prints only its title, and there are no exits to other zones.
-- Trees: a few stand in the courts, but the game map draws none, and the stencils are large for courts this small.
+## Unchanged
+- Steps on the dais in the west cave.
+- No names: the game map prints only its title, and there are no exits to other zones.
 
 ## Unsure
-- The one-way drop is measured from the heights, not tried in the game.
-- The arrow is large for the narrow tunnel: its wings touch the walls.
-- How people get up to the terrace in the north-west corner of the west court: its ledge has no opening (see the handoff).
+- The houses and the rock follow the findings' words about 65/1, whose drawing is not in this folder.
+- In 3D the stream beds look like mud, and the game map shows no water. They are drawn to match 65/1.
+- The arrow is still too large for its place (F001), and the one-way drop is not tried in the game.

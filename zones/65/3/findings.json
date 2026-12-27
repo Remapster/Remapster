@@ -94,6 +94,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The anchor is at 1347,1120, on wall-57, with the same turn. The head still lies in the narrow tunnel and the border still pales the walls, which is F001.",
+     "changed": [
+      "drop-bank"
+     ]
     }
    ]
   },
@@ -127,6 +137,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The half circles of F008 replace the old fills. They cover the whole inside of each house and its walls, so no floor shows in them. Their edge therefore does not run along the walls you named.",
+     "changed": [
+      "house-north",
+      "house-south",
+      "house-west",
+      "house-east"
+     ]
     }
    ]
   },
@@ -244,6 +267,17 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "Both streams are drawn with the water class and a thin edge, along the data's water, but they do not show on the finished map yet: floor-1 lies over them, and compose puts water under the floor. The cartographer must cut them out first; the outlines are in handoff.json, streams-need-floor-cut. The west stream ends at the ledge wall-29; its last few px under the trunk bridge are left out. In 3D the beds look like dark, leafy mud, on a map whose game map shows none; I follow 65/1 for Z-01.",
+     "changed": [
+      "water.stream-west",
+      "water.stream-east"
+     ]
     }
    ],
    "role": "decorator",
@@ -319,6 +353,23 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All four are now half circles 40 px wide with an rm-s-building outline and a ring for the dome, the round side to the court. I have no picture of 65/1 here, so I drew them from the finding's description: please compare the ring's size and place with house-dome.f8.",
+     "changed": [
+      "house-north",
+      "house-south",
+      "house-west",
+      "house-east",
+      "house-dome-north",
+      "house-dome-south",
+      "house-dome-west",
+      "house-dome-east"
+     ]
     }
    ],
    "role": "decorator",
@@ -356,6 +407,17 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The rock has the rock colour and two creases, with its outline along wall-tf2465. I have no picture of 65/1 here, so the creases are my own and may differ from rock-crease.i8.",
+     "changed": [
+      "rock-hilltop",
+      "rock-crease-hilltop"
      ]
     }
    ],

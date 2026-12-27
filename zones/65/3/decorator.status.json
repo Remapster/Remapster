@@ -20,29 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3fd79e439d7adabbf63fc6be8c30492691231b27",
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "streams-stay-ground",
-   "meant": true,
-   "text": "The dark strips in both courts are not drawn as water. The game map shows plain ground there, and the 3D view shows dark, leafy mud with grass on it, no water surface.",
-   "applies_to": {
-    "box": [
-     768,
-     928,
-     1172,
-     1110
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "id": "no-names",
    "text": "labels.json is empty on purpose: the game map prints only its title, and the brief has no exits, only passages, which get no name (E-04).",
@@ -62,14 +60,54 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-houses",
-   "text": "The four stilt houses, which nobody enters, are filled with the paper colour, so that they do not read as floor. The game map shows only the bulge of the court wall. The outlines are the cartographer's walls.",
+   "id": "streams-need-floor-cut",
+   "text": "For F006 the two streams are drawn as water.stream-west and water.stream-east, but floor-1 lies over them and hides them. Please cut them out of floor-1, with no wall or ledge along them: the thin edge is mine. The bridges floor-2 and floor-3 stay whole above the east one. West: M773,1049 L777,1053 L787,1053 L794,1047 L794,1037 L784,1027 L787,1012 L792,1002 L807,997 L813,988 L824,974 L837,967 L842,952 L861,944 L877,948 L886,952 L891,967 L896,973 L911,980 L916,980 L916,977 L904,966 L902,954 L897,948 L874,940 L866,931 L855,931 L842,936 L833,945 L827,954 L825,964 L816,970 L813,980 L804,986 L793,987 L784,994 L776,1002 L771,1018 L772,1036 Z East: M1111,996 L1124,999 L1130,1008 L1139,1011 L1146,1021 L1144,1030 L1131,1032 L1130,1040 L1125,1046 L1125,1066 L1130,1072 L1130,1079 L1144,1083 L1147,1095 L1152,1101 L1172,1108 L1170,1101 L1160,1094 L1156,1079 L1144,1077 L1131,1062 L1131,1053 L1139,1040 L1152,1034 L1158,1028 L1157,1018 L1147,1010 L1134,1001 L1127,987 L1114,985 L1105,973 L1100,973 Z",
    "applies_to": {
     "box": [
-     883,
-     905,
-     1165,
-     1143
+     771,
+     931,
+     1172,
+     1108
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-houses",
+   "meant": true,
+   "text": "The four stilt houses, which nobody enters, are half circles with a ring, as F008 asks. They cover the bulge of the court wall, the short front walls (wall-36, wall-37, wall-53, wall-54) and a few px of the terrace under the overhanging house. So decor-check reports their fill on those walls: that is meant.",
+   "applies_to": {
+    "box": [
+     876,
+     904,
+     1172,
+     1144
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-on-wall",
+   "meant": true,
+   "text": "rock-hilltop has its own outline along wall-tf2465, so that no gap shows at its edge. decor-check reports that: it is meant.",
+   "applies_to": {
+    "box": [
+     1142,
+     1046,
+     1164,
+     1069
     ]
    },
    "for": [
@@ -81,7 +119,7 @@
   },
   {
    "id": "bank-arrow",
-   "text": "The arrow at the bank is longer than the chamber is wide. It points south along the tunnel, not south-west into the rock, so its tail stays on the upper floor and its head on the lower one. The tunnel is narrower than the head, so the wings touch its walls. That people cannot climb back is measured from the heights, not tried in the game.",
+   "text": "The arrow at the bank is longer than the chamber and pales the walls beside it: see F001. That people cannot climb back is measured from the heights, not tried in the game.",
    "applies_to": {
     "box": [
      1328,
@@ -91,25 +129,6 @@
     ]
    },
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "north-west-terrace-no-way-up",
-   "text": "The terrace in the north-west corner of the west court has a ledge along its whole length, and svgq.py reach lists it as an island. The brief names a ramp only at the four houses, none here. I did not find out how people get up there: please check whether the ledge should be open somewhere, or whether nobody gets up.",
-   "applies_to": {
-    "box": [
-     758,
-     912,
-     827,
-     986
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -132,6 +151,23 @@
    },
    "outputs": {
     "decor.svg": "360affb60956cb82c08af6c2b8ebff9764b96f51",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3fd79e439d7adabbf63fc6be8c30492691231b27",
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "decor.svg": "672d2ee57ac98e2cb8e43c2ddbe30b7e77019183",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
