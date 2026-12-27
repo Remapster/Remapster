@@ -507,11 +507,13 @@ def px_labels(text):
     if isinstance(doc, dict) and doc.get('units') == 'px':
         return doc
     labels = doc.get('labels', []) if isinstance(doc, dict) else doc
-    labels = labels_scaled(labels, PX)
-    for lab in labels:
+    out = {'units': 'px', 'labels': labels_scaled(labels, PX)}
+    if isinstance(doc, dict) and doc.get('removed'):        # by a person (SPEC 50)
+        out['removed'] = labels_scaled(doc['removed'], PX)
+    for lab in out['labels'] + out.get('removed', []):
         if isinstance(lab.get('note'), str):              # where the game map prints it
             lab['note'] = px_text(lab['note'])
-    return {'units': 'px', 'labels': labels}
+    return out
 
 
 def px_box(b):

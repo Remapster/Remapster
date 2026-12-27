@@ -210,13 +210,15 @@ def merge_patch(target, patch):
 
 # ---- labels ---------------------------------------------------------------------------------------------------------
 
-LOCAL_KEYS = ('note', 'room')     # labels.json keys for the checks (its source, the room it names), not the ornament's
+LOCAL_KEYS = ('note', 'room', 'by_hand')     # labels.json keys for the checks (its source, the room it names) and the tools (SPEC 50), not the ornament's
 
 
 def agent_ornament(lab):
-    """An entry of labels.json as the ornament compose writes into `generated` (SPEC 9.2, 19): no `note` or `room`, a
-    generated source with the rule mapgen.agent."""
-    o = {k: copy.deepcopy(v) for k, v in lab.items() if k not in LOCAL_KEYS}
+    """An entry of labels.json as the ornament compose writes into `generated` (SPEC 9.2, 19): no `note`, `room` or
+    `by_hand`, a generated source with the rule mapgen.agent."""
+    o = {k: copy.deepcopy(v) for k, v in lab.items() if k not in (*LOCAL_KEYS, 'look')}
+    if look := D.look_of(lab):
+        o['look'] = look
     o['id'] = lab['id'] if ':' in lab['id'] else f'agent:{lab["id"]}'
     o['source'] = {'kind': 'generated', 'rule': 'mapgen.agent', 'key': lab['id'], 'confidence': 'medium'}
     return o
@@ -236,13 +238,40 @@ def zone_namer(repo='.'):
 
 
 def read_labels(path):
-    """The labels of labels.json in map units, whichever space the file is in."""
-    return LY.read_labels(path)[0]
+    """The labels of labels.json in map units, whichever space the file is in, without what a person removed."""
+    gone = removed_labels(path)
+    return [lab for lab in LY.read_labels(path)[0] if lab.get('id') not in gone]
 
 
-def label_problems(doc, bundle=None, repo='.'):
+def removed_labels(path):
+    """The ids of the labels that a person removed, which labels.json keeps beside `labels` (SPEC 50)."""
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding='utf-8') as fh:
+        doc = json.load(fh)
+    return {lab.get('id') for lab in doc.get('removed', [])} if isinstance(doc, dict) else set()
+
+
+def look_problems(lab):
+    """What compose does not take as it is written in the `look` of a label: it draws the nearest that is allowed."""
+    look = lab.get('look')
+    if look is None:
+        return []
+    if not isinstance(look, dict):
+        return ['`look` is not an object']
+    out = [f'`look.{k}` is unknown' for k in look if k not in D.LOOK]
+    for k, (least, most) in D.LOOK.items():
+        if k in look and not D.is_number(look[k]):
+            out.append(f'`look.{k}` is not a number')
+        elif k in look and not least <= look[k] <= most:
+            out.append(f'`look.{k}` is {look[k]:g}, not from {least:g} to {most:g}')
+    return out
+
+
+def label_problems(doc, bundle=None, repo='.', looks=True):
     """What keeps compose from reading a labels.json (parsed): [] when every label is an object with an id of its own,
-    and (with `bundle`) compose can draw it: each is drawn here as compose does, so whatever key it needs is missed."""
+    and (with `bundle`) compose can draw it: each is drawn here as compose does, so whatever key it needs is missed.
+    With `looks` also what stops nothing: a `look` that compose brings into range."""
     labels = doc.get('labels', []) if isinstance(doc, dict) else doc
     if not isinstance(labels, list):
         return ['labels is not a list']
@@ -263,6 +292,8 @@ def label_problems(doc, bundle=None, repo='.'):
                 out.append(f'label {i} ({fid}) has no {e.args[0] if e.args else e}')
             except Exception as e:
                 out.append(f'label {i} ({fid}) cannot be drawn: {type(e).__name__}: {e}')
+        if looks and isinstance(lab, dict):
+            out += [f'label {i} ({fid}): {p}' for p in look_problems(lab)]
         seen.add(fid)
     return out
 
@@ -291,7 +322,7 @@ def unreadable(bundle, repo='.'):
     z = lambda n: os.path.join(bundle.zone, n)
     def labels():
         with open(z('labels.json'), encoding='utf-8') as fh:
-            bad = label_problems(json.load(fh), bundle, repo)
+            bad = label_problems(json.load(fh), bundle, repo, looks=False)
         if bad:
             raise ValueError('; '.join(bad))
         read_labels(z('labels.json'))
@@ -305,12 +336,13 @@ def unreadable(bundle, repo='.'):
     return []
 
 
-def ornaments(bundle, labels, repo='.', write=False):
+def ornaments(bundle, labels, repo='.', write=False, removed=()):
     """The ornament document with the agent's labels in `generated` (replacing earlier mapgen.agent entries).
     An exit label of labels.json (the generated exit's id) replaces the generated one in the document returned, which
     is what is drawn; the passage stubs stay. With `write`, saved as the features stage saves it (bundle copy, and the
     committed file for maps with one). The file keeps the generated exit and not the label that replaces it: exits.json
-    and the seeding (`exit_labels`) read the exits from it, and its ids must be unique."""
+    and the seeding (`exit_labels`) read the exits from it, and its ids must be unique. An exit in `removed` (removed_labels) stands
+    in the file and is not in the document returned."""
     from . import features
     committed = features.ornaments_path(bundle, repo)
     if os.path.exists(committed):
@@ -330,7 +362,7 @@ def ornaments(bundle, labels, repo='.', write=False):
         stored = kept + [o for o in agent if o['id'] not in exits]
         doc = features.save_ornaments(bundle, bundle.frame(), stored, doc.get('generator', {}).get('client'), repo)
     placed = {o['id'] for o in agent} & exits
-    return {**doc, 'generated': [o for o in kept if o['id'] not in placed] + agent}
+    return {**doc, 'generated': [o for o in kept if o['id'] not in placed and o['id'] not in removed] + agent}
 
 
 EXIT_KEYS = ('id', 'type', 'anchor', 'label', 'link', 'arrow', 'style', 'comment')
@@ -338,11 +370,11 @@ EXIT_KEYS = ('id', 'type', 'anchor', 'label', 'link', 'arrow', 'style', 'comment
 
 def exit_labels(labels_doc, exits_doc):
     """labels.json (a dict, as read) with an entry for every exit label of exits.json (the sandbox's, sandbox.exits_doc)
-    it does not hold yet, by id: `type: exit` with the exit's id, anchor, label, link, arrow and style, and a `note`
+    it does not hold yet and no person removed, by id: `type: exit` with the exit's id, anchor, label, link, arrow and style, and a `note`
     naming its source. Both files in the same units (the sandbox's px). The decorator places them as it places any
     label; compose then draws its entry instead of the generated one. Returns (the document, the ids added)."""
     doc = copy.deepcopy(labels_doc) if isinstance(labels_doc, dict) else {'labels': list(labels_doc or [])}
-    have = {lab.get('id') for lab in doc.setdefault('labels', [])}
+    have = {lab.get('id') for lab in doc.setdefault('labels', []) + doc.get('removed', [])}
     added = []
     for o in exits_doc.get('exits', []):
         if o.get('type') != 'exit' or o['id'] in have:
@@ -1524,10 +1556,11 @@ def tinted_labels(root, texts, tokens):
     return [e for n, e in enumerate(texts, 1) if on[n] > 0.5]
 
 
-def glow_labels(root, tokens, tinted=()):
+def glow_labels(root, tokens, tinted=(), glows={}):
     """The soft glow round every label but the `tinted` ones, on darker ground, round which paper shows instead (style guide N-09, `halo`):
     the texts go into `labels.text`, the tinted ones into `labels.on-tint`, over the leaders, and a copy of the first,
-    spread, blurred and in the paper's colour, lightens what lies under them."""
+    spread, blurred and in the paper's colour, lightens what lies under them. `glows` ({id: a share}, SPEC 50): each other strength
+    has a group and a glow of its own."""
     t, k, gen = tokens['shading']['label_glow'], tokens['units']['px_per_map_unit'], by_id(root, 'labels.gen')
     texts = [e for e in gen if isinstance(e.tag, str) and etree.QName(e).localname == 'text' and e not in tinted]
     if tinted:
@@ -1540,23 +1573,29 @@ def glow_labels(root, tokens, tinted=()):
         '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'       # a faint label glows as well
         f'<feGaussianBlur stdDeviation="{t["blur_px"] / 2 / k:g}" result="b"/>'
         f'<feFlood flood-color="{colour_of(tokens, t["colour"])}"/><feComposite in2="b" operator="in"/></filter>'))
-    group = etree.SubElement(gen, f'{SVG}g', id='labels.text')
-    group.extend(texts)
-    glow = fragment(f'<use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" '
-                    f'opacity="{t["opacity"]:g}" style="mix-blend-mode:screen"/>')[0]
-    group.addprevious(glow)
+    groups = {1: []}
+    for e in texts:
+        groups.setdefault(glows.get(e.get('id'), 1), []).append(e)
+    names = {share: f'labels.{{}}.{n}' if n else 'labels.{}' for n, share in enumerate(groups) if groups[share]}
+    for share, name in names.items():             # every glow is under every text
+        if share:
+            gen.extend(fragment(f'<use id="{name.format("glow")}" xlink:href="#{name.format("text")}" href="#{name.format("text")}" filter="url(#rm-label-glow)" '
+                                f'opacity="{min(t["opacity"] * share, 1):g}" style="mix-blend-mode:screen"/>'))
+    for share, name in names.items():
+        etree.SubElement(gen, f'{SVG}g', id=name.format('text')).extend(groups[share])
 
 
-def halo(root, tokens, labels=(), hidden=(), addon=True):
+def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
     """The paper round the symbols (style guide L-06) and round `labels`, those on a tint (N-09): a mask, soft at its edge,
     that takes half of the floor, the water, the tones and shadows on them and the decorator's fills round every symbol
-    in `halo.stencils`, and no line. Round what is `hidden` there is none. (How many symbols; with `addon`, the paper round them
+    in `halo.stencils`, and no line. Round what is `hidden` there is none; round a label in `glows`
+    ({id: a share}, SPEC 50) there is that share of it, at most all. (How many symbols; with `addon`, the paper round them
     alone, a vectors.Shade, or None.)"""
     t = tokens['halo']
     names = {f'#rm-{n}' for n in t['stencils']}
     uses = [u for gid in ('decorations.gen', 'buildings.gen') for u in by_id(root, gid).iter(f'{SVG}use')
             if (u.get('href') or u.get(SR.XLINK)) in names and u.get('id') not in hidden]
-    labels = [copy.deepcopy(e) for e in labels if e.get('id') not in hidden]
+    labels = [copy.deepcopy(e) for e in labels if e.get('id') not in hidden and glows.get(e.get('id'), 1)]
     for e in labels:
         e.set('style', f'{e.get("style", "")};fill-opacity:1'.lstrip(';'))             # a faint label as well
     if not uses and not labels:
@@ -1573,7 +1612,12 @@ def halo(root, tokens, labels=(), hidden=(), addon=True):
         wide = ndimage.distance_transform_edt(~ink) <= t['spread_px'] * px
         return t['strength'] * ndimage.gaussian_filter(wide.astype(np.float32), t['blur_px'] / 2 * px)
 
-    taken = paper([*uses, *labels])
+    fainter = {}
+    for e in labels:
+        if glows.get(e.get('id'), 1) < 1:
+            fainter.setdefault(glows[e.get('id')], []).append(e)
+    plain = [*uses, *(e for e in labels if glows.get(e.get('id'), 1) >= 1)]
+    taken = functools.reduce(np.maximum, [*([paper(plain)] if plain else []), *(np.float32(share) * paper(some) for share, some in fainter.items())])
     grey = np.rint(255 * (1 - taken)).astype(np.uint8)
     # a picture, as the other masks: an SVG filter would run again for every group the mask lies on
     root.find('svg:defs', NS).extend(fragment('<mask id="rm-halo" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
@@ -3071,7 +3115,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     exits, exit_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
     (heights, upper_px, (tone_paths, light_paths, tone_info), grey), kept = shading(
         bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo, PA.open_ways(exits, exit_sides))
-    labels = read_labels(os.path.join(decor_folder, 'labels.json')) if with_labels else []
+    labels_path = os.path.join(decor_folder, 'labels.json')
+    labels = read_labels(labels_path) if with_labels else []
 
     roads = [SR.area_of([r for r in SR.element_rings(e) if r[1]], True) for e in roads_of(decor.get('decorations', []), frame['params']['theme_kind'] == 'field')]
     if roads and grey['drops']:
@@ -3191,10 +3236,12 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                 part.set('mask', 'url(#rm-water-fade)')
     seams = PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'])
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()) + D.grid_letters(tokens))
-    doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
+    doc = ornaments(bundle, labels, repo, not preview, removed_labels(labels_path)) if with_labels else None
+    items = label_items(doc) if doc else []
+    glows = {o['id']: look['glow'] for o in items if 'glow' in (look := D.look_of(o))}
     if doc:
         name = zone_namer(repo)
-        add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in label_items(doc)))
+        add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in items))
     on_sea = [] if open_sea(water_of(decor)) == [] else label_shapes(root)
     sea = sea_fade(decor, floor_all, tokens, shores, on_sea, frame['map'])
     if sea is not None:                           # inside the other mask: the two fades multiply
@@ -3227,8 +3274,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     standing = W.stand(root, trees, tokens, hidden)
     texts = [e for e in by_id(root, 'labels.gen') if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
     tinted = tinted_labels(root, texts, tokens) if texts else []
-    halos, symbols = halo(root, tokens, tinted, hidden, not preview)
-    glow_labels(root, tokens, tinted)
+    halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
+    glow_labels(root, tokens, tinted, glows)
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
     if not preview:

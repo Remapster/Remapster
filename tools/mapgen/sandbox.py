@@ -1774,7 +1774,7 @@ def _parses(bundle, folder, R, repo='.'):
             if name == 'labels.json':
                 from .compose import label_problems
                 bad += [f'out/{name}: {p}' for p in label_problems(json.loads(data.decode('utf-8')), bundle,
-                                                                        repo)]
+                                                                        repo, looks=False)]
         except (Exception, SystemExit) as e:      # whatever it stumbles on, the agent gets to read it
             bad.append(f'out/{name}: {e or type(e).__name__}')
     if bad:

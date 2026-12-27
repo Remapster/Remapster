@@ -166,6 +166,7 @@ LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 28), 
               'water': (28, None), 'sea': (36, None), 'grid': (42, None)}
 STYLE_CLASS = {'label.exit': 'exit', 'label.exit.city': 'exit_city', 'label.exit.field': 'exit',
                'label.exit.residential': 'exit'}
+LOOK_SIZE = 0.3, 4.0      # the smallest and the largest share of its style's size that a label may have
 TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door', 'building': 'building',
               'water_name': 'water', 'sea': 'sea', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
@@ -1418,7 +1419,11 @@ def label_layout(lab):
     lb = lab.get('label') or {}
     cls = label_class(lab)
     size, sub_px = LABEL_SIZE[cls]
-    step, line = (SEA_LINE, SEA_LINE) if cls == 'sea' else (size, size * 1.05)
+    look = lab.get('look') if isinstance(lab.get('look'), dict) else {}
+    own = look.get('size', 1)                      # a person's (docs/mapgen/SPEC.md 50)
+    own = min(max(own, LOOK_SIZE[0]), LOOK_SIZE[1]) if isinstance(own, (int, float)) and not isinstance(own, bool) else 1
+    size, sub_px, sea_line = size * own, sub_px and sub_px * own, SEA_LINE * own
+    step, line = (sea_line, sea_line) if cls == 'sea' else (size, size * 1.05)
     sub_size = sub_px if sub_px else size * 0.67
     text = text_of(lb.get('text'))
     sub = text_of(lb.get('sub'))

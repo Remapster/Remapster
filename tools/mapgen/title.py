@@ -287,7 +287,8 @@ def obstacles(bundle, repo='.'):
     decor = C.read_decor(at('decor.svg'), repo)
     out = [g for els in C.Drawing(at('drawing.svg'), repo).groups.values() for g in _shapes(els, sizes, anchors)]
     out += [g for k, els in decor.items() for g in _shapes(els, sizes, anchors, k == 'water')]
-    for o in C.label_items(C.ornaments(bundle, C.read_labels(at('labels.json')), repo) or {'generated': [], 'manual': []}):
+    labels = at('labels.json')
+    for o in C.label_items(C.ornaments(bundle, C.read_labels(labels), repo, removed=C.removed_labels(labels)) or {'generated': [], 'manual': []}):
         text = D.label_box(o, frame, tokens, name)
         if text is not None:
             out.append(text)

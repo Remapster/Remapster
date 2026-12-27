@@ -72,8 +72,7 @@ def labels(root):
                     'rotate': float(turn[1] or 0), **({'wide': float(turn[2])} if turn[2] else {}), 'opacity': float(t.get('opacity') or 1),
                     'on_tint': t.getparent().get('id') == 'labels.on-tint', 'style': look, 'lines': lines})
         drop(t)
-    glow = by_id(root, 'labels.glow')
-    if glow is not None:
+    for glow in [] if gen is None else [e for e in gen.iter(f'{SVG}use') if re.fullmatch(r'labels\.glow(\.\d+)?', e.get('id') or '')]:
         drop(glow)
     return out
 

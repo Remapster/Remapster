@@ -152,7 +152,7 @@ def role_svg(svg, labels):
     for g in list(root.iter(f'{ns}g')):
         gid = g.get('id') or ''
         if gid == 'labels.gen':
-            for held in [e for e in g if e.get('id') in ('labels.text', 'labels.on-tint', 'labels.glow')]:     # tinted without the glow
+            for held in [e for e in g if (e.get('id') or '').startswith(('labels.text', 'labels.on-tint', 'labels.glow'))]:     # tinted without the glow
                 g.extend(list(held))
                 g.remove(held)
             for name in ('compose', 'decorator'):

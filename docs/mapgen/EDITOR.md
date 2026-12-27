@@ -23,7 +23,9 @@ Positions and sizes are px of the 2048 px map everywhere between server and page
 
 - `look.size`: a share of the style's size, 0.3 to 4. The smaller line below grows with it, and so does the distance from line to line. `label.wrap` stays in px.
 - `look.opacity`: the opacity of the letters, 0 to 1, in place of the style's.
-- `look.glow`: a share of the style's glow, 0 (none) to 3. On darker ground, where paper shows round a label in place of the glow, it is the share of that paper, at most 1.
+- `look.glow`: a share of the style's glow, 0 (none) to 3. On darker ground, where paper shows round a label in place of the glow, it is the share of that paper, at most 1. A glow is as strong as it can be at about 1.9, so more than 2 changes nothing.
+
+What is out of range or no number stops nothing: compose takes the nearest that is allowed, or the style's, and `compose.label_problems` names it. For code: `draw.LOOK` has the ranges, `draw.look_of(entry)` what counts of an entry, `compose.removed_labels(path)` the removed ids, `compose.ornaments(..., removed=ids)` the document without them, and `compose.halo` and `compose.glow_labels` take `glows` (`{ornament id: share}`).
 
 What a person removed is beside `labels`, whole, so that it can come back:
 

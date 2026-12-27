@@ -146,6 +146,16 @@
         "path": { "type": "array", "items": { "$ref": "#/$defs/vec2" }, "description": "Set text on this polyline (offsets from the anchor), for rivers and curved sea names." }
       }
     },
+    "look": {
+      "type": "object",
+      "description": "How this one label differs from its style. An absent key is as the style has it.",
+      "additionalProperties": false,
+      "properties": {
+        "size": { "type": "number", "minimum": 0.3, "maximum": 4, "description": "A share of the style's size, for the smaller lines and the distance of the lines too." },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1, "description": "Of the letters, in place of the style's." },
+        "glow": { "type": "number", "minimum": 0, "maximum": 3, "description": "A share of the opacity of the glow round the label, or of the paper that shows round it on darker ground." }
+      }
+    },
     "leader": {
       "type": "object",
       "additionalProperties": false,
@@ -325,11 +335,12 @@
         "type": { "enum": ["exit", "floor_link", "callout", "door", "building", "place", "region", "water_name", "sea", "relief_name"] },
         "anchor": { "$ref": "#/$defs/anchor" },
         "label": { "$ref": "#/$defs/label" },
+        "look": { "$ref": "#/$defs/look" },
         "leader": { "$ref": "#/$defs/leader" },
         "arrow": { "$ref": "#/$defs/arrow" },
         "glyph": { "$ref": "#/$defs/glyph", "description": "Small icon beside the text, e.g. the down-arrow in '↓ Ramp B'." }
       },
-      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "label", "leader", "arrow", "glyph"] }] }
+      "propertyNames": { "anyOf": [{ "$ref": "#/$defs/commonKeys" }, { "enum": ["anchor", "label", "look", "leader", "arrow", "glyph"] }] }
     },
     "o_passage_stub": {
       "type": "object",

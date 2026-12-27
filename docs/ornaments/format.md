@@ -103,6 +103,7 @@ Every ornament has `id`, `type` and `source`. The rest depends on the type.
 | `source` | generated: `{kind: "generated", rule, key, confidence}`. manual: `{kind: "manual", author, from, note}` |
 | `anchor` | `{world: {x, y, z?}}` or `{map: [x, y]}` |
 | `label` | `text`, `sub` (smaller line below), `pre` (smaller line above), `offset` [dx, dy] from the anchor, `align` left/center/right, `valign`, `rotate` (degrees clockwise), `wrap` (width in map units), `path` (text along a polyline, for rivers) |
+| `look` | how this one label differs from its style: `size` (a share of the style's, 0.3 to 4), `opacity` of the letters (0 to 1), `glow` (a share of the style's, 0 to 3) |
 | `leader` | line from the anchor to the label: `points` (bends, relative to the anchor), `shape` straight/elbow/curve, `attach` (side of the text block), `start` none/dot/square/ring/arrow |
 | `arrow` | free arrow beside an exit label: `from`/`to`, or `angle` + `length` + `gap`; `count` for parallel arrows |
 | `glyph` | `{symbol, rotate, scale}`, a theme symbol (one-way arrow, pictogram, the arrow in "↓ Ramp B") |
@@ -128,7 +129,7 @@ Type-specific parts:
 | `nation_header` | `anchor`, `pre`, `title`, `crest` |
 | `legend` | `anchor`, `entries[{symbol, text, sub}]` |
 | `backdrop`, `context` | `asset` + `rect`, or `geometry {zone, map_id, mode}` to ghost another floor from the collision data, `opacity` |
-| `exit`, `floor_link`, `callout`, `door`, `building`, `place`, `region`, `water_name`, `sea`, `relief_name` | `anchor`, `label`, `leader`, `arrow`, `glyph` |
+| `exit`, `floor_link`, `callout`, `door`, `building`, `place`, `region`, `water_name`, `sea`, `relief_name` | `anchor`, `label`, `look`, `leader`, `arrow`, `glyph` |
 | `passage_stub` | `anchor`, `angle`, `length` |
 | `one_way`, `pictogram` | `anchor`, `glyph` |
 | `terrain_stamp` | `glyph`, and `anchors[]` or `scatter {terrain, density, seed}` |

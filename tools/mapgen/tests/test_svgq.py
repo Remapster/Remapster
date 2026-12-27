@@ -384,6 +384,8 @@ class LabelTests(Folder):
                         'wrap': 160, 'sub': 'below' if t == 'exit' else None, 'rotate': 15 if align == 'left' else None}})
         cases.append({'type': 'exit', 'style': 'label.exit.city', 'anchor': {'map': [80, 80]},
                       'label': {'text': {'key': 'map.link', 'args': {'n': 2}}}})
+        cases += [{**cases[k], 'look': {'size': size}} for k in (0, 45, 54) for size in (1.5, 9, 'big')]
+        self.assertEqual(Q.LOOK_SIZE, draw.LOOK['size'])
         for lab in cases:
             mu = json.loads(json.dumps(lab))
             mu['anchor']['map'] = [v / 4 for v in mu['anchor']['map']]
