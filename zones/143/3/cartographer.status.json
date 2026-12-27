@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -247,7 +264,7 @@
   },
   {
    "id": "north-gallery",
-   "text": "The round cave past the passage at (1120, 829) belongs to map 143/2. Its shape is taken from the game map and agrees with the 3D view; this map has no height data there. It is on floor-L0 with its own walls because compose fades a ring in context to pieces; only the two side ways are context. The middle is no floor: rock falls away there to a deep space with machinery. It has no hole mark, as the game map shows it plain. The small upright bar the game map draws south of the middle is left out.",
+   "text": "The round cave past the passage at (1120, 829) belongs to map 143/2. Its shape is taken from the game map and agrees with the 3D view; this map has no height data there. It is on floor-L0 with its own walls because compose fades a ring in context to pieces; only the two side ways are context. The middle is no floor: rock falls away there to a deep space with machinery. It is marked as a hole (W-11): floor people walk on map 143/2 lies below, so compose fills it. The mill stands over its south edge. The small upright bar the game map draws south of the middle is left out.",
    "applies_to": {
     "box": [
      1058,
@@ -294,6 +311,21 @@
    },
    "outputs": {
     "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "drawing.svg": "4835e157586efc04bc21e3ecab3a938ba64dacc3"
    }
   }
  ]

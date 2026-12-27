@@ -1,6 +1,9 @@
-# Palborough Mines, map 143/3, round r1
+# Palborough Mines, map 143/3, round r2
 
 ## This round
+- F007, fixed: the middle of the round cave in the north is marked as a hole, as floor of map 143/2 lies below it. No shape changed.
+
+## Round r1
 - F001, fixed: the round cave past the north passage is drawn, with a way out on each side.
 - F002, fixed: the cave past the east exit is whole and goes on as a narrow way, which fades.
 - Nothing else moved. The first drawing was round r0.
@@ -17,7 +20,7 @@
 - The tubs and the engine at the platform, and the counterweight well beside the lift, are not drawn.
 
 ## Unsure
-- The round cave in the north belongs to 143/2. Hold it against that map's drawing when there is one: its middle could be marked as a hole there.
+- The round cave in the north belongs to 143/2. Hold it against that map's drawing when there is one.
 - The side ways of that cave are about 20 px longer than on the game map, or compose would hardly show them.
 - The cave past the south exit still fades half way, as the game map goes dark there.
 - West rockfall (865, 951): closed as on the game map, the tunnel behind it paler. Not proven that players cannot pass.
