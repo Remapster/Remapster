@@ -1,6 +1,6 @@
-# Report: 54/8, round r0
+# Report: 54/8, round r1
 
-First drawing. No feedback and no findings to answer.
+F001, fixed: the back walls and partitions of the six cells are now faint covered lines under the decks. The fronts keep their solid line and three door gaps each. Nothing else changed since r0.
 
 ## Drawn
 - One natural outline round the two west caves, the corridors and the two east caves. It follows the walkable floor, with small nooks left out.
@@ -18,6 +18,6 @@ First drawing. No feedback and no findings to answer.
 
 ## Unsure
 - The six cells are only 6 px wide each. They are true to the data, but may be too fine at normal zoom.
-- The cells are solid lines, though they lie under a deck. R-04 speaks of rooms under rooms only.
+- The outlines of the cells are only their fronts and sides now, so `svgq room 579` finds only 1 and 13 % of the floor inside.
 - The north-west deck is drawn as walkable, on the surveyor's word and the 3D view; the data calls it unreached.
 - The ways past the north and east gates are dashed by compose. Rock overhangs roughly their first 20 px, then the ground is open.

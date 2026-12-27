@@ -51,6 +51,27 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The back walls and inner partitions of the cells are now short covered lines on walls-hidden, which compose draws at 2 px and well under half strength. The deck reads as one floor from front edge to cave wall. Deck edges, ramp sides (ledge-2, ledge-3) and the solid fronts stay, and all six doors are open. The front pieces between the doors now have their true width, about 3 px, so the door gaps are 3 px too. Compose and the doors check accept this. One side effect: the outlines floor-8 and floor-9 no longer enclose the cells, so svgq room reports only 1 and 13 % of the room's floor inside them.",
+     "changed": [
+      "floor-8",
+      "floor-9",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "wall-15"
+     ]
     }
    ]
   }
