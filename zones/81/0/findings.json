@@ -1,0 +1,193 @@
+{
+ "format": "remapster-findings/2",
+ "map": "81/0",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:55Z",
+   "reviewed": {
+    "decor.svg": "47a62b234b00ec74baf88c1ba671f3d2d2420190",
+    "drawing.svg": "29025077c6342529f329ae600b6611cd76df2a70",
+    "labels.json": "db040a1787ae48087480a88bcd9b84718050e080",
+    "map.svg": "5e14895ce052a2dd5854d22c3d20e264423f5f12"
+   },
+   "coverage": {
+    "H-4": "the bay's cliff runs at the foot of the rock, as on the game map; clean",
+    "G-5": "city wall and cliff join in the corner at (910, 624); arrow and road clear; clean",
+    "H-5": "cliff, river and footbridge 43/44 are right; the river starts at the cliff as on the game map; clean",
+    "K-4": "the dead-end valley has the shape of the data and the game map; closed all round; clean",
+    "K-5": "both rock tongues follow the foot of the cliff; clean",
+    "G-6": "the gate is open, its way dashed under the city wall and fading, the arrow starts at its end; the river starts at the wall; clean",
+    "H-6": "river runs to the hill's foot and stops there; trees as on the game map; clean",
+    "I-5": "cliffs and the small square match the game map; road-7 ends in the open as in the texture; clean",
+    "J-5": "rock tongue, road and trees as on the game map; clean",
+    "I-6": "the hill's east side follows the foot of the rock, hills inside it; clean",
+    "J-6": "the rocks (wall-t8bb41, wall-28) stand at the data's rock; hill-13's left foot touches wall-28, raised; the 1.5 yalm rises round them are short grass slopes",
+    "K-6": "east cliff follows the foot of the rock; clean",
+    "F-6": "both lines of the city wall as in the data and on the game map, joined to the west wall; clean",
+    "F-7": "the west wall is closed as the handoff says; it meets the cliff; clean",
+    "G-7": "river, cliff, road and trees right; clean",
+    "H-7": "river, footbridge 45/46 and roads join as in the texture; tree-17 stands on the road's bend, as on the game map; clean",
+    "G-8": "cliff at the foot of the rock, trees as on the game map; clean",
+    "H-8": "the campaign fort's tower stands at its place, clear of trees; river right; clean",
+    "I-7": "river comes out at the hill's foot, footbridge 47/48 on the road; clean",
+    "J-7": "the mouth of the covered way is open and its sides start at the cliff's ends; clean",
+    "I-8": "both river arms join, road-6 as in the texture, trees clear; clean",
+    "J-8": "east cliff at the foot of the rock; clean",
+    "K-7": "the covered way is dashed and open at both mouths, joined to the basin; door _291 stands inside it and the way is open there, which is right; clean",
+    "L-7": "the basin's northeast corner follows the rock; clean",
+    "K-8": "the basin's outline is right; of its two equal rocks only the northern one is drawn, and 6 px too far south, raised",
+    "L-8": "east side of the basin follows the rock; clean",
+    "F-9": "the closed valley fades out where the game map stops, pale lines as F-03 asks; clean",
+    "G-9": "the palisade closes the way from cliff to cliff, pale lines behind it; reach lists the valley as meant and the reason holds; clean",
+    "G-10": "cliff right; the small structure on the cliff is drawn as a square, wall-21 as in the data; clean",
+    "H-9": "both ways round the rock tongue are open, road as in the texture; clean",
+    "H-10": "ruin walls 15 and 16 stand where the data has them with tapered ends (lint's loose ends are free-standing walls); clean",
+    "I-9": "river and footbridge 49/50 right; tree-32 stands on the road crossing and walls 17 and 18 end square, both raised",
+    "J-9": "east cliff right, leader clear; clean",
+    "I-10": "river right; the leader's dot lies in mid-water; it crosses only the bank and a road band without lines, so leaders' warning is fine",
+    "J-10": "the leader crosses the cliff once, which N-11 allows; cliff right; clean",
+    "J-11": "ramp and gatehouse open at both ends, door _290 stands in that open way, so no line is right; wall-20's east end is cut square, raised under I-9",
+    "K-11": "cliff closes the bay, the covered way starts at the gatehouse; clean",
+    "G-11": "the ruin walls match the data and the game map; land south of the long wall has pale lines, no path reaches it, so the handoff's reason holds; clean",
+    "H-11": "walls 13 and 14 stand right but have square free ends, raised under I-9; two L-shaped bits of ruin at (955, 1390) and (995, 1390) are small enough to leave out",
+    "G-12": "pale south edge follows the low ridge as on the game map; wall-57's west end is square, raised under I-9",
+    "H-12": "pale edge follows the ridge; clean",
+    "I-11": "river ends at the cliff as on the game map; walls 19 and 22 have square ends, raised under I-9",
+    "J-12": "only the bend of the covered way's dashed side, as the tunnel's end in the data; clean"
+   },
+   "summary": "The map is close to done: cliffs, river, bridges, roads, city wall and both exits match the data and the game map, and every way is open. One rock in the hidden basin is missing. The rest are blemishes: a tree on a road crossing, a hill symbol against a rock's line, and square wall ends."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "K-8/d2",
+   "box": [
+    1430,
+    982,
+    1450,
+    1034
+   ],
+   "ids": [
+    "wall-29"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The basin's southern rock has no line",
+   "text": "The basin has two rocks of the same size, with their tops at (1440, 992) and (1440, 1024). Both rise to 70.6 yalms from about 55 at their foot. Only the northern one is drawn, as wall-29, and that sits too far south: it spans y 990 to 1006, while the rock in the texture spans about 984 to 1000. The southern rock is drawn as plain floor, though walkable.geojson has a hole there. Right: a second closed outline round the southern rock, about x 1432 to 1448 and y 1016 to 1032, with its floor taken out, and wall-29 with its hole in the floor moved about 6 px north. The grass between them, near (1440, 1010), stays floor.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-9/c3",
+   "box": [
+    1158,
+    1145,
+    1198,
+    1192
+   ],
+   "ids": [
+    "tree-32"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "tree-32 hides the road crossing",
+   "text": "tree-32 stands with its left half on the crossing of road-4 and road-6, just east of the footbridge, so it is hard to see that the roads meet. The game map has this tree east of the road, at about (1192, 1168), and the crossing free. wall-18 is in the way there. South of wall-18 there looks to be room between road-6 and the cliff, with the tree's middle at about (1214, 1190). Any spot near there that keeps clear of the road, the wall and the cliff is fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "J-6/b4",
+   "box": [
+    1256,
+    783,
+    1294,
+    818
+   ],
+   "ids": [
+    "hill-13"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "hill-13's foot runs into the rock's line",
+   "text": "The left foot of hill-13 ends on wall-28 at about (1261, 812), so hill and rock read as one shape. The handoff ridge-hills wants the hills behind the rocks, clear of their outlines. Right: hill-13 a few px further east or north, so that its foot ends on open ground.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "I-9/d2",
+   "box": [
+    1196,
+    1110,
+    1204,
+    1168
+   ],
+   "ids": [
+    "wall-13",
+    "wall-14",
+    "wall-17",
+    "wall-18",
+    "wall-19",
+    "wall-20",
+    "wall-22",
+    "wall-57"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Some free wall ends are cut off square",
+   "text": "W-10 has a wall that ends in the open taper to a point. These ruin walls end square in the open: wall-17 at both ends, wall-18 at its north end, wall-19 at both, wall-22 at both, wall-13 and wall-20 at their east ends, wall-14 at its south end, wall-57 at its west end. Others, such as wall-15 and wall-16, taper at every free end. The lines in drawing.svg are plain paths that end in the open, so the cause seems to be in compose. Also in: H-11, I-11, J-11, G-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

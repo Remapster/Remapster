@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "47a62b234b00ec74baf88c1ba671f3d2d2420190",
+      "drawing.svg": "29025077c6342529f329ae600b6611cd76df2a70",
+      "labels.json": "db040a1787ae48087480a88bcd9b84718050e080",
+      "map.svg": "5e14895ce052a2dd5854d22c3d20e264423f5f12"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-8/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The basin's southern rock has no line"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-9/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "tree-32 hides the road crossing"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "J-6/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "hill-13's foot runs into the rock's line"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-9/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Some free wall ends are cut off square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
