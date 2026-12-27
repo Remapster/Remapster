@@ -1,10 +1,15 @@
-# Report, map 92/1, round r0
+# Report, map 92/1, round r1
 
-First drawing; there were no remarks and no findings.
+## This round
+- F001: the eight footbridges are open at both ends. The filled ground under them had run past the banks, so the walls closed them.
+- F002: the bank is open at the four ramps, 8 px wide. My first report said that every bank is closed; that was wrong. A search along all banks found no fifth ramp.
+- F003: the end of the north-east covered way turns south-east, clear of the bank.
+- Ids: every shape keeps its id. The second parts of cut walls are wall-82 to wall-95.
+- The handoffs that called parts of the high ground closed islands are gone.
 
-## What I did
+## The drawing
 - The outer edge is the foot of the rock bank round the high ground, from the walkable floor. The hilltops behind it are left out.
-- The edges of the sunken ways are drawn where the bank passes 1 yalm, about half way up. The traced lines lie at its foot, a few px away, and have gaps. The bank measures steeper than about 55 degrees nearly everywhere, so every edge is closed. The lines therefore have ids of their own, not the traced ones.
+- The edges of the sunken ways are drawn where the bank passes 1 yalm, about half way up. The traced lines lie at its foot, a few px away, and have gaps. The bank measures steeper than about 55 degrees nearly everywhere, so the edges have a line, open only at the four ramps, the stairways and the footbridges. The lines therefore have ids of their own, not the traced ones.
 - Six gates, 20 huts, a tower and eight footbridges come from the heights and the texture map. The game map shows the footbridges, not the gates, huts and tower.
 - The four covered stairways to 92/15 have paper floor and dashed sides, with a short way past each cut.
 
