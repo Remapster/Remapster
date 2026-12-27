@@ -1,6 +1,6 @@
-# Review r1 of 120/0, Sauromugue Champaign
+# Review r2 of 120/0, Sauromugue Champaign
 
-57 cells seen. F001 to F004 are fixed. F005 (beach edges, for compose) stays open. One new finding of medium severity for the cartographer: the way behind the northern rock in G-5 looks closed. It is the same fault as F001 and was there in r0; I called that way open then, which was wrong. I have now measured the space between the drawn lines on the whole map: no other way people walk is as narrow on it.
+14 cells seen. F006 is fixed: the way behind the northern rock in G-5 reads as open. No new findings. Only F005 is open, low and for compose: the beaches end in straight darker edges.
 
 What I am unsure of:
 

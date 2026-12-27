@@ -164,6 +164,34 @@
     "K-13": "Name whole and clear of the coast's end, clean"
    },
    "summary": "The cartographer's changes are all right: the way round the rock in L-7 is open to the eye, the hollow in J-10 has its ledge all round, and the other ledges follow their drops. One way of the same kind, behind the northern rock in G-5, still looks closed; it was so in r0 and I missed it. Otherwise only the straight darker edges of the beaches are left, for compose."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-27T13:37Z",
+   "reviewed": {
+    "decor.svg": "08719080d8884c8bb5410a833fb4bc2cf48c97a1",
+    "drawing.svg": "8c2af05fdab1d82a33a9f66e64d8768cc59716af",
+    "labels.json": "a58fd01077fc35c1cda2aa714c649ff436bc2c8e",
+    "map.svg": "dc6cd73e7a398fff3d12d2f97ca8a407ea5b3a91"
+   },
+   "coverage": {
+    "G-5": "Way between the northern rock and the cliff now reads as open, both lines smooth",
+    "H-4": "Coast as before, clean",
+    "E-4": "Coast as before, clean",
+    "F-4": "Coast as before, clean",
+    "E-5": "Coast and the way's north wall as before, clean",
+    "F-5": "North bay and the west side of the rock as before, clean",
+    "E-6": "Way and rampart gate as before, clean",
+    "F-6": "Road, broken walls and the rock's edge as before, clean",
+    "E-7": "Ways open as before; the straight darker edges where the beach ends stay, F005",
+    "F-7": "Rampart arches open, clean",
+    "G-6": "East side of the rock, road, tower and ledge clean",
+    "H-6": "North wall and road as before, clean",
+    "G-7": "Way into the west pocket open, ridge and forts clean",
+    "H-7": "Road fork and broken walls as before, clean"
+   },
+   "summary": "The way behind the northern rock in G-5 now reads as open, and nothing else changed. The map is right and reads well; only the straight darker edges where the beaches end are left, a low finding for compose."
   }
  ],
  "findings": [
@@ -405,6 +433,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed here: the straight darker edges at y 640, 768, 832 and 928 still show. It is for compose, so for the editors."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: the straight darker edges at y 640, 768, 832 and 928 still show. It is low and for compose, so for the editors."
     }
    ]
   },
@@ -424,7 +459,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The way between the northern rock and the cliff looks closed",
@@ -448,6 +483,13 @@
       "wall-10",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The lines are now 6.1 px apart at the narrowest place, up from 3.9, and a clear strip of floor shows between the inks along the whole way."
     }
    ]
   }
