@@ -19,12 +19,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "trim.json": "c31b6f51372bd262cba874b199ffd71bf405d0b5",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "three-arms-missing",
-   "text": "The game's map draws three more groups of rooms and corridors (west, east and south of the round hall) and a way south to Beaucedine Glacier. This map's data has no floor or geometry there, and in the view of the whole zone the matching pieces stand round other towers far from this hall, not here. They are left out on purpose. If the map should show them, the surveyor has to bring in that geometry first.",
    "applies_to": {
     "box": [
      832,
@@ -33,6 +48,8 @@
      1400
     ]
    },
+   "id": "three-arms-missing",
+   "text": "The game's map draws three more groups of rooms and corridors (west, east and south of the round hall) and a way south to Beaucedine Glacier. This map's data has no floor or geometry there, and in the view of the whole zone the matching pieces stand round other towers far from this hall, not here. They are left out on purpose. If the map should show them, the surveyor has to bring in that geometry first.",
    "for": [
     "surveyor",
     "decorator",
@@ -43,8 +60,26 @@
    "at": "2026-12-22"
   },
   {
-   "id": "round-hall-storeys",
-   "text": "The round hall has two storeys. The disc is the deep floor at height -16 (floor-L0). Over it at height 0 lie the walkway along the west wall, the bridge and the ring (one piece on floor-L1), and a separate balcony at the north-east corridor. The balcony has no way to the walkway. The lines round them are drop edges. The game's map draws only the plain circle.",
+   "applies_to": {
+    "box": [
+     966,
+     838,
+     1084,
+     956
+    ]
+   },
+   "id": "narrow-doorways",
+   "text": "Four room walls have a doorway of 10 px where the game's map draws the corridor open at full width. The data shows the wall there, so it is drawn. The gap between the two eastern rooms is real too, and the game's map leaves it out: there is no way from one to the other except the loop.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "round-hall-pit",
+   "text": "The open shaft of the round hall is a pit now (W-12, data-pit), as the style guide names it for the lift in Pso'Xja. Its paved bottom at -16 is no longer drawn: the hall down there has a closed wall all round and no door, in the 3D view of the whole zone. The walkway along the west wall, the bridge, the ring and the balcony at the north-east corridor are floor at height 0. The balcony has no way to the walkway. No red arrow belongs here (E-09). The game's map draws only the plain circle.",
    "applies_to": {
     "box": [
      964,
@@ -59,30 +94,11 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "hall-mouths",
-   "text": "The two dashed arcs are the deep hall's wall, which runs on under the corridor floor. People walk over them: neither corridor is shut.",
-   "applies_to": {
-    "box": [
-     980,
-     962,
-     1068,
-     986
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "lift-opening",
-   "text": "The round hole in the ring is the shaft of lift @094, with its door _i9i on the west side. The opening is 10 px, as wide as the lane that runs through the ring (3 yalm in the brief); svgq doors calls it narrow because the door's box is 25.6 px, wider than the bridge that leads to it. The deep floor is drawn on through the hole. The place needs a lift landmark to make sense.",
+   "id": "lift-platform",
+   "text": "The round place inside the ring is the platform of lift @094, drawn as plain floor (E-10) because it fills the hole when it is up. Its edge has a line, open on the west over the full 16 px of the bridge. svgq doors calls door _i9i narrow because the door's box, 25.6 px, is wider than the bridge. The place needs the label Elevator, where the last run had Lift. A second circle for the platform is not needed: with the ring's two lines it would look like a target again (F002).",
    "applies_to": {
     "box": [
      1008,
@@ -91,17 +107,18 @@
      1040
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "loop-zone-lines",
-   "text": "The zone lines z09s and z09w cross the two long sides of the loop corridor at x 1136. The corridor's floor runs on past them in the data and in the game's map, so the loop is drawn whole as plain floor, with no context piece and no open end.",
+   "text": "The zone lines z09s and z09w cross both long sides of the loop at x 1136 and lead elsewhere in the zone, so people may never walk its far end. It is drawn whole, as plain floor with no context piece and no open end, because the game's map and the data both have it so (E-02: as far as the game map draws it). Ending both sides past the zone lines was tried: it cuts the south-east room and the balcony off from the rest and loses the game map's shape. The reviewer or an editor may decide otherwise.",
    "applies_to": {
     "box": [
      1083,
@@ -116,25 +133,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "narrow-doorways",
-   "text": "Four room walls have a doorway of 10 px where the game's map draws the corridor open at full width. The data shows the wall there, so it is drawn. The gap between the two eastern rooms is real too, and the game's map leaves it out: there is no way from one to the other except the loop.",
-   "applies_to": {
-    "box": [
-     966,
-     838,
-     1084,
-     956
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -151,6 +150,21 @@
    },
    "outputs": {
     "drawing.svg": "bfc34ac322135055fd3c417fefb49f2bc178db81"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "trim.json": "c31b6f51372bd262cba874b199ffd71bf405d0b5",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   },
+   "outputs": {
+    "drawing.svg": "ae0a7a2823504a7ecb0fda8d18b57df1d6864082"
    }
   }
  ]
