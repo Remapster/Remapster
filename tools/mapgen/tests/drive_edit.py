@@ -256,7 +256,7 @@ class Drive:
     # ---- the steps, in parts that do not need each other
 
     PARTS = (('move', 'edit', 'look', 'alignment', 'leader', 'add', 'remove', 'tabs', 'save', 'compose', 'behind', 'typed', 'typing_on', 'answers'),
-             ('title', 'slowly', 'line', 'exits', 'back', 'under', 'numbers', 'many', 'snapping', 'several', 'arrow', 'fields'),
+             ('title', 'slowly', 'line', 'exits', 'back', 'under', 'numbers', 'many', 'snapping', 'several', 'arrow', 'fields', 'nameless'),
              ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'))
 
     def run(self):
@@ -657,6 +657,20 @@ class Drive:
         e = self.label(i)
         b.key('ArrowRight')
         self.ok('after a slider the arrow keys move the label', self.label(i)['look'] == e['look'] and self.label(i)['label']['offset'] != e['label']['offset'])
+
+    def nameless(self):
+        """235/0 has an exit's arrow without a name: it is there, and a save of another label leaves it as it was."""
+        i, other = 'exit.residential:zmrc', 'place.firewater-circle'
+        self.open('235', '235/0')
+        was = self.saved('235/0', i)
+        self.ok('an arrow without a name is drawn', self.js(f'!!tab.shown.label[{json.dumps(i)}]?.d'))
+        self.shot('nameless')
+        self.b.click(self.middle(other))
+        self.b.key('ArrowRight')
+        self.b.key('s', CTRL)
+        self.wait('!tab.dirty && !tab.saving', 'it is saved')
+        self.ok('the arrow without a name is in the file as it was', self.saved('235/0', i) == was)
+        self.ok('and the label has moved', self.saved('235/0', other).get('by_hand') is True)
 
     def typing_on(self):
         """Ctrl+S in the middle of typing, on the map and in the panel, also with a save that takes a second: the field, the cursor and
