@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -113,8 +113,74 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3f17bc4076f60882dcf8fffa498b5392bb0db981",
+      "drawing.svg": "78dff9037ffc2ac5bcf2fc4a5ada07f1f31cde09",
+      "labels.json": "75f1f5ff345138e2483872d02b786fd3ad4d44b8",
+      "map.svg": "4c9867c2367de36d091060aabba909370b7d2d23"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "J-4/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Wall lines that end in the open are cut off square"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "G-6/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The shadow in the lane covers only the middle of the drop"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "M-8/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Big Bridge fades out before the end of its floor"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+      "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+      "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+     },
+     "cartographer": {
+      "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+      "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+      "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+      "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+      "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+     },
+     "decorator": {
+      "drawing.svg": "78dff9037ffc2ac5bcf2fc4a5ada07f1f31cde09",
+      "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+      "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+      "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+      "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+      "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -127,6 +193,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 2 medium, 5 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

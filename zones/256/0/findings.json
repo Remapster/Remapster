@@ -110,6 +110,78 @@
     "I-14": "ends of the two piers closed, open sea below, clean"
    },
    "summary": "The map reads well: a player who knows the game map finds every street, hall, exit and name at its place, and all exits can be reached. Two things need a fix: a shop front people walk into is walled off at I-9, and two short flights of stairs on the east street are missing. The rest are blemishes of labels, lines and fades."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:14Z",
+   "reviewed": {
+    "decor.svg": "3f17bc4076f60882dcf8fffa498b5392bb0db981",
+    "drawing.svg": "78dff9037ffc2ac5bcf2fc4a5ada07f1f31cde09",
+    "labels.json": "75f1f5ff345138e2483872d02b786fd3ad4d44b8",
+    "map.svg": "4c9867c2367de36d091060aabba909370b7d2d23"
+   },
+   "coverage": {
+    "F-3": "the shore has one strength from the notch to where it fades out, clean",
+    "I-3": "harbour arm unchanged, clean",
+    "J-3": "the coast goes on from the quay wall in full strength, clean",
+    "C-5": "city wall unchanged, clean",
+    "D-5": "hook of the city wall unchanged, clean",
+    "F-4": "rocks and shore, clean",
+    "E-5": "quay corner unchanged, clean",
+    "F-5": "the arrow starts at the open end of the covered way, points along it and stops clear of the wall",
+    "G-4": "shore notch unchanged, clean",
+    "G-5": "wall of the sunken way unchanged, clean",
+    "I-4": "harbour arms unchanged, clean",
+    "J-4": "piers unchanged; the ends of wall-33 are still square (F003)",
+    "I-5": "stalls and piers unchanged; the ends of wall-32 are still square (F003)",
+    "J-5": "long pier unchanged, clean",
+    "K-4": "long pier closed, unchanged, clean",
+    "C-6": "city wall unchanged, clean",
+    "D-6": "the old name is gone from here, city wall and quay meet, clean",
+    "C-7": "city wall unchanged, clean",
+    "D-7": "the two coalition names are shifted against each other and clear of the walls, clean",
+    "E-6": "second line of the moved exit name on plain land, letters clear of the quay wall; only its empty box corner touches it, fine",
+    "F-6": "exit name stands 5 px clear of the shop front, below its arrow, clean",
+    "E-7": "coalition names shifted, leader of the Pioneers' hall in place, clean",
+    "F-7": "leader of the Couriers' hall passes above the tower with room, clean",
+    "G-6": "lane unchanged, its shadow still covers only the middle (F005)",
+    "H-6": "avenue and lane mouth unchanged, clean",
+    "G-7": "Couriers' hall with its leader dot well inside, clean",
+    "B-8": "Ceizak Battlegrounds has a line of text on each side of the grid line, which touches no letter; accepted",
+    "C-8": "city wall and shore unchanged, clean",
+    "C-9": "exit open, arrow in place, clean",
+    "D-8": "street front and garden wall unchanged, clean",
+    "E-8": "Pioneers hall and its leader dot in place, clean",
+    "D-9": "shop front and quay unchanged, clean",
+    "E-9": "lane mouth unchanged, clean",
+    "F-8": "shop front, terrace and stairs unchanged; ledge-5 still ends square (F003)",
+    "G-8": "plaza edge and hall unchanged, clean",
+    "F-9": "shop front with steps unchanged, clean",
+    "G-9": "plaza corner and lane mouth unchanged, clean",
+    "H-8": "fountain and plaza name unchanged, clean",
+    "I-8": "plaza edge unchanged, clean",
+    "H-9": "fountain rings and stalls unchanged, clean",
+    "I-9": "the shop front is open floor with walls on three sides and faint steps along the lane, joined at both corners, clean",
+    "J-8": "shop front, stairs and terrace unchanged; ledge-38 still ends square (F003)",
+    "K-8": "double ramp and dashed way unchanged, clean",
+    "J-9": "terrace unchanged, ledge-39 still ends square (F003); yard before the hall clean",
+    "K-9": "planters and stalls unchanged, clean",
+    "L-8": "bridge edge, pier and name unchanged, clean",
+    "L-9": "bridge edge and pier unchanged, clean",
+    "M-8": "bridge still fades out before its drawn end (F008)",
+    "M-9": "the same on the south side (F008); the arrow to Eastern Adoulin now stands level with this half of the bridge, fine",
+    "H-10": "corner shop fronts unchanged, clean",
+    "I-10": "long shop front unchanged, clean",
+    "I-11": "lower road, stairs and stalls unchanged, clean",
+    "J-10": "hall side and street wall are one line, upper flight of stairs drawn, clean",
+    "K-10": "street edge and quay unchanged, clean",
+    "J-11": "lower flight of stairs drawn as in the texture, clean",
+    "K-11": "leader and jetties unchanged, clean",
+    "I-12": "square and south Rala Waterways way unchanged, clean",
+    "J-12": "side ramp and leader unchanged, clean"
+   },
+   "summary": "Both medium findings are put right: the shop front at I-9 is open floor and the two flights of stairs on the east street are drawn. The labels, the coast and the Inventors' hall are right too, and one name may stay on its grid line. Only three low findings for compose stay open, and nothing new came up."
   }
  ],
  "findings": [
@@ -129,7 +201,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The coast changes strength in the middle of its line",
@@ -152,6 +224,13 @@
       "coast.north-west",
       "coast.north-east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both coast lines now have the strength of the walls they go on from, and only fade at their open ends; no change shows at 782,400 or 1228,349."
     }
    ]
   },
@@ -170,7 +249,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow to Rala Waterways starts beside the way, not at its end",
@@ -192,6 +271,13 @@
      "changed": [
       "exit.zone_line:z748"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts at the open end of the way at 758,685 and points east along it. The name stands just below in two lines, clear of the walls; there is no room at the tip itself."
     }
    ]
   },
@@ -226,6 +312,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The free ends of wall-32 and wall-33 are still cut off square, and so are those of ledge-5, ledge-38 and ledge-39 on the whole map. It waits for the editors, as compose is not a role of this loop."
     }
    ]
   },
@@ -245,7 +338,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two coalition names stand as one block",
@@ -268,6 +361,13 @@
       "hall.couriers",
       "hall.pioneers"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The two names are shifted by about 18 px and no longer read as one text; both leaders still end in their halls."
     }
    ]
   },
@@ -298,6 +398,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The shadow in the lane still shows only from about x 870 to 980, not in the west where the drop is highest. It waits for the editors, as compose is not a role of this loop."
     }
    ]
   },
@@ -317,7 +424,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The two city exit names stand on a grid line",
@@ -339,6 +446,13 @@
      "changed": [
       "exit.zone_line:z744"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "Eastern Adoulin stands wholly in row 9 beside its arrow. Ceizak Battlegrounds may stay: the land of the way has only 70 px in each row and the name needs 88, the grid line passes between the two lines and touches no letter, and the game map prints it there."
     }
    ]
   },
@@ -358,7 +472,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-48 closes a shop front people walk into",
@@ -381,6 +495,13 @@
       "wall-48",
       "floor-23"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-48 now goes round the front, floor lies inside it, the side to the lane is open and has its two step lines; the old outline is gone."
     }
    ]
   },
@@ -411,6 +532,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The deck and edges are still gone at about x 1690, while floor-22 runs to x 1724. It waits for the editors, as compose is not a role of this loop."
     }
    ]
   },
@@ -429,7 +557,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two flights of stairs on the east street are not drawn",
@@ -452,6 +580,13 @@
       "stairs.east-diagonal-1",
       "stairs.east-diagonal-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both flights are there, four faint lines each across the climb, between the kerb and wall-34 where the texture shows them."
     }
    ]
   },
@@ -470,7 +605,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The Inventors' hall and the street wall make a thin wedge",
@@ -492,6 +627,13 @@
      "changed": [
       "hall.inventors"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The east corner of the gold shape lies on wall-36, so side and wall are one line with no sliver."
     }
    ]
   }
