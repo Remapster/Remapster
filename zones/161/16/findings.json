@@ -20,6 +20,24 @@
     "H-8": "the X of rock ribs meets the four inner corners and parts the ways, as in the height map and on the game map, so the four islands of reach are right. stairs-e and stairs-s are open at top and foot; the loose ends of ledge-3, ledge-4, ledge-6 and ledge-7 belong to them. pad-se is in place, its rim drops as at the other pads."
    },
    "summary": "One small rock hall, closed all round, with four raised quarters, the cross of sunken ways, four stairs and four teleporter pads. Walls, ledges, stairs and pads agree with the height map, the 3D view and the game map. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:47Z",
+   "reviewed": {
+    "decor.svg": "775860b2fadb06cb3bb9fc14f8359a980ed167f0",
+    "drawing.svg": "e00e9ac6c22fae0214ad7a14e989a7bdffbfaab6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "aa8e2d0ff8a4e68f0420db243fa4b6e122eca0dd"
+   },
+   "coverage": {
+    "G-7": "north-west quarter: laid floor, straight outer wall with a clean corner, pad-nw in place; its short rim drops need no ledge.",
+    "H-7": "north way and north-east quarter: straight ledges join the outer wall, stairs-n is open at top and foot, where ledge-2 and ledge-5 end on purpose. pad-ne in place, rim drops as at pad-nw.",
+    "G-8": "west way and south-west quarter: ledges join the outer wall, stairs-w is open at top and foot, where ledge-1 and ledge-8 end on purpose. pad-sw in place, rim drops as at pad-nw.",
+    "H-8": "the X meets the four inner corners cleanly and parts the ways as meant. stairs-e and stairs-s are open; ledge-3, ledge-4, ledge-6 and ledge-7 end there on purpose, at full width as beside an opening in a built wall. pad-se in place, rim drops as at pad-nw."
+   },
+   "summary": "The hall is now drawn as built: laid floor and straight walls and ledges, at the same positions as before. Lines join, the stairs are open at top and foot, and the game map's straight composition reads better than in the last drawing. No new fault."
   }
  ],
  "findings": [
@@ -60,6 +78,13 @@
       "ledge-7",
       "ledge-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-1 is laid floor and wall-1 to wall-3 and ledge-1 to ledge-8 are built and straight, with every position unchanged. All corners and joins are clean in the finished map, and the darker edge of natural ground is gone. The game map's straight lines, the cut steps and the gold pattern along the foot of the walls in 3D support it."
     }
    ],
    "role": "cartographer",
@@ -88,7 +113,7 @@
    "category": "design",
    "title": "The hall is drawn as a natural cave, the same stone on the other maps as built",
    "text": "This map has natural ground with the darker edge and uneven walls (rm-f-floor_field, rm-s-wall). 161/1, 161/2 and 161/15 draw the same castle with laid floor and straight walls (rm-f-floor_built, rm-s-wall_built). The texture here is the same dark veined stone as on 161/15 right above, the hall is an exact square with straight, right-angled ledges, and in 3D it has the same walls with the gold pattern at the foot and the same pillars. The game map draws it with straight lines too. A player who drops through the hole of 161/15 seems to land in another kind of place. Lines and floor follow the ground (W-02, F-01), and the maps of a zone look as if one hand drew them. Right would be: floor-1 as laid floor and the listed walls and ledges as built ones, at the same positions. The outline of the hole on 161/15 (wall-47) is really ragged and stays as it is. Also in: G-7, H-7, G-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
