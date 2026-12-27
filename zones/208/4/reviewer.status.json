@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a2249930b6d54e2605a7b306fcd8f783c2503d1c",
+      "drawing.svg": "578e7a9f5a23122b128b3ae1f47378500d415437",
+      "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8",
+      "map.svg": "68fa4daa80e9e610c86f7168ecf1277d0efe4487"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-4/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The rock sill across the north tunnel has no ledge"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The west hall's two walls end cut off square"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-4/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint band of darker tone lies across the tunnels at the exit lines"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
