@@ -1,0 +1,90 @@
+{
+ "format": "remapster-findings/2",
+ "map": "194/4",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:28Z",
+   "reviewed": {
+    "decor.svg": "a8fbfa7c7e42130b875b198e830677d6dc7c1f25",
+    "drawing.svg": "60493adddd876d0202bee7a443a102b9c15c10ba",
+    "labels.json": "0af4d9ad9fcfe6a9432d436ba8a7b39bdc2c4fb0",
+    "map.svg": "6c3a1ed8c86a19e2cc5c57bfff3194df8de07b1c"
+   },
+   "coverage": {
+    "G-7": "the way past the exit runs straight north, fades out, and the arrow starts at its end, as on the game map; the cross corridor beyond the exit line is rightly left out",
+    "G-8": "entrance stairs, turn chamber and stairs east join without gaps and match the data; stair lines sit on the two long climbs; the two drops listed here are the climb along the stairs' own sides",
+    "H-8": "north-west and north chambers and their corridors match the game map and the data; device ledge, orbs and steps sit right, its open side is the flight; the gate at (992, 1024) stands in a doorway narrower than the corridor, which is not drawn (low finding)",
+    "I-8": "the east column of chambers matches the game map; the hall has its cut corners and pillars as in the data; door _5e6 is open at its true width between wall-907 and wall-908",
+    "H-9": "the south-west and south chambers and corridors match the game map and the data; the device's open side faces its steps",
+    "I-9": "the south-east chamber closes at every corner and its device is on the platform of the data; the doorway of the gate at (1120, 1088) is not drawn (same low finding as in H-8); the hall's south-west corner joins",
+    "J-8": "door _5e7 is open at its width, the hall's east side, the chamber behind it and the way through _5eb join and match the data; the pillars are solid squares as in the data",
+    "J-9": "the hall's south-east corner joins; the south device's ledge, orbs and steps match the data",
+    "K-8": "the round chamber is round and closed but for its way in; the machine stands in its middle with clear floor all round, and the drops listed there are its own foot"
+   },
+   "summary": "The map is clean and complete: the way in, the grid of chambers, the hall and the round chamber join, agree with the data and, where it draws them, with the game map, and every spot can be reached. Two blemishes remain: the narrow doorways of the two gates are not drawn, and the tower's name is missing under the title."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b3",
+   "box": [
+    984,
+    1018,
+    1000,
+    1030
+   ],
+   "ids": [
+    "wall-td66d8",
+    "wall-tb143d"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The doorways of the two gates are drawn as wide as the corridor",
+   "text": "The gate at (992, 1024) stands in a stone arch that is narrower than the corridor. The height map has wall from x 986 to 988 and from 996 to 998 at y 1023, so the opening is 8 px in a corridor of 12 px; mg view from (992, 1030) to the north shows the same. The map draws the full 12 px. A doorway has its true width (R-06 on the Dungeon page), and doors _5e6 and _5e7, with the same 8 px, have their short wall ends. Right would be the same here: one short wall end from each side wall, at y 1024, x 986 to 988 and 998 to 996, with the 8 px between them open. Also in: I-9, the gate at (1120, 1088), wall ends x 1114 to 1116 (from wall-t26c08) and 1126 to 1124 (from wall-td66d8). Keep both ways open: the walkable floor runs through.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-2/c1",
+   "box": [
+    960,
+    192,
+    1088,
+    240
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's name is missing under the title",
+   "text": "The game map prints ~Dahlia Tower~ under its title banner, at about (1018, 374). The finished map has only Map #4 there, and the name stands nowhere else. It is the one name of the game map that is missing, and it tells players which tower this is. Right would be Dahlia Tower as the line under the title, with or in place of Map #4, as the editors prefer.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
