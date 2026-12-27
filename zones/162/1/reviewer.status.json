@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "bf7ae0307baa27a685969753ae6176974c0cd2c6",
+      "drawing.svg": "c9f7f31153dc0f2974c5b6200e2879e1a65c3eb8",
+      "labels.json": "a63d46fa10f1e5111c6a0c86bda789a75d228e72",
+      "map.svg": "656daab0d78942237c6fdbe941648c06d254b619"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-10/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A hairline at the end of the south leg's fade"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+      "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+      "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+     },
+     "cartographer": {
+      "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+      "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+      "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+      "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+      "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+     },
+     "decorator": {
+      "drawing.svg": "c9f7f31153dc0f2974c5b6200e2879e1a65c3eb8",
+      "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+      "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+      "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+      "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+      "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +113,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 high, 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

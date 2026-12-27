@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "162/1",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -27,6 +27,31 @@
     "H-10": "rooms and doors match; the south loop has the same false opening at 1003-1013,1277: raised with the north one"
    },
    "summary": "The map matches the game map and the data: rooms, all 31 doors, hall, links, corridor and exit label are right. Two faults: the upper ends of both stair loops look open into the rooms below them, where there is no way, and the steps of the corridor to the Baileys are not drawn."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:44Z",
+   "reviewed": {
+    "decor.svg": "bf7ae0307baa27a685969753ae6176974c0cd2c6",
+    "drawing.svg": "c9f7f31153dc0f2974c5b6200e2879e1a65c3eb8",
+    "labels.json": "a63d46fa10f1e5111c6a0c86bda789a75d228e72",
+    "map.svg": "656daab0d78942237c6fdbe941648c06d254b619"
+   },
+   "coverage": {
+    "H-6": "the east leg now fades out before the room, its stair lines stop where the fade starts; the west leg is open as before",
+    "G-7": "unchanged: rooms and doors match the data",
+    "H-7": "wall-33 closes the room fully and joins the outline on both sides; doors unchanged and open",
+    "G-8": "unchanged: hall west side and west link closed and joined",
+    "H-8": "unchanged: hall, links and corridor mouth open and in place",
+    "I-8": "unchanged: corridor walls straight and even",
+    "J-8": "three flights of stair lines, thin and faint, touch no more than the walls; both corners plain; exit arrow clear",
+    "G-9": "unchanged: hall corner, west link and room, doors open",
+    "H-9": "unchanged: links, rooms and doors match the data",
+    "G-10": "unchanged: both rooms and their door",
+    "H-10": "wall-34 closes the room fully, the east leg fades out before it, the west leg is open; a hairline at the fade's end: raised for compose"
+   },
+   "summary": "The map is right and reads well: rooms, 31 doors, hall, links and corridor match the data and the game map. The upper stair ends are now closed to the rooms below, and the corridor's steps are drawn. Only a hairline at zoom 8 is left, for compose."
   }
  ],
  "findings": [
@@ -48,7 +73,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The upper stair ends look open into the rooms below",
@@ -79,6 +104,13 @@
       "wall-t4b2b5",
       "wall-td128e"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-33 and wall-34 are full wall lines that join the rooms' outlines, and both east legs fade out before them, as on the game map. The west legs are open."
     }
    ]
   },
@@ -97,7 +129,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridor's three flights of steps are not drawn",
@@ -121,6 +153,43 @@
       "stair-corridor-north",
       "stair-corridor-east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "stair lines stand across all three flights, thin and faint, where the 3D view and the heights have the steps; both corners are plain"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-10/b3",
+   "box": [
+    1002,
+    1279,
+    1014,
+    1283
+   ],
+   "ids": [
+    "floor-41"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A hairline at the end of the south leg's fade",
+   "text": "Where floor-41 ends, at y 1281, a very faint pale line about 10 px long stays after the floor has faded to paper. It shows at zoom 8 and can hardly be seen at normal size. The north leg, floor-40, has none in the same view. Right: the fade ends in plain paper.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
