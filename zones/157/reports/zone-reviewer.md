@@ -1,21 +1,13 @@
-# Zone review r0, Middle Delkfutt's Tower (157)
+# Zone review r1, Middle Delkfutt's Tower (157)
 
-I looked at all six maps whole beside their game maps, at their middle part at zoom 2, and at six of the spiral stairs at zoom 5. I raised 17 findings: 5 medium and 12 low.
+I looked at the five changed maps whole and at their middle part at zoom 2, and at the northwest stairs of 157/7 and 157/8 at zoom 5. All 17 findings are fixed. I raised nothing new.
 
-Medium:
+## For the editors
 
-- The name of the floor is missing on 157/4, 157/8 and 157/9.
-- On 157/7 the head of the northwest stairs has no ledge, and a wall is drawn across flat floor beside it.
-- On 157/8 the outer wall of the northwest stairs fades out and leaves a gap.
-
-The low ones are differences of hand between the maps.
+- **A ledge across a passage.** On 157/4, 157/7 and 157/8 the spiral stairs end at a ledge line. The line is true for the floor below, where a wall stands. But the stairs go on across it, up to the next map, and E-01 asks for passages to be open on both maps. The cartographer and the reviewer of 157/7 say the same. All three maps now draw it alike, so whatever you decide should go for all of them.
 
 ## Unsure
 
-- **Head of the stairs on 157/7.** The game map draws a full circle there. I followed the heights, the 3D view and 157/8.
-- **Fade on 157/8.** E-02 and E-03 let a way fade out at a passage. I raised it because 157/5, 157/9 and the game map close the circle. An editor may prefer the fade on all of them.
-- **Rings on 157/8 and 157/9.** Both are really in the floor. I ask to leave them out because the other maps and the game map do. Drawing them on all maps would fit as well.
-- **Water on 157/5.** The game map shows the northeast basin bluer than the others. The style guide has no colour for that, so I raised nothing.
-- **The holes on 157/5 and 157/8.** The map below has floor under each, so they are filled rightly as holes. `passages.json` does not list these drops. I did not test them in the game.
-- **Warp platforms.** Where each one leads is not in the data here, so I could not check it.
-- `findings.json` has no `on_the_map`, though START.md names it. I could not see what was said on the maps before, so a finding here may repeat something already settled.
+- **Pillar.** Its sides bow out by up to 4 px more on 157/6 than on 157/9. I do not think a player sees it.
+- **Rings.** The ring on 157/8 was a real floor pattern. It is left out on all maps now, as on the game map.
+- **Not checked:** where the warp platforms lead, and the drops through the holes on 157/5 and 157/8 in the game itself.

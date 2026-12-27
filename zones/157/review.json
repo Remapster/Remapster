@@ -24,6 +24,21 @@
     "157/8": 2,
     "157/9": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:35Z",
+   "reviewed": {
+    "157/4": "1a01477663bb26958e08166dfcbba3537dec1b19",
+    "157/5": "b262c20e671e07a420603df603af02b6dbcb8142",
+    "157/6": "850651080b4d55a36809c8c7edfdf7be93971b7d",
+    "157/7": "09347d6beeed544c319f21be6eab816be7fe7680",
+    "157/8": "b8f610eeec1b779999ee6963e082565971f0d7b9",
+    "157/9": "6c41c6a3f90ba1cbcaf15b5ce57bb72639261dab"
+   },
+   "summary": "All 17 findings are fixed. The six maps now share one drawing of the tower's outline, the pillar, the doorways and the platforms, each names its floor, and the stairs between them agree. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -40,7 +55,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The name Fourth Floor is missing",
@@ -52,6 +67,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Fourth Floor stands centred under the title, in the size of the other floor names."
     }
    ]
   },
@@ -68,7 +90,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The name Eighth Floor is missing",
@@ -80,6 +102,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Eighth Floor stands centred under the title, in the size of the other floor names."
     }
    ]
   },
@@ -96,7 +125,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The name Ninth Floor is missing",
@@ -108,6 +137,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Ninth Floor stands centred under the title, in the size of the other floor names."
     }
    ]
   },
@@ -127,7 +163,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Sixth Floor is smaller and paler than the other floor names",
@@ -139,6 +175,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Sixth Floor has the type place and is centred at x 1024, like the five others."
     }
    ]
   },
@@ -159,7 +202,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The head of the northwest stairs has no ledge, and a wall crosses the flat floor beside it",
@@ -171,6 +214,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ledge closes the head from (775,832) to (813,832), along the edge in the height map. The arc over the flat floor is gone and the foot is open. It now matches the stairs on 157/4 and 157/8. Whether a ledge may cross the way on to the next map is the same question on all three maps, and one for the editors."
     }
    ]
   },
@@ -191,7 +241,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The outer wall of the northwest stairs fades out and leaves a gap",
@@ -203,6 +253,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outer wall runs whole from (775,832) to (830,777), with floor and steps inside, like the stairs on 157/5 and 157/9."
     }
    ]
   },
@@ -230,7 +287,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Doorways are pinched on this map only",
@@ -242,6 +299,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The jogs are gone at every doorway; the corridors run straight in, 28 px wide, as on the other maps."
     }
    ]
   },
@@ -261,7 +325,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The central pillar has another shape than on 157/6 and 157/8",
@@ -273,6 +337,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Four bowed sides with corners at (974,974) to (1074,1074). Compared with wall-t01488 of 157/8: same corners, sides within about 1 px."
     }
    ]
   },
@@ -292,7 +363,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The central pillar is a plain square, unlike on 157/6 and 157/8",
@@ -304,6 +375,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Four bowed sides with corners at (974,974) to (1074,1074). Compared with wall-t01488 of 157/8: same corners, sides within about 2 px."
     }
    ]
   },
@@ -323,7 +401,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tower's outline is darker than on the other maps",
@@ -335,6 +413,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline has the class and strength of the other maps."
     }
    ]
   },
@@ -354,7 +439,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tower's outline is at full strength",
@@ -366,6 +451,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline has data-unreached and is as pale as on the other maps."
     }
    ]
   },
@@ -385,7 +477,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tower's outline lies off centre",
@@ -397,6 +489,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline is centred on (1024,1024), as on the other maps."
     }
    ]
   },
@@ -416,7 +515,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tower's outline lies off centre",
@@ -428,6 +527,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline is centred on (1024,1024), as on the other maps."
     }
    ]
   },
@@ -447,7 +553,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tower's outline lies off centre",
@@ -459,6 +565,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline is centred on (1024,1024), as on the other maps."
     }
    ]
   },
@@ -475,7 +588,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The steps up to the four small platforms are missing",
@@ -487,6 +600,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four platforms have three thin lines across the way up, as on 157/4, 157/6 and 157/9."
     }
    ]
   },
@@ -506,7 +626,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ring in the south chamber is on this map only",
@@ -518,6 +638,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ring is gone and the hole stays, as on 157/5."
     }
    ]
   },
@@ -537,7 +664,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ring on the northwest platform is on this map only",
@@ -549,6 +676,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ring is gone; the platform looks like those on the other maps."
     }
    ]
   }
