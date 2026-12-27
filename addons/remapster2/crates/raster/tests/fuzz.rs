@@ -301,7 +301,15 @@ impl Run {
             });
             items.push(Art::Icon { name: "arrow".into(), size: 1300, on_map: false }); // as large as a border on the largest screen
             let version = self.wanted.art[widget].version + 1;
-            Arc::new(ArtRequest { version, widget, tone: Tone::Dynamis, css: theme.css(), items, ..Default::default() })
+            Arc::new(ArtRequest {
+                version,
+                widget,
+                tone: Tone::Dynamis,
+                css: theme.css(),
+                map_css: theme.map_css(),
+                items,
+                ..Default::default()
+            })
         };
         self.wanted.art = PerWidget::new(art);
         // A map in the looks of both.

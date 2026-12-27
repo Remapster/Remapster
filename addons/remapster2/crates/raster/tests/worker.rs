@@ -449,6 +449,7 @@ fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<OnSheet>, Pixels, Pixels) {
     let request = ArtRequest {
         version: 7,
         css: css.into(),
+        map_css: css.into(),
         items,
         mask: "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='64'><rect width='100' height='64' fill='#fff'/></svg>"
             .into(),
