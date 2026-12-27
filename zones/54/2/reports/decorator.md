@@ -1,20 +1,19 @@
-# Decorator, map 54/2, r1
+# Decorator, map 54/2, r0
 
-- F002: fixed. The south-west coast and the sea follow the shore of map 54/3.
-- F003: fixed. The four coast lines have full strength.
+## Remarks
 
-There are no remarks. The whole decor:
+- **assumed-coast**: done. The south-west coast stops at (426, 1386) and the south coast at (938, 1556); both used to run to the bottom edge of the map. Each line fades out over its last piece. Past the ends the edge of the sea has no line, bends away from the land and fades to paper. The south-west coast down to about y 1300, which map 54/3 shows, has not moved, nor have the two coasts in the north.
 
-- **Water**: one sea on both sides of the path, out to the edge of the map. Inside the two stone loops is sea; the closed rocks have none.
-- **Coast**: four lines close off the land beyond the data.
-- **Landmarks**: two rock stacks in the western sea.
-- **Decorations**: four groups of ship timber, and the planks of the bridge to the west islet.
-- **Stairs, one-way arrows**: none. The path has natural slopes only, and the ledge in the west chamber can be walked round.
-- **Labels**: only the exit to Talacca Cove. The game map prints no other name.
+There are no open findings for the decorator. Everything else is as in the last run: the rest of the sea, two rock stacks, four groups of ship timber, the planks of the bridge to the west islet, and the exit label Talacca Cove.
+
+## Checked
+
+The preview of the whole map, and both coast ends close up. `decor-check`, `labels` and `leaders` report nothing.
 
 ## Unsure
 
-- The south-west coast follows map 54/3 from about y 990 to y 1300. The coasts in the north follow the zone's other maps loosely. South of about y 1500, and in the south-west below about y 1300, no data shows the shore: those lines are assumed.
+- The finished maps 54/1, 54/3, 54/10 and 54/11 are not in the sandbox, so the fade is not compared with theirs.
+- Both lines run a little into the assumed part (about 80 px in the south-west, 55 px in the south), so that the fade falls mostly there and not on the measured shore.
+- The coasts in the north follow the zone's other maps only loosely. The remark does not name them, so they keep their full strength.
 - Two cave tunnels of other maps, at about (430-500, 880-980) and (535-620, 970-1040), reach north past the south-west coast into the sea of this map.
 - The stacks, timber and planks are not on the game map. They can go if the map should stay closer to it.
-- The exit arrow points south-south-west, as the exit's direction is south and the coast leaves no room for the name straight below. The tunnel itself bends east past the zone line.

@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4b1cda32808f9b0fc17dd0945072f73cf7b3007b",
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "outer-coast",
-   "text": "The four coast lines beyond the data (coast.north-west, coast.north-east, coast.south-west, coast.south) close off the land where the sea would otherwise end without a line (S-04, S-05). coast.south-west follows the shore of map 54/3 from about y 990 to y 1300, traced from mg view --of 3 (F002). The rest of the coast in the north follows the zone's other maps loosely. South of about y 1500, and in the south-west below about y 1300, no data shows the shore: those lines are assumed. Known and left as it is: two cave tunnels of other maps, at about (430-500, 880-980) and (535-620, 970-1040), reach north past coast.south-west, so they lie under the sea here. Neither is on this map.",
    "applies_to": {
     "box": [
      0,
@@ -52,6 +69,8 @@
      2048
     ]
    },
+   "id": "outer-coast",
+   "text": "Four coast lines beyond the data (coast.north-west, coast.north-east, coast.south-west, coast.south) close off the land where the sea would otherwise end without a line (S-04, S-05). coast.south-west follows the shore of map 54/3 to about y 1300 (F002); the coasts in the north follow the zone's other maps loosely. For the remark assumed-coast the two southern lines now stop on purpose, at (426, 1386) and (938, 1556), and fade out over their last piece, which is assumed. South of them no data shows a shore: the edge of water.sea there has no line and fades, and below it is only paper. Its run is a choice, not a measured shore. Known and left as it is: two cave tunnels of other maps, at about (430-500, 880-980) and (535-620, 970-1040), reach north past coast.south-west, so they lie under the sea here. Neither is on this map.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sea-from-tint",
-   "text": "The brief says the game map shows no water, but it has a pale blue-grey tint on both sides of the path, and the data has sea there. So the sea is drawn.",
    "applies_to": {
     "box": [
      704,
@@ -70,6 +87,8 @@
      1632
     ]
    },
+   "id": "sea-from-tint",
+   "text": "The brief says the game map shows no water, but it has a pale blue-grey tint on both sides of the path, and the data has sea there. So the sea is drawn.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stacks-and-wrecks",
-   "text": "The two rock stacks at (893, 684) and (946, 899), the four groups of ship timber and the planks at (1024, 768) are in the data but not on the game map. They are added to help the player find the way. The timber is simplified, not traced.",
    "applies_to": {
     "box": [
      836,
@@ -88,6 +105,8 @@
      1380
     ]
    },
+   "id": "stacks-and-wrecks",
+   "text": "The two rock stacks at (893, 684) and (946, 899), the four groups of ship timber and the planks at (1024, 768) are in the data but not on the game map. They are added to help the player find the way. The timber is simplified, not traced.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-names",
-   "text": "The game map prints no name except the zone's title, so the only label is the exit to Talacca Cove. Its name stands left of the exit, because the coast leaves no room straight below it.",
    "applies_to": {
     "box": [
      688,
@@ -106,6 +123,8 @@
      1550
     ]
    },
+   "id": "no-names",
+   "text": "The game map prints no name except the zone's title, so the only label is the exit to Talacca Cove. Its name stands left of the exit, because the coast leaves no room straight below it.",
    "for": [
     "reviewer"
    ],
@@ -146,6 +165,24 @@
    },
    "outputs": {
     "decor.svg": "899c655fc982c70b48a14c65fb4d033405619c11",
+    "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4b1cda32808f9b0fc17dd0945072f73cf7b3007b",
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   },
+   "outputs": {
+    "decor.svg": "c4e0f17ec92fb6ca5afd6572840dcad29bd4936e",
     "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414"
    }
   }
