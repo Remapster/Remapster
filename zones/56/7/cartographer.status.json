@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -110,7 +127,7 @@
   },
   {
    "id": "store-cave-lofts",
-   "text": "The two timber lofts at 19 yalm are on floor-L1 with an edge where they drop to the cave floor. The gap of 5 px between each loft and the west wall is left out. The barred storerooms under them have no outline: they are not in the brief's rooms, and the game map shows neither. Wooden stairs go up to the south loft from (1116, 938) to (1116, 948); no stairs lead to the north loft.",
+   "text": "The two timber lofts at 19 yalm are on floor-L1 with an edge where they drop to the cave floor. The gap of 5 px between each loft and the west wall is left out. The barred storerooms under them have no outline: they are not in the brief's rooms, and the game map shows neither. Wooden stairs go up to the south loft from (1116, 938) to (1116, 948); no stairs lead to the north loft. The edge between these stairs and the loft ends at (1112, 945) on purpose: people step from the head of the stairs west onto the loft there.",
    "applies_to": {
     "box": [
      1086,
@@ -198,6 +215,21 @@
    },
    "outputs": {
     "drawing.svg": "ec709e8da9f68525a87f55520f7b90849d38e085"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   },
+   "outputs": {
+    "drawing.svg": "a605d74f4d68949d49f422e7d23393411d1b231c"
    }
   }
  ]

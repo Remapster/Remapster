@@ -1,6 +1,10 @@
-# Periqia, map 56/7: round r0
+# Periqia, map 56/7
 
-First drawing. There were no remarks and no findings to answer.
+## Round r1
+
+- **F001**, fixed: the edge beside the stairs of the south loft (`ledge-19`) ended 6 px from the wall, and compose closed that gap. It now ends 9 px away, and the way from the stairs onto the loft is open in the preview. Nothing else in the drawing changed.
+
+The rest of this report is about the first drawing, round r0, and still holds. There were no remarks.
 
 ## What is drawn
 
