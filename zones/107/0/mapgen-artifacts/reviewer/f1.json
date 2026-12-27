@@ -1,0 +1,15 @@
+{"coverage":{
+"L-9":"coast on the bank edge, the rock in the sea is there as on the game map; road right",
+"L-10":"road ends as in the texture, coast right; the west wall of the lighthouse chamber is missing beside its arch, and the arch's steps are not drawn",
+"M-10":"the lighthouse tower touches the coast line and lies over the chamber's east wall, which shows as a dark lump; the coast itself is right"},
+"new":[
+{"role":"decorator","cell":"M-10/a2","box":[1594,1236,1624,1292],"ids":["lighthouse","lighthouse-gallery","lighthouse-band"],"severity":"medium","category":"readability",
+"title":"The lighthouse tower runs into the coast and into the wall of its chamber",
+"text":"Two places make Morhen Lighthouse hard to make out. 1) The right side of the tower lies nearly on the chamber's east wall wall-t4b00b: between (1617, 1268) and (1622, 1283) only a dark lump sticks out beside the tower, and nobody can tell it is a wall. 2) The right end of the gallery, at (1616, 1248), touches the coast line wall-5 at (1618, 1250), so the two run together. Right looks like this: the tower stays whole and upright, with its foot on the closed part south of wall-11; its outline keeps clear paper or floor, about 3 px or more, from the coast; and the east wall of the chamber is either plainly seen as a line of its own or wholly behind the tower. A slimmer tower, or one a few px farther west, may do it. The game map (box 1584 to 1622, 1226 to 1276) draws a slim tower on a wide round base, which is also how it looks in 3D. The arch in the north-west has to stay in sight."},
+{"role":"cartographer","cell":"L-10/d2","box":[1582,1254,1592,1272],"ids":["wall-t4b00b","floor-2"],"severity":"medium","category":"correctness",
+"title":"The opening of the lighthouse chamber is twice as wide as its arch",
+"text":"wall-t4b00b leaves the chamber open from (1587, 1257) to (1585, 1270), about 13 px. In the texture (with --filter dark) and in 3D (mg view at 1576,1254, yaw 125) the arch is only the north-west face, from about (1589, 1256) to (1585, 1261), some 6 to 7 px. South of it the stone wall goes on, along the west side from about (1585, 1261) to (1585, 1270); walkable.geojson has its gap there too. Right looks like this: the wall runs on from (1585, 1270) north to about (1585, 1261), and the chamber is open only at the arch, with floor-2 following that edge."},
+{"role":"decorator","cell":"L-10/d2","box":[1583,1254,1591,1263],"ids":["floor-2"],"severity":"low","category":"missing",
+"title":"The steps at the arch of the lighthouse are not drawn",
+"text":"A short flight leads up through the arch into the chamber: the 3D view at 1576,1254, yaw 125, shows about four steps, and the texture has their lines from about (1585, 1261) to (1589, 1256). F-08 asks for stairs that lead into a building, and both Bastok gates on this map have theirs. Right looks like this: one or two rm-s-stair lines across the climb, in the arch only, once the cartographer has set its width."}
+]}
