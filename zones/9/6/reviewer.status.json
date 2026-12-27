@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -182,7 +182,38 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #395",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b9426c3b158125062363938f9fecf781da874f96",
+      "drawing.svg": "ee8750d33f577ecc7db046f69ab099d3bd3a18a3",
+      "labels.json": "40b525ea85a71a096a9c239ffa6314c48cf75046",
+      "map.svg": "5706c2fddca26bbee574602db1518f57a420a5ed"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-8/c2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the label Elevator can hardly be read on the pit"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "the shaft's wall is angular behind the balcony"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -195,7 +226,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+      "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+      "walkable.geojson": "445ca642e944d99d078b0ce2a77f586d4f5cf27b"
+     },
+     "cartographer": {
+      "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+      "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+      "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+      "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+      "walkable.geojson": "445ca642e944d99d078b0ce2a77f586d4f5cf27b"
+     },
+     "decorator": {
+      "drawing.svg": "ee8750d33f577ecc7db046f69ab099d3bd3a18a3",
+      "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+      "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+      "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+      "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+      "walkable.geojson": "445ca642e944d99d078b0ce2a77f586d4f5cf27b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -238,6 +297,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 3 started: regeneration ticket #395; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
