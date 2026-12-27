@@ -1,0 +1,110 @@
+{
+ "format": "remapster-findings/2",
+ "map": "157/8",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:13Z",
+   "reviewed": {
+    "decor.svg": "aff4015faaf9584143b51ad6de8039bd2cb14545",
+    "drawing.svg": "2cda31aba9d80a9ce9504bab1b3f6846ff4e9688",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d2d14500dc3ebe7b8b0ac54cc3e1c9284e365bd5"
+   },
+   "coverage": {
+    "F-6": "stair down to 157/7 fades out past the cut, treads stop before the fade; two small blemishes of the fade, at the rim and at the top of the round middle",
+    "G-6": "north bay is one clean arc and joins its neighbours; rim beside the stair is there",
+    "F-7": "west bay and the stair's outer edge meet; the edge tapers where the drop runs out at the stair's top",
+    "G-7": "way onto the stair down is open; round middle has its rim line; pillar left out as on the game map",
+    "H-6": "northeast side of the hall is one smooth arc, joins at the cell's foot",
+    "I-6": "stair ring with treads; its top is closed by ledge-1, a 12 yalm drop to the hall, as the handoff says",
+    "H-7": "two arcs meet in clean corners, pillars left out as on the game map",
+    "I-7": "hall wall joins the ring at 1159,832; the inner floor is open to the hall; shadow at the drop is meant",
+    "J-6": "treads run evenly from ring to ring, nothing pokes out",
+    "J-7": "foot of the stair open to the west; east bay joins the ring; shadow under the stair's outer drop is meant",
+    "I-8": "southeast wall steps in with clean corners; four pillars left out as on the game map",
+    "J-8": "east bay ends in one arc at the cell's west edge, clean",
+    "F-8": "southwest bay is one arc, joins the next in a clean corner",
+    "G-8": "wall steps in with clean corners; pillars left out as on the game map",
+    "F-9": "ring and treads of the southwest stair are even and join",
+    "G-9": "hall wall and the stair's ring are apart and clean",
+    "H-8": "middle block closed all round, slightly bowed as in the data; the game map's square is the simpler form",
+    "H-9": "south bay is one even arc, both corners join",
+    "I-9": "hall wall and the southeast stair's ring are apart; treads even",
+    "F-10": "ledge-3 is the top of the stair to 157/9; ring and treads clean",
+    "G-10": "corridor walls straight and joined to the ring; foot of the stair open to the south",
+    "H-10": "round room open to the corridor on both sides; the hole is filled to its line; the thin ring is the grating's edge, unfilled, so decor-check's line is no fault",
+    "J-9": "ring and treads of the southeast stair even, nothing pokes out",
+    "I-10": "corridor joins the ring; foot of the stair open to the west; ledge-2 is the top to 157/9",
+    "J-10": "stair's foot and outer ring clean; the free end at 1216,1235 is the open side of the stair"
+   },
+   "summary": "The eighth floor reads at once: hall, middle block, corridor, round room and four spiral stairs stand as on the game map, with true shapes. Every way is open, every wall joins, and the drops round the stairs have their lines. Only two small blemishes at the fade of the northwest stair are left, both for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "F-6/d3",
+   "box": [
+    819,
+    776,
+    833,
+    808
+   ],
+   "ids": [
+    "floor-2",
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A pale strip with a stepped edge is left beside the rim, where the way fades",
+   "text": "On the west side of wall-1, from about y 777 to 800, the floor of the way to 157/7 stays pale in a strip 2 to 3 px wide, while the floor beside it has faded to paper. The strip ends in small square steps. It shows from zoom 6 on. Right is a fade that runs evenly up to the wall line, with no strip.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "F-6/d4",
+   "box": [
+    825,
+    809,
+    835,
+    816
+   ],
+   "ids": [
+    "wall-1",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ring round the stair's middle pales and ends in a square cut just before it joins",
+   "text": "compose carries the wall round the northwest side of the stair's round middle, along floor-2. Its last 5 px, near 830,812, go pale in the fade and dark again, and the end is cut square with a small notch where it should run into wall-1 at 836,813. Right is a line of even strength that ends inside wall-1 (W-04).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

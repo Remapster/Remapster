@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "aff4015faaf9584143b51ad6de8039bd2cb14545",
+      "drawing.svg": "2cda31aba9d80a9ce9504bab1b3f6846ff4e9688",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d2d14500dc3ebe7b8b0ac54cc3e1c9284e365bd5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "F-6/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "A pale strip with a stepped edge is left beside the rim, where the way fades"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-6/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The ring round the stair's middle pales and ends in a square cut just before it joins"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+      "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+      "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+     },
+     "cartographer": {
+      "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+      "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+      "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+      "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+      "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+     },
+     "decorator": {
+      "drawing.svg": "2cda31aba9d80a9ce9504bab1b3f6846ff4e9688",
+      "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+      "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+      "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+      "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+      "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
