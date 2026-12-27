@@ -109,7 +109,7 @@ pub type Side = [Option<f32>; 2];
 
 /// Only which map a player sees depends on them, so a bad list costs no more than that: the game's number counts then.
 fn decks<'de, D: Deserializer<'de>>(from: D) -> Result<Vec<Deck>, D::Error> {
-    /// Everybody near the player is looked for in each, five times a second.
+    /// Everybody near the player is looked for in each, five times a second. The pack tool stops at more.
     const MANY: usize = 100;
     #[derive(Deserialize)]
     #[serde(untagged)]

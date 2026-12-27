@@ -214,8 +214,8 @@ def build(atlas, folder):
         ship = atlas.ship(m.zone)
         decks = {'decks': atlas.zones[ship]['decks']} if ship is not None else {}
         zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'maps': {}, **decks})
-        # The decks of a ship have the names of the one that it looks like
-        named = home if home.zone == ship else m
+        # The decks have the names of the ship that this one looks like
+        named = home if ship not in (None, m.zone) and home.zone == ship else m
         # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
         own = named.entry['name'] if named.entry['name'] != atlas.zones[named.zone]['name'] else None
         zone['maps'][m.id] = {'file': name, 'name': own, 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y,
