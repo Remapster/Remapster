@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5b9a215708f4826946bcf4a21342f10b8715d125",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "exit-names",
-   "text": "The game map names one exit, Horutoto Ruins, with an arrow pointing down. Here the road past z4p0 runs down and then west to (704, 672), so its arrow starts there and points west, and the name is the zone's, Inner Horutoto Ruins. The two exits to Full Moon Fountain are not on the game map. They lie about 280 px apart, so each has its own name.",
+   "text": "The game map names one exit, Horutoto Ruins, with an arrow pointing down. Here the road past z4p0 runs down and then west to (698, 672), so its arrow starts there and points west, and the name is the zone's, Inner Horutoto Ruins. The two exits to Full Moon Fountain are not on the game map. They lie about 280 px apart, so each has its own name.",
    "applies_to": {
     "box": [
      238,
@@ -60,31 +78,13 @@
    "at": "2026-12-27"
   },
   {
-   "id": "fountain-arrow",
-   "text": "The arrow of exit z4p6 points south from the open end of its short road, though that piece points west: the real way turns south under the way of z4p0, and an arrow to the west would run into that way.",
-   "applies_to": {
-    "box": [
-     736,
-     660,
-     784,
-     752
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
    "id": "one-way-size",
-   "text": "The red one-way arrow at the drop (779, 672) has the stencil's own size and is wider than the corridor, so its head lies over both walls and its tail ends beside the way of z4p0. The drop is judged from the shapes only.",
+   "text": "The red one-way arrow at the drop (779, 672) has the stencil's own size and is wider than the corridor, so its head lies over both walls. The drop is judged from the shapes only.",
    "applies_to": {
     "box": [
-     735,
+     745,
      651,
-     847,
+     857,
      691
     ]
    },
@@ -112,6 +112,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "fountain-exit-stairs",
+   "text": "New with the changed floorplan: the way past z4p6 has treads on both sides of the crossing, x 746 to 758 and y 682 to 694, as the height map falls there from -12 to -20. None are drawn under the upper way. The tail of the red arrow lies on the first of these flights.",
+   "applies_to": {
+    "box": [
+     730,
+     666,
+     762,
+     698
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -130,6 +148,23 @@
    "outputs": {
     "decor.svg": "2f808f0fc726fda2c71ef2b4a72540430976229d",
     "labels.json": "4a8c2b5857ab86ba6d6df19cf7260253a7a2ca04"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5b9a215708f4826946bcf4a21342f10b8715d125",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   },
+   "outputs": {
+    "decor.svg": "3e4ae6d149d71b13754813938b2d5460099ce683",
+    "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85"
    }
   }
  ]
