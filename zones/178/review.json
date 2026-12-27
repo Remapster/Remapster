@@ -1,0 +1,430 @@
+{
+ "format": "remapster-findings/2",
+ "map": "178",
+ "next_id": 12,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:46Z",
+   "reviewed": {
+    "178/15": "871bb039934d4cdf1ac3909c35a6f98af059e643",
+    "178/2": "706037648a745fc3fe665f9944a51533bb7009b1",
+    "178/3": "b9ad8062af9600acf21517fff0231b237f00887a",
+    "178/4": "4bdfaeaba89f26059c6daabef36cf3d29dadd904",
+    "178/5": "a67b6de24e0c49ad9855e856f13418a62e1601db"
+   },
+   "summary": "The five maps fit together: titles and exit names agree, both passages from 178/2 are open, and no floor is on two maps. What does not fit is how two repeated things are drawn: the water basins have two colours and different outlines, and the warp platform is drawn in five ways.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "178/3",
+   "role": "decorator",
+   "cell": "F-7",
+   "box": [
+    790,
+    918,
+    856,
+    984
+   ],
+   "ids": [
+    "water-channel-nw",
+    "water-channel-ne",
+    "water-channel-sw",
+    "water-channel-se"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The basins have the river colour here and the pond colour on 178/2 and 178/5",
+   "text": "The same water basins have two colours in this zone: maps 178/2 and 178/5 fill them with rm-f-pond, this map with rm-f-water. The data has the same model on all four maps (a sunken basin at the edge of a hall), and the game map gives them one colour. They are small closed basins, no sea, lake or river, so the greener pond colour is the right one (S-03, Z-01). Right: class rm-f-pond on the four shapes named here; their outlines stay. Also in: J-7, F-9, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "178/15",
+   "role": "decorator",
+   "cell": "J-7",
+   "box": [
+    1302,
+    872,
+    1368,
+    935
+   ],
+   "ids": [
+    "water-alcove-nw",
+    "water-alcove-sw",
+    "water-alcove-ne",
+    "water-alcove-se"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The basins have the river colour here and the pond colour on 178/2 and 178/5",
+   "text": "The same water basins have two colours in this zone: maps 178/2 and 178/5 fill them with rm-f-pond, this map with rm-f-water. The data has the same model on all four maps (a sunken basin at the edge of a hall), and the game map gives them one colour. They are small closed basins, no sea, lake or river, so the greener pond colour is the right one (S-03, Z-01). Right: class rm-f-pond on the four shapes named here; their outlines stay. Also in: F-7, F-10, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "178/2",
+   "role": "cartographer",
+   "cell": "D-5",
+   "box": [
+    424,
+    596,
+    492,
+    664
+   ],
+   "ids": [
+    "wall-t3945e",
+    "wall-1",
+    "wall-4",
+    "wall-t3a98d",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The basins are plain wedges here and have a narrow neck on the other maps",
+   "text": "On 178/3, 178/5 and 178/15 a basin has a round end in the hall, a narrow neck and a wider outer end, as the game map draws it on this map too. Here the outline is one straight-sided wedge that takes in the banks with their posts on both sides of the neck, so the same basin looks like another thing (Z-01, M-03). The texture shows the dark water narrowing between those banks. Right: the outline goes in along the water at the neck, as ledge-tb6adb on 178/3 does, and keeps its place at the hall's edge. It shows at all twelve basins of the map.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "178/2",
+   "role": "decorator",
+   "cell": "D-5",
+   "box": [
+    424,
+    596,
+    492,
+    664
+   ],
+   "ids": [
+    "basin-1",
+    "basin-2",
+    "basin-3",
+    "basin-4",
+    "basin-5",
+    "basin-6",
+    "basin-7",
+    "basin-8",
+    "basin-9",
+    "basin-10",
+    "basin-11",
+    "basin-12"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The water of the basins is a plain wedge here and has a narrow neck on the other maps",
+   "text": "The fills have the same wedge outline as the cartographer's lines round them, for which there is a finding of its own. Right: each fill follows the new outline of its basin, with the round end, the narrow neck and the wider outer end of 178/3, 178/5 and 178/15 (Z-01). The pond colour stays. It shows at all twelve basins of the map.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "178/15",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1068,
+    878,
+    1118,
+    914
+   ],
+   "ids": [
+    "platform-north",
+    "platform-north-ramp",
+    "platform-south",
+    "platform-south-ramp"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two warp platforms are closed shapes in the paper colour, on the other maps open floor",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. Here each is a closed landmark filled with the paper colour, which reads as a thing people walk round, though they walk up the ramp and warp from it. Right: take out these four shapes, so that the floor shows; the cartographer has a finding for the ledge. Also in: H-10 (platform-south).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "178/15",
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1068,
+    878,
+    1118,
+    914
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two warp platforms have no ledge, on the other maps they do",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. Here no wall line stands on the drop, so there is no shadow at its foot either (W-05, H-06); only the decorator's landmark marks the place, and that is to go. Right: draw the ledge round each platform and along both sides of its ramp, as ledge-1 on 178/5, open at the ramp's foot: north platform round (1086, 896) with the ramp to the east, south platform round (962, 1280) with the ramp to the west. Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "178/2",
+   "role": "decorator",
+   "cell": "E-6",
+   "box": [
+    558,
+    740,
+    594,
+    790
+   ],
+   "ids": [
+    "teleporter-pad-1",
+    "teleporter-pad-2",
+    "teleporter-pad-3",
+    "teleporter-pad-4",
+    "teleporter-pad-5",
+    "teleporter-pad-6",
+    "teleporter-pad-7",
+    "teleporter-pad-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The warp platforms have an inner ring that the other maps do not draw",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map has a second, thin ring inside each platform. The game map draws none. Right: leave out these eight rings; the ledges stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "178/3",
+   "role": "decorator",
+   "cell": "F-5",
+   "box": [
+    760,
+    608,
+    808,
+    648
+   ],
+   "ids": [
+    "stairs-warp-nw",
+    "stairs-warp-ne",
+    "stairs-warp-sw",
+    "stairs-warp-se"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stair lines on the ramps of the warp platforms",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map draws stairs on the ramp. The texture and the height map show an even slope without steps, which is plain floor (F-08). Right: leave out these four sets of stair lines. Also in: J-5, F-11, J-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "178/4",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1060,
+    876,
+    1110,
+    916
+   ],
+   "ids": [
+    "stairs.dais-na-1",
+    "stairs.dais-na-2",
+    "stairs.dais-na-3",
+    "stairs.dais-na-4",
+    "stairs.dais-nb-1",
+    "stairs.dais-nb-2",
+    "stairs.dais-nb-3",
+    "stairs.dais-nb-4",
+    "stairs.dais-sa-1",
+    "stairs.dais-sa-2",
+    "stairs.dais-sa-3",
+    "stairs.dais-sa-4",
+    "stairs.dais-sb-1",
+    "stairs.dais-sb-2",
+    "stairs.dais-sb-3",
+    "stairs.dais-sb-4"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stair lines on the ramps of the warp platforms",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map draws stairs on the ramp. The texture and the height map show an even slope without steps, which is plain floor (F-08). Right: leave out these sixteen stair lines. Also in: G-8, H-10, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "178/5",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    932,
+    812,
+    980,
+    852
+   ],
+   "ids": [
+    "warp.west.ramp-foot",
+    "warp.west.ramp-top",
+    "warp.east.ramp-foot",
+    "warp.east.ramp-top"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two lines close the ramp of each warp platform",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map draws a line across the foot and the top of the ramp, where people walk up. Right: leave out these four lines. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "178/4",
+   "role": "decorator",
+   "cell": "J-6",
+   "box": [
+    1218,
+    734,
+    1252,
+    766
+   ],
+   "ids": [
+    "stone.north-rock",
+    "stone.north",
+    "stone.south-rock",
+    "stone.south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The standing stones are drawn on this map only",
+   "text": "The same standing stone with a sign on it is in the halls of 178/2, for instance at (1004, 981) and (1044, 940), and of 178/3, for instance at (748, 917), and neither map draws it. No game map of the zone shows one. One kind of thing is drawn one way in a zone (Z-01), and what is shown comes from the game map (M-03). Right: leave out the four shapes here. Also in: F-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "178/2",
+  "178/3",
+  "178/4",
+  "178/5",
+  "178/15"
+ ]
+}
