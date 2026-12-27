@@ -1,9 +1,10 @@
-# Decorator, map 110/0, round r1
+# Decorator, map 110/0, round r0, regeneration
 
 ## This round
-- F002, fixed: no cypress lies over the road or another tree. 17 are moved or made smaller; cypress-14 and cypress-24 are removed, as the strip between road and massif is too narrow for them.
-- cypress-5 and cypress-6 clear the road and the wall by only 0.5 to 1 px.
-- The changed ledge-tf6445 touches nothing of the decor, and the way beside it is free.
+- The ticket: the names of waters stand at the places of water-names.json. Bastore Sea and Fountain of Promises are exactly there. Fountain of Partings is 19 px lower, clear of the grid line at y 1216.
+- The two fountains now have the type for ponds, which is smaller than before. They keep the leaders of the game map.
+- The sea is drawn anew along the present coast, wall-9 to wall-12, which had changed at both ends. It runs on without a gap under Bastore Sea to the edge of the map; compose fades it.
+- The rest of the decor and the labels is as before. There were no open findings and no remarks.
 
 ## Drawn
 - The sea in the north and east, from the game map's coast; the four ponds, with a thin edge.
@@ -14,6 +15,8 @@
 - No stairs: I saw none in the texture at the scale I looked at; the bridges and gatehouses were not searched closely.
 
 ## Unsure
+- The leaders of the two fountains: the style guide gives names of ponds none, but without one it is not clear which pond is meant.
+- The sea fades to paper in the south-east and north-west, where the game map has it coloured. That is the fade of compose (S-05).
 - Names of the three bridges: on the land beside each bridge (N-06), not on the sea where the game map prints them.
 - Three exit labels lie on the sea, as the bridges end there.
 - Brutus's Field: moved into the open ground south-east of its printed place and made smaller. `labels` still reports it near shell-5; in the preview the letters are clear of it.
