@@ -1,4 +1,11 @@
-# Cape Teriggan, 113/0, round r0
+# Cape Teriggan, 113/0
+
+## Round r1
+
+- F005: fixed. The two rocks wall-19 and wall-20 are redrawn as small rounded outlines at their place in the texture, and the floor follows them. Nothing else changed.
+- The brief changed only by my own handoff notes, so it asked for no change.
+
+## Round r0
 
 There were no remarks and no findings to answer.
 
@@ -12,7 +19,7 @@ There were no remarks and no findings to answer.
 
 ## Changed on purpose
 
-- Five small rocks close to a cliff stand up to about 3 px off their true place, and one near (1000, 1079) about 2 px, so that a gap shows between rock and wall. One rock at (920, 826), nearly touching the cliff, is left out.
+- Four small rocks close to a cliff, near (900, 663), (1156, 888), (1060, 1047) and (1000, 1079), stand 2 to 3 px off their true place, so that a gap shows between rock and wall. One rock at (920, 826), nearly touching the cliff, is left out.
 - The last pieces of the coast near (1240, 1220) lie up to about 15 px outside the game map's line, to clear the end of the beach tunnel.
 
 ## Unsure
