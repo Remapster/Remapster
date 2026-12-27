@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65",
- "next_id": 8,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -18,6 +18,18 @@
     "65/2": 2,
     "65/3": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:15Z",
+   "reviewed": {
+    "65/1": "e51c18a76ef3d1f98247d1b2acd9cba6cca3bea5",
+    "65/2": "51cb085374f4bb2590565a2d992f295e37a436fc",
+    "65/3": "db53e8b1309e896136d0c7129b2a9a1bd096c86a"
+   },
+   "summary": "The ways between the maps now fit: straight, open, and dashed alike. On 65/3 the streams still do not show, as the floor covers them, and the big huts stand the other way round than on 65/1. The big doors of 65/1 lack the narrow openings that 65/2 and 65/3 have.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -38,7 +50,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way out at the west side is cut off square, with no short piece past it",
@@ -50,6 +62,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The way goes on west from (1152, 736) and fades out, as wide as before and with no seam, like the open ends of 65/1."
     }
    ]
   },
@@ -70,7 +89,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two west passages to 65/1 turn off at a slant",
@@ -82,6 +101,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both ways now go on straight, one due west and one due north, in line with 65/1. Their faded ends just touch near (704, 800), which is where the ways of 65/1 lie."
     }
    ]
   },
@@ -104,7 +130,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The passages have solid sides here and dashed ones on 65/1",
@@ -116,6 +142,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all four are dashed past the edge, as on 65/1."
     }
    ]
   },
@@ -144,6 +177,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The finished map still shows no stream, as floor-1 covers both; the cut is a new finding for the cartographer. One thing is left for the decorator: the streams here have `rm-f-water`, and those of 65/1 `rm-f-pond`, so once they show they would have another colour. Both beds are closed at each end, standing water like the pools beside them. Right: `rm-f-pond` for the fill here too; the shapes and the edge stay."
     }
    ]
   },
@@ -160,7 +200,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pair of small round huts at the doors _1tj and _1tk is missing",
@@ -172,6 +212,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The two small round rooms stand at the doors and look like the pairs on 65/1, in size and in line."
     }
    ]
   },
@@ -206,6 +253,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The huts now have the size and the ring, but they stand the other way round. My text did not say this clearly. On 65/1 the round side points away from the court, into the hill, and the side to the court is a shallow front that bulges about 7 px. Here the round side points into the court and a straight line with square corners stands out in the land. Right, for house-north, after `house.f8`: M877,912 L883,912 L888,916 L896,919 L906,916 L913,912 L916,912 C916,900 908,893 896,893 C885,893 877,900 877,912 Z. The other three are the same shape, turned: the round side south for house-south and house-east, west for house-west. The ring is thinner and paler on 65/1: `rm-s-decoration`, radius 6, in the middle of the half circle, at (896, 905) for house-north. Where the court's wall then no longer reaches a hut, tell the cartographer."
     }
    ]
   },
@@ -225,7 +279,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock on the mound is empty here and filled on 65/1",
@@ -234,6 +288,72 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The rock has the same colour as on 65/1, and creases of the same kind. They are not the same lines, but it reads as the same thing."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "65/3",
+   "role": "cartographer",
+   "cell": "G-7/b4",
+   "box": [
+    770,
+    930,
+    1175,
+    1110
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "floor-1 lies over both streams, so none shows",
+   "text": "The decorator has drawn `water.stream-west` and `water.stream-east` along the banks (F004), but floor-1 is one whole piece over them and compose puts water under the floor. The finished map still shows plain floor in both courts. On 65/1 floor-1 has a hole for each stream, and there they show. Nobody walks in the beds: the walkable floor has a gap there. Right: cut the outlines of the two streams out of floor-1 (`fill-rule=\"evenodd\"`, as on 65/1). The walkways floor-2 and floor-3 stay whole over them. If this is already raised on the map itself, it is the same fault.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "65/1",
+   "role": "cartographer",
+   "cell": "G-6/c3",
+   "box": [
+    884,
+    760,
+    908,
+    776
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The four big doors do not show as on the other two maps",
+   "text": "65/2 and 65/3 draw the narrow opening of each big door across the way: two short built lines from the sides, about 6 px apart, as at (736, 992) and (1280, 1088) on 65/3 and at (1184, 704) on 65/2. The doors on 65/1 are the same, 4.0 yalms wide, which is about 6 px, but their ways run through at 10 to 12 px with no such lines: `_1t1` at (896, 768), `_1t3` at (544, 1184), `_1t4` at (1216, 1344) and `_1t5` at (1216, 1472). A doorway has its true width (R-06, Dungeon), and one kind of thing has one style (Z-01). Right: the same two short `rm-s-wall_built` lines at each, with the opening as wide as the door. Also in: D-9, J-11, J-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
