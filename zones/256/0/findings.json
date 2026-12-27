@@ -328,6 +328,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right, this front was left out by mistake. wall-48 now goes round it: 1130,1172 - 1143,1159 - 1170,1186 - 1157,1199, open to the lane between the two corners, and floor-23 fills it. For the decorator: front.lane has to go, and the step lines belong along the line 1130,1172 to 1157,1199.",
+     "changed": [
+      "wall-48",
+      "floor-23"
+     ]
     }
    ]
   },

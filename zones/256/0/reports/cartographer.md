@@ -25,3 +25,7 @@ First drawing. No findings and no feedback to answer.
 - The city wall at half strength: the game map draws it as strong as the rest.
 - South-west of the town the pictures are blank, so the coast behind the Mummers' Coalition and the residence partly follows the game map.
 - What the last checks still list: free ends of ledges, gangways, the coast and the city wall; "no line" at the doors of the halls; drops at hall walls, crates, fountain steps and low steps.
+
+## r1
+- F007, fixed: the shop front at I-9 (1130,1172 to 1157,1199) is open floor with walls on its three other sides. It had been left out by mistake.
+- Compared all walkable floor with the drawn floor for more of the kind. No other deep shop front is missing. What stays out: the closed yards beside the halls, the porches of single doors, and a shallow nook with a porch on the south side of the east street (1225,1116 to 1255,1131), which the game map draws straight.
