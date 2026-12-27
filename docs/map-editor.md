@@ -2,7 +2,7 @@
 
 Move, restyle, add and remove the labels of a finished map by hand, in your browser. Everything runs on your own computer. Nothing reaches the others until you send it with git.
 
-You need a GitHub account that can see this repository, and about 1 GB of free disk space. You do not need the game or Claude.
+You need a GitHub account that can see this repository, and about 2 GB of free disk space. You do not need the game or Claude.
 
 - [Set up on Windows](#set-up-on-windows), once
 - [Set up on Linux](#set-up-on-linux), once
