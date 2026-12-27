@@ -1,0 +1,117 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "keep",
+   "why": "the floor of the keep: the great hall, the room blocks north and south, the stair loops and the corridor to the Baileys",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 7,
+     "why": "ceilings and roofs over every room and corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      242.0,
+      256.3,
+      254.0,
+      271.7
+     ],
+     "h": [
+      2.5,
+      45
+     ],
+     "why": "capitals and tie beams of the six pillars in the hall: ornament over the hall floor, nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      266.0,
+      262.0,
+      310.0,
+      266.0
+     ],
+     "h": [
+      2.5,
+      10
+     ],
+     "why": "cross beams under the corridor's ceiling: ornament, nobody gets there"
+    }
+   ]
+  },
+  {
+   "name": "gallery",
+   "why": "the strip of map 162/2's gallery, 16 yalms up on the hall's east wall, that this map's data holds",
+   "target": [
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      263.0,
+      255.9,
+      265.8,
+      272.1
+     ],
+     "h": [
+      15.5,
+      16.8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the hall's ceiling and upper wall over the gallery"
+    },
+    {
+     "op": "drop",
+     "box": [
+      190,
+      180,
+      330,
+      256
+     ],
+     "why": "everything north of the gallery strip: it is in the keep trim"
+    },
+    {
+     "op": "drop",
+     "box": [
+      190,
+      272,
+      330,
+      340
+     ],
+     "why": "everything south of the gallery strip: it is in the keep trim"
+    },
+    {
+     "op": "drop",
+     "box": [
+      190,
+      256,
+      262,
+      272
+     ],
+     "why": "the hall west of the strip: it is in the keep trim"
+    },
+    {
+     "op": "drop",
+     "box": [
+      271.8,
+      244,
+      330,
+      272
+     ],
+     "why": "the corridor to the Baileys: it is in the keep trim"
+    }
+   ]
+  }
+ ]
+}
