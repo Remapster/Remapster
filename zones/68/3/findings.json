@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/3",
- "next_id": 4,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -210,6 +210,115 @@
      "text": "Unchanged: the light border still fades ledge-1, ledge-2, ledge-t7a2a1 and the walls beside them. ledge-t1541d is in K-8, which has not changed. It waits for compose and the editors."
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-10",
+   "box": [
+    908,
+    1230,
+    948,
+    1332
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The raised bank has no line, 68/4 draws the same one",
+   "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the two banks beside the shrine in the great chamber, round (925,1250) and (925,1310) have none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-10",
+   "box": [
+    1051,
+    1287,
+    1067,
+    1325
+   ],
+   "ids": [
+    "ledge-t504f0"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The pond has a full wall line toward the floor",
+   "text": "ledge-t504f0 runs between the floor and the pond as rm-s-wall, as strong as the cave wall, so the pond looks walled off. The same ponds on 68/2 and 68/6 have the thin edge there, rm-s-water_edge, as S-04 asks for ponds inside the floor. Right: the same line in the class rm-s-water_edge; the cave wall behind the pond stays.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-10",
+   "box": [
+    945,
+    1210,
+    989,
+    1354
+   ],
+   "ids": [
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The pillars look heavier than on the other maps",
+   "text": "The five pillars are drawn as rm-s-wall_built, sharp octagons with a thick line that nearly fills them. The same pillars on 68/5 and 68/7 are rm-s-wall: rounder, with a thin line and an open middle (W-01, closed outlines up to 16 px; Z-01). Right: the same outlines as rm-s-wall. Also in: G-10, H-11.",
+   "status": "open"
   }
  ]
 }
