@@ -26,12 +26,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "07a56f4f3f941ac46891a4434c6edb96ba1585a0",
+    "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+    "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "auction-gold",
-   "text": "The game map fills the whole auction house with gold. Remark auction-counter asks for a counter with the hall behind it, so the gold covers only the solid back and the two ends, and the hall from x 606 to the counter stays open floor.",
    "applies_to": {
     "box": [
      550,
@@ -40,6 +57,8 @@
      1152
     ]
    },
+   "id": "auction-gold",
+   "text": "The game map fills the whole auction house with gold. Remark auction-counter asks for a counter with the hall behind it, so the gold covers only the solid back and the two ends, and the hall from x 606 to the counter stays open floor.",
    "for": [
     "reviewer"
    ],
@@ -48,8 +67,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "sea-north",
-   "text": "The game map stops the northern water near y 448. It is drawn on to the north edge of the map (S-05), with the western cliff continued from the texture map (S-04). In the east it ends near x 1240 as on the game map, which shows plain ground there; water.webp marks only empty space, with no coast.",
    "applies_to": {
     "box": [
      685,
@@ -58,6 +75,8 @@
      700
     ]
    },
+   "id": "sea-north",
+   "text": "The game map stops the northern water near y 448. It is drawn on to the north edge of the map (S-05), with the western cliff continued from the texture map (S-04). In the east it ends near x 1240 as on the game map, which shows plain ground there; water.webp marks only empty space, with no coast.",
    "for": [
     "reviewer"
    ],
@@ -66,8 +85,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "water-flag-north",
-   "text": "water.webp marks no water in the box north of the plaza, though the texture map shows the same dark water there and the game map colours it. It is drawn as water.",
    "applies_to": {
     "box": [
      800,
@@ -76,6 +93,8 @@
      525
     ]
    },
+   "id": "water-flag-north",
+   "text": "water.webp marks no water in the box north of the plaza, though the texture map shows the same dark water there and the game map colours it. It is drawn as water.",
    "for": [
     "reviewer"
    ],
@@ -84,44 +103,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "labels-off-water",
-   "text": "The game map prints Kulatz Bridge, Galkan Bridge, Carmelide's Jewelry and Goldsmiths' Guild over water. By N-03 they are moved: the bridges' names along the bridges, the two shops' names to the land north of Gold Street.",
-   "applies_to": {
-    "box": [
-     400,
-     960,
-     1880,
-     1500
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "exit-labels-empty",
-   "text": "labels.json arrived empty, without the six exit labels. They were taken over from exits.json with their ids and links.",
-   "applies_to": {
-    "box": [
-     180,
-     320,
-     1700,
-     1730
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "towers-east",
-   "text": "The texture map shows four round towers near (1260,656), (1317,648), (1291,690) and (1260,700). The game map draws none of them, so they are left out.",
    "applies_to": {
     "box": [
      1245,
@@ -130,12 +111,68 @@
      715
     ]
    },
+   "id": "towers-east",
+   "text": "The texture map shows four round towers near (1260,656), (1317,648), (1291,690) and (1260,700). The game map draws none of them, so they are left out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "labels-by-editor",
+   "text": "Remark labels-balanced gives the place of fourteen labels, and they stand exactly there. Meant by it: Goldsmiths' Guild, Galkan Bridge and Port Bastok on open water, Kulatz Bridge across grid line y=1216, leaders that cross more than one line. It also says that Sororo, Metalworks, Harmodios's Music Shop, Gold Street, West Gate and South Gustaberg stay as they are today, so their leaders are unchanged too.",
+   "applies_to": {
+    "box": [
+     100,
+     220,
+     1880,
+     1850
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "firewater-over-fountain",
+   "text": "Firewater Circle stands over the upper rim of the fountain, in type region. Remark labels-balanced asks for it and puts it before N-03.",
+   "applies_to": {
+    "box": [
+     705,
+     980,
+     910,
+     1018
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "residential-one-name",
+   "text": "The exit exit.residential:zmrc has an empty text by remark labels-balanced: the one name Residential Area east of the yard serves both arrows.",
+   "applies_to": {
+    "box": [
+     1228,
+     730,
+     1830,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -173,6 +210,24 @@
    "outputs": {
     "decor.svg": "54a5c39a32a9d7215f8761aabae33fa990a65969",
     "labels.json": "c76a7a0b9ac9f41ae1c017c840d1ea103896c2cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "07a56f4f3f941ac46891a4434c6edb96ba1585a0",
+    "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+    "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+   },
+   "outputs": {
+    "decor.svg": "54a5c39a32a9d7215f8761aabae33fa990a65969",
+    "labels.json": "5d7fbdd98e57f84ae504da263b39c07f386161cd"
    }
   }
  ]
