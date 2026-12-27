@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -136,7 +153,7 @@
   },
   {
    "id": "plank-chamber",
-   "text": "The game map leaves this chamber out. The planks are laid floor with straight walls, the lower rock east of them is natural ground. No line runs between the two on purpose: the height map shows a step of 1.1 to 1.5 yalm there, but the floor people stand on drops only 0.87 yalm (-26.95 to -27.82, from mg view), under the climb of 1 yalm. The holes in the planks are broken boards, not pits. Plank steps lead down from the south, about (365,768) to (391,792): stairs for the decorator.",
+   "text": "The game map leaves this chamber out. The planks are laid floor with straight walls, the lower rock east of them is natural ground, with a ledge between the two (see plank-edge). The holes in the planks are broken boards, not pits. Plank steps lead down from the south, about (365,768) to (391,792): stairs for the decorator, open at both ends.",
    "applies_to": {
     "box": [
      344,
@@ -227,6 +244,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "plank-edge",
+   "meant": true,
+   "text": "The ledge along the planks' east edge closes off the rock beside them, and that is meant. It is drawn as on map 176/3 (F005). The visible drop is 1.1 to 1.5 yalm and a rope fence runs along it, but the floor people stand on drops only 0.87 yalm, the same on both maps, so by that measure they can step back up. No red arrow belongs here.",
+   "applies_to": {
+    "box": [
+     388,
+     684,
+     446,
+     782
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -258,6 +295,21 @@
    },
    "outputs": {
     "drawing.svg": "51a0213f13e2a36ea8b51b443fb5d5fbb8ac7899"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   },
+   "outputs": {
+    "drawing.svg": "b02fdd49c5e7afa04fde9d2f36176fbe94e474cd"
    }
   }
  ]

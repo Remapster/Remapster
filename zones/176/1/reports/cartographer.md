@@ -13,7 +13,7 @@ First drawing. There were no remarks and no findings.
 
 ## Left out on purpose
 - Five burrows in the south-east chamber, which lead nowhere.
-- Ledges round the shallow gravel dips, and at the step from the planks down to the rock east of them (0.87 yalm on the floor people stand on, though the height map shows 1.1 to 1.5).
+- Ledges round the shallow gravel dips, and (until r2, see F005) at the step from the planks down to the rock east of them (0.87 yalm on the floor people stand on, though the height map shows 1.1 to 1.5).
 - `svgq finish` still lists over a hundred drops with no line. Many of the tallest are in the trim `under-bridges` outside the south chamber, where the surveyor says not to use it. Others lie past the Norg zone line. I did not look at each of the smaller ones.
 
 ## Unsure
@@ -25,6 +25,13 @@ First drawing. There were no remarks and no findings.
 # Round r1
 
 - **F001**, fixed: the raised stage in the plank chamber has its ledge along y 652, open at the rope ramp (x 378 to 387). I had missed this drop in r0.
-- The planks' east edge was measured again because r0 gave its height without saying that the height map disagrees. It keeps no line.
+- The planks' east edge was measured again because r0 gave its height without saying that the height map disagrees. It kept no line in r1; r2 changed that.
 - `svgq lint` now names the short piece of ledge west of the ramp as a stub and a loose end; it is meant.
+- Nothing else in the drawing changed.
+
+# Round r2
+
+- **F005**, fixed: the planks' east edge has its ledge (`ledge-43`), as on map 176/3. It goes on along the east side of the stairs to the rock wall, where the drop is taller. The stairs stay open.
+- This reverses my choice of r0 and r1. The floor people stand on drops only 0.87 yalm there, under the climb of 1 yalm, and by that measure people can step back up. Map 176/3 has the same step with a line, so the two are now drawn alike.
+- Unsure: whether such a step should have a line at all. If not, it should be taken out on both maps.
 - Nothing else in the drawing changed.
