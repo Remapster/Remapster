@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "35/4",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -32,5 +32,45 @@
    "summary": "Five separate halls, each with an outer ring, a moat with two ramps, a raised middle and one arm to a six-sided room. Outlines, moats and ways match the data, and the middles are drawn after the game map. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    494,
+    1078,
+    530,
+    1112
+   ],
+   "ids": [
+    "north-hall.arm-ring",
+    "west-hall.arm-ring",
+    "east-hall.arm-ring",
+    "south-west-hall.arm-ring",
+    "south-east-hall.arm-ring"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The lift machines are drawn otherwise than on 35/2",
+   "text": "The machine at the end of each arm is one thin, closed ring here; 35/2 draws the same thing as a stronger ring, open towards the arm, with three legs. In 3D it is the same on both. One landmark has one drawing (Z-01), and that of 35/2 is nearest to its shape. Right: replace the five rings by the drawing of 35/2 at the same middles, each turned so that the opening faces its arm. Also in: G-5, L-6, G-12, K-12.",
+   "status": "open"
+  }
+ ]
 }
