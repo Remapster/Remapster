@@ -1,0 +1,157 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/4",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:22Z",
+   "reviewed": {
+    "decor.svg": "269e39a17b42b3a42b8bf9a7cd4eb6eb786b2b67",
+    "drawing.svg": "e7320914f2ca44c5527fa2c617fc6bc00a3f2f4c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3c69a419e3e86352677fbdb545f9feac14838c48"
+   },
+   "coverage": {
+    "G-7": "empty paper; the parapet strip and rock beyond the pillars are rightly left out",
+    "H-7": "low court, ledge with shadow and three platforms at their true place; two pillars are missing in the court, and the curved wall-1 shows corners",
+    "I-7": "empty paper but for the tip of the low court's corner, which joins cleanly",
+    "G-8": "west way and west chamber closed all round, both narrow doorways open at their true place",
+    "H-8": "hall and four column bases match the texture; the ways west, east and south are open. Doors _20n and _20t have no line: _20n is the drawn gap, _20t a lid in the floor there",
+    "I-8": "east way, middle chamber and start of the far way match the data; door _200 is an open gap as wide as the doorway",
+    "J-8": "the bend of the far way, walls join, nothing else here",
+    "H-9": "south way behind door _20n, closed at its shut double door; its stairs are drawn wider than they are",
+    "I-9": "west half of the east chamber, plain wall where the data has half pillars; clean",
+    "J-9": "east half of the east chamber, doorway at the top open; clean"
+   },
+   "summary": "The map is right in its shape: the hall, both side ways, the three chambers and every doorway lie where the data has them, and nothing closes a way. The low court reads as lower by its ledge and shadow. What is left are blemishes: two pillars missing in the low court, stairs drawn too wide, a curved wall with visible corners and the game map's second title line."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b3",
+   "box": [
+    990,
+    915,
+    1058,
+    928
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two free-standing pillars of the low court are not drawn",
+   "text": "Two thick pillars stand free in the low court, one on each side of the half-round platform, at about (996, 922) and (1052, 922). mg view from (1024, 880) to the south shows both, from floor to ceiling. walls.svg has their outlines as wall-t853b9 and wall-t526c8, about 6 by 7 px each, which is about 12 square yalms: over the 9 of W-08, so they are not among the small holes that are left out. The map shows plain floor there, and no handoff says why. Right: a small closed built outline at each of the two spots, with no hole or pit mark, as it stands round a pillar.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1012,
+    1108,
+    1036,
+    1132
+   ],
+   "ids": [
+    "stair-1110",
+    "stair-1115",
+    "stair-1120",
+    "stair-1125",
+    "stair-1130"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south stairs are drawn wider than they are",
+   "text": "The five lines run from x 1014 to 1034, almost from wall to wall. In the texture the steps lie only between about x 1018 and 1030; on both sides of them a smooth slope without steps goes up along the wall, and that stays plain floor (F-08). The cartographer's handoff south-way gives the same x 1018 to 1030. Right: the same five lines, at the same heights on the map, from x 1018 to 1030.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-7/c2",
+   "box": [
+    958,
+    868,
+    1090,
+    900
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The curved north wall shows corners",
+   "text": "drawing.svg has wall-1 as one true arc (radius 89 px). In map.svg it is nine straight pieces of about 16 px each, so the curve shows a corner at every joint, already at zoom 1. The game map has a smooth curve there. ledge-ted8fb is cut into straight pieces too, but they are short enough not to show. Right: the arc kept as an arc, or cut into much shorter pieces.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "H-2/c1",
+   "box": [
+    950,
+    190,
+    1100,
+    240
+   ],
+   "ids": [
+    "title.line"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The game map's second title line, Silver Sea Remnants, is missing",
+   "text": "Under the title the game map prints ~Silver Sea Remnants~, the only name on it besides the name of the zone. The finished map has \"Map #4\" there. The decorator left the name out of labels.json on purpose, as part of the title that mapgen adds (N-12), and that is right; so it has to come from the title. Right: Silver Sea Remnants in the line under the title, with or in place of the number, as the editors want it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
