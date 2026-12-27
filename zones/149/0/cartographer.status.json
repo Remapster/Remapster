@@ -1,0 +1,627 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "river-water",
+   "text": "The river has no floor: it is the space between its two walls, with water from wall to wall except on the gravel banks (floor with a thin shore line). The west arm ends open at (521,925) and the north arm at (1016,737), where wooden barriers stand in the river.",
+   "applies_to": {
+    "box": [
+     517,
+     720,
+     1270,
+     1460
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond",
+   "text": "Pond at Devil's Finger: the closed ledge is the drop to the water. The plank platform and its gangway stand over it on the upper level.",
+   "applies_to": {
+    "box": [
+     1226,
+     968,
+     1330,
+     1064
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wells",
+   "text": "Four pools at the ends of ways, and one at the south end of the river, have a wall round them, a ledge on the side of the floor, and no floor. The data has water about 7 yalm down in them. The game map shows three as small gold shapes, at (606,1001), (995,1240) and (1577,1122); the north one at (1129,740) and the south one at (1252,1448) are not on it.",
+   "applies_to": {
+    "box": [
+     586,
+     712,
+     1592,
+     1462
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "abbey",
+   "text": "Bellenorque Abbey is gold on the game map, so it has no room outline and doors _457 and _458 show no opening (R-06). Its floor is plain, for the gold shape to go on top. Steps lead up to its north door near (1041,1040).",
+   "applies_to": {
+    "box": [
+     1028,
+     1036,
+     1068,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift",
+   "text": "The plank bar at the west edge of the hill is the lift and its upper landing, open to the hilltop. The foot is below it on the terrace. It may want the label for a lift.",
+   "applies_to": {
+    "box": [
+     992,
+     1058,
+     1026,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hilltop",
+   "text": "The hilltop is walled all round on purpose: 5 to 6 yalm above the terrace, and reached by the lift. The double line is a trench; I drew it about 2 px wider than it is so that its two lines stay apart.",
+   "applies_to": {
+    "box": [
+     1008,
+     1012,
+     1090,
+     1110
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-mouth",
+   "text": "Passage z45a: the way dips into the hill at (1098,1076) and runs south under the terrace. It is drawn as a covered way with dashed sides on top of the terrace floor.",
+   "applies_to": {
+    "box": [
+     1088,
+     1066,
+     1118,
+     1106
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-extra",
+   "text": "Not on the game map, but walkable in the data: the north pool and its way, and the banks at the south end of the river. The four tunnels to Monastic Cavern are not on it either.",
+   "applies_to": {
+    "box": [
+     1016,
+     712,
+     1140,
+     762
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-bridges",
+   "text": "Two broken bridges, near (1110,1003) and (995,1115), are not drawn: they do not cross the river. The rocks that carried them in the water are left out too.",
+   "applies_to": {
+    "box": [
+     976,
+     990,
+     1132,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "short-tunnel",
+   "text": "The way past z454 is only 25 px long, as the way south of it would be cut otherwise.",
+   "applies_to": {
+    "box": [
+     1236,
+     1198,
+     1254,
+     1228
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "huts",
+   "text": "Raised hut floors in the camps are plain floor without a line, as the game map shows none.",
+   "applies_to": {
+    "box": [
+     660,
+     740,
+     1500,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-1",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1249,
+     1413,
+     1269,
+     1449
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-2",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     653,
+     1031,
+     694,
+     1050
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-3",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     717,
+     1031,
+     758,
+     1050
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-4",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     845,
+     1031,
+     886,
+     1050
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-5",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1031,
+     906,
+     1050,
+     946
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-6",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     519,
+     970,
+     538,
+     1010
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-7",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1223,
+     1354,
+     1242,
+     1394
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-8",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1063,
+     778,
+     1082,
+     818
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-9",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     585,
+     1063,
+     627,
+     1081
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-10",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     905,
+     1063,
+     947,
+     1081
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-11",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1125,
+     1064,
+     1142,
+     1103
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-12",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1070,
+     1117,
+     1117,
+     1133
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-13",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1010,
+     1117,
+     1050,
+     1131
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-14",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1227,
+     1428,
+     1243,
+     1456
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-15",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1177,
+     1304,
+     1198,
+     1324
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-16",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     536,
+     921,
+     556,
+     942
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-17",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1109,
+     1171,
+     1128,
+     1192
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-18",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1171,
+     1173,
+     1192,
+     1192
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-19",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     1080,
+     973,
+     1109,
+     985
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-bank-20",
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
+   "applies_to": {
+    "box": [
+     979,
+     1079,
+     991,
+     1105
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   },
+   "outputs": {
+    "drawing.svg": "348d5578a0189d83ed454cb9233fa157923a80f6"
+   }
+  }
+ ]
+}
