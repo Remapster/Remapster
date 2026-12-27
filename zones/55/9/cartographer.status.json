@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bc78f12435965ba6637dbb8c50b18835dd4f4f2b",
+    "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+    "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+    "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc",
+    "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "boulder-door",
+   "text": "The way between the north stack and the cliff is open on purpose. The rock that stands there in the data is the door _1js, a boulder that can be taken away; the game map shows the way open. svgq doors calls it walled through only because its box reaches past both sides.",
+   "applies_to": {
+    "box": [
+     950,
+     660,
+     975,
+     678
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates-at-the-passages",
+   "text": "The doors _1j7 and _1jf stand in the caves. Their walls are drawn as wide as the walked floor, 13 and 12 px; the door boxes are wider than that and reach into the rock.",
+   "applies_to": {
+    "box": [
+     790,
+     1172,
+     975,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-ledge",
+   "text": "A piece of shore cut off from the map by a cliff; it goes on on map 55/1. Nobody reaches it from here, so its lines are pale. The second way at (651,1344) is sea, so it has no floor.",
+   "applies_to": {
+    "box": [
+     655,
+     1316,
+     695,
+     1362
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-strip",
+   "text": "A strip behind high rock, with pale lines, as no way round the rock was found in the heights. The game map draws only the coast of the rock. Its straight south edge is where the data ends: no wall, no exit.",
+   "applies_to": {
+    "box": [
+     1228,
+     640,
+     1280,
+     706
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wrecks",
+   "text": "Each wreck is one hull outline with its deck as floor. The rails inside the hull and the narrow outer ledges have no lines, to keep it readable. The short line across each stern deck is the cabin front, about 3 yalm high. Stairs for the decorator: beside that line, on the other half of the deck, and over the whole width at the bow, near (1063,694) and (848,874).",
+   "applies_to": {
+    "box": [
+     815,
+     655,
+     1092,
+     908
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "planks",
+   "text": "Eight plank bridges cross water. Their banks are on walls-hidden; once water lies there compose leaves them out. The planks from the wrecks to the boulders are openings where hull and shore meet.",
+   "applies_to": {
+    "box": [
+     720,
+     680,
+     1170,
+     1165
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-in-the-sea",
+   "text": "Not drawn, as the game map leaves them out: the rock pillar at (1072,742), the small rocks at (659,1036) and (883,915), and the shoal at (845-895,1090-1150). The sea lies round and between all islets.",
+   "applies_to": {
+    "box": [
+     640,
+     900,
+     1090,
+     1155
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bc78f12435965ba6637dbb8c50b18835dd4f4f2b",
+    "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+    "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+    "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc",
+    "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+   },
+   "outputs": {
+    "drawing.svg": "75bb0568fe7b76bf11e82181634400c5850fb1e3"
+   }
+  }
+ ]
+}
