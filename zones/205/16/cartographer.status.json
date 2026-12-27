@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -40,7 +57,7 @@
   },
   {
    "id": "crater-centre",
-   "text": "The middle of the crater drops from about -67 to -79 and runs down to -87; its floor is walkable, so it is marked as a hole. The game map fills it gold-brown and its rock glows orange. I saw no separate lava surface in the pictures. The straight traced lines round it follow gaps in the walkable data and are left out.",
+   "text": "F002: the middle of the crater (about 976,974 to 1071,1070) is the glowing lava the game map draws in gold. The crater floor runs on under it, with no line and no hole; the lava shape is the decorator's (F003). The ground drops there from about -67 to -79 and on to -87; that edge has no line, as the lava's outline will stand on it. The straight traced lines round it follow gaps in the walkable data.",
    "applies_to": {
     "box": [
      976,
@@ -180,6 +197,41 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "tip-i10",
+   "meant": true,
+   "text": "F001: the small tip south of the cave at I-10 cannot be reached: solid rock and a step of 3.6 yalms stand between them. The cave wall stays closed and the tip's own wall is paler.",
+   "applies_to": {
+    "box": [
+     1149,
+     1312,
+     1176,
+     1346
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-pits",
+   "text": "F004: the five small pockets at J-4, K-4, J-9 and I-10 are pits, with no way on from their bottom. The two large ones at E-10 are holes: side caves lead on from them.",
+   "applies_to": {
+    "box": [
+     1135,
+     466,
+     1390,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -196,6 +248,21 @@
    },
    "outputs": {
     "drawing.svg": "5aa01c64b6a9cbcdcc560c52bf365c608cbce66c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "drawing.svg": "bfd121de8016bdaee4739c0ed0dd67137d501063"
    }
   }
  ]
