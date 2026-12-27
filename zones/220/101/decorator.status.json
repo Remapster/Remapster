@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "0467d22a5314bfb151d688d41a30527cbb04475f",
+    "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-water",
+   "text": "No water is drawn round the ship, as the remark no-sea asks. This is meant.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels: there is no game map, exits.json is empty, and no file here gives a name for a place on this deck. Passages to the Main Deck get no name (E-04).",
+   "applies_to": {
+    "box": [
+     800,
+     720,
+     1224,
+     1710
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crates-and-racks",
+   "text": "Crates and barrel racks stand on the hold's floor in the paper colour, because nobody walks there. The barrels stand under the racks' top boards, so the texture map does not show them; mg view does. Their number is simplified.",
+   "applies_to": {
+    "box": [
+     830,
+     875,
+     1220,
+     1172
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-lines",
+   "text": "Each flight has 6 steps in the height map, about 12 px deep. The lines are 5 px apart as F-08 asks, so there are more lines than steps.",
+   "applies_to": {
+    "box": [
+     902,
+     1560,
+     1147,
+     1630
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "0467d22a5314bfb151d688d41a30527cbb04475f",
+    "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   },
+   "outputs": {
+    "decor.svg": "c448bba4a0da0613a198f23c2bb1659e65d22ba5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
