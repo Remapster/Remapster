@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "125/0",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -84,6 +84,88 @@
     "H-12": "only the cape's corner; clean"
    },
    "summary": "The map follows the game map and the data well: cliffs, ruins, covered ways and names are all there and join. Both ponds are hidden under the floor, three exit mouths have a gap in their side, and some exits are hard to tell apart: one arrow ends at another exit's name, three have no arrow."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:48Z",
+   "reviewed": {
+    "decor.svg": "2d20295a8ae9899ee4edd1302d9cacae46a24b7e",
+    "drawing.svg": "a9baea913581adbad068f4c0426d8682bbc424f0",
+    "labels.json": "ade7c4fd26429a5298eab1e56c3dee9057d58d6d",
+    "map.svg": "12583622951192ee4d3f69fe9dc3eaf1158b595c"
+   },
+   "coverage": {
+    "G-4": "two Quicksand Caves names on paper, clear of lines",
+    "H-4": "Kuftal cape: wall-133 now runs on to the first dash, no gap left",
+    "I-4": "way to Kuftal Tunnel fades, arrow starts at its end; clean",
+    "E-5": "outer desert ledge tapers; clean",
+    "F-5": "new leader of z3hs crosses only wall-133 and keeps 13 px from the dashed chamber",
+    "E-6": "cliff and the west ruin's open mouth unchanged and clean",
+    "F-6": "west ruin joins its ways; the leader of z3hs bends clear of it",
+    "G-5": "the leader of z3he ends in its way; crossing the way's own side is fine",
+    "H-5": "cliffs clean, the leader of z3hm crosses one line",
+    "G-6": "z3hs now has a leader whose dot stands at the end of its way",
+    "H-6": "dot of z3hm at the mouth of its way; name of the rock clear",
+    "I-5": "cape and ledge clean",
+    "J-5": "wall-23 tapers along the outer ledge; clean",
+    "I-6": "covered way joins the hall at _3h0; clean",
+    "J-6": "the spike is gone: ledge, cliff and wall-23 meet in one point",
+    "K-5": "Rabao cape and its way unchanged and clean",
+    "L-5": "ledge and Rabao mouth clean",
+    "K-6": "cliffs clean",
+    "L-6": "open sand and cliff bay clean",
+    "M-5": "fading outer desert only",
+    "M-6": "ledge joins the cliff and tapers; clean",
+    "D-7": "new name of z3hu on bare paper between the grid lines, its leader starts clear of it",
+    "E-7": "leader of z3hu crosses the outer desert and only wall-133",
+    "E-8": "cliff clean, name of z3hi clear",
+    "F-7": "dot of z3hu's leader stands at the end of its way, clear of the dashes",
+    "G-7": "the rock's pond shows green with its edge and ends at the sheer top",
+    "F-8": "cliff clean, arrow head of z3hi free",
+    "G-8": "ledges and cliff bay clean",
+    "H-7": "rock top and ledges unchanged and clean",
+    "I-7": "hall and its side chamber clean",
+    "H-8": "southwest trench and court join their ways",
+    "I-8": "court, steps and pit clean; openings free",
+    "J-7": "east ruin and z3hk clean",
+    "K-7": "wall-138 now runs round to the first dash; the mouth stays open",
+    "J-8": "letters of z3hk's name keep clear of the cliff; only the empty corner of its box touches wall-136",
+    "K-8": "arrow of z3h0 points straight down to its own name, 10 px beside the d of Quicksand",
+    "L-7": "cliffs clean",
+    "M-7": "bays clean",
+    "L-8": "ledge tapers, no arrow head left here; clean",
+    "M-8": "wall-139 now reaches the dashes; a thin strip of paper is left inside it, low finding",
+    "C-9": "arrow of z3hq starts at the end of its way",
+    "D-9": "oasis leader crosses one line; cliffs clean",
+    "C-10": "arrow of z3hq points at the shared name; the head of z3ho's arrow keeps about 3 px from the cliff",
+    "D-10": "Scorchvale ruin clean",
+    "E-9": "the oasis pond shows green with its edge, the leader's dot stands in it; the lower part is paler under the palm's halo, as L-06 has it",
+    "F-9": "west bay clean",
+    "E-10": "ring way clean, palms stand on sand",
+    "F-10": "cliffs clean",
+    "G-9": "south ruin joins its ways; clean",
+    "H-9": "z3hg and its arrow clean",
+    "G-10": "cliffs and trench clean",
+    "H-10": "way to Eastern Altepa Desert clean",
+    "I-9": "cape clean",
+    "J-9": "southeast ruin and z3ha clean; Eastern Altepa Desert keeps 13 px from the cliff",
+    "L-9": "names clear of each other and of the outer desert",
+    "M-9": "ends of two names on paper; clean",
+    "C-11": "arrow of z3ho starts at the end of its way; cave to the plateau clean",
+    "C-12": "name of z3hc clear",
+    "D-11": "plateau and one-way arrow unchanged; the ruin's open end is still cut off square (F006)",
+    "D-12": "plateau ruin joins its way, z3hc and its arrow right",
+    "E-11": "Scorchvale's name and the arrow head clear; clean",
+    "F-11": "vale cliffs clean",
+    "E-12": "south tip clean",
+    "F-12": "blind cave clean, its mouth open",
+    "G-11": "vale cliffs clean",
+    "H-11": "cape's east edge clean",
+    "G-12": "cape's south edge clean",
+    "H-12": "cape's corner clean"
+   },
+   "summary": "All four medium findings are fixed: both ponds show, the cliff lines reach the dashed sides at the exit mouths, and every way to Quicksand Caves has an arrow or leader. Two blemishes are left: a thin strip of paper at the mouth to Korroloka Tunnel, and the square wall ends at the plateau ruin."
   }
  ],
  "findings": [
@@ -102,7 +184,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Both ponds are hidden under floor-1",
@@ -124,6 +206,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both ponds show green with their edge; the rock's pond ends at the sheer top, and no gap shows between water and floor"
     }
    ]
   },
@@ -147,7 +236,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Cliff lines stop short of the dashed sides at three exit mouths",
@@ -174,6 +263,13 @@
       "wall-133",
       "floor-123"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at all three mouths the cliff line reaches the first dash and the mouths stay open; the small strip of paper left at Korroloka Tunnel is a new, low finding"
     }
    ]
   },
@@ -193,7 +289,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow to Eastern Altepa Desert ends at the name Quicksand Caves",
@@ -216,6 +312,13 @@
       "exit.zone_line:z3h0",
       "exit.zone_line:z3hk"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow points straight down and its tip ends just above Eastern Altepa Desert; the name of z3hk stands clear, 10 px beside the shaft"
     }
    ]
   },
@@ -235,7 +338,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three covered ways to Quicksand Caves have no arrow",
@@ -260,6 +363,13 @@
       "exit.zone_line:z3hs",
       "exit.zone_line:z3hu"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "z3hq has its own arrow, z3hs its own leader to the shared name, z3hu its own name and leader; the empty labels print nothing"
     }
    ]
   },
@@ -279,7 +389,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cliff line runs into a thin spike",
@@ -304,6 +414,13 @@
       "floor-1",
       "floor-21"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge, cliff and wall-23 meet in one point, and wall-23 follows the ledge of the texture"
     }
    ]
   },
@@ -332,6 +449,44 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the two wall ends are still square at full width; compose has not changed them"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "M-8/c1",
+   "box": [
+    1675,
+    966,
+    1684,
+    983
+   ],
+   "ids": [
+    "floor-1",
+    "wall-139"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A thin strip of paper between floor and cliff at the mouth to Korroloka Tunnel",
+   "text": "wall-139 now bends out by (1681, 973) and (1682, 979), but floor-1 still runs straight from (1676, 967) to (1681, 982). So a strip of bare paper up to about 3 px wide shows inside the wall. Right (W-01): the edge of floor-1 follows the wall line by (1677, 969), (1681, 973) and (1682, 979) to its end at (1679, 985).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
