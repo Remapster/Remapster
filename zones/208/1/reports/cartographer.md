@@ -1,6 +1,12 @@
-# Quicksand Caves, map 208/1, round r0
+# Quicksand Caves, map 208/1, round r1
 
-There were no remarks and no findings. The whole map is drawn: the halls and corridors with built walls, the tunnels, the cave and the chambers with natural ones.
+## This round
+
+- F001, fixed: the broken slab in the south-west corner of the great hall and of the square hall now has its ledge (ledge-7, ledge-8) and laid floor (floor-27, floor-28). The ledge joins that of the next slab, since the notch of rubble between them is under 2 yalms wide. The way from the tunnel into each hall stays open.
+
+## The map
+
+There are no remarks. The whole map is drawn: the halls and corridors with built walls, the tunnels, the cave and the chambers with natural ones.
 
 ## Moved or left out on purpose
 
