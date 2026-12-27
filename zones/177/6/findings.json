@@ -1,0 +1,110 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177/6",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:38Z",
+   "reviewed": {
+    "decor.svg": "a451317ee460558531220a959c739002bf019344",
+    "drawing.svg": "a76ff2722b12a3b18d115d7f24e2db5572b04736",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ccea75cb829f840a924c09e30dece9773e94b4df"
+   },
+   "coverage": {
+    "G-6": "north-west hall, round as in the data; its wall is closed and smooth, the wall pillars are rightly left out",
+    "H-6": "the hall opens into the north corridor at its true width; both corridor walls join the hall",
+    "G-7": "the hall opens into the west corridor, no wall across; walls even and joined",
+    "H-7": "south-east arc of the hall, closed; nothing else in the data here",
+    "I-6": "north corridor turns south in an even bend, both walls joined, floor clean",
+    "I-7": "east corridor with the two small rooms; _mxm and _mxn are open at the door's 12 px; no rooms of their own in the data (R-02), so floor with walls is right; the hanging roots are rightly not drawn (L-09)",
+    "H-8": "the middle corridor runs into the middle hall, open, corners joined and on the edge of the floor",
+    "I-8": "the east corridor runs into the middle hall, open; the corner at (1140, 1072) follows the floor and not the traced line",
+    "G-8": "west corridor with two small rooms; _mxo and _mxp are open at the door's 12 px; the junction with the middle corridor is clean",
+    "G-9": "south-west hall, wall closed but for its mouth; the light disc is the laid hexagon tile of the texture (F-01), without a line as people walk over its edge; _mxq has no line in the check because the corridor itself is the opening, and the way is open",
+    "H-9": "the middle hall opens into the south-west corridor, corners joined, way open",
+    "I-9": "south-east arc of the middle hall is closed; the passage to 177/1 is open and fades out; a sliver of paper at its east wall, raised",
+    "H-10": "the west half of the stairs: steps are there in 3D and in the texture, so stairs and not a ramp (F-08); the way in at y 1216 is open; the inner ends of the lines crowd, raised",
+    "I-10": "the east half of the stairs up to the passage, walls joined, no line across the way; the rock shelves are rightly left out; the inner ends of the lines crowd as in H-10"
+   },
+   "summary": "A small rock dungeon of three round halls, joined corridors and four small rooms, true to the data and close to the game map. Every way is open, the walls join, and the stairs in the south are real. Only two blemishes remain."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-10/d2",
+   "box": [
+    1046,
+    1250,
+    1130,
+    1264
+   ],
+   "ids": [
+    "stairs-ramp-10",
+    "stairs-ramp-11",
+    "stairs-ramp-12",
+    "stairs-ramp-13",
+    "stairs-ramp-14",
+    "stairs-ramp-15",
+    "stairs-ramp-16",
+    "stairs-ramp-25",
+    "stairs-ramp-26",
+    "stairs-ramp-27",
+    "stairs-ramp-28",
+    "stairs-ramp-29",
+    "stairs-ramp-30",
+    "stairs-ramp-31"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stair lines crowd at the inner bends",
+   "text": "In both bends the inner ends of these lines are about 2 to 4 px apart, where F-08 asks for 4 to 6 px, so they run together into a darker patch at the inner wall. The stairs themselves are right. Right looks like: fewer lines in each bend, still fanned round the corner, with about 4 px between them at the inner wall. Also in: I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-9/c4",
+   "box": [
+    1165,
+    1205,
+    1169,
+    1213
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Sliver of paper inside the passage's east wall",
+   "text": "Between the floor of the passage and its east wall, at about (1167, 1210), a sliver of bare paper under 1 px wide shows on the inner side. The floor keeps its own corner there while the wall line is rounded. Right looks like: the floor's edge runs exactly along the wall line (W-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
