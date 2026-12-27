@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+    "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+    "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+    "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+    "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-past-the-cut",
+   "text": "Spiral stairs up to 157/8. People step on at the south edge, x 832, y 851 to 889, coming from the west, and climb counter-clockwise by the east and north (height 96 to 108). The data is cut at y 832, x 775 to 813. Past the cut both walls run on a short way over the hall floor and end free, so that the flight reads as going on up. This is meant. I drew these two pieces by hand because compose adds no walls where hall floor lies under the way. The game map draws the ring on to about (828, 888).",
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     892,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-treads",
+   "text": "Stairs to draw: treads across the ring between the inner circle (radius 19) and the outer one (radius 57), centre (832, 832), from the south edge at x 832 counter-clockwise by the east and north to the cut at y 832 in the west. The south-west quarter is hall floor at height 95.5.",
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     892,
+     892
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-under-flight",
+   "text": "The hall floor runs on 8 to 15 px under the high end of the stairs, to about (777, 817) and (814, 825). A dashed line there read as a wall across the stairs, so I left it out. The space inside the inner circle is hall floor, reached from the south-west under the stairs.",
+   "applies_to": {
+    "box": [
+     772,
+     812,
+     816,
+     834
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platforms",
+   "text": "Four round platforms, 2.4 yalm over the floor, each with a ramp towards the middle of its room or hall. The ramp is open at its foot; the free line ends there are meant. The game map draws a small ring in place of the ramp. The ramps are plain slopes in the data.",
+   "applies_to": {
+    "box": [
+     1015,
+     728,
+     1062,
+     778
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "About 23 round pillars, some 12 px across, stand free in the hall and reach the ceiling. The game map shows none, so no line is drawn, and the drops check lists them. The half pillars along the walls and the small jogs of the north corridor are left out too.",
+   "applies_to": {
+    "box": [
+     742,
+     850,
+     1306,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "centre-block",
+   "text": "The middle of the hall is a closed block, neither a hole nor a pit. Its bowed sides follow the data; the game map has a plain square.",
+   "applies_to": {
+    "box": [
+     960,
+     960,
+     1088,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+    "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+    "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+    "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+    "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+   },
+   "outputs": {
+    "drawing.svg": "561d65ae3b9becbe4a6a8717196a8cd2854316c5"
+   }
+  }
+ ]
+}
