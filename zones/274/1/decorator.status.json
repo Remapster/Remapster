@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "836b8813c3b2bf4d91a16b7bdc8674c28bb522cc",
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "corner-hall-arrows",
+   "text": "The ledge in each corner hall is a drop of about 3.3 yalm (183.5 to 180.2), measured on both sides of the inner square and seen in 3D. The game map does not draw it. One red arrow per hall crosses it at the corner, from the upper floor down to the square.",
+   "applies_to": {
+    "box": [
+     505,
+     250,
+     616,
+     360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The slopes in the large and long halls are smooth ramps: the heights have no steps and the texture has no lines across the climb. They stay plain floor. The only stairs on the map are the small ones of the platform in the far west chamber.",
+   "applies_to": {
+    "box": [
+     440,
+     772,
+     632,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "elevator-label",
+   "text": "The game map prints no name at the shaft. The labels Elevator follow rule E-10 for the four platforms, which the brief takes for lifts from their mesh name and the markers. Each stands on the paper beside its platform's way, as the text reads badly on the dark shaft.",
+   "applies_to": {
+    "box": [
+     945,
+     750,
+     1295,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-gate-nameless",
+   "text": "The way out in the east wall has no label and no arrow: the brief and exits.json list no exit, and no file here names the zone behind it.",
+   "applies_to": {
+    "box": [
+     1786,
+     846,
+     1842,
+     882
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "836b8813c3b2bf4d91a16b7bdc8674c28bb522cc",
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   },
+   "outputs": {
+    "decor.svg": "fc74a59214759258d3dc2f4afd8ea1eca06819d8",
+    "labels.json": "c69582b77610a37b0b5bc665dccacd469ca30060"
+   }
+  }
+ ]
+}
