@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "88a1abef7c980d94b69440d9dae8e382d383e87d",
+    "edges.geojson": "cadecc43f0b29df0e3cc344ae5ac9b72e70e6a0a",
+    "features.geojson": "f20761cc1bdb5879e41f98ea7b9231499e99f3df",
+    "frame.json": "1e323593d91e0a8499560df699b2cb2de7fc71ff",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "027a714817d639b12009faa5ed6f3d434ff558bc"
+   }
   }
  ],
  "handoff": [
   {
    "id": "bone-beds-left-out",
-   "text": "The shallow stone-rimmed beds of bones, nine in each large hall and one in the centre chamber, are left out on purpose: the game map draws none, they are floor, and 37 small squares would crowd the halls. The slabs and coffins are left out for the same reason.",
+   "text": "The rims of the shallow beds of bones, nine in each large hall and one in the centre chamber, are left out on purpose: the game map draws none, and 37 small squares would crowd the halls and hide which ones are holes. The ten where people fall through to 195/16 are the cartographer's holes (F001) and stay free of decor. The slabs and coffins are left out too, as on the game map.",
    "applies_to": {
     "box": [
      688,
