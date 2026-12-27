@@ -15,5 +15,9 @@ No findings and no feedback in this round.
 **Unsure**
 - The end chamber in the south-east (1066,1308): drawn as a pond without floor; the surveyor calls it a pit.
 - Whether the four full-width banks can be climbed. The data joins the floor across them, but the height map shows them nearly upright.
-- The ways past the exit at (928,768) and the passage at (1055,736) are chosen, not measured.
+- The ways past the exits at (928,768) and (928,960) and the passage at (1055,736) are chosen, not measured.
 - The two round chambers are plain floor, as the surveyor says, though the data flags them as water.
+
+## Round r1
+
+- F001, fixed: the way past the exit at (928,960) bends east and ends in the open, clear of the round chamber and of the tunnel below. Nothing else in the drawing changed.

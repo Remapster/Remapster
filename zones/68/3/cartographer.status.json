@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -110,17 +127,10 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-exit",
-   "text": "The way past the exit at (928,768) bends east, because the lower tunnel lies 24 px north of the cut. The game's data has nothing past the cut; the bend is chosen to stay clear and to point where the game map's arrow points.",
-   "applies_to": {
-    "box": [
-     918,
-     748,
-     970,
-     770
-    ]
-   },
+   "id": "bent-exits",
+   "text": "Two ways past an exit bend east; the game's data has nothing past either cut, so the bends are chosen. At (928,768) the lower tunnel lies 24 px north of the cut; the bend points where the game map's arrow points. At (928,960) the round chamber lies 30 px north (F001); the way runs east between chamber and tunnel, open end at about (973,949). The game map's arrow for this exit points west.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -160,6 +170,21 @@
    },
    "outputs": {
     "drawing.svg": "99097195efddde001aa90cd7d7a391f38c89dcdd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   },
+   "outputs": {
+    "drawing.svg": "c17d2e7cee91c01fe6620f0a67dde2c88da847dd"
    }
   }
  ]
