@@ -1,6 +1,15 @@
-# Decorator, map 54/11, round r0
+# Decorator, map 54/11, rounds r0 and r1
 
-There were no remarks and no findings.
+There were no remarks.
+
+## Round r1
+
+- F002: the arrow to Caedarva Mire starts at the end of the shortened way, and the name moved with it.
+- F005: the hatches on the wrecks are outlines only.
+- The water was fitted again to the changed drawing: round the new rock column at the cave pool and along the shore at the two ways to 54/10.
+
+## Round r0
+
 
 - **Water**: the open sea and ten pools and inlets, each up to the drawn shore, in the one sea colour. The game map tints them all.
 - **Wrecks**: hatches, mast feet, bowsprit and the stairs between the decks, from the texture and height maps.
