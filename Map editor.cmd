@@ -27,7 +27,7 @@ if defined MISSING (
   pause
   exit /b 1
 )
-echo Looking for the fonts and the drawing program. The first time they are downloaded, which takes some minutes.
+echo Looking for the fonts and the drawing program. The first time it is downloaded, which takes some minutes.
 call mg.cmd install fonts rsvg
 if errorlevel 1 (
   echo.

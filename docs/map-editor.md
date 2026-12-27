@@ -61,7 +61,7 @@ The last line ends with `Your branch is up to date with 'origin/master'`.
 explorer .
 ```
 
-Double click **Map editor** (`Map editor.cmd`). The first time it downloads Python, the fonts and the drawing program, which takes a few minutes. Then the editor opens in your browser. Keep the black window open while you work. Closing it ends the editor.
+Double click **Map editor** (`Map editor.cmd`). The first time it downloads Python and the drawing program and installs the fonts, which takes a few minutes. Then the editor opens in your browser. Keep the black window open while you work. Closing it ends the editor.
 
 For next time: right click `Map editor`, `Show more options`, `Send to`, `Desktop (create shortcut)`.
 
@@ -82,7 +82,7 @@ Then steps 2 and 3 as on Windows. Start it in the folder `Remapster`:
 ./mg edit
 ```
 
-The first line is needed only once. It downloads the fonts and the drawing program for you alone, without `sudo`. `./mg edit 246` opens Port Jeuno at once. End the editor with Ctrl+C.
+The first line is needed only once. It installs the fonts and the drawing program for you alone, without `sudo`. `./mg edit 246` opens Port Jeuno at once. End the editor with Ctrl+C.
 
 ## Work on maps
 

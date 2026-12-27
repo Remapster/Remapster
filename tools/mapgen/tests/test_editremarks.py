@@ -26,7 +26,7 @@ class RemarksTests(unittest.TestCase):
         self.put('cartographer', [OLD])
 
     def put(self, role, remarks):
-        with open(os.path.join(self.b.zone, f'{role}.feedback.json'), 'w', encoding='utf-8') as fh:
+        with open(os.path.join(self.b.zone, f'{role}.feedback.json'), 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(N._text({'format': N.NOTES_FORMAT, 'role': role, 'remarks': remarks}))
 
     def data(self):

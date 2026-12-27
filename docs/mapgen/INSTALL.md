@@ -39,7 +39,7 @@ Windows, in PowerShell (240 seconds the first time on Bev's VM, most of it the f
 .\mg.cmd doctor
 ```
 
-`install` downloads the fonts, rsvg-convert and the compiler for Recast, checks every file against a SHA-256 pinned in the repository, and builds Recast. `install fonts`, `install rsvg` or `install recast` does one of them. `--force` downloads, unpacks and builds again what is there already. `doctor` then checks everything else this page names, and says for each fault how to mend it on your system. It writes nothing. The steps below say what both do, and what to install by hand.
+`install` installs the fonts, downloads rsvg-convert and the compiler for Recast, checks every file against a SHA-256 pinned in the repository, and builds Recast. `install fonts`, `install rsvg` or `install recast` does one of them. `--force` downloads, unpacks and builds again what is there already. `doctor` then checks everything else this page names, and says for each fault how to mend it on your system. It writes nothing. The steps below say what both do, and what to install by hand.
 
 ## What needs what
 
@@ -224,13 +224,13 @@ Everything mapgen writes outside git (the runs, the caches rebuilt from the DATs
 
 Composed maps and the style previews use Crimson Pro (upright and italic) and Uncial Antiqua, both free from Google Fonts. Without them `rsvg-convert` falls back to another serif and the labels change size. See `docs/style/README.md`.
 
-`mg install fonts` downloads them from a pinned commit of github.com/google/fonts, checks each file's SHA-256, and installs them for the current user. No administrator is needed.
+`mg install fonts` takes them from `addons/remapster2/themes/paper/paper/fonts/`, checks each file's SHA-256, and installs them for the current user. A file that is missing there, or is another version, comes from a pinned commit of github.com/google/fonts. No administrator is needed.
 
 - Linux: into `~/.local/share/fonts/remapster/` (`$XDG_DATA_HOME/fonts/remapster/`), then `fc-cache`.
 - Windows: into `%LOCALAPPDATA%\Microsoft\Windows\Fonts\`, each named in the user's font list in the registry (`HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Fonts`), as Windows' own "Install" does. `mg install fonts` works there (Bev's Windows 11 VM, 2026-12-22). A user without administrator rights is **not tried**.
 - macOS **(not tried)**: into `~/Library/Fonts/`.
 
-Each file is downloaded into `build/third_party/downloads/fonts/` first, and only a checked one goes into the font folder, in place of a file of the same name and another content. On Windows a font that another program has open cannot be replaced: then the one there stays, and `install fonts` says so. Run it again.
+A download goes into `build/third_party/downloads/fonts/` first. Only a checked file goes into the font folder, in place of a file of the same name and another content. On Windows a font that another program has open cannot be replaced: then the one there stays, and `install fonts` says so. Run it again.
 
 ## 7. The role skills for Codex
 

@@ -445,10 +445,11 @@ def texts(key, repo='.', doc=None):
     return out, floor, missing
 
 
-def work_out(bundle, repo='.', zone=None):
-    """(what title.json gets, a line that says it). `zone`: the zone.json to go by, when it is not written yet."""
+def work_out(bundle, repo='.', zone=None, hand=None):
+    """(what title.json gets, a line that says it). `zone`: the zone.json to go by, when it is not written yet. `hand`: in place of
+    the by_hand of the file."""
     doc = read(bundle) or {'format': FORMAT, 'units': 'px', 'by_hand': {}}
-    hand, said, floor = doc['by_hand'], [], (None, None)
+    hand, said, floor = doc['by_hand'] if hand is None else hand, [], (None, None)
     try:
         try:
             got, floor, said = texts(bundle.map, repo, zone)
