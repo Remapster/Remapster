@@ -124,6 +124,86 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #437",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "98a558d26e57b9bd42cbc1ea208ec37a7ab540dc",
+      "drawing.svg": "2e69fd8dd441a28d62039b9615c68bd158b0b0ae",
+      "labels.json": "2ebe12f5c0da251a3a726ee44cecf76f9d5b106d",
+      "map.svg": "1dd51f1df146ff081f9e6271c250cf5f3a1c1dec"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "J-9/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The ravine is not filled as a pit"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "E-11/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The coast has a small hook the land does not have"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+      "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+      "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+     },
+     "cartographer": {
+      "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+      "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+      "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+      "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+      "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+     },
+     "decorator": {
+      "drawing.svg": "2e69fd8dd441a28d62039b9615c68bd158b0b0ae",
+      "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+      "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+      "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+      "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+      "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -146,6 +226,21 @@
    "by": "reviewer",
    "at": "2026-12-24",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 2 started: regeneration ticket #437; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
