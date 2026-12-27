@@ -1,0 +1,113 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/9",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:23Z",
+   "reviewed": {
+    "decor.svg": "1bc509882c874e8da6ed9617dc5af3a467c80f89",
+    "drawing.svg": "12efffb0f182d3e1dea9428a30035d179353034f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e4ec0b4c2b1a7b3a909527b8c39bbcef4b2be926"
+   },
+   "coverage": {
+    "G-5": "passage _1rg runs on north and fades, open; clean",
+    "H-5": "passage _1rd open and fading; north end of the chasm pit closed as on the game map; doorway _jrc keeps its true narrow width, open",
+    "G-6": "chamber and loop tunnel as on the game map; doorway _jrb narrow but open; pool left as plain floor is right, people walk over it",
+    "H-6": "tunnels meet the west ledge, the bridge at y 800 is open to both ledges",
+    "I-6": "empty paper, as on the game map",
+    "H-7": "bridge at y 864 open to both ledges, both tunnels join the west ledge; doorway _jrd narrow but open",
+    "I-7": "north-east tunnel and doorway _jrh open; passage _1ro runs west and fades, its sides dashed where four others are solid (low)",
+    "E-7": "chamber with passage _1rn open to the east, fading; matches the game map",
+    "F-7": "only the fading end of passage _1rn, clean",
+    "E-8": "passage _1rs open to the west; chamber and north-south tunnel right",
+    "F-8": "tunnel right, doorway _jre narrow but open",
+    "G-7": "tunnel as on the game map, clean",
+    "G-8": "tunnel fork right, doorway _jrf narrow but open",
+    "H-8": "ramp climbs from the west ledge between two pits and joins the north-east tunnel; blind tunnel closed at solid rock; lighter tone patch at the ramp foot, raised for compose",
+    "J-7": "chamber, door _1ro open to the west; high tunnel lighter, as it should be",
+    "J-8": "tunnel right, doorway _jrk narrow but open",
+    "I-8": "foot of the north-east tunnel and bend of the east tunnel, clean",
+    "I-9": "east tunnel joins the east ledge as in the data, clean",
+    "J-9": "tunnel ends in a closed chamber, solid rock in the data and on the game map",
+    "G-9": "tunnel right, doorway _jri narrow but open",
+    "H-9": "bridge at y 1120 open to both ledges, tunnels join; hard-edged light tone round the bridge, raised for compose",
+    "G-10": "chamber with passage _1ru open to the west and fading; its sides dashed where four others are solid (low)",
+    "H-10": "bridge at y 1248 open, west ledge ends in a point at the rock as in the data",
+    "I-10": "south-east tunnel leaves the east ledge open, clean",
+    "H-11": "south end of the chasm pit closed, as on the game map",
+    "I-11": "tunnel right, doorway _jrj narrow but open",
+    "J-11": "chamber with its two pits and the way between them open, as on the game map",
+    "K-11": "closed east end of the chamber, clean"
+   },
+   "summary": "The map is complete and true to the data: all tunnels, chambers, bridges, ledges and the ramp are there and open, and the chasm reads as a drop. One patch of wrong tone at the chasm is for compose; the only other point is a small difference in how the passages are drawn."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/d3",
+   "box": [
+    1038,
+    1039,
+    1081,
+    1126
+   ],
+   "ids": [
+    "tone.L0.b1",
+    "tone.L0.b0"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lower ledges and bridge are lighter than the higher ramp, with hard edges",
+   "text": "The west ledge from the foot of the ramp, the bridge at y 1120 and part of the east ledge have a lighter tone than the floor round them. They lie at about 25 to 32 yalm, among the lowest floor of the map, while the ramp above them, up to about 46 yalm, has the plain tone. The patch has exactly the tone of the north-east tunnel at about 50 yalm (237, 208, 149 in the picture; plain floor is 234, 200, 131), as tone.L0.b0, the plain step, leaves it out. So the climb reads the wrong way round. The patch ends in hard edges on floor without a step: across the tunnel near (1039, 1116), along the east ledge at x 1080 from y 1096 to 1120, and across the ramp near (1054, 1042). Right: ledges, bridge and tunnel in the one plain tone of the main floor (30 yalm), and the ramp going lighter towards the north-east tunnel (H-01, H-02). Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-7/d1",
+   "box": [
+    1180,
+    850,
+    1216,
+    878
+   ],
+   "ids": [
+    "floor-7",
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two of the six passages have dashed sides, the others solid",
+   "text": "The ways past _1ro (floor-7) and _1ru (floor-6) have dashed sides, those past _1rn, _1rg, _1rd and _1rs solid ones. Seen from above with the whole zone, _1ro, _1ru, _1rn and _1rg are the same kind of rock tunnel, with nothing more over one than over another. A player would look for a difference that is not there. Right: one look for all six (Z-01); data-covered=\"no\" on floor-7 and floor-6 gives them the solid sides of the others. Also in: G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

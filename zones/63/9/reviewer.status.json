@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "1bc509882c874e8da6ed9617dc5af3a467c80f89",
+      "drawing.svg": "12efffb0f182d3e1dea9428a30035d179353034f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e4ec0b4c2b1a7b3a909527b8c39bbcef4b2be926"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-8/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Lower ledges and bridge are lighter than the higher ramp, with hard edges"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-7/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Two of the six passages have dashed sides, the others solid"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+      "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+      "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+     },
+     "cartographer": {
+      "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+      "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+      "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+      "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+      "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+     },
+     "decorator": {
+      "drawing.svg": "12efffb0f182d3e1dea9428a30035d179353034f",
+      "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+      "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+      "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+      "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+      "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
