@@ -1,0 +1,109 @@
+{
+ "format": "remapster-findings/2",
+ "map": "157/9",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:20Z",
+   "reviewed": {
+    "decor.svg": "c8ce92dd9e810b3dca2f72411d9a5f6ec021acc1",
+    "drawing.svg": "d41e6281845c13d789e9638cd7297355162823bb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ce103c41b54c3f24619ebd8f01f52fd7c106636a"
+   },
+   "coverage": {
+    "F-6": "warp pad with ring, short stairs and its shadow sit right; the free rail ends are the way up",
+    "G-6": "corridor joins the northwest chamber and is open at both ends, clean",
+    "F-7": "south half of the warp pad chamber, round and closed, clean",
+    "G-7": "chamber wall and the hall's northwest scallop, clean",
+    "H-6": "north chamber round, both ways open, clean",
+    "I-6": "outside of the northeast stairs' treads, clean",
+    "H-7": "corridor to the hall open, scallops meet, clean",
+    "I-7": "treads of the northeast stairs and the hall's corner, clean",
+    "J-6": "east half of the northeast stairs; ledge, wall and well meet, the well's dark fill is wrong",
+    "J-7": "chamber opens to the corridor, clean",
+    "I-8": "east scallop of the hall closed as on the game map, clean",
+    "J-8": "east chamber open north and south, clean",
+    "F-8": "west chamber open east and south, clean",
+    "G-8": "short corridor into the hall, clean",
+    "F-9": "corridor bends into the southwest chamber, clean",
+    "G-9": "way from the hall to the southwest chamber open, corners join",
+    "H-8": "solid square of the hall, straight and closed, as on the game map",
+    "H-9": "south scallop of the hall, clean",
+    "I-9": "pool sits right and its walls join, but its far end has two sharp barbs",
+    "F-10": "ledge and treads of the southwest stairs meet wall and well, clean",
+    "G-10": "treads of the southwest stairs, clean",
+    "J-9": "corridor opens into the southeast chamber, clean but for the well's dark fill",
+    "I-10": "treads of the southeast stairs, clean",
+    "J-10": "southeast chamber closed and round, clean but for the well's dark fill"
+   },
+   "summary": "The hall, chambers, corridors and stairs follow the data and read like the game map; every way is open and the walls join. The open middles of the three stair chambers are filled as holes to drop through, though a rim keeps people out. The far end of the pool has two barbs the game map leaves out."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-7/a1",
+   "box": [
+    1196,
+    812,
+    1236,
+    852
+   ],
+   "ids": [
+    "wall-16",
+    "wall-20",
+    "wall-14"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The middles of the three spiral stairs are marked as holes, but nobody can drop in",
+   "text": "The dark fill says that a player can drop in here (W-11). In the height map a rim stands round each middle, at about 129.2 beside floor at 127.6: a step of 1.6 yalm, over the climb of 1 yalm. Along the flight the rim goes down with the steps and stays about 1 yalm above them. mg view --of zone from the chamber shows the same rim at the northeast stairs. The way down is the flight, not the middle, and the game map leaves all three middles plain. Right: take data-hole off wall-16, wall-20 and wall-14, keep their lines as the rim, and let the chamber's floor go on inside them, as it does over the quarter that belongs to 157/8. No data-pit either: floor lies below. Also in: I-6, I-7, J-6 (northeast), I-9, J-9, I-10, J-10 (southeast), F-9, G-9, F-10, G-10 (southwest).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-9/c3",
+   "box": [
+    1144,
+    1144,
+    1186,
+    1186
+   ],
+   "ids": [
+    "wall-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The far end of the pool ends in two sharp barbs",
+   "text": "wall-6 runs out to points at (1184, 1162) and (1162, 1184), so the pool looks like the tail of an arrow. In the texture these points are the slanted jambs beside the honeycomb door, not water people see as a shape of its own, and the game map draws a plain rounded end. Outlines are to be as simple as there (W-07, M-02). Right: end the pool in a plain, blunt end, without the two points, that stays clear of the southeast chamber's wall and does not join it. The decorator's water.basin has the same outline and has to follow.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
