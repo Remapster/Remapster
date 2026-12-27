@@ -1,13 +1,14 @@
-# Report of the decorator, map 208/3 (Quicksand Caves), r0
+# Report of the decorator, map 208/3 (Quicksand Caves), r1
 
-There were no findings and no remarks to answer.
+## This round
+- F003, fixed: the two rock stencils in the upper cave are taken out. The cartographer now draws the rocks as closed outlines.
+- The drawing changed at the sand pit, the caved-in side passage and the ways past the exits. The plates and labels still fit, so they stay as they were.
 
 ## The game map
 It has one name, "Western Altepa Desert", with its arrow, and no landmarks. The map has no water.
 
 ## Drawn
 - Two round floor plates in the big hall, at (653,896) and (755,1280), in front of the two doors. From the texture and 3D; the game map lacks them.
-- Two rocks standing free in the upper cave, as stencils.
 - No stairs: the climbing corridor has smooth ramps.
 
 ## Labels
@@ -16,5 +17,5 @@ It has one name, "Western Altepa Desert", with its arrow, and no landmarks. The 
 - Both arrows start where the drawn way fades out.
 
 ## Unsure of
-- Whether the plates and the rocks are wanted, as the game map has neither. Each can be taken out alone.
-- Whether the sinkhole should have a name. No source here names it, so it has none.
+- Whether the plates are wanted, as the game map has none.
+- Whether the sand pit should have a name. No source here names it, so it has none.

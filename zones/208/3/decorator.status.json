@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4cdfc3e0618b2f24d385e625a54f84821bba9449",
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -32,24 +50,6 @@
      883,
      768,
      1293
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "cave-rocks-drawn",
-   "text": "The two free rocks in the upper cave are drawn as rock stencils at their true places, (1361,690) and (1312,735). The game map leaves them out. The rocks against the cave and tunnel walls are not drawn.",
-   "applies_to": {
-    "box": [
-     1296,
-     676,
-     1378,
-     746
     ]
    },
    "for": [
@@ -111,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "6e68a77cf1c110382591b0f4e34a198b44dab507",
+    "labels.json": "990ca7cf0619fb224a65c6fb74161237eb40d6e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4cdfc3e0618b2f24d385e625a54f84821bba9449",
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   },
+   "outputs": {
+    "decor.svg": "d079cb707fa70a00409ef73f24ceb35a6ff87414",
     "labels.json": "990ca7cf0619fb224a65c6fb74161237eb40d6e7"
    }
   }
