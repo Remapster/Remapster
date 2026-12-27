@@ -1,0 +1,88 @@
+{
+ "format": "remapster-findings/2",
+ "map": "27",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:44Z",
+   "reviewed": {
+    "27/1": "fb646f310bfe79c860c7bb7054459194b3b2b359",
+    "27/2": "5859c099cca5eb58b4cf7bb9d79157611a1f5e9c",
+    "27/3": "56f1834fa96a276fcda3e31bd7ea80cf6acde795"
+   },
+   "summary": "The three maps fit together: both passages between 27/1 and 27/2 line up and are open on both, and the two ladder shafts between 27/2 and 27/3 stand at the same places. Pits, ladders and walls look as if one hand drew them. The sunken channels do not: 27/1 draws them, 27/2 leaves the same channels out.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "27/2",
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    1011,
+    1088,
+    1037,
+    1139
+   ],
+   "ids": [
+    "floor-16",
+    "floor-20",
+    "floor-21",
+    "floor-22"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sunken channels have no lines, though 27/1 draws the same ones",
+   "text": "The sewer tunnels have a sunken channel along their middle, with a walkway on each side. Its bed lies at -1.1 yalms and the walkways at about -0.1 to -0.2, the same as in the southern tunnels of 27/1. There each long side has a line (rm-s-water_edge on walls, ledge-2 to ledge-6); here the tunnels are plain floor, so a player who comes from 27/1 takes them for another kind of tunnel. W-08 asks for one line along each long side of a sunken channel, from end to end, and Z-01 for one style for one kind of thing. Right: the same lines in the same class as on 27/1, open where channels meet and where steps lead in, with the floor left whole. By the height map the channels are: floor-21, x 1018 to 1030 from the room at (1024, 896) down to y 1228, y 1018 to 1030 west to the crossing, y 1146 to 1158 east to the room at (1280, 1152), and x 1146 to 1158 up to about y 1093; floor-16, the low part of the crossing and x 890 to 902 south to the hall; floor-20, x 1274 to 1286, y 378 to 390 and x 1402 to 1414 down to about y 442; floor-22, y 762 to 774 from about x 1352, x 1402 to 1414, y 890 to 902, x 1530 to 1542, the way to the room at (1664, 640), and y 1018 to 1030 east to about x 1606. The rooms at (1280, 256), (1024, 896), (1280, 1152) and (1664, 640) and the crossing have a sunken bed of the same depth, whose edge is the same drop. Also in: G-8, H-7, H-8, I-9, J-9, J-2, J-3, K-3, K-6, K-7, L-6, L-7, L-8, M-5, M-6, M-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "27/2",
+   "role": "decorator",
+   "cell": "I-9",
+   "box": [
+    1144,
+    1088,
+    1160,
+    1098
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The steps into the channels are not drawn, though 27/1 has them",
+   "text": "Where a channel begins, a few steps lead down into it. 27/1 draws them as stairs (stairs-channel-west, stairs-channel-east); here they are missing. The texture and the height map show them at about (1152, 1092), (886, 1160), (1408, 444), (1350, 768) and (1608, 1024). Right: three rm-s-stair lines across the climb, as wide as the channel, as on 27/1 (F-08), once the channel lines are there. Also in: G-9, K-3, K-6, M-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "27/1",
+  "27/2",
+  "27/3"
+ ]
+}
