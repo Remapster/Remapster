@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+    "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lookouts-as-towers",
+   "text": "The three wooden lookouts of the brief are tower stencils. The game map does not draw them. The south one stands about 12 px from its true spot (1056, 1252), so that it touches no ledge or wall.",
+   "applies_to": {
+    "box": [
+     737,
+     874,
+     1080,
+     1266
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-name-box",
+   "text": "svgq labels says the sea's name crosses the islet (wall-23). Only the empty corner of its box does: the letters stay clear. Its position is the given one.",
+   "applies_to": {
+    "box": [
+     900,
+     1618,
+     1408,
+     1787
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lagoon-name-grid",
+   "text": "The grid line y=832 runs between the two lines of Leremieu Lagoon, not through a word, as on the game map. The given position was moved 6 px north for that.",
+   "applies_to": {
+    "box": [
+     1062,
+     802,
+     1170,
+     864
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-name-place",
+   "text": "Rafeloux River stands at its given position, 22 px north of it to clear a grid line. It is some 165 px west of the river and has no leader (N-08). The game map prints it near (435, 1220) with a leader, where the exit names now stand.",
+   "applies_to": {
+    "box": [
+     258,
+     896,
+     358,
+     958
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "The five terrace ledges have no one-way arrows: nothing in the data here says that people can drop down them.",
+   "applies_to": {
+    "box": [
+     720,
+     848,
+     1490,
+     1266
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+    "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   },
+   "outputs": {
+    "decor.svg": "90238b854d039ce8867144a2f99194c641a6147a",
+    "labels.json": "92e63cd928cd22c275943159cf7a103b3b4e638b"
+   }
+  }
+ ]
+}
