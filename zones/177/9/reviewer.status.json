@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "5848948bd7bdb830bb8dfea120f510f63a565bcb",
+      "drawing.svg": "abbaab0fe450b761184e33b906879fad0fff3584",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a860071640c56b1d95363d34d226d7975cecddc2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-10/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "A long climb that is open to other floor gets no shades"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -83,7 +106,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+      "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+      "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+     },
+     "cartographer": {
+      "edges.geojson": "f3d997127594742b05744f70889348fc63a50c77",
+      "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+      "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+      "trim.json": "30971ae377da7a901611326e87de449c16dfa9a5",
+      "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+     },
+     "decorator": {
+      "drawing.svg": "abbaab0fe450b761184e33b906879fad0fff3584",
+      "edges.geojson": "f3d997127594742b05744f70889348fc63a50c77",
+      "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+      "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+      "trim.json": "30971ae377da7a901611326e87de449c16dfa9a5",
+      "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +157,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

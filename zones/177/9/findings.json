@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "177/9",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -30,6 +30,34 @@
     "H-10": "stairs, east leg and bend: walls join, treads fan round the corner; the drops finish lists here are outer faces of the vault, not floor; same tone as at the top, see the finding"
    },
    "summary": "The map shows the halls, corridors, small rooms and stairs of the game map in their true places. Every way is open, all five doors are open, and no name is missing, as the game map prints none. One blemish: the long climb in the south has the same floor tone from bottom to top."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:47Z",
+   "reviewed": {
+    "decor.svg": "5848948bd7bdb830bb8dfea120f510f63a565bcb",
+    "drawing.svg": "abbaab0fe450b761184e33b906879fad0fff3584",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a860071640c56b1d95363d34d226d7975cecddc2"
+   },
+   "coverage": {
+    "G-6": "north-west hall, west half: now rock ground with a soft darker edge, natural wall, still round; clean",
+    "H-6": "north-west hall, east half: natural wall, closed; clean",
+    "G-7": "hall opens into the west corridor; the walls follow the bays loosely and join the hall on both sides; clean",
+    "H-7": "north corridor meets the hall, open; both walls natural and joined; clean",
+    "I-6": "north-east hall: the tiled disc floor-3 is laid floor in the lighter colour, no line round it, on the disc in the texture; the way south is open and narrows at the rock neck by door _mx2; the three 1.1 yalm drops finish lists are the feet of the free columns, no ledge needed",
+    "I-7": "the two short straight pieces are gone, the neck opens into the corridor; both small rooms natural and open at _mx0 and _mx1; clean",
+    "G-8": "both small rooms keep their cross shape with natural walls and are open at _4xz and _4xy; corridor walls join; clean",
+    "H-8": "middle corridor runs openly into the south-east hall; wall-20 now bends closer to the floor's edge; clean",
+    "G-9": "west corridor ends in a rounded rock wall, as the traced line; the passage to 177/1 is open, in the rock's colour, and fades out; clean",
+    "H-9": "way from the south-east hall towards the stairs, natural walls that join the hall; clean",
+    "I-8": "east corridor joins the south-east hall on both sides, the slant follows the traced line; clean",
+    "I-9": "south-east hall closed by one natural wall, slightly uneven but still a round hall; clean",
+    "G-10": "west leg and bend of the stairs: natural walls, the stair lines reach them on both sides and none sticks out; the drop finish lists here is the outer face of the vault; even tone, see the finding for compose",
+    "H-10": "east leg and bend of the stairs: natural walls, joined to the corridor; the stair lines reach them; the drop finish lists here is the outer face of the vault; even tone, see the finding for compose"
+   },
+   "summary": "The map is now drawn as the rock it is: natural ground and walls, with only the tiled disc in the north-east hall as laid floor. Every way, the passage and all five doors are open, and the stair lines meet the moved walls. What is left is the even tone of the long stairs, which only compose can change."
   }
  ],
  "findings": [
@@ -48,7 +76,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The long stairs have one tone from bottom to top",
@@ -67,6 +95,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "The drawing and mg tone cannot do this. With --main -16 --highest 14, the lowest highest point the minimum range allows (one step is then 7.5 yalm), the preview has the same colour at every point I measured from the corridor to the passage. The range is not the only cause: compose gives each area between walls one tone, and the stairs are open to the halls. Giving the stairs a floor piece of their own changed nothing. Only a test wall across the way at y 1216 made the upper half of the flight one shade lighter, and a wall there would be wrong. So I took the tests and the setting out again. It needs a change in compose: shade a long climb by its height where it is open to other floor. With that, --main -16 --highest 14 would give two steps along the flight."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The cartographer tried the lowest highest point the range allows and a floor piece of its own, and neither changed the tone; a wall across the way would be wrong. The drawing is right as it is. The stairs still have one tone, so the point goes on to compose as a new finding."
     }
    ]
   },
@@ -119,6 +154,13 @@
       "wall-20",
       "wall-21"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 21 walls are natural and the floor and the way past the passage are natural ground; only the tiled disc, floor-3, is laid floor, and it lies on the disc in the texture. The door _mx2 narrows at the rock neck without the two short pieces. The doors and the passage are open, and the stair lines meet the walls. I compared with this map's data only, not with 177/5 or 177/6."
     }
    ],
    "role": "cartographer",
@@ -158,7 +200,37 @@
    "category": "wrong",
    "title": "177/9 is drawn as built, its ground is the same rock as on 177/5 and 177/6",
    "text": "All floor here is rm-f-floor_built and every wall rm-s-wall_built, straight with sharp corners. 177/5 and 177/6 have rm-f-floor_field and rm-s-wall for the same kind of corridors, halls and stairs. The texturemap shows the same mottled grey stone on all three, and mg view (177/9 at 1040,1024 and 960,1280; 177/6 at 1152,960; 177/5 at 896,1088) shows bare, uneven rock walls and no tiles in the corridors and on the stairs. So W-01 and F-01 ask for natural here, and Z-01 for one hand. Right: the floor as rm-f-floor_field, the short way past the passage (floor-2) too, and the walls as rm-s-wall, following the traced lines as simply as 177/6 does, small rooms included. The one laid floor is the round tiled middle of the north-east hall, centre about (1152, 768), radius about 35 px: keep that as rm-f-floor_built, as floor-3 on 177/6. The hall's door at (1152, 832) can then narrow at the rock neck, as at the same door on 177/6 (896, 1088), in place of the two short straight pieces at the ends of wall-9 and wall-11. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "G-10/c2",
+   "box": [
+    879,
+    1216,
+    1041,
+    1297
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "A long climb that is open to other floor gets no shades",
+   "text": "The stairs climb 16 yalm, from -16 at (1024, 1216) to 0 at (896, 1216), and have the same tone all the way. H-02 asks that a long climb goes from shade to shade along its length. This follows from F001, which the cartographer could not solve: they report that compose gives each area between walls one tone, that the stairs are open to the halls, and that no setting of `mg tone` and no floor piece of its own changed the colour. Right would be that compose shades a long climb by its height also where it is open to other floor. The cartographer expects two steps along the flight then, with --main -16 --highest 14. Also in: H-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
