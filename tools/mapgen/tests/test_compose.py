@@ -20,7 +20,7 @@ from PIL import Image
 from scipy import ndimage
 from shapely.geometry import LineString, Polygon, box
 
-from tools.mapgen import cli, compose, edge, draw as D, imgio, osys, svgread as SR, vectors
+from tools.mapgen import addon, cli, compose, edge, draw as D, imgio, osys, svgread as SR, vectors
 from tools.mapgen.bundle import Bundle, feature, zone_dir
 from tools.mapgen.frame import ZONES_DIR
 from tools.mapgen.tests import soup
@@ -1446,7 +1446,11 @@ class ComposeTests(unittest.TestCase):
         at = {'plain': None, 'none': 0, 'strong': 3, 'faint': 0.5}
         labels = [{'id': i, 'type': 'place', 'by_hand': True, 'anchor': {'map': [160, 60 + 20 * n]}, 'label': {'text': 'Terrace'}, 'note': 'by hand',
                    **({} if glow is None else {'look': {'size': 1.5, 'glow': glow}})} for n, (i, glow) in enumerate(at.items())]
-        root = parse(compose.build(self.terraces(labels=labels), self.repo.root))
+        path = compose.build(self.terraces(labels=labels), self.repo.root)
+        svg, data = addon.build(path)[:2]                                            # the addon's files have the size, and no glow
+        self.assertNotIn('glow', svg)
+        self.assertEqual([t['style']['font-size'] for t in data['labels']], ['9px', '13.5px', '13.5px', '13.5px'])
+        root = parse(path)
         self.assertEqual([e.get('id') for e in by_id(root, 'labels.gen')], ['labels.glow', 'labels.glow.2', 'labels.glow.3', 'labels.text', 'labels.text.1',
                                                                             'labels.text.2', 'labels.text.3'])
         self.assertEqual([parent_id(root, f'agent:{i}') for i in at], ['labels.text', 'labels.text.1', 'labels.text.2', 'labels.text.3'])

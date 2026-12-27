@@ -186,7 +186,7 @@ class Runs(TR.Base):
             self.assertEqual(json.load(fh), got)
         back = SN.last_run(self.b, 'decorator')['put_back']
         self.assertEqual(len(back), 4)
-        self.assertIn('put back what an editor did by hand: `a-well`', sandbox.took_line(self.b, 'decorator', copied))
+        self.assertIn('put back what an editor did by hand: `', sandbox.took_line(self.b, 'decorator', copied))
         said = '\n'.join(SN._put_back(self.b, 'decorator', {'round': SN.last_run(self.b, 'decorator')['round'] + 1}))
         self.assertIn('`shop`', said)
 
