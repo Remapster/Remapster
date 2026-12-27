@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (chamber 0.989; all floor 0.989); marked not floor, in none of these shares: 35 m.u.² of reached floor: chamber.ops[1] 35 (ledges in the walls and the top of the machine, 2 to 4 yalms and more over the only floor (39.6 to 40), with no stairs or ramp up to them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ca03dabc9456de7deaca5033d15a0b701e24b143",
+    "frame.json": "b94b4f0c16f7104ccc5fa045ba5c6527945af030",
+    "walkable.geojson": "2300e892e2828a055cacc1e12b4ccd374448f72e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "round-wall",
+   "text": "The wall lines give only parts of the chamber's round wall, whatever the cut height or tracing setting: the wall leans back over a low ledge and has pillars standing out of it. Complete it from the edge of the floor in the picture: centre about (1312, 672) px, radius about 30 px to the back of the bays, 25 px to the pillars. The line that runs out to (1348, 674) px in the east is false; the wall there ends at about 1342 px.",
+   "applies_to": {
+    "box": [
+     320,
+     160,
+     336,
+     176
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-south",
+   "text": "The only way in is from the south, from map 196/15, at (1312, 730) px and 40 yalms high. The wall lines run straight across it (from about (1304, 726) over (1310, 731) to (1318, 726) px): that is the edge of the data and the door _5g6, not a wall. Leave it open there, as wide as the door (5.8 yalms).",
+   "applies_to": {
+    "box": [
+     325,
+     180,
+     331,
+     184
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "longer-way-on-game-map",
+   "text": "The game map draws the way south of the chamber longer, to about 189 map units with a line across, and then a tunnel to the south-west. This map's data ends at 182.4; the rest is on map 196/15. The trim removed nothing there.",
+   "applies_to": {
+    "box": [
+     310,
+     182,
+     332,
+     215
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine",
+   "text": "A large machine (mesh dupricater) about 10 yalms high stands in the middle of the chamber. The cut at 43.3 takes its upper part away and leaves it open from above, so the picture shows floor inside it. People walk round it. The wall line shaped like a roof at (1303 to 1321, 662 to 677) px is only its back, not a wall of the chamber. The game map does not draw it. The door _5g7 of the brief, at (1312, 676) px and 0.5 yalm wide, is on the machine: it needs no opening in any wall.",
+   "applies_to": {
+    "box": [
+     325.8,
+     165.6,
+     330.2,
+     169.7
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledges",
+   "text": "The map has one floor. The level 1 pieces of the brief are ledges in the walls about 4 yalms up and the top of the machine; nothing leads up to them, so they are marked as no floor. Draw no upper level.",
+   "applies_to": {
+    "box": [
+     320,
+     160,
+     336,
+     183
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sunken-ring",
+   "text": "The paved circle in the middle, radius about 18 px, lies 0.4 yalm lower than the floor round it. That is a step people walk over, not a drop.",
+   "applies_to": {
+    "box": [
+     323.5,
+     163.5,
+     332.5,
+     172.5
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vaults-removed",
+   "text": "The trim removes the vaults of the chamber and of the anteroom, and the upper part of the machine. None of these is on the game map.",
+   "applies_to": {
+    "box": [
+     320,
+     160,
+     336,
+     183
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ca03dabc9456de7deaca5033d15a0b701e24b143",
+    "frame.json": "b94b4f0c16f7104ccc5fa045ba5c6527945af030",
+    "walkable.geojson": "2300e892e2828a055cacc1e12b4ccd374448f72e"
+   },
+   "outputs": {
+    "trim.json": "b71902edd7467fb01672390a82d9522b69704d7d"
+   }
+  }
+ ]
+}
