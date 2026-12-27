@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "54/2",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -77,6 +77,80 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "C-9",
+   "box": [
+    250,
+    970,
+    460,
+    1360
+   ],
+   "ids": [
+    "coast.south-west",
+    "water.sea"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The south-west coast runs over the cove of map 54/3",
+   "text": "The west side of this land is the shore of map 54/3, but it lies up to about 120 px too far west: the jetty of 54/3 comes to (419, 1138) here, in the middle of the land, and its cove at about (400-450, 1080-1190) is land. Neither the game map nor this map's own data shows this coast. Let coast.south-west and the edge of water.sea follow the shore of 54/3 there: a position on 54/3 is at x - 544, y + 128 on this map.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "C-9",
+   "box": [
+    64,
+    540,
+    1984,
+    1984
+   ],
+   "ids": [
+    "coast.north-west",
+    "coast.north-east",
+    "coast.south-west",
+    "coast.south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The coast is pale here and strong on maps 54/1 and 54/11",
+   "text": "The outline of the land has half its strength here and full strength on 54/1 and 54/11. Coast looks like a natural wall also where nobody can walk; the half strength is for islets and for floor nobody reaches. Take data-unreached off these four lines. The walls round the reef nobody reaches stay pale.",
+   "status": "open"
   }
  ]
 }
