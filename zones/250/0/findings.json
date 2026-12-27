@@ -1,0 +1,182 @@
+{
+ "format": "remapster-findings/2",
+ "map": "250/0",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:55Z",
+   "reviewed": {
+    "decor.svg": "04eabc38c0af9ecff3ab65e5495288e44a29cdec",
+    "drawing.svg": "eacdcf7c0d3cb49bd372032990a03ea3f4b86495",
+    "labels.json": "454cf3c8b86f20a7b6d1db612998dcf018dd26ac",
+    "map.svg": "f020fa117dd287898153952ebeed95acb8c0ed30"
+   },
+   "coverage": {
+    "D-5": "only the sea fading out west of the coast's end; soft, as the handoff says",
+    "E-5": "sea wash, soft; the shore rock at 586,692 is not on the game map and rightly left out",
+    "E-6": "coast line starts with a taper at 576,702, where the data's land ends, and joins the water edge",
+    "F-5": "open sea and the upper of the two western rocks, as on the game map",
+    "F-6": "coast line smooth and closed against the water, second rock in place",
+    "G-6": "both piers end with a line over water, no airship drawn, as on the game map; the agency's leader runs clear over the water; door _6ys is the boarding gate at the pier's end, so its narrow reading is fine",
+    "I-5": "open sea, coast starts to fade at its south-east corner as the land's end nears",
+    "H-6": "coast meets the quay's east corner without a gap; airship cabin rightly left out",
+    "I-6": "coast and the two eastern rocks sit as on the game map",
+    "J-5": "coast tapers out at 1344,627 where the data's land ends, water thins with it; the two shore rocks are not on the game map",
+    "K-5": "sea ends softly with no hard edge; the Bed & Breakfast leader is clear of everything",
+    "D-7": "auction hut gold with its ring, three stalls and the platform edge match data and game map; name and leader clear",
+    "E-7": "platform edge and ring of low ground closed and joined",
+    "D-8": "dead-end tunnel in paler dashes, right by F-03, but its mouth is open: see the finding",
+    "E-8": "east way to the tunnel open and joined; south stub open though nobody gets through: see the finding",
+    "F-7": "west shore of the inlet closed and smooth",
+    "G-7": "agency, stall, pier gap and quay edge match data and game map; the boat is rightly left out; doors _6ya and _6yb lie in the gold agency (R-06); the two gate lines read as barriers, see the finding",
+    "F-8": "tunnel to the auction dashed with both mouths open, village edge natural and joined",
+    "G-8": "stair from quay to village drawn faint across the climb, both sides walled, way open top and bottom",
+    "H-7": "tunnel from quay to the north-east platform dashed, both mouths open; ring of low ground joined",
+    "I-7": "Celodehki's hut gold with porch and two chimneys, its eaves over the platform's north edge as in the data; door _6y0 is under the gold (R-06)",
+    "H-8": "walkway to the middle platform open, ground's drop dashed under it, ledge solid on both sides",
+    "I-8": "M & P's hut like its neighbour, leader clear and ends inside; door _6y1 is under the gold; south-east way open into the tunnel",
+    "F-9": "gate hut gold, lookout paper as its fill is unclear on the game map; gateway open; west half of the palisade missing, see the finding",
+    "G-9": "tunnel to the middle platform dashed with open mouths; platform, ring and Posbei's hut joined",
+    "F-10": "way to Yuhtunga Jungle open, natural sides fade out as the exit rule asks",
+    "G-10": "only the south-west corner of the middle clearing, closed",
+    "H-9": "Posbei's and Ryuhkowa's huts gold with porch and chimneys, stall and platform edges right; doors _6y3, _6y4, _6y7, _6y8 are under the gold (R-06); south way open",
+    "I-9": "tunnel to the east platform dashed with open mouths; landing edge line with its short stair open",
+    "H-10": "tunnel to the south platform dashed, mouths open; Posbei's leader runs clear beside it",
+    "I-10": "south-east tunnel dashed and open; Ryuhkowa's leader crosses its two sides, as on the game map and with no free way round, so it is fine; door _6y6 is under the gold",
+    "J-9": "Wahcondalo's hut, platform edge and ring right; leader ends inside; door _6y2 is under the gold (R-06)",
+    "J-10": "foot of the east clearing closed; Ryuhkowa's leader on bare paper",
+    "H-11": "Mihgo's hut and the platform's foot closed; door _6y9 is under the gold; the leader grazes a chimney, see the finding",
+    "I-11": "Pakhroib's hut, basin and platform edge right; door _6yc lies at the hut's gold edge (R-06); leader clear"
+   },
+   "summary": "The map is close to the game map in shape, landmarks and names, and every walkable way is open and easy to follow. One thing misleads: the shut way south of the auction looks like an open exit. The rest are blemishes at the quay gates, the Village Gate and one leader."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "E-8/a3",
+   "box": [
+    563,
+    1003,
+    590,
+    1030
+   ],
+   "ids": [
+    "wall-t7e4cd",
+    "wall-1",
+    "wall-td5d3d",
+    "wall-te023b"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shut way south of the auction looks open",
+   "text": "The stub at 567 to 585, 1004 to 1024 has full-strength sides and an open mouth, just like the real way out at 677,984, so a player would walk there to leave the auction. In the data the walked floor stops at y 1003; in 3D a rope fence stands there and roots fill the tunnel's mouth. The game map runs the rock line of the clearing unbroken across the end of the stub. Right: close the mouth with a natural wall line (rm-s-wall) from the end of wall-t7e4cd and wall-td5d3d at 567,1022 to the end of wall-1 and wall-te023b at 585,1024, so that the rock line goes on across it. The paler tunnel behind it (wall-t01036, floor-3) and the stub's floor can stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "G-7/c2",
+   "box": [
+    884,
+    854,
+    971,
+    899
+   ],
+   "ids": [
+    "quay.gate-west",
+    "quay.gate-east"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two gates on the quay read as barriers",
+   "text": "quay.gate-west (y 896) and quay.gate-east (y 857) are solid lines from the agency to the quay's edges, so together with the agency they seem to shut the north half of the quay and the piers. In 3D they are signs hung high between two posts, and the walkable floor runs on under them. The game map draws them too, so they stay, but should read as gates people walk through: for example a small post at each end, with the line between them left open in the middle.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-9/c3",
+   "box": [
+    752,
+    1146,
+    786,
+    1160
+   ],
+   "ids": [
+    "wall-t9acb8"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "West half of the Village Gate's palisade is not drawn",
+   "text": "Only the east half of the palisade is drawn (its line from 804 to 832 at y 1152). In 3D the same tall palisade stands west of the gateway too, and the walkable floor has a gap there from about 754 to 783. On the map one seems able to pass between the lookout and the west rock. Right: a built line at y 1152 from the rock wall wall-t60ce5 (about 753) to the gateway's west post at about 783, partly under the lookout, with the gateway from 783 to 804 left open. The game map draws only the east stroke, so this is a small addition from the data.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-11/d2",
+   "box": [
+    1058,
+    1374,
+    1073,
+    1406
+   ],
+   "ids": [
+    "house.mihgo"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Mihgo's leader grazes a chimney",
+   "text": "The upright part of the leader at x 1069 runs about 2 px beside the ring hut.mihgo.chimney2, so the two run together. Right: move the leader's upright part and its dot a few px east, to about x 1074, so that it passes clear of the chimney and still ends well inside the hut. The chimney stays where it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

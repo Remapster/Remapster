@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "04eabc38c0af9ecff3ab65e5495288e44a29cdec",
+      "drawing.svg": "eacdcf7c0d3cb49bd372032990a03ea3f4b86495",
+      "labels.json": "454cf3c8b86f20a7b6d1db612998dcf018dd26ac",
+      "map.svg": "f020fa117dd287898153952ebeed95acb8c0ed30"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-8/a3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The shut way south of the auction looks open"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-7/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The two gates on the quay read as barriers"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-9/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "West half of the Village Gate's palisade is not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-11/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Mihgo's leader grazes a chimney"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
