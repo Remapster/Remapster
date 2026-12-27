@@ -1,0 +1,87 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "881dd37b379123bbf939b759acc47d0c4c1955f0",
+      "drawing.svg": "45abf7b5abc4fad2e968bce1851d1e3c31582271",
+      "labels.json": "b7237ecd687ca43b9e0c2e0d3065db97a0824d28",
+      "map.svg": "a8b8de7d5136983a41e638e0df7a4ae7f56f2042"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "C-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "ledge-t3a3d2 ends blunt at the narrow way"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "E-7/d4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The name Ordelle's Caves hides the main road"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "G-9/d2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The name Ordelle's Caves at H-10 hides the main road"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "J-11/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Four trees in one even row at J-11"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "G-9/c1",
+       "severity": "low",
+       "category": "missing",
+       "title": "Two tree groups of the game map are left out"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the decorator"
+  }
+ ]
+}
