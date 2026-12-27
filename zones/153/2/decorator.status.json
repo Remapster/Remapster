@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f8ca8b7ddce6299503603cefb40016b03f99b07d",
+    "edges.geojson": "14c85f53aed18f8403cb9ede76440a1cb4f1e943",
+    "features.geojson": "eede12d102f49281702cded303b2231b4aa63834",
+    "frame.json": "1f771e882d8fb9f693f1c00be15341bf089a6553",
+    "trim.json": "034770d49ea524519e188b16b6082dcdc9ec43cc",
+    "walkable.geojson": "fa404b6bcde60372a2bad9244c54a1163a1d39ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond-not-on-game-map",
+   "text": "The pond and its four streams are drawn although the game map shows plain ground: texture, heights and 3D all show dark water there. The water goes on past the ends of the water data to the lips of the north, west and east passages, as the cartographer asked, and has no line across there, as those ways are open.",
+   "applies_to": {
+    "box": [
+     748,
+     748,
+     1300,
+     1412
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-tree-landmark",
+   "text": "The great tree on the island is not on the game map. It is a canopy stencil centred on the trunk. In the 3D view the tree has bare boughs, no crown of leaves; the stencil is a symbol, not its shape. It has no label, as no file here names it.",
+   "applies_to": {
+    "box": [
+     974,
+     972,
+     1078,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow-south",
+   "text": "The arrow to Cloister of Storms points south, not east as the zone line does: it starts where the drawn tunnel ends, and the tunnel turns south there.",
+   "applies_to": {
+    "box": [
+     1260,
+     1600,
+     1480,
+     1728
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f8ca8b7ddce6299503603cefb40016b03f99b07d",
+    "edges.geojson": "14c85f53aed18f8403cb9ede76440a1cb4f1e943",
+    "features.geojson": "eede12d102f49281702cded303b2231b4aa63834",
+    "frame.json": "1f771e882d8fb9f693f1c00be15341bf089a6553",
+    "trim.json": "034770d49ea524519e188b16b6082dcdc9ec43cc",
+    "walkable.geojson": "fa404b6bcde60372a2bad9244c54a1163a1d39ae"
+   },
+   "outputs": {
+    "decor.svg": "5add82625429fbc7ba2a1bf4889514fa37ae5e5c",
+    "labels.json": "bee8c406538a5a94fdbbf76dc1f1ce1e46b6ea67"
+   }
+  }
+ ]
+}
