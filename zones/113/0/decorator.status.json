@@ -20,18 +20,54 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "77e163c385069fe8c59996a2113445cb6e8e5a92",
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "small-one-way",
-   "text": "The one-way arrow at the north ledge has 70 % of the stencil's size, and its head starts right behind the edge instead of the anchor lying on it. At full size the head would lie on the rock and the cliff of the small basin. That the drop is one way comes from the cartographer's handoff north-ledge and from the 3D view; nobody has tried it in the game.",
+   "text": "The one-way arrow at the north ledge has 55 % of the stencil's size, and its head starts right behind the edge instead of the anchor lying on it: a larger head would touch the cliffs or the rock in the small basin (F002). That the drop is one way comes from the cartographer's handoff north-ledge and from the 3D view; nobody has tried it in the game.",
    "applies_to": {
     "box": [
      1105,
      750,
      1140,
      830
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-one-way",
+   "text": "The one-way arrow across ledge-2 has 70 % of the stencil's size, as at full size its tail would touch the rock wall-10 (F001). The drop is measured and seen in 3D, not tried in the game.",
+   "applies_to": {
+    "box": [
+     948,
+     884,
+     980,
+     962
     ]
    },
    "for": [
@@ -112,6 +148,23 @@
    },
    "outputs": {
     "decor.svg": "cf57df1a30dd900dd76240967c4df3af5e7dbcf9",
+    "labels.json": "0b1df792e4268927ae1d65d7df213793bc46b580"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "77e163c385069fe8c59996a2113445cb6e8e5a92",
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   },
+   "outputs": {
+    "decor.svg": "470d5c13feaa3234edb5c9964104b8c09a6b7018",
     "labels.json": "0b1df792e4268927ae1d65d7df213793bc46b580"
    }
   }
