@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "700111bfd8b4aeeee623e6f532308c4336bc3302",
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "trim.json": "5850f5f599b6a26cf042f276936c32c367e94e63",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-lake",
+   "text": "The two areas left and right of the causeway are a lava lake at 17 yalm, not land: they have no floor on purpose. The thin lines wall-20 and wall-21 are its outer shore; the side towards the causeway and the south walk is the walls. The game map draws the two areas a little darker than the land. Lava stays ochre (M-04).",
+   "applies_to": {
+    "box": [
+     866,
+     995,
+     992,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits",
+   "text": "The six small closed outlines wall-10 to wall-15 are lava pits, not pillars: the lava lies 2 yalm under the rim and the path runs round it. The floor has a hole there. They have no data-pit mark, because they hold the same lava as the lake and should get the same look. Until the lava is drawn they read as rocks. The game map leaves them out.",
+   "applies_to": {
+    "feature": "lava pits"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "Two rock pillars stand in the lava at about (896, 1080) and (968, 1040). They are left out on purpose, as on the game map: nobody reaches them.",
+   "applies_to": {
+    "box": [
+     856,
+     992,
+     1000,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-necks",
+   "text": "At the doors _1rx, _1ry, _1rz, _jr0 and _jr1 the tunnel narrows to about 9 px and is open. svgq doors reports 'wall through' there because the door's box is wider than the neck; the walls stand where the rock is. The game map draws these places as wide as the tunnel.",
+   "applies_to": {
+    "feature": "tunnel necks"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "The seven passages to maps 3, 5, 8 and 9 are open and run on past the cut. The game map closes them with a round wall. The end caves at (928, 736), (800, 932) and (1124, 800) have no way on and stay closed.",
+   "applies_to": {
+    "feature": "passages"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "causeway-nooks",
+   "text": "The two small bumps at the north end of the causeway are floor in the data; the lake's shore starts from them.",
+   "applies_to": {
+    "box": [
+     900,
+     992,
+     950,
+     1010
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "700111bfd8b4aeeee623e6f532308c4336bc3302",
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "trim.json": "5850f5f599b6a26cf042f276936c32c367e94e63",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   },
+   "outputs": {
+    "drawing.svg": "04eb588629bbab6db4ba3e93ae4c88f7e1353376"
+   }
+  }
+ ]
+}
