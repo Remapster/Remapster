@@ -1,6 +1,6 @@
-# Decorator, map 192/2, rounds r0 and r1
+# Decorator, map 192/2, rounds r0 to r2
 
-There were no remarks and no findings.
+There were no remarks. One finding, F003, is answered in round r2.
 
 ## Drawn
 - Stairs in the corridor between the hall and the caves (x 648 to 698). They were handed on as a slope; the 3D view shows steps.
@@ -21,3 +21,6 @@ There were no remarks and no findings.
 ## Round r1
 - The cartographer added the two ledges of the gallery in the dwelling (F001). Their gap in the north-west lies where the steps are, so the steps stay as they were. The handoff entry about the gallery is settled and taken out.
 - Nothing else in the floorplan changed, and nothing else in the decor.
+
+## Round r2
+- F003: each of the six platforms in the hall has the dot for its device, as on 192/1. The two in the middle of the hall stand 1 px off the points in the finding, to keep clear of the ledge behind them.
