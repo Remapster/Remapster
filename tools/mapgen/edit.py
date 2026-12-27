@@ -159,10 +159,13 @@ class Jobs:
 
 def compose(bundle):
     """What the process of a job does: `mapgen compose` and `mapgen picture`. Not those commands themselves, for a compose that fails
-    there sends the roles back to work, in the map's status file, and here a person mends it. Returns what compose has to say."""
+    there sends the roles back to work, in the map's status file, and here a person mends it. Nor does it ask the game's models what
+    lies over the ways past the exits: that is in map.svg, and in a zone with several maps it would cut the zone and build Recast first.
+    Returns what compose has to say."""
     from . import compose as C
-    from . import review
+    from . import overhead, review
     from .cli import addon_line
+    overhead.MODELS = False
     if not C.build(bundle, bundle.repo):
         raise SystemExit(f'{bundle.map} has no drawing.svg')
     review.passed(bundle, 'compose')

@@ -69,8 +69,13 @@ def covered_share(pts, over, start, floor):
     return n / max(sum(len(h) > 0 for h in over), 1)
 
 
+MODELS = True          # False: ask no models, what the map had stands (the map editor, which never changes a way)
+
+
 def triangles(bundle, ways):
     """[(tri, h) near each way] from the map's models, in map units and yalm; None without them."""
+    if not MODELS:
+        return None
     from . import extract as X
     from .frame import project
     try:
