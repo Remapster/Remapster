@@ -1,0 +1,189 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map: shores, caves and the ship between them, with rock ceilings, cliffs, trees and sails taken away",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings and overhanging cliffs over the cave floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.16,
+      158.8,
+      264.67,
+      161.2
+     ],
+     "h": [
+      0.3,
+      6.47
+     ],
+     "why": "ground that runs on inside rock P60: no opening seen from outside, people only reach its top or walk round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238.31,
+      183.84,
+      242.08,
+      186.53
+     ],
+     "h": [
+      0.1,
+      4.23
+     ],
+     "why": "ground that runs on inside rock P29: no opening seen from outside, people only reach its top or walk round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      297.72,
+      225.65,
+      300.48,
+      229.5
+     ],
+     "h": [
+      0.3,
+      5.05
+     ],
+     "why": "ground that runs on inside rock P10: no opening seen from outside, people only reach its top or walk round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.66,
+      186.11,
+      209.98,
+      189.39
+     ],
+     "h": [
+      0,
+      5.11
+     ],
+     "why": "ground that runs on inside rock P11: no opening seen from outside, people only reach its top or walk round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.77,
+      203.41,
+      260.17,
+      206.7
+     ],
+     "h": [
+      0.1,
+      2.48
+     ],
+     "why": "ground that runs on inside rock P25: no opening seen from outside, people only reach its top or walk round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      312.9,
+      242.91,
+      315.91,
+      245.63
+     ],
+     "h": [
+      0.3,
+      3.87
+     ],
+     "why": "ground that runs on inside rock P140: no opening seen from outside, people only reach its top or walk round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      294.35,
+      223,
+      296.94,
+      224.96
+     ],
+     "h": [
+      0,
+      4
+     ],
+     "why": "ground that runs on inside rock P42: no opening seen from outside, people only reach its top or walk round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250.2,
+      187.7,
+      254.5,
+      191.3
+     ],
+     "h": [
+      0.1,
+      2
+     ],
+     "why": "ground that runs on inside rock P20: no opening seen from outside, people only reach its top or walk round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.2,
+      303.9,
+      247.7,
+      306.2
+     ],
+     "h": [
+      5.5,
+      10.1
+     ],
+     "why": "ground that runs on inside rock P39: no opening seen from outside, people only reach its top or walk round it (not all sides could be seen)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310.5,
+      277.2,
+      314.1,
+      279.2
+     ],
+     "h": [
+      0.3,
+      3.4
+     ],
+     "why": "ground that runs on inside rock P53: no opening seen from outside, people only reach its top or walk round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      187,
+      163,
+      189.3,
+      165.4
+     ],
+     "h": [
+      9.5,
+      9.9
+     ],
+     "why": "ground that runs on inside rock P103: no opening seen from outside, people only reach its top or walk round it (not all sides could be seen)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.1,
+      202,
+      267.8,
+      204
+     ],
+     "h": [
+      1.7,
+      2.4
+     ],
+     "why": "ground that runs on inside rock P106: no opening seen from outside, people only reach its top or walk round it"
+    }
+   ]
+  }
+ ]
+}
