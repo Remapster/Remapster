@@ -61,6 +61,145 @@
     ],
     "outputs": "3ea74b0b17118b35"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (islands 0.987; all floor 0.987); marked not floor, in none of these shares: 3612.5 m.u.² of reached floor: islands.ops[1] 16.9 (crowns of the great trees: canopy tops, not floor); islands.ops[2] 209.1 (a flat collision sheet at -8 yalm inside and around the island at 133,197: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[3] 429.2 (a flat collision sheet at -8 yalm inside and around the island at 165,220: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[4] 346.3 (a flat collision sheet at -40 yalm inside and around the island at 220,216: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[5] 257.1 (a flat collision sheet at -60 yalm inside and around the island at 276,212: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[6] 135.4 (a flat collision sheet at -36 yalm inside and around the island at 281,231: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[7] 210.3 (a flat collision sheet at -96 yalm inside and around the island at 324,188: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[8] 249.6 (a flat collision sheet at -24 yalm inside and around the island at 317,219: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[9] 109.4 (a flat collision sheet at -56 yalm inside and around the island at 353,224: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[10] 232.6 (a flat collision sheet at -48 yalm inside and around the island at 363,205: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[11] 373.6 (a flat collision sheet at -28 yalm inside and around the island at 407,236: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[12] 215.3 (a flat collision sheet at 16 yalm inside and around the island at 412,285: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[13] 212.5 (a flat collision sheet at -8 yalm inside and around the island at 124,252: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[14] 189.3 (a flat collision sheet at 12 yalm inside and around the island at 168,252: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[15] 104.9 (a flat collision sheet at 24 yalm inside and around the island at 200,264: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[16] 203.8 (a flat collision sheet at 24 yalm inside and around the island at 100,292: inside the rock, or in the air past the rim, only the feet of the slopes touch it); islands.ops[17] 117.2 (a flat collision sheet at 36 yalm inside and around the island at 110,328: inside the rock, or in the air past the rim, only the feet of the slopes touch it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "flat-sheets",
+   "text": "Each of the 16 islands has a flat, invisible sheet of floor in the data at one round height (-96, -60, -56, -48, -40, -36, -28, -24, -8, 12, 16, 24 or 36 yalm), under its turf and out past its rim. The surveyor marks it as not floor. On a grid of 225 points on the sheets, 114 have nothing drawn, 56 have something drawn only below, 51 lie inside the rock, and 4 touch a drawn surface: a rock, or the foot of a slope. The style guide does not name such sheets, so this is the surveyor's judgement, and the cover passes only because of it: 98.7 % with it, 90.2 % without. If players do stand on the sheets, it is wrong.",
+   "for": [
+    "editor",
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-bridges",
+   "text": "brief.md calls many level 1 pieces bars that cross the floor (P34, P38, P48 and others). They are not bridges: they are the islands' own turf, or rocks on it, counted as an upper level because a flat sheet lies below (flat-sheets). Draw each island as one plain floor, with nothing on walls-hidden for them. Where the level 0 floor reaches past the drawn rim it is the sheet too: end the floor at the rim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sixteen-islands",
+   "text": "The floor of this map is 16 separate islands, and the game map draws the same 16 at the same places. Centres in map units: 133,197; 163,218; 221,215; 276,212; 282,232; 325,188; 316,219; 351,222; 366,203; 412,235; 413,283; 125,252; 168,252; 200,264; 102,292; 112,327. The cyan in the surveyor's cover picture is exactly these. No way joins them on foot in the data.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rims-missing",
+   "text": "The wall lines give the islands only pieces of their rims, also now that the data has reached floor. Four sets of tracing values did not close them, so the defaults stay. Most of the 931 lines lie on scenery. Draw each island's rim from the texture and height maps.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-land",
+   "text": "The large land in the middle and its south-east part have no floor in the data at the points probed: scenery, apart from specks. The game map does draw its outline and inner cliffs, so the trim keeps it. Its straight south edges are where this map's geometry is cut off, not cliffs.",
+   "applies_to": {
+    "box": [
+     218,
+     235,
+     405,
+     353
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scenery-rocks",
+   "text": "The many small rocks with bushes around the islands are floating scenery without floor, and the game map draws none of them. The same holds for the wooded block at the box given, whose straight edges are also a cut. They stay in the pictures because they hide no floor.",
+   "applies_to": {
+    "box": [
+     130,
+     275,
+     190,
+     341
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-islands",
+   "text": "The island at 121,348 and the corner of one at 125,372 have no floor in this map's data, and the game map does not draw them here. They look like walkable islands; they may belong to the zone's other map (not checked).",
+   "applies_to": {
+    "box": [
+     112,
+     338,
+     130,
+     377
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees-and-bushes",
+   "text": "The trim removes the great trees (_tu_w01_h) and the bushes and plants named in its first operation, on the islands and on the scenery alike, because they hide ground. The game map draws none. The crowns of the great trees counted as floor: the specks of floor on or beside the central land, near 279,262, 385,295 and 391,314, are such crowns, not ground.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   },
+   "outputs": {
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d"
+   }
   }
  ]
 }
