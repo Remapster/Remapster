@@ -381,6 +381,10 @@ mod tests {
             let mut quiet = 0;
             while quiet < 3 {
                 quiet = if self.step() { 0 } else { quiet + 1 };
+                if quiet > 0 {
+                    // Another test that starts a program lends it a copy of our open `pins.lock` for a moment.
+                    std::thread::sleep(std::time::Duration::from_millis(5));
+                }
             }
             self.pins.clone()
         }

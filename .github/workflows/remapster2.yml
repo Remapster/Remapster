@@ -51,6 +51,42 @@ jobs:
           cargo fmt --all --check
           cargo clippy --locked --workspace --all-targets
           cargo test --locked --workspace
+      # The DLL's crate is empty on Linux. This needs none of Microsoft's files.
+      - name: Lints of the DLL
+        working-directory: addons/remapster2
+        run: |
+          rustup target add i686-pc-windows-msvc
+          cargo clippy --locked --target i686-pc-windows-msvc -p rm-game --lib
+          cargo clippy --locked --target i686-pc-windows-msvc -p rm-game --lib --features standin
+      - name: The Lua side of Windower
+        working-directory: addons/remapster2
+        run: |
+          sudo apt-get install -y --no-install-recommends lua5.1
+          lua5.1 tests/windower.lua
       - uses: astral-sh/setup-uv@v7
       - name: Map pack
         run: uv run --python "$(cat tools/mapgen/python-version)" --with-requirements tools/addon/requirements.txt python -m unittest discover -s tools/addon/tests -t .
+
+  # What players have. Files that somebody holds open and names of devices are others there.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      RUSTFLAGS: -Dwarnings
+    defaults:
+      run:
+        working-directory: addons/remapster2
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /addons/remapster2/
+          sparse-checkout-cone-mode: false
+      - run: rustup target add i686-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: addons/remapster2
+      - name: Tests of the core and the files
+        run: cargo test --locked --target i686-pc-windows-msvc -p rm-core -p rm-raster
+      - name: The DLL
+        run: cargo build --locked --target i686-pc-windows-msvc -p rm-game

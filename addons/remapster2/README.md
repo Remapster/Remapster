@@ -22,10 +22,12 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 
 ```sh
 tools/build.sh           # the DLL for both launchers, build/remapster2.dll
-tools/build.sh test      # the tests that need no Windows; pull requests run these
+tools/build.sh test      # the tests that need no Windows
 tools/build.sh standin   # runs the DLL as both launchers in a small stand-in game, under Wine
 tools/package.sh         # what players install: a zip for each launcher, in build/packages of the repository
 ```
+
+Pull requests run the tests, the lints of the DLL, and on Windows the tests of the core and of the files. Those that change `zones/`, `tools/` or `assets/` also build the whole map pack.
 
 To update, replace the DLL, the Lua file, `data/` and `maps/`. Leave the players' folder alone.
 

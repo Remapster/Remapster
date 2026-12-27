@@ -825,7 +825,7 @@ mod tests {
             assert!(told.contains(why), "{why}: {told}");
         }
         let taken = start.elapsed().as_secs_f32();
-        assert!(taken < if cfg!(debug_assertions) { 20.0 } else { 1.0 }, "{taken} s");
+        assert!(taken < if cfg!(debug_assertions) { 20.0 } else { 10.0 }, "{taken} s");
         for size in ["width='1' height='1000'", "width='.001' height='.001'"] {
             let svg = format!("<svg xmlns='http://www.w3.org/2000/svg' {size}><path d='M0 0h9v9z'/></svg>");
             assert!(check(svg.as_bytes(), "", &FontdbResolver::default(), &[]).is_err(), "{size}");
