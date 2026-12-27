@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "85/1",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -183,6 +183,41 @@
     "H-11": "southern dead end closed all round, clean"
    },
    "summary": "The map follows today's style guide: the four dark hollows and the abbey's ditch are brown pits, gates and passages are open, ways are clear, and labels keep off all lines. One drop of 3 to 5 yalms east of the abbey still has no line. The rest is two low blemishes at the river."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-27T07:40Z",
+   "reviewed": {
+    "decor.svg": "84e1dff86720d2d9fabafcc16b3f592bd3d74a18",
+    "drawing.svg": "a482c111dd2ef1fd26ae89d52a6b642d9d3f8e1d",
+    "labels.json": "0272c734552d6e4508cbf51ef79adb9fa91a2cca",
+    "map.svg": "f0e7c5a4a6f47094533cfed7d372886f691fcb46"
+   },
+   "coverage": {
+    "D-7": "the river's west end is unchanged: open, but cut off straight (F009)",
+    "E-7": "the west way and its fork open, unchanged",
+    "D-8": "wall-46 ends inside the shore wall now, nothing shows on the land side",
+    "E-8": "brown pit and river banks unchanged; the east end of wall-48 pokes a little past the shore wall",
+    "H-7": "bridge open, river clean; the upper end of wall-54 pokes a little past the shore wall",
+    "I-7": "way and yard corner open, unchanged",
+    "H-8": "abbey, ditch pits and bent bridge unchanged and clean",
+    "I-8": "ledge-75 closes the hollow on three sides and leaves it open to the west, ledge-76 runs on from it; both bridges stay clear",
+    "J-7": "gate _2d0 open between its stubs, unchanged",
+    "J-8": "pond, pillar and leader unchanged, F002 still waits for the editors",
+    "D-9": "passage to 85/0 open and fading, unchanged",
+    "E-9": "only the yard's corner, unchanged",
+    "H-9": "bridges and south-west ledges unchanged, ways open",
+    "I-9": "ledge-76 ends short of the river's wall, the ground between them stays open",
+    "H-10": "brown pit and the ways beside it unchanged",
+    "I-10": "wall-57 ends at the shore wall now and no longer pokes past it",
+    "J-9": "dead end south of the pond clean, unchanged",
+    "J-10": "way, fork and river bank clean, unchanged",
+    "K-10": "south-east yard and its hut unchanged, ways open",
+    "H-11": "southern dead end closed all round, unchanged",
+    "J-11": "wall-tc5eb6 ends inside the shore wall now; the river's south end fades as before"
+   },
+   "summary": "The hollow and the rock bank east of the abbey have their lines, and the three thin bank lines named in F008 end at the shore wall. The map follows today's style guide. Only low blemishes are left: four more such bank ends, the river's cut-off ends for compose, and the editors' question on Devil's Finger."
   }
  ],
  "findings": [
@@ -272,6 +307,13 @@
     {
      "loop": 2,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed at the pillar; it still waits for the editors' word on the tongue of land"
+    },
+    {
+     "loop": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "nothing changed at the pillar; it still waits for the editors' word on the tongue of land"
@@ -484,7 +526,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "the hollow and the rock bank east of the abbey have no line",
@@ -507,6 +549,13 @@
       "ledge-75",
       "ledge-76"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-75 goes round the hollow and is open to the west, ledge-76 follows the rock bank and stops short of the river's wall, so the ground behind stays open; both match the height map"
     }
    ]
   },
@@ -527,7 +576,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "three thin bank lines poke out past the shore wall",
@@ -551,6 +600,13 @@
       "wall-57",
       "wall-tc5eb6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "seen close up, none of the three lines shows on the land side any more"
     }
    ]
   },
@@ -579,6 +635,46 @@
     {
      "loop": 2,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed: the west and north ends are still cut off straight, the south end fades"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    1039,
+    905,
+    1047,
+    914
+   ],
+   "ids": [
+    "wall-54",
+    "wall-48",
+    "wall-49",
+    "wall-50"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "four more thin bank lines poke out past the shore wall",
+   "text": "The same small nub as in F008, on the land side of the shore wall, at four more places, which I missed in r0: wall-54 at (1043, 909), wall-48 at (689, 1042), wall-49 at (753, 1042) and wall-50 at (909, 1069). W-04: a line that meets another ends inside it. Right: end each about 1 to 2 px earlier, on the water side, as done for wall-46. I looked at both ends of every thin bank line; the others are clean. Also in: E-8, F-8, G-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
