@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-ledge",
+   "text": "The pool in the H-7 chamber lies about 3.4 yalm under its rim on the north and east, so there is a ledge there. Both ends of the line are free on purpose: from the west and south-west people walk down a slope, which has no line. It is no hole and no pit: people walk on its bottom.",
+   "applies_to": {
+    "box": [
+     996,
+     884,
+     1042,
+     934
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools",
+   "text": "The game map paints darker ochre patches where the ground is hollow, at G-6, I-6, G-7, H-7, H-10, J-8, I-9, J-9 and K-8. The patches are the decorator's; their floor is walked. It lies about 1.2 to 1.9 yalm under the tunnel, so I drew a ledge on the side of the tunnel and left the rest to the rock wall. Some ledges end free there on purpose. G-6 has no ledge, as its step is only about 1 yalm. Where a pool gets an edge of its own, let it follow the ledge. Middles, about: 903,757; 1172,764; 897,904; 1019,910; 1022,1287; 1269,1017; 1142,1144; 1290,1150; 1406,1014.",
+   "applies_to": {
+    "box": [
+     860,
+     735,
+     1445,
+     1318
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cracks",
+   "text": "Small hollows have no line, as on the game map: the crack in the first chamber (762,772 to 812,762), the one across the tunnel at H-6 (1068,745 to 1068,790), which is even in the walked floor, and three dark patches in the west chamber. The first crack and two of the patches are about 1.5 to 2 yalm deep in the walked floor.",
+   "applies_to": {
+    "box": [
+     755,
+     740,
+     1080,
+     1155
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5p0",
+   "text": "Door _5p0 stands across the whole tunnel, over the crack in the rock. The tunnel is open there from wall to wall; the box of the door is wider than the tunnel, so the check of the doors names both side walls. Door _5p4 lies far outside this map's floor (384,896; 65 yalm lower) and nothing is drawn for it.",
+   "applies_to": {
+    "box": [
+     1045,
+     730,
+     1092,
+     810
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-tunnel",
+   "meant": true,
+   "text": "The tunnel piece at G-10 has solid rock at both ends and nobody gets in. It is drawn with paler lines (F-03), closed at both ends. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     876,
+     1210,
+     966,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-way",
+   "text": "The way to Yhoator Jungle ends 36 px past the zone line, as on the game map. The tunnel behind it, round to 1344,1152, is left out on purpose.",
+   "applies_to": {
+    "box": [
+     1340,
+     1100,
+     1455,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-shelves",
+   "text": "Shelves in the rock wall above the tunnels are left out on purpose: at I-7, J-7, I-8, H-8, H-9, I-10 and at the north-east and south-west corners of the west chamber. There the wall is at the foot of the rock, so the south-west corner is smaller than on the game map.",
+   "applies_to": {
+    "box": [
+     750,
+     1000,
+     915,
+     1175
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   },
+   "outputs": {
+    "drawing.svg": "876cd5d974239532a19f829396ebcd97dbe44d7c"
+   }
+  }
+ ]
+}
