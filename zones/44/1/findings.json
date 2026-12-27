@@ -270,6 +270,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "mountain.main is now 120 px wide from x 948 to 1068, mountain.east 90 px wide from x 1068 to 1158. Their feet no longer cross. hill.west moved 6 px west, as its foot met the left foot of mountain.main.",
+     "changed": [
+      "mountain.main",
+      "mountain.east",
+      "hill.west"
+     ]
     }
    ]
   },
@@ -300,6 +312,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The palm is about 5 % smaller and stands 3 px farther east; the frond ends clear of the shore, wall-44 and palm.11. Two other palms with a frond close to a line moved too: palm.18 a little smaller and 4 px south, palm.25 by 5 px east.",
+     "changed": [
+      "palm.10",
+      "palm.18",
+      "palm.25"
+     ]
     }
    ]
   },
@@ -463,6 +487,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "The water goes on past both mouths and widens, in the north to y 638, in the west to x 570. The middle of the north mouth has its full colour now. At both sides of it, and in the narrow west mouth, the colour still thins: compose fades about 60 px in from every water edge without a shore line, and the shore lines end at the mouths. So the islet at 1052,751 still stands partly in the fade. I tried three shapes, and a wider one did not change this. More would need shore lines past the mouths, where the land pieces of the data end, or a change in compose. I cannot see 44/2 from here, so the match is by your numbers only.",
+     "changed": [
+      "water.bay"
      ]
     }
    ],

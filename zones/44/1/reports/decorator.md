@@ -10,5 +10,13 @@ There were no remarks and no findings.
 
 Unsure:
 - The small mountain has little room between two glades and stands about 20 px lower than on the game map.
-- The lines of the islets have full strength. They are the cartographer's; S-02 asks for half on islets that only the game map has, and these are in the data too.
 - Whether people wade across the strip in the south was not checked in the game.
+
+## Round r1
+
+- **F005**: both mountains are smaller and their feet no longer cross; the hill beside them moved 6 px west.
+- **F006**: the palm is smaller and clear of the shore; two others with a frond close to a line moved a little.
+- **F009**, in part: the water goes on past both mouths and widens. The sides of the north mouth and the narrow west mouth stay paler, as compose fades in from each edge without a shore line.
+- **New floorplan**: the water follows the new shore lines (F001, F003, F004) and leaves the new islet wall-120 clear.
+
+Unsure: whether the mouths now look like those of 44/2, which cannot be seen from here.
