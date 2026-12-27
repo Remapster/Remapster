@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "yahse-three-names",
+   "text": "The game map prints Yahse Hunting Grounds once over three arrows. The three ways lie 220 to 290 px apart, more than the 160 px of E-05, so each has its own label.",
+   "applies_to": {
+    "box": [
+     670,
+     340,
+     1470,
+     700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sih-gates-named",
+   "text": "The game map does not name Sih Gates. Both names come from exits.json, and their arrows start where the drawn caves end. The west arrow points west, as the west wood of the game map lies north of the cave.",
+   "applies_to": {
+    "box": [
+     300,
+     1220,
+     1000,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees-and-gate-added",
+   "text": "Not on the game map, added from the 3D view and the notes of the earlier roles: the giant tree of the north clearing, a great tree on each of the two mounds, and the two towers of the gate on the road to Western Adoulin.",
+   "applies_to": {
+    "box": [
+     716,
+     610,
+     1420,
+     1336
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bay-objects-left-out",
+   "text": "The rock islet with the leaning trunk, the dead tree and the small beach rock in the bays are left out: the game map has open water and beach there.",
+   "applies_to": {
+    "box": [
+     1320,
+     976,
+     1384,
+     1248
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   },
+   "outputs": {
+    "decor.svg": "87eb3d3233dae449d7fc17a11cee5ea08540ee30",
+    "labels.json": "1759fe1f3ef55dd32b1798e754544a30929fd667"
+   }
+  }
+ ]
+}
