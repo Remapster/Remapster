@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "tunnel-ledges",
-   "text": "Four ledges the game map does not show: drops of about 1.1 to 1.9 yalm on the way down to the south cavern. Each stops short of one wall on purpose: there the height map shows a slope without a step, and the walkable floor is continuous. They are no stairs and do not close the way.",
+   "text": "Four ledges the game map does not show: drops of about 1.1 to 2 yalm on the way down to the south cavern. They cross the way from wall to wall on purpose, because the steps do; this replaces the earlier note that each has a way round. Only beside the east wall at the foot of ledge-1, near (1072, 1084), and at the west end of ledge-3, near (1024, 1112), is the ground a steep slope and not a step. People get down over them; whether they can get back up is not known from the data. They are no stairs.",
    "applies_to": {
     "box": [
      1005,
@@ -81,7 +98,7 @@
   },
   {
    "id": "southwest-tunnel",
-   "text": "The tunnel to 176/4 is not on the game map, which closes the cavern in the west. It is in the data and drawn on purpose. The low banks along its water have no line.",
+   "text": "The tunnel to 176/4 is not on the game map, which closes the cavern in the west. It is in the data and drawn on purpose. The shelf in its bend, 1.4 to 2.2 yalm over the way, has two ledges, open between them at about (781, 1196) where the ground slopes. The narrower banks along the water have no line.",
    "applies_to": {
     "box": [
      744,
@@ -115,6 +132,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-steps-island",
+   "meant": true,
+   "text": "The floor between the ledges is shut off on the drawing because the steps cross the whole way. People coming from the north drop down through it, so it is reached and no mistake.",
+   "applies_to": {
+    "box": [
+     1008,
+     1070,
+     1085,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -131,6 +168,21 @@
    },
    "outputs": {
     "drawing.svg": "6d12078c76f9ca56a4ddb8e55dc9629de5c8a6f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   },
+   "outputs": {
+    "drawing.svg": "08e0c7a6e4fffc18dca92719fe9c4563edf4dea9"
    }
   }
  ]
