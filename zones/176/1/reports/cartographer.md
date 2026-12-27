@@ -13,7 +13,7 @@ First drawing. There were no remarks and no findings.
 
 ## Left out on purpose
 - Five burrows in the south-east chamber, which lead nowhere.
-- Ledges round the shallow gravel dips, and at the 0.9 yalm step beside the planks.
+- Ledges round the shallow gravel dips, and at the step from the planks down to the rock east of them (0.87 yalm on the floor people stand on, though the height map shows 1.1 to 1.5).
 - `svgq finish` still lists over a hundred drops with no line. Many of the tallest are in the trim `under-bridges` outside the south chamber, where the surveyor says not to use it. Others lie past the Norg zone line. I did not look at each of the smaller ones.
 
 ## Unsure
@@ -21,3 +21,10 @@ First drawing. There were no remarks and no findings.
 - The gravel dips have a rim of up to about 1.5 yalm in places, over the climb of 1 yalm.
 - Straight, built walls round the plank chamber: the floor is planks, but the wall itself is rock.
 - The height tone is the automatic one and hardly shows on this map. Setting it by hand made a patchy tone in the east ring, so I took that back.
+
+# Round r1
+
+- **F001**, fixed: the raised stage in the plank chamber has its ledge along y 652, open at the rope ramp (x 378 to 387). I had missed this drop in r0.
+- The planks' east edge was measured again because r0 gave its height without saying that the height map disagrees. It keeps no line.
+- `svgq lint` now names the short piece of ledge west of the ramp as a stub and a loose end; it is meant.
+- Nothing else in the drawing changed.
