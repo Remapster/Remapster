@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,6 +17,16 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 1.000, stairs 0.989; all floor 1.000); marked not floor, in none of these shares: 24.9 m.u.² of reached floor: field.ops[1] 8.5 (buttresses of the north tower (Outer Horutoto Ruins, H-3) and the housing of its stairs: stone one could stand on, no floor); field.ops[2] 8.3 (buttresses of the east tower (Inner Horutoto Ruins, J-7) and the housing of its stairs: stone one could stand on, no floor); field.ops[3] 8.1 (buttresses of the south tower (Outer Horutoto Ruins, J-11) and the housing of its stairs: stone one could stand on, no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   }
   }
  ],
  "handoff": [
@@ -52,8 +62,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "windurst-gate",
-   "text": "The gate to Windurst Woods is a vaulted tunnel, bent once, from (232,360) to (222.5,362). Its vault and the treetops over it are cut away in the field trim. The two round gate towers at its mouth stay.",
    "applies_to": {
     "box": [
      222,
@@ -62,6 +70,8 @@
      364
     ]
    },
+   "id": "windurst-gate",
+   "text": "The gate to Windurst Woods is a vaulted tunnel, bent once, from (232,360) to (222.5,362). Its vault and the treetops over it are cut away in the field trim. The two round gate towers at its mouth stay.",
    "for": [
     "cartographer",
     "reviewer"
@@ -80,8 +90,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "land-behind-ponds",
-   "text": "Two pieces of flat ground with standing stones lie behind small ponds, at (200,304)-(216,320) and (208,320)-(224,336). The data says nobody reaches them, and they end straight where the data ends. The trims leave them in view. The brief lists the first as part of its floor no path reaches.",
    "applies_to": {
     "box": [
      200,
@@ -90,6 +98,8 @@
      336
     ]
    },
+   "id": "land-behind-ponds",
+   "text": "Two pieces of flat ground with standing stones lie behind small ponds, at (200,304)-(216,320) and (208,320)-(224,336). The data says nobody reaches them, and they end straight where the data ends. The trims leave them in view. The brief lists the first as part of its floor no path reaches.",
    "for": [
     "cartographer",
     "reviewer"
@@ -106,6 +116,25 @@
    ],
    "by": "surveyor",
    "at": "2026-12-23"
+  },
+  {
+   "id": "sea-data-edge",
+   "applies_to": {
+    "box": [
+     203,
+     387,
+     280,
+     424
+    ]
+   },
+   "text": "The sea in the pictures is only a strip in front of the south beach, inside this box. Its south side is a stepped, straight edge where the data ends, not a shore. No trim can show more of it. The game map draws the sea on to the west, south and east of the strip, so its extent there comes from the game map, and no line belongs on the stepped edge.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
