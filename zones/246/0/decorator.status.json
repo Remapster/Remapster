@@ -40,12 +40,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c69062888985e71ff5c4de859a0dbbb90552b8ee",
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "dock-water-only",
-   "text": "Water is drawn only in the four docks. The brief's table says the game map shows plain ground there, but it tints the four docks blue-grey and nothing else; the empty space round the port stays land colour, as on the game map. compose fades the open ends.",
    "applies_to": {
     "box": [
      896,
@@ -54,6 +71,8 @@
      1528
     ]
    },
+   "id": "dock-water-only",
+   "text": "Water is drawn only in the four docks. The brief's table says the game map shows plain ground there, but it tints the four docks blue-grey and nothing else; the empty space round the port stays land colour, as on the game map. compose fades the open ends.",
    "for": [
     "reviewer"
    ],
@@ -62,8 +81,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tower-rings",
-   "text": "The arcs round the clock tower follow the game map, as fitted circles. The data has only parts of these walls, and its western one lies further west (about x 331 to 421). The arcs stop at the walls of the ways they meet. The arrow to Lower Jeuno crosses two arcs, as on the game map.",
    "applies_to": {
     "box": [
      410,
@@ -72,6 +89,8 @@
      1515
     ]
    },
+   "id": "tower-rings",
+   "text": "The arcs round the clock tower follow the game map, as fitted circles. The data has only parts of these walls, and its western one lies further west (about x 331 to 421). The arcs stop at the walls of the ways they meet. The arrow to Lower Jeuno crosses two arcs, as on the game map.",
    "for": [
     "reviewer"
    ],
@@ -80,8 +99,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "terminal-counters",
-   "text": "terminal-counters: each of the eight rooms has four counters: two closed bays on the dock side and two corner counters on the hall side. The space behind them is filled with the paper colour. The brief lists only the bays as floor nobody reaches; the corner counters shut off their corners too in the 3D view.",
    "applies_to": {
     "box": [
      940,
@@ -90,6 +107,8 @@
      1214
     ]
    },
+   "id": "terminal-counters",
+   "text": "terminal-counters: each of the eight rooms has four counters: two closed bays on the dock side and two corner counters on the hall side. The space behind them is filled with the paper colour. The brief lists only the bays as floor nobody reaches; the corner counters shut off their corners too in the 3D view.",
    "for": [
     "reviewer"
    ],
@@ -98,8 +117,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "agency-names",
-   "text": "Air Travel Agency stands wrapped and in the door size between the two halls it names, north and south. Where the game map prints it, it would cross the walls of both halls (F004).",
    "applies_to": {
     "box": [
      1046,
@@ -108,16 +125,16 @@
      1200
     ]
    },
+   "id": "agency-names",
+   "text": "labels-larger-again: both Air Travel Agency stand on three lines in the region size between the two halls they name, at the place the remark gives. They keep 4.5 px from the walls of the halls (F004).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "shop-leaders",
-   "text": "The leaders of Duty-Free Shop and Chocobo Stables cross the outline of their room and the south side of the bridge, which is a double line there. Every way south crosses both lines.",
    "applies_to": {
     "box": [
      870,
@@ -126,6 +143,8 @@
      1080
     ]
    },
+   "id": "shop-leaders",
+   "text": "The leaders of Duty-Free Shop and Chocobo Stables cross the outline of their room and the south side of the bridge, which is a double line there. Every way south crosses both lines.",
    "for": [
     "reviewer"
    ],
@@ -134,8 +153,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "canopies-dais",
-   "text": "The small squares on the four boarding platforms are the canopies, and the one in the tower hall is the low stone in its middle. The game map draws all five; they are drawn in its size at their true place.",
    "applies_to": {
     "box": [
      720,
@@ -144,6 +161,8 @@
      1406
     ]
    },
+   "id": "canopies-dais",
+   "text": "The small squares on the four boarding platforms are the canopies, and the one in the tower hall is the low stone in its middle. The game map draws all five; they are drawn in its size at their true place.",
    "for": [
     "reviewer"
    ],
@@ -152,8 +171,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "gate-towers",
-   "text": "The outer sides of the two gate towers (F023) run on the line of the bridge's sides, as the finding gives them. The real towers stand out about 2 px further, which is left out so that each side stays one line.",
    "applies_to": {
     "box": [
      1357,
@@ -162,12 +179,32 @@
      1066
     ]
    },
+   "id": "gate-towers",
+   "text": "The outer sides of the two gate towers (F023) run on the line of the bridge's sides, as the finding gives them. The real towers stand out about 2 px further, which is left out so that each side stays one line.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "dock-names",
+   "applies_to": {
+    "box": [
+     960,
+     515,
+     1230,
+     1515
+    ]
+   },
+   "text": "labels-larger-again: San d'Oria, Kazham, Bastok and Windurst have the type of a place, not of a water name, at the places the remark gives. It says that this is meant and goes before N-06 and N-08. The ends of San d'Oria and Windurst lie where the water fades. Kazham stands left of the grid line at x 1216 (F016).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -205,6 +242,24 @@
    "outputs": {
     "decor.svg": "7d9dcabd7f4c7d840b81fd40b663ef4e2faee692",
     "labels.json": "3778bf96281e22520408641ff64e459baa19e112"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c69062888985e71ff5c4de859a0dbbb90552b8ee",
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   },
+   "outputs": {
+    "decor.svg": "7d9dcabd7f4c7d840b81fd40b663ef4e2faee692",
+    "labels.json": "8ec4997b6b07ccf1bc9baecbc16495e469fe75ce"
    }
   }
  ]

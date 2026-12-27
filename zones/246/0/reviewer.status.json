@@ -133,6 +133,100 @@
      }
     }
    }
+  },
+  {
+   "loop": 7,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #417",
+   "new_remarks": [
+    "decorator:labels-larger-again"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "7d9dcabd7f4c7d840b81fd40b663ef4e2faee692",
+      "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+      "labels.json": "8ec4997b6b07ccf1bc9baecbc16495e469fe75ce",
+      "map.svg": "205cf2c00861ebcb68a501dd7be49a12b8d699a8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F025",
+       "role": "decorator",
+       "cell": "H-8/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The dots of both shop leaders stand near a wall, not in the middle of the shop"
+      }
+     ],
+     "remarks": {
+      "cartographer:airship-decks": "7447dc4a9e7b",
+      "cartographer:terminal-rooms": "8f6389053ce1",
+      "decorator:labels-larger-again": "9e359e11c2fd",
+      "decorator:terminal-counters": "672eb99d551b",
+      "surveyor:airship-decks": "7447dc4a9e7b",
+      "surveyor:terminal-rooms": "9ada59381711"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:airship-decks",
+     "surveyor:terminal-rooms",
+     "cartographer:airship-decks",
+     "cartographer:terminal-rooms",
+     "decorator:terminal-counters",
+     "decorator:labels-larger-again"
+    ],
+    "remarks": {
+     "surveyor:airship-decks": "7447dc4a9e7b",
+     "surveyor:terminal-rooms": "9ada59381711",
+     "cartographer:airship-decks": "7447dc4a9e7b",
+     "cartographer:terminal-rooms": "8f6389053ce1",
+     "decorator:terminal-counters": "672eb99d551b",
+     "decorator:labels-larger-again": "9e359e11c2fd"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+      "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
+      "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "a895aa769bbc5e83e3b22cc56869fae29ae5eaa1",
+      "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+      "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+      "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c69062888985e71ff5c4de859a0dbbb90552b8ee",
+      "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+      "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+      "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+      "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -155,6 +249,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 6 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 7 started: regeneration ticket #417; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 7 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 7 completed: r0: no open medium+"
   }
  ]
 }
