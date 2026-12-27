@@ -90,15 +90,15 @@
 <path id="stairs-4" data-layer="stairs" class="rm-s-stair" d="M950,1141 L950,1163 M955,1141 L955,1163 M960,1141 L960,1163 M965,1141 L965,1163 M970,1141 L970,1163"/>
 <path id="stairs-5" data-layer="stairs" class="rm-s-stair" d="M1142,949 L1142,971 M1147,949 L1147,971 M1152,949 L1152,971 M1157,949 L1157,971 M1162,949 L1162,971"/>
 <path id="stairs-6" data-layer="stairs" class="rm-s-stair" d="M1142,1205 L1142,1227 M1147,1205 L1147,1227 M1152,1205 L1152,1227 M1157,1205 L1157,1227 M1162,1205 L1162,1227"/>
-<path id="platform-west" data-layer="landmarks" class="rm-s-decoration" d="M822,1078 L842,1078 L842,1098 L822,1098 Z"/>
+<path id="platform-west" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="M822,1078 L842,1078 L842,1098 L822,1098 Z"/>
 <circle id="platform-west-disc" data-layer="landmarks" class="rm-s-decoration" cx="832" cy="1088" r="6"/>
-<path id="platform-nw" data-layer="landmarks" class="rm-s-decoration" d="M886,1014 L906,1014 L906,1034 L886,1034 Z"/>
+<path id="platform-nw" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="M886,1014 L906,1014 L906,1034 L886,1034 Z"/>
 <circle id="platform-nw-disc" data-layer="landmarks" class="rm-s-decoration" cx="896" cy="1024" r="6"/>
-<path id="platform-sw" data-layer="landmarks" class="rm-s-decoration" d="M886,1142 L906,1142 L906,1162 L886,1162 Z"/>
+<path id="platform-sw" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="M886,1142 L906,1142 L906,1162 L886,1162 Z"/>
 <circle id="platform-sw-disc" data-layer="landmarks" class="rm-s-decoration" cx="896" cy="1152" r="6"/>
-<path id="platform-ne" data-layer="landmarks" class="rm-s-decoration" d="M1014,1014 L1034,1014 L1034,1034 L1014,1034 Z"/>
+<path id="platform-ne" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="M1014,1014 L1034,1014 L1034,1034 L1014,1034 Z"/>
 <circle id="platform-ne-disc" data-layer="landmarks" class="rm-s-decoration" cx="1024" cy="1024" r="6"/>
-<path id="platform-se" data-layer="landmarks" class="rm-s-decoration" d="M1014,1142 L1034,1142 L1034,1162 L1014,1162 Z"/>
+<path id="platform-se" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="M1014,1142 L1034,1142 L1034,1162 L1014,1162 Z"/>
 <circle id="platform-se-disc" data-layer="landmarks" class="rm-s-decoration" cx="1024" cy="1152" r="6"/>
 <circle id="pillar-nw" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="832" cy="960" r="7"/>
 <circle id="pillar-sw" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="832" cy="1216" r="7"/>
@@ -106,16 +106,19 @@
 <path id="pillars-north" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="M1100,965 L1100,955 A6,6 0 0 0 1094,949 L1083,949 A6,6 0 0 0 1079,959 L1090,969 A6,6 0 0 0 1100,965 Z"/>
 </g>
 <g id="north-hall" data-name="North hall">
+<use id="one-way-north" data-layer="decorations" href="#rm-one-way" x="955" y="765" width="112" height="40" transform="rotate(-90 999 786)"/>
 </g>
 <g id="east-hall" data-name="East hall">
 <path id="stairs-7" data-layer="stairs" class="rm-s-stair" d="M1142,1077 L1142,1099 M1147,1077 L1147,1099 M1152,1077 L1152,1099 M1157,1077 L1157,1099 M1162,1077 L1162,1099"/>
-<path id="platform-east" data-layer="landmarks" class="rm-s-decoration" d="M1338,1078 L1358,1078 L1358,1098 L1338,1098 Z"/>
+<path id="platform-east" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="M1338,1078 L1358,1078 L1358,1098 L1338,1098 Z"/>
 <circle id="platform-east-disc" data-layer="landmarks" class="rm-s-decoration" cx="1348" cy="1088" r="6"/>
 <circle id="pillar-east-1" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1262" cy="1070" r="6"/>
 <circle id="pillar-east-2" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1298" cy="1070" r="6"/>
 <circle id="pillar-east-3" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1262" cy="1106" r="6"/>
 <circle id="pillar-east-4" data-layer="landmarks" class="rm-f-paper rm-s-decoration" cx="1298" cy="1106" r="6"/>
+<use id="one-way-east" data-layer="decorations" href="#rm-one-way" x="1282" y="1030" width="112" height="40"/>
 </g>
 <g id="south-hall" data-name="South hall">
+<use id="one-way-south" data-layer="decorations" href="#rm-one-way" x="877" y="1369" width="112" height="40" transform="rotate(90 921 1390)"/>
 </g>
 </svg>
