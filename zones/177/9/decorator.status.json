@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "562634ba16235cc3d53c1763a3b994bb2f4e5f36",
+    "edges.geojson": "f3d997127594742b05744f70889348fc63a50c77",
+    "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+    "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+    "trim.json": "30971ae377da7a901611326e87de449c16dfa9a5",
+    "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "halls-plain",
-   "text": "The free columns in the three halls are left out on purpose: the game map draws none of them. The disc of hexagonal slabs in the north-east hall is the cartographer's laid floor (floor-3); it gets no line from me, as it is walked on and a ring there could be taken for a ledge or a hole.",
+   "text": "The free columns in the three halls and the disc of hexagonal slabs in the north-east hall are left out on purpose: the game map draws none of them. The disc is walked on and has the colour of the floor round it; a ring there could be taken for a ledge or a hole.",
    "applies_to": {
     "box": [
      952,
@@ -82,10 +100,10 @@
    "text": "The game map shows no stairs here; the texture, the heights and the 3D view do. The flight has fewer lines than steps (F-08). In the two bends the lines are 5 px apart about the middle of the way, closer at the inner wall and wider at the outer one.",
    "applies_to": {
     "box": [
-     879,
+     881,
      1216,
-     1041,
-     1297
+     1039,
+     1294
     ]
    },
    "for": [
@@ -128,6 +146,23 @@
    },
    "outputs": {
     "decor.svg": "5848948bd7bdb830bb8dfea120f510f63a565bcb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "562634ba16235cc3d53c1763a3b994bb2f4e5f36",
+    "edges.geojson": "f3d997127594742b05744f70889348fc63a50c77",
+    "features.geojson": "55d802b5bdb9fb1ac4139cb4ebfca91a97b0230e",
+    "frame.json": "aa1064427f92aae429672ae6892cc97563dadc6c",
+    "trim.json": "30971ae377da7a901611326e87de449c16dfa9a5",
+    "walkable.geojson": "b04a1ea37721230d339b26b2cf0f75835f62ceb3"
+   },
+   "outputs": {
+    "decor.svg": "6bb24b3c17ad79d59e7b36dc8c24b73bdb70962d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
