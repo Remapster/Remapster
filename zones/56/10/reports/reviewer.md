@@ -1,11 +1,11 @@
-# Review r0 of 56/10, Periqia
+# Second review of 56/10, Periqia
 
-All 23 cells looked at. Six findings: one medium (compose), five low (two compose, two cartographer, one decorator).
+All 21 cells looked at. Of the 11 open findings, 8 are fixed, 1 is accepted (F011) and 2 stay open (F001, F006, both low, for compose). One new finding, low, for compose: the ledges turn pale beside the red arrows.
 
 ## Unsure of
 
-- **Rope bridges.** The style guide has the cartographer draw the shore under a bridge and compose leave it out where the bridge is narrow and water lies along the line. That did not happen here, so the finding is for compose. It goes to the editors and does not send the map back. If compose stays as it is, taking out wall-15, wall-20, wall-31, wall-32 and wall-34 would give the right picture.
-- **Beaches cut off.** The long east and south beaches join the rest only through water about 1 yalm deep. Nothing in the data here says whether people can wade there. The lines are at full strength, as on the game map.
-- **Doors.** The tool flags _1ks, _jkb and _jkc. The way is open at all three. The jambs of the last two stand in only about 1 yalm on each side, so I raised nothing.
-- **North pool.** Its north and west shore lies past this map's data. I judged it by the game map only, and did not look at the zone in 3D.
-- **Drops.** I looked at the drops tool's list where it touches walked floor in the pictures, not at each of its 141 lines one by one.
+- **Rocks in the north pool (F011).** They are at the right places, but I cannot see the drawing of 56/8, so I could not compare the shapes. In the 3D view the south rock stands very close to the west shore, perhaps against it; the map keeps a narrow strip of water between them.
+- **Inner doors (F009).** The short walls end 8 px apart, but the width of the lines leaves about 5 px clear. I took this as the usual way to draw a door and did not compare it with 56/6.
+- **Red arrows (F008).** I took it from the review of the zone and the decorator's measured slopes (about 49 to 52 degrees) that nobody can walk back up. I did not measure them again.
+- **Bridges (F002).** The dashes are gone because the lines were taken out of the drawing. compose may still draw such dashes on another map.
+- **Beaches cut off.** Still open from the first review: nothing in the data here says whether people can wade to the long east and south beaches.

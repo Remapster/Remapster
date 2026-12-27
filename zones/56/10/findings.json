@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/10",
- "next_id": 12,
+ "next_id": 13,
  "rounds": [
   {
    "loop": 1,
@@ -39,6 +39,41 @@
     "J-11": "island paler as meant, shape true; clean"
    },
    "summary": "The map is true to the data and close to the game map: every cave, bank, passage and door is in place and open, and the drops that matter have their lines. The clearest fault is the dashes on the two rope bridges, which compose should leave out. The rest are blemishes at the ends of the two beaches, at the store steps and on the north pool's shore."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:13Z",
+   "reviewed": {
+    "decor.svg": "fe6ed33538280f4106e1662c81b7e9cb0acb0cc0",
+    "drawing.svg": "ddc491153a6aa67c1a5b321c48f045462898bc8b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "25ba95a9254df18f0c53aa36f6a0387eb8390b52"
+   },
+   "coverage": {
+    "G-7": "unchanged beside the changes; clean",
+    "H-7": "both rocks stand in the pool at the places named, clear of the shore; the pool's shore is still brown",
+    "I-7": "passage _1kp and beach unchanged and clean; the pool's shore is still brown",
+    "F-8": "unchanged; clean",
+    "G-8": "unchanged; clean",
+    "F-9": "unchanged; clean",
+    "G-9": "_jkb now has its two short walls and an opening of 8 px, west basin is greener, tail of the arrow lies on the bank; the ledge pales beside the arrow (finding)",
+    "H-8": "_jka has its short walls, the north bridge shows plain planks, pool greener, arrow runs from the bank to the hall floor; the ledge pales beside it (finding)",
+    "I-8": "arrow of the east bank stands well, clear of the pool; its ledge pales beside it (finding)",
+    "H-9": "head of the south-west bank's arrow lies on open floor, bridge plain; drop cave unchanged",
+    "I-9": "unchanged; clean",
+    "J-8": "unchanged; clean",
+    "J-9": "shore in one line, the sea fills the coves; the shore starts to pale near x 1325 (F006)",
+    "K-9": "cove filled and the shore no longer cut in two; it is pale well before the beach ends (F006)",
+    "G-10": "bridge plain, pools greener, beach and passage _1kw unchanged; clean",
+    "H-10": "_jkc has its short walls, the south bank's arrow runs from the bank to the open beach; its ledge pales beside it (finding)",
+    "G-11": "the store steps have a line on both sides and an open foot; clean",
+    "H-11": "unchanged; clean",
+    "I-10": "tip of the south bank's arrow ends just west of here, beach and island unchanged; clean",
+    "J-10": "unchanged; clean",
+    "I-11": "the beach's shore line still pales from about y 1400 (F006)"
+   },
+   "summary": "The changes hold: both bridges show plain planks, the three inner doors have their short walls, the ponds have their colour, the four banks their red arrows, and the store steps and the cove are put right. What is left is low and all for compose: the brown shore of the north pool, the beach shores that pale too early, and the ledges that pale beside the arrows."
   }
  ],
  "findings": [
@@ -69,6 +104,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "shore.inlet-north is still brown and 2 px wide beside the dark walls wall-13 and wall-22."
     }
    ]
   },
@@ -91,7 +133,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Crumbs of dashes lie on both rope bridges",
@@ -103,6 +145,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The five lines are out of the drawing, and both rope bridges are plain light bars with two solid edges. compose itself was not changed."
     }
    ]
   },
@@ -122,7 +171,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The east beach's shore line breaks off instead of fading",
@@ -145,6 +194,13 @@
       "wall-14",
       "wall-27"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-14 is one line to the end of floor-1, with no break. That it is now pale too early is the fault of F006."
     }
    ]
   },
@@ -163,7 +219,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sea does not fill the cove at (1342,1133)",
@@ -185,6 +241,13 @@
      "changed": [
       "water.sea"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sea reaches wall-14 all along the cove; no bare paper is left."
     }
    ]
   },
@@ -203,7 +266,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The east side of the store steps has no line",
@@ -225,6 +288,13 @@
      "changed": [
       "ledge-107"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-107 runs up the east side of the steps from y 1452, and the foot is open."
     }
    ]
   },
@@ -255,6 +325,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-11 still pales from about y 1400. The same now shows on the east beach: wall-14 pales from about x 1325 and is at half strength or less near x 1343, while wall-26 across the beach keeps its strength to about x 1380. Also in: J-9, K-9."
     }
    ]
   },
@@ -286,6 +363,13 @@
       "water.pools-south",
       "water.sea"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The west basin and the pools beside both bridges have the pond colour; the sea and the north pool keep theirs."
     }
    ],
    "role": "decorator",
@@ -304,7 +388,7 @@
    "category": "design",
    "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
    "text": "The same basins under the same rope bridges are the greener rm-f-pond on 56/4, 56/5, 56/7 and 56/9, and rm-f-water here. Ponds have the greener colour (S-03), and one kind of thing has one style on all maps (Z-01). water.pools, and three parts of water.sea that do not touch the sea: the basin at 873,1194 to 922,1238 and the pools beside the south bridge at 955,1193 to 980,1220 and 940,1214 to 965,1239. Make these rm-f-pond, the three parts as a path of their own. The sea and water.inlet-north stay rm-f-water.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F008",
@@ -335,6 +419,13 @@
       "drop.bank-south-west",
       "drop.bank-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four banks have an arrow across the ledge, tail on the bank, head on the lower floor and clear of water and walls."
     }
    ],
    "role": "decorator",
@@ -349,7 +440,7 @@
    "category": "missing",
    "title": "The one-way drops of the halls have no arrow",
    "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Four banks: 1045,985 and 1124,1052 at the north bridge, 928,1179 and 978,1243 at the south one. At 978,1243 the slope to the south-west is gentler: look whether people can walk back up there, and leave that arrow out if they can. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F009",
@@ -384,6 +475,13 @@
       "wall-57",
       "floor-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "_jka, _jkb and _jkc each have a short built wall from both sides, at the door's place in the texture. The ends are 8 px apart; with the width of the lines about 5 px stay clear, which still reads as an open doorway."
     }
    ],
    "role": "cartographer",
@@ -398,7 +496,7 @@
    "category": "correctness",
    "title": "Inner doors are drawn as wide as the tunnel",
    "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jka at 1018,992, _jkb at 928,1146, _jkc at 992,1286.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F010",
@@ -430,6 +528,13 @@
       "wall-32",
       "wall-34"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-15, wall-20, wall-31, wall-32 and wall-34 are gone, and the planks are plain."
     }
    ],
    "role": "cartographer",
@@ -451,7 +556,7 @@
    "category": "readability",
    "title": "Dashes lie on both rope bridges, on no other map",
    "text": "The banks of the pools under the bridges are on walls-hidden and show as short dashes on the planks. 56/3 to 56/9 show plain planks. Under a narrow bridge the bank of water is left out (F-07). Take these five lines out.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F011",
@@ -480,6 +585,13 @@
       "rock.inlet-north",
       "rock.inlet-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "Both rocks stand at the places named, as paper-filled landmarks at half opacity, and the 3D view of the zone shows two rocks there. I cannot see the drawing of 56/8 from here, so whether the shapes match it to the px is for the review of the zone."
     }
    ],
    "role": "decorator",
@@ -497,7 +609,40 @@
    "category": "missing",
    "title": "The two rocks in the lake are only on 56/8",
    "text": "The lake at the passage to 56/8 is on both maps. 56/8 draws two rocks in it, at its 891,1091 and 883,1140; that is 1083,899 and 1075,948 here, where there is only water. One landmark has one drawing (Z-01): draw both rocks here with the shapes of 56/8.",
-   "status": "open"
+   "status": "accepted"
+  },
+  {
+   "id": "F012",
+   "role": "compose",
+   "cell": "H-8/c2",
+   "box": [
+    1046,
+    1005,
+    1066,
+    1020
+   ],
+   "ids": [
+    "drop.bank-north",
+    "drop.bank-east",
+    "drop.bank-south-west",
+    "drop.bank-south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The ledges turn pale beside the red arrows",
+   "text": "The light border of each red arrow washes out the ledge it crosses to about half strength, for some 5 px on both sides of the shaft, so the ledge looks worn through at the very spot where it matters. L-06: what is laid round a symbol lightens the fills, but no line. Right is a ledge at full strength up to the arrow. Also in: I-8 at 1125,1032, G-9 and H-9 at 952,1178, H-10 at 1020,1251.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
