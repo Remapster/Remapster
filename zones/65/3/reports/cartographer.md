@@ -1,6 +1,9 @@
-# Mamook 65/3, r0
+# Mamook 65/3, r1
 
-There were no remarks and no findings to answer.
+## Findings of this round
+- F004, fixed: the two north-west ways run straight, due west and due north. They meet at their faded ends near (704,800).
+- F007, fixed: the two round huts at _1tj and _1tk are rooms, each open at its door. In r0 I took them for cages. The openings are 1 to 2 px wider than the doors, as narrower ones closed up on the finished map.
+- F005, fixed: the sides of all four ways past the passages are dashed.
 
 ## Drawn
 - One floor of natural ground, with the outer walls from the walkable floor of the data, smoothed a little.
@@ -11,12 +14,10 @@ There were no remarks and no findings to answer.
 - The four passages to 65/1, open, with a short way past each.
 
 ## Moved or left out on purpose
-- The ways past the two north-west passages lean aside. Drawn straight they run into each other.
 - The step the surveyor saw across the tunnel at (1216,1160) has no line. In 3D the floor runs on; the step is where the roof was cut.
 - The curved ledge at (1344,1120) is real: a steep bank about 3 yalm high, from wall to wall.
 - The trunk bridges are part of the terrace edge. They are too narrow for two lines.
-- Stream beds, tree trunks on the ground, jar cages, canopies and stalls have no line.
-- The doors _1tj and _1tk are on the jar cages at (1112,960), so there is no wall to open.
+- Stream beds, tree trunks on the ground, canopies and stalls have no line.
 - Low banks of 1 to 2 yalm in the side chambers are left out. Two longer ones in the tunnels have a short line.
 
 ## Unsure

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -461,16 +478,36 @@
   },
   {
    "id": "passages-north-west",
-   "text": "The two ways past the passages lead to one chamber on map 65/1. Drawn true they would run into each other, so each leans aside a little past the edge of the map.",
+   "text": "The two ways past the passages meet at their faded ends near (704,800), as on map 65/1, where they lead to one chamber.",
    "applies_to": {
     "box": [
-     690,
-     775,
+     696,
+     790,
      740,
      834
     ]
    },
    "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "jar-huts",
+   "text": "Two small round huts on short legs, drawn as rooms. Each has its one opening at its door, _1tj to the north-west and _1tk to the west. The openings are 1 to 2 px wider than the doors, as narrower ones close up at this size.",
+   "applies_to": {
+    "box": [
+     1106,
+     949,
+     1122,
+     968
+    ]
+   },
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -492,6 +529,21 @@
    },
    "outputs": {
     "drawing.svg": "6aad1c376743f7ae44f75394d03845c0952d5629"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "drawing.svg": "3fd79e439d7adabbf63fc6be8c30492691231b27"
    }
   }
  ]
