@@ -1,18 +1,17 @@
-# Decorator, map 9/2, round 1
+# Decorator, map 9/2
 
-No notes or findings came with this round.
+## Run of 2026-12-27, round 0
 
-- Water: none. There is no water.webp and the game's map shows none.
-- Landmarks: the game's map draws only the round shaft, which the floorplan has. Added the lift in its middle: a plain circle.
-- Labels: the exit, spelled Beaucedine as the game's map prints it (exits.json has Beaucidine), and "Lift", from the brief.
-- The rooms and corridors are bare in the textures, so they stay empty.
+There was no feedback and no open finding. The regeneration ticket asks for the style guide of today:
+
+- Exits: the arrow now starts just past the end of the drawn way (E-05). The name stays where it was.
+- Holes and pits: the two holes and the shaft have no arrow and no fill from me; compose fills them (W-11, W-12). This replaces what F002 asked for.
+- Lift: the circle on the platform is gone, and the label reads Elevator (E-10), still of type door (F003).
+- Stairs, new (F-08): the entrance corridor in two flights, two flights in each of the four corner corridors, and the two curved stairs of the shaft where they show from above. Their ends are measured on the height map.
+- Water: none. Landmarks: the game map draws only the round shaft, which the floorplan has. The rooms are bare and stay empty.
 
 Unsure of:
-- "Lift" is not on the game's map. Its leader crosses the shaft's rings, which the leader check counts as too many lines.
-- The short lines across the stair ring are drops by the cartographer's account. I did not mark them as one-way: nothing here shows that people can jump there.
 
-## Round 2
-
-- F002: red one-way arrows into the two holes.
-- F001: the Lift leader starts with a dot. It still passes the north-east stairhead; the other route tried was worse.
-- F003: Lift is set as type door, and the triangle is gone.
+- Elevator is 88 px wide, and the squares between the corridors leave 86 px. It now stands outside the north-east corner. Its leader crosses the shaft's rings and the corridor, more lines than N-11 allows, and still passes the north-east stairhead (F001).
+- Only this map is in the sandbox, so I could not check that the other maps of the zone also say Elevator (Z-01).
+- The entrance stairs go on past y 806 in the data. I stopped them where the way past the exit starts to fade.
