@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7cfb308fdf8b3cfe217628a5d973223ff3dde3f4",
+    "edges.geojson": "6e861413e40a9e49d9c305bf7f625aa30987eee0",
+    "features.geojson": "42ef5784723663570c4c96049bc613f344497aca",
+    "frame.json": "8c782e9237581dcdd910d7f849ec117b0f4489da",
+    "trim.json": "928e4bec32ecbddbf6163b97ce1856e5bfd6e4d0",
+    "walkable.geojson": "cb78f41d7d1ae1e5a84e87dc09538bf6c8e9e0a7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-pier-left-out",
+   "text": "The brick pier with a small chimney just south of the lift, about 5 by 10 px, is left out: the game map does not show it, and at this size its outline would run together with the lift and the bank. The tall brick tower seen in 3D is the shaft of the lift itself.",
+   "applies_to": {
+    "box": [
+     1106,
+     1055,
+     1127,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-north-end",
+   "text": "The water ends in a straight edge at y 950 between two open bank lines. The data stops there and the game map's channel fades out at the same place; nobody walks there.",
+   "applies_to": {
+    "box": [
+     1115,
+     946,
+     1131,
+     968
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-drop-arrow",
+   "text": "The ledge between the south hall and the water hall has no one-way arrow: 3D shows a fence along its top, and nothing here shows that people can jump down.",
+   "applies_to": {
+    "box": [
+     1098,
+     1094,
+     1142,
+     1108
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow-row",
+   "text": "The arrow to North Gustaberg stands in the row where the game map has it, y 1056, close to the bend of the exit tunnel and not at its faded lower end at (800,1080): there the name would lie on the grid line at y 1088. The name is on one line; the game map wraps it across that grid line.",
+   "applies_to": {
+    "box": [
+     380,
+     1030,
+     810,
+     1085
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-hall-short-step",
+   "text": "Minor: the slope across the great hall has a short step of about 1.4 yalm near (956,864) to (970,869), with no line. On both sides of it the slope is walkable. Whether it is worth a short ledge is yours to judge.",
+   "applies_to": {
+    "box": [
+     954,
+     861,
+     972,
+     872
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7cfb308fdf8b3cfe217628a5d973223ff3dde3f4",
+    "edges.geojson": "6e861413e40a9e49d9c305bf7f625aa30987eee0",
+    "features.geojson": "42ef5784723663570c4c96049bc613f344497aca",
+    "frame.json": "8c782e9237581dcdd910d7f849ec117b0f4489da",
+    "trim.json": "928e4bec32ecbddbf6163b97ce1856e5bfd6e4d0",
+    "walkable.geojson": "cb78f41d7d1ae1e5a84e87dc09538bf6c8e9e0a7"
+   },
+   "outputs": {
+    "decor.svg": "6acdfb6257cc4dc19500ac8651003a38c9d845a9",
+    "labels.json": "9f9dbbb43b17be4233ffd843ee0e3b8314e5ad2c"
+   }
+  }
+ ]
+}
