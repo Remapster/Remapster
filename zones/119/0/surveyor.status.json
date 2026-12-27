@@ -1,0 +1,186 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (land 0.999, spine 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spine-middle-removed",
+   "text": "Drogaroga's Spine, the long bone the game map draws from about (144, 234) to (360, 252). The land trim removes its middle, x 176 to 304: there it hangs in the air and people walk under it. Its two ends lie on the ground and stay. The spine trim shows it whole. It is one landmark: draw it whole, and let the floor and the ledges run on under its middle. The gaps between the pieces in the land trim are not real ends.",
+   "applies_to": {
+    "box": [
+     144,
+     232,
+     360,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spine-top",
+   "text": "The data has a walkable strip along the top of the Spine, x 280 to 356, 23 to 55 yalms high and under 1 map unit wide. It seems to be joined to the rock at (332, 254). Whether players really get up there is not checked in the game. It is counted as floor and shown in the spine trim; the game map shows no way there.",
+   "applies_to": {
+    "box": [
+     279,
+     249,
+     360,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "second-bone",
+   "text": "A second, shorter bone lies on the ground here. The game map draws it too. It stays in both trims; people walk round it.",
+   "applies_to": {
+    "box": [
+     126,
+     178,
+     145,
+     208
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "castle-gate",
+   "text": "The land trim takes off the rock roof over the way into Castle Oztroja (exit z3b4), so that its floor shows; the rock beside it stays. The way runs under rock, so it is a covered way. The three round shapes east of it are the towers of the castle: no floor of this map.",
+   "applies_to": {
+    "box": [
+     368,
+     252,
+     392,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridge-no-floor",
+   "text": "The thin brown strip that stands alone is the top of a cliff far from the floor. Nobody walks there, and the game map draws nothing. It has no wall lines.",
+   "applies_to": {
+    "box": [
+     289,
+     121,
+     319,
+     206
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "zitah-exit-floor",
+   "text": "The last piece of the way to The Sanctuary of Zi'Tah counts as unreached in the data because it lies past the zone line. The pictures show it: it is the way out, open at its end.",
+   "applies_to": {
+    "box": [
+     390,
+     111,
+     404,
+     131
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-ledges",
+   "text": "South of the Spine the lines on open ground follow real cliffs, the canyon steps the game map draws thinly in Galesmouth. Many lines north of it and in the west follow the edge of the road. Whether there is a bank along it worth a ledge was not checked: look before you keep them.",
+   "applies_to": {
+    "box": [
+     130,
+     150,
+     330,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outpost-house",
+   "text": "The small dark square is the house of the outpost, with short fences near it. The data has no room in it. It stays in both trims.",
+   "applies_to": {
+    "box": [
+     163,
+     167,
+     171,
+     175
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   },
+   "outputs": {
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55"
+   }
+  }
+ ]
+}

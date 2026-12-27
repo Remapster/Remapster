@@ -1,0 +1,89 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "land",
+   "why": "the open land, with the ground under Drogaroga's Spine",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      279,
+      250.5,
+      305,
+      254.5
+     ],
+     "h": [
+      28,
+      56
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:9401",
+      "0:9406",
+      "0:9400",
+      "0:9399",
+      "0:9398",
+      "0:9397",
+      "0:9407",
+      "0:9396",
+      "0:9395",
+      "0:9394",
+      "0:9393",
+      "0:9408",
+      "0:9392",
+      "0:9391",
+      "0:9390",
+      "0:9389"
+     ],
+     "why": "the middle of Drogaroga's Spine: bone in the air, people walk under it; its two ends lie on the ground and stay"
+    },
+    {
+     "op": "cut",
+     "above": 4,
+     "box": [
+      370.5,
+      262.3,
+      379,
+      265.7
+     ],
+     "why": "the rock roof over the way into Castle Oztroja"
+    }
+   ]
+  },
+  {
+   "name": "spine",
+   "why": "Drogaroga's Spine whole: the data has people walk along its top in the east, over ground that the land trim shows",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      176,
+      234,
+      305,
+      254.5
+     ],
+     "h": [
+      -20,
+      20
+     ]
+    }
+   ]
+  }
+ ]
+}
