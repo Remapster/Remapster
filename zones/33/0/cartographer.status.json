@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "four-waters",
+   "meant": true,
+   "text": "The walked water is four parts with no walk between them: north, east, west, and south, which runs on into the south-west. Land or the closed central basin parts them, in the data as on the game map. The parts that lint calls islands are meant.",
+   "applies_to": {
+    "box": [
+     440,
+     470,
+     1640,
+     1330
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "all-floor-is-water",
+   "text": "All natural floor here is shallow sea people wade on, at height 0 over a bed at -4. The game map tints it blue-green up to the shore line, and the land outside stays paper. The tint has to stay light enough to read as walkable.",
+   "applies_to": {
+    "box": [
+     420,
+     480,
+     1628,
+     1724
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-basin",
+   "text": "The basin round the Celestial Capital has its shore line but no floor: nobody can walk there. The floor ends without a wall at five open mouths, about (827,802), (1221,802), (698,1200), (1348,1200) and (1024,1440), where the game stops people in open water. The basin needs water that joins the tinted floor there without a seam; the Celestial Capital, its ring and its spokes are a landmark.",
+   "applies_to": {
+    "box": [
+     680,
+     740,
+     1340,
+     1440
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-edges",
+   "text": "The game map draws a second, fainter line where the deep water meets the shelves. People walk over it without a step, so it is not in walls. It is a water depth edge for the decorator; the shelves show light blue in the height map of the sea trim. The small rings the game map has at (640,960) and (1217,1600) are shelves too.",
+   "applies_to": {
+    "box": [
+     420,
+     480,
+     1628,
+     1724
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shrines-and-causeway",
+   "text": "The five shrines and the causeway are laid floor on the upper level, a ramp up from the water with a drop on both sides. Their lines begin where the ramp is 1 yalm over the water, so those loose ends are meant. The gates _0x0, _0x1, _0x2 and _0x3 stand across the floor with no line drawn there. The game map shows each as a small dark shape; a landmark can mark the gates.",
+   "applies_to": {
+    "box": [
+     460,
+     600,
+     1590,
+     1692
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "brief-rooms-behind-doors",
+   "text": "The brief lists large floors behind the doors _0x0 to _0x3. They are the open sea round the shrines, which the game map draws as open ground, so nothing is in interiors.",
+   "applies_to": {
+    "box": [
+     420,
+     1160,
+     1626,
+     1722
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-neck",
+   "text": "The game map closes the shore at about y 515. The data has a neck of water there that leads to Temenos, so the shore is open and the way beyond is in context.",
+   "applies_to": {
+    "box": [
+     985,
+     440,
+     1065,
+     530
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   },
+   "outputs": {
+    "drawing.svg": "53f5e04e9d552b876ce4ca173104963bbc269b88"
+   }
+  }
+ ]
+}
