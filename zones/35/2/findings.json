@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "35/2",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -378,6 +378,44 @@
      "text": "The cartographer cannot do it: mg tone keeps at least 120 yalms from lowest to highest, so -6, 0 and 6 have no effect. The style guide has a map with little height hardly change colour, and the ledges show the storeys. A narrower scale is for the editors."
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1004,
+    1008,
+    1044,
+    1040
+   ],
+   "ids": [
+    "hall-column-1",
+    "hall-column-2",
+    "hall-column-3",
+    "hall-column-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Columns are drawn in one hall only",
+   "text": "The hall north of the middle has four ovals for its columns. The same kind of hall stands four times on 35/1, round its middle hall, and once on 35/3 at (1024, 1024), with the same columns in the texture, and has none there; the game map draws none on any map. The level of detail is to look like one hand (Z-01). Right: take out these four ovals.",
+   "status": "open"
   }
  ]
 }
