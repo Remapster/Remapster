@@ -150,6 +150,29 @@
     "K-13": "Unchanged: foot of the corner room closed"
    },
    "summary": "The ramp and platform in the central shaft are now floor, the eleven rings are open to their ramps, and the ramps in the hexagons have side lines. Nothing else changed, and no new fault came with it. The tone of the three storeys stays nearly even, because mapgen allows no narrower scale."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:40Z",
+   "reviewed": {
+    "decor.svg": "5db24f4f8804c8dcb4c34e69c88573fa7916e91e",
+    "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fc826be0a5b2f69d27a4a2005e76bb51bc451dd5"
+   },
+   "coverage": {
+    "G-7": "Unchanged: ramp room and small rooms right",
+    "H-7": "Unchanged: long hall and shaft right",
+    "G-8": "Unchanged: plaza side and raised corridor right",
+    "H-8": "The four ovals are gone, the hall is plain floor with both doors open and nothing left behind",
+    "I-7": "Unchanged: corner and ramp rooms right",
+    "I-8": "Unchanged: plaza side and ramp rooms right",
+    "G-9": "Unchanged: split hall and bridge right",
+    "H-9": "Unchanged: ramp and platform in the shaft are floor, split hall right",
+    "I-9": "Unchanged: split hall, bridge and gallery rooms right"
+   },
+   "summary": "Only the four column ovals in the hall north of the middle changed: they are gone, and the hall is plain floor. The rest of the map is as it was approved in the last review, with nothing open."
   }
  ],
  "findings": [
@@ -408,6 +431,13 @@
       "hall-column-3",
       "hall-column-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "hall-column-1 to hall-column-4 are out of decor.svg and the finished map; the hall is plain floor between its walls, with both doors open. The game map draws no columns there."
     }
    ],
    "role": "decorator",
@@ -428,7 +458,7 @@
    "category": "design",
    "title": "Columns are drawn in one hall only",
    "text": "The hall north of the middle has four ovals for its columns. The same kind of hall stands four times on 35/1, round its middle hall, and once on 35/3 at (1024, 1024), with the same columns in the texture, and has none there; the game map draws none on any map. The level of detail is to look like one hand (Z-01). Right: take out these four ovals.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
