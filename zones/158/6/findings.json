@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/6",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -367,6 +367,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    973,
+    1075,
+    1075
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The turning stairs have no step lines",
+   "text": "The ring round the shaft is plain floor here, while 158/4 and 158/5 show the same stairs with step lines all round, so a player takes it for a flat gallery. My earlier findings called these ways smooth; that was wrong. The steps are real here too: ./mg view 158 6 --at 1052,1052 --yaw 235 --height 47.6 --pitch -8 --fov 60 --filter detail shows the risers one behind the other, and so does --at 1066,1040 --yaw 215 --height -17.3 from the foot. 42 px from the centre, the heights of turn3 and turn5 stay level for 4 to 7 degrees and then rise by about 0.25 yalm, at the same angles as on 158/4 and 158/5. Right (F-08): thin rm-s-stair lines across the ring on the layer stairs, from the shaft's line (radius 19 px) to the outer wall (radius 51 px), about 36 round the whole ring as on 158/5. The lines in the corridor stay.",
+   "status": "open"
   }
  ]
 }
