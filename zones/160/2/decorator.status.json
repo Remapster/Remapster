@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7bd299d4fa55d1a84e940ade4290f90bdc098cd6",
+    "edges.geojson": "ef3a437799035a6396dda1d04fb55fdd0253b58a",
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "trim.json": "63d9e3b76e8909e978ba903a9f1cc9e846b28f03",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-arrow-past-chamber",
+   "text": "The exit arrow starts west of the round chamber, not at the zone line at x 496, since the tunnel and chamber between are drawn as unreached floor. The name is wrapped to fit between the chamber and the frame. Both are on purpose.",
+   "applies_to": {
+    "box": [
+     64,
+     444,
+     500,
+     580
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names-on-game-map",
+   "text": "The game map prints no place names, landmarks, water or gold on this map, so the exit is the only label. The passages to other maps of the zone get none (E-04).",
+   "applies_to": {
+    "box": [
+     336,
+     444,
+     1532,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stones-added",
+   "text": "The small squares and circles in the halls are the stacked standing stones, at their true places and about their true size; the four small circles south of the gate are lantern posts, and the double circle in the southeast chamber is the lantern tower. The game map shows none of them: they are added to help the player find the way.",
+   "applies_to": {
+    "box": [
+     600,
+     600,
+     1532,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The height changes in the tunnels to the gate hall and to 160/1 are smooth ramps: the texture has no lines across them, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     680,
+     700,
+     1172,
+     860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-cut",
+   "text": "The open end of the unreached floor at y 448 stops with a hard, straight edge in the preview, without the fade the other open ends have. Look whether a short piece of context floor is wanted there.",
+   "applies_to": {
+    "box": [
+     360,
+     440,
+     410,
+     466
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7bd299d4fa55d1a84e940ade4290f90bdc098cd6",
+    "edges.geojson": "ef3a437799035a6396dda1d04fb55fdd0253b58a",
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "trim.json": "63d9e3b76e8909e978ba903a9f1cc9e846b28f03",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   },
+   "outputs": {
+    "decor.svg": "f2e5d77e13a4512514593d928eee6b156f91cf32",
+    "labels.json": "e1e9aa9f09ac3f445ecfd118bc32e3a1cf20100d"
+   }
+  }
+ ]
+}
