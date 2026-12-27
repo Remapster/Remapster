@@ -9,3 +9,8 @@
 ## Unsure
 
 - Whether the floor plates should be drawn. They help people find their way in halls that look alike, but it is my addition, and I cannot see whether the zone's other maps have them.
+
+## Round r1
+
+- No findings or feedback for the decorator. The floorplan changed only in the ways past the two exits, whose sides are no longer dashed (F001, the cartographer's). The arrows still start just past their ends.
+- Decor and labels are unchanged; the checks are clean on the new drawing.
