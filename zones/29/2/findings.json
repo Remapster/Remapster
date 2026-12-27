@@ -463,7 +463,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "two zone markers but no exit in the data",
@@ -489,6 +489,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "exits.json is still empty and the two zone markers still stand in the open air; it waits for the editors"
+    },
+    {
+     "by": "remy",
+     "at": "2026-12-27T15:28Z",
+     "text": "Repaired by hand after the run, asked for by Akaden: both are ways out of this map. Each marker is nearest to land people walk on of this map, 54 and 80 px away, and over 200 px from any of 29/1. bg-wiki has Misareaux Coast at M-9 (island-6) and Monarch Linn at E-8 (island-12). The game has no zone line in this zone, so the exact spots are not confirmed. exits.json has both on map 2 now, and the map names both.",
+     "status": "fixed"
     }
    ]
   },
