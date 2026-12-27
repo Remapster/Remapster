@@ -1,19 +1,18 @@
-# Review r0 of 62/1, Halvung
+# Review r0 of 62/1, Halvung, after the zone review
 
-The map is complete, and all exits and passages can be reached. Five findings, all low: two for `compose` (floor tone), one for the `cartographer`, two for the `decorator`.
+Seven of the eight open findings are fixed. F001 stays open. Two new findings, both for `compose`: one medium, one low. Nothing is left for the cartographer or the decorator.
 
 ## What I am unsure of
 
-- **Gold lava.** The six lava areas are gold shapes, as on the game map (L-01). M-04 says that lava stays ochre. I took the game map's fill as what counts and raised nothing; an editor may want to decide it.
-- **The 21 small lava pools** have a rim and no fill, as the game map leaves them out. A player sees closed rims on the floor and is not told what they are.
-- **Exit z1q8** has an arrow without a name of its own. The arrow stands beside its road, not at the road's end, because the lower tunnel lies right there. The game map does the same, so I accepted it.
-- **The ends of the upper walks in the chasms** are lines across a narrow way (ledge-24, ledge-26, ledge-tf3514). They are the edges of the upper floor, and the way goes on below; at this width they can be read as walls.
-- **The alcoves beside the bridge chamber** (J-8/d1, K-8/a4) are left out. In 3D, seen to the north, rock comes down to the lava there. I did not look at the southern one in 3D.
+- **Height tone.** The exit road to Wajaom Woodlands climbs to 30 yalm without getting lighter, and it did get lighter in the last review. The main floor's height moved from -16 to -10 yalm when the lava left the floor. I cannot see from here why the same height now has different tones in different places.
+- **The cauldron.** The drawing of 62/2 is not in this folder, so I could not compare the size of the two.
+- **The rocks in the pits** are paper or floor in colour. They are simplified, and nobody walks on them.
+- **Exit z1q8** still has an arrow without a name of its own, beside its road, as on the game map. I accept it.
 
 ## The checks
 
-- `reach`: all exits reachable; the 23 islands are lava pools with a handoff.
+- `reach`: all 8 exits and the 6 ways to 62/2 are reachable, no islands left.
 - `doors`: the 11 without a line are the hatches of hanging cages, which are furniture.
-- `drops`: the ones I followed up are pipes overhead, rocks in the lava and the lava sheets under the rock, not edges beside a way. I did not check each of the 477 lines.
-- `lint`: the 4 stubs are the short walls beside gates, as wide as they should be.
+- `lint`: the 4 stubs are the short walls beside gates.
+- `drops`: the tool still lists 411 spots without a line. I did not go through that list again; the walls I looked at in the cells have none missing.
 - `labels`, `leaders`, `decor-check`: nothing.

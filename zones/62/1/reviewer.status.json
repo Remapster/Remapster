@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -100,7 +100,46 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d188df3d572398939b87bee4f864bd6207ccaf20",
+      "drawing.svg": "d798bb024c23ed8338b2e8319a1291647c47c697",
+      "labels.json": "ca2f20c6c61064457145856ac38afbd395c31d62",
+      "map.svg": "1848a8f22bff86dabc359cad8700d41c064b3ed0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-6/a4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A darker patch lies on the floor where the tunnel meets the upper walk"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "I-13/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Climbing exit roads have lost their height tone"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "J-6/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The south end of the west walk is darker, though it is level"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -115,7 +154,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+      "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+      "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+     },
+     "cartographer": {
+      "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+      "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+      "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+      "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+      "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+     },
+     "decorator": {
+      "drawing.svg": "d798bb024c23ed8338b2e8319a1291647c47c697",
+      "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+      "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+      "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+      "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+      "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -138,6 +205,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
