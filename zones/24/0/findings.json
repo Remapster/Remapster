@@ -85,6 +85,47 @@
     "L-13": "the south point closes cleanly, the sea's name stays clear of it"
    },
    "summary": "A clear map that follows the valleys of the data and the look of the game map: all three exits are open, every way can be walked, and names, coast and water are right. One tree stands in the only ramp between the upper west meadow and the river valley, so that the way looks shut."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:46Z",
+   "reviewed": {
+    "decor.svg": "0fd10b278b9426f1806747ae5bae954001538f90",
+    "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+    "labels.json": "92e63cd928cd22c275943159cf7a103b3b4e638b",
+    "map.svg": "e1049ccdeeb3b73ae6837fab1e21909ec2445341"
+   },
+   "coverage": {
+    "F-6": "as before, walls join and the mountain is in place",
+    "G-6": "as before, the hut is open and the trees stand clear of it",
+    "F-7": "the ramp between ledge-1 and ledge-2 is bare now, the top of tree-4 stands west of it and clear of ledge-1",
+    "G-7": "as before, the ring way and the hill inside it are clean",
+    "E-6": "as before, the exit way is open and fades out where the arrow starts",
+    "E-7": "as before, river and banks are unbroken",
+    "H-7": "as before, the narrow way is open between whole walls",
+    "I-7": "as before, the lagoon and its name are clean",
+    "H-8": "as before, both ramps beside lookout-2 show as open",
+    "I-8": "tree-15 now reaches in at the south-east corner, inside the lower ground; shore and valley walls are whole",
+    "J-7": "as before, way and meadow are clean",
+    "K-7": "as before, the ramp at ledge-12 and ledge-13 shows as open beside tree-20",
+    "J-8": "the covered way is as before; tree-15 moved west and touches no line here",
+    "K-8": "as before, covered and open ways join",
+    "E-8": "as before, the way to the bridge is open",
+    "E-9": "as before, the exit way fades out under the rock and the arrow starts at its end",
+    "F-8": "tree-4 stands between the valley walls and touches neither, the way from the ramp to the bridge is free",
+    "G-8": "as before, ledge-3 leaves its ramp open",
+    "F-9": "as before, river lines and the dashed exit way are clean",
+    "G-9": "as before, the bridge is open at both ends",
+    "H-9": "as before, valley walls are whole",
+    "I-9": "tree-15 stands about 10 px east of the ramp between ledge-7 and ledge-8, which stays open",
+    "H-10": "as before, the ramp above lookout-3 still shows as open",
+    "I-10": "as before, cliff and coast join",
+    "J-9": "the south ramp between ledge-8 and ledge-9 is free now that tree-15 has moved west",
+    "K-9": "as before, walls and both trees are clear",
+    "J-10": "as before, coast and hill are clean"
+   },
+   "summary": "A clear map that follows the valleys of the data and the look of the game map. The tree in the ramp of the west meadow has moved and the ramp is open."
   }
  ],
  "findings": [
@@ -103,7 +144,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "tree-4 stands in the only ramp of its bank",
@@ -126,6 +167,13 @@
       "tree-4",
       "tree-15"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree-4 stands west of the ramp with its trunk at x 740; the gap from 746 to 754 and the ground below it are bare, and the tree touches neither ledge-1 nor the valley's west wall"
     }
    ]
   }

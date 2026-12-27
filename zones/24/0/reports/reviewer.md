@@ -1,6 +1,8 @@
-# Review r0, Lufaise Meadows (24/0)
+# Review r1, Lufaise Meadows (24/0)
 
-All 69 cells looked at. One finding: tree-4 stands in the only ramp of its bank (F-7/b4, medium, for the decorator).
+F001 is fixed: tree-4 stands west of its ramp and the ramp is open. The decorator also moved tree-15 off the ramp between ledge-8 and ledge-9; both ramps there show as open. All 27 cells of this review looked at, nothing new found, nothing left open.
+
+The notes below are from r0 and still hold.
 
 What the checks list, and why it is no finding:
 
