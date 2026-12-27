@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "160/1",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -142,6 +142,94 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-5",
+   "box": [
+    532,
+    596,
+    620,
+    684
+   ],
+   "ids": [
+    "hut-north-pillar-1",
+    "hut-north-pillar-2",
+    "hut-north-pillar-3",
+    "hut-north-pillar-4",
+    "hut-north-pillar-5",
+    "hut-north-pillar-6",
+    "hut-north-pillar-7",
+    "hut-north-pillar-8",
+    "hut-south-pillar-1",
+    "hut-south-pillar-2",
+    "hut-south-pillar-3",
+    "hut-south-pillar-4",
+    "hut-south-pillar-5",
+    "hut-south-pillar-6",
+    "hut-south-pillar-7",
+    "hut-south-pillar-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The pillars of the round chambers are paler than on the other maps",
+   "text": "The eight pillars round each of the two round chambers have the pale brown line of a decoration. The same pillars on 160/2 (L-12) and 160/8 (H-6), and those of the chamber on 160/5, have the dark brown line of the walls. One kind of thing has one style (Z-01). Give these sixteen circles rm-s-building, as pillar-1 to pillar-6 on 160/5 have. Also in: J-13.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-9",
+   "box": [
+    1117,
+    1074,
+    1165,
+    1127
+   ],
+   "ids": [
+    "stones-great-1",
+    "stones-great-2",
+    "stones-great-4",
+    "stones-north-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The stone ruins have no round pillars, as they have on 160/2",
+   "text": "The ruins in the two halls are of the same kind as those on 160/2, where round stones are circles and the big block has the circle of the pillar that stands on it. Here every stone is a square. In the texture stones-great-4 is round, stones-great-2 is two stones, the northern one round, and the blocks stones-great-1 and stones-north-1 carry a round pillar. Draw them as on 160/2: a circle of radius 4 on each of the two blocks, and circles for the round stones; look at the other small stones in the texture as well. Also in: G-6.",
+   "status": "open"
   }
  ]
 }
