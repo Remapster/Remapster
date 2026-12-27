@@ -1,18 +1,14 @@
-# Decorator, map 72/3, round r0
+# Decorator, map 72/3, round r1
 
-No remarks and no findings to answer. The brief lists no exits, so there are no exit labels.
+No remarks from the editors. Four findings, all fixed.
 
-## Drawn
-- **Stairs**: the flight behind the door _20q, five treads, y 918 to 938, as wide as the steps in the texture.
-- **Landmarks**: three basins with round water, two in the hall and one on the balcony. In the pond colour.
-- **Decorations**: the four low, three-cornered bases of the columns in the hall.
-- **Label**: Bhaflau Remnants, where the game map prints it, without the flourishes on either side.
+- **F001**: the discs of the three platforms are plain rings, no pond colour.
+- **F002**: a red one-way arrow leads from the hall over the ledge to the low court, west of the balcony. It is in its own size but slanted, to pass between the platform and the new column.
+- **F003**: the platforms have the thin brown outline.
+- **F004**: the stair lines go from wall to wall.
 
-## Left out
-- The single columns (about 4 px wide), the floor patterns, and everything south of the arcade. The game map shows none of them.
-- A red arrow at the balcony: nothing in the data says that people jump down to the terrace.
+The changed floorplan (two columns on the terrace) touches nothing else of the decor. The column bases and the label Bhaflau Remnants are as in r0.
 
 ## Unsure
+- The arrow is large for this place. Its shaft passes close to the column, the balcony's wall and its platform, and its light border pales the lines there a little.
 - Whether mapgen's title banner leaves room for Bhaflau Remnants; the preview shows no title.
-- Whether the water in the basins is real water. It is a flat, water-coloured texture, and the folder has no water picture.
-- Whether people do drop from the balcony to the terrace. If so, it needs the red arrow.
