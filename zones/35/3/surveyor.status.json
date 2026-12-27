@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.989, under-balconies 0.987; all floor 0.989); marked not floor, in none of these shares: 105.5 m.u.² of reached floor: halls.ops[0] 50.4 (the ribs under the vault of the corner rooms, 6 yalms up: nobody can stand there); halls.ops[1] 55.1 (tops of door frames and vaults, 11 yalms and more: the highest floor is at 6); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "five-wings",
+   "text": "The five wings are one building repeated: the east and west ones are turned by 90 degrees, the others are not. Draw one and repeat it. Most of the floor is at 0. The raised floor at 6 yalms is the ring room in the middle, the three small rooms on each of two sides of it, and the balcony over each of the two big halls. Ramps on the other two sides lead from 0 up to the ring room.",
+   "applies_to": {
+    "box": [
+     216,
+     118,
+     296,
+     170
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "balcony-rim",
+   "text": "Each of the ten balconies (6 yalms) stands over the lower hall on a wall that bulges out. The hall floor runs in under the rim for about 1 map unit (4 px), and that strip is real floor. The trim halls shows the balcony, the trim under-balconies the strip and the foot of the wall below. Solid line at the rim; the foot of the wall lies hidden behind it. The box is one of the ten.",
+   "applies_to": {
+    "box": [
+     252.6,
+     124.6,
+     259.4,
+     129.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "under-balconies-use",
+   "text": "Use the trim under-balconies for the balcony strips only. It is cut at height 1, so the ring rooms, small upper rooms and upper ends of the ramps are gone in it, and the blue band round the ring is only the cut wall. In the preview of all trims a line both trims have is listed once: the outer lines of the ring rooms stand under this trim there, and they hold for halls too.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "short-corridor-walls",
+   "text": "The wall lines miss the sides of the short square corridors between the corner rooms and the halls, of the small middle rooms beside the ring, and most of the hexagon rooms at the wing tips. The walls are there in the picture: take them from the edge of the floor. No cut height or tracing setting tried brought them all.",
+   "applies_to": {
+    "box": [
+     236,
+     124,
+     248,
+     164
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-slabs",
+   "text": "The short black bars across the corridors are the dark covers in the thickness of the wall at each doorway, wider than the opening. They are no walls across the way. Those on the outer sides of the corner rooms have no floor behind them: the wall is closed there.",
+   "applies_to": {
+    "box": [
+     236,
+     124,
+     276,
+     164
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shafts",
+   "text": "The middle of each ring room, and of the south room of the middle building, is an open shaft down through storeys of other maps. The black and white mesh and the round frame in it are far below or part of the device: no floor to draw. The game map draws the rim of the shaft as a clover shape; keep that. Bits of floor counted at -4 to -15 there are ledges in the shaft.",
+   "applies_to": {
+    "box": [
+     251.5,
+     139.5,
+     260.5,
+     148.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wing-tips",
+   "text": "The hexagon at the end of each wing holds a round device over an opening. The data has floor across the middle (about 2.4 yalms) with nothing drawn on it, so the picture shows a hole there. The game map draws the hexagon as plain floor: draw it whole.",
+   "applies_to": {
+    "box": [
+     218,
+     138.5,
+     226.5,
+     149.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-corridor",
+   "text": "The corridor north of the long middle hall (u 254 to 258, v 200 to 216) is not on the game map, but it is walkable floor of this map in the data and is shown. Its north end is where the data ends, at v 200.",
+   "applies_to": {
+    "box": [
+     254,
+     200,
+     258,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove ceilings, vault ribs, lintels and the upper part of walls. Nothing the game map draws is gone.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   },
+   "outputs": {
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5"
+   }
+  }
+ ]
+}
