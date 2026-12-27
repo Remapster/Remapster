@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dd037c9583a1bdd4744f9dce7a0a8a6330c63ed7",
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "trim.json": "0553313bb735055596cc740c7b359b1220391810",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "gold-buildings",
-   "text": "Three buildings the game map fills with gold have no outline here (R-06); plain floor lies under them: about (935,787)-(973,819), (947,846)-(986,877) and (973,1136)-(1011,1168). In the north half the lines at v 787 and v 877 are at once a building's side and the side wall of the steps beside it, so the gold shapes should end on them.",
+   "text": "Three buildings the game map fills with gold have no outline here (R-06); plain floor lies under them: about (935,787)-(973,819), (947,846)-(986,877) and (973,1136)-(1011,1168). In the north half the lines at v 787 and v 877 are at once a building's side and the side wall of the steps beside it, so the gold shapes should end on them. Past the building's corner each line goes on as a parapet beside the steps: west to (922,787) and east to (998,877).",
    "applies_to": {
     "box": [
      930,
@@ -188,6 +205,21 @@
    },
    "outputs": {
     "drawing.svg": "0330a5f6a690f810a18cdfacf0b7646056bfb4ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dd037c9583a1bdd4744f9dce7a0a8a6330c63ed7",
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "trim.json": "0553313bb735055596cc740c7b359b1220391810",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   },
+   "outputs": {
+    "drawing.svg": "54fdc5a088408cc10c8a326384d660066395a8f6"
    }
   }
  ]

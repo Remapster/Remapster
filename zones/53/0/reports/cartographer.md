@@ -1,6 +1,10 @@
-# Nashmau, 53/0, round r0
+# Nashmau, 53/0, round r1
 
-First drawing; there were no remarks and no findings.
+## Round r1
+- F002, fixed: the parapets beside the two flights on the raised blocks are drawn to their ends, (922,787) and (998,877). Nothing else changed in the drawing.
+
+## Round r0
+First drawing; there were no remarks and no findings then.
 
 ## Drawn
 - The two halves with their walkway, the raised blocks in the north half, the low quay, the pier and the harbour's edge. All lines are built and straight.
