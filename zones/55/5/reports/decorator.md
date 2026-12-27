@@ -1,6 +1,8 @@
-# Decorator, map 55/5, round r0
+# Decorator, map 55/5, round r1
 
-There were no remarks and no findings.
+No remarks and no findings for me in r0 or r1.
+
+In r1 the drawing gained two boulders at the rock walls and the second ledge on the ship. I moved the east flight on the ship into the opening between the two ledges. The coast is the same, so the water and everything else stay as they were.
 
 - Water: the open sea out to the edge of the map, with the land cut out along the drawn coast, and the inlet at (1090,1170).
 - Landmarks: the game map draws only rock stacks and the ship's hull, and both are in the floorplan. I added the ship's bowsprit.
