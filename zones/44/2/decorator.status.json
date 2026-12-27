@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b9aa0d0aeb4753e28690c08c07603bb031e34335",
+    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,17 +61,18 @@
   },
   {
    "id": "sea-short-ends",
-   "text": "The sea ends just past the north mouth and the west channel and fades there, as on the game map. Drawn on to the edge of the map (S-05) it made a stripe up to the top border.",
+   "text": "The sea ends soon after the north mouth and the west channel, as on the game map. coast.north-mouth and coast.west-channel carry the coast on from the open ends of wall-54, wall-55 and wall-58 and fade with the water, so that the fade starts beyond the drawn coast (F003). The northern piece is not on the game map.",
    "applies_to": {
     "box": [
-     620,
-     690,
-     1110,
-     1220
+     580,
+     640,
+     1145,
+     1240
     ]
    },
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -61,7 +80,7 @@
   },
   {
    "id": "palms-over-coast",
-   "text": "Some palm crowns reach over the coast line, as on the game map: the land there is narrow. All trunks stand on land nobody walks on.",
+   "text": "Some palm crowns reach over the coast line, as on the game map: the land there is narrow. The trunks stand on land nobody walks on.",
    "applies_to": {
     "box": [
      820,
@@ -93,6 +112,23 @@
    },
    "outputs": {
     "decor.svg": "1a75184c458bb716388d9e3d5db07fe6dac47154",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b9aa0d0aeb4753e28690c08c07603bb031e34335",
+    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+   },
+   "outputs": {
+    "decor.svg": "a016fa7fdc3f85cdfac2da1be6e08512a4606cb0",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
