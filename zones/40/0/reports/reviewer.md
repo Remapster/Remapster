@@ -1,23 +1,15 @@
-# Review r0 of 40/0, Dynamis - Buburimu (second loop)
+# Review r0 of 40/0, Dynamis - Buburimu (third loop)
 
-No new finding. F001 is fixed, and the three new remarks are followed. Nothing sends the map back.
-
-## The remarks
-
-- **gone-exit-d7**: the way is floor with walls and closed at x 448, where the walkable ground ends.
-- **gone-exit-f6**: the tunnel is closed by a dashed line at y 672, where its ground ends. Its mouth in the south-east stays open.
-- **gone-exit-i9**: the way is floor with walls and closed at y 1216, where the walkable ground ends.
+One new finding, medium, for the cartographer: the way at D-7 is drawn some 110 px past the new rocks that close it. My last review let this stand; that was wrong. The rest stands.
 
 ## What I am unsure of
 
-- **The fence at the south gate (I-9, about (1151, 1105)).** A low fence stands across the way there. The walkable data runs on under it and the table of differences does not list it, so I took the end of the ground as the place where the player stops. The data here does not show whether the fence stops a player in the event. If it does, the way has to be closed there instead, some 110 px further north. An editor who knows the zone can settle it.
-- **The dashed line across a blind end (F-6, K-6).** E-08 has a rule for open mouths only, none for a closed end. I let the line stand, as it shows that the way ends under rock.
-- **The five place names** are the original's; this zone's game map prints none. I judged them by T-03.
+- **The tunnel at F-6.** The walkable data ends at its mouth, about (763,728), and the brief lists the ground inside as floor no path reaches. In 3D the mouth is open and the new rocks leave a gap to it, so I found nothing that stops a player and let the tunnel stand. A barrier that the models do not show would not be seen here. If there is one, the tunnel goes and the wall closes the mouth. An editor who knows the zone can settle it.
+- **The sea cave at K-6.** The walkable data has only a small piece at its mouth, not joined to the beach. In 3D the cave is open, so it stays as drawn.
+- **The low fence at I-9, about (1151,1105).** It stands across the way, but the walkable data runs through it, so the way stays open to y 1216. If the fence stops a player, the way ends there.
 
 ## What the tools flag and I let stand
 
-- reach: 26 islands. They are the main land itself (there is no exit to start from), spits and islets nobody reaches, and the insides of small rocks and of the outpost.
-- lint: 29 loose ends: short ledges and stone walls, and the open ways to the beaches.
-- leaders: Outpost's leader crosses its own building and one wall, which N-11 allows.
-- drops: 966 beside walked floor have no line, and 114 more have one just off. I read only the tallest in the list and did not crop them one by one. The original is approved, and I looked closely only at the listed places where the drawing changed.
-- decor-check: rocks and the lighthouse lie on their own outlines; one rock touches the road's edge.
+- reach, doors, labels, leaders, decor-check: nothing but what the approved original has too.
+- lint: 29 loose ends, all in the original too.
+- drops: 61 with no line are listed as not in the original. I read the list only and did not crop them one by one. All but a few lie away from the places where the game differs, and there the drawing is the original's. A few are at the new rocks of F-6, about (760,749) and (767,751), and one above the cave at K-6, (1381,786); I raised none of them.

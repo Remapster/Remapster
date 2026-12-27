@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -145,7 +145,40 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #419",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d7852d86bee452e93aecd388c8c1a9ef5352f854",
+      "drawing.svg": "d9c4118e5aa79af56293456741986967f953dbe1",
+      "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+      "map.svg": "39d54072325f2e504ba9d3ec2b889acf2089aee4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "D-7/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The way at D-7 runs on behind the rocks that close it"
+      }
+     ],
+     "remarks": {
+      "cartographer:gone-exit-d7": "3fcd8cecdaad",
+      "cartographer:gone-exit-f6": "4195da8c498e",
+      "cartographer:gone-exit-i9": "bb5ef30a2057"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -192,6 +225,11 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 3 started: regeneration ticket #419; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
