@@ -1,0 +1,187 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0f8d5c9a4b51dc74f0499984dd5a904627c6873a",
+    "features.geojson": "e00f948db3817c63ef142e6a2ad608fe0b6e5a5f",
+    "frame.json": "001f66b587c980da133352d0818eaf626b5a4c75",
+    "trim.json": "4743664a485677af2d26a49235e06229dc12e97c",
+    "walkable.geojson": "c644d33db5f82471953eaacc6144d624026c5b7e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-stairs",
+   "text": "The south passage to 157/5 is a flight of stairs, not a plain ramp as the surveyor's note says: the 3D view from (1024,1214) looking north shows the steps. They fall from about 80.0 yalm at y 1150 in the hall to 76.1 at y 1216, the edge of the data; the treads bow toward the hall. The game map draws the head of the flight as an arch in the hall, about (1000,1168) over (1024,1152) to (1046,1168). The drawing has plain floor there: the stairs are for the decorator.",
+   "applies_to": {
+    "box": [
+     996,
+     1148,
+     1052,
+     1218
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-southwest",
+   "text": "Raised warp platform, about 2 yalm high: a ring, open at its short flight of steps, which lies between the two short lines toward the room's centre. Those two lines end free at the foot of the steps on purpose. The game map shows a small closed shape in place of the steps.",
+   "applies_to": {
+    "box": [
+     794,
+     1208,
+     840,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-southeast",
+   "text": "Raised warp platform as in the southwest room: the two short lines beside the steps end free on purpose.",
+   "applies_to": {
+    "box": [
+     1208,
+     1208,
+     1254,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-northeast",
+   "text": "Raised warp platform as in the southwest room: the two short lines beside the steps end free on purpose.",
+   "applies_to": {
+    "box": [
+     1208,
+     794,
+     1254,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northeast-room-closed",
+   "meant": true,
+   "text": "This room has no way in on foot, in the data or on the game map. It holds a warp platform, so it is drawn at full strength and not as unreached floor. That it is reached by warp is inferred from the platform, not measured.",
+   "applies_to": {
+    "box": [
+     1156,
+     772,
+     1276,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "core-shape",
+   "text": "The core of the hall is a bowed square, as in the data; the game map has a plain square. It is solid, no hole and no pit, so it has no mark.",
+   "applies_to": {
+    "box": [
+     958,
+     958,
+     1090,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doorways",
+   "text": "The small steps in the walls where corridors meet rooms are the door pillars: the openings are about 20 px wide, the corridors 28. The game map leaves them out; they are kept for the true width of a doorway. The other half pillars and the ribs of the corridor walls are left out on purpose, as are the thin standing pipes in the hall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-outline-open",
+   "text": "The large faint scalloped outline of the tower on the game map is not in this drawing: it has no geometry in the data, and as a wall it would be as strong as the walls people walk along. If it is wanted, take it from the game map as a faint line.",
+   "applies_to": {
+    "box": [
+     480,
+     480,
+     1568,
+     1568
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0f8d5c9a4b51dc74f0499984dd5a904627c6873a",
+    "features.geojson": "e00f948db3817c63ef142e6a2ad608fe0b6e5a5f",
+    "frame.json": "001f66b587c980da133352d0818eaf626b5a4c75",
+    "trim.json": "4743664a485677af2d26a49235e06229dc12e97c",
+    "walkable.geojson": "c644d33db5f82471953eaacc6144d624026c5b7e"
+   },
+   "outputs": {
+    "drawing.svg": "54ffa0791d57d89f15eb77e4af47205443c2e423"
+   }
+  }
+ ]
+}
