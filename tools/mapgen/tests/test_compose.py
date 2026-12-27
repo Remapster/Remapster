@@ -1064,7 +1064,7 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(all(' ' in dashes[i][0] for i in ('long', 'way')))
 
     def test_a_hole_is_filled_up_to_its_outline(self):
-        """W-11 (213, Spalose, 2026-12-25): the shadow of a ledge over the floor's plain colour, to the middle of the line as it is drawn,
+        """W-11 (213, Spalose, 2026-12-25): a shade of its own over the floor's plain colour, to the middle of the line as it is drawn,
         so that nothing else shows inside; no other closed line is filled."""
         ring = 'M80,50 L90,48 L97,56 L93,66 L82,64 Z'
         walls = f'<path id="hole" data-hole="1" class="rm-m-wall" d="{ring}"/><path id="post" class="rm-m-wall" d="M150,50 L156,50 L156,56 Z"/>'
@@ -1073,7 +1073,7 @@ class ComposeTests(unittest.TestCase):
             root = parse(compose.build(b, self.repo.root))
             fill, ground = by_id(root, 'hole.hole'), by_id(root, 'hole.hole.ground')
             self.assertEqual((parent_id(root, 'hole.hole'), parent_id(root, 'hole.hole.ground')), ('shading.gen.holes', 'terrain.gen.holes'))
-            self.assertEqual((fill.get('fill'), ground.get('class'), fill.get('d')), (TOKENS['shading']['drops']['colour'], cls, ground.get('d')))
+            self.assertEqual((fill.get('fill'), ground.get('class'), fill.get('d')), (TOKENS['shading']['hole']['colour'], cls, ground.get('d')))
             self.assertIsNone(by_id(root, 'post.hole'))
             self.assertEqual(b.read_json('compose', 'compose.json')['holes'], 1)
             inside = SR.area_of(SR.element_rings(fill))
@@ -1082,6 +1082,26 @@ class ComposeTests(unittest.TestCase):
             self.assertGreater(within.area, 50)
             self.assertLess(within.difference(inside).area, 1e-6)                    # no gap
             self.assertLess(inside.difference(shapely.union_all([within, ink])).area, 1e-6)          # nor outside
+
+    def test_a_pit_has_its_own_fill_and_leaves_its_island_free(self):
+        """W-12 (Spalose, 2026-12-26): a shaft nobody can walk on, over the plain floor colour and with no shading on it; the lift's
+        platform in it, a second closed part of the path, stays floor. A line with both marks is a pit, and one left open is said."""
+        ring, isle = 'M80,50 L100,50 L100,70 L80,70 Z', 'M87,57 L93,57 L93,63 L87,63 Z'
+        walls = (f'<path id="shaft" data-pit="1" class="rm-m-wall_built" d="{ring} {isle}"/>'
+                 '<path id="both" data-pit="1" data-hole="1" class="rm-m-wall_built" d="M110,50 L116,50 L116,56 L110,56 Z"/>'
+                 '<path id="open" data-pit="1" class="rm-m-wall_built" d="M120,50 L130,50 L130,60 L120,60"/>')
+        b = self.repo.bundle(PLAIN.replace('</g>\n</svg>', walls + '</g>\n</svg>'), {0: street(lambda x, y: 0 * x)})
+        root = parse(compose.build(b, self.repo.root))
+        fill = by_id(root, 'shaft.pit')
+        self.assertEqual([parent_id(root, f'shaft.pit{e}') for e in ('.ground', '', '.clear')],
+                         ['terrain.gen.holes', 'terrain.gen.holes', 'shading.gen.holes'])
+        self.assertEqual((fill.get('class'), by_id(root, 'shaft.pit.clear').get('fill')), ('rm-f-pit', '#ffffff'))
+        self.assertAlmostEqual(shapely.make_valid(SR.area_of(SR.element_rings(fill), True)).area, 400 - 36, delta=0.5)
+        info = b.read_json('compose', 'compose.json')
+        self.assertEqual((info['holes'], info['pits']), (0, 3))
+        self.assertIsNone(by_id(root, 'both.hole'))
+        self.assertEqual(len(info['hole_problems']), 1)
+        self.assertIn('open has data-pit but is not closed', info['hole_problems'][0])
 
     def test_a_hole_that_is_not_closed_is_said(self):
         """W-11 (review of #350): an open outline, a mark on a group, on a water's edge and outside the walls; a closed one is fine."""

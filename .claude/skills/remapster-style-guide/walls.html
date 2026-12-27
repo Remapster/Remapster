@@ -36,9 +36,16 @@
 </article>
 <article id="W-11">
 <img src="pics/hole.svg" alt>
-<p>A hole or pit in the floor is filled with the colour of the shadow below a ledge, right up to its line all the way round. <i>(Spalose, 2026-12-25)</i> A hole is a place inside the floor, or against its wall, where the ground drops away, such as the pits in the Labyrinth of Onzozo. It gets no red arrow (<a href="exits.html#E-09">E-09</a>). A pit with water in it is water.
+<p>A hole that people can drop through is filled darker than the shadow below a ledge, <i>(Spalose, 2026-12-26)</i> right up to its line all the way round. <i>(Spalose, 2026-12-25)</i> A hole is a place inside the floor, or against its wall, where the ground drops away and floor people walk lies below, on this map or another of the zone, such as the small square holes in the rooms of Pso'Xja. It gets no red arrow (<a href="exits.html#E-09">E-09</a>). With no such floor below it is a pit (<a href="#W-12">W-12</a>); with water in it, it is water.
+<p class="check">Can a player drop in here and walk on below?
 <p class="check">Zoomed in on the hole: is there no strip of floor between the fill and the line?
-<p class="how">Draw its outline as one closed <code>rm-s-wall</code> or <code>rm-s-wall_built</code> with <code>data-hole="1"</code>, and take its floor out. compose fills it, and says so when the outline is open or the mark is on something else; nobody adds a fill, a tone or an edge by hand. An outline round rock, a pillar or a post is no hole and does not get the mark.
+<p class="how">Draw its outline as one closed <code>rm-s-wall</code> or <code>rm-s-wall_built</code> with <code>data-hole="1"</code>, and take its floor out. compose fills it, and says so when the outline is open or the mark is on something else; nobody adds a fill, a tone or an edge by hand. An outline round rock, a pillar or a post is no hole and does not get the mark. The fill: <code>shading.hole</code> in the tokens.
+</article>
+<article id="W-12">
+<img src="pics/pit.svg" alt>
+<p>An open shaft or pit that nobody can walk on is filled brown, darker than a hole, so that it reads as a drop with no way on. <i>(Spalose, 2026-12-26)</i> Examples: the two pits at the east end of Korroloka Tunnel's main hall, and the open shaft round the lift in Pso'Xja. The lift's platform and the bridge to it are floor and stay light.
+<p class="check">Is there no floor people walk at the bottom, on any map of the zone?
+<p class="how">Draw it as a hole (<a href="#W-11">W-11</a>), with <code>data-pit="1"</code> in place of <code>data-hole</code>: one closed wall line round the open part, along the bridge where there is one. A platform that stands free in it is a second closed part of the same path. compose lays on <code>rm-f-pit: #926332, 80 %</code>; nobody draws that fill by hand.
 </article>
 <article id="S-04">
 <img src="pics/pond.svg" alt>

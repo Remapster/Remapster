@@ -490,7 +490,7 @@ class AgentInTests(Sandbox):
                          {f'style-guide/{p}.html' for p in pages} | {f'style-guide/sheets/{p}.png' for p in pages})
         self.assertTrue(man['style-guide/city.html']['blob'])                    # pinned, so it may name an editor
         with open(self.path('style', 'tokens.css')) as fh:
-            self.assertNotRegex(fh.read(), 'floor_edge|mountain_wash|edge_glow|water_city')           # the stencils' shading
+            self.assertNotRegex(fh.read(), 'floor_edge|rm-f-pit|mountain_wash|edge_glow|water_city')           # the stencils' shading
         with open(self.path('exits.json')) as fh:
             ex = json.load(fh)
         self.assertEqual([o['id'] for o in ex['exits']], ['exit.zone_line:z1'])
