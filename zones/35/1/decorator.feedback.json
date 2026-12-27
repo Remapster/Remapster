@@ -1,0 +1,17 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "no-drop-balconies",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "The four balconies: G-7 at about px (896, 950), I-7 at (1152, 950), G-10 at (896, 1290), I-10 at (1152, 1290). The map shows a red one-way arrow at each, drop-1 to drop-4. In the game nobody can drop from them. Remove all four and draw no others here. The ledge lines stay, without a gap.",
+   "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. The client's own collision stopped the tester. An upright wall that nobody can see, about 4 yalms high, stands on the edge in the collision; neither the heights nor the 3D view show it. 0 of 5 places each at G-7 and G-10, and 1 try each at I-7 and I-10; nobody climbs up either. This settles F003 the other way.",
+   "refs": [
+    "F003"
+   ]
+  }
+ ]
+}

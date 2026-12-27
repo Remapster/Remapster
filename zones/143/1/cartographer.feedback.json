@@ -1,0 +1,26 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "heap-fifth-closed",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "H-8, the heap of rock at px (972, 1056). The map shows the tunnel open there. In the game the heap closes it from both sides. Draw it like the four other heaps: the tunnel ends on each side, at about x 966 and x 976, and the floor between is left out. This replaces the handoff heap-open.",
+   "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. The client's own collision stopped the tester. 6 lines from each side over the whole width, none got through. The four other heaps are closed in the game too, as drawn. The mine is still reached by the way round over G-8 and H-7.",
+   "applies_to": {
+    "box": [
+     238.75,
+     260.0,
+     247.5,
+     268.0
+    ]
+   },
+   "refs": [
+    "F001"
+   ],
+   "units": "map"
+  }
+ ]
+}

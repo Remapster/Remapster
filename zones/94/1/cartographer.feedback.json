@@ -1,0 +1,43 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "east-gate-closed-from-west",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "K-9, the gate over the road east at px (1408, 1122). The map shows an opening of about 10 px between its two walls. In the game nobody gets through from the west. Close the opening with a wall line at x 1408, between the ends of the two gate walls. The towers, and the road east of the gate, stay as they are drawn.",
+   "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. A flat wall that is part of the zone itself stands in the opening and stops people from the west, even if the door _2m1 were open. 0 of 2 lines got through.",
+   "applies_to": {
+    "box": [
+     347.5,
+     275.0,
+     357.0,
+     286.0
+    ]
+   },
+   "refs": [
+    "F007"
+   ],
+   "units": "map"
+  },
+  {
+   "id": "east-gate-from-east-open-question",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "note",
+   "text": "NOT SETTLED. K-9, the same gate at px (1408, 1122), seen from the east. In the game the door _2m1 stopped the tester from that side too, but a door depends on the server, and it was our test server. So nobody knows whether people can come out to the west there. Nothing is asked for: draw no one-way arrow and change nothing for this.",
+   "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. 0 of 2 lines from the east, stopped by the door and not by the zone. The road behind it can be walked as far as it was tried.",
+   "applies_to": {
+    "box": [
+     347.5,
+     275.0,
+     357.0,
+     286.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

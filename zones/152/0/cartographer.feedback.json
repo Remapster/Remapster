@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "tube-west-closed",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "G-8, the west half of the tube, at px (912, 1056). The map shows it open to the middle of the chamber. In the game nobody gets into it, no more than into the east half. Close it with a line across the tube at x 912, from y 1050 to y 1061, as wall-6 does in the east half. This replaces the part of the handoff tube-east that leaves the west half without a line. The gap in the middle, between the north and south halves of the chamber, stays open.",
+   "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. The client's own collision stopped the tester. From the middle 0 of 5 lines got into the west half and 0 of 4 into the east half. Set down inside a half the tester could walk out, but no way into either half is known, as their outer ends are walls: so no one-way arrow.",
+   "applies_to": {
+    "box": [
+     221.25,
+     258.75,
+     233.75,
+     268.75
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
