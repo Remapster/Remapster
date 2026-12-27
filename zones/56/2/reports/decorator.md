@@ -10,3 +10,7 @@ There were no remarks and no findings.
 ## Unsure
 
 - The drop in the south cave (870, 1390): the rock face is steep and open at the top, so people can perhaps go down it one way. The red arrow is too long for the narrow floor there, and the data does not prove the way, so it has none. Somebody who knows the place in the game could settle it.
+
+## Round r1
+
+The cartographer widened the way round the pillar at 1006, 1119 (F001). None of the decor touches that spot, so nothing here changed. No findings and no new remarks.
