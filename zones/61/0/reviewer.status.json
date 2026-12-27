@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -121,8 +121,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "dc72ad7072d6ab61d25ed651813d475514cea39d",
+      "drawing.svg": "3b324153c1e8e48d3b98c51d929237cec3824868",
+      "labels.json": "165bac532cd89c9b30c5b9941a876687544afb88",
+      "map.svg": "3a3b6418eb31b6471ac2f6a39b9adee13e29b093"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The five ramp walls beside the turrets end square in the open"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "C-9/c2",
+       "severity": "low",
+       "category": "missing",
+       "title": "ledge-5 has no shadow at its foot"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+      "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+      "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+     },
+     "cartographer": {
+      "edges.geojson": "b56f57aadea3f283ccd66dd0415c0154dbc7ba45",
+      "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+      "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+      "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+      "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+     },
+     "decorator": {
+      "drawing.svg": "3b324153c1e8e48d3b98c51d929237cec3824868",
+      "edges.geojson": "b56f57aadea3f283ccd66dd0415c0154dbc7ba45",
+      "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+      "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+      "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+      "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -135,6 +193,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 7 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

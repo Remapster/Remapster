@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "61/0",
- "next_id": 12,
+ "next_id": 13,
  "rounds": [
   {
    "loop": 1,
@@ -121,6 +121,81 @@
     "K-15": "south coast, clean"
    },
    "summary": "The map reads well as a whole: the coast, canyons, tunnels, ramparts and volcanoes follow the data and the game map, and every exit has its name. The rock faces inside the canyons are the weak point: three are missing or drawn only in part, and one line stands where there is no drop. One Navukgo tunnel has no arrow, the way past z1pe runs over the sea, and seven round huts in the canyons are not drawn."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:32Z",
+   "reviewed": {
+    "decor.svg": "dc72ad7072d6ab61d25ed651813d475514cea39d",
+    "drawing.svg": "3b324153c1e8e48d3b98c51d929237cec3824868",
+    "labels.json": "165bac532cd89c9b30c5b9941a876687544afb88",
+    "map.svg": "3a3b6418eb31b6471ac2f6a39b9adee13e29b093"
+   },
+   "coverage": {
+    "B-6": "unchanged, clean",
+    "C-6": "hut-7 stands on the round block of the data, clear of the walls",
+    "D-5": "unchanged, name and arrow head clear",
+    "E-5": "unchanged, clean",
+    "D-6": "hut-7 at the west edge, the rest unchanged and clean",
+    "E-6": "unchanged, tunnel mouth open",
+    "F-5": "unchanged, clean",
+    "F-6": "unchanged, clean",
+    "G-6": "arrow of z1pm is a little shorter and still clear of the name",
+    "H-6": "name moved 16 px west, clear of arrow and rock knob",
+    "I-6": "name clear of the volcano's foot and wall-116",
+    "K-5": "unchanged, clean",
+    "J-6": "Halvung moved 21 px west, now clear of wall-118 and as near its place as there is room",
+    "K-6": "unchanged but for the end of the name, clean",
+    "M-5": "unchanged, clean",
+    "L-6": "hut-1 stands right; ledge-3 now follows the face to (1544, 787), where the ground is level",
+    "M-6": "unchanged, clean",
+    "B-7": "unchanged, clean",
+    "C-7": "unchanged here, covered way and mouth clean",
+    "B-8": "unchanged, clean",
+    "C-8": "unchanged here, clean",
+    "D-7": "both ways to Navukgo now have an arrow, side by side and clear of dashes and text",
+    "E-7": "unchanged, clean",
+    "D-8": "the N still touches the dashed chamber, for want of room; the volcano line that reached it is gone",
+    "E-8": "unchanged, clean",
+    "F-7": "unchanged, clean",
+    "G-7": "unchanged, tunnels and mouths clean",
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged; wall-7 still ends square",
+    "H-7": "hut-5 stands on its place in the data; mouths and gate unchanged",
+    "I-7": "unchanged, clean",
+    "H-8": "unchanged; _1p2 is open, ramp wall-8 still ends square",
+    "I-8": "unchanged; ramparts and gates clean, wall-14 closes a strip nobody walks",
+    "J-7": "ledge-4 is gone, floor runs through; the rest unchanged and clean",
+    "K-7": "ledge-4 gone, hut-2 on its place in the data, clean",
+    "J-8": "unchanged, clean",
+    "K-8": "west end of ledge-2 tapers at (1453, 1031) as the face does, clean",
+    "L-7": "unchanged, the neck at (1552, 865) is narrow but open",
+    "M-7": "unchanged, clean",
+    "L-8": "ledge-2 runs whole from the east wall round the face, shadow on its low side; hut-3 stands right",
+    "M-8": "unchanged, clean",
+    "C-9": "ledge-5 follows the face and opens north-east; its foot has no shadow",
+    "D-9": "hut-6 stands right; the way past z1pe now bends south on land",
+    "C-10": "unchanged, clean",
+    "D-10": "unchanged but for the arrow of z1pe north-east of it, clean",
+    "E-9": "no floor or dashes on the water any more; the coast runs through unbroken",
+    "F-9": "unchanged, clean",
+    "F-10": "unchanged, clean",
+    "G-9": "unchanged, clean",
+    "H-9": "ledge-1 starts on wall-33 with its shadow on the low side; the arrow of z1p4 crosses it and stays clear of hut-4",
+    "G-10": "Halvung of z1p4 moved, clear of the islet and the name below",
+    "H-10": "the name is the nearest to its arrow's head, clean",
+    "I-9": "ledge-1 whole down to (1111, 1202), hut-4 right, arrow starts at the open end of the way",
+    "J-9": "unchanged, clean",
+    "I-10": "unchanged, clean",
+    "J-10": "unchanged, clean",
+    "L-9": "unchanged, clean",
+    "I-11": "unchanged, clean",
+    "I-12": "the ground nobody reaches now has paler lines, the rest of the islet's coast keeps its strength",
+    "J-12": "unchanged, clean",
+    "I-13": "unchanged, clean"
+   },
+   "summary": "The faults of the last review are put right: the rock faces in the canyons are drawn whole, the line on flat ground is gone, the huts stand, both ways to Navukgo have their arrow, and no exit way runs over the sea. The map reads well and finds its way to every exit. Two small things for compose are left."
   }
  ],
  "findings": [
@@ -139,7 +214,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "Region name Halvung stands far from its place on the game map",
@@ -162,6 +237,13 @@
       "region.halvung",
       "exit.zone_line:z1pm"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "171 px off instead of 191, clear of wall-118 and of the exit name. The decorator tried three lines and two, and nothing nearer keeps clear of the rock outlines."
     }
    ]
   },
@@ -180,7 +262,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The terrace in the south-west canyon of Vozold Island has no ledge",
@@ -202,6 +284,13 @@
      "changed": [
       "ledge-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-5 follows the dark face on its three steep sides and is open where the top slopes down."
     }
    ]
   },
@@ -220,7 +309,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lower tunnel to Navukgo Execution Chamber has no arrow",
@@ -243,6 +332,13 @@
       "exit-arrow.z1pi",
       "volcano.vozold.lines"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "exit-arrow.z1pi starts at (507, 938), beside the open end of the lower way, and points at the name; its head is clear of dashes and text."
     }
    ]
   },
@@ -261,7 +357,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The N of Navukgo lies on the dashed chamber of the tunnel",
@@ -283,6 +379,13 @@
      "changed": [
       "volcano.vozold.outline"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "A sound refusal: 14 px right or 9 px down is needed, while the coast leaves 4 px and wall-87 about 2. The N stays easy to read, and no other place would suit the name."
     }
    ]
   },
@@ -302,7 +405,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way past exit z1pe leaves the island over the sea",
@@ -327,6 +430,13 @@
       "wall-97",
       "wall-99"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The way bends south inside the coast to about (562, 1195), fades out on land, and the arrow starts at its end."
     }
    ]
   },
@@ -345,7 +455,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-1 lacks its northern part, so the south canyon looks open where a rock face bars the way",
@@ -367,6 +477,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 now bars the canyon from wall-33 to (1111, 1202), as the texture and the heights show; the way round its south end stays open."
     }
    ]
   },
@@ -401,6 +518,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-7 at (928, 990) and the four like it still end square in the open. It is for compose, so it goes to the editors."
     }
    ]
   },
@@ -419,7 +543,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-2 draws less than half of its rock face",
@@ -442,6 +566,13 @@
       "ledge-2",
       "ledge-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-2 follows the whole face from wall-39 to (1453, 1031), with its shadow on the low ground."
     }
    ]
   },
@@ -460,7 +591,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-4 stands on flat ground",
@@ -482,6 +613,13 @@
      "changed": [
       "ledge-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-4 is gone and the floor runs through."
     }
    ]
   },
@@ -497,7 +635,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Seven round stone huts are not on the map",
@@ -526,6 +664,13 @@
       "hut-7",
       "exit.zone_line:z1p4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All seven huts stand as plain rings on their places in the data, clear of walls, ledges and arrows."
     }
    ]
   },
@@ -545,7 +690,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ground of the south islet nobody can reach is drawn at full strength",
@@ -568,6 +713,43 @@
       "wall-106",
       "wall-107"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-106 and wall-107 are at half opacity and the floor is as it was, as F-03 asks."
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "role": "compose",
+   "cell": "C-9/c2",
+   "box": [
+    390,
+    1100,
+    440,
+    1150
+   ],
+   "ids": [
+    "ledge-5"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "ledge-5 has no shadow at its foot",
+   "text": "The drop at ledge-5 is about 5 yalm, as at ledge-2, but the low ground outside it has no soft shadow, while ledge-1, ledge-2 and ledge-3 have theirs (H-06). So nothing shows which side is low. The likely cause is that the data does not count the floor of Vozold Island as walked, as the handoff vozold-is-floor says. Right: the same shadow outside the line as at ledge-2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
