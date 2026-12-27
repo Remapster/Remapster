@@ -106,6 +106,84 @@
     "H-14": "only the end of the weaponry store's name, clear"
    },
    "summary": "The map is close to done: the ways are open, the walls join, and shops, stairs and water sit where the data has them. One shape of the game map is missing, the solid strip along the south edge of the crossing, where water is drawn instead. The rest are blemishes: a missing court line at West Gate, a gap in a shore line, three line ends or bends, and a long leader."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:48Z",
+   "reviewed": {
+    "decor.svg": "76ebfcbc8923d3a7057218925aa2a4f47a5d6bee",
+    "drawing.svg": "0c40a4c2a8efc81022090be03ca72847dabc1333",
+    "labels.json": "b9ea72cc39501e9dc249471936af6c466389333f",
+    "map.svg": "efdab40d73767f7f3c0c339af405ce9cf96a89a2"
+   },
+   "coverage": {
+    "E-4": "cliff unchanged and clean, water up to its line",
+    "E-5": "pipe bridge now comes out of the round tower with its two sides only",
+    "F-5": "no corner left beside round-tower-1; both towers whole",
+    "G-4": "gatehouse and terrace corner clean, gate open",
+    "H-4": "gatehouse clean, Sororo's leader crosses the street edge once",
+    "G-5": "terrace steps and ledges as before, clean",
+    "H-5": "tents in place, leader ends in the middle one",
+    "I-4": "tent and terrace corner clean",
+    "I-5": "terrace-wall starts on the corner and the water ends along it, no gap",
+    "D-5": "trestle whole from the cliff on",
+    "D-6": "outer wall and tower outline keep apart at the west end",
+    "E-6": "inner-wall-nw ends on the tower's outline at a clear angle, no stub",
+    "F-6": "chimneys and tower tiers whole",
+    "G-6": "winding stairs and side walls join",
+    "F-7": "chimney-4 whole over the wall, inner wall runs on straight",
+    "G-7": "street wall clean; the west end of the new strip closes on the terrace corner",
+    "H-6": "crossing and its north gate open",
+    "I-6": "stairs and door open, tank-1 whole",
+    "H-7": "crossing's south gate open; the new strip lies along the terrace wall outside the floor",
+    "I-7": "stairs and door clear, the strip ends on the bank wall",
+    "J-6": "exit to the Residential Area open, arrow and name clear",
+    "K-6": "large tank and both walls whole",
+    "L-6": "Metalworks leader bends well outside the wall now and crosses it in a straight piece",
+    "J-7": "exit open, arrow and name clear",
+    "K-7": "name of the lower exit clear of the outer wall",
+    "L-7": "wall corners join, nothing changed",
+    "D-7": "west trestle meets the wall and the tower cleanly",
+    "E-7": "inner-wall-sw ends at the trestle and tower at a clear angle",
+    "E-8": "auction house and its leader unchanged, clean",
+    "F-8": "square and basin unchanged, clean",
+    "G-8": "the strip's west corner meets the street wall in one point, stairs open",
+    "F-9": "ramp from the square to Kulatz Bridge open",
+    "G-9": "square edge and arc stair unchanged, clean",
+    "H-8": "strip closed along the channel, guild's leader leaves to the north-east over its own shop",
+    "I-8": "leader bends over water, 12 px below the strip and clear of it; ledge and stairs free now",
+    "H-9": "footbridge and square clear",
+    "I-9": "tents and channel free of the old leader",
+    "J-8": "guild's leader runs level over plain land, clear of the shore",
+    "K-8": "leader keeps 15 px from the bay wall and does not read as part of it",
+    "J-9": "Carmelide's leader passes the footbridge clear of the channel ends",
+    "K-9": "Gold Street and the channel pieces unchanged, clean",
+    "L-8": "leader rounds the terrace corner with room, shop and ledge clean",
+    "M-8": "leader ends beside Goldsmiths' Guild, name on plain land and clear",
+    "L-9": "steps and terrace ledge unchanged, clean",
+    "M-9": "street end closed, the two names stand well apart",
+    "J-10": "lower street, stairs and tent clean",
+    "K-10": "low walls and Harmodios's shop clean",
+    "C-10": "Mjoll's name clear on plain land",
+    "D-10": "cliff and court wall join, leader clean",
+    "E-10": "bays and stairs of the bridge unchanged, clean",
+    "H-10": "stairs and bridge head open, clean",
+    "I-10": "crane decks open to the street; the old leader is gone from the stairs",
+    "D-11": "the court outside the gate has its edge, from the cliff line to the south-east tower",
+    "E-11": "court wall and shop 3 clean",
+    "H-11": "bridge and steps clean",
+    "D-12": "outline of the bare ground clean",
+    "E-12": "bank meets the cliff",
+    "H-12": "shut gate and fading way as on the game map",
+    "I-12": "Galkan Bridge's name clear",
+    "J-12": "bank clean, the old leader is gone",
+    "K-12": "open river, bank straight",
+    "L-12": "open river, bank straight",
+    "M-12": "open river where the guild's name was, no trace left",
+    "N-12": "bank corner joins"
+   },
+   "summary": "All seven findings are fixed and nothing new came with the changes. The crossing has its solid strip in the south, West Gate its court, and Goldsmiths' Guild a leader that no longer runs through the town. The ways are open and the names clear; I have nothing more to raise."
   }
  ],
  "findings": [
@@ -124,7 +202,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The solid strip along the south edge of the crossing is missing",
@@ -146,6 +224,13 @@
      "changed": [
       "crossing-south-strip"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the strip lies along the terrace wall with outline and paper colour, as on the game map, and the water starts at its south side"
     }
    ]
   },
@@ -161,7 +246,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The edge of the small court outside West Gate is missing",
@@ -183,6 +268,13 @@
      "changed": [
       "west-gate-court"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the edge of the court runs from the cliff line to the south-east tower and joins both, as on the game map"
     }
    ]
   },
@@ -202,7 +294,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "terrace-wall stops 12 px short of the terrace corner",
@@ -225,6 +317,13 @@
       "terrace-wall",
       "water.west"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "terrace-wall starts on the corner and the water ends along it, no bare edge left"
     }
    ]
   },
@@ -243,7 +342,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "inner-wall-nw ends as a stub beside the tower",
@@ -266,6 +365,13 @@
       "inner-wall-nw",
       "inner-wall-sw"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the line ends on the tower's outline at a clear angle, the stub and the sliver are gone; not carrying it round the west end is fine, there is no room"
     }
    ]
   },
@@ -284,7 +390,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A corner of pipe-bridge pokes out beside the round tower",
@@ -306,6 +412,13 @@
      "changed": [
       "pipe-bridge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "only the two sides of the pipe bridge come out of the circle"
     }
    ]
   },
@@ -324,7 +437,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The Metalworks leader bends on the outer wall",
@@ -346,6 +459,13 @@
      "changed": [
       "building.metalworks"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the bend is 20 px outside the wall and the leader crosses the wall in a straight piece"
     }
    ]
   },
@@ -364,7 +484,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The leader of Goldsmiths' Guild crosses most of the town",
@@ -386,6 +506,13 @@
      "changed": [
       "shop.goldsmiths-guild"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader crosses its own shop and the edges of the channel, then plain land; it keeps clear of the strip, the bay wall and the lower Residential Area, and reads better than before"
     }
    ]
   }
