@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sinkhole-is-hole",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1376,
+     736,
+     1420,
+     780
+    ]
+   },
+   "text": "The sinkhole at K-6 is drawn as a hole (W-11), not as plain floor as the surveyor advised under the trap floor rule (R-07). In 3D it is an open round shaft in the sand, and its closed lid _5sn has no picture and lies about 1.5 yalm under the rim, too deep to be the cave's floor. People drop through it to the lower tunnel, and it is the only way from this map's halls to that tunnel. No arrow (W-11). If the reviewer wants a trap floor: remove the ring wall-t359fa and close the floor over it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-tunnel-apart",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1440,
+     484,
+     1816,
+     792
+    ]
+   },
+   "text": "The lower tunnel is joined to the cave only by the sinkhole, so the reach check calls exit z5se not reachable. That is right as drawn. The game map leaves this tunnel out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-under-cave",
+   "applies_to": {
+    "box": [
+     1376,
+     728,
+     1460,
+     792
+    ]
+   },
+   "text": "The two dashed lines from the sinkhole east are the tunnel's walls under the cave. Its round west end is not drawn, as it lies almost on the ring of the sinkhole. The solid cave wall across the tunnel at u 1446 to 1456 is the upper cave's edge, and people walk under it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "applies_to": {
+    "box": [
+     684,
+     812,
+     980,
+     1364
+    ]
+   },
+   "text": "Seven solid pillars that the game map leaves out. They are 36 by 36 px by the heights and the 3D view, not 9 by 36 as the brief says. They are no holes: leave them empty.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-rocks",
+   "applies_to": {
+    "box": [
+     1306,
+     680,
+     1374,
+     746
+    ]
+   },
+   "text": "Two free rocks stand in the upper cave, at (1361,690) and (1312,735). The larger is about 3 yalms high. They have no wall line, as they are small and the game map has none. A rock landmark would fit if wanted.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-end",
+   "applies_to": {
+    "box": [
+     1216,
+     1008,
+     1296,
+     1172
+    ]
+   },
+   "text": "The way past exit z5s4 fades 48 px behind the exit line, about where the game map ends it. The data has more floor, north and then west to (1216,1024), left out on purpose. The same goes for the tunnel past z5se, which the data has as far as (1664,448).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "applies_to": {
+    "box": [
+     1037,
+     1008,
+     1296,
+     1296
+    ]
+   },
+   "text": "The exit corridor climbs from 0 to about 8 yalms, by ramps as far as the pictures show. I saw no stairs.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   },
+   "outputs": {
+    "drawing.svg": "8f9ef4202dc51394fac90d5d25b05474fa3f7f52"
+   }
+  }
+ ]
+}
