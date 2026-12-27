@@ -1,5 +1,6 @@
-# Decorator, 177/4, r0
+# Decorator, 177/4, r1
 
+- r1: the cartographer redrew the four cells as crosses (F001, not mine to answer). None of my shapes touch them, so the decor is unchanged since r0.
 - Feedback and findings: none.
 - Stairs: the eastern ramp is drawn as one flight, from the oval room to the passage to 177/1. In 3D it is stepped from wall to wall, and the height map climbs all the way. The game map shows no stairs there.
 - Water: none on the game map or in the brief.
