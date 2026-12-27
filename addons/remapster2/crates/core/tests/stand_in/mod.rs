@@ -255,7 +255,9 @@ impl Worker {
 }
 
 fn blank(w: u32, h: u32) -> Pixels {
-    Pixels { w, h, data: vec![0; (w * h * 4) as usize] }
+    // A 32-bit program has no room for all that a screen without sense asks for.
+    let bytes = (u64::from(w) * u64::from(h) * 4).min(1 << 27);
+    Pixels { w, h, data: vec![0; bytes as usize] }
 }
 
 fn art(request: &ArtRequest) -> Done {

@@ -1,0 +1,40 @@
+name: map-pack
+
+# Builds the whole map pack of addons/remapster2, so that no pull request of a map keeps the players from the next version. A map that
+# the pack cannot take is named at the end (tools/addon/README.md).
+on:
+  pull_request:
+    paths:
+      - zones/**
+      - tools/**
+      - assets/**
+      - addons/remapster2/data/**
+      - addons/remapster2/themes/**
+      - .github/workflows/map-pack.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The hand-drawn maps are not needed.
+          sparse-checkout: |
+            /*
+            !/addons/remapster/img/
+            !/img/
+          sparse-checkout-cone-mode: false
+      - uses: astral-sh/setup-uv@v7
+      - name: All finished maps
+        run: |
+          py() { uv run -q --python "$(cat tools/mapgen/python-version)" --with-requirements tools/addon/requirements.txt python "$@"; }
+          py -m unittest tools.mapgen.tests.test_addon
+          py -m tools.addon.pack

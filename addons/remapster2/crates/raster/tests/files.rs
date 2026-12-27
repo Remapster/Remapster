@@ -357,7 +357,9 @@ fn a_character_can_have_the_name_of_a_device() {
     run.go();
     run.keep(0, |k| k.own.stands[Widget::Minimap].size = Some(200.0));
     run.go();
-    assert!(here.read("settings/Nul.toml").is_none() && here.read("settings/Nul_.toml").is_some());
+    // Windows would find its device under the other name, in every folder.
+    let files: Vec<_> = fs::read_dir(here.0.join("settings")).unwrap().map(|f| f.unwrap().file_name()).collect();
+    assert!(files.contains(&"Nul_.toml".into()) && !files.contains(&"Nul.toml".into()), "{files:?}");
     let mut again = here.start();
     again.wanted.me = Name::new("Nul");
     again.go();

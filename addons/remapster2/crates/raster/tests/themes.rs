@@ -49,9 +49,19 @@ impl Here {
         if path.is_dir() { fs::remove_dir_all(path).unwrap() } else { fs::remove_file(path).unwrap() }
     }
 
-    /// Nobody can write into the folder, or everybody again.
+    /// Nobody can write into the folder, or everybody again. Windows writes into a folder that may only be read, so there a file is in
+    /// its place.
     fn lock(&self, locked: bool) {
         let themes = self.0.join("themes");
+        if cfg!(windows) {
+            if locked {
+                fs::write(themes, "").unwrap();
+            } else {
+                fs::remove_file(&themes).unwrap();
+                fs::create_dir(themes).unwrap();
+            }
+            return;
+        }
         fs::create_dir_all(&themes).unwrap();
         let mut may = fs::metadata(&themes).unwrap().permissions();
         may.set_readonly(locked);

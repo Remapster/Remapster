@@ -39,7 +39,7 @@ PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'w
 
 
 def compose(maps, folder):
-    """Runs `mg compose-addon` on the maps that have a map.svg. A map it refuses is left out; it says why itself."""
+    """Runs `mg compose-addon` on these maps. A map it refuses is left out; it says why itself."""
     # A few at the same time, as each takes seconds.
     parts = [p for n in range(AT_ONCE) if (p := [m.key for m in maps[n::AT_ONCE]])]
     runs = [subprocess.Popen([sys.executable, '-m', 'tools.mapgen', 'compose-addon', '--out', folder, *part], cwd=REPO) for part in parts]
@@ -177,16 +177,32 @@ def placed(d):
     return {**d, 'x': round(d['x'], 2), 'y': round(d['y'], 2)}
 
 
+def compose_and_build(atlas):
+    """(the files of the pack, how many maps are in it) with every finished map. Stops when one of them does not compose."""
+    maps = [m for m in in_order(atlas) if os.path.exists(os.path.join(m.folder, 'map.svg'))]
+    with tempfile.TemporaryDirectory() as folder:
+        compose(maps, folder)
+        files = build(atlas, folder)
+    if missing := [m.key for m in maps if f'{m.zone}-{m.id}.svg' not in files]:
+        raise Stop(f'these finished maps do not compose: {", ".join(missing)}')
+    return files, len(maps)
+
+
 def build(atlas, folder):
     """{file name: its bytes, not packed yet} of the pack."""
-    files, zones, drawn, kinds = {}, {}, {}, Kinds(atlas.repo)
+    files, zones, drawn, kinds, wrong = {}, {}, {}, Kinds(atlas.repo), []
     for m in in_order(atlas):
-        got = read_composed(folder, m) if m.frame else None
-        if got:
-            name = f'{m.zone}-{m.id}'
-            files[f'{name}.svg'] = got[0].encode()
-            drawn[m.key] = name, map_data(atlas, m, got[0], got[1], kinds)
-            files[f'{name}.json'] = text(drawn[m.key][1])
+        try:
+            got = read_composed(folder, m) if m.frame else None
+            if got:
+                name = f'{m.zone}-{m.id}'
+                files[f'{name}.svg'] = got[0].encode()
+                drawn[m.key] = name, map_data(atlas, m, got[0], got[1], kinds)
+                files[f'{name}.json'] = text(drawn[m.key][1])
+        except (Exception, Stop) as e:           # all of them at once, each with its map
+            wrong.append(str(e) if isinstance(e, Stop) else f'{m.key}: {type(e).__name__}: {e}')
+    if wrong:
+        raise Stop('\n'.join(wrong))
     for m in in_order(atlas):
         home = atlas.maps[m.home] if m.home else m
         if home.key not in drawn:
@@ -300,9 +316,7 @@ def main(argv=None):
         if strange:
             print(f'composed, but not a finished map in zones/, so left out: {", ".join(strange)}')
     else:
-        with tempfile.TemporaryDirectory() as folder:
-            compose([m for m in in_order(atlas) if os.path.exists(os.path.join(m.folder, 'map.svg'))], folder)
-            files = build(atlas, folder)
+        files, _ = compose_and_build(atlas)
     sizes = write(files, a.out)
     print('\n'.join(summary(atlas, files, sizes)))
 

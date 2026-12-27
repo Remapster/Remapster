@@ -37,18 +37,14 @@ def build_maps():
     """The map pack. All finished maps have to be in it."""
     atlas = Atlas(REPO)
     pack.check_frame(atlas)
-    maps = [m for m in pack.in_order(atlas) if os.path.exists(os.path.join(m.folder, 'map.svg'))]
-    with tempfile.TemporaryDirectory() as composed, tempfile.TemporaryDirectory() as out:
-        pack.compose(maps, composed)
-        files = pack.build(atlas, composed)
-        if missing := [m.key for m in maps if f'{m.zone}-{m.id}.svg' not in files]:
-            raise Stop(f'these finished maps do not compose: {", ".join(missing)}')
+    files, count = pack.compose_and_build(atlas)
+    with tempfile.TemporaryDirectory() as out:
         pack.write(files, out)
         packed = {}
         for name in os.listdir(out):
             with open(os.path.join(out, name), 'rb') as fh:
                 packed[name] = fh.read()
-    return packed, len(maps)
+    return packed, count
 
 
 def lines_of_windows(text):

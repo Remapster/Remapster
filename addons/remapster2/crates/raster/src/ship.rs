@@ -172,7 +172,7 @@ fn clean(folder: &Path) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::env;
+    use std::{env, thread::sleep, time::Duration};
 
     const ONE: &[u8] = b"the first paper";
     const TWO: &[u8] = b"the second paper";
@@ -344,7 +344,11 @@ mod tests {
         if let Some(folder) = env::var_os(FOLDER) {
             let (themes, settings) = (Path::new(&folder).join("themes"), Path::new(&folder).join("settings"));
             for _ in 0..30 {
-                ship(&themes, &settings, &large(TWO), Others::None).unwrap();
+                // On Windows two that put their file there in the same moment are in each other's way. The worker tries again later.
+                let tries = || {
+                    ship(&themes, &settings, &large(TWO), Others::None).inspect_err(|_| sleep(Duration::from_millis(5)))
+                };
+                assert!((0..200).any(|_| tries().is_ok()), "{:?}", tries());
                 let there = read(&themes.join(FILE)).unwrap().unwrap();
                 assert!(there == large(TWO) || there == large(ONE), "half of a file");
             }
