@@ -1,0 +1,231 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56/10",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:00Z",
+   "reviewed": {
+    "decor.svg": "8a4205dab12e82eb4ce30c74a0cb8c4c0a5f43c4",
+    "drawing.svg": "9d6a3838c926f7878d6cf22e63e9c57f51517a3c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "638d21cdaf73340d306a603058ef5f65f831c796"
+   },
+   "coverage": {
+    "F-7": "west passage _1kk open and fading, chamber wall follows the data, boulders over 9 square yalms are drawn; clean",
+    "G-7": "two chambers and the ways south match the data, boulders true; clean",
+    "H-7": "passage _1kn open and dashed under rock; the pool's west shore stands lighter than the other shores (finding), else clean",
+    "I-7": "passage _1kp open, chamber and boulders true, beach ends open to 56/8; north shore of the pool lighter than the other shores (finding)",
+    "F-8": "side cave and the bend match the data; clean",
+    "G-8": "three chambers and tunnels match the data, boulders true; clean",
+    "F-9": "passage _1kr open and dashed under rock, chamber true; clean",
+    "G-9": "_1ks is flagged as walled through, but the way stays open at its full 12 px between wall-55 and wall-58; _jkb has jambs of only 1 yalm, too small to draw; bank edges drawn; clean",
+    "H-8": "chamber, door _jka and the bank edges match the data; the pool north of the bridge head and the beach strip read well",
+    "I-8": "banks, cave tunnel and both pools beside the rope bridge are in place",
+    "H-9": "drop cave with ledge-100 follows the height step, beach and shore true",
+    "I-9": "beach, shore and pillar wall-36 true, wrecks left out as on the game map; clean",
+    "J-8": "round cave matches the data, the low boulder is left out as on the game map; clean",
+    "J-9": "beach edges and shore follow the data; clean",
+    "K-9": "beach fades out as on the game map; the shore line breaks off at x 1359 and the sea leaves a bare spot in the cove (findings)",
+    "G-10": "passage _1kw open, beach, pool and the ring wall-29 true, bridge from the west bank to the south bank in place with dash crumbs on it (finding)",
+    "H-10": "bank, _jkc (jambs of 1 yalm, too small to draw) and the drop cave with ledge-102 true; dash crumbs on the bridge (finding)",
+    "G-11": "drop cave with ledge-104 true; both store platforms true, one side of the steps has no line (finding)",
+    "H-11": "tunnels and chamber match the data, boulders true; clean",
+    "I-10": "beach, island and both sea pillars true, islands paler as meant; clean",
+    "J-10": "islets paler and at the right places; clean",
+    "I-11": "beach follows the data, its shore line turns pale too early (finding)",
+    "J-11": "island paler as meant, shape true; clean"
+   },
+   "summary": "The map is true to the data and close to the game map: every cave, bank, passage and door is in place and open, and the drops that matter have their lines. The clearest fault is the dashes on the two rope bridges, which compose should leave out. The rest are blemishes at the ends of the two beaches, at the store steps and on the north pool's shore."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-7/d3",
+   "box": [
+    1056,
+    872,
+    1107,
+    947
+   ],
+   "ids": [
+    "shore.inlet-north"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shore of the north pool is brown and thin, not a wall line",
+   "text": "shore.inlet-north is the outline of the land away from the floor and has rm-s-decoration, as S-04 asks. S-04 says compose makes such a line a wall; here it stays brown (#7e522e) and 2 px wide and meets the dark walls wall-13 and wall-22 in a visible change of colour. Right is one shore line round the whole pool, in the look of a natural wall. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-8/a3",
+   "box": [
+    1083,
+    1003,
+    1093,
+    1046
+   ],
+   "ids": [
+    "wall-15",
+    "wall-20",
+    "wall-31",
+    "wall-32",
+    "wall-34"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Crumbs of dashes lie on both rope bridges",
+   "text": "The two rope bridges are only 9 px wide. The shore lines under them (wall-15 and wall-20 under the north one; wall-31, wall-32 and wall-34 under the south one, box 938,1211 to 982,1220) are drawn as thick, dark dashes, which look like rubble or bars on the bridge; one piece of wall-20 lies right across the north bridge's way in at y 1005. F-07: under a bridge narrower than 13 px the bank of water is left out, and compose does that where water lies along the line. The water runs on under both bridges here, but the lines stay. Right is a plain light bar with its two solid edges and nothing on it. Also in: H-8, H-9, G-9, G-10, H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "K-9/a3",
+   "box": [
+    1354,
+    1144,
+    1372,
+    1154
+   ],
+   "ids": [
+    "wall-14",
+    "wall-27"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east beach's shore line breaks off instead of fading",
+   "text": "wall-14 ends at (1359,1150) at full strength with a round end, and wall-27, the 7 px after it, is pale at once, so the line looks cut in two. On the north side of the same beach wall-26 fades evenly. Right is one shore line to the end of floor-1: carry wall-14 on over the course of wall-27, without a separate piece.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "K-9/a2",
+   "box": [
+    1332,
+    1130,
+    1350,
+    1142
+   ],
+   "ids": [
+    "water.sea"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sea does not fill the cove at (1342,1133)",
+   "text": "water.sea goes straight from (1333,1136) to (1351,1139), but the shore line wall-14 bends north there to about y 1130. A small wedge of bare paper with a straight edge shows between sea and shore. The other coves of this beach are filled up to their line. Right is water up to or under wall-14 (S-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "G-11/d4",
+   "box": [
+    928,
+    1448,
+    938,
+    1460
+   ],
+   "ids": [
+    "ledge-107"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east side of the store steps has no line",
+   "text": "The steps to the south platform climb from about 7.5 yalms at y 1449 to 10.5 at y 1459. Their east side, x 936, drops up to 2.4 yalms to the cave floor and has no line; ledge-107 starts only at y 1459, while the west side has ledge-106. Right is ledge-107 carried north along x 936 to about y 1452, with the foot of the steps left open (W-05).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "I-11/b3",
+   "box": [
+    1128,
+    1396,
+    1152,
+    1472
+   ],
+   "ids": [
+    "wall-11"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south beach's shore line turns pale before the beach ends",
+   "text": "wall-11 goes from full strength to about half near y 1400, while the floor beside it is full to y 1430 and the opposite wall-8 keeps its strength to about y 1450. The fade of the open sea is laid on the shore line too, so the two sides of one beach look unlike. Right is a line at full strength as far as the floor is, fading with the beach over its last 40 px.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
