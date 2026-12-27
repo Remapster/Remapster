@@ -10,8 +10,6 @@ You need a GitHub account that can see this repository, and about 2 GB of free d
 - [Remarks](#remarks), for what you cannot change by hand
 - [When something goes wrong](#when-something-goes-wrong)
 
-**Until the editor is in `master`:** it is in the branch `map-editor`. Type `git switch map-editor` after step 3 of the setup, and in place of `git switch master` everywhere below. Save as many maps as you like, but wait with step 4 of [Work on maps](#work-on-maps) until Akaden says that the editor is in `master`. Then type `git switch master` and `git pull`, and send your maps.
-
 ## Set up on Windows
 
 Open **PowerShell** from the Start menu. Type or paste one line at a time, and press Enter after each. When a line prints nothing, it worked.
