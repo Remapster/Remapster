@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -43,6 +43,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b7480f8ccf00d6085749e6bfc57082a81644bfe1",
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   }
   }
  ],
  "handoff": [
@@ -130,25 +143,6 @@
    },
    "text": "Rows 8, 10, 11, 13, 14 and 15: the two stair lines in each of the six towers stay in decor.svg. They lie on the upper flight, before the grille, where people can still walk (E-11). None lies past a grille. They do not show on the finished map, as compose leaves out stairs inside a room; the original has the same lines.",
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "grille-end-line-broken",
-   "applies_to": {
-    "box": [
-     747,
-     895,
-     757,
-     904
-    ]
-   },
-   "text": "To judge, in all six towers: the end line at the grille (wall-30 to wall-35) is dashed, rm-s-trail, and only 6 px long. In the preview it shows as two corner bits with a gap between, so the way looks open there. E-11 asks for a wall at the end of the piece people can walk; a solid wall line would show it closed.",
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
