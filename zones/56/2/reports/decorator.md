@@ -14,3 +14,7 @@ There were no remarks and no findings.
 ## Round r1
 
 The cartographer widened the way round the pillar at 1006, 1119 (F001). None of the decor touches that spot, so nothing here changed. No findings and no new remarks.
+
+## Round r2
+
+The cartographer narrowed the four inner doors (F004) and dashed the sides of four passages (F003). None of the decor touches those spots, so nothing here changed. No findings and no new remarks.
