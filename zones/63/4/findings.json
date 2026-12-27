@@ -1,0 +1,75 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:18Z",
+   "reviewed": {
+    "decor.svg": "d04e08c20d2d7c1f8e44e39141ad3e6f2b158bfe",
+    "drawing.svg": "04eb588629bbab6db4ba3e93ae4c88f7e1353376",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7b37d90a5a44253d4b784b9da480fca550bba985"
+   },
+   "coverage": {
+    "F-6": "way past the passage at (832, 800) is open, dashed and fading; clean",
+    "G-6": "north end cave closed as in the data, neck at _1rx open at its true width, passage bend fits; clean",
+    "F-7": "west end cave closed, outline fits data and game map; clean",
+    "G-7": "four-way junction open on all sides, walls fit; clean",
+    "H-6": "tunnel bend fits the data; clean",
+    "I-6": "end cave closed as in the data, outline fits; clean",
+    "H-7": "round cave with lava pit filled up to its line, the path runs round it; clean",
+    "I-7": "T-junction open, necks at _jr0 and _jr1 open at their true width although svgq doors flags them; clean",
+    "J-7": "round cave with lava pit, path runs round it, passage south to map 5 open and fading; the drop line at (1248, 895) is only the data cut; clean",
+    "F-8": "passage to map 3 open and fading, but its sides are solid where the other tunnels have dashes: see the finding",
+    "G-8": "causeway open from north to south, lake shore joins the walls, pillar left out as on the game map; clean",
+    "F-9": "west tunnel and the loop south of it fit data and game map; clean",
+    "G-9": "south walk of the hall, tunnel and lava pit fit, the sheet ends are not drawn; clean",
+    "H-8": "east shore of the lake as in the picture, neck at _1rz open; clean",
+    "I-8": "wide junction fits; the 3.3 yalm drop at (1108, 980) is a rock bump on the wall, no ledge; clean",
+    "H-9": "lake shore meets the wall, junction and passage south to map 9 open and fading; clean",
+    "I-9": "passage to map 9 open, dashed and fading; clean",
+    "F-10": "two round caves with lava pits fit, path runs round both; the way past the passage at (736, 1280) has solid sides: see the finding in F-8",
+    "G-10": "neck at _1ry open at its true width, cave with lava pit and branch south fit; clean",
+    "F-11": "way past the passage at (832, 1376) open, dashed and fading; clean",
+    "G-11": "bend to the passage fits data and game map, open at the cut; clean"
+   },
+   "summary": "The map matches the data and the game map: all tunnels, caves, the causeway and the seven passages are there and open. The lava lake and the six lava pits read clearly. One blemish: the ways past two of the seven passages have solid sides, the other five dashed ones."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8/c2",
+   "box": [
+    768,
+    984,
+    812,
+    1026
+   ],
+   "ids": [
+    "floor-2",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways past two passages have solid sides, the other five dashed ones",
+   "text": "The ways past the passages at (800, 1024), floor-2, and (736, 1280), floor-5, are drawn with solid sides. The other five (floor-3, floor-4, floor-6, floor-7, floor-8) have dashed ones. All seven are the same kind of tunnel: seen from above with the whole zone in 3D, rock lies over the way at both of these spots too. E-02 asks for dashes where rock lies over the way. Right: put data-covered=\"yes\" on floor-2 and floor-5, so that all seven look alike; their shapes are right and stay. Also in: F-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
