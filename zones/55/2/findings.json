@@ -1,0 +1,205 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/2",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:42Z",
+   "reviewed": {
+    "decor.svg": "c338b37aca0dbd959dde02423301d83ed10889e3",
+    "drawing.svg": "3decd710dbab9018444b41020102741a24a91870",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "eb3dc8c8c63d8a2a6c4266675274fbda6b8bd907"
+   },
+   "coverage": {
+    "H-4": "the way north to 55/6 runs on past the cut and fades, but its sides are solid though rock lies over it; coast as on the game map",
+    "I-4": "only the sea's soft edge; the coast line ends tapered where the game map's does, clean",
+    "H-5": "cave with two pillars, rock wall-9 closed as on the game map, the plank way open at both ends, clean",
+    "I-5": "the east islet matches the data and the game map, the planks reach it, clean",
+    "E-5": "the way west to 55/1 runs on dashed and fades, in line with the cave, clean",
+    "F-5": "cave outline and its pillar follow the data; both tunnel mouths open, clean",
+    "F-6": "the far shore of the next map in pale lines and open at the cut, the cliff between it and rock wall-11 closed as on the game map, clean",
+    "G-5": "both ways round rock wall-5 are open and the tunnel keeps its width, clean",
+    "G-6": "shore and cave wall as in the data, rocks wall-10 and wall-11 as on the game map, clean",
+    "H-6": "plank way open at both ends, rock wall-29 stands over the ground, shore as in the data, clean",
+    "H-7": "plateau, its ledge and both caves agree with the heights; ledge-1 goes pale where the red arrow crosses it; ledge-3 ends free on purpose where the slope begins",
+    "I-6": "open water only, the drifting planks rightly left out, clean",
+    "I-7": "ring, cave and mound at the east edge as in the data; ledge-5 and ledge-6 end free on the mound's slope, fine; the plank way to the second wreck ends square over the sea",
+    "J-7": "shore and ring follow the data; the plank way to the second wreck (floor-11) looked at closer for its end",
+    "I-8": "tunnel, cave and ledge-4 agree with the heights: high to the east, low to the west, clean",
+    "J-8": "plateau closed by ledge-2 as on the game map; the arrow's tip is close to the shore wall and the planks, ledge-2 pale where the arrow crosses",
+    "H-8": "west shore and the ring as in the data and on the game map, clean",
+    "H-9": "way north to 55/1 open between the rocks, seen in 3D too: ground goes on there; west deck of the wreck and its two flights of steps as in 3D",
+    "I-9": "ring's south end, mound with ledge-7 and both gangplanks fit; the wreck's south-east deck has no line on part of its inner edge",
+    "J-9": "islet and its rock wall-32 as in the data, planks open at both ends; the way on to 55/3 (floor-14) ends square over the sea",
+    "H-10": "cave wall and the tunnel's bend as in the data, both rocks closed, the way north open between them, clean",
+    "I-10": "planks open at both ends and the islet as on the game map, shore clean",
+    "H-11": "the tunnel's dead end is closed in the data and on the game map too, clean",
+    "I-11": "way south keeps its width, shore and cliff as in the data, clean",
+    "J-11": "the headland closes the way as on the game map and as the heights show; pale lines on the shore behind it, the reason in the handoff holds",
+    "J-12": "the far shore ends open and fades at the cut"
+   },
+   "summary": "The map agrees with the data and the game map in every cell: all ways, plank bridges, caves and passages are open where people walk, the shores and rocks stand where they should, and the two high ledges read as such. Only small blemishes are left: one missing piece of deck edge on the wreck, one arrow tight against the shore, one cave passage with solid sides instead of dashed ones, and two points for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/a3",
+   "box": [
+    1108,
+    1166,
+    1120,
+    1182
+   ],
+   "ids": [
+    "ledge-9",
+    "floor-15"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No line at the cabin wall of the wreck's south-east deck",
+   "text": "The south-east deck lies about 2 to 3 yalm above the low deck in the middle. In 3D from (1103,1170) looking east, its north-east half ends in a cabin wall with a painted door, then comes the mast's base, and only the half beside ledge-10 has steps (stairs.wreck-3). On the map the edge between ledge-9 and those steps is open, so it looks as if people can walk up there (W-05). Right would be a short straight ledge from the start of ledge-9 at (1118,1168) along the deck's edge to about (1112,1179), where the steps begin; the steps stay open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-4/a4",
+   "box": [
+    985,
+    540,
+    999,
+    578
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north cave passage has solid sides though rock lies over it",
+   "text": "The way beyond the cut at (992,576) is a cave tunnel: looking up from (992,560) in the whole zone's 3D there is rock overhead, just as at the west passage (685,608). The west one, floor-2, has dashed sides; floor-3 has solid ones, because it was judged not covered. E-02 asks for dashes where rock lies over the way. Right would be data-covered=\"yes\" on floor-3, so that both cave passages look alike.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "J-8/a4",
+   "box": [
+    1226,
+    1050,
+    1252,
+    1084
+   ],
+   "ids": [
+    "drop.east-plateau"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tip of the east arrow is tight against the shore wall",
+   "text": "The arrow's tip at about (1238,1072) stands some 8 px from wall-21 and right beside the mouth of the plank way (floor-13), so it can be read as pointing down the planks. E-09 wants room round the head. The tail has about 12 px of plateau left behind it: moving the arrow some 8 px north, with its middle still on ledge-2, gives the head clear floor. The size stays as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "H-7/d2",
+   "box": [
+    1068,
+    850,
+    1084,
+    884
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "drop.north-plateau",
+    "drop.east-plateau"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The red arrows' light border washes out the ledge they cross",
+   "text": "Beside the north arrow ledge-1 fades to a pale grey-brown for about 10 px on each side of the shaft, so the edge the arrow marks looks broken there. A halo may lighten fills, but no line (L-06). Right would be the ledge at full strength up to the arrow. Also in: J-8/b2, where ledge-2 crosses the east arrow.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "J-7/a2",
+   "box": [
+    1225,
+    862,
+    1245,
+    882
+   ],
+   "ids": [
+    "floor-10",
+    "floor-11",
+    "floor-14"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three plank ways end square over the sea instead of fading out",
+   "text": "The side walls of the plank ways past the edge fade, but their floor keeps an even tone to the last px and ends in a hard, light edge on the water, at about (1236,871), (1308,971) and (1234,1181). E-02 asks for all of it to fade out at the open end, floor too. On paper, as at floor-2 and floor-3, it does not show. Also in: J-8/c1, J-9/a3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
