@@ -1,0 +1,355 @@
+//! What somebody asks for: every `Action`, and what is dragged and typed.
+use super::Core;
+use crate::{
+    behaviour::Behaviour,
+    compass::Strip,
+    edit::{Desk, Edit},
+    input::Typed,
+    layout::Layout,
+    menu::Menu,
+    pack,
+    panel::Panel,
+    pin_window::{After, Field},
+    pins::Pin,
+    places::{HEIGHTS, Part, SIZES, Shape, WIDTHS},
+    scan::Ready,
+    settings::Settings,
+    state::{self, Action, Hold, Layer},
+    widget::Widget,
+    window::rect,
+    work::MapId,
+};
+use std::ops::RangeInclusive;
+
+impl Core {
+    pub fn act(&mut self, action: Action) {
+        let in_front = self.full_visible();
+        // Whatever somebody asks for closes the menu, and the name of a pin is as it was typed. The wheel changes nothing there.
+        let menu = self.menu.take();
+        if !matches!(action, Action::PinName | Action::ZoomAt { .. })
+            && let Some(window) = &mut self.pins.window
+        {
+            window.field = None;
+        }
+        match action {
+            Action::OpenMenu(at) => self.menu = self.menu_at(at),
+            Action::CloseMenu | Action::Copy(_) | Action::Nothing => {}
+            Action::Escape if menu.is_some() => {}
+            Action::Escape if self.edit.is_some() => self.edit = None,
+            Action::Escape if self.pins.window.is_some() => self.pins.window = None,
+            Action::Escape if self.panel.is_some() => self.panel = None,
+            Action::Escape if !self.full.pinned() => self.full.close(),
+            Action::Escape => {}
+            Action::Details => self.menu = menu.and_then(Menu::details),
+            Action::CentreOn(units) => self.full.centre_on(units),
+            Action::ZoomIn | Action::ZoomOut if in_front => self.full.zoom(action == Action::ZoomIn),
+            Action::ZoomIn | Action::ZoomOut => {
+                self.zoom.step(action == Action::ZoomIn);
+                self.keep_zoom();
+            }
+            Action::ZoomAt { closer, at } => self.full.zoom_at(closer, at),
+            Action::Turn(to) => {
+                self.change(|own, now| own.turns = Some(to.unwrap_or(now.behaviour.turns.next(true))));
+            }
+            Action::ToggleCone => self.change(|own, now| own.cone = Some(!now.behaviour.cone)),
+            Action::ConeFrom(from) => self.change(|own, _| own.cone_from = Some(from)),
+            Action::ToggleLock => self.change(|own, now| own.locked = Some(!now.behaviour.locked)),
+            Action::Show(show) => self.hidden = !show,
+            Action::OnTop(on) => self.change(|own, _| own.over = Some(on)),
+            Action::ToggleOver => self.change(|own, now| own.over = Some(!now.behaviour.over)),
+            Action::ToggleFade => self.change(|own, now| own.fades = Some(!now.behaviour.fades)),
+            Action::TogglePaper => self.change(|own, now| own.paper = Some(!now.behaviour.paper)),
+            Action::ToggleContinuity => {
+                self.change(|own, now| own.tracking_continuity = Some(!now.behaviour.tracking_continuity));
+                // With the setting off a click would not take it away.
+                self.dots.unring();
+            }
+            Action::ToggleHideCompass => self.toggle_hide_compass(),
+            Action::ToggleWidget(widget) => {
+                self.change(|own, now| {
+                    let b = now.behaviour;
+                    let on = [b.minimap, true, b.compass][widget as usize];
+                    own.on[widget] = widget.stays().then_some(!on);
+                });
+                if !self.any_stays() {
+                    self.edit = None;
+                }
+            }
+            Action::ToggleByHeight => self.change(|own, now| own.by_height = Some(!now.behaviour.by_height)),
+            Action::ToggleByDistance => self.change(|own, now| own.by_distance = Some(!now.behaviour.by_distance)),
+            Action::Wide(larger) => {
+                // Never wider than the screen, where another step would show nothing.
+                let most = self
+                    .strip
+                    .as_ref()
+                    .map_or(f32::MAX, |s| s.screen.w / s.scale)
+                    .clamp(*WIDTHS.start(), *WIDTHS.end());
+                self.change(|own, now| {
+                    let width = now.compass.place.width.min(most);
+                    own.stands[Widget::Compass].size = Some(stepped(width, 20.0, larger, *WIDTHS.start()..=most));
+                });
+            }
+            Action::High(larger) => self.change(|own, now| {
+                own.stands[Widget::Compass].high = Some(stepped(now.compass.place.height, 2.0, larger, HEIGHTS));
+            }),
+            Action::ToggleShape => self.change(|own, now| {
+                let shape = if now.minimap.place.shape == Shape::Circle { Shape::Square } else { Shape::Circle };
+                own.buttons.entry(now.of).or_default().shape = Some(shape);
+            }),
+            Action::Size(larger) => self.change(|own, now| {
+                own.stands[Widget::Minimap].size = Some(stepped(now.minimap.place.size, 10.0, larger, SIZES));
+            }),
+            Action::TogglePart(part) => self.change(|own, now| {
+                own.shows[part as usize] = Some(now.minimap.spot(part).is_none());
+            }),
+            Action::NextTheme(widget, on) => self.next_theme(widget, on),
+            Action::UseTheme(widget, package, pack) => self.use_theme(widget, package, pack),
+            Action::Themes => self.says = Some(self.about_themes()),
+            Action::ZipTheme(name) => self.zip = (self.zip.0 + 1, name),
+            Action::Reset | Action::ResetAll => {
+                if self.known() {
+                    self.own = Settings::default();
+                    if action == Action::ResetAll {
+                        self.shared = Settings::default();
+                    }
+                    self.edit = None;
+                    self.put_together();
+                    self.keep(1);
+                }
+            }
+            Action::Share => {
+                if self.known() {
+                    // Who somebody watches is their own affair.
+                    let watched = std::mem::take(&mut self.shared.watched);
+                    let own = Settings { watched: self.own.watched.take(), ..Default::default() };
+                    self.shared = Settings { watched, ..self.own.over(&self.shared) };
+                    self.own = own;
+                    self.put_together();
+                    self.keep(0);
+                }
+            }
+            Action::Settings => {
+                let open = self.panel.is_none() && self.can_show();
+                (self.panel, self.panel_free) = (open.then(Panel::default), false);
+                (self.edit, self.pins.window) = (None, None);
+            }
+            Action::Tab(tab) => self.panel.iter_mut().for_each(|panel| panel.tab = tab),
+            Action::Edit => {
+                let begins = self.edit.is_none() && self.can_show() && self.known() && self.any_stays();
+                if !self.any_stays() {
+                    self.says = Some("Switch on the minimap or the compass first, there is nothing to move.".into());
+                }
+                self.edit = begins.then(|| Edit::new(self.own.clone()));
+                if begins {
+                    self.panel = None;
+                    self.full.close();
+                }
+            }
+            Action::Undo => {
+                if let Some(mut edit) = self.edit.take() {
+                    edit.drop();
+                    self.change(|own, _| edit.undo(own));
+                    self.edit = Some(edit);
+                }
+            }
+            // The same button closes it.
+            Action::OpenLayers => {
+                let (layers, turns) = (self.behaviour.layers.minimap, self.behaviour.turns);
+                let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.part == Part::Layers));
+                self.menu = button
+                    .filter(|_| menu.is_none() && self.behaviour.minimap)
+                    .map(|b| Menu::of_minimap(layers, turns, rect(b.area())));
+            }
+            // Nothing opens for later while everything hides.
+            Action::ToggleFull if self.can_show() => {
+                (self.edit, self.panel) = (None, None);
+                self.pins.window = None;
+                self.full.toggle(self.menu_open);
+            }
+            Action::ToggleFull => {}
+            Action::CloseFull => self.full.close(),
+            Action::TogglePin => self.full.toggle_pin(),
+            Action::Centre => self.full.centre(),
+            Action::Back => self.full.back(),
+            Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
+            Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
+            Action::ToggleLayer(view, layer) => {
+                self.change(|own, now| {
+                    let mut shown = [now.behaviour.layers.minimap, now.behaviour.layers.full][view as usize];
+                    shown.toggle(layer);
+                    own.layers[view as usize] = Some(shown);
+                });
+                if layer == Layer::Pins && view == state::ViewKind::Full {
+                    self.pins.window = None; // of a pin that nobody sees
+                }
+            }
+            Action::Watch(name, on) => {
+                self.dots.watch(name, on);
+                let names = self.dots.watched().to_vec();
+                self.change(|own, _| own.watched = Some(names));
+            }
+            // Only the full map has the button, and what can be clicked.
+            Action::Scan if in_front => {
+                if self.ready() == Ready::Yes {
+                    self.scan.scan(self.clock);
+                    // What it finds is on the player's map.
+                    if self.full.shown().map(|(id, _)| id) != self.home() {
+                        self.full.centre();
+                    }
+                }
+            }
+            Action::Track(index) if in_front => self.scan.click(self.clock, index),
+            Action::Ring(index) if in_front => self.dots.ring(index),
+            Action::Scan | Action::Track(_) | Action::Ring(_) => {}
+            Action::AddPin(units) => {
+                if let Some((id, map)) = self.shown_map()
+                    && let Some(at) = Pin::place(map.world(units))
+                {
+                    self.panel = None;
+                    self.pins.add(id, at);
+                    self.show_pins();
+                    // A window with a name to write opens, and people write. Chat would say it to everybody around.
+                    self.pins.window.iter_mut().for_each(|window| window.field = Some(Field::new("")));
+                }
+            }
+            Action::EditPin(pin) => {
+                self.panel = None;
+                self.pins.edit(pin);
+            }
+            Action::DeletePin(pin) => self.pins.delete(pin),
+            Action::PinSymbol(symbol) => self.pins.change(|pin| pin.look.symbol = symbol),
+            Action::PinColour(colour) => self.pins.change(|pin| pin.look.colour = colour),
+            Action::PinNumber(number) => self.pins.change(|pin| pin.look.number = number.min(9)),
+            Action::PinName => {
+                if let Some(name) = self.edited().map(|pin| pin.name.clone())
+                    && let Some(window) = &mut self.pins.window
+                {
+                    // A click into the text while it is typed moves the caret and nothing else.
+                    match &mut window.field {
+                        Some(field) => field.click(),
+                        None => window.field = Some(Field::new(&name)),
+                    }
+                }
+            }
+            Action::PinDone => self.pins.window = None,
+            Action::Hold(Hold::Pin, at) => {
+                let place = self.shown_map().and_then(|(_, map)| map.place(self.edited()?.world()));
+                if let (Some((_, view)), Some(place)) = (self.full.shown(), place)
+                    && let Some(window) = &mut self.pins.window
+                {
+                    let units = view.units(at);
+                    window.held = Some((self.number, [place[0] - units[0], place[1] - units[1]]));
+                }
+            }
+            Action::Hold(hold, at) => {
+                if let Some(edit) = &mut self.edit {
+                    edit.hold(hold, at, desk(&self.behaviour, &self.layout, &self.strip), self.number);
+                } else if let Some(window) = &self.window {
+                    self.full.hold(hold, at, window);
+                }
+            }
+            Action::Drop(at) => {
+                if self.pins.window.as_ref().is_some_and(|w| w.held.is_some()) {
+                    self.drag_pin(at, None);
+                    self.pins.window.iter_mut().for_each(|w| w.held = None);
+                } else if self.edit.is_some() {
+                    self.drag(at, None);
+                    self.edit.iter_mut().for_each(Edit::drop);
+                } else if let Some(window) = &self.window {
+                    self.full.drop(at, window);
+                }
+            }
+        }
+    }
+
+    /// The map that the full map shows.
+    fn shown_map(&self) -> Option<(MapId, &pack::Map)> {
+        let (id, _) = self.full.shown().filter(|_| self.full_visible())?;
+        Some((id, self.index.zones.get(&id.zone)?.maps.get(&id.map)?))
+    }
+
+    /// The pin whose window is open.
+    pub(super) fn edited(&self) -> Option<&Pin> {
+        self.pins.get(self.pins.window.as_ref()?.pin)
+    }
+
+    /// Somebody who adds a pin wants to see it.
+    fn show_pins(&mut self) {
+        if !self.behaviour.layers.full.has(Layer::Pins) {
+            self.change(|own, now| {
+                let mut shown = now.behaviour.layers.full;
+                shown.toggle(Layer::Pins);
+                own.layers[1] = Some(shown);
+            });
+        }
+    }
+
+    /// The mouse is here while a pin is held.
+    pub(super) fn drag_pin(&mut self, at: [f32; 2], number: Option<u32>) {
+        let held = self.pins.window.as_ref().and_then(|w| w.held).filter(|(before, _)| number != Some(*before));
+        if let Some((_, off)) = held
+            && let Some((_, view)) = self.full.shown()
+            && let Some((_, map)) = self.shown_map()
+        {
+            let (map, [u, v]) = (map.clone(), view.units(at));
+            self.pins.drag(&map, [u + off[0], v + off[1]]);
+        }
+    }
+
+    /// Whether a name is typed now, so that every key is for that.
+    pub fn types(&self) -> bool {
+        self.pins.window.as_ref().is_some_and(|w| w.field.is_some())
+    }
+
+    /// The keys cannot be kept from the game, so nobody types.
+    pub fn cannot_type(&mut self) {
+        self.pins.window.iter_mut().for_each(|w| w.field = None);
+    }
+
+    /// A key for the name.
+    pub fn typed(&mut self, typed: Typed) {
+        self.write(|field, clock| field.typed(typed, clock));
+    }
+
+    /// The text of the clipboard for it.
+    pub fn paste(&mut self, text: &str) {
+        self.write(|field, clock| field.paste(text, clock));
+    }
+
+    pub(super) fn write(&mut self, write: impl FnOnce(&mut Field, f64) -> After) {
+        let Some(window) = &mut self.pins.window else { return };
+        let Some(field) = &mut window.field else { return };
+        let (after, name) = (write(field, self.clock), field.text());
+        if after == After::Done {
+            window.field = None;
+        }
+        if after != After::Same {
+            self.pins.change(|pin| pin.name = name);
+        }
+    }
+
+    /// The mouse is here while something is held in the edit mode.
+    pub(super) fn drag(&mut self, at: [f32; 2], number: Option<u32>) {
+        let Some(edit) = &self.edit else { return };
+        if !edit.holding() {
+            return;
+        }
+        let mut own = self.own.clone();
+        let desk = desk(&self.behaviour, &self.layout, &self.strip);
+        if edit.drag(at, number, desk, self.sheets.worn[Widget::Minimap].of, &mut own) {
+            self.change(|to, _| *to = own);
+        }
+    }
+}
+
+/// The next multiple of `step`.
+fn stepped(size: f32, step: f32, larger: bool, sizes: RangeInclusive<f32>) -> f32 {
+    let steps = size / step;
+    let next = if larger { (steps + 0.01).floor() + 1.0 } else { (steps - 0.01).ceil() - 1.0 };
+    (next * step).clamp(*sizes.start(), *sizes.end())
+}
+
+/// What there is to move.
+pub(super) fn desk<'a>(b: &Behaviour, layout: &'a Option<Layout>, strip: &'a Option<Strip>) -> Desk<'a> {
+    Desk { minimap: layout.as_ref().filter(|_| b.minimap), compass: strip.as_ref().filter(|_| b.compass) }
+}

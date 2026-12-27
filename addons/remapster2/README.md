@@ -6,7 +6,7 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 
 | folder | what it is |
 |---|---|
-| `crates/core` | What to draw and what a click does. No unsafe code, no Windows, no files, no threads. |
+| `crates/core` | What to draw and what a click does. No unsafe code, no Windows, no files, no threads. `src/core/` is the addon as a whole: what comes in, one frame, what goes out. Every other file beside it is one subject. |
 | `crates/raster` | Draws map tiles, icons and text from SVG with [resvg](https://github.com/linebender/resvg), and reads the map pack. No unsafe code. |
 | `crates/game` | The DLL: Direct3D 8, the hooks, both launchers, the threads. The only part with unsafe code. |
 | `crates/preview` | Paints what the core wants drawn to a PNG, without the game. `rm-preview` alone lists its options, such as `--full` for the full map. |
