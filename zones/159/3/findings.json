@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "159/3",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -102,6 +102,42 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1107,
+    973,
+    1197,
+    1062
+   ],
+   "ids": [
+    "floor-37",
+    "floor-38"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The garden has patches of natural ground that the same garden on 159/1 and 159/2 does not have",
+   "text": "The zone has three gardens of one kind: a paved terrace and walkway with a pond round it (159/1 F-9 to F-10, 159/2 G-8, 159/3 I-8). The texture shows the same moss over the paving in all three. 159/1 and 159/2 draw plain laid floor; only 159/3 lays floor-37 and floor-38 in the natural tone on it, with stepped edges, and they read as lower floor or a second path. One kind of thing has one drawing (Z-01), and the ground is laid stone with moss on it (F-01). Right: laid floor over the whole garden, as on the other two maps. The pond and its edge stay, and so do ledge-1 and ledge-2.",
+   "status": "open"
   }
  ]
 }
