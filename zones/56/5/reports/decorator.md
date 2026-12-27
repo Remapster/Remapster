@@ -1,18 +1,15 @@
-# Periqia, map 56/5, decorator, round r0
+# Periqia, map 56/5, decorator, round r1
 
-There was no feedback and there were no findings.
+There was no feedback and there were no findings for me. The decor and the labels are as in r0.
 
-## Drawn
-- Water in the four pits of the arena, filling the rims the cartographer drew.
-- Treads on the five flights of steps that lead up to the storage decks: two in the north-west cave, one in the south-west, two in the south-east.
+## What changed in the floorplan
+- The deck in the north-east cave and the eastern one in the south-west cave are now closed all round, with no steps (F001). I had no treads there, so nothing of mine changes. My two handoff entries on this are taken out.
+- The rock at the end of each cave ledge is now a closed outline (F002). Nothing of mine lies there.
+
+## The decor
+- Water in the four pits of the arena, and treads on the five flights of steps to the storage decks.
 - No labels: the game map prints only the title, there are no exits, and the data names no place.
-
-## Not drawn
-- Goods, broken timber and the gate frames: the game map draws none of them (T-06).
-- One-way arrows. See below.
-
-## For the cartographer
-Two decks are drawn with a flight of steps that is not there: the one in the north-east cave and the eastern one in the south-west cave. Texture, heights, walkable floor and the 3D view agree (`deck-without-steps-ne`, `deck-without-steps-sw`). How people get on those two decks, if at all, I do not know.
+- Goods, broken timber and the gate frames are not drawn: the game map draws none of them (T-06).
 
 ## Unsure
 - The colour of the water: I took the pits for ponds (greener), not for lake or river water.
