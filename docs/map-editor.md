@@ -97,7 +97,7 @@ git pull
 
 It says `Already up to date` or lists what came in.
 
-**2. Edit.** Choose a map, move things, and look at the keys under Help. The editor keeps your changes as a draft every few seconds, so a crash costs nothing. A draft is only on your computer.
+**2. Edit.** Choose a map, move things, and look at the keys behind the button `?`. The editor keeps your changes as a draft every few seconds, so a crash costs nothing. A draft is only on your computer.
 
 **3. Save and compose.** This writes the files of the map and draws it anew, with a picture before and after. The first time for a large outdoor map can take a minute or two. Do this for every map you want to send. A map that was only saved still has its old picture.
 
