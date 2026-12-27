@@ -40,6 +40,27 @@
     "G-11": "way to 55/4 is open, dashed under the rock and fades out, clean"
    },
    "summary": "The map follows the game map closely: four wrecks, the two climbs in the caves, the mounds with their ledges and the shores are all there and read well. One way is shut that should be open: wall-26 closes the plank way in the south-west. The rest is two small blemishes for compose."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:54Z",
+   "reviewed": {
+    "decor.svg": "bd511cba5ecbce9081806c4339fc6332c25620f4",
+    "drawing.svg": "1d50043d22daadd25ba90afbbcefaea9b6452e12",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "98ffd731bd282a2e6bf5058e651baa5ec4cea5be"
+   },
+   "coverage": {
+    "F-8": "south-west plank way is open now, the shore floor meets the planks with no water between, wall-26 runs on from wall-86; the rest as before",
+    "G-7": "unchanged, boulders and the way between them clean",
+    "G-8": "unchanged, bridge from the islet and both ledges right",
+    "E-9": "plank way runs out and fades, now joined to the shore in F-8",
+    "F-9": "plank way's sides meet the boulder and the coast; high mound and its paler shore unchanged",
+    "G-9": "unchanged: wreck, gangplanks, ledges and arrow right",
+    "H-10": "unchanged: the darker strip across the shore and the gap in the coast line are still there"
+   },
+   "summary": "The plank way in the south-west is open now, so every way on the map can be followed. The map matches the game map and the data well. Only two small blemishes are left, both for compose."
   }
  ],
  "findings": [
@@ -60,7 +81,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-26 closes the plank way to the south-west",
@@ -84,6 +105,13 @@
       "floor-24",
       "wall-85"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at close up: no line crosses the planks any more, wall-26 runs on from wall-86, the shore's floor meets the planks and no water shows between."
     }
    ]
   },
@@ -115,6 +143,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The strip from y 1278.4 to 1280 is still there, from wall to wall. It is for compose, which has not changed it."
     }
    ]
   },
@@ -148,6 +183,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The coast still has no line between the end of the shore's wall at (999,1303) and (992,1321), and the same holds near (780,1250). It is for compose, which has not changed it."
     }
    ]
   }
