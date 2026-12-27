@@ -1,10 +1,28 @@
 import json
-H=[
-("victory-square-label",["reviewer"],"Victory Square stands where the game map prints it, in the next smaller type, through the 36 px gap between the two pairs of ledges. The measured box is 1.2 px from the ledge ends (under 3) and lies over the top treads of the lawn steps. No other place inside the square is free.",dict(box=[1056,986,1248,1030])),
-("raimbroy-leader-crossings",["reviewer"],"Remark raimbroy-on-room-333: the anchor is inside room 333. The room lies within the ring of streets, so no leader reaches it across one line only. This one follows the game map's route across the garden: garden wall, walkway ledge, garden wall, the room's outline.",dict(box=[470,546,722,1007])),
-("auction-leader",["reviewer"],"Remarks auction-label-side and no-auction-block: no filled block. The leader starts just inside the hall's south-west corner at (1060,1281), so that it touches the hall, and passes about 1 px from (1046,1292), the point the remark gives, which lies on the ramp. It crosses the hall's outline and the ramp's outer wall. The bend is at (912,1668), the text left of it.",dict(box=[600,1204,1272,1712])),
-("tanners-gold-strip",["reviewer"],"The game map tints a narrow strip along the back of the walkway at the Tanners' Guild almost like its gold. It is not drawn: the texture shows walkable planks there, and remark tanners-one-room asks for one simple shape with one edge line.",dict(box=[512,957,605,1050])),
-("residential-arch",["reviewer"],"The game map draws a thin line across the way from Lion Square to the Residential Area. It is an arch over an open way, so it is left out: a line there would read as a wall.",dict(box=[1624,688,1654,720])),
-("stables-back",["reviewer"],"The outline south of the stables, x 1094-1175, y 1420-1470, is the back of the building as the game map draws it, in paper colour, as nobody walks there. The gold shape is the front.",dict(box=[1088,1370,1194,1472])),
-]
-json.dump([dict(id=a,**{'for':b},text=c,applies_to=d) for a,b,c,d in H],open('out/handoff.json','w'),indent=1)
+p='out/labels.json'; d=json.load(open(p)); open(p,'w').write(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\n')
+p='out/handoff.json'; h=[x for x in json.load(open(p)) if x['id'] not in('raimbroy-leader-crossings','auction-leader')]
+def a(i,box,t): h.append({"id":i,"for":["reviewer"],"text":t,"applies_to":{"box":box}})
+a('raimbroy-leader-crossings',[607,581,773,1007],"Remarks labels-balanced and raimbroy-on-room-333: the dot is inside room 333 and the leader goes straight up, as given. It crosses the room's outline and six walls, which the remark means. Between y 885 and 906 it also runs about 1 px beside a pale tread of the garden stairs.")
+a('tavern-leader',[1435,607,1960,711],"Remark labels-balanced: the leader of Lion Springs Tavern crosses the room's outline and both walls of the way to the Residential Area. That is meant.")
+a('auction-leader',[775,1204,1272,1552],"Remarks labels-balanced and no-auction-block: no filled block. The dot is at (1064,1255) inside the hall, which is plain paper, so svgq reports no drawn floor under it. The leader crosses the hall's outline and the ramp's outer wall, which is meant.")
+a('turned-street-names',[772,998,1528,1289],"Remark labels-balanced: Pikeman's Way, Cavalry Way, Westgate and Eastgate are turned along their streets and squares at the given positions. Each crosses a horizontal grid line, which is meant, and lies over pale treads. Westgate is 2.5 px from the lawn's edge (under 3); it crosses no wall.")
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False)
+open('out/report.md','w').write("""# Decorator, map 230/0, round r0 (regeneration)
+
+## The remarks
+- **labels-balanced**: done. The 13 labels have the positions, line breaks, types and leaders the remark gives, with their old ids. The other 8 labels are where they were. I looked at every dot in the preview: each stands clear inside its room or hall, so none had to move from the given point.
+- **no-auction-block**: kept. No filled block; the hall is the floorplan's outline, with its label and leader.
+- **raimbroy-on-room-333**: kept. The dot is inside room 333.
+
+## The decor
+Not changed. No findings were open. F004, F034 and F035 stay fixed.
+
+## What the checks still report
+- Pikeman's Way, Cavalry Way, Westgate and Eastgate cross a grid line; the leaders of Raimbroy's Grocery, Lion Springs Tavern and South Auction House cross several lines. The remark means both.
+- Westgate is 2.5 px from the edge of the lawn, just under the 3 px of N-06. I kept the given position.
+- Victory Square, which the remark leaves alone, is 1.2 px from the ledge ends and lies over the top treads, as before.
+
+## Unsure of
+- Raimbroy's leader runs about 1 px beside one pale tread of the garden stairs for 21 px. Moving the dot about 2 px west or the treads a little would part them; I kept the given point.
+- Two things of the game map are left out, as before: the tinted strip at the Tanners' Guild and the thin line at the way to the Residential Area.
+""")
