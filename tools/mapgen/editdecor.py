@@ -175,7 +175,7 @@ def save(bundle, data, state):
         text[i['id']], at[i['id']] = old[a:b], old[before:a]
     names = {a['id']: a['name'] for a in [*areas, *decor.get('areas', [])]}
     order = {a['id']: [] for a in areas}
-    drawn, seen = None, set()
+    drawn, seen, there = None, set(), []
     for i in decor.get('items', []):
         i = {**i, 'inside': i.get('inside') or None}
         if i.get('id') in seen:
@@ -191,8 +191,11 @@ def save(bundle, data, state):
                 raise editdoc.Wrong(f'The shape {i.get("id")}: {wrong[0]}')
             if i.get('area') not in names:
                 i['area'], names[i['area']] = nearest(bundle, i) or (areas[0]['id'], areas[0]['name']) if areas else ('by-hand', 'By hand')
+                order.setdefault(i['area'], [])
+                i['area'] = max([i['area'], *_under(i, there)], key=list(order).index)
             text[i['id']] = _line(i, {BY_HAND: '1'})
         order.setdefault(i['area'], []).append(i['id'])
+        there.append(i)
     gone = {i.get('id'): i for i in decor.get('removed', [])}
     last = {}                                     # what is removed stays after what it stood after
     for i, was_gone in rows:
@@ -338,15 +341,30 @@ def _numbers(s, tag):
 
 # ---- where a new one belongs ----------------------------------------------------------------------------------------------------
 
-def nearest(bundle, item):
-    """(id, name) of the area of the drawing whose pieces are nearest to the middle of an item, None when the drawing has no areas."""
+def _bounds(item):
+    """(x0, y0, x1, y1) in px of an item."""
     import shapely
 
     from . import svgread as SR
     e = _element(item)
     pts = [p for s in e.iter() if LY.local(s) in LY.SHAPES for ring, _ in SR.element_rings(s) for p in ring]
-    pts += [SR.use_point(s, (float(s.get('width', 0)) / 2, float(s.get('height', 0)) / 2)) for s in e.iter() if LY.local(s) == 'use']
-    x0, y0, x1, y1 = shapely.MultiPoint([(p.x, p.y) if hasattr(p, 'x') else p for p in pts]).bounds
+    pts += [SR.use_point(s, (x * float(s.get('width', 0)), y * float(s.get('height', 0)))) for s in e.iter() if LY.local(s) == 'use' for x in (0, 1) for y in (0, 1)]
+    return shapely.MultiPoint([(p.x, p.y) if hasattr(p, 'x') else p for p in pts]).bounds
+
+
+def _under(item, there):
+    """The areas of what an item lies on, of `there`, the items before it: in an area that is drawn before one of those it would be under it."""
+    a = _bounds(item)
+    meets = lambda b: len(b) == 4 and a[0] <= b[2] and b[0] <= a[2] and a[1] <= b[3] and b[1] <= a[3]
+    return [i['area'] for i in there if i['layer'] == item['layer'] and meets(_bounds(i))]
+
+
+def nearest(bundle, item):
+    """(id, name) of the area of the drawing whose pieces are nearest to the middle of an item, None when the drawing has no areas."""
+    import shapely
+
+    from . import svgread as SR
+    x0, y0, x1, y1 = _bounds(item)
     mid, best = shapely.Point((x0 + x1) / 2, (y0 + y1) / 2), None
     for g, els in _elements(LY.parse(os.path.join(bundle.zone, 'drawing.svg'))):
         for s in (s for el in els for s in el.iter() if LY.local(s) in LY.SHAPES):
