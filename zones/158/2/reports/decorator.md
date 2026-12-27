@@ -12,3 +12,11 @@ No remarks and no findings were open.
 
 - Whether the floor's name should be a label or belongs to the title.
 - Whether the tower outline should be centred on the hall. It now stands about 4 px off, as on the game map.
+
+# r1
+
+The floorplan's lines kept their place; its floor and walls are now natural ground, and the way at the south-west chamber reaches its ledge. No remarks and no findings were open for the decorator.
+
+- **Checked in the new preview**: every tread still ends at its walls, also where these are now uneven. The outline and the label are clear.
+- **Changed**: nothing in the decor or the labels.
+- **F002** (compose): with the walls now natural, the free end of ledge-1 tapers in the preview, with the lowest tread, stairs.ne-1, still there.
