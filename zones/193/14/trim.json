@@ -1,0 +1,56 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "chamber",
+   "why": "the round chamber, its anteroom and the cave tunnel east of it: the whole map",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      144.0,
+      368.0,
+      166.0,
+      384.0
+     ],
+     "h": [
+      -25.0,
+      -21.0
+     ],
+     "why": "sills of the wall bays round the chamber and the anteroom, about 4 yalm over the floor with a sheer wall below: wall relief nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:219"
+     ],
+     "why": "the monument in the middle of the chamber: its sloping sides and top are no floor"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "domed ceiling, upper walls and the tunnel's roof"
+    },
+    {
+     "op": "cut",
+     "h": -27,
+     "box": [
+      149.6,
+      373.8,
+      153.9,
+      378.4
+     ],
+     "why": "the monument down to its foot, 1.4 yalm over the floor: its outline stays and the floor inside it shows (F-02)"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2.5
+   }
+  }
+ ]
+}
