@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3ad8c1594483b1f7ab903d515ca10fc9370e105f",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "stairs-top",
-   "text": "The top turn of the spiral stairs (floor-2, -7.75 to -4) lies over the way in from the corridor. It ends at y 1024 between x 1043 and 1077 in an open edge without a line, on purpose: the data is cut there and it looks like the way up to 184/1. The game map draws a slanting line near it. Below, people come in from the corridor at y 1024 to 1037 and climb clockwise from the south-east. The dashed line is the wall below the top turn.",
+   "text": "The top turn of the spiral stairs (floor-2, -7.75 to -4) lies over the way in from the corridor. A ledge closes its end at y 1024, x 1043 to 1077: the floor below is about 15 yalms lower. The stairs look like the way up to 184/1, but the brief lists no passage there and no floor joins the last step in the data. Below, people come in from the corridor at y 1024 to 1037 and climb clockwise from the south-east. The dashed line is the wall below the top turn.",
    "applies_to": {
     "box": [
      968,
@@ -151,6 +168,21 @@
    },
    "outputs": {
     "drawing.svg": "385f7dc2defea3406f5e45a34f8ff6f322098fe4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3ad8c1594483b1f7ab903d515ca10fc9370e105f",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+   },
+   "outputs": {
+    "drawing.svg": "62d64e16d2606858078fdaf856406a967a6e7054"
    }
   }
  ]

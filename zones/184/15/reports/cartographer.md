@@ -1,6 +1,6 @@
-# 184/15 Lower Delkfutt's Tower, basement: cartographer, r0
+# 184/15 Lower Delkfutt's Tower, basement: cartographer, r1
 
-There were no remarks and no findings.
+**This round:** F001 is fixed. A ledge now closes the end of the top turn of the spiral stairs, above the way in. Nothing else changed.
 
 **Drawn**
 - All floor of the map as one piece, with natural walls: rock on both sides, rough ground.
@@ -16,6 +16,6 @@ There were no remarks and no findings.
 
 **Unsure**
 - Natural or built: the walls look like rock, but they repeat evenly and the round hall at G-9 has a tiled middle. Drawn natural throughout.
-- The open top edge of the spiral stairs lies 15 yalms over the floor below. It is left open as a way up; no floor of 184/1 joins it in the data.
+- The spiral stairs look like the way up to 184/1, but the brief lists no passage there and no floor joins the last step in the data. The map shows the end as a ledge.
 - The west end of the corridor on row 7 is open, and where it leads is not known.
 - The gate _543 is reported as walled through; its box is wider than the corridor.
