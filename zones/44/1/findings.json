@@ -1,0 +1,246 @@
+{
+ "format": "remapster-findings/2",
+ "map": "44/1",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:40Z",
+   "reviewed": {
+    "decor.svg": "d6f756b2bb146feb99df0119cf29cb4010760be2",
+    "drawing.svg": "3a0d74abf8003acdd168a90f6cd000dfed74ed3d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4553a15dd4290d55d11c9bffdfa745b3b5ac13f2"
+   },
+   "coverage": {
+    "G-6": "only the corner of the north coast and the unseen edge of the fading water, clean",
+    "F-7": "bare paper and the first bend of the north-west coast, clean",
+    "G-7": "coast closed and smooth, two islets as on the game map; the beach corner at d4 is a small square hook",
+    "H-6": "water fades out north between the open coast ends, as on the game map; islet wall-116 in place",
+    "I-6": "north-east coast runs on clean, open end tapers",
+    "H-7": "pier with steps and beach shore line, open at the steps; beach corners are small square hooks",
+    "I-7": "coast clean, four islets; wall-118 almost touches the shore wall-108",
+    "J-7": "coast only, clean",
+    "J-8": "both shores of the east water clean and closed",
+    "K-8": "outer coast bulge as on the game map, clean",
+    "F-8": "west channel and islet wall-114 clean; the top corner of the west beach is a square hook (wall-40)",
+    "G-8": "north-west glade, boulder and first covered ways open; palms clear of lines",
+    "F-9": "west beach and its shore line clean, one boulder",
+    "G-9": "three covered ways open and dashed on both sides, walls join; palm clear",
+    "H-8": "north beach edge, two covered ways and the main mountain in place; its foot strokes cross those of mountain.east",
+    "I-8": "north-east glades joined by open covered ways, boulders passable; mountain.east and palms clear of lines",
+    "H-9": "south mountain and the inner glade clean; mountain strokes cross at d1",
+    "I-9": "east beach, shore line and three covered ways open; beach corners are square hooks (wall-56, wall-58)",
+    "E-9": "west mouth fades out between two open coast ends, as on the game map",
+    "E-10": "only the outer west coast, clean",
+    "J-9": "outer east coast runs through, clean",
+    "K-9": "only the foot of the small inlet at the top edge, clean",
+    "J-10": "south-east bay closes to a rounded end, palms clear of the shore",
+    "F-10": "south-west bay clean; the lower corner of the west beach is a square hook (wall-42)",
+    "G-10": "south-west glade with four boulders, one covered way open; palms clear",
+    "G-11": "south-west bay closed all round, as on the game map",
+    "H-10": "south glade, inner ways and covered ways open, walls join; south channel is one floor as on the game map",
+    "I-10": "south-east glades and covered ways open, both boulders can be passed; palms clear",
+    "H-11": "south beach closed all round, one boulder",
+    "I-11": "south-east bay closed; its east end is a thin spike"
+   },
+   "summary": "The island reads well: all glades and beaches are joined, every covered way is open, and coast, mountains and palms follow the game map. What is left are small blemishes on the shore, the islets and the mountain strokes. No name is missing, as the game map prints none but the title."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-8/d4",
+   "box": [
+    1316,
+    1082,
+    1340,
+    1106
+   ],
+   "ids": [
+    "wall-109"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "An islet is drawn as part of the east coast",
+   "text": "wall-109 runs round the round islet near 1327,1092 as if it were a spur of the coast. In the texture it lies free in the water, about 17 px wide, with a narrow strip of water between it and the shore south of it; the game map also draws it as a ring at the coast. Right would be a closed outline of its own at about 1318 to 1336, 1084 to 1100, and wall-109 following the shore south of it, from about 1348,1096 to 1322,1104. Where the strip is too narrow for two lines, move the shore line a few px south. The decorator's water.bay then has to follow the new shore. Also in: J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-7/b4",
+   "box": [
+    1096,
+    834,
+    1160,
+    940
+   ],
+   "ids": [
+    "wall-112",
+    "wall-113",
+    "wall-114",
+    "wall-115",
+    "wall-116",
+    "wall-117",
+    "wall-118",
+    "wall-119"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The islets have lines at full strength",
+   "text": "S-02 gives islets nobody can reach lines of half opacity. These eight closed outlines in the water have no data-unreached mark and are as dark as the walls beside the floor. Put data-unreached=\"1\" on each of the eight. The coast itself stays as it is. Also in: G-7, H-6, F-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-7/a4",
+   "box": [
+    950,
+    936,
+    978,
+    950
+   ],
+   "ids": [
+    "wall-66",
+    "wall-63",
+    "wall-40",
+    "wall-42",
+    "wall-56",
+    "wall-58"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The beaches end in square corners",
+   "text": "At both ends of the north, west and east beach the shore line turns at a right angle and meets the rock with a short straight piece, so each beach looks like a box set against the coast. Beside sand the line is natural (W-01). Let the shore line bend in and run to the rock at a slant over the last 10 to 15 px, with the floor's edge along it. Also in: G-7, I-7, F-8, F-10, I-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-11/d1",
+   "box": [
+    1180,
+    1342,
+    1196,
+    1368
+   ],
+   "ids": [
+    "wall-111"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east end of the south-east bay is pinched to a spike",
+   "text": "Near 1184 to 1190, 1346 to 1366 the two sides of the inlet stand about 3 px apart and run together in a dark blot at 1190,1346. In the texture the water there is about 5 to 9 px wide, from x 1184 to between 1188 and 1192, up to y 1344, where the data ends. Move the west side to about x 1181 and close the end with a small round bend, as at the end of the south-west bay. The decorator's water.southeast-bay follows it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "H-8/d4",
+   "box": [
+    1048,
+    1064,
+    1084,
+    1112
+   ],
+   "ids": [
+    "mountain.main",
+    "mountain.east"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The strokes of two mountains cross",
+   "text": "The right foot of mountain.main and the left foot of mountain.east lie over each other near 1050 to 1082, 1070 to 1110: their outer lines make an X and the shading doubles. On the game map the peaks stand one behind the other and no line runs through another. There is no room to move mountain.east further east, as wall-71 stands at x 1165. Make both a little smaller instead: mountain.main about 120 px wide from x 948, mountain.east about 90 px wide with its right side where it is, so that the feet only meet near x 1068. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "F-10/d2",
+   "box": [
+    808,
+    1262,
+    822,
+    1272
+   ],
+   "ids": [
+    "palm.10"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A palm frond touches the shore line",
+   "text": "The left frond of palm.10 ends on wall-106 near 811,1268, so the two dark lines run together. Make the palm about 5 % smaller and move it about 3 px east, so that the frond ends before the line; keep it clear of wall-44 and palm.11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
