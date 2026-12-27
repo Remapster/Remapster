@@ -1,18 +1,16 @@
-# Decorator, map 176/5, round r1
+# Decorator, map 176/5, round r2
 
-## Finding
+No findings and no remarks were open. Nothing of mine changed in this round.
 
-- **F002, fixed**: a red one-way arrow, `oneway.tunnel`, now leads down the tunnel to the south cavern. It starts between `ledge-2` and `ledge-3`, crosses `ledge-3` and `ledge-4`, and ends on clear floor below. One arrow stands for all four steps, as two do not fit. In r0 I had left it out because I took over, without measuring, that each ledge has a slope beside it. The height map shows steps up to the wall.
+The floorplan changed under my work: `ledge-1` and `ledge-3` now reach the walls, the two hollows are gone, and door _4w9 is two short straight lines. Only `ledge-3` touches something of mine, the one-way arrow `oneway.tunnel`. The part of the ledge that the arrow crosses is the same as before, so the arrow stays where it is.
 
-## The rest, as in r0
+## What is there, and why so little
 
-There are no remarks. The arrow is all that `decor.svg` holds, and `labels.json` has no label:
-
-- **Names and landmarks**: the game map shows only the cave's outline, the title and the compass. mapgen adds the last two.
+- **One-way arrow** (F002, settled in r1): one arrow for the four steps on the way down to the south cavern, as two do not fit.
+- **Names and landmarks**: none. The game map shows only the cave's outline, the title and the compass. mapgen adds the last two.
 - **Exits**: the brief lists none to another zone. The two passages get no label (E-04).
 - **Water**: the data has pools and puddles, the game map plain ground. By S-01 they are left out.
 - **Stairs**: none. The four ledges are single rock steps without treads.
-- **The shelf in the bend of the southwest tunnel**: its new ledges need no arrow, as the slope between them is open.
 
 ## Unsure
 
