@@ -12,7 +12,8 @@ zones/<zone>/                zone-wide files (npcs.json, icons.json: names reser
   seen.json                  what the old addon's debug mode saw in the game
   floors.json                the floor boxes made by hand
   zone.json                  the zone's maps: the game's id, the level, name, Remapster's number and picture, or none; and the
-                             editors' marks, "same_as", "part_of", "empty", "alternate_of" (SPEC 32, 46; `mg zones` writes it and keeps what they wrote).
+                             editors' marks, "same_as", "part_of", "empty", "alternate_of", and "frame", a place and scale of our own
+                             in place of the game map's (SPEC 32, 46; `mg zones` writes it and keeps what they wrote).
                              "level" is the storey a map lies on, 0 the lowest. To correct one: `mg levels 9/2 --set 2`, or type the
                              number and "level_by_hand": true, which no tool changes. Then `mg levels 9` numbers the zone's other maps
                              to fit and names the maps that need `mg title` and `mg compose` (SPEC 43)

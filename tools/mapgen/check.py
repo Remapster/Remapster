@@ -363,6 +363,8 @@ def unseeded_doors(reach_summary):
 def build(bundle, client, repo='.', baselines=None):
     t0 = time.time()
     frame = bundle.frame()
+    if frame['record']['file_id'] is None:
+        raise SystemExit(f'{bundle.map} has a frame of our own and no game map, so there is nothing to compare')
     params = frame['params']
     feats = bundle.read_features('geometry', 'walkable.geojson')
     edges = bundle.read_features('geometry', 'edges.geojson')

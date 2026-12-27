@@ -11,8 +11,8 @@ import shapely
 from shapely.affinity import translate
 from shapely.geometry import LineString, Point, Polygon, box
 
-from tools.gatherers.dat import DEFAULT_ROOT
-from tools.mapgen import bundle, check, collision, features, frame, heights, imgio, refs, walkable
+from tools.gatherers.dat import DEFAULT_ROOT, MapRecord
+from tools.mapgen import bundle, check, collision, features, frame, heights, imgio, refs, walkable, zonefile
 from tools.mapgen.params import DEFAULTS
 from tools.mapgen.tests import synth
 from tools.mapgen.tests.soup import HAVE_RECAST
@@ -37,6 +37,53 @@ class FrameTests(unittest.TestCase):
         self.assertEqual([round(v, 6) for v in frame.project(f, x0, n1)], [0, 0])
         self.assertEqual([round(v, 6) for v in frame.project(f, x1, n0)], [512, 512])
         self.assertEqual(((x0, x1), (n0, n1)), ((-360.0, 280.0), (-380.0, 260.0)))
+
+
+class OwnFrameTests(unittest.TestCase):
+    """A map with a `frame` in zone.json (SPEC 32)."""
+    OURS = {'scale': 32, 'off_x': -254, 'off_y': -291}
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = tmp.name
+        os.makedirs(os.path.join(self.repo, 'zones', '900'))
+        self.game = [MapRecord(900, i, 0, 2, 0, 0, 5470 + i) for i in (0, 1)]
+        self.client = SimpleNamespace(map_records=lambda: {900: self.game})
+
+    def zone(self, **more):
+        with open(zonefile.path(900, self.repo), 'w', encoding='utf-8') as fh:
+            fh.write(zonefile.text({'format': zonefile.FORMAT, 'zone': 900, 'maps': [{'id': 0, **more}, {'id': 1}]}))
+
+    def test_it_takes_the_place_of_the_games_record(self):
+        self.zone(frame=self.OURS)
+        ours, other = frame.records(self.client, 900, self.repo)
+        self.assertEqual((ours.map_id, ours.scale, ours.off_x, ours.off_y, ours.file_id), (0, 32, -254, -291, None))
+        self.assertIs(other, self.game[1])
+        self.assertEqual(frame.find_record(self.client, 900, 0, self.repo), ours)
+
+    def test_without_one_the_record_is_the_games(self):
+        self.assertEqual(frame.records(self.client, 900, self.repo), self.game)      # no zone.json at all
+        self.zone()
+        self.assertEqual(frame.records(self.client, 900, self.repo), self.game)
+
+    def test_mg_zones_keeps_it(self):
+        self.zone(frame=self.OURS)
+        self.client.file_table = lambda: {}
+        self.assertEqual(zonefile.build(900, self.client, self.repo)['maps'][0]['frame'], self.OURS)
+
+    def test_no_game_map_is_left_to_compare_with(self):
+        self.zone(frame=self.OURS)
+        b = bundle.Bundle('900/0', self.repo)
+        b.write_json({'record': {**self.OURS, 'file_id': None}, 'grid': 2048}, 'frame.json')
+        imgio.write_image(b.cache, 'gamemap', np.zeros((8, 8, 3), np.uint8), {})      # from before it had the frame
+        for name in ('game.png', 'art.png'):
+            open(b.path('ref', name), 'w').close()
+        refs.build(b, self.client, self.repo)
+        self.assertFalse([n for n in os.listdir(b.cache) if n.startswith('gamemap')])
+        self.assertEqual(os.listdir(os.path.join(b.cache, 'ref')), [])
+        with self.assertRaisesRegex(SystemExit, 'no game map'):
+            check.build(b, self.client, self.repo)
 
 
 class CollisionTests(unittest.TestCase):

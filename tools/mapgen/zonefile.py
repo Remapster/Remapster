@@ -26,6 +26,9 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
   so `50` is 50/0; naming it whole (`50/1`) still works;
 - `alternate_of`: an editor's too. `"alternate_of": "104/0"`: nearly that map, so it is stored as its differences from it
   (alternate.py). It is a map to draw like any other;
+- `frame`: an editor's. `"frame": {"scale": 32, "off_x": -254, "off_y": -291}`: where the map lies and how large it is, in place of the
+  game's map record, whose numbers these are like (frame.project). The map then has no game map: for a ship, whose game map is
+  a chart of the route. Setup reads it;
 - `level`: which storey of the zone the map lies on, 0 the lowest, worked out from its height maps (levels.py).
   `"level_by_hand": true` beside it: an editor set it (`mapgen levels 9/2 --set 2`), and nothing changes it;
 - `type`, `look`, `wade`: an editor's (`mapgen zones 85 --type dungeon`), for the zone, and on a map that differs from it.
@@ -363,7 +366,7 @@ def build(zone, client, repo='.', file_ids=None):
         was = had.get(r.map_id, {})
         maps.append({'id': r.map_id, **{k: was[k] for k in LEVELS if k in was},
                      'name': was.get('name') or (title if len(records) == 1 else None), 'remapster': n, 'image': entries[n - 1].get('bg') if n else None, 'linked_by': how,
-                     **{k: was[k] for k in (*MARKS, 'alternate_of') if was.get(k)}, **{k: was[k] for k in STYLE if k in was}})
+                     **{k: was[k] for k in (*MARKS, 'alternate_of', 'frame') if was.get(k)}, **{k: was[k] for k in STYLE if k in was}})
     maps += [m for i, m in sorted(had.items()) if i not in {r.map_id for r in records}]       # an editor's own (101, ...)
     used = {n for n, _ in by.values()}
     rest = [{'remapster': n, 'image': e.get('bg')} for n, e in enumerate(entries, 1) if n not in used]

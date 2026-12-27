@@ -60,6 +60,7 @@ from . import reach as R
 from . import zonefile
 from .bundle import work_root
 from .frame import project
+from .frame import records as map_records
 from .imgio import atomic_write
 from .params import DEFAULTS, floor_cos
 
@@ -741,7 +742,7 @@ def ensure(zone, client=None, repo='.', force=False):
         from tools.gatherers.dat import Client
         client = Client()
     at = folder(zone, repo)
-    records = {r.map_id: r for r in client.map_records().get(zone, [])}
+    records = {r.map_id: r for r in map_records(client, zone, repo)}
     if not records:
         raise SystemExit(f'zone {zone}: the game has no map records of it, so there is nothing to cut')
     subs = sorted({b.param for b in client.rid_boxes(zone) if b.id[:1] == 'm' and b.param > 0})

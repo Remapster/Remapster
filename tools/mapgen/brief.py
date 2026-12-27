@@ -779,7 +779,8 @@ def text(bundle, repo='.'):
                          'it may sit off the data by an unknown amount. `ximap`\'s `gamemap` types show it unmoved. Take '
                          'positions from the texture and height maps, and only names and shapes from the game map.')
     else:
-        lines.append('No game map for this map.')
+        lines.append('No game map for this map: its place and scale are our own. What the game shows in this zone, if anything, is no picture of it, '
+                     'so there is nothing to compare with. Take shapes and positions from the texture and height maps, and leave `gamemap` out of the commands.')
     lines.append('')
     return '\n'.join(lines)
 

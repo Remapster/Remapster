@@ -1344,10 +1344,19 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
 | `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
+| `maps[].frame` | where the map lies and how large it is, in place of the game's record: `{"scale": 32, "off_x": -254, "off_y": -291}` (below) | people |
 | `maps[].alternate_of` | nearly that map, and stored as its differences from it (section 46) | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
 
 A tool that needs Remapster's number as a place in a list takes it from here (`zonefile.py`). A mark stops nothing: `mg run 50/1` works, `50` only means the other one.
+
+**A frame of our own** (`maps[].frame`, added 2026-12-27). On the ships and airships the game map is a chart of the route, so the frame of its record shows the ship as a speck in the corner. `frame` replaces the three numbers of that record, with the same meaning: `scale` / 5 is the map units per yalm, `u = scale / 5 * x - off_x`, `v = -scale / 5 * n - off_y`. Give whole numbers, as the game does; the addon's files take no others.
+
+- Such a map has no game map: `record.file_id` is null in `frame.json`, setup makes no `gamemap.webp` and drops one that is there, the brief says so to every role, and `mg check` has nothing to compare.
+- The ship lies in coordinates of its own round (0, 0), and the game file has the sea and the coast in another section, which mapgen does not read (`collision.zonedef_payload`). So nothing has to be cut away but the flat water. Set `wade` to false: the flood else goes out over the sea.
+- For a middle at world (x, n): `off_x = scale / 5 * x - 256`, `off_y = -scale / 5 * n - 256`. Scale 32 makes a cell of the grid 5 yalms, and all the ships fit at it.
+- The cells are those of our frame. They are not what the game's `<pos>` is worked out from.
+- Setup reads it. A map that is drawn already lies in its old frame: change it with `mg fresh`. An alternate needs the same `frame` as its original (`same_sheet`).
 
 **What a drawing keeps.** The wobble of a line is seeded with Remapster's number as before (`draw.wobble_seed`), so the finished maps compose to the same lines.
 
