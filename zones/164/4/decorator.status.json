@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3f470a39f523c15f625f48dbf970d5b3e1903eda",
+    "edges.geojson": "3f3b68d64bb847ed1890e65e005c351914e51812",
+    "features.geojson": "cd4bc39e8c787c98cfed26f89e47f44e815be6b8",
+    "frame.json": "4f982d0ccbac038c5dba4fa0b6c10d9ab22752dd",
+    "trim.json": "a0ca7b0d6b3c78114a4c79897a0b34e9183c23dc",
+    "walkable.geojson": "23768d7a189f6f7a658b71ce71a33c79f5cdad13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name on this map, and the brief lists no zone exit. The way north is a passage to 164/1, which gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     780,
+     730,
+     1270,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mound-hollows",
+   "text": "The darker patch the game map draws beside each of the three mounds is left out: it is a hollow in the ground, about 1.5 yalm deep, that people walk through, by the cartographer's mound-ramps note and the height map. It is no landmark.",
+   "applies_to": {
+    "box": [
+     840,
+     900,
+     1212,
+     1016
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stage-stairs",
+   "text": "The game map draws neither the stages nor their steps. The steps are clear in the texture and height map, so each flight has three faint lines.",
+   "applies_to": {
+    "box": [
+     846,
+     912,
+     1202,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3f470a39f523c15f625f48dbf970d5b3e1903eda",
+    "edges.geojson": "3f3b68d64bb847ed1890e65e005c351914e51812",
+    "features.geojson": "cd4bc39e8c787c98cfed26f89e47f44e815be6b8",
+    "frame.json": "4f982d0ccbac038c5dba4fa0b6c10d9ab22752dd",
+    "trim.json": "a0ca7b0d6b3c78114a4c79897a0b34e9183c23dc",
+    "walkable.geojson": "23768d7a189f6f7a658b71ce71a33c79f5cdad13"
+   },
+   "outputs": {
+    "decor.svg": "664d6ad7ca3b3744a420df2a767a2b4bb8e5f9e6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
