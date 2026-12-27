@@ -1,11 +1,12 @@
-# Review r1 of 166/0, Ranguemont Pass
+# Review r0 of 166/0, Ranguemont Pass (regeneration ticket #435)
 
-The 13 cells of this review were looked at. F001 is fixed: the way to East Ronfaure turns south and ends where the game map ends it. Nothing new was found. F002 and F003 stay open, both low and for compose.
+All 37 cells were looked at. The hollow at D-5 has the pit fill (W-12): one closed wall line, brown right up to it, no arrow and no water. Its edge follows the edge of the walkable floor. Nothing new was found. F002 and F003 are unchanged and stay open, both low and for compose.
 
 ## Unsure
 
-- **F003, tone of high ground**: I cannot tell from the style guide or the role guides whether compose keeps natural ground from getting lighter on purpose. If so, it can be accepted.
+- **The pit**: that nobody can walk in is the ticket's word. The data agrees, as it has no walkable floor there. The game map shows no pit.
+- **F003, tone of high ground**: the style guide does not say whether natural ground is kept from getting lighter on purpose. If so, it can be accepted.
 - **F002, red arrow in the narrow tunnel**: the arrow in its own size is wider than the way. The editors may want a smaller one for such places.
-- **Dark sheets**: the data flags them as water. The game map shows plain ground, so I agree with drawing none. The editors may decide otherwise.
-- **North-west chamber**: the game map shows neither the hole nor the covered way. The height map and the texture support both. I do not know if people can drop into the hole.
-- **Small drops**: in r0 I followed up the tallest drops without a line and found no fault. I did not check each small one.
+- **Dark sheets**: the data flags them as water, the game map shows plain ground. I agree with drawing none; the editors may decide otherwise.
+- **Small drops**: the tool lists 25 beside walked floor with no line. I measured three of the tallest and found no fault; I did not measure the others in this review.
+- **START.md** says there are no open findings, but findings.json has F002 and F003 as open. I answered both.
