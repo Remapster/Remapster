@@ -31,6 +31,29 @@
     "L-9": "the south-east corridor's open end at the west edge and the tower outline, both clean"
    },
    "summary": "A calm, readable map: the tower's ring round its shaft, the corridor with its stairs and the whole hall with five corridors, inside the tower's faint outline from the game map. Every spot can be reached, walls join and the walls stand at the foot of the rock. One fault: the doorway of _4e1 is not drawn, the corridor runs through it at full width."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:00Z",
+   "reviewed": {
+    "decor.svg": "894e33cb2f8fb1d367995afa9b3be92f9e28196c",
+    "drawing.svg": "58cf558c09f2cd3f956fdaa13718a9201f87d3aa",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "251eb49ab75f01529ab6cf17f4aeb7ce47ab2285"
+   },
+   "coverage": {
+    "H-8": "ring, shaft and the open way to the corridor as before; clean",
+    "I-8": "the two jambs of _4e1 at the east edge join the walls; stairs and walls as before",
+    "J-8": "wall-9 and wall-10 make the doorway of _4e1, square ends, way open between them; lint calls them stubs, but they are the door's frame",
+    "J-7": "the hall's north-west wall as before, clean",
+    "K-7": "the north corridor is open at its data end, clean",
+    "K-8": "even floor and the south-east wall as before, clean",
+    "I-9": "paper only; the south-west corridor ends with the data at the east edge",
+    "J-9": "the south-west corridor is open at its end, walls clean",
+    "K-9": "the south-east corridor and its walls as before, clean"
+   },
+   "summary": "The doorway of _4e1 now stands across the corridor as two short jambs with an open way between them, and nothing else changed. The map shows the ring, the corridor with its stairs and the whole hall clearly, and every spot can be reached. Nothing is left open."
   }
  ],
  "findings": [
@@ -50,7 +73,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The doorway of _4e1 is not drawn",
@@ -76,6 +99,13 @@
       "wall-10",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-9 and wall-10 stand at x 1216, join wall-1 and wall-6 without poking out, and leave the way open at about the door's width, 18 px between their ends"
     }
    ]
   }
