@@ -61,6 +61,111 @@
     ],
     "outputs": "fc8c84ea78ea46df"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.993; all floor 0.993); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+    "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+    "walkable.geojson": "62ca32967c6fe5dbd71c73087a363de663b99260"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "reach-off",
+   "text": "The reach search is switched off for this map (frame.json: reach off; it was on until r4 and found no floor). All walkable floor now counts as reached, so the data does not prove that players get to every place. The floor is one connected piece and the game map draws all of it: draw it as ordinary floor, with no unreached lines (F-03).",
+   "for": [
+    "cartographer",
+    "reviewer",
+    "editor"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-cave-three-floors",
+   "text": "One trim shows everything, as no floor lies over another. The data calls it all level 0, but the north halls are near 20 yalms, the middle ones near 9 to 11, the south ones near -1 to 1. Four ramps join them, near (278,202), (202,218), (262,250) and (217,267) in map units. They are slopes without steps.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ponds",
+   "text": "Six ponds lie in grottoes beside the halls; the Water table of the brief has their boxes, and the game map draws each as a green pond. The wall lines run across their mouths and give the ponds themselves no outline: take it from the texture picture. In the 3D shapes each pond is open to its hall through a short sloping mouth, where the game map draws a closed line.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-mouth-rock",
+   "text": "A thin strip of rock still stands over one side of the pond mouths, for example near (292,229) and (246,284) in map units. It is wall overhanging the mouth, not a ledge or a bridge.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-line-gaps",
+   "text": "The wall lines are whole but for short gaps: the north and east sides of the north dead end near (234,180), and the south side of the north tunnel near (267,201). The cave is closed there: join the lines along the floor's edge.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-unknown",
+   "text": "The brief lists no exits or passages, only two markers. zone_to at px (866,1314) lies in the dead end at the south-west, near (216,328) in map units, so a passage or exit there is likely; its target is not named. zone_from_3 at px (842,573) lies off the cave, north-west of it, and fits no way. The other dead ends, near (232,181), (305,215), (183,303) and (329,278) in map units, may be passages too; the data does not say. Leave none of these open without a source.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Only cave ceilings and upper walls are removed. The game map draws no shape that the trim takes away.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+    "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+    "walkable.geojson": "62ca32967c6fe5dbd71c73087a363de663b99260"
+   },
+   "outputs": {
+    "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538"
+   }
   }
  ]
 }
