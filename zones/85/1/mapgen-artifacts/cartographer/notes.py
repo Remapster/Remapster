@@ -1,45 +1,25 @@
 import json
-h=[]
-def a(i,f,t,b): h.append({"id":i,"for":f,"text":t,"applies_to":{"box":b}})
-D=["decorator","reviewer"]
-a("river-water",D,"The river is the unfilled channel between the walls, about 14 to 20 px wide, with bare paper in it until water is drawn. Fill it from shore to shore, on under the bridges too. The thin lines inside it (water edge) are the feet of low banks: the ground behind them is floor. The game map draws those bends as water.",[519,660,1270,1460])
-a("river-banks",["reviewer"],"About 20 small banks beside the river are floor nobody reaches from the ways without wading; reach lists them as islands. That is right. Banks under about 100 square px, seven or more slivers, are left out and count as river.",[519,660,1270,1460])
-a("river-ends",D,"The river's ends at the edge of the data are open on purpose. In the north the drawing follows it to x 960, further than the game map, which starts it near y 740: banks people can stand on lie there. In the west it stops at the rocks at (531, 934), where the game map starts it; the stretch west of that has no floor and is left out. In the south it ends open at y 1456.",[519,660,1270,1460])
-a("bridges-wider",D,"The six bridges over the river are drawn 8 to 10 px wide; in the data they are about 5 px. At true width the two edges would run together. The river's edge under them is dashed.",[797,859,1200,1252])
-a("abbey-ledges",D,"Two rings of ledges. The outer one is the drop of 4 to 5 yalms from the grass to the cobbled path in the north-west and to the river; the tracer missed it at the path, the height map shows it. The inner one is the edge of the mound, about 6 yalms high. In places a narrow ditch lies along it, drawn as this one line. The bent bridge at (1074, 1028) is the only way up.",[993,991,1122,1117])
-a("abbey-building",D,"The abbey itself is not drawn, only the floor under it. It needs its landmark: without it the mound looks empty.",[1026,1036,1068,1092])
-a("huts",D,"The twelve small built rectangles in the yards are huts nobody enters: solid, no door on purpose. The game map leaves them out. The open sheds are not drawn.",[700,745,1490,1290])
-a("pond-edge",D,"The pond is a hole in the floor with its shore as a thin water edge; the shore line is yours to keep under the pond. The rock pillar at (1254, 1044) is not cut out of the floor.",[1229,968,1328,1047])
-a("pond-south-ledge",D,"The line across the way at (1249, 1057) is a drop of 2.7 to 4 yalms, not a mistake: nobody walks up there.",[1238,1050,1260,1062])
-a("dark-hollows",D,"Four dead ends stop at a slanted line: a pit lies behind each, at (604, 1008), (996, 1236), (1592, 1124) and (1132, 732). No floor. The game map has gold spots at the first three.",[587,716,1595,1245])
-a("exit-road",D,"The road past the exit goes east and then north, as in the data. The game map draws it straight north. The drawn piece ends at (1377, 740).",[1348,736,1393,820])
-a("way-to-85-0",D,"At (543, 1088) the way south is drawn as open floor, not as a room behind door _2d2: the game map draws it as a way, and people walk through it to the other map. The west branch of the game map belongs to map 85/0.",[527,1048,572,1126])
-json.dump(h,open('out/handoff.json','w'),indent=1)
-open('out/report.md','w').write('''# Lavaule [S], map 85/1, round r0
+h=json.load(open('out/handoff.json')); d={e['id']:e for e in h}
+d['abbey-ledges']['text']="The outer ring is a ledge: the drop of 4 to 5 yalms from the grass to the cobbled path in the north-west and to the river; the tracer missed it at the path, the height map shows it. The inner ring is the edge of the abbey's mound. Along most of it lies an open ditch, 3 to 8 yalms deep, with no floor in it: that is drawn as three pits (abbey-ditch). Between them the ring is one ledge. The bent bridge at (1080, 1030) is the only way up."
+d['dark-hollows']['text']="Four dead ends stop at a pit each: (604, 1003), (996, 1238), (1579, 1122) and (1131, 737), wall-66 to wall-69. They are marked data-pit, compose fills them brown. The data flags their bottoms as water, but what one sees is black: no water there. The game map has gold spots at the first three; it does not draw the fourth, nor its dead end."
+d['river-banks']['text']="22 small banks beside the river are floor nobody reaches from the ways without wading; reach lists them as islands, and also the dead end with the pit at (1090, 738), which one reaches by wading only. That is right. Banks under about 100 square px, seven or more slivers, are left out and count as river. The bank at (1188, 1316), behind wall-57, is new."
+d['way-to-85-0']['text']="At (543, 1088) the way south is drawn as open floor, not as a room behind door _2d2: the game map draws it as a way, and people walk through it to the other map. A stone wall with the door in it stands at the edge of this map: its two short ends are wall-73 and wall-74, the gap is the door. The west branch of the game map belongs to map 85/0."
+h.append({"id":"abbey-ditch","for":["decorator","reviewer"],"text":"The ditch round the abbey's mound, wall-70 to wall-72: open, with a dark bottom and no floor people walk, so three pits (W-12). The game map draws one plain line there. It is dry: no water in it. The bent bridge crosses it between wall-70 and wall-71.","applies_to":{"box":[1012,1012,1088,1109]}})
+json.dump(h,open('out/handoff.json','w'),indent=2,ensure_ascii=False)
+json.dump([{"id":"F006","reply":"fixed","text":"The bank has its floor now: floor-34, between wall-57 and the shore wall-t598f6, which has a point more at (1202, 1321) where the two lines meet. The river's water is to end at wall-57.","changed":["floor-34","wall-t598f6"]}],open('out/replies.json','w'),indent=2)
+r=open('out/report.md').read(); tail=r[r.index('## What is drawn'):]
+tail=tail.replace("- Slivers of river","- The posts of the two gates end about 1 px before the door, as their square ends add to them: the gap one sees is about as wide as the door.\n- Slivers of river",1)
+tail=tail.rstrip()+"\n- Whether the ditch round the abbey should be filled as a pit. It fits W-12, but the game map shows one line only.\n- The shore line of the pond is still in this drawing. The style guide gives pond edges to the decorator; I kept it so that the edge is not lost.\n"
+open('out/report.md','w').write("""# La Vaule [S], map 85/1, round r0
 
-First drawing. There were no remarks and no findings.
+The drawing of 2026-12-23, brought to the style guide of today. There were no remarks. Walls and floors not named here are unchanged.
 
-## What is drawn
-- The ground of the fort as natural floor, with natural walls along the traced lines. The game map and the drawing agree nearly everywhere.
-- The river as an open channel, redrawn as one line along each shore. Low banks people can stand on are floor with a water edge.
-- Six bridges over the river, with the shore dashed under them, and the bent bridge up to the abbey's mound.
-- Twelve huts and the two gates with built walls.
-- The road to Jugner Forest [S] and the two ways to map 85/0, a little past the edge.
+- F006, fixed: the low bank in the river's bend has its floor (floor-34).
+- Pits (W-12): the four black hollows at the dead ends are closed outlines now, marked as pits, and follow the mouth of each. Before, the floor just stopped at a line.
+- Pits at the abbey (W-12): the ditch round the mound was one line. It is open, with no floor in it, so it is three pits now, with ledges between them.
+- The bent bridge up to the abbey (F-07) has its floor on the upper level, and its rails no longer poke past the ledge.
+- Gates (R-06): the openings of doors _2d0 and _2d1 looked narrower than the doors and are put right. The door _2d2, on the way to map 85/0, has its stone wall on both sides now.
+- Exits: looked at, unchanged. The three ways past the edge run on and fade.
+- The styles in the file are those of today's tokens.
 
-## Added, the traced lines did not have it
-- The ledge between the cobbled path and the abbey grounds, 4 to 5 yalms. The game map has a line there too.
-- The parts of the mound's ledge in the west and east that were missing.
-- The ledge south of the pond, as the surveyor asked.
-
-## Moved or left out on purpose
-- Bridges are 8 to 10 px wide instead of about 5, so that both edges can be told apart.
-- The river west of (531, 934) is left out: no floor, and the game map starts there.
-- Slivers of river bank under about 100 square px, the sheds, and the low rock scree inside the yards have no lines of their own. The scree has steps of about 2 yalms close beside the walls; the wall stands for it.
-- The abbey's own walls are left to the landmark.
-
-## Unsure
-- Whether the river banks should be floor. The game map paints the whole width as water.
-- Whether the huts should stay. The game map leaves them out.
-- How far the north end of the river should reach: the game map stops about 80 px earlier.
-- Whether the road past the exit should follow the data (east, then north) or the game map (straight north).
-''')
+"""+tail)
