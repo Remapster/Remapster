@@ -38,6 +38,26 @@
     "G-11": "the second passage to 56/9 runs on, dashed, and fades out; clean"
    },
    "summary": "The caves, tunnels, ravine and pools follow the data and read like the game map, and every passage is open. One fault sends the map back: ledge-19 closes the stairs off from the south loft of the store cave."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:00Z",
+   "reviewed": {
+    "decor.svg": "0b3823361981545a2b5c49b85cf00ea62ffb5f99",
+    "drawing.svg": "a605d74f4d68949d49f422e7d23393411d1b231c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4b6cdef5232b3a8cdaed58ce5cc235e1216da7e8"
+   },
+   "coverage": {
+    "H-7": "unchanged; chambers, pillars and tunnels follow the data",
+    "I-7": "ledge-19 ends beside the head of the stairs, and the way west onto the south loft is open; the rest is unchanged",
+    "H-8": "unchanged; clean",
+    "I-8": "unchanged; ledge-14 ends open at its ramp, which is right",
+    "J-7": "unchanged; clean",
+    "J-8": "unchanged; the passage to 56/10 is open"
+   },
+   "summary": "The stairs in the store cave now lead onto the south loft. The rest of the map is as it was in the last review, and nothing is open."
   }
  ],
  "findings": [
@@ -56,7 +76,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-19 closes the stairs off from the south loft",
@@ -78,6 +98,13 @@
      "changed": [
       "ledge-19"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "on the finished map ledge-19 ends at y 946.5, about 7 px clear of the south wall line, and the stairs open west onto the loft"
     }
    ]
   }
