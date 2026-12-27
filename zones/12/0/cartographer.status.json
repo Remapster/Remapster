@@ -1,0 +1,247 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cavern-outlines",
+   "text": "The pale uneven lines (data-unreached) are the walls of the great caverns the walkways cross. They are taken from the game map, since the data has them only as short slivers of rock where a tunnel meets a cavern. Nobody walks there: no floor is drawn inside and no pit fill, as the game map has none. North of (778,664), (842,654), (998,660) and (1054,648) they end open, as on the game map.",
+   "applies_to": {
+    "box": [
+     440,
+     640,
+     1620,
+     1510
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machines",
+   "text": "The three round halls at (704,864), (768,1312) and (1280,1056) are plain floor. A small ring in the centre, radius about 7 px, is the foot of the machine: a landmark for the decorator. The gates on the diagonals open onto the shafts and have no line of their own.",
+   "applies_to": {
+    "box": [
+     670,
+     830,
+     1312,
+     1344
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-to-add",
+   "text": "Rock pillars beside the walkways are not in the drawing. The game map shows small rings at about (584,860), (836,1048), (864,1092), (1132,1036), (1192,1012) and (1236,972); also at (836,840) and (1444,1024), where the data has none.",
+   "applies_to": {
+    "box": [
+     556,
+     800,
+     1472,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-pillars",
+   "text": "The closed uneven outlines at (832,736), (1152,928), (1024,736) and (1024,1376) stand round rock pillars, so they have no hole or pit mark. The two at (1150,867) and (1091,1376) are open shafts between planks with nothing walked below: pits.",
+   "applies_to": {
+    "box": [
+     810,
+     710,
+     1175,
+     1400
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-mine-shaft",
+   "text": "The line at x 1248 is a drop of 4 yalms from the plank way (-16) to the platform (-20). People from exit z0ce can come down here and not go back up.",
+   "applies_to": {
+    "box": [
+     1236,
+     770,
+     1356,
+     878
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-east-walk",
+   "text": "The line at y 1153 is a drop of 4 yalms, from -16 in the north to -20 in the south. It works one way, southwards. The game map draws the line too.",
+   "applies_to": {
+    "box": [
+     1200,
+     1142,
+     1232,
+     1164
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-deck",
+   "text": "The line at x 912 is a drop of 4.5 yalms from the western deck (-13.6) to the eastern one (-18.1). It works one way, eastwards.",
+   "applies_to": {
+    "box": [
+     900,
+     1120,
+     926,
+     1148
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-part-one-way",
+   "text": "The southern part with exits z0c6, z0c8 and z0ca is reached from the north only by the two drops at (1216,1153) and (912,1135); svgq reach reports these exits for that reason. The walkable floor agrees.",
+   "applies_to": {
+    "box": [
+     380,
+     1150,
+     680,
+     1410
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-ledge",
+   "text": "The line at y 1046 is a step of 3 yalms, from the deck in the south (-12.7) down to the row in the north (-16).",
+   "applies_to": {
+    "box": [
+     870,
+     1038,
+     898,
+     1054
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs or ramps between the walkway and the lower platforms, 4 yalms each: (512,1387), (768,1237) and (1216,1106). Plank ramps with steps in the texture also lie at (970,1100) and (1160,1120).",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-end-south",
+   "text": "The tunnel south of the south hall ends open at (800,1438), where its floor ends in the data. No exit is there and nobody gets past about (834,1404).",
+   "applies_to": {
+    "box": [
+     796,
+     1396,
+     842,
+     1448
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   },
+   "outputs": {
+    "drawing.svg": "e7bbd304ef302487dab85ae9efce9a0b15fb21ea"
+   }
+  }
+ ]
+}
