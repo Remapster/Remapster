@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "62d6686cc56ed31ec7b7bd82dc2b27da928af4a9",
+    "features.geojson": "19fd83f34647cfa26ce2f5f8f8685724c4541165",
+    "frame.json": "00196cf2a43b88b82977bb2d136e13c06fae56dd",
+    "trim.json": "79190c932c312481b1869fd700b20f2e598e3524",
+    "walkable.geojson": "3f9d65ff6418683d317114ab4eb6e87e87504023"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "gate-arches",
-   "text": "The pairs of short wall pieces across the corridors at (1072, 832), (977, 960) and (1024, 1007) are stone piers beside open barred gates. The opening between them is about 4 yalms, its true width (R-06 on the dungeon page). The game map leaves these piers out. svgq lint names them as stubs and loose ends: they are meant.",
+   "text": "The pairs of short wall pieces across the corridors at (1072, 832), (977, 960), (1024, 1007) and (1024, 784) are stone piers beside open barred gates. The opening between them is about 4 yalms, its true width (R-06 on the dungeon page). The game map leaves these piers out. svgq lint names them as stubs and loose ends: they are meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -35,7 +52,7 @@
   },
   {
    "id": "exit-gate",
-   "text": "A fourth gate of the same kind stands on the exit line to Chateau d'Oraguille, at y 784. Its piers are left out, so that the wall is open across the whole exit (E-01), as on the game map.",
+   "text": "The gate at y 784 stands on the exit line to Chateau d'Oraguille and is drawn like the other three (F001): wall-21 and wall-22, with an opening of 13 px, about 4 yalms, between them. svgq reach calls the exit not reachable because the opening is narrower than the exit's box of 32 px. The way is open: that report is meant.",
    "applies_to": {
     "box": [
      1005,
@@ -44,6 +61,7 @@
      792
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -134,6 +152,21 @@
    },
    "outputs": {
     "drawing.svg": "d2a5b42c196beed10fec43e29d207feaed9630f2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "62d6686cc56ed31ec7b7bd82dc2b27da928af4a9",
+    "features.geojson": "19fd83f34647cfa26ce2f5f8f8685724c4541165",
+    "frame.json": "00196cf2a43b88b82977bb2d136e13c06fae56dd",
+    "trim.json": "79190c932c312481b1869fd700b20f2e598e3524",
+    "walkable.geojson": "3f9d65ff6418683d317114ab4eb6e87e87504023"
+   },
+   "outputs": {
+    "drawing.svg": "a662681902fc87f503ab9cda571144a3be2a27fc"
    }
   }
  ]
