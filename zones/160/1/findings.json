@@ -78,6 +78,50 @@
     "K-12": "south wall of the south-east loop, unbroken"
    },
    "summary": "The map follows the game map closely and has true shapes: every tunnel, hall and exit is there, walls join, and no way is shut that should be open. The one-way drop from the Cloister tunnel is right by the heights and in 3D. Only two low blemishes remain, both at the passage to map 3 beside the south hut."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:17Z",
+   "reviewed": {
+    "decor.svg": "5e11cb963c1c777d45bde9f2157fb48b2d39fb4e",
+    "drawing.svg": "b73ccd072f461abe4394718128e9c7efa764a1db",
+    "labels.json": "37af18a8c0a2ed498ea763f11e545542e9c2d036",
+    "map.svg": "4186df2450f83d060a9e2bd7984dd5dfd951f1c4"
+   },
+   "coverage": {
+    "E-4": "unchanged: exit label, arrow and faded way clear of each other",
+    "F-4": "unchanged: ramp's north wall unbroken",
+    "E-5": "pillars now in the dark line of the lantern pillar, still open floor between them and the wall",
+    "F-5": "unchanged: ramp walls joined",
+    "D-5": "four pillars here all have the dark line now, places unchanged, clear of the hut's wall",
+    "E-6": "unchanged: tunnel from the hut open into the west hall",
+    "G-5": "unchanged: ramp's south wall only",
+    "H-5": "unchanged: tunnel fork open",
+    "H-6": "unchanged: hall's east side, three mouths open",
+    "F-6": "unchanged: hall's west side, both mouths open",
+    "F-7": "unchanged: winding tunnel open at both ends",
+    "G-7": "unchanged: straight tunnel, walls joined",
+    "G-6": "stones redrawn: north-2 and north-5 round, north-3 and north-4 square, pillar on the big block, each as in the texture",
+    "H-7": "unchanged: winding tunnel open",
+    "H-8": "unchanged: rock outline closed, ways round it open",
+    "H-9": "unchanged: great hall's west side, corners joined",
+    "I-8": "stone great-3 stays square, as in the texture; walls unchanged",
+    "I-9": "great-2 is now a round and a square stone, great-4 round, pillar on the big block; all fit texture and heights",
+    "J-8": "unchanged: dead-end tunnel closed",
+    "J-9": "unchanged: ledge and one-way arrow into the hall, clear of the round stone",
+    "H-10": "unchanged: two close tunnels with rock between",
+    "I-10": "unchanged: tunnel south from the great hall open",
+    "J-10": "unchanged: tunnel south along the hall's east side open",
+    "H-12": "unchanged: tunnel to map 3",
+    "I-12": "unchanged: tunnel to the south hut open",
+    "H-13": "unchanged: passage to map 3 open and faded",
+    "I-13": "south hut's four western pillars in the dark line, places unchanged",
+    "J-12": "unchanged: tunnel to map 3 open",
+    "K-12": "unchanged: loop's south wall",
+    "J-13": "south hut's eastern pillars in the dark line, pillar-3 just clear of the dashed wall; the way past the passage and the dark band are as before"
+   },
+   "summary": "The decorator's two fixes are right: the hut pillars have the dark line, and the stones in both halls are round or square as in the texture. Nothing else changed and nothing new is wrong. Two low blemishes stay open at the passage to map 3 beside the south hut."
   }
  ],
  "findings": [
@@ -109,6 +153,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not touched yet, as the cartographer did not run: floor-10 still starts at x 1276, and wall-2 still stops in the open at (1262, 1664)."
     }
    ]
   },
@@ -140,6 +191,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The dark band at y 1662 to 1664 still crosses the tunnel floor."
     }
    ]
   },
@@ -184,6 +242,13 @@
       "hut-south-pillar-7",
       "hut-south-pillar-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All sixteen pillars have rm-s-building and look as dark as the lantern pillar and the walls; their places are the same."
     }
    ],
    "role": "decorator",
@@ -216,7 +281,7 @@
    "category": "design",
    "title": "The pillars of the round chambers are paler than on the other maps",
    "text": "The eight pillars round each of the two round chambers have the pale brown line of a decoration. The same pillars on 160/2 (L-12) and 160/8 (H-6), and those of the chamber on 160/5, have the dark brown line of the walls. One kind of thing has one style (Z-01). Give these sixteen circles rm-s-building, as pillar-1 to pillar-6 on 160/5 have. Also in: J-13.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -250,6 +315,13 @@
       "stones-north-2",
       "stones-north-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both big blocks carry the circle of their pillar. The round stones (north-2, north-5, great-2, great-4) are circles, and great-5 is the square half of the old great-2. The texture and the heights show the same shapes; the three stones left square are square there. The likeness to 160/2 was not seen from here."
     }
    ],
    "role": "decorator",
@@ -270,7 +342,7 @@
    "category": "design",
    "title": "The stone ruins have no round pillars, as they have on 160/2",
    "text": "The ruins in the two halls are of the same kind as those on 160/2, where round stones are circles and the big block has the circle of the pillar that stands on it. Here every stone is a square. In the texture stones-great-4 is round, stones-great-2 is two stones, the northern one round, and the blocks stones-great-1 and stones-north-1 carry a round pillar. Draw them as on 160/2: a circle of radius 4 on each of the two blocks, and circles for the round stones; look at the other small stones in the texture as well. Also in: G-6.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
