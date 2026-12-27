@@ -1,23 +1,21 @@
 # Jugner Forest [S], round r0
 
-No remarks and no findings. The drawing is the original's; only the places that differ are changed.
+No remarks and no open findings. The run is for the regeneration ticket on E-11 (#350): land that people can no longer reach behind a closing is left out.
 
 ## Changed
-- Exits: new caves to Vunkerl Inlet at L-6, L-9 and I-12, the last with the new ground west of J-12. The caves at E-6 and J-8 now end. The west way at E-11 is shut by a palisade.
-- Seven gates, each with an opening as wide as its door.
-- Palisades. Those at K-7 and J-9 shut off whole areas, which stay drawn with lines at half opacity.
-- I-8: the guard house is gone, a round orc tower stands there.
-- L-7 and J-9: the lines of the original's crystals are gone. J-10: the rock spike follows the traced line.
+- K-7: the map ends at the palisade `wall-58`. The land east of it is gone: its floor, its walls (`wall-35`) and the rock in it (`wall-tfe06f`).
+- J-9: the map ends at the palisade `wall-59`. The pond land east of it is gone: its floor, its walls (`wall-33`) and the hole for the pond.
+- D-11: the map ends at the palisade `wall-60`. The way west of it is gone: `floor-2`, `wall-67` and `wall-68`. This also settles F006, the straight cut in that floor.
+- The floor now ends exactly on the three palisades, and each palisade joins the rock walls at both ends.
 
-## Left out on purpose
-- The orc watch platforms and shortest fences: about 10 px each, and not on the game map.
+## Left as it was
+- The north shore of Lake Mechieume, with paler lines (`wall-1`). Nobody reaches it, but rocks close it and no gate, wall or palisade, and the original has it the same way.
+- The caves at E-6 and J-8, where people can still walk in to the end.
+- The ways behind the seven gates, and the palisades people can walk round.
+
+## For the decorator
+- The pond at J-9, and all names, trees and other stencils in the three areas that are gone.
 
 ## Unsure
-- The game map shows no palisades or gates. The areas at K-7 and J-9 are drawn as out of reach because the game data has no way in.
-- The far ends of the new caves, past the exits, are short straight pieces: the game map draws none.
-
-# Round r1
-- F001: `ledge-4` is gone, so the way to East Ronfaure is open.
-- F003: the palisade at G-6 is drawn (`wall-66`), with both ends open.
-- F004: the shut way at E-11 is plain floor now, with its sides at half opacity (`wall-67`, `wall-68`).
-- Unsure: the floor at E-11 now stops at x 536 with a straight open edge. Only the way past an exit fades out, and that kind of piece cannot have lighter sides.
+- Spore Hollow: the game map prints the name between the valley at L-6, which is open, and the land at K-7, which is gone. The data does not say which of the two it names.
+- The game map still shows all three areas as open. The palisades and the missing way in come from the game's data.
