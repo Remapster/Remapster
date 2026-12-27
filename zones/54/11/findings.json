@@ -125,6 +125,55 @@
     "F-12": "unchanged and clean: south end of the big cave"
    },
    "summary": "All seven findings of the last review are put right, and nothing new turned up in the changed cells or beside them. The way out to Caedarva Mire now agrees with its arrow, the missing rock columns are there, and the shore runs through to both ways to map 54/10. The map is ready for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:30Z",
+   "reviewed": {
+    "decor.svg": "2b7a846a8764017794f1db09c75306f45d501809",
+    "drawing.svg": "8129279e1345a5251c74a64b81243cd874753b57",
+    "labels.json": "ce25ac3f6cacbc5eb97f253744d8827b1d33ac17",
+    "map.svg": "455ec0e37ec12c1afcb19113f9a799ffa5b8bc5f"
+   },
+   "coverage": {
+    "I-6": "unchanged and clean",
+    "J-6": "unchanged and clean",
+    "I-7": "north wreck plain now: hull, deck edges and stairs only; bow edge ledge-18 in place, all three planks open",
+    "J-7": "bow edge runs round inside the hull as in the height map, bowsprit gone",
+    "J-10": "southeast reef has pale lines all round, the spur between the reefs keeps its full line; joints clean",
+    "K-10": "reef outline pale and joined in one line, clean",
+    "J-11": "reef's south end pale, clean",
+    "F-8": "the ways to 54/8 at floor-21, floor-22 and floor-23 have dashed sides and stay open",
+    "G-8": "west wreck plain with both bow edges, open at the stairs and planks; floor-23 dashed",
+    "F-9": "unchanged and clean, door _1i6 open",
+    "G-9": "unchanged and clean",
+    "H-10": "way to 54/7 at floor-24 dashed and open past door _1i4; ledge-7 and arrow as before",
+    "I-10": "unchanged and clean",
+    "I-11": "way to 54/7 at floor-25 dashed and open past door _1i3",
+    "H-8": "unchanged and clean",
+    "I-8": "unchanged and clean, covered way open",
+    "H-9": "south wreck plain, bow edges ledge-19 and ledge-20 open at the plank and the stairs",
+    "I-9": "unchanged and clean",
+    "J-8": "unchanged and clean",
+    "K-8": "unchanged and clean",
+    "J-9": "sides of the way from the closed southeast reef are pale like the reef; the other way and the shore keep full lines",
+    "K-9": "unchanged and clean",
+    "F-6": "way past the exit and arrow in line, clean",
+    "E-7": "unchanged and clean, both columns drawn",
+    "F-7": "unchanged and clean, way south to floor-22 open",
+    "G-6": "unchanged and clean",
+    "H-6": "unchanged and clean",
+    "G-7": "west wreck's bowsprit gone, floor whole beneath it; rest unchanged",
+    "H-7": "unchanged and clean",
+    "F-10": "unchanged and clean",
+    "G-10": "unchanged and clean",
+    "G-11": "unchanged and clean, all four columns drawn",
+    "G-5": "unchanged and clean",
+    "K-6": "unchanged and clean",
+    "K-7": "unchanged and clean"
+   },
+   "summary": "The four findings of the zone review are put right, and nothing new turned up in the changed cells or beside them. The southeast reef reads as a part nobody can reach, the three wrecks are plain with the edges of both raised decks, and the ways into the tunnels are dashed. The map is ready for the editors."
   }
  ],
  "findings": [
@@ -500,6 +549,13 @@
       "wall-t0d665",
       "wall-15"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The whole outline of the southeast reef is pale, with clean joints, and so are the sides of its way north, which stays open. The spur between the reefs keeps its full line."
     }
    ],
    "role": "cartographer",
@@ -520,7 +576,7 @@
    "category": "wrong",
    "title": "The south-east reef is drawn as if people could reach it",
    "text": "The curved reef from (1310, 1216) round to (1263, 1319) has walls at full strength and an open way north. The way leads to map 54/10 at (548, 1408), where the same reef has pale lines, as a part nobody can reach. 54/10 is right: a rock of about 15 to 22 yalms at (1240-1270, 1285-1325) closes this reef off from the rest of 54/11 (height map and 3D view from 1295,1275), and on 54/10 the rock at (530, 1360) closes the other end. Give these four walls data-unreached=\"1\" (F-03); split one where it goes on along floor people reach. The rock's own lines wall-56 and wall-t3e83d stay. The floor and the way on stay.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F009",
@@ -580,6 +636,13 @@
       "wreck-west.stair-5",
       "wreck-west.stair-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Hatches, mast dots and bowsprits are gone from all three wrecks. Hull, deck edges and stairs are left, and the stairs fit between the deck edges."
     }
    ],
    "role": "decorator",
@@ -611,7 +674,7 @@
    "category": "design",
    "title": "The wrecks have hatches, masts and bowsprits that those of the other maps lack",
    "text": "The wrecks here carry two hatches, two mast dots and a bowsprit each. Those of 54/1 and 54/10 are the same kind of ship, with the same masts and bowsprits in the game, and show only hull, decks and stairs. One kind of thing has one style on all maps of a zone (Z-01). The game map draws every wreck as a plain outline, so the plain ones are right: take out the ids named here. Hull, deck edges and stairs stay. Also in: G-8, I-7.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F010",
@@ -643,6 +706,13 @@
       "ledge-19",
       "ledge-20"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each bow deck has its edge where the height map drops from about 10 to 7 yalms, open at the stairs and, on the west and south wreck, at the plank."
     }
    ],
    "role": "cartographer",
@@ -664,7 +734,7 @@
    "category": "missing",
    "title": "The raised bow decks of the wrecks have no edge",
    "text": "wall-40 and wall-41 draw the edges of the raised stern deck, but the bow deck, as high (about 10 yalms), has none. 54/10 draws both ends (its ledge-1 to ledge-4). Add the bow's edges in the same way, open at the stairs and planks. Also in: G-8, I-7, the other two wrecks.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F011",
@@ -696,6 +766,13 @@
       "floor-24",
       "floor-25"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five ways have dashed sides and stay open. 3D views up from floor-22, floor-24 and floor-25 show rock overhead."
     }
    ],
    "role": "cartographer",
@@ -717,7 +794,7 @@
    "category": "design",
    "title": "Ways into the tunnels have solid sides here and dashed ones on the other map",
    "text": "The passages to 54/8 at (736, 1081), (736, 960) and (832, 1056) and the one to 54/7 at (1146, 1376) have solid sides here and dashed sides on the other map. Rock lies over the way at (736, 1050), seen in 3D, so its sides are dashed (E-02): put data-covered=\"yes\" on floor-21. Look at the other four in the same way and mark those that run under rock.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
