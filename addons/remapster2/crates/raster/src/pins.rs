@@ -284,7 +284,8 @@ impl PinFile {
             (there && !self.kept).then(|| self.folder.join("pins before.toml"))
         };
         whole::write(&path, pins::write(&new, zones).as_bytes(), |new| {
-            copy.iter().try_for_each(|copy| fs::copy(&path, copy).map(|_| ()))?;
+            // Whole or not at all: the disk may be full.
+            copy.iter().try_for_each(|copy| whole::write(copy, &fs::read(&path)?, |new| whole::replace(new, copy)))?;
             // The next try makes another one.
             whole::replace(new, &path).inspect_err(|_| {
                 copy.iter().filter(|_| !now.mistakes.is_empty()).for_each(|copy| _ = fs::remove_file(copy));
@@ -591,6 +592,13 @@ mod tests {
         b.change(None, Some(4));
         b.rest();
         assert_eq!(read(&folder.join("pins before.toml")).unwrap().pins, [pin(1), pin(3)]);
+        // The next one takes its place and is not written into it, so a full disk cuts none of them short.
+        fs::hard_link(folder.join("pins before.toml"), folder.join("the same file")).unwrap();
+        let mut c = Game::new(&folder);
+        c.change(Some(3), None);
+        c.rest();
+        assert_eq!(read(&folder.join("pins before.toml")).unwrap().pins, [pin(3), pin(4)]);
+        assert_eq!(read(&folder.join("the same file")).unwrap().pins, [pin(1), pin(3)]);
         fs::remove_dir_all(folder.parent().unwrap()).unwrap();
     }
 }

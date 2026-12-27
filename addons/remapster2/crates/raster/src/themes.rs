@@ -588,9 +588,10 @@ impl Themes {
     /// Reads one file and looks at it.
     fn read(&mut self, open: &Open, key: &str) {
         let (stamps, contents) = self.contents.entry(open.path.clone()).or_default();
-        let (content, later) = read(open, key, contents.get(key));
+        let (content, later) = read(open, key, contents);
         stamps.retain(|(other, _)| other != key);
-        if !later {
+        // Once there are fewer fonts it may fit, so whatever changes in the package next, it is looked at again.
+        if !later && !content.is_too_many {
             stamps.push((key.into(), open.files[key].stamp));
         }
         self.unread |= later;
@@ -739,7 +740,7 @@ impl Themes {
         let about = package(&open)?;
         let mut contents = Contents::new();
         for key in open.files.keys().filter(|key| kind(key).is_some()) {
-            let content = read(&open, key, None).0;
+            let content = read(&open, key, &contents).0;
             if let Some(mistake) = &content.mistake {
                 return Err(first(&(content.shown.clone(), mistake.clone())));
             }
@@ -822,7 +823,7 @@ fn has(of: &Use, widget: Widget, key: &str) -> bool {
 }
 
 /// Also whether it is worth another try in a moment.
-fn read(open: &Open, key: &str, before: Option<&Content>) -> (Content, bool) {
+fn read(open: &Open, key: &str, contents: &Contents) -> (Content, bool) {
     let most = match kind(key) {
         Some(Kind::Theme | Kind::Map) => TEXT,
         Some(Kind::Png) => marker::LIMIT,
@@ -830,5 +831,6 @@ fn read(open: &Open, key: &str, before: Option<&Content>) -> (Content, bool) {
     };
     let read = guarded(|| Ok(open.read(key, most))).unwrap_or_else(|_| Err(BROKEN.to_string().into()));
     let later = read.as_ref().is_err_and(|trouble| trouble.later);
-    (Content::new(key, open.shown(key), read.map_err(|trouble| trouble.says), before), later)
+    let (before, others) = (contents.get(key), look::fonts_cost(contents, key, open));
+    (Content::new(key, open.shown(key), read.map_err(|trouble| trouble.says), before, others), later)
 }

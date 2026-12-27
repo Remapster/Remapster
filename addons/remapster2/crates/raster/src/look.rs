@@ -32,6 +32,8 @@ static OURS: LazyLock<BTreeMap<String, Vec<u8>>> = LazyLock::new(|| {
     let read = |key: &String| open.read(key, zip::FILE).unwrap_or_else(|why| panic!("{key}: {}", why.says));
     open.files.keys().filter(|key| kind(key).is_some()).map(|key| (key.clone(), read(key))).collect()
 });
+/// Our fonts, for text without a theme.
+pub static PLAIN: LazyLock<FontdbResolver> = LazyLock::new(|| compose(Widget::Fullmap, None).1.fonts);
 /// Its only pack.
 const PACK: &str = "paper";
 /// What the pictures of one theme weigh together at most, as `svg::check` counts.
@@ -71,16 +73,20 @@ pub struct Content {
     pub now: Option<Bytes>,
     pub mistake: Option<Mistake>,
     weight: usize,
+    /// Of a font: what the look at it cost, and that it is one too many for its package.
+    cost: f32,
+    pub is_too_many: bool,
 }
 
 /// The files of a package, by their names in small letters.
 pub type Contents = BTreeMap<String, Content>;
 
 impl Content {
-    /// Looks at what a file has. `before`: what was read of it the last time.
-    pub fn new(key: &str, shown: PathBuf, read: Result<Vec<u8>, String>, before: Option<&Self>) -> Self {
+    /// Looks at what a file has. `before`: what was read of it the last time. `others`: what the other fonts of the package cost.
+    pub fn new(key: &str, shown: PathBuf, read: Result<Vec<u8>, String>, before: Option<&Self>, others: f32) -> Self {
         let good = before.and_then(|before| before.good.clone());
-        let mut content = Self { shown, good, now: None, mistake: None, weight: before.map_or(0, |b| b.weight) };
+        let weight = before.map_or(0, |b| b.weight);
+        let mut content = Self { shown, good, now: None, mistake: None, weight, cost: 0.0, is_too_many: false };
         let same = |bytes: &Vec<u8>| ours(key).filter(|ours| *ours == bytes);
         let bytes = match read {
             // One of ours that nobody changed, in our package or in a copy: it is in memory already, and nothing is wrong with it.
@@ -103,12 +109,30 @@ impl Content {
             content.now = Some(bytes); // whether that is good depends on what is below it
             return content;
         }
-        match check(key, &bytes) {
+        match check(key, &bytes).and_then(|weight| content.letters(key, &bytes, others).map(|()| weight)) {
             Ok(weight) => (content.good, content.weight) = (Some(bytes), weight),
             Err(mistake) => content.mistake = Some(mistake),
         }
         content
     }
+
+    /// Whether the letters of a font are good, and what the look at them costs. Of a picture: nothing.
+    fn letters(&mut self, key: &str, bytes: &Bytes, others: f32) -> Result<(), Mistake> {
+        let Bytes::Read(bytes) = bytes else { return Ok(()) };
+        if kind(key) != Some(Kind::Font) {
+            return Ok(());
+        }
+        let looked = guarded(|| Ok(font::letters(bytes, &PLAIN, font::ALL - others)));
+        let looked = looked.unwrap_or_else(|says| font::Looked { mistake: Some(says), ..Default::default() });
+        (self.cost, self.is_too_many) = (looked.cost, looked.is_too_many);
+        looked.mistake.map_or(Ok(()), |says| Err(Mistake { line: 0, says }))
+    }
+}
+
+/// What the fonts of a package cost, but for this one and those that are not in it any more.
+pub fn fonts_cost(contents: &Contents, but: &str, open: &Open) -> f32 {
+    let others = contents.iter().filter(|(key, _)| *key != but && open.files.contains_key(*key));
+    others.map(|(_, content)| content.cost).sum()
 }
 
 fn is_text(key: &str) -> bool {
@@ -139,7 +163,7 @@ pub fn stem(key: &str) -> &str {
     file.rsplit_once('.').map_or(file, |(stem, _)| stem)
 }
 
-/// What is wrong with a picture or a font, or how much a picture weighs.
+/// What is wrong with a picture or a font, but for its letters, or how much a picture weighs.
 fn check(key: &str, bytes: &Bytes) -> Result<usize, Mistake> {
     let whole = |says: String| Err(Mistake { line: 0, says });
     let checked = guarded(|| {
@@ -153,10 +177,7 @@ fn check(key: &str, bytes: &Bytes) -> Result<usize, Mistake> {
                 whole("This picture has to be an SVG. Only those of the markers can be a PNG.".into())
             }
             Some(Kind::Png) => marker::read(bytes.as_ref()).map(|_| 0).or_else(whole),
-            Some(Kind::Font) => {
-                let letters = || if let Bytes::Read(bytes) = bytes { font::letters(bytes) } else { None };
-                font::mistake(bytes.as_ref()).or_else(letters).map_or(Ok(0), whole)
-            }
+            Some(Kind::Font) => font::mistake(bytes.as_ref()).map_or(Ok(0), whole),
             _ => Ok(0),
         })
     });

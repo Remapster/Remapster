@@ -10,7 +10,7 @@ use rm_core::{
 };
 use rm_raster::{Folders, Worker, zip};
 use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
-use std::{fs, path::PathBuf, sync::Arc, time::Duration};
+use std::{fs, io::Read, path::PathBuf, sync::Arc, time::Duration};
 
 /// A folder for the settings and one for the themes, to write in.
 struct Here(PathBuf);
@@ -945,6 +945,49 @@ fn a_package_cannot_fill_the_chat_or_the_memory() {
     }
     here.write("b/package.toml", about("b", "1"));
     run.says(&["more than 12 MB"]);
+}
+
+/// A font with the same face so many times.
+fn many_faces(font: &[u8], count: u8) -> Vec<u8> {
+    let (mut font, start) = (font.to_vec(), 12 + 4 * u32::from(count));
+    let tables = usize::from(font[5]);
+    for entry in font[12..].chunks_mut(16).take(tables) {
+        let at = u32::from_be_bytes([entry[8], entry[9], entry[10], entry[11]]) + start;
+        entry[8..12].copy_from_slice(&at.to_be_bytes());
+    }
+    let starts = start.to_be_bytes().repeat(count.into());
+    [&b"ttcf\0\x01\0\0\0\0\0"[..], &[count], &starts, &font].concat()
+}
+
+#[test]
+fn a_font_that_would_hold_up_the_map_is_left_out_and_chat_names_it() {
+    let here = Here::new("slow-fonts");
+    here.example("moonlight");
+    let mut run = here.wearing("moonlight/moonlight", OURS);
+    run.says(&[]);
+    // One face of it was drawn for minutes.
+    let mut slow = Vec::new();
+    let packed = &include_bytes!("../../../tests/slow-letters.ttc.zst")[..];
+    ruzstd::decoding::StreamingDecoder::new(packed).unwrap().read_to_end(&mut slow).unwrap();
+    slow[11] = 1;
+    here.write("moonlight/moonlight/fonts/slow.ttc", &slow);
+    run.says(&["themes/moonlight/moonlight/fonts/slow.ttc: The letters of this font take too long to draw."]);
+    here.remove("moonlight/moonlight/fonts/slow.ttc");
+    run.go();
+    // Each of these is a good one, and all together they have 240 faces. Without some of them there is room for the others.
+    let ours =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../themes/paper/paper/fonts/UncialAntiqua-Regular.ttf");
+    let faces = many_faces(&fs::read(ours).unwrap(), 8);
+    let name = |n: usize| format!("moonlight/moonlight/fonts/{n:02}.ttc");
+    (0..30).for_each(|n| here.write(&name(n), &faces));
+    let (_, said) = run.go();
+    assert!(!said.is_empty() && said[0].contains("take too long together"), "{said:#?}");
+    (0..20).for_each(|n| here.remove(&name(n)));
+    let (_, said) = run.go();
+    assert!(!said.iter().any(|line| line.contains("too long")), "{said:#?}");
+    here.write("moonlight/moonlight/theme.toml", "[text]\nfont = \"Uncial Antiqua\"\n");
+    assert_eq!(run.go().1, [""; 0]);
+    assert_eq!(run.theme(MINI).text.font, "Uncial Antiqua");
 }
 
 #[test]
