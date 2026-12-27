@@ -1,0 +1,28 @@
+{
+ "format": "remapster-findings/2",
+ "map": "92/15",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:02Z",
+   "reviewed": {
+    "decor.svg": "bd333b31416c153a15e34e8eff7eb7f41858d279",
+    "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "07dd35fd52bcd246018100a0d5080c89da7e2f92"
+   },
+   "coverage": {
+    "S1": "place 2: chamber outline as on the original and the game map; the new lamps and ornament are too small to draw",
+    "S2": "places 1, 3 and 4: chambers and tunnels as on the original, the game map and the texture. No hole or drop to draw for the gone ground, and the lamp and ornament are too small to draw",
+    "S3": "place 5: the barricade at x 1088 spans the tunnel from side to side in mg view, so the closed wall is right (E-01, E-11). Nothing is drawn behind it; the stairs beside it still fade out",
+    "S4": "place 6: the tunnel follows the texture down to door _2k6, which is open, and runs on fading as a passage. floor-11 and floor-12 are the short ways past the doors (E-02). The spot reach names at (1561, 960) is the frame beside door _2k5, harmless",
+    "S5": "place 7: tunnel, neck at door _2k4, chamber and door _2k5 match the texture and mg view. Walked through, so floor with walls is right; both doors are open",
+    "whole": "beside the original only the three listed ways differ, and the exit names and arrows are rightly gone. The game map and texture show no other way, water or building. Lint, doors and labels are clean; the 6 drops beside walked floor are 1.0 to 1.5 yalm and about 1 yalm long, at uneven ground and the listed vents and statues, no ledges"
+   },
+   "summary": "The map follows its original and changes it only where the game differs: the west tunnel ends at a barricade, and the two east ways run on to doors and passages to 92/0. No fault found. Whether players can get into the west part cannot be settled from this map's data; see the report."
+  }
+ ],
+ "findings": []
+}
