@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -57,8 +57,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e19f3557e5a8d4a10c00544bb4331d4fd2f12f70",
+      "drawing.svg": "4b603bf0a0d0a7e49676f4c388c312aabd197133",
+      "labels.json": "5bd1cd8ce1636b98340c2b9041618ca53db796ff",
+      "map.svg": "cea0773e90c7c1695453f87f76b81a3dfbf8fb97"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "F-9/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The light border of the red arrow pales the palisade and the walls"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+      "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+      "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+     },
+     "cartographer": {
+      "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+      "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+      "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+      "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+      "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+     },
+     "decorator": {
+      "drawing.svg": "4b603bf0a0d0a7e49676f4c388c312aabd197133",
+      "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+      "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+      "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+      "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+      "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -71,6 +121,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
