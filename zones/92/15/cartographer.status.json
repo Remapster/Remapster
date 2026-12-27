@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "cartographer",
@@ -19,12 +19,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9dd1f47b0c894ee31d3edb30187d19df3759c71d",
+    "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+    "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+   }
   }
  ],
  "handoff": [
   {
    "id": "west-barricade",
-   "text": "Exit H-7 is gone. The tunnel now runs on as plain floor to a barricade that fills its whole width at x 1088 (seen in mg view), and a wall closes it there. The game map still lets it run on and fade a little further; that is left out on purpose, as is the tunnel and chamber behind the barricade. No exit name or arrow here.",
+   "text": "Exit H-7 is gone (brief, row 5). The tunnel runs on as plain floor to a gate with a keyhole that fills its whole width at x 1088 (seen in mg view), and a wall closes it there (E-01, E-11). The gate is not among the brief's doors, so it is taken as closed for good; if the game does open it, the wall across should go. The game map lets the tunnel run on and fade a little further; that is left out on purpose, as is the tunnel and chamber behind the gate. No exit name or arrow here. See F001.",
    "applies_to": {
     "box": [
      1030,
