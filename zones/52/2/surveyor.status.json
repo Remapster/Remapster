@@ -1,0 +1,163 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ground 0.999, tunnels 0.992; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+    "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "high-ground",
+   "text": "The data counts the wooded high ground round the mainland valley (about 18 to 32 yalms high) as floor people reach, so the ground trim shows it. The game map draws only the valley, the narrow way south and the hollow at its end as floor, with hills round them. I found no proof either way in the pictures, so nothing is marked as not floor. Decide the outer edge by the game map's shape and the cliff lines, not by the straight tile edges of the ground.",
+   "applies_to": {
+    "box": [
+     232,
+     264,
+     304,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "straight-edges",
+   "text": "The straight, stepped outer edges of the ground in both areas are where the zone's geometry ends. They are no walls. The coast on the game map has no geometry and no water surface in the data.",
+   "applies_to": {
+    "box": [
+     152,
+     152,
+     304,
+     357
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels",
+   "text": "The tunnels trim shows the ways under the high ground to the exits: three on the mainland (north, east, south) and three on the island (Halvung, Alzadaal Undersea Ruins, Mamook). They are covered ways. The game map draws only their mouths, or a short piece. The other ground in that trim is left over from the cut; take open ground from the ground trim.",
+   "applies_to": {
+    "box": [
+     178,
+     154,
+     302,
+     357
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "halvung-side",
+   "text": "The data says no path reaches the island's west part and the tunnel to Halvung. The game map draws that part as floor and the exit to Halvung lies there, so it belongs on the map. Both trims show the way; the walkable layer does not have it. Use the game map's shape and the cliff lines.",
+   "applies_to": {
+    "box": [
+     170,
+     154,
+     200,
+     202
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-woods",
+   "text": "Trees and undergrowth are removed in both trims, because they stand over the floor. The game map draws no single trees here. The mountain cliffs north-east of the mainland stay in the ground trim; the tunnels trim removes them where they cover the way.",
+   "applies_to": {
+    "box": [
+     152,
+     145,
+     325,
+     360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "strip-west",
+   "text": "One strip of 20.6 square map units at 3 to 4 yalms shows in no trim. It lies under other ground at the island's west edge, nobody reaches it, and the game map draws no floor there.",
+   "applies_to": {
+    "box": [
+     154,
+     192,
+     160,
+     200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-tunnel",
+   "text": "The tunnel at the south end of the mainland has a door (_1g2) but no exit in the brief. Where it leads is not known to me; draw it as a covered way and check its label.",
+   "applies_to": {
+    "box": [
+     258,
+     340,
+     265,
+     357
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+    "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+   },
+   "outputs": {
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f"
+   }
+  }
+ ]
+}
