@@ -1,0 +1,198 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spine-floor",
+   "text": "Drogaroga's Spine is not drawn here: the floor and the ledge run on under it, so it can lie over them as one landmark from about (576, 936) to (1440, 1008). It needs the landmark to make sense: at both ends the bone lies on the ground and people walk round it, though the plain floor looks open there. compose lays some shadow north of the ledge at x 1120 to 1260; the height of the bone seems to cause it, the ground is really lower to the south.",
+   "applies_to": {
+    "box": [
+     576,
+     928,
+     1440,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "second-bone-floor",
+   "text": "The second bone lies on plain floor here; it is a landmark to draw, and people walk round it.",
+   "applies_to": {
+    "box": [
+     504,
+     712,
+     580,
+     832
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "road-banks",
+   "text": "The short ledges in the group road-banks are the steep outer banks of the sunken road, 4 to 9 yalms high, only where the walkable floor breaks off for 24 px or more. Elsewhere people walk up the bank, so there is no line. The game map shows the road as a light band without banks. With the road drawn, the ledges lie along its edge.",
+   "applies_to": {
+    "box": [
+     520,
+     600,
+     1240,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canyon-steps",
+   "text": "Each canyon step of Galesmouth is one line at its upper edge. The foot lies 3 to 6 px beside it, so tools that list drops name the foot as a drop with no line. The open ends are where people walk round the step.",
+   "applies_to": {
+    "box": [
+     640,
+     990,
+     1310,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-ways",
+   "text": "Fourteen narrow spots, 3 to 6 px wide in the data, are drawn 2 to 3 px wider on each side so that they read as open: the ways to Sauromugue Champaign, Tahrongi Canyon and Zi'Tah, and the gaps beside the rock islands.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "zitah-way",
+   "text": "The way to The Sanctuary of Zi'Tah goes on past the walkable data, by the height map, as far as the game map draws it.",
+   "applies_to": {
+    "box": [
+     1516,
+     470,
+     1616,
+     536
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "castle-way",
+   "text": "The way into Castle Oztroja is a covered way under rock. Its last 20 px, past x 1513, have no floor in the data: they make up the short piece an exit needs. The three towers east of it are not drawn.",
+   "applies_to": {
+    "box": [
+     1484,
+     1008,
+     1568,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outpost-house",
+   "meant": true,
+   "text": "The small square is the house of the outpost, which nobody can enter: an outline only. The floor inside it is no island people should reach.",
+   "applies_to": {
+    "box": [
+     655,
+     672,
+     678,
+     694
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-rocks",
+   "text": "Some dozens of cacti and single rocks under 6 px wide are left out and lie under plain floor, as on the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   },
+   "outputs": {
+    "drawing.svg": "e4e8dcba1c0ad760f6d1be2e6ed745a5e2f67648"
+   }
+  }
+ ]
+}
