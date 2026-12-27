@@ -59,6 +59,41 @@
     "J-12": "only the bend of the covered way's dashed side, as the tunnel's end in the data; clean"
    },
    "summary": "The map is close to done: cliffs, river, bridges, roads, city wall and both exits match the data and the game map, and every way is open. One rock in the hidden basin is missing. The rest are blemishes: a tree on a road crossing, a hill symbol against a rock's line, and square wall ends."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:02Z",
+   "reviewed": {
+    "decor.svg": "580849d05c59888e598e37c653dfd9ad972d72d4",
+    "drawing.svg": "c30d61b71c8c358fdbc2e75cbfca7b88e8bc6752",
+    "labels.json": "db040a1787ae48087480a88bcd9b84718050e080",
+    "map.svg": "bd72af4dd27efa36f4dd76be16aa674717b226a8"
+   },
+   "coverage": {
+    "I-5": "unchanged; clean",
+    "J-5": "unchanged; clean",
+    "I-6": "unchanged; clean",
+    "J-6": "hill-13 now stands clear of wall-28 on open ground; clean",
+    "K-5": "unchanged; clean",
+    "K-6": "unchanged; clean",
+    "I-7": "unchanged; clean",
+    "J-7": "unchanged, mouth of the covered way open; clean",
+    "I-8": "unchanged; clean",
+    "J-8": "unchanged; clean",
+    "K-7": "unchanged; clean",
+    "L-7": "unchanged; clean",
+    "K-8": "both rocks, wall-29 and wall-70, are closed outlines at the data's rock, with open grass between them; clean",
+    "L-8": "unchanged; clean",
+    "H-8": "unchanged; clean",
+    "H-9": "unchanged; clean",
+    "H-10": "unchanged; clean",
+    "I-9": "the road crossing is free, tree-32 stands clear south of wall-18; walls 17 and 18 still have square ends (F004)",
+    "J-9": "tree-32 keeps clear of the cliff; clean",
+    "I-10": "unchanged, the leader still ends in mid-water; wall-19 still has square ends (F004)",
+    "J-10": "unchanged; clean"
+   },
+   "summary": "The three faults for the cartographer and the decorator are fixed, and the changes brought no new ones. The map matches the data and the game map, and every way is open. Only the square ends of some ruin walls are left, a blemish for compose."
   }
  ],
  "findings": [
@@ -77,7 +112,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The basin's southern rock has no line",
@@ -101,6 +136,13 @@
       "wall-70",
       "floor-7"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both rocks have a closed outline at the rock in the texture, wall-29 at y 985 to 1000 and wall-70 at y 1016 to 1031, with the floor taken out and open grass between them."
     }
    ]
   },
@@ -119,7 +161,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "tree-32 hides the road crossing",
@@ -141,6 +183,13 @@
      "changed": [
       "tree-32"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree-32 stands south of wall-18, clear of road, wall and cliff; the road crossing is free."
     }
    ]
   },
@@ -159,7 +208,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "hill-13's foot runs into the rock's line",
@@ -181,6 +230,13 @@
      "changed": [
       "hill-13"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "hill-13 ends on open ground, clear of wall-28."
     }
    ]
   },
@@ -218,6 +274,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose draws them as before: in I-9 wall-17 is still square at both ends and wall-18 at its north end, and in I-10 wall-19 is too."
     }
    ]
   }
