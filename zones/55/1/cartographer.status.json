@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "36774c75763c58434310678a96fa90106e574d68",
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "trim.json": "a9b04c3af66886cf2b860885f7f4486520fa5dd4",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -63,7 +80,7 @@
   },
   {
    "id": "southeast-passage",
-   "text": "Known difference from the game map: it closes the beach here, but in the data the beach runs on south past two boulders to 55/2, so it is open. It needs its passage to 55/2. The ways to 55/2 the brief lists at (1398,1280) and (1405,1258) are water and wreckage beside it.",
+   "text": "Left open on purpose, against the game map. Two boulders fill the beach here in the zone view of mg view: they are most likely the door _1j2 the brief lists here, so a way that can open (R-07). They have no body in the collision data, while every fixed rock tested has one; the cave's two ends look the same, plugged by rock at the doors _1j7 and _1j8. Whether it opens in a given mission the data here does not say. It needs its passage to 55/2; draw no boulders in it. The ways to 55/2 the brief lists at (1398,1280) and (1405,1258) are water and wreckage beside it.",
    "applies_to": {
     "box": [
      1350,
@@ -83,7 +100,7 @@
   },
   {
    "id": "cave-passages",
-   "text": "Known difference from the game map: the north cave is open north (55/9) and east (55/2), as in the data. The game map shows it closed.",
+   "text": "Known difference from the game map: the north cave is open north (55/9) and east (55/2). In the zone view a rock plugs each end, at the doors _1j7 and _1j8 of the brief, most likely the doors themselves; the floor and the collision data run through. See southeast-passage.",
    "applies_to": {
     "box": [
      1030,
@@ -216,7 +233,7 @@
   },
   {
    "id": "ship",
-   "text": "The ship is a way between two beaches, so its deck is floor, with the hull as its edge. The lines at the stern are the raised deck, about 3 yalms up. Stairs: at the stern deck near (1191,1123), and at the bow deck near (1200,1097) and (1210,1099).",
+   "text": "The ship is a way between two beaches, so its deck is floor, with the hull as its edge. The lines at the stern are the raised deck, about 3 yalms above the main deck; the side decks beside it are dead ends, closed at the hull. The only way up is the stairs near (1190,1125), in the gap of the lines. Stairs also at the bow deck near (1200,1097) and (1210,1099).",
    "applies_to": {
     "box": [
      1170,
@@ -270,6 +287,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "ship-ramps",
+   "text": "Rocks that carry the gangways, with a ledge along their steep sides. People climb the north one from the north-west, between the ends of its two ledges near (1186,1046), and the south one from the west and south-west, between its ledges near (1189,1190). Sloping rock, no stairs.",
+   "applies_to": {
+    "box": [
+     1172,
+     1040,
+     1212,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-rocks",
+   "text": "The closed outline in the middle of each round island is a rock people walk round, not a hole. The other one is near (932,1182).",
+   "applies_to": {
+    "box": [
+     986,
+     852,
+     1006,
+     870
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -286,6 +341,21 @@
    },
    "outputs": {
     "drawing.svg": "53b309bc7ae541a6f88daae24c957bddde84579b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "36774c75763c58434310678a96fa90106e574d68",
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "trim.json": "a9b04c3af66886cf2b860885f7f4486520fa5dd4",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   },
+   "outputs": {
+    "drawing.svg": "cc75bbb01d6db165b442989e217fbd7b505c6151"
    }
   }
  ]
