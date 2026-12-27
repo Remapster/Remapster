@@ -1,0 +1,216 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cliffs-from-heights",
+   "text": "The traced lines are only short pieces at the cliffs, so none is used there. The cliff lines follow the height data, about half way up each cliff. Where Scorchvale lies about 8 yalm higher, the line lies higher too.",
+   "applies_to": {
+    "box": [
+     395,
+     555,
+     1690,
+     1520
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "revelation-rock",
+   "text": "The rock's slopes are floor people can walk up; only the sheer top in the middle is paper, as on the game map. The short strokes round it are real ledges of about 2 yalm, simplified and fewer than in the data. The pond lies on the slope at about (917, 868), beside the top: it is still to be drawn.",
+   "applies_to": {
+    "box": [
+     860,
+     800,
+     1055,
+     990
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-plateau",
+   "text": "Not on the game map: a high plateau with one more ruin and the exit z3hc to Quicksand Caves. It lies about 10 yalm over Scorchvale, and a cave (dashed) leads up to it from Scorchvale. From its north and east edge people could drop down to Scorchvale, never back up. The heights here are over the range of the height picture, so its south and west edge is taken from the texture and the 3D view.",
+   "applies_to": {
+    "box": [
+     425,
+     1385,
+     570,
+     1585
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-ways",
+   "text": "Dashed pairs of lines on the sand are the ruin ways and caves under it. People walk over them on the sand, so they cut nothing off; svgq reach counts them as walls and then calls parts and exits not reachable. The short closed ones beside the trenches are small covered chambers.",
+   "applies_to": {
+    "box": [
+     395,
+     660,
+     1340,
+     1590
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-desert",
+   "text": "The strips past the ledges are the low desert outside, 10 yalm down, which nobody walks. The game map draws them as fading floor, so they are drawn that way. They are no exits and get no arrow.",
+   "applies_to": {
+    "box": [
+     570,
+     565,
+     1670,
+     1100
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors-as-blocks",
+   "text": "Doors _3h1 to _3h4 are the four coloured pillars of the hall; _3h5 to _3h8 are small stone blocks at the closed ends of trenches. Nobody goes through any of them, so the walls have no opening there. Only _3h0 is a real door.",
+   "applies_to": {
+    "box": [
+     495,
+     740,
+     1175,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-court",
+   "text": "The square court has steps down round the middle (the thin brown square, as on the game map) and a square shaft about 4 yalm deep in the centre, drawn as a pit.",
+   "applies_to": {
+    "box": [
+     1065,
+     969,
+     1111,
+     1015
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "steps-in-ruins",
+   "text": "The trenches have short low flights across them, for example at (1104, 899), (1140, 975), (1244, 925) and (497, 1346), and rubble ramps at their open ends.",
+   "applies_to": {
+    "box": [
+     435,
+     680,
+     1275,
+     1500
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scorchvale-dead-end",
+   "text": "The short dashed cave here ends blind in the data, and no exit is listed for it.",
+   "applies_to": {
+    "box": [
+     740,
+     1480,
+     790,
+     1525
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   },
+   "outputs": {
+    "drawing.svg": "c08b548956943a109cd5ce8890b5b2d525975b50"
+   }
+  }
+ ]
+}
