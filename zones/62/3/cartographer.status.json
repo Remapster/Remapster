@@ -19,85 +19,26 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+    "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+    "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+    "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+    "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "lava-lake",
-   "text": "The two outlined areas without floor, west and east of the path, are one lava lake, 10 yalms or more under the path. They are left without floor and without a pit mark on purpose: the game map paints them gold, and the decorator fills them as lava. The fill can run right up to the wall lines.",
-   "applies_to": {
-    "box": [
-     708,
-     1272,
-     958,
-     1469
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lake-pillars",
-   "text": "The rock pillars and stumps in the lake are left out, as on the game map. The big one west of the path is only seen as the path's bend at 843,1345. They are solid rock, if a landmark is wanted.",
-   "applies_to": {
-    "box": [
-     720,
-     1280,
-     936,
-     1456
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pools",
-   "text": "Lava pools in the halls and round chambers have plain floor drawn under them and no line, as pond edges inside the floor are the decorator's. Banks are about 3 yalms high in the pictures, so a pool needs its edge if it is drawn. Middles, in px: 1268,723; 1286,762; 1326,757; 1156,770; 1276,893; 1012,979; 1018,1016; 979,1035; 979,1099; 1012,1078; 1016,1099; 1148,1021; 1084,1149; 706,1274; 685,1140; 659,1163; 1349,578. The game map draws none of these.",
-   "applies_to": {
-    "box": [
-     643,
-     557,
-     1376,
-     1300
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "twin-pools",
-   "text": "The game map draws two small loops here: two lava pools with a narrow rock bridge between them, about 5 yalms down. Plain floor is drawn under them and the decorator adds both pools. West pool about 964,1202 to 988,1232, east pool about 996,1200 to 1020,1229. They touch the cave walls. The two dark arms outside the walls are roofs over lava channels and are left out.",
-   "applies_to": {
-    "box": [
-     962,
-     1198,
-     1022,
-     1234
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
   {
    "id": "north-branch",
    "text": "The round chamber and the blind tunnel south of it are not on the game map, which stops at the door. They are walked floor in the data. The tunnel ends blind and does not join the passage just south of it.",
@@ -191,6 +132,82 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits",
+   "text": "Every lava lake and pool is now a closed pit line and compose fills it brown: lakes wall-8 and wall-9, pools wall-14 to wall-32. Nothing of the decorator's belongs on them: no gold, no fill, no edge.",
+   "applies_to": {
+    "box": [
+     643,
+     557,
+     1376,
+     1469
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lake-pillars",
+   "text": "The light shapes in the two lakes are rock pillars that go up to the roof, not floor and not islands to reach. Two of them lean on the path, at 822,1346 and 855,1398. They have the path's wall on one side and the lake's line on the other. The small stumps are left out.",
+   "applies_to": {
+    "box": [
+     733,
+     1287,
+     930,
+     1449
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools-at-walls",
+   "text": "The twin pools and the two small pools at the mouth of the east way end on the cave wall. In the picture a strip of 1 to 4 px lies between, too thin to draw. The way between the two small pools is open.",
+   "applies_to": {
+    "box": [
+     962,
+     1068,
+     1024,
+     1232
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crescents",
+   "text": "In both crescent pools the rock in the middle is drawn a little slimmer than it is, so that the lava's narrow arms stay open between their lines. It is joined to the floor by its neck.",
+   "applies_to": {
+    "box": [
+     998,
+     742,
+     1306,
+     1037
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -207,6 +224,21 @@
    },
    "outputs": {
     "drawing.svg": "d8ec1666d4e03a1fbeeaea7d2e85b2a0a242613c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+    "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+    "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+    "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+    "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+   },
+   "outputs": {
+    "drawing.svg": "548a38c4ee83869e70a0a705fb087caebfb9213d"
    }
   }
  ]
