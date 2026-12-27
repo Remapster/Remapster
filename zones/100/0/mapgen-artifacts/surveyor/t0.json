@@ -1,0 +1,172 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole open field with its cliffs, the city wall, gates and towers as the game map draws them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_ron_w01_h",
+      "_ron_w02_h",
+      "_ron_w03_h",
+      "_ron_w04_h",
+      "_ron_w05_h",
+      "_ron_w06_h",
+      "_ron_w10_h",
+      "_ron_w11_h",
+      "_ron_w11b_h"
+     ],
+     "why": "trees and dead branches (_ron_w*): their crowns hide 40% of the ground people walk on"
+    }
+   ]
+  },
+  {
+   "name": "inside",
+   "why": "floor under a roof: in the wall arm and the south gate arch, both city gates, two towers and the mouths of two caves",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      257,
+      161,
+      279,
+      167
+     ],
+     "h": [
+      61,
+      72.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      275,
+      169,
+      289,
+      175
+     ],
+     "h": [
+      61,
+      64
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      283,
+      188,
+      298,
+      197
+     ],
+     "h": [
+      61,
+      64
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      305,
+      215,
+      311,
+      228
+     ],
+     "h": [
+      49,
+      54
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      162,
+      241,
+      174,
+      247
+     ],
+     "h": [
+      37,
+      42
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      162,
+      119,
+      167,
+      127
+     ],
+     "h": [
+      63,
+      69
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      185,
+      189,
+      191,
+      195
+     ],
+     "h": [
+      51,
+      54
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      297.5,
+      345,
+      303,
+      351
+     ],
+     "h": [
+      1.5,
+      4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_ron_w01_h",
+      "_ron_w02_h",
+      "_ron_w03_h",
+      "_ron_w04_h",
+      "_ron_w05_h",
+      "_ron_w06_h",
+      "_ron_w10_h",
+      "_ron_w11_h",
+      "_ron_w11b_h"
+     ],
+     "why": "trees and dead branches (_ron_w*): their crowns hide 40% of the ground people walk on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "wall tops, gate roofs, tower storeys and cave rock over the floor inside"
+    }
+   ]
+  }
+ ]
+}
