@@ -16,6 +16,17 @@
    "sent": {
     "92/15": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:50Z",
+   "reviewed": {
+    "92/1": "a8eadd658ae3cacc9c8fd413fdebd670925c59b3",
+    "92/15": "07dd35fd52bcd246018100a0d5080c89da7e2f92"
+   },
+   "summary": "Nothing changed on either map since r0. The four stairways between 92/1 and 92/15 meet and are open on both, and names, walls and level of detail are of one hand. The one open finding, the wall at the west tunnels' east end, is accepted: the map is an alternate and that exit is gone here.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -37,7 +48,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "wall-2 closes the west tunnels' east end, where the tunnel goes on",
@@ -49,6 +60,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "accepted",
+     "text": "The wall across x=1088 is still there, and it is right. The cartographer and the map's reviewer both report from the brief, which I do not have, that 92/15 is an alternate and that this exit is listed as gone (row 5, H-7). So E-01 closes the way at the gate and E-11 draws nothing behind it. The gate is in the 3D view at that place, and doors.md does not list it. The difference from the game map is meant. Open it again if somebody knows from the game that the gate opens."
     }
    ]
   }
