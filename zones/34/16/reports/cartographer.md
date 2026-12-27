@@ -2,6 +2,9 @@
 
 First round: no remarks and no findings to answer.
 
+## Round r1
+- F001, fixed: the hall below the south balcony is marked as not reached, so its lines are paler. wall-110 is split for it; no shape was changed. The only change in the brief is the handoff notes it now repeats, which ask for nothing in the drawing.
+
 ## What I did
 - The palace is built from repeated pieces, so I measured each kind once from the traced lines, the texture and the walkable floor, and placed it at each spot (`scratch/build.py`). Whole px, built walls, one floor per area.
 - Compared with the walkable floor, nothing is drawn where there is none. What is left out is thin door sills, up to 12 px long.
@@ -24,4 +27,4 @@ First round: no remarks and no findings to answer.
 ## Unsure
 - The door with a crystal at the south end of the central corridor (1024,1146): closed here, perhaps a way out.
 - The doors into the north and south-east tower chambers: shut in the 3D model, drawn open after the game map.
-- Whether players can drop from the balcony to the hall below.
+- Whether players can drop from the balcony to the hall below. I found no proof of it. If they can, the mark from F001 has to come off and a red arrow is needed.
