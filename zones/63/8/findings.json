@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "63/8",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -233,6 +233,78 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-10",
+   "box": [
+    816,
+    1306,
+    1296,
+    1446
+   ],
+   "ids": [
+    "wall-tc3e3a",
+    "wall-t4ef87"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Lava pools are filled brown like the deep gorge",
+   "text": "wall-tc3e3a, wall-t4ef87 carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-10",
+   "box": [
+    816,
+    1306,
+    1296,
+    1446
+   ],
+   "ids": [
+    "wall-tc3e3a",
+    "wall-t4ef87"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Lava pools need the ochre lava fill",
+   "text": "Goes with the cartographer's finding on wall-tc3e3a, wall-t4ef87: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
+   "status": "open"
   }
  ]
 }
