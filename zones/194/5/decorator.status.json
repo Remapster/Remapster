@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5e96bcc000a87299ecf53adc762dcb08e331b44c",
+    "edges.geojson": "415c7a19648a56b15c524eafd4ba54b70d8624cf",
+    "features.geojson": "57398a960a74f1532f4fbcab150ac7bffd279b7e",
+    "frame.json": "9ab76c270a41cfa78ed4d41ffc55847d714614ed",
+    "trim.json": "c5a9f817b52f167b5166844a4cea9666f5d6a1d8",
+    "walkable.geojson": "122fba1048c33f9f60ea10882fb23a4bdbc329b0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5e96bcc000a87299ecf53adc762dcb08e331b44c",
+    "edges.geojson": "415c7a19648a56b15c524eafd4ba54b70d8624cf",
+    "features.geojson": "57398a960a74f1532f4fbcab150ac7bffd279b7e",
+    "frame.json": "9ab76c270a41cfa78ed4d41ffc55847d714614ed",
+    "trim.json": "c5a9f817b52f167b5166844a4cea9666f5d6a1d8",
+    "walkable.geojson": "122fba1048c33f9f60ea10882fb23a4bdbc329b0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-machine-drawn",
+   "text": "The stone dome is drawn in the round tower though the game map leaves out the whole west wing. It is two circles, as on 194/2, 194/3 and 194/4 (F004); its pedestals and the low step round it are left out on purpose.",
+   "applies_to": {
+    "box": [
+     716,
+     972,
+     756,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5e96bcc000a87299ecf53adc762dcb08e331b44c",
+    "edges.geojson": "415c7a19648a56b15c524eafd4ba54b70d8624cf",
+    "features.geojson": "57398a960a74f1532f4fbcab150ac7bffd279b7e",
+    "frame.json": "9ab76c270a41cfa78ed4d41ffc55847d714614ed",
+    "trim.json": "c5a9f817b52f167b5166844a4cea9666f5d6a1d8",
+    "walkable.geojson": "122fba1048c33f9f60ea10882fb23a4bdbc329b0"
+   },
+   "outputs": {
+    "decor.svg": "efba468eb8109741c878719b965610d9cf870579",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5e96bcc000a87299ecf53adc762dcb08e331b44c",
+    "edges.geojson": "415c7a19648a56b15c524eafd4ba54b70d8624cf",
+    "features.geojson": "57398a960a74f1532f4fbcab150ac7bffd279b7e",
+    "frame.json": "9ab76c270a41cfa78ed4d41ffc55847d714614ed",
+    "trim.json": "c5a9f817b52f167b5166844a4cea9666f5d6a1d8",
+    "walkable.geojson": "122fba1048c33f9f60ea10882fb23a4bdbc329b0"
+   },
+   "outputs": {
+    "decor.svg": "831147d93af559b41fe0618b2670e4c228a7013b",
+    "labels.json": "ca14f53e559a859a7152126dc817a2b6a21417fb"
+   }
+  }
+ ]
+}

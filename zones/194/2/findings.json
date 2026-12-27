@@ -1,0 +1,194 @@
+{
+ "format": "remapster-findings/2",
+ "map": "194/2",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:26Z",
+   "reviewed": {
+    "decor.svg": "3a9eca6cead33c7f09bc67c1b011b1551757cd53",
+    "drawing.svg": "21f598d9bddbfa9232653da210b16f2a13967423",
+    "labels.json": "580f0270ae9121d5bc261b4ce89302f22b8d2998",
+    "map.svg": "f6ddad5715ae9c8e0fd2896f083ff5dd30c295e0"
+   },
+   "coverage": {
+    "G-5": "round chamber and its corridor stand where the data has them; the domed machine is two circles with paper inside, and the steps on the north side are drawn; the flagged drops are the flanks of the machine, which has its outline, so no ledge is needed",
+    "G-6": "square room, wing, pillar and both cells match the data; doors _5e8, _5ek and _5el are open; _5e0 shows about 1 px wider on each side than the door, too little to matter; the free wall ends and the drops flagged beside them are the platforms' step sides, which is right",
+    "H-6": "west stairs and middle chamber match the data and the game map; door _neo is rightly shut, as no floor lies behind it and the game map has a closed wall; the middle platform is open at its steps",
+    "G-7": "four cells, each open at its door; walls join; the 1 yalm drops flagged at the cells are only 1 px long at the edge of a low step, no ledge needed",
+    "H-7": "south stairs run on past the exit and fade out before the cross hall, as on the game map; the two drops flagged along the stairs are the sides of the flight against its walls; arrow and name stand clear and where the game map has them",
+    "I-6": "east stairs, wing, platform and two cells match the data and the game map; doors _5em and _5en are open; walls join",
+    "J-6": "pillar, platform with its steps and two cells are right; doors _5eo and _5ep are open; the east wall is closed as on the game map",
+    "I-7": "two cells, open at doors _5et and _5es; walls join, nothing missing",
+    "J-7": "two cells, open at doors _5er and _5eq; walls join, nothing missing"
+   },
+   "summary": "The map matches the data and the game map: both wings, the middle chamber, the 14 cells and the south exit are where they belong, and every spot can be reached. The rooms north of the west wing, which the game map leaves out, are drawn from the data. The one finding is the name Lilac Tower, which the game map prints under its title and this map lacks."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:43Z",
+   "reviewed": {
+    "decor.svg": "d5cf5bba863d173c25ac35704e74fa8bd0312b65",
+    "drawing.svg": "21f598d9bddbfa9232653da210b16f2a13967423",
+    "labels.json": "c949f38ab8ed2e6c801d67e638ab7f07769ae04b",
+    "map.svg": "06e769b23b2cc17511267340adca3c3517ff34d5"
+   },
+   "coverage": {
+    "H-2": "the line under the title still reads Map #2; the name Lilac Tower now stands beside the drawing instead, so nothing is missing here",
+    "G-5": "the two stair lines north of the dome are gone; chamber, dome and corridor are whole",
+    "G-6": "unchanged and clean; the name Lilac Tower begins well east of the cell at c2 to d2",
+    "H-6": "Lilac Tower stands above the middle chamber, between two grid lines and clear of every wall; stairs and chamber are unchanged",
+    "G-7": "unchanged: four cells, each open at its door, walls join",
+    "H-7": "unchanged: south stairs run on past the exit and fade out, the arrow follows",
+    "I-6": "the end of the name Lilac Tower stands clear of the cell to its east; stairs, wing and cells are unchanged",
+    "J-6": "unchanged and clean: pillar, platform and two cells",
+    "I-7": "unchanged: two cells, open at their doors",
+    "J-7": "unchanged: two cells, open at their doors"
+   },
+   "summary": "The map matches the data and the game map, and every spot can be reached. The name Lilac Tower now stands above the middle chamber, clear of every line, and the two stair lines in the round chamber are gone. Nothing is left open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-2/b1",
+   "box": [
+    960,
+    195,
+    1088,
+    235
+   ],
+   "ids": [
+    "title.line"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "withdrawn",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Lilac Tower is missing under the title",
+   "text": "The game map prints ~Lilac Tower~ under its title banner, as the name of this whole map. The finished map has only Map #2 there, so the name is nowhere on it. Right would be Lilac Tower in the line under the title, in place of Map #2 or with it; which of the two is for the editors to settle. It is no label for a spot on the map, so the decorator was right to leave it out of labels.json.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "Duplicate of F002, which asked for the same name as a place label, as on 194/14. The label is there now, so the name is on the map and the line under the title needs no change."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Lilac Tower is now a place label above the middle chamber, between the two wings, centred at (1056, 742), between the grid lines at y 704 and 832.",
+     "changed": [
+      "place.lilac-tower"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Lilac Tower stands as a place label above the middle chamber, between the grid lines at y 704 and 832, and clear of every wall."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    842,
+    652,
+    1270,
+    861
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Lilac Tower is missing",
+   "text": "The game map prints ~Lilac Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room above the middle chamber, between the two wings, round (1056, 740).",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The two stair lines north of the dome are taken out.",
+     "changed": [
+      "stairs-round"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "stairs-round is gone; the round chamber shows only its wall and the dome."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-5",
+   "box": [
+    859,
+    655,
+    869,
+    663
+   ],
+   "ids": [
+    "stairs-round"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Two stair lines in the round chamber that the other maps do not have",
+   "text": "The round chamber with the dome is the same on 194/2, 194/3, 194/4 and 194/5: the four 3D views from its door are alike, dome, pedestals and low ring step. Only this map has two short stair lines north of the dome. The low step there runs round the whole chamber and is no flight that leads anywhere, and 194/3 and 194/4 leave it out (Z-01). Take out stairs-round.",
+   "status": "fixed"
+  }
+ ]
+}

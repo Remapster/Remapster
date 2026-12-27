@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c0edc3315e9357588d76ae8a36fa08e588a44206",
+    "features.geojson": "f6b11fb646ebe7282b906e907cdf36eedde897c2",
+    "frame.json": "a463d70fb98ca826044e517006e494c485fb4d09",
+    "trim.json": "7acc2cba4341fb9986ef8736bda9011714987c1e",
+    "walkable.geojson": "aedb333520ad6a2121e4f7c84f9686f891e7a3cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine",
+   "text": "A solid machine about 10 yalm tall stands in the middle of the chamber, with two horns to the east. The drawing has plain floor there on purpose: the floor goes on under it, and the game map does not show it. It would do as a landmark. The door _ne4 of the brief lies at it and is no doorway, so no wall or opening is drawn for it.",
+   "applies_to": {
+    "box": [
+     598,
+     790,
+     617,
+     810
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-round",
+   "text": "The chamber is one plain circle, as on the game map. Its ten shallow bays and the ribs between them are left out on purpose, and so are the gaps of the traced lines at the ribs: the wall is closed there. The only way out is east.",
+   "applies_to": {
+    "box": [
+     576,
+     768,
+     640,
+     832
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doorway",
+   "text": "The doorway _5ed is narrower than the vestibule and the tunnel, and is drawn at its true width. The game map draws it as wide as the corridor.",
+   "applies_to": {
+    "box": [
+     654,
+     786,
+     670,
+     814
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-east",
+   "text": "The passage to 194/5. The floor past the cut at x 704 ends at x 738, where the tunnel meets the big cave of 194/5. The game map also shows the west side of that cave; it belongs to 194/5 and is left out on purpose.",
+   "applies_to": {
+    "box": [
+     704,
+     786,
+     742,
+     814
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c0edc3315e9357588d76ae8a36fa08e588a44206",
+    "features.geojson": "f6b11fb646ebe7282b906e907cdf36eedde897c2",
+    "frame.json": "a463d70fb98ca826044e517006e494c485fb4d09",
+    "trim.json": "7acc2cba4341fb9986ef8736bda9011714987c1e",
+    "walkable.geojson": "aedb333520ad6a2121e4f7c84f9686f891e7a3cd"
+   },
+   "outputs": {
+    "drawing.svg": "111d3fd09f178d736aa8d759bc227cb4974c36c2"
+   }
+  }
+ ]
+}

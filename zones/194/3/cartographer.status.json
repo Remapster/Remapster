@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "05aad49bba4b456232f1646c4d9547b5dcb8b2fb",
+    "features.geojson": "c2325cb52f8df055d77ea7bad3a5a79e429e1e4b",
+    "frame.json": "4c3cc130f4559fee0f211d6a67ef758b5dde9ddb",
+    "trim.json": "255482436d977795e5866deced88edcee6bcd82d",
+    "walkable.geojson": "b8c6e88da8b701021d5799d010bf3c14a195e3e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "room-under-stairs",
+   "meant": true,
+   "text": "The room at I-8, its corridor and the round room lie at 0 yalm, under the entrance stairs (10 to 22 yalm up). People reach them from the ring's east side through the false wall _5e3 at (1133, 1056), below the stairs. The corridor from there to the room has exactly the width and place of the stairs above, so its walls and the opening cannot show. The stairs have no opening to the ring's east side or to the room: their solid sides there are right. A short label or note on the way in would help players.",
+   "applies_to": {
+    "box": [
+     1130,
+     1034,
+     1272,
+     1078
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-under-stairs",
+   "text": "The ring's east side runs on under the stairs. The game map draws a flat junction there; the solid sides of the stairs are meant.",
+   "applies_to": {
+    "box": [
+     1104,
+     1046,
+     1136,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs",
+   "text": "The zone line to East Sarutabaruta is at (1184, 1006), on the stairs. Past it only the floor up to y 928 is drawn, in context, as on the game map. The cross hall at (1152, 922) to (1216, 934) is past the line and left out on purpose. The way out goes north: the generated arrow in the preview points south, which is wrong; the game map has it at the north end of the stairs, pointing north.",
+   "applies_to": {
+    "box": [
+     1150,
+     918,
+     1218,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs, left as plain floor: north flights between about y 968 and y 1040 (x 1178 to 1190), and west flights between about x 1030 and x 1178 (y 1050 to 1062), with landings between. They go down to the south, then to the west. Each device platform has a small flight up its front.",
+   "applies_to": {
+    "box": [
+     1005,
+     964,
+     1192,
+     1064
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "device-platforms",
+   "text": "The pairs of short lines in the ring's four corners and at the far ends of the two chambers are the sides of the magic devices' platforms, 2.5 yalm high. The front between them is open, as the steps go up there; the short bits of front beside the steps are left out for want of room. A landmark on each, at (989, 989), (1123, 989), (989, 1123), (1123, 1123), (1056, 917) and (1056, 1195), would make sense of them.",
+   "applies_to": {
+    "box": [
+     979,
+     912,
+     1133,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The eight small closed squares in the ring are solid pillars up to the ceiling, not holes. They are drawn at the shaft, without the low foot.",
+   "applies_to": {
+    "box": [
+     986,
+     986,
+     1126,
+     1126
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dome",
+   "text": "The stone dome in the middle of the round room, about 6 yalm wide and 3 high, centre (1248, 1056), has no line here: it is a landmark for the decorator, with plain floor under it. The four holes round it are about 1 yalm wide, too small to draw.",
+   "applies_to": {
+    "box": [
+     1238,
+     1046,
+     1258,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "false-walls",
+   "text": "The ways to the north and south chambers go through false walls (_5e1, _5e2), 4.5 yalm wide in a corridor of 7.5. The openings are drawn as wide as the doors, but compose trims the 2 px stubs, so they look as wide as the corridor. The game map leaves out both chambers and the round room.",
+   "applies_to": {
+    "box": [
+     1040,
+     912,
+     1072,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "05aad49bba4b456232f1646c4d9547b5dcb8b2fb",
+    "features.geojson": "c2325cb52f8df055d77ea7bad3a5a79e429e1e4b",
+    "frame.json": "4c3cc130f4559fee0f211d6a67ef758b5dde9ddb",
+    "trim.json": "255482436d977795e5866deced88edcee6bcd82d",
+    "walkable.geojson": "b8c6e88da8b701021d5799d010bf3c14a195e3e9"
+   },
+   "outputs": {
+    "drawing.svg": "dae5f033920aa6f787ccb8f479f3378ad9c404bd"
+   }
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ruins 0.999; all floor 0.999); marked not floor, in none of these shares: 63.4 m.u.² of reached floor: ruins.ops[1] 59.4 (cornices along the walls and the crown of the machine in the round tower: the floor people walk on ends at 2.6 yalm); ruins.ops[2] 4 (the top of the stone dome in the round tower, part of the machine: nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "57398a960a74f1532f4fbcab150ac7bffd279b7e",
+    "frame.json": "9ab76c270a41cfa78ed4d41ffc55847d714614ed",
+    "walkable.geojson": "122fba1048c33f9f60ea10882fb23a4bdbc329b0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-left-off-game-map",
+   "text": "The game map does not draw the west wing: the round tower chamber, the square chamber and the corridor between them and the long hall. It is walkable floor in the data and the trim shows it, so it is drawn (floor the game map leaves out).",
+   "applies_to": {
+    "box": [
+     178.5,
+     242.5,
+     214.8,
+     253.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-looks-like-wall",
+   "text": "Door _5e5, between the long hall and the west wing, looks like the wall around it from both sides, with the same masonry. The data has it as a door, 4.5 yalm wide, so the wall line is open there. The trim cuts the panel, so the picture shows only two thin lines across the floor.",
+   "applies_to": {
+    "box": [
+     213,
+     246,
+     216,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-machine",
+   "text": "In the middle of the round tower stands a stone dome, about 3 yalm high, with six small pedestals round its foot. People walk round it. It is no bridge: the pieces P1 and P2 of the brief are the top of the dome and the crown of the part that hangs from the ceiling, and are not floor. Do not draw P1 as a bar over the floor. The wall lines have no line for the dome; it would suit a landmark. The hanging part is cut away.",
+   "applies_to": {
+    "box": [
+     181,
+     243.4,
+     187,
+     252.6
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cornices",
+   "text": "The other upper pieces of the brief (P9, P10 and the small ones at 4 to 5.6 yalm) are cornices along the walls, not ledges people walk on. The map has one storey: nothing crosses over other floor.",
+   "applies_to": {
+    "box": [
+     175,
+     180,
+     303,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-east-line-across",
+   "text": "At the passage to 194/1 the traced wall line runs straight across the mouth, near px x 1139, y 794 to 805. That is where the data ends, not a wall: leave it open. The way goes on west into a built corridor. The passage to 194/14 in the west is open in the lines already.",
+   "applies_to": {
+    "box": [
+     283,
+     197,
+     288,
+     203
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-and-masonry",
+   "text": "The three long halls have a straight built wall on one side (x 214.5, x 233.5 and x 278.5) with laid floor along it, and rock on the other. All tunnels and caves are rock and earth. The west wing is wholly built. The small notches in the built walls are half pillars. The tracer calls every line built, so set the class by eye.",
+   "applies_to": {
+    "box": [
+     175,
+     180,
+     303,
+     274
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "57398a960a74f1532f4fbcab150ac7bffd279b7e",
+    "frame.json": "9ab76c270a41cfa78ed4d41ffc55847d714614ed",
+    "walkable.geojson": "122fba1048c33f9f60ea10882fb23a4bdbc329b0"
+   },
+   "outputs": {
+    "trim.json": "c5a9f817b52f167b5166844a4cea9666f5d6a1d8"
+   }
+  }
+ ]
+}
