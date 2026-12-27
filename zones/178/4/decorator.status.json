@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dcd86381f3e377eb4558faaf825a59ab4ed37c03",
+    "edges.geojson": "cc8e33600f80fdcd8de60da0a8ee95042bd07260",
+    "features.geojson": "a32610766c953ed5208aaec4ea36bea9c09e069d",
+    "frame.json": "5d277f450c67d85683d3e75c57947ab0599ef368",
+    "trim.json": "43ac1680bedd6761847f83f5348c8c4e98b3cb00",
+    "walkable.geojson": "300c102407ef94cfa9932a50a06fc44fc9d72167"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name on this map, and the data has no exits, so labels.json is empty on purpose. There is no water either.",
+   "applies_to": {
+    "box": [
+     770,
+     690,
+     1278,
+     1486
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dais-stairs-na",
+   "text": "What dais-ramps calls a ramp is a short flight of about eight steps in 3D and in the texture. It is drawn as four stair lines, 4 px apart. The game map draws a small square there. The same holds at (849, 1024), (977, 1280) and (1199, 1152).",
+   "applies_to": {
+    "box": [
+     1058,
+     876,
+     1110,
+     916
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-north",
+   "text": "The standing stone on its low rock is drawn as a landmark though the game map shows nothing here: it is tall, stands on open floor and tells this hall from the other round ones.",
+   "applies_to": {
+    "box": [
+     1220,
+     734,
+     1250,
+     764
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-south",
+   "text": "The same standing stone as in stone-north.",
+   "applies_to": {
+    "box": [
+     798,
+     1412,
+     828,
+     1442
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dcd86381f3e377eb4558faaf825a59ab4ed37c03",
+    "edges.geojson": "cc8e33600f80fdcd8de60da0a8ee95042bd07260",
+    "features.geojson": "a32610766c953ed5208aaec4ea36bea9c09e069d",
+    "frame.json": "5d277f450c67d85683d3e75c57947ab0599ef368",
+    "trim.json": "43ac1680bedd6761847f83f5348c8c4e98b3cb00",
+    "walkable.geojson": "300c102407ef94cfa9932a50a06fc44fc9d72167"
+   },
+   "outputs": {
+    "decor.svg": "05f29c41b0f3ddfe39b7e720f72637d56de5bedc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
