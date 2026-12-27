@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "79d6b77784ca73992b75d987e728954dd2cd78aa",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ff6b9c77857a130935854776189257b5e63ca248",
+    "trim.json": "298503745f69df52023ac073a4b9a406a534c4ac",
+    "walkable.geojson": "041504c6b061eff5598015aa872b081469e371b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "deck-stairs",
-   "text": "The stairs from the corridor climb north to the Main Deck (223/0). Their top step lies over the south edge of the landing, about 5 yalm above it: nobody walks from these stairs to the landing. The top is left open as a passage; the landing's south wall, a closed door in it, runs on dashed under the stairs. No floor is drawn past the top on context: it would lie on the landing and not show. Treads over the whole flight, y 869 to 1055, and the link to the Main Deck right at its top are what make this readable.",
+   "text": "The stairs from the corridor climb north to the Main Deck (223/0). Their top step lies over the south edge of the landing, about 5 yalm above it: nobody walks from these stairs to the landing. The line at y 869 (wall-13) is the edge of that drop, not a closed passage (F002): the way goes on at the Main Deck's level. The landing's south wall runs on dashed under the stairs. The way in is the south end, y 1055. No floor is drawn past the top on context: it would lie on the landing and not show. Treads over the whole flight, y 869 to 1055, and the link to the Main Deck at its top show that it leads up.",
    "applies_to": {
     "box": [
      973,
@@ -168,6 +185,21 @@
    },
    "outputs": {
     "drawing.svg": "5879ca84dfb3be414165982cbd336abc62546ac6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "79d6b77784ca73992b75d987e728954dd2cd78aa",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ff6b9c77857a130935854776189257b5e63ca248",
+    "trim.json": "298503745f69df52023ac073a4b9a406a534c4ac",
+    "walkable.geojson": "041504c6b061eff5598015aa872b081469e371b3"
+   },
+   "outputs": {
+    "drawing.svg": "61c921f5f5fdd7c3f15b9e3932126fdb3c2f75ee"
    }
   }
  ]

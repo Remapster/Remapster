@@ -13,6 +13,9 @@ There were no remarks and no findings. The drawing in the folder was empty, so t
 - No floor past the top of the deck stairs: it would lie on the landing and not show.
 
 ## Unsure
-- The top of the deck stairs is open, as a passage should be, but it lies over the landing. Without treads and the link it can look as if one walks from the stairs to the landing.
 - The saloon has its own door and no way on. By R-01 it could be a room; the data lists none, so it is drawn as street.
 - The bow follows the sill of the windows. Their glass leans out up to 80 px farther.
+
+# r1
+
+- F002: fixed. A line along the top step of the deck stairs, y 869, marks the drop to the landing. The passage to the Main Deck goes on at the upper level; the link there has to show it.
