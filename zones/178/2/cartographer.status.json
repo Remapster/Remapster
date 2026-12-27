@@ -1,0 +1,264 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8b726d17c77fea334f1ea42581c1ce36839b304d",
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "trim.json": "d02b77181b3a00a96c5d82103e5d604a110c3a2c",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "part-centre",
+   "text": "No way on foot joins this part to the exits in the data; people get here by the round teleporter platforms (inferred from the platforms, not checked in the game). The missing way is no mistake. The two great chambers and the middle chamber are one part.",
+   "applies_to": {
+    "box": [
+     676,
+     612,
+     1372,
+     1308
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "part-sw-chamber",
+   "text": "No way on foot joins this part to the exits in the data; people get here by the round teleporter platforms (inferred from the platforms, not checked in the game). The missing way is no mistake.",
+   "applies_to": {
+    "box": [
+     676,
+     1028,
+     956,
+     1308
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "part-ne-chamber",
+   "text": "No way on foot joins this part to the exits in the data; people get here by the round teleporter platforms (inferred from the platforms, not checked in the game). The missing way is no mistake.",
+   "applies_to": {
+    "box": [
+     1092,
+     612,
+     1372,
+     892
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "part-east",
+   "text": "The west and the east side of the map, each with its own exit, do not meet on this map. Exit z4y4 is open; it is only not reachable from z4y2.",
+   "applies_to": {
+    "box": [
+     1300,
+     960,
+     1624,
+     1630
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shut-corridor-west",
+   "text": "A short corridor behind a gate that is down. Drawn with paler lines (F-03), the hall's wall closed across it, its far end open because the data ends there. The game map does not draw it. No link and no arrow.",
+   "applies_to": {
+    "box": [
+     696,
+     1398,
+     746,
+     1444
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shut-corridor-east",
+   "text": "A short corridor behind a gate that is down. Drawn with paler lines (F-03), the hall's wall closed across it, its far end open because the data ends there. The game map does not draw it. No link and no arrow.",
+   "applies_to": {
+    "box": [
+     1302,
+     1398,
+     1352,
+     1444
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-ledge-west",
+   "text": "Left out on purpose: the ledge 10 yalms up along the hall's walls. Nobody reaches it, the game map does not draw it, and drawn it hid walked floor and made the hall read as a ring round a pit. The line across the south of the hall is another thing: a drop of 1.7 yalm, with a ramp in the middle.",
+   "applies_to": {
+    "box": [
+     576,
+     1284,
+     704,
+     1536
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-ledge-east",
+   "text": "Left out on purpose: the ledge 10 yalms up along the hall's walls. Nobody reaches it, the game map does not draw it, and drawn it hid walked floor and made the hall read as a ring round a pit. The line across the south of the hall is another thing: a drop of 1.7 yalm, with a ramp in the middle.",
+   "applies_to": {
+    "box": [
+     1344,
+     1284,
+     1472,
+     1536
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basins",
+   "text": "The 12 long closed outlines at the chambers' edges are the game map's blue-grey dumbbells: basins 3 to 4 yalms deep behind a low rim, flagged as water. There is no floor in them; they are waiting for the decorator's water, one fill inside each outline. Not marked as pits. The narrow honeycomb grille past the far end is left out.",
+   "applies_to": {
+    "box": [
+     424,
+     596,
+     492,
+     664
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teleporters",
+   "text": "The 8 rings with two short lines are the teleporter platforms, about 2 yalms high; the open side is the foot of the way up, which is a short flight of steps. Ring and sides are drawn here, so do not outline them again.",
+   "applies_to": {
+    "box": [
+     556,
+     738,
+     596,
+     790
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-exits",
+   "text": "The data goes on past the zone line and turns west; only a short straight piece is drawn, as on the game map. Its sides are set to solid, like the passages in the north: the whole way is the same vaulted corridor.",
+   "applies_to": {
+    "box": [
+     626,
+     1580,
+     656,
+     1626
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "simplified-walls",
+   "text": "The walls' scallops and the ribs between them, up to about 2 yalms deep, are drawn as plain circles and straight lines, as on the game map. The report of undrawn drops finds their remains, the teleporters' small side ornaments and the niche in the halls' north wall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8b726d17c77fea334f1ea42581c1ce36839b304d",
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "trim.json": "d02b77181b3a00a96c5d82103e5d604a110c3a2c",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   },
+   "outputs": {
+    "drawing.svg": "b431b36364e7b4d71c7967a084d58243382cacd3"
+   }
+  }
+ ]
+}
