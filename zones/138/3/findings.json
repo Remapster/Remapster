@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "138/3",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -24,5 +24,52 @@
    "summary": "The map is the same as its approved original, 161/15, apart from the title and the [S] colours. The six listed differences are crates, jars and hanging cages, too small to draw or clear of the floor, so leaving them out is right. No finding."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-6/c4",
+   "box": [
+    870,
+    806,
+    922,
+    858
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8",
+    "ledge-9",
+    "ledge-10",
+    "ledge-11",
+    "ledge-12"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drops into the four rotundas have no red arrow",
+   "text": "People drop from map 138/2 through its four round holes (floor at 24 yalms) into these rotundas. Twelve corridor mouths, three in each rotunda, stand over the rotunda floor: in the north-west one at about 8, 4 and 0 yalms, over a floor at about -4 (height map, castle trim). Someone can go from a mouth down to the rotunda floor, but not back up, so whether they land on a mouth or on the floor decides which halls they reach. The map shows only a closed outline round each mouth and does not say which way it works. E-09 asks for a red arrow across the edge of a drop that works one way only. Right: the stencil rm-one-way on the inner edge of each mouth (ledge-1 to ledge-12), tail in the corridor, head on the rotunda floor. The rotunda is about 52 px wide: if three arrows do not fit in one, say so and show what does. The holes on map 138/2 stay without an arrow (W-11). Also in: G-7, H-6, H-7, I-6, I-7, G-9, H-9, I-9.",
+   "status": "open"
+  }
+ ]
 }
