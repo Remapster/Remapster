@@ -19,32 +19,47 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "castle-gate",
-   "text": "Gone exit (table 2). The castle gate is a shut portcullis at x 526, so a built wall stands across it. Behind it lies a roofed hall inside the castle that nobody reaches: it stays, marked data-unreached, with the dashed sides compose gives a covered way (not made paler by compose). It is no exit and needs no exit label or arrow.",
    "applies_to": {
     "box": [
-     466,
-     936,
+     460,
+     932,
      534,
-     953
+     956
     ]
    },
+   "id": "castle-gate",
    "meant": true,
+   "text": "Gone exit (table 2 and 3). The castle gate is a shut portcullis at x 526, so a built wall stands across it. The hall behind it, which nobody reaches here, is left out on purpose (E-11), though the texture map still shows it. Nothing belongs west of that wall: no stairs, exit label or arrow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "tunnel-dead-end",
-   "text": "Gone exit (table 3). The former way to Uleguerand can still be walked to about x 788 and ends there: a covered way with its own dashed line across the end. The way in runs under the upper ledge (wall-19, wall-20), as in the original, so it reads as an island to svgq reach. No exit label.",
    "applies_to": {
     "box": [
      748,
@@ -53,38 +68,38 @@
      855
     ]
    },
+   "id": "tunnel-dead-end",
    "meant": true,
+   "text": "Gone exit (table 4). The former way to Uleguerand can still be walked to about x 788 and ends there: a covered way with its own dashed line across the end. The way in runs under the upper ledge (wall-19, wall-20), as in the original, so it reads as an island to svgq reach. No exit label.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "road-blocked",
-   "text": "Gone exit and gone ground (table 1 and 4). New rocks fill the road between x 1325 and 1338, so the map's floor ends at a wall there, and the gap is the rocks, left as bare paper on purpose. The road behind is still in the data and on the game map, but nobody reaches it: paler lines, open at its east end where the data ends. No exit label.",
    "applies_to": {
     "box": [
      1324,
-     1160,
-     1441,
-     1208
+     1152,
+     1444,
+     1212
     ]
    },
+   "id": "road-blocked",
    "meant": true,
+   "text": "Gone exit and gone ground (table 1 and 5). New rocks fill the road from x 1325 on, so the map's floor ends at a wall there. The road behind them, which nobody reaches here, is left out on purpose (E-11), though the texture map and partly the game map still show it. No stairs, exit label or arrow there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "threshold-marker",
-   "text": "The marker dynamis_threshold at 1322,1178 lies at the very edge of the walkable floor, beside the new rocks. Its position is the data's; an icon there overlaps the wall line.",
    "applies_to": {
     "box": [
      1314,
@@ -93,6 +108,8 @@
      1186
     ]
    },
+   "id": "threshold-marker",
+   "text": "The marker dynamis_threshold at 1322,1178 lies at the very edge of the walkable floor, beside the new rocks. Its position is the data's; an icon there overlaps the wall line.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,6 +133,21 @@
    },
    "outputs": {
     "drawing.svg": "1885528f17e50783642fe495c8777a745043add2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+   },
+   "outputs": {
+    "drawing.svg": "057321b332f6988b6a0fe9f61490567e7c0f8f45"
    }
   }
  ]
