@@ -1,20 +1,22 @@
-# Decorator, map 194/3, round r0
+# Decorator, map 194/3, round r2
 
-No remarks and no findings to answer.
+## Findings
+
+- F002, fixed: Marguerite Tower is a place label under the south chamber.
+- F003, fixed: the circles on the six platforms are gone; their steps stay.
 
 ## Drawn
 
-- Entrance stairs: five flights with their landings, from the height map; checked in 3D. Fewer treads than there are steps (F-08).
-- Magic devices: a small circle on each of the six platforms, with two treads for the flight up its front.
-- Round room: the stone dome, as two circles.
+- Entrance stairs: five flights with their landings, from the height map. Fewer treads than there are steps (F-08).
+- Platforms of the magic devices: two treads each for the flight up the front.
+- Round room: the stone dome, as two circles. The game map does not show it.
 - No water: none shows on this map.
 
 ## Labels
 
-- East Sarutabaruta stands where the game map prints it, its arrow pointing north from the end of the stairs. The generated one pointed south.
+- East Sarutabaruta stands where the game map prints it, its arrow pointing north from the end of the stairs.
+- Marguerite Tower: the game map prints it under the title; here it stands by the drawing.
 
 ## Unsure
 
-- The way to the room at I-8 and the round room is hidden under the stairs, through a false wall. Without a sign, players cannot see how to get in. R-07 allows a label only where the game map or a remark names the door, so I set none. An editor may want one.
-- The game map's second title line, ~Marguerite Tower~, is left to the title banner. The preview has no title to check it in.
-- The devices and the dome are not on the game map. They are drawn small, as they are real landmarks.
+- The way to the room at I-8 and the round room is hidden under the stairs, through a false wall. R-07 allows a label only where the game map or a remark names the door, so I set none. An editor may want one.
