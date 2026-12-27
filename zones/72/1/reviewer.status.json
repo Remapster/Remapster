@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "1f6abe02a5c14b9f958a58005631e39047c9a2d1",
+      "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d27d00a3723f0899b6606723eb42131ebb255151"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-9/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The two free pillars on the south terrace are not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The title lacks the line Zhayolm Remnants"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+      "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+      "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+     },
+     "cartographer": {
+      "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+      "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+      "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+      "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+      "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+     },
+     "decorator": {
+      "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac",
+      "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+      "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+      "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+      "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+      "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

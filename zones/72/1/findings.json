@@ -1,0 +1,93 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:20Z",
+   "reviewed": {
+    "decor.svg": "1f6abe02a5c14b9f958a58005631e39047c9a2d1",
+    "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d27d00a3723f0899b6606723eb42131ebb255151"
+   },
+   "coverage": {
+    "F-7": "west half of the northwest chamber: walls straight and joined, door gap at the south",
+    "G-7": "east half of the northwest chamber: walls joined; the gap at (832,957) is the doorway, so its two free ends in lint are right",
+    "F-8": "west side of the northwest corridor: straight and joined at the chamber",
+    "G-8": "west chamber and both corridors: walls join, three narrow doorways open, the door at (928,1056) is open",
+    "H-7": "north stair hall: closed at the north end, six thin stair lines across the climb, clear of the walls",
+    "H-8": "main hall, north part: walls join, the door at (1024,960) is open, the four pillars stand where the texture has them; the 1.4 to 1.6 yalm drops listed at pillar feet are small posts, no ledges",
+    "I-8": "east chamber and corridor: walls join, both narrow doorways open; the two free ends in lint at (1147,1021) and (1157,1021) are the sides of the doorway",
+    "G-9": "no floor here, only paper; the balcony outside the arc is rightly left out",
+    "H-9": "ledge of 4.5 yalms with its shadow, closed arc, three platforms in place; the terrace's two free pillars are missing",
+    "I-9": "no floor here, only paper; balcony and dark rock pillar are rightly left out"
+   },
+   "summary": "A small ruin, true to the data and the game map: hall, corridors, three chambers and the south arc are all there, with walls that join and doorways that are open. The drop to the south terrace has its line and shadow. Two blemishes: two free pillars on the terrace are not drawn, and the title lacks the game map's line Zhayolm Remnants."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-9/b2",
+   "box": [
+    992,
+    1122,
+    1056,
+    1131
+   ],
+   "ids": [
+    "pillar-nw",
+    "pillar-ne",
+    "pillar-sw",
+    "pillar-se"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two free pillars on the south terrace are not drawn",
+   "text": "The four pillars of the main hall are drawn, but the two tall ones that stand free on the south terrace, at (996,1126) and (1052,1126), are not. In 3D they are as tall and as plain to see as those in the hall. Each takes about 6 by 7 px, 11 to 12 square yalms, more than the 9 that W-08 lets go. Right looks like this: one small circle at each spot, radius about 3 px, in the style of pillar-nw, on decorations. Keep the four in the hall as they are. The half pillars in the terrace's side walls, at (972,1120) and (1080,1120), need nothing.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-2",
+   "box": [
+    964,
+    196,
+    1084,
+    236
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The title lacks the line Zhayolm Remnants",
+   "text": "Under the title the game map prints a second line, ~Zhayolm Remnants~, at about (1022,384). It is the only text that tells which part of the ruins this is. The finished map has Map #1 there and the name nowhere. The decorator's handoff no-names-in-ruins says the same, and is right that it is no label inside the map. For the editors to decide: show Zhayolm Remnants under the title, in place of Map #1 or with it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
