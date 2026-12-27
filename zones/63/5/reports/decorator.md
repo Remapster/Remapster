@@ -1,15 +1,12 @@
-# Decorator, map 63/5, round r0
+# Decorator, map 63/5, round r1
 
-Nothing was added: `decor.svg` and `labels.json` stay empty.
+- **F003, fixed**: the seven lava pools have flat ochre lava (`lava-pit-1` to `lava-pit-7`), up to the cartographer's new wall lines. The rock in the hall's ring stays free.
+- **Unchanged from r0**: no labels, as the game map prints no name but the title and there are no exits to other zones. The passages to 63/4 and 63/9 get no label (E-04). No stairs, as the slopes have no lines across them in the texture (F-08).
+- **Remarks**: none.
 
-- **Game map**: it shows only cave walls. No water, landmark, wood or gold building, and no name but the title, which mapgen sets.
-- **Labels**: no exits to other zones. The passages to 63/4 and 63/9 get no label (E-04).
-- **Stairs**: I looked at the texture of the three clear slopes (the path over the cleft, the ways to 63/4 and 63/9). None has lines across it, so all are ramps (F-08).
-- **Cleft**: the cartographer's four pits are filled by compose. No red arrows, as pits have none (E-09).
-- **Remarks and findings**: none.
-
-Checks: I looked at the preview of the whole map; `labels`, `leaders`, `decor-check` and `reach` report nothing.
+Checks: I looked at the preview of the whole map and of each pool close up; `decor-check`, `labels` and `reach` report nothing.
 
 ## Unsure
 
-- The lava pools in the four round chambers and the hall are left out, as on the game map. The one in the hall at (1003, 1357), with a rock in it, is the most striking. An editor may want them as plain ochre shapes.
+- I cannot see maps 63/2 and 63/4 from here, so whether the pools match theirs has to be judged on the zone.
+- In the deep cleft the lava is drawn as dark pits, in the pools as ochre. That follows the cartographer's pits (W-12) and F003, but the two look different.
