@@ -34,6 +34,22 @@
     "K-8": "Unchanged and clean: round chamber with its way in open, the machine as a landmark. The door _nke and the 2.6 yalm drop the checks list belong to the machine; the two drops of 1.2 yalm are the sill in the anteroom, in J-8."
    },
    "summary": "The arch to map 200/3 now reads as an open, narrow way at normal size. Corridor, anteroom, chamber and machine are clear and stand where the data has them. Nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:25Z",
+   "reviewed": {
+    "decor.svg": "b94c3c7523832e02ccd2c4dc99a6b16ec321c496",
+    "drawing.svg": "af778b3cbb22f510e11bb67abe8bc209e4b1a34e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8e6df8454bcf783bdcd2e1a1e0c8a3b229d24c64"
+   },
+   "coverage": {
+    "J-8": "The way past has the tone of laid floor and even walls, and fades out. The arch keeps its 7 px clear. floor-5 is right: the texture and the 3D view show paving at the foot of the arch to about x 1286, rock from there on. The tone changes there with the ground (F-01). lint calls wall-3 and wall-4 short; they join the walls on both sides, so that is fine.",
+    "K-8": "Unchanged and clean. The door _nke and the 2.6 yalm drop the checks list belong to the machine; the two drops of 1.2 yalm are the sill in the anteroom, in J-8."
+   },
+   "summary": "The piece past the arch now reads as the laid corridor of 200/3, and the rock corridor, anteroom, chamber and machine are clear. The way in is open and every spot can be reached. Nothing is left open."
   }
  ],
  "findings": [
@@ -119,6 +135,13 @@
       "floor-5",
       "wall-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-1 runs from y 1050 to 1062, the lines the finding gives for 200/3, and the finished map shows it as laid floor between even, built walls. Its sides lean in by 1 px towards the arch, because compose joins them to the ends of wall-3 and wall-4; that hardly shows at normal size and is fine."
     }
    ],
    "role": "cartographer",
@@ -136,7 +159,7 @@
    "category": "correctness",
    "title": "The piece of 200/3's corridor is too wide and looks like a cave",
    "text": "floor-1 is the corridor of 200/3 west of the opening at x 1280. The two maps have the same px here. On 200/3 it is laid stone between straight walls at y 1050 and 1062; here it runs from y 1048 to 1064, and on the finished map it has the tone of natural ground and uneven walls. Right: floor-1 from y 1050 to 1062, as on 200/3, with the built look its class asks for. If compose takes the natural look from wall-1 and wall-2 next to it, and the drawing cannot change that, say so in the reply.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
