@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "100/0",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,58 @@
     "G-13": "small hill right; half outline at the data's edge looks stray, see finding"
    },
    "summary": "A sound map: cliffs join, all exits but the meant one are reached, names, roads and trees follow the game map. The pond Knightwell is jagged where the game has a rounded shore, and that sends the map back. The rest are blemishes: an arrow head too close to a cliff, a missing arrow, a few short lines out of place."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:39Z",
+   "reviewed": {
+    "decor.svg": "73ad06ae3be40b64cb44b66a8f1961fc5d3039bd",
+    "drawing.svg": "536933899403af56bacecee541afa37059d51819",
+    "labels.json": "fb46a94ffc5e8788d52fc18d1d26400615e3fea1",
+    "map.svg": "eb25cab0e8631ab4e749200c44e7ebf612ab4b1e"
+   },
+   "coverage": {
+    "F-5": "unchanged, cliff and road still right",
+    "G-5": "unchanged, cliff joined",
+    "F-6": "unchanged, west tower and cliff right",
+    "G-6": "wall-10 now reaches the end of the steep piece, gap stays open beyond it",
+    "H-5": "unchanged, cliff and hall right",
+    "I-5": "second arrow starts past the hall's way, runs level 32 px above the gate's and both point at the one name",
+    "H-6": "wall-tb0847 follows the neck to its far end, gap to wall-2 stays open",
+    "I-6": "unchanged, south gate open",
+    "J-6": "unchanged, city wall joined, arrow head still short of the east side",
+    "F-7": "unchanged, west cliff joined",
+    "G-7": "unchanged, road and trees right",
+    "F-8": "unchanged, bay and road right",
+    "G-8": "wall-6 and wall-9 moved along their neck, about 7 px stay open between them",
+    "H-7": "unchanged, trees and road right",
+    "I-7": "unchanged, cliffs joined",
+    "H-8": "wall-1 now follows the neck to the blocked rock's end, saddle stays open",
+    "I-8": "unchanged, east cliff unbroken",
+    "F-9": "unchanged, west cliff right",
+    "G-9": "unchanged, Outpost and its leader right",
+    "F-10": "unchanged, cliff and leader clear",
+    "G-10": "pond's west end and north-east bulge rounded, edge line follows the water",
+    "H-9": "wall-5 and wall-13 moved along their neck, gap stays open",
+    "I-9": "unchanged, spur and road right",
+    "H-10": "unchanged; ends of the ruined walls still partly square (F003)",
+    "I-10": "unchanged; wall-t51787 still square at both ends (F003)",
+    "J-10": "unchanged, east cliff unbroken",
+    "I-11": "unchanged, long wall, side walls and east tower right",
+    "J-11": "short wall beyond the ridge now reaches the data's end with the floor",
+    "F-11": "unchanged, corridor and field walls right",
+    "G-11": "pond's south-west bulge rounded, spike gone, name clear",
+    "F-12": "arrow moved east, both wings clear of the two cliffs",
+    "G-12": "wall-15 and wall-8 lie on the neck, small hill at the data's end closed",
+    "H-11": "pond's east end rounded; field wall turns at x 1040 and its arm ends on the cliff",
+    "H-12": "unchanged, ridge and hills closed",
+    "I-12": "neck lines moved onto the blocked rock, about 7 px stay open in each neck",
+    "J-12": "hill at the data's end closed; two loose strokes under the arch, see finding",
+    "F-13": "exit name clear, ridge end closed, arrow above it clear",
+    "G-13": "hill at the inner corner of the data is a closed rock now"
+   },
+   "summary": "The map is ready but for blemishes. Knightwell now has the pond's rounded shore, both ways to Northern San d'Oria have an arrow, and the short lines on the hill necks lie on the rock that blocks. Left are square ends on short walls, which are for compose, and two loose strokes in the south-east."
   }
  ],
  "findings": [
@@ -80,7 +132,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the hall's way to Northern San d'Oria has no arrow",
@@ -103,6 +155,13 @@
       "exit.zone_line:z2sa",
       "kingdom-san-doria"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A second arrow starts at (1146,656), just past the end of the hall's way, and runs level with the gate's arrow to the one name. The leader of The Kingdom of San d'Oria is clear of it."
     }
    ]
   },
@@ -122,7 +181,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "two neck lines stand beside the steep rock, not on it",
@@ -160,6 +219,13 @@
       "wall-8",
       "wall-17"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-10 and wall-tb0847 reach the far ends of their blocked pieces, and each neck keeps a gap of about 7 px. The other necks were put right the same way."
     }
    ]
   },
@@ -194,6 +260,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: wall-t51787 is square at both ends, wall-tf0c71, wall-tcf844, wall-te13a6 and wall-t98438 at one. It is for compose."
     }
    ]
   },
@@ -212,7 +285,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the floor's cut-out makes Knightwell a jagged shape",
@@ -234,6 +307,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The cut-out follows the dark water of the texture: round ends, both bulges and the swellings are there and the spikes are gone. Water and edge line follow it without a gap."
     }
    ]
   },
@@ -252,7 +332,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "west corner of the long field wall stands 4 px too far east",
@@ -276,6 +356,13 @@
       "wall-t7fb5b",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The corner stands at (1040,1424) and the arm ends on the cliff line at x 1040."
     }
    ]
   },
@@ -294,7 +381,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the arrow to La Theine Plateau all but touches the cliff",
@@ -316,6 +403,13 @@
      "changed": [
       "exit.zone_line:z2sc"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow stands 5 px farther east; both wings are clear of the cliffs."
     }
    ]
   },
@@ -335,7 +429,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "two cut-off hills read as stray strokes",
@@ -363,6 +457,44 @@
       "wall-tf5048",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both hills are closed outlines without floor inside, and the barb is gone."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "J-12/c2",
+   "box": [
+    1267,
+    1506,
+    1297,
+    1518
+   ],
+   "ids": [
+    "wall-17",
+    "wall-t1087f"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "two loose strokes under the arch read as dashes",
+   "text": "wall-17 (1269,1516) to (1276,1510) and wall-t1087f (1288,1508) to (1295,1517) are about 10 px long and touch nothing, as the hillock they belong to is only an arch. With wall-4 and wall-16 they look like a dashed line, which means a covered edge (L-05). The rock that blocks there is real but tiny, and a player just walks round it. Right: leave out these two strokes as small (W-08). wall-4 and wall-16 stay, since each hangs on its hill.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
