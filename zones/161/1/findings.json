@@ -128,6 +128,19 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The middle way is open again, between two short wall pieces (wall-t26cf2 to the north, wall-1 to the south), and its floor runs on to x 672 in context (floor-11), fading like the outer two. The sides are at y 985 and 999, not 986 and 998: 1 px further out keeps a stray dark stroke out of compose's fade. This takes back F001. Checked: I found nothing that shows the gate never opens. In 3D the doors _4h0 and _4h5 are shut grilles of the same kind, with walkable floor on both sides, and they are listed as doors; so the grille is no proof of a wall. Against it speaks only that this map's data lists no door here. The gate stands at the cut to 161/2: if that map's data lists a door near (726, 992), that settles it. I cannot see it from here.",
+     "changed": [
+      "floor-9",
+      "floor-11",
+      "wall-t26cf2",
+      "wall-1"
+     ]
     }
    ],
    "role": "cartographer",

@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "eafd8ade620bd3db02d3e76c87ab2a27f7b8c668",
+    "features.geojson": "fd4d21513d87a015e45ee8621ae50580a323d659",
+    "frame.json": "02f301aafbdb1d68e6efb38030d4b3d9a10a0505",
+    "trim.json": "b3c3311e453c4b72ad5e3b4fe32c79d4ba711724",
+    "walkable.geojson": "919ab5fa588f781dd6a03c3ce9db52095ce9e810"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -109,7 +126,7 @@
   },
   {
    "id": "west-gate",
-   "text": "Only the two aisles lead west to 161/2. The middle way (24 yalms) is closed by a grille and ends at a wall at x 730, so nothing for a passage belongs there, though the brief lists one at (726, 992). The game map's line across the two aisles is the top of the gate, not a wall: they are open.",
+   "text": "All three ways at the west gate lead to 161/2 and are open. The middle one (24 yalms) has a grille in 3D, of the same kind as doors _4h0 and _4h5: a gate is an opening (F002, which goes before F001). No door is listed for it on this map, so that it opens is likely, not proven. The game map's line across is the top of the gate, not a wall.",
    "applies_to": {
     "box": [
      672,
@@ -127,15 +144,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-gate-grille",
-   "meant": true,
-   "text": "No floor past the grille in the middle way: see F001.",
+   "id": "west-fade-sliver",
+   "text": "A pale sliver under 1 px high, seen only zoomed in, lies along the south side of the middle west way where it fades. The drawing has nothing there: compose's fades of the three ways overlap, as they lie 6 px apart. To keep a dark stroke out of it, the sides are at y 985 and 999, 1 px further out than traced.",
    "applies_to": {
     "box": [
-     722,
-     986,
-     729,
-     998
+     666,
+     980,
+     706,
+     1002
     ]
    },
    "for": [
@@ -232,6 +248,21 @@
    },
    "outputs": {
     "drawing.svg": "f863298c5a6a6cbc4d989f883b451103b6706a9a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "eafd8ade620bd3db02d3e76c87ab2a27f7b8c668",
+    "features.geojson": "fd4d21513d87a015e45ee8621ae50580a323d659",
+    "frame.json": "02f301aafbdb1d68e6efb38030d4b3d9a10a0505",
+    "trim.json": "b3c3311e453c4b72ad5e3b4fe32c79d4ba711724",
+    "walkable.geojson": "919ab5fa588f781dd6a03c3ce9db52095ce9e810"
+   },
+   "outputs": {
+    "drawing.svg": "097a6eecd14b79f3921a1af3f73bc004424e6e29"
    }
   }
  ]
