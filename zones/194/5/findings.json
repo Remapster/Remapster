@@ -1,0 +1,94 @@
+{
+ "format": "remapster-findings/2",
+ "map": "194/5",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:26Z",
+   "reviewed": {
+    "decor.svg": "efba468eb8109741c878719b965610d9cf870579",
+    "drawing.svg": "5e96bcc000a87299ecf53adc762dcb08e331b44c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ceef1b3ccb135f6bdff19d592691886377fd0813"
+   },
+   "coverage": {
+    "E-6": "the way to map 14 runs on 36 px past the edge, open and fading, no line across",
+    "F-6": "cave outline follows the texture; mouth of the west passage open at its true width",
+    "F-7": "south edge of the cave follows the texture, closed, nothing left out",
+    "G-6": "north-east edge of the cave follows the texture and joins the tunnel",
+    "G-7": "tunnel, both hall tops and the laid strips match the texture; walls join at the corners",
+    "F-8": "round tower, square chamber and corridor match the texture; dome and six pedestals sit where the data has them; the faint ring is a low step",
+    "G-8": "long hall, rock pillar and laid strip match; door _5e5 shows as wide as its corridor, raised for compose; the reported drop at 872,1005 is a slope of earth",
+    "G-9": "only the foot of the long hall touches the cell's top edge; closed, clean",
+    "I-6": "way to map 1 open at both sides and fading, no line across; bend of the tunnel follows the texture",
+    "I-7": "east hall, tunnel and the round end chamber match the texture; walls join, laid strip on the built side",
+    "H-7": "both cave edges at the cell's foot follow the texture, nothing else here",
+    "H-8": "tunnel between the two caves open from end to end, width as in the data",
+    "I-8": "south edge of the east cave follows the texture, closed"
+   },
+   "summary": "The map follows the data closely and reads like the game map, with the west wing added. Every way is open, both passages fade out, and the walls join. Two low findings for compose: door _5e5 loses its narrow opening, and the title lacks the name Amaryllis Tower."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-8/a2",
+   "box": [
+    852,
+    984,
+    864,
+    1000
+   ],
+   "ids": [
+    "wall-2",
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Door _5e5 is as wide as the corridor",
+   "text": "The drawing ends wall-2 at y 988 and wall-3 at y 996, 2 px inside the corridor's walls, so that the door shows as a narrower opening. In map.svg both short ends are gone: the clear opening is 9 px, the full width of the corridor, where the door is 7.3 px wide (4.5 yalm). R-06 on the dungeon page asks for a doorway's true width. Right would be a short jamb left standing on each side, with about 7 px clear between them. It looks as if the step that trims line ends up to 4 px too long takes them off; ends beside a door should stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-2",
+   "box": [
+    940,
+    190,
+    1110,
+    240
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The title lacks the tower's name",
+   "text": "The game map prints ~Amaryllis Tower~ under its title. The finished map prints Map #5 there, so the one name the game map gives this place is nowhere on the map. mapgen makes the title (N-12) and no role can put the name in. For the editors to decide: should the second line be the game map's name, Amaryllis Tower?",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
