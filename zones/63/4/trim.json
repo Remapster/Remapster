@@ -1,0 +1,38 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the whole map: tunnels, junction caves and the causeway through the lava hall lie side by side, so one trim shows all",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "names": [
+      "mag_camid"
+     ],
+     "why": "lava sheets under the hall (17 yalm) and the six junction caves (27 and 37 yalm); the data counts them as floor"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings over the tunnels and the hall"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1231",
+      "0:1232",
+      "0:287",
+      "0:288"
+     ],
+     "why": "faces of the two rock pillars in the lava and rock shelves on the hall side walls: nobody reaches them, the lava lies between"
+    }
+   ]
+  }
+ ]
+}
