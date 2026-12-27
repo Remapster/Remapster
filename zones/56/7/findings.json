@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/7",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -107,6 +107,70 @@
      "text": "on the finished map ledge-19 ends at y 946.5, about 7 px clear of the south wall line, and the stairs open west onto the loft"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-9/d4",
+   "box": [
+    775,
+    1155,
+    870,
+    1262
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 6. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: north-east at 866,1178 and south-west at 789,1248. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F021",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-10/b2",
+   "box": [
+    742,
+    1236,
+    766,
+    1260
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk7 at 754,1248.",
+   "status": "open"
   }
  ]
 }
