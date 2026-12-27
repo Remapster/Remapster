@@ -1,4 +1,6 @@
-# 151/4 Castle Oztroja, round 0 of the run of 2026-12-27
+# 151/4 Castle Oztroja, round 1 of the run of 2026-12-27
+
+Round 1, F007: the two channels south of the middle platform are dry, so the floor now runs on through them. Their thin side lines stay. Nothing else changed. What follows is from round 0.
 
 The ticket asks for the style guide of today. No remarks and no open findings.
 
@@ -12,7 +14,7 @@ Changed:
 
 Kept: the halls, four rooms and entrance corridor (they match the game map), the ledge at y 588 (F004), the terrace edge (F001) and the buttress outlines (F002).
 
-Holes and pits: none. The trap floor is plain floor (R-07), and the two channels hold water.
+Holes and pits: none. The trap floor is plain floor (R-07), and the two channels are shallow, dry and walkable.
 
 Unsure:
 - The buttresses show as paper, which is lighter than the ground round them. They could be taken for floor.

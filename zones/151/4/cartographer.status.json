@@ -70,6 +70,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9f86db9a46b7ea5bf000b2e7da05234440a315d4",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "trim.json": "3487efe4f17fb5cda3bff952be793016ef3539c1",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -217,7 +234,7 @@
     ]
    },
    "id": "channels",
-   "text": "The floor is cut out at the two sunk channels (x 976-982 and 1002-1008, y 781-814) for water at about 55.4 yalm; the ground beside them is 56. Until water is drawn they show as plain paper. Each has a thin line along its two long sides. Fire bowls stand in them. They are water, no hole or pit.",
+   "text": "The two sunk channels (x 976-982 and 1002-1008, y 781-814) are dry: a bare earth bottom at about 55.4 yalm, 0.6 under the ground beside them, which people can walk through. The floor runs on through them. The thin line along each long side is the edge of a sunken channel (W-08), no wall. No water, hole or pit belongs there (F007). Fire bowls stand in them.",
    "for": [
     "decorator",
     "reviewer"
@@ -305,7 +322,7 @@
   {
    "id": "islands",
    "meant": true,
-   "text": "The arena with the lower corridor, and the north corridor, are no real islands: people drop into the lower corridor through the trap floor, walk to the arena, and go on north under the terrace by door _479, below the solid terrace edge.",
+   "text": "The arena with the lower corridor, and the north corridor, are no real islands: people drop into the lower corridor through the trap floor, walk to the arena, and go on north under the terrace by door _479, below the solid terrace edge. The two channel strips are no islands either: people step in and out over their thin side lines, 0.6 yalm high.",
    "applies_to": {
     "box": [
      908,
@@ -381,6 +398,21 @@
    },
    "outputs": {
     "drawing.svg": "8ebb8380432a65adbb00cc81f296e7aad8d6a9cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9f86db9a46b7ea5bf000b2e7da05234440a315d4",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "trim.json": "3487efe4f17fb5cda3bff952be793016ef3539c1",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   },
+   "outputs": {
+    "drawing.svg": "1ca7c637465e5c1be5eeb1faf3df27f4db99aadc"
    }
   }
  ]
