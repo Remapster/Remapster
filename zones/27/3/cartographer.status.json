@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -157,7 +174,7 @@
   },
   {
    "id": "channel-west",
-   "text": "A channel sunk 2 yalms, with two short outlets at the east and south wall. The brief lists it as water at 22.0, so it has lines and no floor; in the 3D view its bottom looks like dark stone and no water surface shows. Decorator: judge whether it gets water. The slab people walk over between the channel and its outlets is plain floor.",
+   "text": "A dry channel sunk 2 yalms, with two short outlets at the east and south wall. Nobody walks in it: all three parts are pits, filled brown by compose, so it gets no water. The brief's water table lists it, but the 3D view shows a bare stone bottom. The slab people walk over between the channel and its outlets is plain floor.",
    "applies_to": {
     "box": [
      874,
@@ -318,6 +335,21 @@
    },
    "outputs": {
     "drawing.svg": "88082b84f492c4dca4748bfbb3da9b7b100e0150"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   },
+   "outputs": {
+    "drawing.svg": "3d7f9679fe67bafa340ba5e35de3c674d88fa33b"
    }
   }
  ]
