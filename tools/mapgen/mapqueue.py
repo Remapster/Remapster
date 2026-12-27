@@ -5,7 +5,8 @@ On a push to master .github/workflows/mapgen-queue.yml runs
     python3 -m tools.mapgen.mapqueue --before SHA --after SHA [--dry-run]
 
 It opens a ticket for each map whose files changed (rendered.py), or comments on the map's open one. It leaves out a map whose
-change came in through a pull request with the label `mapgen-pr` that also remade the map's picture. For the coordinator:
+change came in through a pull request with the label `mapgen-pr` that also remade the map's picture, but for a remark that no run has
+answered. For the coordinator:
 
     mapgen q [--count N]                  the open tickets, lowest number first: map, age, who has claimed it
     mapgen q next N [--by WHO]            claim the N oldest free tickets and start their runs (startnext.py)
@@ -242,7 +243,7 @@ def plan(repo, gh, before, after, labelled=()):
             if not why:
                 continue
             if ours and m in remade:
-                why = [r for r in why if _later(repo, c, m, r.path)]
+                why = [r for r in why if _asks(repo, c, m, r.path)]
                 for x, more in _meanwhile(repo, c, m):
                     pr = gh.merged(x, repo.git('log', '-1', '--format=%B', x))
                     out.setdefault(m, []).append((pr['number'] if pr else None, x, more))
@@ -253,12 +254,15 @@ def plan(repo, gh, before, after, labelled=()):
     return sorted(out.items(), key=lambda x: RD.key_order(x[0])), sorted(left, key=lambda x: RD.key_order(x[0]))
 
 
-def _later(repo, commit, key, path):
-    """Whether a feedback file got another remark after the map's picture was made: one "for next time", in the run's own pull request."""
+def _asks(repo, commit, key, path):
+    """Whether a feedback file has a new or changed remark that no run has answered: one "for next time" after the last run in the pull
+    request that `commit` brings in, or any in a pull request without a run of the map, such as one from the map editor."""
     if not path.endswith('.feedback.json'):
         return False
-    drawn = repo.git('log', '-1', '--format=%H', commit, '--', f'zones/{key}/{RD.PICTURE}').strip()
-    return RD.remarks(repo.doc(drawn, path)) != RD.remarks(repo.doc(commit, path))
+    before = repo.commit(f'{commit}^')
+    run = repo.git('log', '-1', '--format=%H', f'{before}..{commit}', '--', f'zones/{key}/{RD.RUN}').strip()
+    was = RD.remarks(repo.doc(run or before, path))
+    return any(was.get(i) != r for i, r in RD.remarks(repo.doc(commit, path)).items())
 
 
 def _meanwhile(repo, merge, key):
