@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +78,7 @@
   },
   {
    "id": "west-pond",
-   "text": "The pond has its outline (rock wall in the north, a bank 2 to 3 yalm high in the south) and no floor in it. It needs the water fill; until then it looks like bare paper.",
+   "text": "The pond has its rock wall in the north and the thin water edge toward the floor in the south, and no floor in it. The water fill goes up to both.",
    "applies_to": {
     "box": [
      714,
@@ -98,7 +115,7 @@
   },
   {
    "id": "great-cave-clutter",
-   "text": "Pillars, stumps, fallen trunks and shallow hollows have no lines: all are small, and the game map draws none. The report of drops names them. The mound at (980, 1110) to (1010, 1142) has an edge of about 1.1 yalm in places and is a slope elsewhere; it has no ledge either.",
+   "text": "The six large pillars are drawn as small closed outlines with no floor inside, wall-2 to wall-7. The thin broken pillars of about 4 px, the fallen trunks and the shallow hollows have no lines: they are small, and the report of drops names them.",
    "applies_to": {
     "box": [
      925,
@@ -117,7 +134,7 @@
   },
   {
    "id": "east-terrace",
-   "text": "The low terrace in the north of the east cave has no ledge: its front is at the climb limit, 1.1 yalm at the west and east ends, and a slope between. A short ledge at the west end was tried and looked like a stray hook.",
+   "text": "The low terrace in the north of the east cave has no ledge. Its front drops 1.5 yalm in one go only at its west and east ends, each about 10 px long; between them it goes down in two steps of about 0.75 yalm that people walk up. The note of r0 gave 1.1 yalm for the ends, which was too low.",
    "applies_to": {
     "box": [
      1298,
@@ -154,14 +171,90 @@
    "at": "2026-12-27"
   },
   {
-   "id": "height-tone",
-   "text": "The caves in the north and east lie about 27 yalm above the great cave, but the preview shows them in the same tone. Other heights for the tone, and a trial with the north-west way as its own floor piece, changed nothing to be seen; the heights are left as measured.",
+   "id": "bank-ledge",
+   "text": "ledge-1 is the steep edge of the raised bank, 1.5 to 2 yalm. Its north-west end is open on purpose: there the bank runs out into a gentle slope, and people walk up it from the west. So it needs no red arrow.",
    "applies_to": {
     "box": [
-     712,
-     828,
-     1344,
-     1280
+     975,
+     1095,
+     1014,
+     1155
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-sills",
+   "text": "Three sills between the halls work one way, 1.5 yalm in one step: from the great cave into the west chamber (ledge-t86552), from the north-east chamber into the north cave (ledge-t329bf), from the south-east cave into the north-east chamber (ledge-tb9dca). People drop to the north-west at each. The surveyor's note spurs-at-mouths calls these lines stray and the mouths open; that is wrong.",
+   "applies_to": {
+    "box": [
+     905,
+     975,
+     1190,
+     1065
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-exit-one-way",
+   "text": "svgq.py reach finds the exit z1wk not reachable from z1wm. That is right for walking alone: the north-east chamber is entered from the south-east cave by a drop, and left by a drop into the north cave or by the exit. So the way round is great cave, ramp, south-east cave, drop, north-east chamber, exit.",
+   "applies_to": {
+    "box": [
+     1105,
+     900,
+     1290,
+     1062
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spurs-are-sills",
+   "text": "The three spurs of spurs-at-mouths are real drops: at (919, 1054), (1111, 989) and (1175, 1053) the height goes from 25.3 to 26.8 yalm, or -2.7 to -1.2, in one step.",
+   "applies_to": {
+    "box": [
+     905,
+     975,
+     1190,
+     1065
+    ]
+   },
+   "for": [
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "height-tone",
+   "text": "The north-east chamber is now lighter, because its ledges close it off. The north cave and the south-east cave lie at nearly the same height, about 25 to 27 yalm, but still have the tone of the great cave at -2, since ramps join them to it. So the chamber looks higher than its neighbours by much more than the 1.5 yalm it is. This belongs to F001; no line in the drawing is wrong there.",
+   "applies_to": {
+    "box": [
+     984,
+     850,
+     1336,
+     1276
     ]
    },
    "for": [
@@ -186,6 +279,21 @@
    },
    "outputs": {
     "drawing.svg": "0cebd21648d653bd312de0d734c0a574a256372a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   },
+   "outputs": {
+    "drawing.svg": "aabcd237ca277473f27581db2610504fb4f1bd42"
    }
   }
  ]
