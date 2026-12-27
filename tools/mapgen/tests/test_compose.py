@@ -1575,6 +1575,21 @@ class ComposeTests(unittest.TestCase):
         self.assertIsNone(compose.build(b, self.repo.root))
 
 
+class NoGameTests(unittest.TestCase):
+    def test_compose_needs_no_game(self):
+        """The map editor runs on computers without the game."""
+        from tools.gatherers import dat
+        from tools.mapgen import cli
+        with TempRepo() as repo, mock.patch.object(dat, 'DEFAULT_ROOT', None), \
+                mock.patch.object(compose, 'build', return_value=None) as build:
+            repo.bundle(drawing='<svg xmlns="http://www.w3.org/2000/svg"/>', heights={})
+            self.addCleanup(os.chdir, os.getcwd())
+            os.chdir(repo.root)
+            self.assertEqual(cli.main(['compose', KEY]), 0)
+            os.chdir(REPO)
+        build.assert_called_once()
+
+
 @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
 class ShadingTests(unittest.TestCase):
     """The shading a compose keeps in the map's cache: taken again for the same inputs only, and a lost, damaged or
