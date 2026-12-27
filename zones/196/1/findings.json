@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "196/1",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -154,6 +154,87 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    948,
+    776,
+    1036,
+    810
+   ],
+   "ids": [
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The three covered ways to 196/15 are narrower than the tunnels they lead into",
+   "text": "They are 8 px wide here (950-958, 988-996, 1026-1034). On 196/15 the same tunnels are 12 px wide north of the doors (948-960, 986-998, 1024-1036), as in the data, and its own covered ways to 196/16 under the same platform have those 12 px too. Right: the same three widths here, with the floor and both dashed sides moved together. Only the doorway itself at y 809 is narrower, about 6 px.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-7",
+   "box": [
+    1294,
+    914,
+    1322,
+    942
+   ],
+   "ids": [
+    "water.east-pool",
+    "water.east-pool-edge",
+    "water.west-pool",
+    "water.west-pool-edge"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The two pools end in a hard corner; the same pool on 196/15 has a curved shore",
+   "text": "The tunnel with a pool at its end is on 196/1 twice and on 196/15 once (water.pool, at (1245,1120)). On 196/15 the shore is one bowed line from wall to wall. Here it starts with a level piece and a square corner, at (1296,918) and (752,919), and goes on in straight pieces, which looks cut out. One drawing for one landmark (Z-01). Right: one bowed shore from wall to wall, as on 196/15, with the water filled up to it. Also in: F-7.",
+   "status": "open"
   }
  ]
 }
