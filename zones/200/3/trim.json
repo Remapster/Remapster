@@ -1,0 +1,51 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the whole map: caves, corridors and chambers, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and rock over the caves, corridors and chambers"
+    },
+    {
+     "op": "cut",
+     "h": 3,
+     "box": [
+      288,
+      239.5,
+      304,
+      256.5
+     ],
+     "why": "door lintels at 4.3 over the four side rooms doorways, floor there is at 0"
+    },
+    {
+     "op": "cut",
+     "h": 9,
+     "box": [
+      289.5,
+      208,
+      302.5,
+      221.8
+     ],
+     "why": "door lintel at 10.3 over the furnace room doorway, floor there is at 6"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:58"
+     ],
+     "why": "the furnace in the middle of the room: a thing standing on the floor, nobody walks on its top. It stays in the picture"
+    }
+   ]
+  }
+ ]
+}
