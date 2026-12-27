@@ -1,6 +1,11 @@
-# Report, map 65/2 (Mamook), round r0
+# Report, map 65/2 (Mamook), round r1
 
-There was no feedback and there were no findings.
+**This round**
+- F007, fixed: a short piece in `context` goes on past the open tunnel mouth and fades out.
+- F003, fixed: both jambs show at the doors _1t8, _1t9 and _1t0, and at _1t7, which had the same fault. The tunnel walls bend out by 1 to 2 px there. The openings are about 6 px in the preview; the door measures 6.4 px.
+- F006, partly: the tone points are set (main floor -45.4, highest -15), but the floor still has one tone. compose gives each area between walls one tone, and the whole cave is one area. A trial with the floor in four pieces changed nothing and was taken out. It needs a change in compose.
+
+There is no feedback.
 
 **Drawn**
 - One floor, natural ground, on `floor-L0`. The walls run exactly along its edge. They come from the measured outline, simplified, and were checked against the traced lines. They have ids of their own, not the traced ones, because each closed outline is one line.
@@ -16,6 +21,6 @@ There was no feedback and there were no findings.
 - The soft steps of 1 to 2 yalm at the sides of some chambers: they are walked over.
 
 **Unsure**
-- Where the open tunnel mouth at (1152, 736) leads. It is left open, with no floor past it.
+- Where the open tunnel mouth at (1152, 736) leads. It has a short piece past it, with no name.
 - Whether the three short ledges are wanted, as the game map shows none.
-- The height tone is mapgen's own setting. The northeast is about 23 yalm above the main floor and comes out only a little lighter.
+- Whether compose can give the climb in the northeast its shades. The drawing cannot (F006).

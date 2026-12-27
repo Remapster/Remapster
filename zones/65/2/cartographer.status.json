@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -100,10 +117,10 @@
   },
   {
    "id": "open-mouth",
-   "text": "The tunnel is open at x = 1152 on purpose: the geometry ends there, also in the view of the whole zone, and no exit or passage is named. So no floor is drawn past it.",
+   "text": "The data ends at x = 1152 with an open mouth. floor-2 in context is the short piece past it, 34 px, which fades out, as on 65/1 and 65/3. Where it leads is not known, so it gets no name and no arrow.",
    "applies_to": {
     "box": [
-     1146,
+     1114,
      724,
      1172,
      748
@@ -157,13 +174,31 @@
   },
   {
    "id": "door-jambs",
-   "text": "The short square stubs in the tunnels are the jambs of the seven doors, about 6.4 px apart as measured. They stand out little because the tunnels are only about 12 px wide.",
+   "text": "The square stubs in the tunnels are the jambs of the seven doors. At _1t0, _1t7, _1t8 and _1t9 the tunnel wall bends out by 1 to 2 px on purpose, so that both jambs show and the opening keeps about the width of the door.",
    "applies_to": {
     "box": [
-     826,
-     1300,
-     902,
-     1324
+     1016,
+     696,
+     1196,
+     1032
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-tone",
+   "text": "The tone points are set (main floor -45.4, highest -15), but the floor still has one tone: compose gives each area between walls one tone, and the whole cave is one connected area. Splitting the floor into pieces along the climb did not change that. It needs a change in compose.",
+   "applies_to": {
+    "box": [
+     1140,
+     652,
+     1264,
+     812
     ]
    },
    "for": [
@@ -188,6 +223,21 @@
    },
    "outputs": {
     "drawing.svg": "25a8bb51c3b2ba90e554f870993df5656ff46738"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   },
+   "outputs": {
+    "drawing.svg": "5b0c460a2ef49c8b1413e489bdce53e982796aaf"
    }
   }
  ]

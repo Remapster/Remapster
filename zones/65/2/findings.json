@@ -136,6 +136,27 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both jambs now stand out at _1t8, _1t9 and _1t0. The tunnel is hardly wider than the door, so I bent its walls out by 1 to 2 px at the doors and brought the hidden jambs in. In the preview the openings are about 6 px. _1t7 had the same fault, so I changed it the same way.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-5",
+      "wall-6",
+      "wall-8",
+      "wall-9",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "wall-15",
+      "floor-1"
+     ]
     }
    ]
   },
@@ -223,6 +244,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "I set the main floor to -45.4 and the highest point to -15. The program allows it, and one step of tone is now 7.6 yalm in place of 15. The floor still comes out in one tone: compose gives each area between walls one tone, and the whole cave is one connected area. As a trial I split the floor into four pieces along the climb, also in groups of their own. compose still gave them one tone, so I took the split out again. Only a wall across the way would part the areas, and that would be wrong. This needs a change in compose; the points are ready for it."
     }
    ]
   },
@@ -241,6 +269,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-2 in context goes on west from (1152, 730) to (1152, 742) for 34 px, straight and as wide as the way. In the preview its walls go on and it all fades out. No name and no arrow.",
+     "changed": [
+      "floor-2"
      ]
     }
    ],
