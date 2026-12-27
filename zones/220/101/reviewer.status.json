@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -119,7 +119,32 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "20204f32e4556de3075363690cb7a520092b9134",
+      "drawing.svg": "bdaf9e3f8a30b4eb06a50cf7e96788ec2a647eeb",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "cef30cf23c54eddb68f77115b5f45a906bce7060"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-13/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The ways past the two stair tops fade only in their northern half"
+      }
+     ],
+     "remarks": {
+      "decorator:no-sea": "eafa548d5a13"
+     }
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -134,7 +159,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:no-sea"
+    ],
+    "remarks": {
+     "decorator:no-sea": "eafa548d5a13"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+      "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+      "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+     },
+     "cartographer": {
+      "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+      "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+      "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+      "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+      "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+     },
+     "decorator": {
+      "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+      "drawing.svg": "bdaf9e3f8a30b4eb06a50cf7e96788ec2a647eeb",
+      "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+      "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+      "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+      "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+      "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -162,6 +220,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
