@@ -1,0 +1,99 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the great cavern with its pond and tree, and the tunnels that lead out of it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the dome of the cavern and the roofs of the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      30,
+      50
+     ],
+     "why": "boughs of the great tree, 12 yalms and more over its island",
+     "box": [
+      230,
+      228,
+      278,
+      272
+     ]
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      25.5,
+      50
+     ],
+     "why": "the top of the rock fall south of the pond and a rock ledge beside it, too high to reach",
+     "box": [
+      253,
+      336,
+      276,
+      364
+     ]
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "by_rob_coi2"
+     ],
+     "h": [
+      28.5,
+      31
+     ],
+     "why": "rock ledges on the cavern wall, 9 yalms over the ground"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "by_robtua_st3",
+      "by_robtua_st1"
+     ],
+     "h": [
+      26,
+      31
+     ],
+     "why": "rock ledges over the mouths of the four tunnels, 6 yalms and more over the ground"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "mi_robtua_coi1"
+     ],
+     "h": [
+      28,
+      34
+     ],
+     "why": "a rock ledge on the wall of the end chamber, 15 yalms over its floor"
+    },
+    {
+     "op": "cut",
+     "h": 30,
+     "box": [
+      256,
+      350,
+      278,
+      364
+     ],
+     "why": "the top of the rock fall south of the pond, 25 yalms up: nobody can reach it"
+    }
+   ]
+  }
+ ]
+}
