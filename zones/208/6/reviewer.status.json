@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a80050e6dc7b1bd99b407da98aa44547a828ffba",
+      "drawing.svg": "d0e0c0c404c9ab550cb36ee9a2ee354db4915c9e",
+      "labels.json": "1b1027df69b476bc1182267d598210dafe3f4788",
+      "map.svg": "e3ca7c08edf14607daf5a62fcee1a42e7105250e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-10/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The high floor at the exit hall has no lighter tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+      "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+      "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+     },
+     "cartographer": {
+      "edges.geojson": "c6db281b26f0c3676939da81c7c037724861b6eb",
+      "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+      "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+      "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3",
+      "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+     },
+     "decorator": {
+      "drawing.svg": "d0e0c0c404c9ab550cb36ee9a2ee354db4915c9e",
+      "edges.geojson": "c6db281b26f0c3676939da81c7c037724861b6eb",
+      "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+      "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+      "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3",
+      "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
