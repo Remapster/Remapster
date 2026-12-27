@@ -1,6 +1,6 @@
-# Decorator, map 55/3, round r1
+# Decorator, map 55/3, round r2
 
-No feedback and no findings were open. The cartographer closed the front of the stern deck on both wrecks, but for its one flight of stairs, as my handoff asked. My stairs fit the new lines, so decor.svg and labels.json are as in r0. I took the two settled entries out of the handoff.
+No feedback and no findings were open for me. The cartographer took the side lines of the stern deck out on both wrecks and ran the line across on to the hull (F002). My stairs stand at the opening of that line, so decor.svg and labels.json are as in r1.
 
 - **Water**: one sea, out to the edge of the map. It is cut out inside the rocks, so that they show paper.
 - **Stairs**: three flights on each wreck, two up to the fore deck and one up to the stern deck. The plank ways and the rock mounds have no treads in the texture and stay plain floor.
@@ -10,3 +10,4 @@ No feedback and no findings were open. The cartographer closed the front of the 
 ## Unsure
 
 - The sea reaches farther out than the tint on the game map. compose sets that.
+- The stern flight now has a gap of about 4 px to the hull. That is the low gallery beside it, which people walk on, so I left the treads at their true width.
