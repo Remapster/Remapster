@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "no-drop-low-hall",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "The edge in H-8 at about px (1055, 1084). The map shows a red one-way arrow, one-way-hall, from the upper floor down into the low part of the hall. In the game nobody can drop there. Remove the arrow and draw no other one here. The ledge line stays, without a gap.",
+   "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. The client's own collision stopped the tester. An upright wall that nobody can see, about 4 yalms high, stands on the edge in the collision; neither the heights nor the 3D view show it. 0 of 3 places along the edge let the tester drop, and nobody climbs up either.",
+   "applies_to": {
+    "box": [
+     251.25,
+     261.0,
+     276.25,
+     281.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
