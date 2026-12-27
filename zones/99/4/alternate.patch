@@ -1,6 +1,6 @@
 alternate 99/4 of 151/4, layout 1
 drawing.svg   from 1ca7c637465e5c1be5eeb1faf3df27f4db99aadc gives 8202c893aca2325cb3a8acd9ec7098ee68fb7074
-decor.svg     from 17fdf0ad6c77e69bfc8739dd1bf3db8373b25000 gives c644f1f3048813741c650d66580d95b6fb183e86
+decor.svg     from 17fdf0ad6c77e69bfc8739dd1bf3db8373b25000 gives 60767f25e20b32ad3b8f02b32af83d274663cce5
 labels.json   from 3be6c05cee00cb94c2db58e2e31eb581683dad11
 --- 151/4/drawing.svg
 +++ 99/4/drawing.svg
@@ -32,20 +32,13 @@ labels.json   from 3be6c05cee00cb94c2db58e2e31eb581683dad11
  L1060,1190
 --- 151/4/decor.svg
 +++ 99/4/decor.svg
-@@ -86,6 +86,7 @@ <style id="rm-tokens">
- </style>
- </defs>
- <g id="north-corridor" data-name="North Corridor">
-+<use id="drop-arrow" data-layer="decorations" height="40" href="#rm-one-way" width="112" x="948" y="567" transform="rotate(-90,992,588)"/>
- <use id="one-way-north" data-layer="decorations" height="40" href="#rm-one-way" width="112" x="948" y="567" transform="rotate(-90,992,588)"/>
- </g>
- <g id="arena" data-name="Arena">
-@@ -117,6 +118,8 @@ <g id="lower-corridor" data-name="Lower Corridor">
+@@ -117,7 +117,8 @@ <g id="lower-corridor" data-name="Lower Corridor">
  <g id="lower-corridor" data-name="Lower Corridor">
  </g>
  <g id="trap-room" data-name="Trap Room">
+-<circle id="trap-room-statue" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="992" cy="857" r="3"/>
 +<circle id="bowl-trap-1" data-layer="decorations" class="rm-f-ink_deco" cx="988" cy="856" r="1.6"/>
 +<circle id="bowl-trap-2" data-layer="decorations" class="rm-f-ink_deco" cx="996" cy="856" r="1.6"/>
- <circle id="trap-room-statue" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="992" cy="857" r="3"/>
  </g>
  <g id="cross-halls" data-name="Cross Halls">
+ <circle id="bowl-hall-1" data-layer="decorations" class="rm-f-ink_deco" cx="992" cy="960" r="2.5"/>

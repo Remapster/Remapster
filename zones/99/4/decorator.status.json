@@ -43,12 +43,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8202c893aca2325cb3a8acd9ec7098ee68fb7074",
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "trap-room-stands",
-   "text": "The original's shrine ring at (992, 856) is replaced by two fire stands at (988, 856) and (996, 856). In this zone the texture and the 3D view show the two stands and nothing between them. The banner and the lamp hang on the wall and from the ceiling and are not drawn.",
    "applies_to": {
     "box": [
      976,
@@ -57,17 +73,17 @@
      880
     ]
    },
+   "id": "trap-room-stands",
+   "text": "The decor this run began with had a statue (trap-room-statue) at (992, 857), most likely from the change of the original, which is not in this folder to compare. In this zone the texture and the 3D view show two fire stands at (988, 856) and (996, 856) and nothing between them, so the statue is taken out and the two stands stay. The banner and the lamp hang on the wall and from the ceiling and are not drawn.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "trap-floor-sign-kept",
-   "text": "The red sign and the label Trap Floor are the original's and are kept, because the brief says to leave approved work alone. The dungeon page (R-07) now asks for plain floor there, and a label only where the game map or a remark names it. The game map does not. If the page should win on alternates too, remove trap-floor, trap-floor-arrow and the label trap-floor.",
    "applies_to": {
     "box": [
      986,
@@ -76,16 +92,16 @@
      880
     ]
    },
+   "id": "trap-floor-label-kept",
+   "text": "The red sign at the trap floor is gone from the decor this run began with, which fits R-07. The label Trap Floor was still in the labels and is kept, because the brief says to leave approved work alone. R-07 asks for a label only where the game map or a remark names the trap floor, and the game map does not. If R-07 should win here too, remove the label trap-floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "arena-decor-kept",
-   "text": "The arena's decor is kept as in the original, except for the one-way arrow at the north drop (F003), along with the cartographer's floorplan (arena-kept). mg view --of zone shows the channels, their bowls, the bridge and spur stands and the six nests in this zone. If the arena is taken out, its decor goes too: everything in the groups north-corridor, arena and middle-platform.",
    "applies_to": {
     "box": [
      908,
@@ -94,6 +110,8 @@
      876
     ]
    },
+   "id": "arena-decor-kept",
+   "text": "The arena's decor is kept as in the original, except for the one-way arrow at the north drop (F003), along with the cartographer's floorplan (arena-kept). mg view --of zone shows the channels, their bowls, the bridge and spur stands and the six nests in this zone. If the arena is taken out, its decor goes too: everything in the groups north-corridor, arena and middle-platform.",
    "for": [
     "reviewer"
    ],
@@ -102,8 +120,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "terrace-stands-not-drawn",
-   "text": "The zone view shows two more fire stands on the north terrace, near (985, 669) and (999, 669), read by eye from the picture. The original does not draw them and the brief does not list them as new, so they were left out.",
    "applies_to": {
     "box": [
      976,
@@ -112,6 +128,8 @@
      678
     ]
    },
+   "id": "terrace-stands-not-drawn",
+   "text": "The zone view shows two more fire stands on the north terrace, near (985, 669) and (999, 669), read by eye from the picture. The original does not draw them and the brief does not list them as new, so they were left out.",
    "for": [
     "reviewer"
    ],
@@ -120,8 +138,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "lamps-not-drawn",
-   "text": "Differences 2 to 5 are lamps hanging from the ceilings of the four side rooms. They change no floor and the game map does not draw them, so nothing was added.",
    "applies_to": {
     "box": [
      908,
@@ -130,6 +146,8 @@
      1076
     ]
    },
+   "id": "lamps-not-drawn",
+   "text": "Differences 2 to 5 are lamps hanging from the ceilings of the four side rooms. They change no floor and the game map does not draw them, so nothing was added.",
    "for": [
     "reviewer"
    ],
@@ -138,8 +156,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "one-way-arrow-past-the-way",
-   "text": "The one-way arrow at the north drop (F003) has its own size, so its head lies past the faded end of the way at y 556. This is known. The way should not be drawn longer for it: map 2's corridor turns east there.",
    "applies_to": {
     "box": [
      976,
@@ -148,13 +164,15 @@
      628
     ]
    },
+   "id": "one-way-arrow-past-the-way",
+   "text": "The one-way arrow at the north drop (F003) has its own size, so its head lies past the faded end of the way at y 556. This is known. The way should not be drawn longer for it: map 2's corridor turns east there. The regeneration had put a second, identical arrow on top of it. One is left, with the id one-way-north; drop-arrow, the id that F003 and F005 cite, is gone.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -206,6 +224,23 @@
    },
    "outputs": {
     "decor.svg": "c644f1f3048813741c650d66580d95b6fb183e86",
+    "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8202c893aca2325cb3a8acd9ec7098ee68fb7074",
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   },
+   "outputs": {
+    "decor.svg": "60767f25e20b32ad3b8f02b32af83d274663cce5",
     "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd"
    }
   }
