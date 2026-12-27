@@ -1,14 +1,12 @@
-# Review r1 of map 56/9 (Periqia)
+# Review r0 after the zone review, map 56/9 (Periqia)
 
-F001 to F004 are fixed. There are no new findings.
-
-## For the editors
-
-- **Boulders in the two halls:** the cartographer asks whether they want outlines too, as the three in I-7 now have. I looked closely at those at (1262, 934), (878, 1182) and (938, 1172): they are real boulders of about the same size. I raised no finding, as the game map draws none, the style guide leaves out small free-standing things (W-08), and two of them stand under or right beside a one-way arrow. The map now draws such boulders in I-7 and not in the halls. If you want them alike, say which way.
+F006, F007 and F008 are fixed, and F005 is accepted. There is one new finding, low, for the cartographer: a sliver of floor shows in two pools beside a standing rock (J-8 and G-8).
 
 ## Unsure
 
-- **Arrows in the north-east hall:** both shafts run over a corner of the pool. The heads lie on low ground.
-- **South-west corner of the west hall:** it is reached by dropping but has no arrow, for lack of room.
-- **Low ground in the west hall:** the steps between the height shades show faintly when zoomed in. The ground slopes there, so I took them as meant by H-02.
-- **Doors:** the check still flags all seven, for the same reasons as in r0. The way is open at the five gates, and the other two are trap doors in the rope bridges.
+- **North-east bank of the west hall (F005):** it is a one-way drop without an arrow. I accept that the stencil has no room there in its own size.
+- **Width of the inner doors (F008):** the walls end 8 px apart, the true width of the doors. The square ends of the lines take 1.5 px each, so about 5 px of floor show. I left it, as the doors check passes both.
+- **Open gate at (736, 1088):** the cartographer asks whether it needs two short walls. I think not: it is no door in the data, and its frame narrows the way by only 2 to 3 px on each side.
+- **North-east hall:** both arrows cross a corner of the pool, and its rim is now a heavier line. They still read clearly.
+- **Boulders in the two halls:** still without an outline, unlike the three in I-7. This is for the editors, as in the last review.
+- **Doors check:** it still flags five. The ways to maps 7 and 10 and the gate _1kv are open; the other two are trap doors in the rope bridges.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -115,7 +115,30 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e324f1a7fa994eb65cc26e4b59e0961495bcd156",
+      "drawing.svg": "beb7e1c5cc3c9be0d67234cc7d5e065e12805a76",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f1d16448763e65aaa5a2c79df98a8e3f395ba837"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "J-8/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A sliver of floor shows in two pools beside a standing rock"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -130,7 +153,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+      "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+      "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+     },
+     "cartographer": {
+      "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+      "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+      "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+      "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+      "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+     },
+     "decorator": {
+      "drawing.svg": "beb7e1c5cc3c9be0d67234cc7d5e065e12805a76",
+      "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+      "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+      "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+      "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+      "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -158,6 +209,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

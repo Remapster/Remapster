@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/9",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -63,6 +63,38 @@
     "G-10": "unchanged and right"
    },
    "summary": "All four findings are fixed: the chamber in G-8 and the one in I-7 have their rocks, both storehouse decks are open to their stairs, and the arrow has room. The rest of the map is unchanged and right. Nothing new is raised."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:12Z",
+   "reviewed": {
+    "decor.svg": "e324f1a7fa994eb65cc26e4b59e0961495bcd156",
+    "drawing.svg": "beb7e1c5cc3c9be0d67234cc7d5e065e12805a76",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f1d16448763e65aaa5a2c79df98a8e3f395ba837"
+   },
+   "coverage": {
+    "F-7": "the way past to map 7 has dashed sides that fade out, the way stays open",
+    "G-7": "the way past to map 7 has dashed sides that fade out, the way stays open",
+    "F-8": "pool rims are wall lines now and close; the west bank's arrow has its head on open low ground",
+    "G-8": "pool rims are wall lines and close at rock and bridge; the north-east bank has no arrow, for a good reason",
+    "H-7": "right as before",
+    "I-7": "the pool's rim is a wall line now and joins the rock and the bank",
+    "H-8": "right as before; _1kv is open",
+    "I-8": "the pool's rim is a wall line; the arrow's head stands on the low ground beside it",
+    "J-7": "the pool's rim is a wall line now and joins the east bank",
+    "J-8": "the pool's rim meets the standing rock; the rest is right as before",
+    "K-8": "the way past to map 10 has dashed sides that fade out, the way stays open",
+    "G-9": "pool rims are wall lines and join banks and bridges; both arrows cross their banks onto the low ground",
+    "H-9": "the east pool's rim is a wall line now and meets the standing rock",
+    "I-9": "right as before",
+    "J-9": "right as before",
+    "F-9": "two short walls stand at _jk8 with the way open between them; the new arrow starts on the west bank",
+    "F-10": "right as before",
+    "G-10": "two short walls stand at _jk9 with the way open between them"
+   },
+   "summary": "The zone review's four findings are settled: the pool rims are wall lines, the passages have dashed sides, both inner doors have their walls, and the west bank has its arrow. The north-east bank stays without one, for lack of room. One new blemish: a sliver of floor shows in two pools beside a standing rock."
   }
  ],
  "findings": [
@@ -289,6 +321,13 @@
      "changed": [
       "drop.west-west-bank"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "the west bank has its arrow, and the height map bears it out: the ground falls from about 15 to 9 or less within 2 px there. The north-east bank has none: southward the head meets the east bank's arrow or the pools, westward it meets the head of the new arrow, so the decorator's reason is good"
     }
    ],
    "role": "decorator",
@@ -307,7 +346,7 @@
    "category": "missing",
    "title": "Two banks of the west hall have no arrow",
    "text": "The south and east banks have a red arrow. The banks at the north bridge, north-east at 870,1054 and west at 805,1116, lie at about 15 yalms too, over floor at about 6. Add rm-one-way across their ledges (E-09). At 805,1116 the slope is gentler in places: look whether people can walk back up, and leave that arrow out if they can.",
-   "status": "open"
+   "status": "accepted"
   },
   {
    "id": "F006",
@@ -348,6 +387,13 @@
       "wall-54",
       "wall-t82dbf.1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all fourteen rims are drawn as wall lines and join the banks, bridges and rocks they meet"
     }
    ],
    "role": "cartographer",
@@ -378,7 +424,7 @@
    "category": "design",
    "title": "The basins have a pale edge here and a wall line on the other maps",
    "text": "These lines are rm-s-water_edge. 56/3 to 56/8 and 56/10 draw the rim of the same basins as rm-s-wall. The rim is a drop of about 3 yalms to the water at -1, which takes a ledge line (W-05), so the others are right. Make these fourteen rm-s-wall (Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -408,6 +454,13 @@
       "floor-3",
       "floor-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "in map.svg all three ways past have dashed sides that fade out, and the ways are open"
     }
    ],
    "role": "cartographer",
@@ -427,7 +480,7 @@
    "category": "design",
    "title": "All three passages have solid sides, on 56/7 and 56/10 dashed ones",
    "text": "Each of these passages is a tunnel with a door and rock over it, and the map on the other side shows its sides dashed. Here they are solid, so one passage looks open on one map and covered on the other (E-02, Z-01). Put data-covered=\"yes\" on the floor of the way past: floor-2 and floor-3 (to 56/7) and floor-4 (to 56/10).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F008",
@@ -458,6 +511,13 @@
       "wall-77",
       "wall-78"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-75 to wall-78 stand at _jk8 and _jk9, end on the tunnel's walls and leave the way open. The open gate at (736, 1088) can stay as it is: it is no door in the data and its frame takes only 2 to 3 px on each side"
     }
    ],
    "role": "cartographer",
@@ -472,7 +532,37 @@
    "category": "correctness",
    "title": "Inner doors are drawn as wide as the tunnel",
    "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk8 at 762,1120, _jk9 at 864,1222.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "J-8/a1",
+   "box": [
+    1222,
+    967,
+    1229,
+    978
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "A sliver of floor shows in two pools beside a standing rock",
+   "text": "Between the water and the rock wall-60 a strip of floor up to 2 px wide lies inside the pool's rim. The hole of floor-1 runs from (1227, 968) by (1226, 969) straight to (1222, 979), while the rim and the water go down along the rock to (1227, 974) first. Right: the hole follows the rock and the rim there, so that the water reaches both lines. Also in: G-8, under the rock wall-56 at about (843-846, 1026-1029), where the hole cuts from (840, 1021) to (844, 1028) instead of following the rock to (846, 1026).",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
