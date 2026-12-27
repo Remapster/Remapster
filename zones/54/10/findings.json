@@ -1,0 +1,285 @@
+{
+ "format": "remapster-findings/2",
+ "map": "54/10",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:39Z",
+   "reviewed": {
+    "decor.svg": "bbec993b97a7e64376f30414edbaee81bfd5396d",
+    "drawing.svg": "b383977c3c3d3de9aed41c9cc16248780c385b55",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "03c0041178d147ce9cbd92c64f17eeeed858ebe0"
+   },
+   "coverage": {
+    "E-4": "pale unreached horn, open at the data's edge on the east; water fades out north of it, as the handoff says",
+    "F-4": "only paper; the horn's cut edge touches the west side, clean",
+    "E-5": "horn in paler lines, rock tip at c4 closed with paper inside, shore runs on cleanly",
+    "F-5": "shore and cave walls join; pillars in the round cave stand clear of the walls",
+    "G-4": "cave chamber and its two tunnels closed and joined, door _jic open in its true width",
+    "H-4": "dead-end tunnel closed where the data's floor ends; hall corner clean",
+    "G-5": "tunnels, chamber and pillared cave join; door _jib fills the whole tunnel in the data, so no jambs are needed",
+    "H-5": "hall's south side, tunnel bend and shore clean",
+    "I-4": "hall corner joins; no loose ends",
+    "J-4": "unreached horn, open at the cut in the north; its lines fade very far down",
+    "I-5": "way round the rock is open, door _ji8 is as wide as the tunnel in the data; the horn's west line is paler than half opacity in the north",
+    "J-5": "horn's south shore holds, water starts at its foot",
+    "E-6": "pale outer coast and sea clean, wreck's bow corner closed",
+    "F-6": "shores follow the ground; the two rocks have paper inside and join the shore",
+    "E-7": "wreck lies right with rails and steps, plank ways at both ends open; high ground by its south end looked at closer",
+    "F-7": "isle and plank bridge joined; high ground by the wreck's north end looked at closer",
+    "G-6": "both shores, the rock tip between them and the plank bridge join; the way round the inner rock is open",
+    "G-7": "isle and its two plank bridges joined, shore true to the height map",
+    "H-6": "halls and rock clean; the rock in the strait stands right",
+    "H-7": "way under the rock arch between the two rocks is open, as the data has it; shore clean",
+    "I-6": "shore and rock tip closed, unreached point in paler lines beside it",
+    "J-6": "only sea and the pale outer coast, which fades with the water",
+    "I-7": "lone isle in paler lines, as the handoff says",
+    "E-8": "isle's shore and both rocks clean, way round them open",
+    "F-8": "isle, small isle and plank bridges join; the drifting mast in the sea is rightly left out",
+    "G-8": "wreck, plank ways and isles join; high ground at the wreck's north end looked at closer",
+    "F-9": "two ledges mark the high landing below the wreck; small reefs in the sea rightly left out",
+    "G-9": "shore, rock and plank bridge clean, no wall across the way",
+    "H-8": "isles and plank bridges join; reefs in the sea left out with reason",
+    "I-8": "wreck's west end closed, plank way to the shore open; the steps against its rail looked at closer",
+    "H-9": "isles, rocks and bridge clean; the rocks have paper inside",
+    "I-9": "shore, rock tip and high landing with its ledge clean; the planks at a3 looked at closer",
+    "J-8": "wreck's stern and the way to 54/1 are there; coast.east runs across that way",
+    "J-9": "shores and rock tip clean; the water between wreck and shore is missing at a1",
+    "K-9": "only sea and the pale outer coast, clean",
+    "J-10": "both cave chambers, their two inner ledges and the pillars fit the height map; ways open",
+    "K-10": "shore and rock tip closed, way round open",
+    "C-10": "outer coast pale, the way to 54/11 runs on and fades",
+    "D-10": "rock, isle and plank ways to 54/11 are open and joined; undrawn ways there are sea bed, as the handoff says",
+    "D-11": "unreached corner in paler lines with its open end; the plank way at c1 looked at closer",
+    "E-10": "shores, three rocks and plank bridge joined; way round the rock in the neck open on both sides",
+    "E-11": "bay and cave chamber closed; the height step inside the chamber looked at closer",
+    "F-10": "covered way to 54/5 with dashed sides is open; door _1ia needs its jambs",
+    "G-10": "footbridge, high ledges and water below fit the height map; the ledges under the red arrows looked at closer",
+    "F-11": "open way to 54/5 fades out, clean",
+    "G-11": "pool, bay and tunnel closed and joined",
+    "H-10": "shore and rock clean, covered way fades out",
+    "I-10": "isle, its plank bridge and the bay clean",
+    "H-11": "pillared cave, tunnel and open way to 54/5 join",
+    "I-11": "covered way to 54/6 open; door _1id needs its jambs",
+    "J-11": "shore and west wall follow the height map, way south open",
+    "K-11": "isle, plank bridge and the way to 54/1 joined and open",
+    "J-12": "way ends at the rock tip as the data has it; unreached bay in paler lines",
+    "K-12": "unreached corner fades out, pale outer coast closed; undrawn ways here are sea bed"
+   },
+   "summary": "The map shows the reef, its caves and the three wrecks in their true shape, and every way people walk is open. Three high landings by the wrecks lack their ledge, a rail runs through the steps of the eastern wreck, and the water south of that wreck is missing. The lines of the two northern horns fade away while their floor stays."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "J-4/a3",
+   "box": [
+    1163,
+    510,
+    1282,
+    600
+   ],
+   "ids": [
+    "wall-60",
+    "wall-11"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the lines of the two northern horns fade away while their floor stays",
+   "text": "wall-60 and wall-11 carry the fade mask of the sea (rm-water-fade), so where the water thins out toward the north these walls thin out with it: above about y 590 there is next to no line. The floor inside keeps its full colour, so each horn ends in a bare tan patch with a hard edge and, on the north-east one, a straight cut at y 512. Right: a line at the even half opacity of F-03 round all the drawn land, also where the sea beside it has faded; or line and floor fade together toward the cut in the data. Also in: E-4, F-4, E-5, I-5, J-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-10/d2",
+   "box": [
+    822,
+    1238,
+    830,
+    1258
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "two doorways are as wide as their tunnel",
+   "text": "The doors _1ia at (826,1248) and _1id at (1120,1414) stand in frames: the texture and the height map show a short piece of wall on each side, about 3 px from the tunnel's wall, and an opening of 5 yalm (8 px) between them. The map has only the tunnel walls there, about 12 px apart. By R-06 a doorway has its true width: a short jamb on each side at x 826 (y 1241 to 1244 and 1252 to 1255), and at y 1414 (x 1113 to 1116 and 1124 to 1127), the 8 px between them open. The other doors are right: _jib fills its whole tunnel. Also in: I-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-7/a1",
+   "box": [
+    716,
+    838,
+    731,
+    850
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "three high landings by the wrecks have no ledge on their steep side",
+   "text": "The plank ways from the two western wrecks land on high ground at about 10 yalm, and part of its edge falls 4 to 6 yalm to the ground of the same isle with no line. The height map and the steps picture show it: (1) F-7/a1, from the shore at about (719,849) to about (728,840), 9.6 down to 3.7; (2) G-8/b2, from the shore at about (892,1004) up to about (897,995), 9.8 down to 4; (3) G-8/c3, from the shore at about (909,1036) to about (922,1030), 9.6 down to 4. Beyond those ends the ground slopes and is walked. The like edges at the other landings do have their line (ledge-20, ledge-18, ledge-t50fbd.1, ledge-19), so here it looks as if one could walk straight down. Right: one short natural ledge at each, joined to the shore and ending open where the slope begins (W-05). Also in: G-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-8/d4",
+   "box": [
+    1188,
+    1070,
+    1230,
+    1100
+   ],
+   "ids": [
+    "ledge-10"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-10 runs through the steps of the eastern wreck",
+   "text": "The rail ledge-10 is drawn from (1193,1074) to about (1225,1092). In the height map the rail lies about 4 px farther south-west, from about (1192,1078) to (1225,1097). So the line now crosses the steps stairs.wreck-7, which lead up beside the rail onto the raised deck, and they look barred. Right: the rail on its true line, with the steps clear of it on the deck's side, as on the other two wrecks. The decorator's handoff east-wreck-rail says the same, and it is right. Also in: J-8, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "J-9/a1",
+   "box": [
+    1204,
+    1088,
+    1254,
+    1110
+   ],
+   "ids": [
+    "water.sea"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "no water between the eastern wreck and the shore",
+   "text": "The pocket south of the wreck's stern, from about (1206,1096) along the shore to (1252,1104), is bare paper. The data has water there at -1 yalm (185 square yalm in the brief), the 3D view shows sea bed between hull and shore, and the cartographer's handoff water says that all blank paper between shores is sea. The narrow strip just west of it, at (1186,1090), is coloured already. As paper it reads as solid rock like the tip at (1260,1106), which is rock and stays paper. Right: water.sea fills the pocket between wall-120, wall-162, the shore and wall-100.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "J-8/c4",
+   "box": [
+    1262,
+    1058,
+    1284,
+    1090
+   ],
+   "ids": [
+    "coast.east"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "coast.east crosses the way to the next map",
+   "text": "The first piece of coast.east, from (1260,1090) over (1272,1086) and (1280,1072) to (1279,1060), lies on floor-57, the way that runs on from the wreck's stern to 54/1. It shows as a pale line across the open end of that way. A passage is open (E-01). Right: the coast starts north of the way, at about (1279,1058), and nothing lies on the floor.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "G-10/b2",
+   "box": [
+    848,
+    1262,
+    936,
+    1296
+   ],
+   "ids": [
+    "ledge-12",
+    "ledge-13",
+    "drop.west-ledge",
+    "drop.east-ledge"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the light border of the red arrows wipes out the ledges they cross",
+   "text": "Where drop.west-ledge crosses ledge-12, at about (852 to 872,1270), and drop.east-ledge crosses ledge-13, at about (920 to 936,1289), the light border of the arrow pales the ledge line, over about 20 px on the west side. Just there the line has to show the edge one drops from, and by L-06 a halo takes away fills but no line. Right: the ledge keeps its full strength up to the arrow, and only the ground is lightened.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

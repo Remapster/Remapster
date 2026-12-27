@@ -1,0 +1,104 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "bbec993b97a7e64376f30414edbaee81bfd5396d",
+      "drawing.svg": "b383977c3c3d3de9aed41c9cc16248780c385b55",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "03c0041178d147ce9cbd92c64f17eeeed858ebe0"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-4/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the lines of the two northern horns fade away while their floor stays"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-10/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "two doorways are as wide as their tunnel"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-7/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "three high landings by the wrecks have no ledge on their steep side"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "I-8/d4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "ledge-10 runs through the steps of the eastern wreck"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "J-9/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "no water between the eastern wreck and the shore"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "J-8/c4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "coast.east crosses the way to the next map"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-10/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "the light border of the red arrows wipes out the ledges they cross"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
