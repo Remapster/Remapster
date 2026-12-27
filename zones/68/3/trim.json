@@ -1,0 +1,783 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the tunnels and chambers, one connected floor, with the shrine stairway in the great chamber",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      216.5,
+      314.2,
+      229.8,
+      325.7
+     ],
+     "h": [
+      -13,
+      -5.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the cave ceiling, roots and branches over the tunnels; 2.5 because the cave walls lean in over the floor's edge"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:591",
+      "0:1094"
+     ],
+     "why": "the stairway and platform of the shrine in the great chamber: people climb it"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2824",
+      "0:2825",
+      "0:2826",
+      "0:2829",
+      "0:2831"
+     ],
+     "why": "tree roots 5 to 13 yalms over the north pool chamber; the cut left loose stumps of them over its floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220.2,
+      318.3,
+      228.5,
+      321.7
+     ],
+     "h": [
+      -15.3,
+      -14.3
+     ],
+     "why": "ground buried under the solid shrine: nobody can get there (under the stairway)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215.2,
+      316.4,
+      220.2,
+      323.6
+     ],
+     "h": [
+      -15.3,
+      -14.3
+     ],
+     "why": "ground buried under the solid shrine: nobody can get there (under the tower)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216.8,
+      315.2,
+      218.6,
+      325.2
+     ],
+     "h": [
+      -15.3,
+      -14.3
+     ],
+     "why": "ground buried under the solid shrine: nobody can get there (under the tower's wings)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      227.9,
+      140.7,
+      265.1,
+      198.8
+     ],
+     "h": [
+      -28.1,
+      -22.7
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220.7,
+      166.8,
+      264.5,
+      193.1
+     ],
+     "h": [
+      -33.4,
+      -28.2
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.3,
+      177.5,
+      234.6,
+      185.4
+     ],
+     "h": [
+      -30.5,
+      -24.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.6,
+      181.9,
+      266.1,
+      205.8
+     ],
+     "h": [
+      -31.1,
+      -27.0
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209.5,
+      197.6,
+      253.8,
+      234.7
+     ],
+     "h": [
+      -2.7,
+      4.6
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      211.9,
+      198.6,
+      218.6,
+      220.2
+     ],
+     "h": [
+      0.5,
+      6.7
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      165.3,
+      209.5,
+      170.6,
+      217.4
+     ],
+     "h": [
+      -8.5,
+      -2.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      266.6,
+      212.7,
+      269.9,
+      216.8
+     ],
+     "h": [
+      -17.1,
+      -15.5
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      172.7,
+      213.3,
+      202.3,
+      245.0
+     ],
+     "h": [
+      -5.8,
+      1.0
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      166.6,
+      214.6,
+      207.0,
+      235.4
+     ],
+     "h": [
+      -9.2,
+      -4.0
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.7,
+      215.2,
+      246.8,
+      219.7
+     ],
+     "h": [
+      -0.0,
+      5.8
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      259.9,
+      216.6,
+      264.4,
+      218.9
+     ],
+     "h": [
+      -4.9,
+      -2.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.4,
+      217.7,
+      270.4,
+      221.9
+     ],
+     "h": [
+      -15.0,
+      -12.2
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.0,
+      218.3,
+      240.7,
+      345.7
+     ],
+     "h": [
+      4.5,
+      10.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      201.0,
+      225.4,
+      218.4,
+      263.2
+     ],
+     "h": [
+      -7.0,
+      -1.0
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249.4,
+      242.1,
+      254.4,
+      246.3
+     ],
+     "h": [
+      13.0,
+      15.8
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      289.6,
+      242.1,
+      294.6,
+      246.3
+     ],
+     "h": [
+      10.0,
+      12.8
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      339.9,
+      243.3,
+      342.7,
+      250.7
+     ],
+     "h": [
+      -5.1,
+      -2.7
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      213.3,
+      243.9,
+      220.7,
+      246.7
+     ],
+     "h": [
+      -11.1,
+      -8.7
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      188.7,
+      244.5,
+      229.2,
+      315.3
+     ],
+     "h": [
+      -3.9,
+      2.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.9,
+      245.1,
+      248.4,
+      247.4
+     ],
+     "h": [
+      23.1,
+      25.7
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      295.6,
+      245.1,
+      300.1,
+      247.4
+     ],
+     "h": [
+      20.1,
+      22.7
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250.6,
+      247.2,
+      253.9,
+      251.3
+     ],
+     "h": [
+      10.9,
+      12.5
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      290.1,
+      247.2,
+      293.4,
+      251.3
+     ],
+     "h": [
+      7.9,
+      9.5
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.5,
+      247.8,
+      253.7,
+      249.0
+     ],
+     "h": [
+      10.3,
+      12.6
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      343.2,
+      252.7,
+      345.7,
+      256.2
+     ],
+     "h": [
+      -1.0,
+      0.6
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      341.0,
+      256.1,
+      345.1,
+      263.0
+     ],
+     "h": [
+      -2.1,
+      1.5
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      284.7,
+      256.6,
+      330.4,
+      292.7
+     ],
+     "h": [
+      -5.5,
+      1.0
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245.7,
+      257.4,
+      296.9,
+      297.7
+     ],
+     "h": [
+      -4.0,
+      2.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261.3,
+      259.9,
+      297.4,
+      299.0
+     ],
+     "h": [
+      -9.2,
+      -4.0
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      226.1,
+      260.6,
+      319.0,
+      283.0
+     ],
+     "h": [
+      -9.2,
+      -1.2
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246.6,
+      261.4,
+      334.7,
+      270.9
+     ],
+     "h": [
+      -0.1,
+      5.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      347.1,
+      262.8,
+      350.6,
+      266.2
+     ],
+     "h": [
+      2.9,
+      4.8
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      343.5,
+      263.8,
+      347.5,
+      266.5
+     ],
+     "h": [
+      5.2,
+      8.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215.2,
+      264.9,
+      219.7,
+      272.2
+     ],
+     "h": [
+      -5.9,
+      -0.2
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      342.3,
+      267.1,
+      344.9,
+      270.7
+     ],
+     "h": [
+      3.7,
+      4.9
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      343.1,
+      272.8,
+      345.4,
+      275.5
+     ],
+     "h": [
+      3.3,
+      5.8
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      343.1,
+      272.8,
+      344.8,
+      275.0
+     ],
+     "h": [
+      3.1,
+      5.8
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      309.2,
+      277.4,
+      329.4,
+      284.1
+     ],
+     "h": [
+      -2.5,
+      3.7
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.1,
+      277.5,
+      302.6,
+      300.9
+     ],
+     "h": [
+      -6.1,
+      -1.0
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246.8,
+      282.7,
+      266.3,
+      313.8
+     ],
+     "h": [
+      -8.9,
+      -4.0
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247.3,
+      302.9,
+      249.2,
+      322.0
+     ],
+     "h": [
+      -11.6,
+      -8.5
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      233.7,
+      303.1,
+      248.7,
+      344.8
+     ],
+     "h": [
+      -1.3,
+      4.6
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.4,
+      309.8,
+      255.5,
+      317.9
+     ],
+     "h": [
+      -11.1,
+      -4.9
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.2,
+      313.6,
+      246.5,
+      317.7
+     ],
+     "h": [
+      1.0,
+      5.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.1,
+      321.2,
+      235.5,
+      327.8
+     ],
+     "h": [
+      -10.2,
+      -8.1
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244.6,
+      326.4,
+      269.3,
+      346.1
+     ],
+     "h": [
+      -8.6,
+      -1.4
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.4,
+      331.6,
+      266.7,
+      346.4
+     ],
+     "h": [
+      -12.2,
+      -5.3
+     ],
+     "why": "cave ceiling, roots, branches and column tops 4 yalms or more over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215,
+      314,
+      222.5,
+      326
+     ],
+     "h": [
+      -5.5,
+      20
+     ],
+     "why": "ledges and top of the shrine's tower, over its platform: nobody gets up there"
+    }
+   ]
+  }
+ ]
+}
