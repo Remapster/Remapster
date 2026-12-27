@@ -1,5 +1,6 @@
 //! The full map as the game sees it: what is drawn, what can be clicked and what is asked for.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     draw::*,
     input::{Area, Full, Hits},
@@ -7,7 +8,6 @@ use rm_core::{
     widget::Widget,
     work::*,
 };
-use stand_in::*;
 
 const HERE: MapId = MapId { zone: 9, map: 0 };
 const UPSTAIRS: MapId = MapId { zone: 9, map: 1 };

@@ -5,17 +5,16 @@ use crate::{
     compass::Strip,
     edit::{Desk, Edit},
     input::Typed,
-    layout::Layout,
     menu::Menu,
+    minimap::Layout,
     pack,
+    parts::{HEIGHTS, Part, SIZES, Shape, WIDTHS},
     pin_window::{After, Field},
     pins::Pin,
-    places::{HEIGHTS, Part, SIZES, Shape, WIDTHS},
     scan::Ready,
     settings::Settings,
     state::{self, Action, Hold, Layer},
     widget::Widget,
-    window::rect,
     work::MapId,
 };
 use std::ops::RangeInclusive;
@@ -103,7 +102,7 @@ impl Core {
             }),
             Action::NextTheme(widget, on) => self.next_theme(widget, on),
             Action::UseTheme(widget, package, pack) => self.use_theme(widget, package, pack),
-            Action::Themes => self.says = Some(self.about_themes()),
+            Action::Themes => self.chat = Some(self.about_themes()),
             Action::ZipTheme(name) => self.zip = (self.zip.0 + 1, name),
             Action::Reset | Action::ResetAll => {
                 if self.known() {
@@ -137,7 +136,7 @@ impl Core {
             Action::Edit => {
                 let begins = self.open.edit().is_none() && self.can_show() && self.known() && self.any_stays();
                 if !self.any_stays() {
-                    self.says = Some("Switch on the minimap or the compass first, there is nothing to move.".into());
+                    self.chat = Some("Switch on the minimap or the compass first, there is nothing to move.".into());
                 }
                 if begins {
                     self.open.begin_edit(Edit::new(self.own.clone()));
@@ -160,7 +159,7 @@ impl Core {
                 let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.part == Part::Layers));
                 self.menu = button
                     .filter(|_| menu.is_none() && self.behaviour.minimap)
-                    .map(|b| Menu::of_minimap(layers, turns, rect(b.area())));
+                    .map(|b| Menu::of_minimap(layers, turns, b.area().rect()));
             }
             // Nothing opens for later while everything hides.
             Action::ToggleFull if self.can_show() => {

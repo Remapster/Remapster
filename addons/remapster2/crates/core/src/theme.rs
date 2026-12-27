@@ -5,7 +5,7 @@
 //! bottom is always ours. So one from before an update still works after it, and three colours are a whole theme.
 use crate::{
     pack::Tone,
-    places::{self, Arrangement, Entries, Part, Spot},
+    parts::{self, Arrangement, Entries, Part, Spot},
     read::{Colour, Mistake, Reader, Section, find, listed, number},
     widget::Widget,
 };
@@ -420,7 +420,7 @@ impl Theme {
         r.section("place", |s| self.place.read(s));
         r.section("buttons", |s| {
             for ((name, _), button) in Part::ALL.into_iter().zip(&mut self.buttons) {
-                s.value(name, button, places::spot_from);
+                s.value(name, button, parts::spot_from);
             }
         });
         r.section("entries", |s| self.entries.read(s));
@@ -529,7 +529,7 @@ fn lines(value: &DeValue) -> Result<Vec<Line>, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::places::{Edge, Place};
+    use crate::parts::{Edge, Place};
 
     /// What only the compass has is not that of the maps.
     #[test]

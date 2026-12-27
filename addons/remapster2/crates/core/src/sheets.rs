@@ -2,10 +2,10 @@
 //! in use. A theme is worn when all of its pictures are there, so it changes as a whole.
 use crate::{
     draw::{Pixels, Rect, Tex, Upload},
-    layout::Drawn,
+    minimap::Drawn,
     sheet::Sheet,
     widget::{PerWidget, Widget},
-    work::{Art, ArtRequest, Place, Worn},
+    work::{Art, ArtRequest, OnSheet, Worn},
 };
 use std::sync::Arc;
 
@@ -95,7 +95,7 @@ impl Sheets {
         widget: Widget,
         version: u32,
         sheet: Pixels,
-        places: &[Place],
+        places: &[OnSheet],
         around: Option<[Pixels; 2]>,
     ) {
         if version != self.asked[widget].version {

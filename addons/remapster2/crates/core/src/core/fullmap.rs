@@ -1,14 +1,12 @@
 //! Draws the full map, and says what is under a right click there.
-use super::{
-    Core, RANGE_LINE, draw_tiles, hand_over, heading, look,
-    tip::{nearest, say_box, say_who},
-};
+use super::{Core, RANGE_LINE, draw_tiles, hand_over, heading, look};
 use crate::{
     board::Shown,
     cone,
     dots::Scene,
     draw::{DrawList, Rect, WHITE},
     full::Pointer,
+    input::Area,
     menu::{self, Menu, Thing},
     pack,
     pin_window::Around,
@@ -16,8 +14,9 @@ use crate::{
     sheet::{Icon, Pictures},
     state::{Action, Cell, Hold, Layer, Snapshot},
     theme::Tint,
+    tip::{nearest, say_box, say_who},
     widget::Widget,
-    window::{self, Content, rect},
+    window::Content,
     work::MapId,
     zones,
 };
@@ -70,7 +69,7 @@ impl Core {
             (true, false) => menu::Pins::Full,
             (true, true) => menu::Pins::Room,
         };
-        let now = menu::Now { layers, turns: self.behaviour.turns, locked: self.behaviour.locked, pins };
+        let now = menu::MenuState { layers, turns: self.behaviour.turns, locked: self.behaviour.locked, pins };
         Some(Menu::new(&self.themes[Widget::Fullmap].entries, &now, id, thing, title, over, place))
     }
 
@@ -228,11 +227,11 @@ impl Core {
             if window.open_map([x, y], on.view) {
                 let seen = over.and(window.map);
                 self.hits.buttons.retain(|b| {
-                    let both = rect(b.area).and(seen);
+                    let both = b.area.rect().and(seen);
                     !matches!(b.does, Action::Go(_) | Action::GoZone(_) | Action::Track(_) | Action::Ring(_))
                         || both.w * both.h == 0.0
                 });
-                self.hits.holds.push((Hold::Pin, window::area(seen)));
+                self.hits.holds.push((Hold::Pin, Area::of(seen)));
             }
             let mouse = now.mouse.filter(|_| self.menu.is_none() && !self.full.holding() && edited.held.is_none());
             let around = Around { scale: window.scale, within: window.map, over, mouse, clock: self.clock };

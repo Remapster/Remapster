@@ -117,7 +117,7 @@ impl Core {
             self.changed = true;
         }
     }
-    pub fn says(&mut self) -> Option<String> {
+    pub fn chat(&mut self) -> Option<String> {
         None
     }
     fn full_shows(&self, s: &Snapshot) -> bool {

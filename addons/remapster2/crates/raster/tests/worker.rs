@@ -4,7 +4,7 @@ use rm_core::{
     pack::{Index, MapData},
     state::Name,
     widget::{PerWidget, Widget},
-    work::{Art, ArtRequest, Done, MapId, PaperRequest, Place, TILE, TileKey, Wanted},
+    work::{Art, ArtRequest, Done, MapId, OnSheet, PaperRequest, TILE, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker};
 use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
@@ -414,12 +414,12 @@ fn a_sheet_that_is_full_leaves_out_the_last_ones() {
     let (sheet, places) = draw(many);
     assert_eq!((sheet.w, sheet.h, places.len()), (2048, 2048, 400));
     let drawn = places.iter().position(|p| p.w == 0).unwrap();
-    assert!(places[drawn..].iter().all(|p| *p == Place::default()));
+    assert!(places[drawn..].iter().all(|p| *p == OnSheet::default()));
     let used: u32 = places.iter().map(|p| p.w * p.h).sum();
     assert!(used > 2048 * 2048 / 2, "{drawn} of 400 cover {used} pixels");
 }
 
-fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<Place>, Pixels, Pixels) {
+fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<OnSheet>, Pixels, Pixels) {
     let request = ArtRequest {
         version: 7,
         css: css.into(),
@@ -454,7 +454,7 @@ fn text(text: &str, size: f32, style: &str) -> Art {
 }
 
 /// The part of the sheet at a place, as rows of alpha.
-fn alpha(sheet: &Pixels, p: Place) -> Vec<Vec<u8>> {
+fn alpha(sheet: &Pixels, p: OnSheet) -> Vec<Vec<u8>> {
     (p.y..p.y + p.h).map(|y| (p.x..p.x + p.w).map(|x| at(sheet, x, y)[3]).collect()).collect()
 }
 

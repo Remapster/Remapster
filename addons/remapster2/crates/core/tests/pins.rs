@@ -1,6 +1,7 @@
 //! Pins from the player's side: adding, editing, dragging and typing on the full map, and what both views show of them. Their file is
 //! in `raster`, and who gets which key in `input`.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     draw::{Tex, Vertex},
     input::{Hits, Mouse, MouseEvent, MouseKind, Typed},
@@ -8,7 +9,6 @@ use rm_core::{
     state::*,
     work::MapId,
 };
-use stand_in::*;
 
 const HERE: MapId = MapId { zone: 9, map: 0 };
 /// Empty places of the map, in map units, which the window of the full map shows.

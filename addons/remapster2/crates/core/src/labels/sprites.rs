@@ -1,11 +1,11 @@
 //! Puts the pictures of a name, an icon or a tooltip together, around the place that it belongs to.
-use super::{EXIT_ART, Item, Labels, Look, NEARBY, Sprite, Tip, faded, moved, place::CLEAR};
+use super::{EXIT_ART, Item, Labels, NEARBY, Sizes, Sprite, Tip, faded, place::CLEAR};
 use crate::{
     draw::{Rect, WHITE},
     sheet,
     state::Layers,
     view::View,
-    work::Place,
+    work::OnSheet,
 };
 
 const LINE_ART: usize = 0;
@@ -13,15 +13,15 @@ const PLATE_ART: usize = 1;
 
 impl Labels {
     /// The pictures are there: `size` is the sheet's. A name with a line that could not be drawn is never shown.
-    pub fn drawn(&mut self, size: [f32; 2], places: Vec<Place>) {
+    pub fn drawn(&mut self, size: [f32; 2], places: Vec<OnSheet>) {
         self.begin(size, places, self.layers);
         self.place_some(usize::MAX);
     }
 
     /// The same, but the names get their places only with `place_some`, and are for these layers.
-    pub fn begin(&mut self, size: [f32; 2], places: Vec<Place>, layers: Layers) {
+    pub fn begin(&mut self, size: [f32; 2], places: Vec<OnSheet>, layers: Layers) {
         self.layers = layers;
-        let sheet = Sheet { size, places };
+        let sheet = LabelSheet { size, places };
         self.line = sheet.part(LINE_ART);
         for item in &mut self.items {
             item.sprites.clear();
@@ -39,7 +39,7 @@ impl Labels {
 
 impl Item {
     /// Puts its pictures around its place. `None` when one that it cannot do without is missing.
-    fn lay_out(&mut self, sheet: &Sheet, scale: f32, look: &Look) -> Option<()> {
+    fn lay_out(&mut self, sheet: &LabelSheet, scale: f32, look: &Sizes) -> Option<()> {
         if self.lines.is_empty() {
             let icon = [self.icon, EXIT_ART].into_iter().find(|n| sheet.drawn(*n).is_some())?;
             let place = sheet.drawn(icon)?;
@@ -100,8 +100,8 @@ impl Item {
             let middle = self.covers.middle();
             let turned = View::new(first.at, first.at, 1.0, self.turned).place(middle);
             let by = [turned[0] - middle[0], turned[1] - middle[1]].map(f32::round);
-            self.covers = moved(self.covers, by);
-            self.sprites.iter_mut().for_each(|s| s.at = moved(s.at, by));
+            self.covers = self.covers.moved(by);
+            self.sprites.iter_mut().for_each(|s| s.at = s.at.moved(by));
         }
         Some(())
     }
@@ -109,7 +109,7 @@ impl Item {
 
 impl Tip {
     /// Above the middle of its icon, which covers `icon`.
-    fn lay_out(&mut self, sheet: &Sheet, icon: Rect, scale: f32, look: &Look) {
+    fn lay_out(&mut self, sheet: &LabelSheet, icon: Rect, scale: f32, look: &Sizes) {
         self.sprites.clear();
         let Some(text) = sheet.drawn(self.text) else { return };
         let [x, y] = look.pad.map(|v| (v * scale).round());
@@ -123,14 +123,14 @@ impl Tip {
     }
 }
 
-struct Sheet {
+struct LabelSheet {
     size: [f32; 2],
-    places: Vec<Place>,
+    places: Vec<OnSheet>,
 }
 
-impl Sheet {
+impl LabelSheet {
     /// `None`: there is nothing to see of it.
-    fn drawn(&self, n: usize) -> Option<&Place> {
+    fn drawn(&self, n: usize) -> Option<&OnSheet> {
         self.places.get(n).filter(|p| p.w > 0)
     }
 
@@ -164,7 +164,7 @@ impl Sheet {
     }
 }
 
-impl Place {
+impl OnSheet {
     fn around(&self, [x, y]: [f32; 2]) -> Rect {
         let (w, h) = (self.w as f32, self.h as f32);
         Rect { x: (x - w / 2.0).round(), y: (y - h / 2.0).round(), w, h }

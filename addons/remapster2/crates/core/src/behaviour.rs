@@ -1,7 +1,7 @@
 //! What the map does, whatever it looks like: the keys, the layers, the zoom and so on. No theme can change it. It is the same for
 //! everybody until a player changes it in the settings.
 use crate::{
-    read::Names,
+    read::Choices,
     state::{Chord, Key, Layer, Layers},
 };
 use toml::de::DeValue;
@@ -17,7 +17,8 @@ pub enum Turning {
     Camera,
 }
 
-pub const TURNINGS: &Names<Turning> = &[("north", Turning::North), ("you", Turning::You), ("camera", Turning::Camera)];
+pub const TURNINGS: &Choices<Turning> =
+    &[("north", Turning::North), ("you", Turning::You), ("camera", Turning::Camera)];
 
 impl Turning {
     /// The one after it, or the one before.
@@ -35,7 +36,7 @@ pub enum ConeFrom {
     You,
 }
 
-pub const CONE_FROM: &Names<ConeFrom> = &[("camera", ConeFrom::Camera), ("you", ConeFrom::You)];
+pub const CONE_FROM: &Choices<ConeFrom> = &[("camera", ConeFrom::Camera), ("you", ConeFrom::You)];
 
 impl ConeFrom {
     pub fn other(self) -> Self {
@@ -62,7 +63,7 @@ pub struct Behaviour {
     pub fades: bool,
     pub faded: f32,
     pub zoom: Zoom,
-    pub layers: Shown,
+    pub layers: ViewLayers,
     /// The maps lie on old paper, not on a flat colour.
     pub paper: bool,
     /// What the camera sees shows on the maps.
@@ -91,7 +92,7 @@ impl Default for Behaviour {
             faded: 0.5,
             // At 2 the map is as sharp as it gets on a screen 1080 high.
             zoom: Zoom { min: 0.71, max: 16.0, start: [2.0; 4] },
-            layers: Shown { minimap: layers, full: layers },
+            layers: ViewLayers { minimap: layers, full: layers },
             paper: true,
             cone: true,
             cone_from: ConeFrom::Camera,
@@ -101,34 +102,21 @@ impl Default for Behaviour {
     }
 }
 
-/// What a zone is, as the map pack says it.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ZoneKind {
-    City,
-    World,
-    Dungeon,
-    Battlefield,
-}
-
-pub const ZONE_KINDS: &Names<ZoneKind> = &[
-    ("city", ZoneKind::City),
-    ("world", ZoneKind::World),
-    ("dungeon", ZoneKind::Dungeon),
-    ("battlefield", ZoneKind::Battlefield),
-];
+/// What a zone can be, as the map pack says it.
+pub const ZONE_KINDS: [&str; 4] = ["city", "world", "dungeon", "battlefield"];
 
 /// The minimap's.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Zoom {
     pub min: f32,
     pub max: f32,
-    /// In the order of `ZoneKind`.
+    /// In the order of `ZONE_KINDS`.
     pub start: [f32; 4],
 }
 
 /// The layers that show at the start.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub struct Shown {
+pub struct ViewLayers {
     pub minimap: Layers,
     pub full: Layers,
 }

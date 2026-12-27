@@ -1,5 +1,5 @@
 //! Draws what shows at a zoom, and says what is under the mouse.
-use super::{Found, Item, Labels, Leader, Sprite, Start, faded, moved, place::crosses};
+use super::{Found, Item, Labels, Leader, Sprite, Start, faded, place::crosses};
 use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
     input::{Area, Button},
@@ -29,7 +29,7 @@ impl Labels {
         shown().for_each(|i| i.draw_leader(list, view, clip, self.line));
         for item in shown() {
             let at = item.origin(view);
-            let area = moved(item.covers, at).and(clip);
+            let area = item.covers.moved(at).and(clip);
             // The glow and what is only just outside need no care: `quad` cuts them.
             for s in &item.sprites {
                 s.draw(list, at, clip, s.color);
@@ -54,7 +54,7 @@ impl Labels {
         let under = self.items.iter().rfind(|i| i.from <= view.pixels_per_unit && i.lit(view, clip, mouse));
         if let Some((item, tip)) = under.and_then(|i| Some((i, i.tip.as_ref()?))) {
             let at = item.origin(view);
-            let r = moved(tip.covers, at);
+            let r = tip.covers.moved(at);
             // Into the window, where there is room for it.
             let into = |v: f32, size: f32, from: f32, room: f32| v.min(from + room - size).max(from).round() - v;
             let shift = [into(r.x, r.w, clip.x, clip.w), into(r.y, r.h, clip.y, clip.h)];
@@ -74,14 +74,14 @@ impl Labels {
             None => item.lines.iter().map(|l| of(l.text)).collect::<Vec<_>>().join(" "),
         };
         let (does, layer) = (item.exit.as_ref().map(|e| e.does), item.layer);
-        Some(Found { at: item.place, covers: moved(item.covers, item.origin(view)).and(clip), title, does, layer })
+        Some(Found { at: item.place, covers: item.covers.moved(item.origin(view)).and(clip), title, does, layer })
     }
 
     /// How many names of exits lie on their own arrow at this zoom.
     pub fn on_arrows(&self, view: &View) -> usize {
         let on = |i: &&Item| {
             let Some(arrow) = i.arrow.filter(|_| i.from <= view.pixels_per_unit) else { return false };
-            crosses(arrow.map(|p| view.place(p)), moved(i.covers, i.origin(view)))
+            crosses(arrow.map(|p| view.place(p)), i.covers.moved(i.origin(view)))
         };
         self.items.iter().filter(on).count()
     }
@@ -89,7 +89,7 @@ impl Labels {
     /// Those that show at this zoom, by their number, and what they cover: on the screen, or beside it.
     pub fn shown(&self, view: &View) -> impl Iterator<Item = (usize, Rect)> {
         let all = self.items.iter().enumerate().filter(|(_, i)| i.from <= view.pixels_per_unit);
-        all.map(|(n, i)| (n, moved(i.covers, i.origin(view))))
+        all.map(|(n, i)| (n, i.covers.moved(i.origin(view))))
     }
 }
 
@@ -107,7 +107,7 @@ impl Item {
 
     /// Whether it is an exit or an icon, and the mouse is on what can be seen of it.
     fn lit(&self, view: &View, clip: Rect, mouse: [f32; 2]) -> bool {
-        let area = moved(self.covers, self.origin(view)).and(clip);
+        let area = self.covers.moved(self.origin(view)).and(clip);
         (self.exit.is_some() || self.tip.is_some()) && area.w > 0.0 && to_area(area).has(mouse)
     }
 
@@ -155,7 +155,7 @@ impl Leader {
 
 impl Sprite {
     fn draw(&self, list: &mut DrawList, at: [f32; 2], clip: Rect, color: Argb) {
-        quad(list, clip, moved(self.at, at).corners(), Paint { tex: Tex::Labels, part: self.part, color, mask: None });
+        quad(list, clip, self.at.moved(at).corners(), Paint { tex: Tex::Labels, part: self.part, color, mask: None });
     }
 }
 

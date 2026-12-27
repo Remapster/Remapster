@@ -3,8 +3,8 @@
 use crate::{
     behaviour::{ConeFrom, Turning},
     pack::UNITS,
+    parts::Part,
     pins::{PinColour, Symbol},
-    places::Part,
     widget::Widget,
     work::MapId,
 };

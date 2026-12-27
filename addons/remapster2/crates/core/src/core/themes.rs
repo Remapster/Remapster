@@ -41,7 +41,7 @@ impl Core {
         let named = |p: &&Pack| p.name.is(&name) && package.is_none_or(|package| p.package.is(&package));
         let found: Vec<_> = packs.iter().filter(named).collect();
         let whole = package.map_or(name.text(), |package| format!("{}/{}", package.text(), name.text()));
-        self.says = Some(match (&found[..], widget) {
+        self.chat = Some(match (&found[..], widget) {
             ([], _) => format!("There is no theme \"{whole}\". There can be: {}.", listed(&packs)),
             ([one], Some(widget)) if !one.has[widget] => {
                 format!("The theme \"{whole}\" has nothing for the {}.", widget.called())

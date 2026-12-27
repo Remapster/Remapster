@@ -1,5 +1,5 @@
 //! What there is to write on a map: its names, exits and markers, and the pictures that they need.
-use super::{EXIT_ART, Exit, ICONS, Item, Labels, Leader, Line, Look, PORTAL_ART, Start, Tip, faded};
+use super::{EXIT_ART, Exit, ICONS, Item, Labels, Leader, Line, PORTAL_ART, Sizes, Start, Tip, faded};
 use crate::{
     draw::Rect,
     pack::{self, Index, MapData},
@@ -42,7 +42,7 @@ impl Labels {
         let mut new = Self {
             placed: 0,
             scale,
-            look: Look { sizes, pad: theme.names.pad, tip: theme.text.size.icons },
+            look: Sizes { sizes, pad: theme.names.pad, tip: theme.text.size.icons },
             tips: theme.style(theme.text.size.weight, Tint::OnInk),
             font: Some(&theme.names.font).filter(|f| !f.is_empty()).map(|f| escaped(f)),
             opening,

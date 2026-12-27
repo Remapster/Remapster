@@ -9,7 +9,7 @@ use crate::{
     theme::{Theme, Tint},
     widget::Widget,
     words::{Word, Words},
-    work::{Art, ArtRequest, MapId, Place},
+    work::{Art, ArtRequest, MapId, OnSheet},
 };
 use std::sync::Arc;
 
@@ -24,20 +24,20 @@ pub type Subject = (u16, Option<u8>);
 
 #[derive(Default)]
 pub struct Names {
-    /// What `request` is for.
+    /// What `asked` is for.
     subject: Option<Subject>,
-    /// The data of the last map whose labels were asked for, and whether `request` has them.
+    /// The data of the last map whose labels were asked for, and whether `asked` has them.
     data: Option<(MapId, Arc<MapData>)>,
     labelled: bool,
-    /// `request` is for a look that is not the newest one any more.
+    /// `asked` is for a look that is not the newest one any more.
     old: bool,
     pub labels: Labels,
     /// The same labels in a new look. The old ones stay until the pictures of these are there.
-    coming: Option<Labels>,
-    pub request: Arc<ArtRequest>,
+    next: Option<Labels>,
+    pub asked: Arc<ArtRequest>,
     /// Finished, but not uploaded yet.
-    waiting: Option<(Pixels, Vec<Place>)>,
-    /// The labels in `coming` are those of `waiting` and get their places, `EACH` in a frame.
+    coming: Option<(Pixels, Vec<OnSheet>)>,
+    /// The labels in `next` are those of `coming` and get their places, `EACH` in a frame.
     placing: bool,
     /// What is in the texture: the header's texts, the zone first, and what they are for. It stays until the next one is
     /// there, as another map of the same zone needs the same first text.
@@ -47,8 +47,8 @@ pub struct Names {
 impl Names {
     /// Asks for all of it anew: another size, other names, or the texture is lost.
     pub fn forget(&mut self) {
-        (self.subject, self.title, self.waiting, self.labelled) = (None, None, None, false);
-        (self.coming, self.placing) = (None, false);
+        (self.subject, self.title, self.coming, self.labelled) = (None, None, None, false);
+        (self.next, self.placing) = (None, false);
     }
 
     /// Asks for all of it anew, in another look. What is there stays until then.
@@ -67,24 +67,24 @@ impl Names {
         }
         self.old = false;
         let css = theme.css();
-        let version = self.request.version + 1;
+        let version = self.asked.version + 1;
         let mut request = match data {
             Some((map, data)) => {
                 let labels = Labels::new(*map, data, index, scale, theme, words);
                 let request = labels.request(version, &css);
                 if same && self.labels.count() > 0 {
-                    self.coming = Some(labels);
+                    self.next = Some(labels);
                 } else {
-                    (self.labels, self.coming) = (labels, None);
+                    (self.labels, self.next) = (labels, None);
                 }
                 request
             }
             None => {
-                (self.labels, self.coming) = Default::default();
+                (self.labels, self.next) = Default::default();
                 ArtRequest { version, widget: Widget::Fullmap, css, ..Default::default() }
             }
         };
-        (self.subject, self.labelled, self.waiting) = (Some(subject), data.is_some(), None);
+        (self.subject, self.labelled, self.coming) = (Some(subject), data.is_some(), None);
         self.placing = false;
         let (sizes, style) = (&theme.text.size, theme.style(theme.text.size.weight, Tint::Text));
         let text = |text: String, size: f32| Art::Text { text, size: (size * scale).max(1.0), style: style.clone() };
@@ -93,7 +93,7 @@ impl Names {
         let map = text(id.and_then(|id| map_name(index, id, words.get(Word::Map))).unwrap_or_default(), sizes.map);
         // First, as a sheet that is full leaves out the last ones.
         request.items.splice(0..0, [text(name, sizes.title), map]);
-        self.request = Arc::new(request);
+        self.asked = Arc::new(request);
     }
 
     /// The map whose data is missing.
@@ -112,26 +112,26 @@ impl Names {
         self.data = Some((map, data));
     }
 
-    pub fn drawn(&mut self, version: u32, sheet: Pixels, places: Vec<Place>) {
-        if version == self.request.version && places.len() == self.request.items.len() {
-            self.waiting = Some((sheet, places));
+    pub fn drawn(&mut self, version: u32, sheet: Pixels, places: Vec<OnSheet>) {
+        if version == self.asked.version && places.len() == self.asked.items.len() {
+            self.coming = Some((sheet, places));
         }
     }
 
     /// Puts a finished sheet on the list, in a frame that has no other upload, once its labels have their places. `layers`: those
     /// that the full map shows.
     pub fn upload(&mut self, uploads: &mut Vec<Upload>, layers: Layers) {
-        let (Some((pixels, places)), Some(subject)) = (&mut self.waiting, self.subject) else { return };
+        let (Some((pixels, places)), Some(subject)) = (&mut self.coming, self.subject) else { return };
         let size = [pixels.w as f32, pixels.h as f32];
-        let coming = self.coming.get_or_insert_with(|| std::mem::take(&mut self.labels));
+        let next = self.next.get_or_insert_with(|| std::mem::take(&mut self.labels));
         if !std::mem::replace(&mut self.placing, true) {
-            coming.begin(size, places.split_off(2), layers);
+            next.begin(size, places.split_off(2), layers);
         }
-        if coming.place_some(EACH)
+        if next.place_some(EACH)
             && uploads.is_empty()
-            && let Some((pixels, places)) = self.waiting.take()
+            && let Some((pixels, places)) = self.coming.take()
         {
-            self.labels = self.coming.take().unwrap_or_default();
+            self.labels = self.next.take().unwrap_or_default();
             self.placing = false;
             self.title = Some((subject, Sheet::new(Tex::Labels, size, places, &[])));
             uploads.push(Upload { to: Tex::Labels, pixels });

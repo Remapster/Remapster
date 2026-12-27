@@ -7,7 +7,7 @@ use crate::{
 use resvg::usvg::{FontdbResolver, Group, Node, Text, Tree};
 use rm_core::{
     draw::Pixels,
-    work::{Art, ArtRequest, Done, Place},
+    work::{Art, ArtRequest, Done, OnSheet},
 };
 use std::collections::HashMap;
 
@@ -51,7 +51,7 @@ fn pin(
     size: u32,
     [css, own]: [&str; 2],
     fonts: &FontdbResolver,
-) -> Result<(Place, Pixels), String> {
+) -> Result<(OnSheet, Pixels), String> {
     let css = format!("{css}{own}");
     let (place, mut picture) = icon(symbol, size, &css, fonts)?;
     if let Some(number) = number {
@@ -76,7 +76,7 @@ fn lay_over(ground: &mut Pixels, picture: &Pixels) {
 
 /// What cannot be drawn is left empty, so that one bad icon does not take the others with it. So is what the largest sheet has
 /// no room for: the last ones of the request go without.
-fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels, Vec<Place>, Vec<String>) {
+fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels, Vec<OnSheet>, Vec<String>) {
     let css = &request.css;
     let (mut area, mut missing) = (0, Vec::new());
     // Many are the same: a word in a note and in the menu, or an icon that is there in two places.
@@ -113,7 +113,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
             Art::Marker { name, size, whole } => match icons.marker(name) {
                 Ok(png) if marker::is_png(png) => guarded(|| marker::draw(png, *whole)).map(|picture| {
                     let (w, h) = (picture.w, picture.h);
-                    (Place { w, h, ..Default::default() }, picture)
+                    (OnSheet { w, h, ..Default::default() }, picture)
                 }),
                 Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
                 Err(e) => {
@@ -148,12 +148,12 @@ fn empty(w: u32, h: u32) -> Pixels {
     Pixels { w, h, data: vec![0; (w * h * 4) as usize] }
 }
 
-fn icon(svg: &[u8], size: u32, css: &str, fonts: &FontdbResolver) -> Result<(Place, Pixels), String> {
+fn icon(svg: &[u8], size: u32, css: &str, fonts: &FontdbResolver) -> Result<(OnSheet, Pixels), String> {
     check(size as f32, size as f32)?;
     let tree = svg::parse(svg, css, fonts)?;
     let scale = [size as f32 / tree.size().width(), size as f32 / tree.size().height()];
     let pixels = svg::draw(&tree, scale, [0, 0], size, size, Vec::new());
-    Ok((Place { w: size, h: size, ..Default::default() }, pixels))
+    Ok((OnSheet { w: size, h: size, ..Default::default() }, pixels))
 }
 
 fn document(text: &str, css: &str, fonts: &FontdbResolver) -> Result<Pixels, String> {
@@ -170,7 +170,7 @@ fn check(w: f32, h: f32) -> Result<(), String> {
 }
 
 /// The picture is cut at whole pixels around the start of the line, so that text put on a whole pixel is as sharp as drawn.
-fn line(text: &str, size: f32, style: &str, css: &str, fonts: &FontdbResolver) -> Result<(Place, Pixels), String> {
+fn line(text: &str, size: f32, style: &str, css: &str, fonts: &FontdbResolver) -> Result<(OnSheet, Pixels), String> {
     let read = |text: &str| {
         let text = text.replace('&', "&amp;").replace('<', "&lt;");
         let svg = format!(
@@ -184,7 +184,7 @@ fn line(text: &str, size: f32, style: &str, css: &str, fonts: &FontdbResolver) -
         // usvg leaves out text that shows nothing, so a space is measured between two letters.
         let [with, without] = [format!("x{text}x"), "xx".into()].map(|t| read(&t).ok().and_then(|t| advance(&t)));
         let advance = with.zip(without).ok_or("no font")?;
-        return Ok((Place { advance: advance.0 - advance.1, ..Default::default() }, Pixels::default()));
+        return Ok((OnSheet { advance: advance.0 - advance.1, ..Default::default() }, Pixels::default()));
     };
     // The file of the font was looked at, but not each letter that there is, nor as thick and wide as here.
     let tall = find_text(tree.root()).and_then(|t| t.flattened().abs_bounding_box()).map_or(0.0, |ink| ink.height());
@@ -199,7 +199,7 @@ fn line(text: &str, size: f32, style: &str, css: &str, fonts: &FontdbResolver) -
     check(w, h)?;
     let (w, h) = (w as u32, h as u32);
     let pixels = svg::draw(&tree, [1.0, 1.0], [left as i32, top as i32], w, h, Vec::new());
-    Ok((Place { w, h, dx: left, dy: top, advance, ..Default::default() }, pixels))
+    Ok((OnSheet { w, h, dx: left, dy: top, advance, ..Default::default() }, pixels))
 }
 
 /// How far the next text on the line is, from the font's own widths and not from the drawn shapes. A `transform` in the style counts.
@@ -217,7 +217,7 @@ fn find_text(group: &Group) -> Option<&Text> {
 
 /// Puts the pictures side by side in rows, on the smallest sheet that holds them all. An empty pixel between them keeps
 /// filtering from mixing them.
-fn pack_sheet(places: &mut [Place], pictures: &[Pixels]) -> Pixels {
+fn pack_sheet(places: &mut [OnSheet], pictures: &[Pixels]) -> Pixels {
     let mut order: Vec<usize> = (0..places.len()).filter(|i| places[*i].w > 0).collect();
     order.sort_by_key(|i| std::cmp::Reverse(places[*i].h));
     let (mut w, mut h) = (64, 64);
@@ -234,7 +234,7 @@ fn pack_sheet(places: &mut [Place], pictures: &[Pixels]) -> Pixels {
         let last = order.iter().copied().max().expect("nothing always fits");
         let keep = last - last / 16;
         order.retain(|i| *i < keep);
-        places[keep..].fill(Place::default());
+        places[keep..].fill(OnSheet::default());
     }
     let mut sheet = empty(w, h);
     for i in order {
@@ -248,7 +248,7 @@ fn pack_sheet(places: &mut [Place], pictures: &[Pixels]) -> Pixels {
 }
 
 /// False when they do not all fit.
-fn arrange(places: &mut [Place], order: &[usize], w: u32, h: u32) -> bool {
+fn arrange(places: &mut [OnSheet], order: &[usize], w: u32, h: u32) -> bool {
     let (mut x, mut y, mut row) = (0, 0, 0);
     let mut fits = true;
     for i in order {

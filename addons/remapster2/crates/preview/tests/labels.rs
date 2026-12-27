@@ -12,7 +12,7 @@ use rm_core::{
     view::View,
     widget::Widget,
     words::Words,
-    work::{Art, ArtRequest, Done, MapId, Place, TILE, TILE_MAP, TileKey, Wanted},
+    work::{Art, ArtRequest, Done, MapId, OnSheet, TILE, TILE_MAP, TileKey, Wanted},
 };
 use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
@@ -69,7 +69,7 @@ impl Pack {
     }
 
     /// Draws the pictures of these names and gives them back to them.
-    fn draw(&mut self, mut labels: Labels) -> (Labels, ArtRequest, Pixels, Vec<Place>) {
+    fn draw(&mut self, mut labels: Labels) -> (Labels, ArtRequest, Pixels, Vec<OnSheet>) {
         self.version += 1;
         let request = labels.request(self.version, CSS);
         let wanted = Wanted { labels: Arc::new(request.clone()), ..Default::default() };
@@ -148,9 +148,9 @@ fn pictures() {
 
 /// Goes through the zooms of a screen from far too small to the largest, and stops at the first two names that overlap, that go
 /// away again, or that depend on where the map is moved to. Returns how many show at each zoom.
-fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[Place], scale: f32) -> Vec<(f32, usize)> {
+fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[OnSheet], scale: f32) -> Vec<(f32, usize)> {
     let clip = Rect { x: 0.0, y: 0.0, w: 1920.0 * scale, h: 1080.0 * scale };
-    let share = |p: &Place| [p.x as f32 / sheet.w as f32, p.y as f32 / sheet.h as f32];
+    let share = |p: &OnSheet| [p.x as f32 / sheet.w as f32, p.y as f32 / sheet.h as f32];
     // Where the letters and the plates are on the sheet. The glow may go beyond what a name covers, and lines go anywhere.
     let solid: Vec<_> = (request.items.iter().zip(places))
         .filter(|(art, p)| match art {
@@ -256,7 +256,6 @@ fn no_two_names_overlap_on_made_up_maps() {
                 anchor: ["start", "middle", "end"][random(3) as usize].into(),
                 rotate: [0.0, 0.0, -90.0, 45.0][random(4) as usize],
                 opacity: 1.0,
-                on_tint: false,
                 style: [("font-size".to_string(), format!("{size}px"))].into(),
                 lines,
                 priority: random(4) as u8,

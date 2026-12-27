@@ -1,6 +1,6 @@
 //! Where things are: how a theme arranges a widget, and what sits on the minimap. The theme's own files explain the values.
 use crate::{
-    read::{Names, Section, find, listed, number},
+    read::{Choices, Section, find, listed, number},
     state::Layer,
 };
 use toml::de::DeValue;
@@ -36,7 +36,7 @@ pub enum Shape {
     Square,
 }
 
-pub const SHAPES: &Names<Shape> = &[("circle", Shape::Circle), ("square", Shape::Square)];
+pub const SHAPES: &Choices<Shape> = &[("circle", Shape::Circle), ("square", Shape::Square)];
 
 /// Which entries the menu of the full map has for each thing that can be clicked, in their order, and always at its end.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -132,7 +132,7 @@ const fn edge(x: i8, y: i8) -> Edge {
     Edge { x, y }
 }
 
-pub const EDGES: &Names<Edge> = &[
+pub const EDGES: &Choices<Edge> = &[
     ("top-left", edge(-1, -1)),
     ("top", edge(0, -1)),
     ("top-right", edge(1, -1)),
@@ -142,16 +142,16 @@ pub const EDGES: &Names<Edge> = &[
     ("bottom-left", edge(-1, 1)),
     ("left", edge(-1, 0)),
 ];
-const CORNERS: &Names<Edge> = &[
+const CORNERS: &Choices<Edge> = &[
     ("top-left", edge(-1, -1)),
     ("top-right", edge(1, -1)),
     ("bottom-right", edge(1, 1)),
     ("bottom-left", edge(-1, 1)),
 ];
-const SIDES: &Names<bool> = &[("left", false), ("right", true)];
+const SIDES: &Choices<bool> = &[("left", false), ("right", true)];
 /// By their place in `Full::ruler`.
-const RULERS: &Names<usize> = &[("left", 0), ("top", 1), ("right", 2), ("bottom", 3)];
-const ENDS: &Names<bool> = &[("top", false), ("bottom", true)];
+const RULERS: &Choices<usize> = &[("left", 0), ("top", 1), ("right", 2), ("bottom", 3)];
+const ENDS: &Choices<bool> = &[("top", false), ("bottom", true)];
 
 impl Edge {
     pub fn name(self) -> &'static str {
@@ -189,7 +189,7 @@ impl Arrangement {
 
 impl Entries {
     pub fn read(&mut self, s: &mut Section) {
-        let own: [(_, &Names<Entry>, _); 6] = [
+        let own: [(_, &Choices<Entry>, _); 6] = [
             ("map", &[("add-pin", Entry::AddPin)], &mut self.map),
             ("exit", &[("open", Entry::Open)], &mut self.exit),
             ("marker", &[("details", Entry::Details), ("hide", Entry::Hide)], &mut self.marker),

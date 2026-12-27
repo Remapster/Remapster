@@ -1,6 +1,6 @@
 // A stand-in for the game: its frame order, a window and a device of its own, and either launcher around the DLL. It tests what
 // is unsafe to try in a live client. `standin.exe windower` or `standin.exe ashita`; the DLL is built with the feature `standin`,
-// whose test picture is in crates/game/src/placeholder.rs.
+// whose test picture is in crates/game/src/standin/core.rs.
 #include <windows.h>
 #include <d3d8.h>
 

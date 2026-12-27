@@ -276,17 +276,17 @@ fn art(request: &ArtRequest) -> Done {
 }
 
 /// Everything in one row.
-fn sheet(request: &ArtRequest) -> (Pixels, Vec<Place>) {
+fn sheet(request: &ArtRequest) -> (Pixels, Vec<OnSheet>) {
     let (mut places, mut x, mut h) = (Vec::new(), 0, 1);
     for item in &request.items {
         let mut p = match item {
-            Art::None => Place::default(),
+            Art::None => OnSheet::default(),
             Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
-                Place { w: *size, h: *size, ..Default::default() }
+                OnSheet { w: *size, h: *size, ..Default::default() }
             }
             Art::Text { text, size, .. } => {
                 let w = text.len() as f32 * size * 0.6;
-                Place { w: w as u32 + 1, h: *size as u32 + 1, dy: -0.8 * size, advance: w, ..Default::default() }
+                OnSheet { w: w as u32 + 1, h: *size as u32 + 1, dy: -0.8 * size, advance: w, ..Default::default() }
             }
         };
         p.x = x;

@@ -314,7 +314,7 @@ fn mouse_place(screen: [u32; 2]) -> Option<[f32; 2]> {
 }
 
 /// What a press depends on. It is only asked for when a key goes down that can mean something here.
-pub struct Now {
+pub struct KeyNow {
     /// Somebody else gets the press, such as the game's chat line.
     pub taken: bool,
     /// Whether Ctrl, Alt and Shift are down.
@@ -322,7 +322,7 @@ pub struct Now {
 }
 
 /// A key of the keyboard, by its scan code. True when the game must not get it. `time` is of `win::milliseconds`.
-pub fn key(code: u8, turn: Turn, source: Source, time: u32, now: impl Fn() -> Now) -> bool {
+pub fn key(code: u8, turn: Turn, source: Source, time: u32, now: impl Fn() -> KeyNow) -> bool {
     with_link(|link| {
         let key = link.keys.iter().find(|(c, _)| *c == code)?.1;
         Some(link.key(key, turn, source, time, now))
@@ -342,7 +342,7 @@ pub fn keyboard(keys: &mut [u8; 256], typing: impl Fn() -> bool) {
             let (code, key) = link.keys[n];
             let state = &mut keys[usize::from(code)];
             let turn = if *state & 0x80 != 0 { Turn::Down } else { Turn::Up };
-            if link.key(key, turn, Source::Keyboard, time, || Now { taken: typing(), modifiers }) {
+            if link.key(key, turn, Source::Keyboard, time, || KeyNow { taken: typing(), modifiers }) {
                 *state = 0;
             }
         }
@@ -366,7 +366,7 @@ pub fn keys() -> (Option<Chord>, bool) {
 pub fn pad_back(source: Source, down: bool, taken: bool) -> bool {
     // A pad reports each change once. The release is lost when the game's window loses the pad meanwhile.
     let turn = if down { Turn::Pressed } else { Turn::Up };
-    let now = || Now { taken, modifiers: [false; 3] };
+    let now = || KeyNow { taken, modifiers: [false; 3] };
     with_link(|link| link.key(Key::PadBack, turn, source, win::milliseconds(), now)).unwrap_or(false)
 }
 
@@ -536,10 +536,10 @@ impl Link {
         }
     }
 
-    fn key(&mut self, key: Key, turn: Turn, source: Source, time: u32, now: impl Fn() -> Now) -> bool {
+    fn key(&mut self, key: Key, turn: Turn, source: Source, time: u32, now: impl Fn() -> KeyNow) -> bool {
         // A key that is up needs neither, and that is what almost every read of the keyboard says. Nor does one that means nothing
         // here, such as those that somebody walks with.
-        let mut known = Now { taken: false, modifiers: [false; 3] };
+        let mut known = KeyNow { taken: false, modifiers: [false; 3] };
         if turn != Turn::Up {
             self.look();
             if !self.keyboard.cares(&self.hits, key) {
@@ -791,7 +791,7 @@ impl Drawing {
 
 impl Session {
     fn say(&mut self) {
-        if let Some(line) = self.core.says() {
+        if let Some(line) = self.core.chat() {
             Line::Drawing.say(line);
         }
     }

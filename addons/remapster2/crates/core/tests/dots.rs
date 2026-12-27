@@ -1,8 +1,8 @@
 //! Dots, marks on the rim, and markers. The first two tests are the rules of the plan: nobody from another floor, and nothing
 //! about a watched name that does not show without it.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{draw::Tex, input::Hits, state::*, work::*};
-use stand_in::*;
 
 /// Of the minimap on `SCREEN`.
 const MIDDLE: [f32; 2] = [1762.0, 218.0];

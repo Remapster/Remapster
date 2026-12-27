@@ -1,5 +1,6 @@
 //! The widescan on both views: the button, whom it finds, the circle, tracking, and what goes to the server.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     input::{Hits, Mouse, MouseEvent, MouseKind},
     packets::{Found, Order, Packet},
@@ -7,7 +8,6 @@ use rm_core::{
     state::*,
     work::*,
 };
-use stand_in::*;
 
 struct Player {
     g: Game,

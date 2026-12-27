@@ -1,18 +1,18 @@
 //! What a player changes with the mouse: the settings, the edit mode, and what is kept of it. And that the game always has its
 //! mouse back.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     Core,
     behaviour::{ConeFrom, Turning},
     draw::Tex,
     input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
-    places::{Part, Shape},
+    parts::{Part, Shape},
     settings::{Choice, Moved, Settings},
     state::*,
     widget::{PerWidget, Widget},
     work::{Done, Files, Pack, Wanted, Worn},
 };
-use stand_in::*;
 use std::sync::Arc;
 
 /// The minimap of our theme.
@@ -250,7 +250,7 @@ fn the_games_compass_is_hidden_only_when_the_player_says_so() {
     assert!(!d.g.core.hides_compass());
     d.act(Action::ToggleHideCompass);
     assert!(d.g.core.hides_compass() && d.own().hides_compass == Some(true));
-    let said = d.g.core.says().unwrap();
+    let said = d.g.core.chat().unwrap();
     assert!(said.contains("\"Clock\"") && said.contains("\"Minimap\""), "{said}");
     assert!(!said.contains("\"Position\"") && !said.contains("\"General\""), "these are on already: {said}");
     assert_eq!(d.own().shows[Part::Clock as usize], None, "ours is not switched on for them");
@@ -261,18 +261,18 @@ fn the_games_compass_is_hidden_only_when_the_player_says_so() {
     d.act(Action::ToggleHideCompass);
     assert!(!d.g.core.hides_compass() && *d.own() != Settings::default());
     d.act(Action::ToggleHideCompass);
-    assert_eq!(d.g.core.says(), None, "it is said once");
+    assert_eq!(d.g.core.chat(), None, "it is said once");
 
     // With our clock on there is nothing to say.
     let mut d = Desk::new(PAPER);
     d.act(Action::TogglePart(Part::Clock));
     d.act(Action::ToggleHideCompass);
-    assert!(d.g.core.hides_compass() && d.g.core.says().is_none());
+    assert!(d.g.core.hides_compass() && d.g.core.chat().is_none());
     // It is on, but on a minimap that is not there.
     d.act(Action::ToggleHideCompass);
     d.act(Action::ToggleWidget(Widget::Minimap));
     d.act(Action::ToggleHideCompass);
-    let said = d.g.core.says().unwrap();
+    let said = d.g.core.chat().unwrap();
     assert!(said.contains("\"General\"") && !said.contains("\"Clock\""), "{said}");
     // Another character comes, whose settings are not there yet.
     d.now.me = Name::new("Other");
@@ -291,7 +291,7 @@ fn a_compass_that_cannot_be_hidden() {
     d.frame();
     assert!(!row(&d));
     d.act(Action::ToggleHideCompass);
-    assert!(d.g.core.says().is_some() && d.own().hides_compass.is_none());
+    assert!(d.g.core.chat().is_some() && d.own().hides_compass.is_none());
     // What the player chose stays for later, and they can still take it back.
     d.g.core.can_hide_compass(true);
     d.act(Action::ToggleHideCompass);
@@ -596,13 +596,13 @@ fn a_theme_is_chosen_by_name_for_one_widget_or_for_all() {
     assert_eq!(all(&d), ["chalk/chalk"; 3].map(one));
     d.act(Action::UseTheme(Some(Widget::Fullmap), Some(Name::new("Moon")), Name::new("paper")));
     assert_eq!(all(&d), ["chalk/chalk", "moon/paper", "chalk/chalk"].map(one));
-    assert_eq!(d.g.core.says(), None);
+    assert_eq!(d.g.core.chat(), None);
     // One that has nothing for the full map and the compass leaves them as they are.
     d.act(Action::UseTheme(None, None, Name::new("night")));
     assert_eq!(all(&d), ["moon/night", "moon/paper", "chalk/chalk"].map(one));
     d.act(Action::UseTheme(None, Some(Name::new("paper")), Name::new("paper")));
     assert_eq!(all(&d), [const { None }; 3], "ours is what there is without a choice");
-    d.g.core.says();
+    d.g.core.chat();
     // Nothing changes for a name that nobody has, that two have, or that has no theme for this widget.
     for (widget, name, says) in [
         (None, "chalc", "\"chalc\""),
@@ -611,7 +611,7 @@ fn a_theme_is_chosen_by_name_for_one_widget_or_for_all() {
         (Some(Widget::Compass), "night", "compass"),
     ] {
         d.act(Action::UseTheme(widget, None, Name::new(name)));
-        let said = d.g.core.says().unwrap_or_default();
+        let said = d.g.core.chat().unwrap_or_default();
         assert!(said.contains(says), "{name}: {said}");
         assert_eq!(all(&d), [const { None }; 3]);
     }

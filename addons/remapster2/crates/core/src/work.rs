@@ -152,7 +152,7 @@ impl Pack {
 /// it could not be drawn, or the largest sheet has no room for it: then the last items of the request are missing, which have an
 /// advance of 0 too.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub struct Place {
+pub struct OnSheet {
     pub x: u32,
     pub y: u32,
     pub w: u32,
@@ -227,19 +227,19 @@ pub enum Done {
         widget: Widget,
         version: u32,
         sheet: Pixels,
-        places: Vec<Place>,
+        places: Vec<OnSheet>,
         /// The mask and the frame, if they were asked for.
         around: Option<[Pixels; 2]>,
     },
     Labels {
         version: u32,
         sheet: Pixels,
-        places: Vec<Place>,
+        places: Vec<OnSheet>,
     },
     PinArt {
         version: u32,
         sheet: Pixels,
-        places: Vec<Place>,
+        places: Vec<OnSheet>,
     },
     /// All pins that the file has, at the start and whenever that changed, and which changes are among them: their number and what
     /// they made of the pin.

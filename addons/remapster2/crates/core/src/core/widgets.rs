@@ -1,10 +1,5 @@
 //! Draws what lies on the game all the time: the minimap and the compass, with the menu and the edit mode over them.
-use super::{
-    Core, RANGE_LINE,
-    act::desk,
-    camera, draw_tiles, hand_over, heading, look,
-    tip::{nearest, say_who},
-};
+use super::{Core, RANGE_LINE, act::desk, camera, draw_tiles, hand_over, heading, look};
 use crate::{
     behaviour::{Turning, ZONE_KINDS},
     board::Shown,
@@ -12,18 +7,18 @@ use crate::{
     dots::Scene,
     draw::{self, DrawList, Rect, Tex, WHITE},
     input::Button,
-    layout::Layout,
+    minimap::Layout,
     paint::{Paint, quad},
     panel::part_name,
-    places::Part,
+    parts::Part,
     scan::{Sight, Tip},
     sheet::{Icon, Pictures, faint, weather_name},
     state::{Action, Layer, Snapshot},
     theme::Tint,
     tiles::Reach,
+    tip::{nearest, note, note_half, say_who},
     view::View,
     widget::Widget,
-    window::{note, note_half},
     words::Word,
     zones,
 };
@@ -130,7 +125,7 @@ impl Core {
         let (home, mouse) = (self.home(), self.pointing(now));
         if let Some(kind) = home.and_then(|id| self.index.zones.get(&id.zone)).map(|zone| {
             // Whatever else the pack may say is taken for the open world.
-            ZONE_KINDS.iter().position(|(name, _)| *name == zone.kind).unwrap_or(1)
+            ZONE_KINDS.iter().position(|name| *name == zone.kind).unwrap_or(1)
         }) && self.zoom_for != Some(kind)
         {
             let zoom = &self.behaviour.zoom;
@@ -138,7 +133,7 @@ impl Core {
             self.zoom.jump(zoom.start[kind]);
             self.zoom_for = Some(kind);
         }
-        let zoom = self.zoom.after(passed);
+        let zoom = self.zoom.advance(passed);
         let under = self.under();
         let on_paper = home.is_some_and(|id| self.paper_of(id.zone));
         let Some(id) = home else {
