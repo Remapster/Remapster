@@ -1,0 +1,108 @@
+{
+ "format": "remapster-findings/2",
+ "map": "184/3",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:09Z",
+   "reviewed": {
+    "decor.svg": "7d7debc65afd0a6ea3ff20e8c88abef20a0f68cf",
+    "drawing.svg": "925a8705d3116306d045d9c53cede9f7dce1e743",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "23e4f01e7c7ee9954787426427ec232a5628ca87"
+   },
+   "coverage": {
+    "F-6": "north-west round of the hall follows the wall of the data and the game map; only wall ornaments are smoothed away, clean",
+    "G-6": "warp platform ledge-1: round top 2.3 yalms up, open to its ramp; soft shadow at its foot is meant; the rail ends are the mouth of the ramp, fine",
+    "F-7": "west round joins the north-west one in a clean corner, clean",
+    "G-7": "scalloped wall runs on to the notch at H-7, floor even, clean",
+    "H-6": "north channel: water fills its outline to the line, hall wall meets it on both sides; shape is that of the data, a little wider than on the game map, fine",
+    "I-6": "north round and the step at I-6/a3 as in the data, clean",
+    "H-7": "scalloped wall joins the notch, clean",
+    "I-7": "inner corner wall-3 has clean joints, floor even, clean",
+    "J-6": "north-east round follows the data, clean",
+    "J-7": "hall opens into the corridor south, way open; corridor sides lie on the middle of the ribbed wall of the data, clean",
+    "I-8": "east round and the two short steps as in the data, joints clean",
+    "J-8": "round chamber open to both corridors; its patterned middle is closed floor in the data, no line needed, clean",
+    "F-8": "west channel: water up to its line, both hall walls meet it, clean",
+    "G-8": "scalloped south-west wall follows the data, clean",
+    "F-9": "top of the south-west chamber, which has no way on foot in the data either; clean",
+    "G-9": "south-west channel ends 5 px off the round chamber without touching it, joints with the hall clean",
+    "H-8": "solid block in the middle of the hall has the cut corners of the data, where the game map has a plain square; true shape, fine",
+    "H-9": "hall narrows into the south corridor, way open, corners clean",
+    "I-9": "south-east channel fills its outline and keeps clear of the stair chamber; hall walls meet it, clean",
+    "F-10": "warp platform ledge-2 stands as in the data, open to its ramp; chamber is reached by the warp, so full-strength lines are right; clean",
+    "G-10": "east side of the south-west chamber, closed round as in the data and on the game map, clean",
+    "H-10": "round chamber, corridor open; the hole is about 12 px wide in the 3D view of the whole zone too, as drawn, and is filled up to its line; clean",
+    "J-9": "corridor opens into the stair chamber, corners clean; the shadow north of the ring lies on the upper floor, raised for compose",
+    "I-10": "curved edge of the upper floor meets the west wall and the ring; its lower side has no shadow and the free end of the ring is cut square, both raised for compose",
+    "J-10": "treads turn round the ring from y 1216 to x 1216; the 3D view shows real steps there; clean"
+   },
+   "summary": "The map is clean and close to the game map: walls join, every way is open, the four channels, two warp platforms, the hole and the spiral stair are where the data has them. Nothing is asked of a role. Two small blemishes in the stair chamber are for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-9/d4",
+   "box": [
+    1156,
+    1160,
+    1262,
+    1240
+   ],
+   "ids": [
+    "ledge-ta06dd"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shadow in the stair chamber lies on the upper floor",
+   "text": "The soft shadow along ledge-ta06dd lies north of the ring and of the curved edge, on the floor at about 32 yalms. The floor south of the curved edge and inside the ring is about 4 yalms lower (28, seen in mg view with --of zone) and has none. H-06 asks for the shadow on the lower ground, so here the upper floor reads as the lower one. Probably the height map of this map is empty on the south side, and the low wall on the ring, about 1.2 yalms over the upper floor, is taken for the drop. Right: no shadow on the upper floor; one at the foot of the edge in the south, or none at all. Also in: J-9, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-10/d1",
+   "box": [
+    1202,
+    1228,
+    1216,
+    1240
+   ],
+   "ids": [
+    "ledge-ta06dd"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The free end of the ring is cut off square",
+   "text": "ledge-ta06dd ends in the open at (1209, 1234), as on the game map, 26 px or more from any other wall. In map.svg the line keeps its full width to a square end there. W-10 asks for an end in the open to taper to a point. The end itself is in the right place; only the taper is missing.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
