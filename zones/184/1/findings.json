@@ -1,0 +1,129 @@
+{
+ "format": "remapster-findings/2",
+ "map": "184/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:13Z",
+   "reviewed": {
+    "decor.svg": "00a6653b0ca0f6cf3cc533c03730c7e9cf98357c",
+    "drawing.svg": "1e9301a90fe09713a47b4b028c0f664a38b2f071",
+    "labels.json": "9b66c39f1bc03e449a672273c897d16c81b7c784",
+    "map.svg": "6fc4b6b61c82cd8e548c143e63af5c0eec51503c"
+   },
+   "coverage": {
+    "F-5": "round wall of the north-west hall meets its data; the outside line follows the game map",
+    "G-5": "north corridor joins the hall, corners closed, mouth open",
+    "H-5": "north corridor straight; the door _545 has its true opening, 18 px, between two short jambs; the way south is open",
+    "I-5": "corridor joins the north-east hall, corners closed, mouth open",
+    "J-5": "round wall of the north-east hall whole; the outside line as on the game map",
+    "E-6": "ring and treads of the north-west spiral follow the data; outside line fine",
+    "F-6": "foot of the north-west spiral open to the hall at v 832, treads even; the ring stands on the hall wall with no gap",
+    "E-7": "last flight and its top end at u 704, see the finding on the top ends; the blind end of the west corridor is closed as in the data",
+    "F-7": "the level quarter beside the spiral lies open to the 12 yalm face at u 704, see the finding; south lobe clean",
+    "G-6": "east lobes of the north-west hall whole, no gap",
+    "H-6": "the way south past the door fades out as a passage should, sides solid",
+    "G-7": "the pit is closed, has the water colour as on the game map and joins the hall wall; central hall clear of it",
+    "H-7": "north lobe of the central hall closed and even",
+    "I-6": "west lobes of the north-east hall whole",
+    "J-6": "outer wall of the north-east hall closed, corners meet",
+    "I-7": "pit closed, water colour as on the game map, joined to the hall wall on both sides",
+    "J-7": "south lobe of the north-east hall closed and even",
+    "K-6": "outer wall of the hall whole, outside line as on the game map",
+    "K-7": "hall opens into the east corridor, corners closed, way clear",
+    "E-8": "west corridor and the mouth of the basement stairs right; door _544 open 18 px between its jambs; the jambs are the short stubs lint names, and are meant",
+    "F-8": "basement stairs go round the bend as in the halls trim, sides whole, treads faint and even; the 7.9 yalm drop the tool lists here is the vault in the stairs trim",
+    "E-9": "corridor runs in under the spiral: the ring is the edge of the stairs above, the dashed line the south side below, so the solid ring over the mouth is right; top end see the finding",
+    "F-9": "passage to map 15 fades out as it should; top end of the south-west spiral at u 704 has no line, see the finding; north lobe closed",
+    "G-8": "west lobe of the central hall whole",
+    "H-8": "the closed block in the middle is a square of paper colour, as on the game map",
+    "G-9": "south-west lobe of the central hall and the south-west hall beside it, both closed",
+    "H-9": "way south leaves the central hall open, corners meet",
+    "I-8": "east lobe of the central hall whole",
+    "J-8": "round east chamber, open to its short corridor at the true width",
+    "I-9": "south-east lobe of the central hall closed",
+    "J-9": "pit closed, water colour as on the game map, joined to the wall of the round chamber",
+    "K-8": "east corridor and the branch to the round chamber open, corners cut as on the game map",
+    "K-9": "corridor opens into the south-east chamber, walls meet",
+    "E-10": "south-west ring closed on the outside, treads even and faint; dashed line of the way below stops at the core",
+    "F-10": "foot of the south-west spiral open to the hall at v 1216; ring and hall wall join",
+    "F-11": "outer wall of the south-west hall whole; outside line as on the game map",
+    "G-10": "south-west hall opens into the corridor east, walls meet",
+    "H-10": "crossing open on all four sides, corners cut as on the game map",
+    "G-11": "pit closed, water colour as on the game map, joined to the hall wall",
+    "H-11": "south exit open, treads faint; its sides past the exit are dashed, though only the tower's own vault lies over it as over every corridor, see the finding",
+    "I-10": "corridor opens into the south chamber, corners closed",
+    "J-10": "winding way between the two round chambers open along its length, true shape",
+    "I-11": "west half of the south chamber closed",
+    "J-11": "east half of the south chamber closed; outside line as on the game map",
+    "K-10": "outer wall of the south-east chamber closed; outside line as on the game map"
+   },
+   "summary": "The map is close to done: halls, corridors, pits, doors, exit and outside line agree with the data and the game map, and all joins are clean. One thing misleads: the top end of both spiral stairs looks like a second way in from the hall, though it stands 12 yalms above it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-7/a2",
+   "box": [
+    700,
+    847,
+    708,
+    893
+   ],
+   "ids": [
+    "wall-t02a5f",
+    "wall-tf0988"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The top end of both spiral stairs has no line and looks like a way in",
+   "text": "At u 704 the last flight of each spiral ends 12 yalms above the hall floor, with no line between them. Foot and top end now look the same, two open ends with faint treads, so a player in the hall cannot tell which one to take and may walk to the wrong one. In the north-west a solid face stands there (3D view from 745,850 to the west); in the south-west it is the edge of the stairs above the way out of the west corridor. W-05 asks for a line at every drop people cannot walk up, and the game map leaves each spiral only one opening, on its east side. Right: a wall line along the top edge, from the core to the ring: in the north-west from 704,851 to 704,889 (wall-t02a5f can run on), in the south-west from 704,1197 to 704,1159 (wall-tf0988 can run on, which also ends the loose end lint names at 704,1197). Leave the feet at v 832 and v 1216 open, and the level hall floor beside the stairs as it is, without a ring round it. In the south-west the line is the edge of the upper level, solid like the ring, and the dashed wall-908 below stays. The passage to map 2 leads on at 12 yalms over the hall, so the line does not shut it for anyone on the stairs; if reach then lists it as shut, say so in a handoff. Also in: F-9, E-7, E-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-11/c4",
+   "box": [
+    1004,
+    1428,
+    1044,
+    1474
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sides of the way past the south exit are dashed",
+   "text": "Past the exit to Qufim Island the sides of floor-4 are dashed, while those of the north passage and the basement stairs are solid and fade. Dashes say that something else covers the way (E-02, L-05), but here only the tower's own vault lies over it, as over every corridor on this map. The game map draws two plain lines that fade out. Right: data-covered=\"no\" on floor-4, so that the walls go on solid and fade.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

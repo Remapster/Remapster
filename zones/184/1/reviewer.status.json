@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "00a6653b0ca0f6cf3cc533c03730c7e9cf98357c",
+      "drawing.svg": "1e9301a90fe09713a47b4b028c0f664a38b2f071",
+      "labels.json": "9b66c39f1bc03e449a672273c897d16c81b7c784",
+      "map.svg": "6fc4b6b61c82cd8e548c143e63af5c0eec51503c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-7/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The top end of both spiral stairs has no line and looks like a way in"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-11/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The sides of the way past the south exit are dashed"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
