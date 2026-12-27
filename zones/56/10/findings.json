@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/10",
- "next_id": 7,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -226,6 +226,180 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/a2",
+   "box": [
+    873,
+    1002,
+    1110,
+    1240
+   ],
+   "ids": [
+    "water.pools",
+    "water.sea"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
+   "text": "The same basins under the same rope bridges are the greener rm-f-pond on 56/4, 56/5, 56/7 and 56/9, and rm-f-water here. Ponds have the greener colour (S-03), and one kind of thing has one style on all maps (Z-01). water.pools, and three parts of water.sea that do not touch the sea: the basin at 873,1194 to 922,1238 and the pools beside the south bridge at 955,1193 to 980,1220 and 940,1214 to 965,1239. Make these rm-f-pond, the three parts as a path of their own. The sea and water.inlet-north stay rm-f-water.",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    915,
+    960,
+    1140,
+    1258
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Four banks: 1045,985 and 1124,1052 at the north bridge, 928,1179 and 978,1243 at the south one. At 978,1243 the slope to the south-west is gentler: look whether people can walk back up there, and leave that arrow out if they can. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "status": "open"
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F024",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9/a2",
+   "box": [
+    916,
+    980,
+    1030,
+    1298
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jka at 1018,992, _jkb at 928,1146, _jkc at 992,1286.",
+   "status": "open"
+  },
+  {
+   "id": "F010",
+   "zone_finding": "F025",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9/b1",
+   "box": [
+    938,
+    1003,
+    1093,
+    1222
+   ],
+   "ids": [
+    "wall-15",
+    "wall-20",
+    "wall-31",
+    "wall-32",
+    "wall-34"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "title": "Dashes lie on both rope bridges, on no other map",
+   "text": "The banks of the pools under the bridges are on walls-hidden and show as short dashes on the planks. 56/3 to 56/9 show plain planks. Under a narrow bridge the bank of water is left out (F-07). Take these five lines out.",
+   "status": "open"
+  },
+  {
+   "id": "F011",
+   "zone_finding": "F026",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/d3",
+   "box": [
+    1062,
+    890,
+    1092,
+    962
+   ],
+   "ids": [
+    "water.inlet-north"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The two rocks in the lake are only on 56/8",
+   "text": "The lake at the passage to 56/8 is on both maps. 56/8 draws two rocks in it, at its 891,1091 and 883,1140; that is 1083,899 and 1075,948 here, where there is only water. One landmark has one drawing (Z-01): draw both rocks here with the shapes of 56/8.",
+   "status": "open"
   }
  ]
 }
