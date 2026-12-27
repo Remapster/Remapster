@@ -17,6 +17,21 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (shore 0.981; all floor 0.981); marked not floor, in none of these shares: 318.6 m.u.² of reached floor: shore.ops[1] 38.4 (summit of the northern rock massif, sheer sides, nobody reaches it); shore.ops[2] 39.4 (summit of the big rock in the south-east, sheer sides, nobody reaches it); shore.ops[3] 5.6 (top of a rock pillar the game map draws as a small circle); shore.ops[4] 5.6 (top of a rock pillar the game map draws as a small shape); shore.ops[5] 52.3 (top of the rock stack and of the boulder at the foot of the rock wall behind it, steep sides, nobody reaches them); shore.ops[6] 54 (top of the rock stack and of the boulder at the foot of the rock wall behind it, steep sides, nobody reaches them); shore.ops[7] 7.3 (top of the rock stack on the south shore, steep sides, nobody reaches it); shore.ops[8] 16.4 (back of a boulder that runs on inside the solid hillside (its surface falls to -0.3 under ground at 8): no space there, no floor); shore.ops[13] 9.7 (ground inside the solid rock pillar the game map draws as a small circle); shore.ops[14] 8.8 (ground inside the solid rock pillar the game map draws beside the inlet); shore.ops[15] 13.3 (ground inside the solid rock stack on the south shore); shore.ops[16] 8.5 (ground inside the solid rock stack the game map draws as a circle); shore.ops[17] 4 (ground inside the solid rock stack the game map draws as a circle); shore.ops[20] 19.1 (ground inside the solid boulder at the foot of the southern rock wall, closed down to the ground (F001)); shore.ops[21] 10.6 (ground inside the solid boulder at the foot of the southern rock wall, closed down to the ground (F001)); shore.ops[22] 2.5 (ground inside the solid boulder at the foot of the southern rock wall, closed down to the ground (F001)); shore.ops[23] 8.1 (ground inside the solid boulder at the foot of the northern rock wall, closed down to the ground (F001)); shore.ops[24] 12.6 (ground inside the solid boulder at the foot of the northern rock wall, closed down to the ground (F001)); shore.ops[25] 2.8 (ground inside the solid boulder at the foot of the northern rock wall, closed down to the ground (F001)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "6b7eaf4aeb2619f8b9882519d15c81ec0910aa4c",
+    "walkable.geojson": "2055b9b2fa7c4c5d1afc0218b18a74fb867f138e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -77,7 +92,7 @@
   },
   {
    "id": "upper-cave",
-   "text": "A cave inside the western rock, floor at about 13 to 15 yalms, its roof removed. The game map draws it. It opens high over the western shore, and to the south at about (235, 287). I did not confirm how people get up to it.",
+   "text": "A cave inside the western rock, floor at about 13 to 15 yalms, its roof removed. The game map draws it. It opens high over the western shore, and to the south at about (235, 287). The cartographer found that people walk up into it from the south.",
    "applies_to": {
     "box": [
      211,
@@ -112,8 +127,26 @@
    "at": "2026-12-27"
   },
   {
+   "id": "wall-boulders",
+   "text": "Two solid boulders stand out from the rock walls, at (254, 293) and (272, 230). They were cut away in r0 and are back in the picture (F001). They are rock and join the wall behind them: the wall line runs round their south side, to about y 297 and y 232. The way between each boulder and its stack, with the planks of _jj1 and _jj2, is floor and stays open. The preview wall lines now follow both boulders.",
+   "applies_to": {
+    "box": [
+     250,
+     224,
+     278,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
    "id": "summits-removed",
-   "text": "Removed: the summits of the rock at (256, 224) and (287, 288), and the rock over the hollows at (272, 228) and (254, 292). They are hilltops with steep sides. The rock shapes the game map draws stay as holes in the floor. The list 'Floor no picture shows' names three of them and says players reach them; I judged by eye that they do not.",
+   "text": "Removed: the summits of the rock at (256, 224) and (287, 288). They are hilltops with steep sides; the rock shapes the game map draws stay as holes in the floor. The list 'Floor no picture shows' says players reach them, and also the boulders at (254, 293) and (272, 230); I judged by eye that they do not. The boulders are in the picture, only not counted as floor.",
    "applies_to": {
     "box": [
      249,
@@ -130,11 +163,11 @@
   },
   {
    "id": "inside-rock",
-   "text": "Six notfloor operations take out ground the data has inside solid rock, about 61 square map units: five under the stacks and pillars, one where a boulder runs on inside the hillside at (290, 282). The style guide does not list this case. Without them the cover is under 98 %. Their boxes also take a few small edges of visible ground at the foot of the rocks; that ground stays in the picture.",
+   "text": "Twelve notfloor operations take out ground the data has inside solid rock, about 116 square map units: five under the stacks and pillars, one where a boulder runs on inside the hillside at (290, 282), six under the two boulders of F001. The style guide does not list this case. Without them the cover is under 98 %. The boxes are straight, so they miss or take small corners at the foot of the rocks; follow the rock in the picture, not the boxes.",
    "applies_to": {
     "box": [
      251,
-     234,
+     225,
      295,
      308
     ]
@@ -213,6 +246,19 @@
    },
    "outputs": {
     "trim.json": "d1cfbac349f75ed8bcb35311ec78bb7e479aed34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "6b7eaf4aeb2619f8b9882519d15c81ec0910aa4c",
+    "walkable.geojson": "2055b9b2fa7c4c5d1afc0218b18a74fb867f138e"
+   },
+   "outputs": {
+    "trim.json": "e2c71d2e7efc62675066ddc4126422335f28ef92"
    }
   }
  ]
