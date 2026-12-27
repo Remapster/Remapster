@@ -15,3 +15,7 @@ The game map prints no other names and draws no landmarks.
 - That the four ledges work one way only comes from their height and was not tested in the game. The arrows are wider than the tunnels.
 - The flat back of the tower is the edge of the data.
 - The shallow pools in the great chamber are left out, as on the game map.
+
+# Round r1
+- F002, fixed: the arrows of exit.zone_line:z1wc and exit.zone_line:z1wi start at the open ends of their roads, the second at the new end of floor-5. The first is steep, to keep clear of the round hall.
+- The bent road touches none of the other decor.

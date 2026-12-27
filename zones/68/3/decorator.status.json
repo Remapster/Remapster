@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c17d2e7cee91c01fe6620f0a67dde2c88da847dd",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "one-label-three-exits",
-   "text": "The three ways to Wajaom Woodlands share one label, as on the game map, though they are a little over the 160 px of E-05 apart (about 172 and 318 px). There is no room for a label of its own beside the two western ones. exit.zone_line:z1wc and exit.zone_line:z1wi therefore have an arrow and an empty text on purpose; the text is on exit.zone_line:z1wg.",
+   "text": "The three ways to Wajaom Woodlands share one label, as on the game map, though they are a little over the 160 px of E-05 apart (the road ends are about 190 and 275 px apart). There is no room for a label of its own beside the two western ones. exit.zone_line:z1wc and exit.zone_line:z1wi therefore have an arrow and an empty text on purpose; the text is on exit.zone_line:z1wg.",
    "applies_to": {
     "box": [
      920,
@@ -43,7 +61,7 @@
   },
   {
    "id": "exit-arrow-directions",
-   "text": "The arrows of the western and eastern exits point at the shared label, not west and east as on the game map: the drawn roads end elsewhere than on the game map, and the straight ways on are blocked by the round hall and the north chamber.",
+   "text": "The arrows of the three Wajaom Woodlands exits start at the open ends of their roads and point at the shared label, not west and east as on the game map. That of exit.zone_line:z1wc is steep, to pass clear of the round hall.",
    "applies_to": {
     "box": [
      920,
@@ -148,6 +166,23 @@
    "outputs": {
     "decor.svg": "b195352f726dd8fed343806b89ac766053cc76c2",
     "labels.json": "33f902d90ddc5fc25e9e880048d8b03732c91153"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c17d2e7cee91c01fe6620f0a67dde2c88da847dd",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   },
+   "outputs": {
+    "decor.svg": "b195352f726dd8fed343806b89ac766053cc76c2",
+    "labels.json": "c39a9f9496ee0e304cc6417da066f2188dad5b40"
    }
   }
  ]
