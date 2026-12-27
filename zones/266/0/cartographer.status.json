@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2714d0b7e1c04c6a47f069a2bac7f2a260024579",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "15397d4d30545fafa6d11ba8687d266c4520496e",
+    "trim.json": "98b45f6922fb9726ad03d2f443de2a94f41dd5b3",
+    "walkable.geojson": "7bc21693fab4430bc246d5849bf0a48a9e049f77"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -240,16 +257,34 @@
   },
   {
    "id": "river-terraces",
-   "text": "The two terraces on both sides of the west river are separate pieces in the data too: no walkable floor joins them to the rest. No opening is missing.",
+   "text": "The terrace east of the west river, with the shaft in it, is a separate piece in the data too: no walkable floor joins it to the rest. No opening is missing. The west terrace is open to the ledge by the narrow way in E-6.",
    "applies_to": {
     "box": [
-     592,
+     742,
      650,
      996,
      1036
     ]
    },
    "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-sides",
+   "text": "walkable.geojson has floor up the side of the ramps in D-7 (542 to 565,868 to 896) and F-9 (717 to 760,1124 to 1150), with a small strip of level 1 over it; the ramps in G-11 and I-12 have such a strip too. mg view shows a steep rock face at the first two, the heights rise 10 yalms or more, and the game map has the line. So the ramp walls run on there.",
+   "applies_to": {
+    "box": [
+     540,
+     866,
+     762,
+     1152
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -272,6 +307,21 @@
    },
    "outputs": {
     "drawing.svg": "e90a446d695f4d575e4d66fba6fd9fc2e4de1d3d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2714d0b7e1c04c6a47f069a2bac7f2a260024579",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "15397d4d30545fafa6d11ba8687d266c4520496e",
+    "trim.json": "98b45f6922fb9726ad03d2f443de2a94f41dd5b3",
+    "walkable.geojson": "7bc21693fab4430bc246d5849bf0a48a9e049f77"
+   },
+   "outputs": {
+    "drawing.svg": "986a6f26bdc17a12102de8110e76cd8d1aa26d4f"
    }
   }
  ]
