@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -116,7 +116,43 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #420",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e46614a0a1eed7dd29ef6dd11b896c81bae5fe36",
+      "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90",
+      "labels.json": "6a364f22c094b866951d9586029c57d016c8fd2d",
+      "map.svg": "74902afb0af47630cb4472e553de7368936ab923"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-12/c1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The two gate huts close ways people walk and hide the floor in them"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "E-12/d1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The edge of the west pond pokes through the wall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -157,6 +193,11 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 2 started: regeneration ticket #420; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "145/1",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -113,6 +113,70 @@
     "F-6": "unchanged walls; the notch of F002 at (813,797) is still there"
    },
    "summary": "The map is ready: every way is open, the two one-way drops now have clear red marks, and the tower huts have straight, built outlines. Only the small notches at wall joins are left, a blemish for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:40Z",
+   "reviewed": {
+    "decor.svg": "e46614a0a1eed7dd29ef6dd11b896c81bae5fe36",
+    "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90",
+    "labels.json": "6a364f22c094b866951d9586029c57d016c8fd2d",
+    "map.svg": "74902afb0af47630cb4472e553de7368936ab923"
+   },
+   "coverage": {
+    "G-3": "the way north bends east and fades at its end; walls join, clean",
+    "F-4": "corner of the north-west camp, one clean uneven wall",
+    "G-4": "both walls of the ring way run on without a gap, clean",
+    "H-3": "the exit way fades out open, the arrow stands clear at its end and points north as on the game map; label clear of grid and lines",
+    "H-4": "east side of the ring and top of the north-east camp, walls join, clean",
+    "F-5": "south-west ring way at even width, walls whole",
+    "G-5": "ways between the camps open on both sides, walls join",
+    "F-6": "camp corner; the old notch at (813,797) is gone, the edge runs through",
+    "G-6": "narrow way into the camp, open, its walls uneven and whole",
+    "H-5": "camp mouth and the way east are open, walls join",
+    "I-5": "the bend at the north-east corner is whole, clean",
+    "H-6": "top of the north-east camp, one unbroken wall",
+    "I-6": "narrow way south stays open at even width, clean",
+    "F-7": "foot of the west camp, clean",
+    "G-7": "the way out of the camp is open and joins the canyon walls without a seam",
+    "F-8": "passage to 145/15 open, walls and floor fade together at the end",
+    "G-8": "wall-20 is a small round hole filled up to its line, no arrow, as W-11 asks; fork and ways open",
+    "H-7": "camp mouth open; wall-19, a small hole in the round chamber, filled up to its line",
+    "I-7": "the bend out of the camp is whole and open",
+    "H-8": "the middle passage fades open below the chamber and does not touch it, as on the game map",
+    "I-8": "fork to the east passage open; wall-21, a small hole, filled up to its line",
+    "J-8": "end of the east passage, open and fading, clean",
+    "G-9": "west part of the middle camp: ways in open; the red arrow crosses ledge-1 from high to low, its light border only dims the line there",
+    "F-10": "way to the west camp open; the west ramp of the bridge is open",
+    "G-10": "bridge with solid sides and open ramps, channel sides thin beside it; wall-10 is brown up to its line and the rock beside it is paper; arrow head stands clear",
+    "H-9": "top of the middle camp whole; the palm stands clear of walls and arrow",
+    "I-9": "the way down to the east camp is open and even",
+    "H-10": "ledge-1 meets the wall at its end, a red arrow crosses it from high to low; the way east is open",
+    "I-10": "way south-east and the edge of the east camp, walls join, clean",
+    "J-9": "east edge of the camp, whole",
+    "J-10": "tower hut straight and eight-sided, paper inside, closed on purpose; both ways out of the camp open",
+    "K-10": "the bend south is open, walls whole",
+    "E-11": "west camp and its three ways open, walls whole",
+    "F-11": "both ways round the inner rock open, clean",
+    "E-12": "dead end with a pond at its east wall; the end of its thin edge pokes about 1 px through the wall: raised, low",
+    "F-12": "way east open; the exit way fades open, the arrow starts at its end and the name follows it",
+    "G-11": "both tower huts straight with paper inside; the camp's ways are open and the old notch at (943,1376) is gone",
+    "H-11": "the way down from the middle camp is open at even width",
+    "G-12": "the gate hut closes the only way to Balga's Dais and hides its floor: raised; way behind it and exit open",
+    "H-12": "corner of the small south camp, wall whole",
+    "I-11": "way in from the north-west and the high side of the camp open, walls whole",
+    "J-11": "ledge-2 runs from wall to wall, one red arrow crosses it from high to low; tower hut straight",
+    "I-12": "the gate hut closes the only way to the south camps and hides its floor: raised; the ways behind it are open",
+    "J-12": "the arrow head stands on the low side clear of walls and hut; ledge-2 meets the south wall",
+    "K-11": "far east camp; tower hut straight with paper inside, ways open",
+    "K-12": "way into the dead end open, pond at the wall as on the game map, with a thin edge; the old notch at (1376,1479) is gone",
+    "H-13": "small south camp and the way to the last camp open, walls whole",
+    "I-13": "east edges of both south camps, clean",
+    "H-14": "two palms clear of walls; the block is a straight square with paper inside, closed on purpose",
+    "I-14": "east edge of the south camp whole, clean"
+   },
+   "summary": "The map is now in the style of today: uneven walls that join, natural floor with its darker edge, filled holes and pit, red arrows at the two one-way drops, ponds with thin edges, clear exit names. One thing sends it back: the two gate huts are drawn closed and filled with paper across the only ways to Balga's Dais and to the south camps, though people walk through both. The only other fault is a 1 px blemish at the west pond."
   }
  ],
  "findings": [
@@ -186,7 +250,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Small notches where two pieces of a natural wall meet",
@@ -205,6 +269,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed: the notches at (813,797), (943,1376) and (1376,1479) are still there."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "compose now draws one unbroken uneven edge: at (813,797), (943,1376) and (1376,1479) no notch or crack shows any more."
     }
    ]
   },
@@ -260,6 +331,69 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "All five rings are straight and eight-sided now, in the same places, and read as built huts."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "G-12/c1",
+   "box": [
+    903,
+    1479,
+    943,
+    1512
+   ],
+   "ids": [
+    "gate-hut-west",
+    "gate-hut-west-fill",
+    "gate-hut-east",
+    "gate-hut-east-fill"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The two gate huts close ways people walk and hide the floor in them",
+   "text": "Both huts are drawn as closed outlines with paper inside, right across the only way to Balga's Dais (west hut) and the only way to the south camps (east hut). A player reads both ways as shut, and svgq.py reach says the ink closes the way at (1190,1494). People walk through both: the walkable floor runs through without a break, and 3D views show an arched doorway on the camp side with a second one behind it. The handoff gate-huts-closed gives L-01 as the reason, but L-01 also says that only a gold building hides floor, F-06 keeps what the game map draws only as long as it hides no floor people walk on, and R-06 gives a doorway its true width. The game map does not fill these huts with gold. Right would be: the huts stay as landmarks at their places, with the same outline, but each outline is open at its two doorways and no paper lies on the walked floor, so that the way shows through. By the height map the doorways of the west hut are about from (910,1494) to (915,1485) on the camp side and from (929,1506) to (934,1501) on the south side; those of the east hut about from (1196,1485) to (1202,1494) and from (1178,1501) to (1184,1506). Check them against the drawn outline, which lies a few px further out. Also in: I-12.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "E-12/d1",
+   "box": [
+    684,
+    1487,
+    694,
+    1495
+   ],
+   "ids": [
+    "pond-den-west-edge"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The edge of the west pond pokes through the wall",
+   "text": "The north end of pond-den-west-edge, at (689,1491), shows as a small round tip about 1 px outside the canyon wall. A line that meets another ends inside it (W-04). Right would be the same edge ending on the middle of the wall line, about 1 px further west, as the east pond's edge does.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
