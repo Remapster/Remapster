@@ -310,25 +310,63 @@ const hush = async t => { clearTimeout(t.timer); t.timer = 0; while (t.keeping) 
 // What tells this window's drafts from another's, and an older one from a newer (EDITOR.md, which window)
 const WINDOW = Array.from(crypto.getRandomValues(new Uint8Array(9)), v => v.toString(16).padStart(2, '0')).join('');
 let count = 0;
-const signed = body => ({ ...body, by: WINDOW, n: ++count });
+const signed = (t, body) => ({ ...body, over: t.over ?? null, by: WINDOW, n: ++count });
 function whole(t) {                                      // the state without a label that has no text yet: that one is as it was, or not there
   if (!t.state.labels.some(blank)) return t.state;
   return { ...t.state, labels: t.state.labels.flatMap(e => !blank(e) ? [e] : typed?.id === e.id && !typed.fresh ? [typed.was] : []) };
 }
+// A page that is left cannot wait for the server, and a browser drops a large request of it. So what is not confirmed is set aside in
+// the browser at once, and goes to the server when the editor opens again (bringLeft). The mark keeps two checkouts apart.
+const aside = {
+  key: map => `edit.left.${TOKEN.slice(0, 8)}:${map}`,
+  put(map, body) { try { localStorage.setItem(this.key(map), JSON.stringify(body)); } catch (e) { console.error(e); } },
+  get(map) { try { return JSON.parse(localStorage.getItem(this.key(map))); } catch (e) { return null; } },
+  drop(map) { try { localStorage.removeItem(this.key(map)); } catch (e) {} },
+  confirmed(map, n) { const l = this.get(map); if (l?.by === WINDOW && l.n <= n) this.drop(map); },
+  maps() { try { return Object.keys(localStorage).filter(k => k.startsWith(this.key(''))).map(k => k.slice(this.key('').length)); } catch (e) { return []; } },
+  sent: {},                                              // what a save had on its way when its page was left, by map
+};
+async function bringLeft(map, quiet) {                   // `quiet`: a question about it waits until the map is opened
+  const left = aside.get(map);
+  for (; left;) {
+    try {
+      await call('PUT', `/api/draft/${map}`, without(left, 'sent'));
+      aside.sent[map] = left.sent; aside.drop(map);
+      return;
+    } catch (e) {
+      if (!e.code) throw e;
+      if (quiet) return;
+      if (!e.body?.other) return note(`Changes to ${shortName(mapOf(map))} from when the page was closed could not be read in: ${e.message} They are kept in this browser, and tried again when the map is opened again.`, { bad: true });
+      const got = await ask('Two windows changed this map', [`${shortName(mapOf(map))} has changes from a window that was closed, and another window has kept other changes since.`,
+        'If you take those of the closed window, a copy of the others is kept in build/edit/drafts/old. If you take the others, those of the closed window are gone.'],
+        [['Take those of the window that was closed', 'left', 'main'], ['Take those of the other window', 'other']], 'tall');
+      if (got === 'other') aside.drop(map);
+      if (got !== 'left') return;
+      left.over = e.body.rev;
+    }
+  }
+}
+let room = 0;                                            // bytes that a page may still send while it leaves
 async function keepDraft(t, leaving) {                   // the draft on the server is as the tab is
   clearTimeout(t.timer); t.timer = 0;
-  if (!t.touched || !t.state || t.saving) return;
+  if (!t.state || !t.touched && !(leaving && t.dirty && (t.keeping || t.saving))) return;
+  if (t.saving && !leaving) return;
   if (t.keeping && !leaving) return later(t, 300);
+  if (!t.dirty) aside.drop(t.map);
   if (!t.dirty && !t.hasDraft) { t.touched = false; return; }
+  const body = signed(t, t.dirty ? { state: whole(t), base: t.base } : {});
+  if (leaving && t.dirty) aside.put(t.map, { ...body, sent: t.saving ? t.sent : null });
+  if (t.saving) return;                                  // a draft beside a save would outlive it
   t.touched = false; t.keeping = true;
   try {
+    const size = leaving ? new Blob([JSON.stringify(body)]).size : 0, more = { keepalive: !!leaving && size < room };
+    if (more.keepalive) room -= size;
     if (t.dirty) {
-      const body = signed({ state: whole(t), base: t.base, over: t.over ?? null });
-      const small = leaving && new Blob([JSON.stringify(body)]).size < 60000;       // more than that a browser does not send while it leaves
-      await call('PUT', `/api/draft/${t.map}`, body, { keepalive: !!small });
-      t.kept = new Date(); t.hasDraft = true;
+      t.hasDraft = true;
+      await call('PUT', `/api/draft/${t.map}`, body, more);
+      t.kept = new Date(); aside.confirmed(t.map, body.n);
     } else {
-      await call('DELETE', `/api/draft/${t.map}`, signed({}), { keepalive: !!leaving });
+      await call('DELETE', `/api/draft/${t.map}`, body, more);
       t.kept = null; t.hasDraft = false;
     }
     if (START.drafts.some(d => d.map === t.map) !== t.dirty) lists();
@@ -344,10 +382,11 @@ async function keepDraft(t, leaving) {                   // the draft on the ser
 async function elsewhere(t, e) {                         // another window has written this map's draft since
   if (t.asking) return;
   t.asking = true;
-  const got = await ask('This map is open in another window', [`${shortName(mapOf(t.map))} was changed there as well. Only one window can go on with it: this one, with what it has now, or the other.`],
+  const got = await ask('This map is open in another window', [`${shortName(mapOf(t.map))} was changed there as well. Only one window can go on with it.`,
+    'If you go on here, the changes of the other window are not taken over. A copy of them is kept in build/edit/drafts/old.'],
     [['Go on here', 'here', 'main'], ['Close this tab', 'close']], 'tall');
   t.asking = false;
-  if (got === 'close') { t.touched = false; t.before = null; return dropTab(t); }
+  if (got === 'close') { t.touched = false; t.before = null; aside.drop(t.map); return dropTab(t); }
   t.over = e.body.rev; t.touched = true;
   keepDraft(t);
 }
@@ -371,13 +410,26 @@ function takeDoc(t, doc, state) {                        // a tab's files are as
   t.sel = t.sel.filter(k => exists(t, k));
   t.stage = null;
 }
+// Whether two states are the same but for the marks that a save sets
+const plain = e => without(e, 'by_hand', '_from');
+const tidy = s => Object.fromEntries(Object.entries({ ...s, labels: (s.labels || []).map(plain), removed: (s.removed || []).map(plain) }).filter(([, v]) => !Array.isArray(v) || v.length));
+const alike = (a, b) => same(tidy(a), tidy(b));
+const ownMarks = (labels, now) => { const by = new Map(now.map(e => [e.id, e])); return labels.map(e => by.has(e.id) && same(plain(e), plain(by.get(e.id))) ? by.get(e.id) : e); };
 async function load(t) {
   if (t.doc || t.busy) return;
   t.busy = 'Opening the map ...'; paint();
   try {
-    const doc = await call('GET', `/api/map/${t.map}`);
+    await bringLeft(t.map);
+    const doc = await call('GET', `/api/map/${t.map}`), sent = aside.sent[t.map], draft = doc.draft?.state, now = doc.base.state;
+    delete aside.sent[t.map];
     takeDoc(t, doc);
     t.busy = '';
+    if (draft && doc.behind.length && (alike(draft, now) || sent && alike(sent, now))) {         // they changed by this draft's own save
+      t.hasDraft = true; t.over = doc.draft.rev;
+      if (!alike(draft, now)) t.state = intern({ ...draft, labels: ownMarks(draft.labels, now.labels) }, now);
+      doc.draft = null; changed(t);
+      if (t.dirty) note(`${shortName(mapOf(t.map))}: your unsaved changes are back.`);
+    }
     for (const p of doc.problems || []) note(p, { bad: true });
     if (doc.draft) {
       t.state = intern(doc.draft.state, doc.base.state); t.kept = new Date();
@@ -408,9 +460,9 @@ async function behind(t, files) {
       return true;
     }
     if (got === 'drop') {
-      await call('DELETE', `/api/draft/${t.map}`, signed({}));
+      await call('DELETE', `/api/draft/${t.map}`, signed(t, {}));
       takeDoc(t, await call('GET', `/api/map/${t.map}`));
-      t.undo = []; t.redo = []; t.touched = false; t.kept = null; t.hasDraft = false; paint(); paintTabs(); lists();
+      t.undo = []; t.redo = []; t.touched = false; t.kept = null; t.hasDraft = false; aside.drop(t.map); paint(); paintTabs(); lists();
     }
   } catch (e) { failed('That did not work. Your changes are still here.', e); } finally { done(); }
   return false;
@@ -429,11 +481,12 @@ async function save(t, compose) {
   t.saving = compose ? 'Saving and composing' : 'Saving'; paintTabs();
   await hush(t);
   const sent = t.state;
+  t.sent = whole(t);
   try {
-    const r = await call('POST', `/api/save/${t.map}`, signed({ state: whole(t), base: t.base, compose: !!compose }));
+    const r = await call('POST', `/api/save/${t.map}`, signed(t, { state: whole(t), base: t.base, compose: !!compose }));
     adopt(t, r.doc, sent);
     t.kept = null; t.saving = null; t.hasDraft = false; t.touched = false;
-    if (t.dirty) changed(t);
+    if (t.dirty) changed(t); else aside.drop(t.map);
     if (r.job) { t.compare = false; watch(t, r.job); }
     else note(`${shortName(mapOf(t.map))} is saved. The picture of the map is made by Save and compose.`, { good: true });
     lists();
@@ -506,7 +559,7 @@ async function closeTab(t) {
     if (!got) return;
     while (t.busy) await wait(50);
     if (got === 'save') { await save(t); if (t.dirty) return; }
-    else { await hush(t); t.touched = false; try { await call('DELETE', `/api/draft/${t.map}`, signed({})); } catch (e) { return failed('The changes could not be dropped.', e); } lists(); }
+    else { await hush(t); t.touched = false; try { await call('DELETE', `/api/draft/${t.map}`, signed(t, {})); } catch (e) { return failed('The changes could not be dropped.', e); } aside.drop(t.map); lists(); }
   } else { await hush(t); await keepDraft(t); }
   dropTab(t);
 }
@@ -1280,7 +1333,7 @@ addEventListener('keydown', ev => {
 });
 addEventListener('keyup', ev => { if (ev.key === ' ') { space = false; cursor(); } });
 addEventListener('blur', () => { space = false; });
-const leave = () => { for (const t of tabs) { if (t.before || t === tab) finish(t); if (t.touched) keepDraft(t, true); } };
+const leave = () => { room = 60000; for (const t of tabs) { if (t.before || t === tab) finish(t); keepDraft(t, true); } };
 addEventListener('pagehide', leave);
 document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
 document.addEventListener('click', ev => {               // after a click on a button the keys belong to the map again
@@ -1582,7 +1635,7 @@ async function takeOver() {
 }
 (async () => {
   await takeOver();
-  try { START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
+  try { for (const map of aside.maps()) await bringLeft(map, true); START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
   $('mapcss').textContent = START.css;
   tabs = START.open.map(newTab);
   let was = {};
