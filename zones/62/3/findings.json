@@ -166,6 +166,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Settled by F005: the gold fills and their edges are gone, so no strip is left between them and the wall. The pits wall-31 and wall-32 run on the points of the cave wall.",
+     "changed": [
+      "lava.pool-west",
+      "lava.pool-east",
+      "lava.pool-west-edge",
+      "lava.pool-east-edge"
+     ]
     }
    ]
   },
@@ -254,6 +267,21 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All six shapes are out of decor.svg. The lakes and the twin pools now show as the cartographer's pits, wall-8, wall-9, wall-31 and wall-32, which compose fills brown.",
+     "changed": [
+      "lava.lake-west",
+      "lava.lake-east",
+      "lava.pool-west",
+      "lava.pool-east",
+      "lava.pool-west-edge",
+      "lava.pool-east-edge"
      ]
     }
    ],
