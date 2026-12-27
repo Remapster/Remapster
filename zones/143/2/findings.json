@@ -1,0 +1,130 @@
+{
+ "format": "remapster-findings/2",
+ "map": "143/2",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:54Z",
+   "reviewed": {
+    "decor.svg": "c8c1eef65674c67a9f4f317425bf4386d485a7f3",
+    "drawing.svg": "2d1b3087887bb01627011f51e6291fea77ca0265",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5c5118fbe5e0a880537c2bffcbcb4340676aaa51"
+   },
+   "coverage": {
+    "F-6": "round chamber, side pocket and crossing follow the texture and the game map; walls closed, all ways open",
+    "G-6": "north tunnel clean; west passage open and fading, as a short strip, while the game map draws a chamber behind it",
+    "F-7": "the bend is clean, both walls run on",
+    "G-7": "west tunnel clean, the start of the south-west loop matches the game map",
+    "H-6": "hall, heap and both alcove ledges read well; the ledges stand on real steps of about 2 yalm",
+    "I-6": "round chamber and tunnel clean; the hall tunnel goes under the ring with two short faint lines, as F-07 asks",
+    "H-7": "tunnels and pocket clean, all ways open",
+    "I-7": "ring solid over the lower floor, whose shore is dashed under it; mill at its true place; the passage south is a real brick tunnel over the channel (3D), so its strip is right. Doors _3z8, _3z9 and _3za are 0.1 yalm points at the mill, in no wall. The 7.7 yalm drop is the grating nobody reaches. Two seams in the tone (findings)",
+    "J-6": "the tunnel at a3 is drawn open over a heap of boulders that the game map closes (finding); the wide loop is clean",
+    "J-7": "loop and crossing clean. Narrow spot at d1: the game map closes it, but the floor over its rocks climbs at most 0.9 yalm at a time, so open is fair",
+    "G-8": "the bend of the loop follows the texture; walls run on without gaps",
+    "H-8": "south side of the loop clean; the two tunnels at its north-east stay apart, as in the data",
+    "I-8": "west chamber clean. The two loose ends at y 970 are the channel's sides running into the rock and taper as they should; nothing is drawn at the lift, which has no floor of this map round it",
+    "J-8": "side pocket, crossing and east chamber follow the texture and the game map, no gaps"
+   },
+   "summary": "The map is clear and close to the game map: tunnels, hall, ring, mill and water are all there and at their true places. One tunnel in J-6 is drawn open where a heap of boulders closes it, in the data and on the game map. Besides that there are only two small seams in the floor's tone."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-6/a3",
+   "box": [
+    1238,
+    770,
+    1254,
+    784
+   ],
+   "ids": [
+    "wall-5",
+    "wall-8",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tunnel is open where a heap of boulders closes it",
+   "text": "Between wall-5 and wall-8 the drawing lets the tunnel run on. The game map ends both arms here, each with a rounded end. The data agrees: on a grid of 1 px the floor is at about 15.9 to 16.3 yalm on both sides, and a heap of boulders at about 18.7 to 18.9 yalm lies between y 773 and 779, across the whole width at y 776 to 777. The easiest way over it still has a step of 1.3 yalm from the north and 1.2 from the south, and most of it is 1.8 to 2.8; the brief gives a climb of 1.0. measure.py drops lists the spot too (2.0 yalm, no line). Right: the north arm ends at the heap at about y 773 and the south arm at about y 779, each closed by a wall line that joins wall-5 on the west and wall-8 on the east, with no floor of floor-1 between them. The second narrow spot, at 1313,840, is not part of this: there the steps are 0.9 yalm at most, so it can stay open. If you have proof that people get over the heap here, say so and leave it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-7/b3",
+   "box": [
+    1110,
+    890,
+    1128,
+    904
+   ],
+   "ids": [
+    "floor-8",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A seam where the passage south begins",
+   "text": "At y 896 the light tone of the gallery (floor-5, about 32 yalm) stops in a straight line, and the strip of the passage (floor-8) goes on in the darker tone of the low ground, though the way stays level there. E-02 asks for a floor that goes on without a seam. Right: the strip has the height tone of the floor it goes on from.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "I-7/a1",
+   "box": [
+    1098,
+    828,
+    1144,
+    860
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A straight-edged patch of tone on the ring",
+   "text": "On the west side of the ring the darker tone of its northern half ends in an upright straight edge at about x 1101, y 838 to 855, with a cut corner below it, lengthwise in the way; a smaller corner of it shows on the east side near 1139,844. The ring climbs along its length, from about 27 to 31 yalm, so H-02 asks for a change of shade across the way. Right: the edge between the two shades runs from wall to wall across the ring.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

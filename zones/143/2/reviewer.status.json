@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c8c1eef65674c67a9f4f317425bf4386d485a7f3",
+      "drawing.svg": "2d1b3087887bb01627011f51e6291fea77ca0265",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5c5118fbe5e0a880537c2bffcbcb4340676aaa51"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-6/a3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The tunnel is open where a heap of boulders closes it"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A seam where the passage south begins"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "A straight-edged patch of tone on the ring"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
