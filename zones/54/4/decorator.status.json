@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "028b3092d12bcba45b25a966ec0dcca2c763129e",
+    "edges.geojson": "dac61677df9cb90c7da512568fac44485419fd72",
+    "features.geojson": "3f4ebc9171afd31604f51a09030bfa580532c2f6",
+    "frame.json": "196b4c615a8b5ad4237d63d68c3266b5ef97ae5a",
+    "trim.json": "68af7dea9955ee463305ea588589696f292f2408",
+    "walkable.geojson": "d96b85f67784c9db468d34fd0c68afd6bf95b17f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ramp-with-boards",
+   "text": "The ramp of the south chamber's south deck has boards nailed across its whole length, seen in the texture and in 3D; the other three ramps are smooth planks. So only this one has stair lines (F-08), on purpose.",
+   "applies_to": {
+    "box": [
+     1112,
+     1129,
+     1120,
+     1140
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crates",
+   "text": "The six small paper shapes in the three east chambers are stacks of crates and chests that people walk round, part of the floor nobody walks. The game map does not show them. Smaller piles by the walls and decks are left out, as they would touch the lines there.",
+   "applies_to": {
+    "box": [
+     1100,
+     970,
+     1132,
+     1134
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name here, the map has no exit to another zone, and nothing says which map a passage leads to (E-04). There is no water in the data or on the game map.",
+   "applies_to": {
+    "box": [
+     920,
+     910,
+     1150,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "028b3092d12bcba45b25a966ec0dcca2c763129e",
+    "edges.geojson": "dac61677df9cb90c7da512568fac44485419fd72",
+    "features.geojson": "3f4ebc9171afd31604f51a09030bfa580532c2f6",
+    "frame.json": "196b4c615a8b5ad4237d63d68c3266b5ef97ae5a",
+    "trim.json": "68af7dea9955ee463305ea588589696f292f2408",
+    "walkable.geojson": "d96b85f67784c9db468d34fd0c68afd6bf95b17f"
+   },
+   "outputs": {
+    "decor.svg": "0af8095aab297088683685f11de0694748af35ac",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
