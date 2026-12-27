@@ -98,6 +98,34 @@
     "E-12": "western end chamber at 70 yalm is the lightest floor, closed and joined; clean"
    },
    "summary": "The floor now shows its height: plain in the north and east, lighter step by step to the western end chamber. All eight passages have solid sides that fade, and every way is open. One blemish is left for compose: on the climb over the chasm the tone jumps two shades at once."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:34Z",
+   "reviewed": {
+    "decor.svg": "894f5f3bcbbe6117caf6e7c04e768dc68a276c90",
+    "drawing.svg": "7d84a65f1baff25ea81bab0db28a2963ac96a360",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "562cb3de96bd4e193753624d9f83e88a6bfd02f3"
+   },
+   "coverage": {
+    "G-7": "the chasm stays brown; the hard jump in tone on the climb near (946, 924) is still there",
+    "I-9": "passage and tunnel unchanged; clean",
+    "J-9": "loop unchanged, both sides open; clean",
+    "J-10": "the lava pool is ochre up to its line, floor all round it; clean",
+    "K-9": "outer bend unchanged; clean",
+    "K-10": "fork and tunnel unchanged; clean",
+    "E-10": "west side of the loop unchanged; clean",
+    "F-10": "loop unchanged, both sides open; clean",
+    "E-11": "fork to the western end chamber unchanged; clean",
+    "F-11": "west part of the lava pool is ochre up to its line, the way past it open; clean",
+    "G-11": "east part of the ochre pool, floor all round it, passage open to the north; clean",
+    "J-11": "passage to 63/10 unchanged; clean",
+    "K-11": "eastern end chamber unchanged; clean",
+    "E-12": "western end chamber unchanged; clean"
+   },
+   "summary": "The two lava pools in the round chambers are now ochre up to their lines, and the chasm stays brown as a deep pit. Nothing else changed, and every way is open. One blemish is left for compose: the jump in tone on the climb over the chasm."
   }
  ],
  "findings": [
@@ -231,6 +259,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the tone still goes from plain to two shades lighter at one hard edge near (946, 924), and the ledge at (860, 948) is still plain."
     }
    ]
   },
@@ -261,6 +296,13 @@
       "wall-tc3e3a",
       "wall-t4ef87"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tc3e3a and wall-t4ef87 have no pit mark any more and no brown fill. Their lines are as they were, and the three outlines of the chasm are still pits."
     }
    ],
    "role": "cartographer",
@@ -279,7 +321,7 @@
    "category": "design",
    "title": "Lava pools are filled brown like the deep gorge",
    "text": "wall-tc3e3a, wall-t4ef87 carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -308,6 +350,13 @@
       "lava.pool-west",
       "lava.pool-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both pools are filled with rm-f-canopy up to their wall lines, with no strip of floor or paper between. Nothing was added in the chasm."
     }
    ],
    "role": "decorator",
@@ -326,7 +375,7 @@
    "category": "design",
    "title": "Lava pools need the ochre lava fill",
    "text": "Goes with the cartographer's finding on wall-tc3e3a, wall-t4ef87: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
