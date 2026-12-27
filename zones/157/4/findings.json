@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "157/4",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -42,5 +42,73 @@
    "summary": "The map is clean and reads like the game map: six halls, their corridors, three platforms and the winding stair are all there, joined and open where people walk. No faults found. The top of the stair to 157/5 ends at a line, which is right for the low floor below it."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    930,
+    390,
+    1118,
+    446
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Fourth Floor is missing",
+   "text": "The game map prints ~Fourth Floor~ under the title, and labels.json of this map is empty. Maps 157/5 and 157/7 have theirs (Fifth Floor, Seventh Floor), so a player who changes maps loses the name of the floor (N-03, Z-01). Right: the label \"Fourth Floor\", type place, centred at x 1024, y about 422, without the tildes, as on 157/5 and 157/7.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    480,
+    480,
+    1560,
+    1560
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The tower's outline is darker than on the other maps",
+   "text": "It has the class rm-s-building; 157/5, 157/6, 157/7 and 157/9 draw the same line as rm-s-decoration with data-unreached (Z-01). Right: rm-s-decoration, data-unreached kept. Its position is right.",
+   "status": "open"
+  }
+ ]
 }
