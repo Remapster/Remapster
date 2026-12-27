@@ -94,6 +94,84 @@
     "K-13": "exit way fades out, arrow just past it, the name beside it and clear of lines"
    },
    "summary": "The map is clean and close to the game map: every hall, chamber, basin, teleporter platform and exit name of the game map is there, at the data's place. Ways are open, walls join, and the parts without a way on foot are meant. The one fault is small: short free line ends are cut off square, which is for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:53Z",
+   "reviewed": {
+    "decor.svg": "00dd0590577aea3de4dd931a735be39e08c651f1",
+    "drawing.svg": "c77402112238d84b87fde8472a6d2ce9848abf59",
+    "labels.json": "453e6d98ba955ca9a2f8f84cb98d8581bd978014",
+    "map.svg": "459b4c61055f9ba9fba359657ec614597f5bd929"
+   },
+   "coverage": {
+    "B-4": "unchanged: the bend's outer wall is one joined line",
+    "C-4": "unchanged: way leaves the bend eastward, both walls joined",
+    "D-4": "unchanged: round chamber's wall joined, way in open",
+    "L-4": "unchanged: way opens cleanly into the round chamber",
+    "M-4": "unchanged: way and bend joined",
+    "N-4": "unchanged: outer wall of the bend, joined",
+    "C-5": "wide outer end of basin-1, closed, neck begins at d2",
+    "D-5": "basin-1 now has its round end and neck as the texture and game map show; chamber wall still meets it on both sides",
+    "D-6": "inner ring gone, platform ledge-1 stands as before",
+    "E-5": "unchanged: straight way south",
+    "F-5": "inner ring gone from the platform; free ends of ledge-5 still cut square (F001)",
+    "E-6": "inner ring gone, foot of the platform open to the way",
+    "F-6": "unchanged: open chamber floor; square end of ledge-5 at b1 (F001)",
+    "G-5": "basin-6 with round end and neck, chamber wall meets it on both sides",
+    "H-5": "wide outer ends of basin-6 and basin-10, both closed and mirrored",
+    "G-6": "unchanged: stepped wall and start of the central way, joined",
+    "H-6": "unchanged: central way straight, door _4y9 open",
+    "I-5": "basin-10 with round end and neck, joined to the chamber's wall on both sides",
+    "J-5": "inner ring gone from the platform; free ends of ledge-7 still square (F001)",
+    "I-6": "unchanged: chamber wall one joined line",
+    "J-6": "unchanged: open floor; square end of ledge-7 at c1 (F001)",
+    "K-5": "unchanged: west wall of the way",
+    "L-5": "basin-2 with round end and neck, joined to the chamber's wall on both sides",
+    "K-6": "inner ring gone, ledge-2 stands as before, square ends (F001)",
+    "L-6": "inner ring gone, way into the chamber open",
+    "M-5": "wide outer end of basin-2, closed",
+    "E-7": "wide outer end of basin-5, closed",
+    "D-8": "inner ring gone, ledge-3 stands as before, square ends (F001)",
+    "E-8": "inner ring gone; wide outer end of basin-11 closed",
+    "F-7": "basin-5 with round end and neck, joined to the chamber's wall on both sides",
+    "G-7": "unchanged: west wall of the central way",
+    "F-8": "basin-11 with round end and neck, joined on both sides",
+    "J-7": "basin-9 with round end and neck, joined on both sides",
+    "I-8": "unchanged: east wall of the central way",
+    "J-8": "basin-7 with round end and neck, joined on both sides",
+    "K-7": "wide outer end of basin-9, closed",
+    "K-8": "outer end of basin-7 closed; inner ring gone from the platform, square ends (F001)",
+    "L-8": "inner ring gone, ledge-4 as before, way south open",
+    "C-9": "wide outer end of basin-3, closed",
+    "D-9": "basin-3 with round end and neck, joined on both sides",
+    "C-10": "unchanged: west wall of the way south",
+    "D-10": "unchanged: chamber opens to the way south",
+    "E-9": "unchanged: way south and west edge of the chamber",
+    "F-9": "unchanged floor; square end of ledge-8 at b4 (F001)",
+    "E-10": "unchanged: round north end of the hall, closed",
+    "F-10": "inner ring gone, ledge-8 as before, square end at c1 (F001)",
+    "G-9": "unchanged: stepped wall and east lobe, joined",
+    "H-9": "unchanged: west wall of the central way",
+    "G-10": "basin-12 with round end and neck, joined on both sides",
+    "H-10": "wide outer ends of basin-12 and basin-8, both closed",
+    "I-9": "unchanged: central way opens into the chamber, door _4y8 open",
+    "J-9": "unchanged floor; square end of ledge-6 at c4 (F001)",
+    "I-10": "basin-8 with round end and neck, joined on both sides",
+    "J-10": "inner ring gone, ledge-6 as before, square end at b1 (F001)",
+    "K-9": "unchanged: east lobe closed, way south beside it",
+    "L-9": "basin-4 with round end and neck, joined on both sides",
+    "K-10": "unchanged: round north end of the hall",
+    "L-10": "unchanged: chamber opens to the way south",
+    "M-9": "wide outer end of basin-4, closed",
+    "M-10": "unchanged: east wall of the way south",
+    "E-11": "unchanged: hall open to the west, shut gate closed; ramp sides still end square (F001)",
+    "F-11": "unchanged: shut side corridor in paler lines, far ends square (F001)",
+    "J-11": "unchanged: shut side corridor in paler lines, far ends square (F001)",
+    "K-11": "unchanged: hall open to the east, shut gate closed; ramp sides still end square (F001)"
+   },
+   "summary": "The twelve basins now have the round end, neck and wider outer end that the texture and the game map show, with the water fitted to them, and the inner rings of the eight platforms are gone. Nothing else moved and nothing broke: walls join, ways are open. Only F001 is left, a low one for compose."
   }
  ],
  "findings": [
@@ -139,6 +217,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The free ends of the platform sides, the ramp sides and the two shut side corridors are still cut off square in the finished map, as at (774, 698) and (627, 1461). It waits for compose; no role has anything to do."
     }
    ]
   },
@@ -179,6 +264,13 @@
       "wall-13",
       "wall-14"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All twelve outlines have a round end at the hall, a neck and a wider outer end, and all are the same shape, turned or mirrored. At basin-1 the line follows the dark water between the banks in the texture and the heights. The chamber walls still meet the outlines on both sides. The other maps are not in this folder, so the match with 178/3 is for the zone review."
     }
    ],
    "role": "cartographer",
@@ -207,7 +299,7 @@
    "category": "design",
    "title": "The basins are plain wedges here and have a narrow neck on the other maps",
    "text": "On 178/3, 178/5 and 178/15 a basin has a round end in the hall, a narrow neck and a wider outer end, as the game map draws it on this map too. Here the outline is one straight-sided wedge that takes in the banks with their posts on both sides of the neck, so the same basin looks like another thing (Z-01, M-03). The texture shows the dark water narrowing between those banks. Right: the outline goes in along the water at the neck, as ledge-tb6adb on 178/3 does, and keeps its place at the hall's edge. It shows at all twelve basins of the map.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -246,6 +338,13 @@
       "basin-11",
       "basin-12"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each of the twelve fills has the same points as the wall line round it, so water fills the new shape up to its line with no gap. The pond colour is unchanged."
     }
    ],
    "role": "decorator",
@@ -274,7 +373,7 @@
    "category": "design",
    "title": "The water of the basins is a plain wedge here and has a narrow neck on the other maps",
    "text": "The fills have the same wedge outline as the cartographer's lines round them, for which there is a finding of its own. Right: each fill follows the new outline of its basin, with the round end, the narrow neck and the wider outer end of 178/3, 178/5 and 178/15 (Z-01). The pond colour stays. It shows at all twelve basins of the map.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -309,6 +408,13 @@
       "teleporter-pad-7",
       "teleporter-pad-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The eight inner rings are gone from the map; each platform is the ledge alone, with the ramp plain and open at its foot."
     }
    ],
    "role": "decorator",
@@ -333,7 +439,7 @@
    "category": "design",
    "title": "The warp platforms have an inner ring that the other maps do not draw",
    "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map has a second, thin ring inside each platform. The game map draws none. Right: leave out these eight rings; the ledges stay as they are.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
