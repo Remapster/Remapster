@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/2",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -37,6 +37,41 @@
     "J-10": "stairs and outer wall go round without a gap; clean"
    },
    "summary": "The hall, its three corridors and the four chambers are where the data and the game map have them, every way is open, and the stairs, wells and the name read well. The main fault is the kind of ground: floor and walls are drawn as laid stone, while the game shows rock all through. Two small blemishes are left at the stairs."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:58Z",
+   "reviewed": {
+    "decor.svg": "e09e1e70151592264f11b155cd9a2d496b8dc1fc",
+    "drawing.svg": "3d3f868c459c5c9de116d4c50d55f109cafab900",
+    "labels.json": "4f283270dba45d865f3a070a21899eae041675cb",
+    "map.svg": "4c96351af48e62cb995d257c141859bc72827a6d"
+   },
+   "coverage": {
+    "F-6": "chamber wall is now uneven and one closed line, floor meets it exactly; clean",
+    "G-6": "same on the east half; clean",
+    "F-7": "same on the south-west side; clean",
+    "G-7": "corridor walls uneven, joined at both ends, mouths open with no dark edge across; clean",
+    "I-6": "treads end on the uneven wall, none sticks out; ledge-1 now tapers to a point at its free end; clean",
+    "J-6": "stairs and wall go round without a gap; clean",
+    "I-7": "corridor open and joined, shadow on the low side of the drop; clean",
+    "J-7": "the drop line meets the outer wall, treads stay inside; clean",
+    "H-7": "north lobe uneven and joined, darker edge follows its bends; clean",
+    "H-8": "plain open floor with an even tone; the ceiling rims are left out, as before",
+    "I-8": "east lobe uneven, corners joined; clean",
+    "G-8": "west lobe uneven, corners joined; clean",
+    "G-9": "corridor open at both ends, walls joined to hall and chamber; clean",
+    "H-9": "south lobe whole, corners joined; clean",
+    "F-9": "stairs and well as before, treads end on the uneven wall; clean",
+    "F-10": "the way's floor now meets ledge-2 with no paper between; a jagged, unfaded strip is left along the lower ledge",
+    "G-10": "chamber floor, wall and ledge meet; clean",
+    "I-9": "hall lobe whole; the drop in the south-east chamber has its line and shadow, joined to wall and well; clean",
+    "J-9": "treads end on the uneven wall and the well's line; clean",
+    "I-10": "stairs and wall even out without gaps; clean",
+    "J-10": "well closed and filled up to its line, treads inside; clean"
+   },
+   "summary": "The floor is now natural ground and all walls are uneven lines, which fits the rock the game shows, and shapes, openings and joints held. Every way is open. One small blemish is left for compose, where the way to 158/1 fades out."
   }
  ],
  "findings": [
@@ -77,7 +112,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock floor and rock walls are drawn as laid floor and built walls",
@@ -121,6 +156,13 @@
       "ledge-2",
       "ledge-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four floors are natural ground and all listed walls and ledges are natural lines; corners, mouths and wells are still joined and open as before, and no floor shows outside a line."
     }
    ]
   },
@@ -139,7 +181,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The free end of ledge-1 is cut off square",
@@ -151,6 +193,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "As a natural line, ledge-1 now runs to a point at its free end at (1197, 832)."
     }
    ]
   },
@@ -170,7 +219,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The floor of the way to 158/1 stops short of ledge-2",
@@ -192,6 +241,44 @@
      "changed": [
       "floor-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The floor's east side lies on ledge-2 from the well down and the wedge of paper is gone. The unfaded strip that is left is compose's and has a finding of its own."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "F-10/d2",
+   "box": [
+    820,
+    1250,
+    834,
+    1273
+   ],
+   "ids": [
+    "floor-3",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A jagged strip of the way's floor stays unfaded along ledge-2",
+   "text": "The way to 158/1 fades out toward the south, but beside the lower half of ledge-2, from about (822, 1252) to (832, 1272), a strip of floor 2 to 4 px wide keeps its full tone. Its outer edge runs in small steps. The cartographer says in the reply to F003 that compose keeps the way solid this close to the map's own floor, and that other floor edges gave a gap or a stray wall stub. Right is a fade that takes this strip too, up to the ledge line, as E-02 has all of the way fade out at its open end.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
