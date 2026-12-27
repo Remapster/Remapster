@@ -35,6 +35,31 @@
     "H-11": "pool is a pit with open floor round it, way to 63/8 is open; the floor's tone changes in a straight line at y 1344"
    },
    "summary": "The map follows the data and the game map: every tunnel, chamber, gorge ledge and rock bridge is drawn, and all four passages are open. One blemish is left for compose: a straight change of floor tone across level floor at the south end."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:34Z",
+   "reviewed": {
+    "decor.svg": "22f2a8a7f52fe90a521bfa51b338523c69165c32",
+    "drawing.svg": "ad97bd70890f53f1b48813b5f9e1e72761f4daba",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9b51b72f080c138fa61b93edc239bf553623d024"
+   },
+   "coverage": {
+    "H-6": "unchanged, bend and fork are open; clean",
+    "H-7": "unchanged, hall and tunnel to the pool chamber are open; clean",
+    "I-7": "pool is now ochre up to its line, no pit fill left, and the way round it stays open",
+    "H-8": "unchanged; the gorge keeps its brown pit fill, ledges and west bridge open",
+    "I-8": "unchanged; east bridge open, door _1rk is flagged for its side walls only",
+    "H-9": "unchanged, dead-end chamber and both tunnels are fine",
+    "I-9": "unchanged, the loop is open; clean",
+    "J-8": "unchanged; east end of the gorge is one closed brown pit",
+    "G-10": "unchanged, walls join; clean",
+    "H-10": "unchanged; the tone line of F001 lies at the lower edge",
+    "H-11": "pool is now ochre up to its line, way round it open; the tone line of F001 at y 1344 is still there"
+   },
+   "summary": "Both lava pools now have the ochre fill up to their lines, and the gorge keeps its brown pits. Nothing else changed, and all ways are open. The straight change of floor tone at the south end is still there, for compose."
   }
  ],
  "findings": [
@@ -68,6 +93,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still there: at x 992 the floor is #eac883 at y 1342 and #edd095 at y 1346, on level floor."
     }
    ]
   },
@@ -98,6 +130,13 @@
       "wall-t93e1e",
       "wall-t3f3cf"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t93e1e and wall-t3f3cf no longer carry data-pit and show no brown; their lines are as before. The three gorge outlines wall-tf8823, wall-tb024f and wall-tbfc89 keep it."
     }
    ],
    "role": "cartographer",
@@ -116,7 +155,7 @@
    "category": "design",
    "title": "Lava pools are filled brown like the deep gorge",
    "text": "wall-t93e1e, wall-t3f3cf carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -145,6 +184,13 @@
       "lava.pool-north",
       "lava.pool-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lava.pool-north and lava.pool-south fill both pools with rm-f-canopy right up to the wall line, with no gap at zoom 12. Nothing was added in the gorge."
     }
    ],
    "role": "decorator",
@@ -163,7 +209,7 @@
    "category": "design",
    "title": "Lava pools need the ochre lava fill",
    "text": "Goes with the cartographer's finding on wall-t93e1e, wall-t3f3cf: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
