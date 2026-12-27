@@ -10,7 +10,7 @@ No findings and no feedback in this round.
 - The shrine: stairway and platform as laid floor; the chamber's wall ends on the tower's front. The platform is about 3 px wider than measured.
 - Five thick columns in the great chamber.
 
-**Left out on purpose.** Three tiny stray lines; the "upper pieces" (ceiling, roots, trunks); thin columns; the low mounds and hollows of the great chamber. `svgq finish` still reports drops, the tall ones at trunks and roots, and two loose ends, which are the open ends of the half-width banks.
+**Left out on purpose.** Three tiny stray lines; the "upper pieces" (ceiling, roots, trunks); thin columns; the hollows of the great chamber. `svgq finish` still reports drops, the tall ones at trunks and roots, and two loose ends, which are the open ends of the half-width banks.
 
 **Unsure**
 - The end chamber in the south-east (1066,1308): drawn as a pond without floor; the surveyor calls it a pit.
@@ -21,3 +21,10 @@ No findings and no feedback in this round.
 ## Round r1
 
 - F001, fixed: the way past the exit at (928,960) bends east and ends in the open, clear of the round chamber and of the tunnel below. Nothing else in the drawing changed.
+
+## Round r2
+
+- F004, fixed: a ledge along the outer foot of both banks in the great chamber, about 2 yalms high. In r0 I had left them out as edges of about 1 yalm; that was measured too coarsely. Each line stops at the gentle end where people can walk up.
+- F005, fixed: the pond's edge toward the floor is a thin water edge.
+- F006, fixed: the five pillars are thin, rounded outlines.
+- Unsure: the inner step on each bank, also about 2 yalms, has no line, to keep the chamber simple.
