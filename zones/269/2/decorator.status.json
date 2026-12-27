@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lava-ochre",
-   "text": "The three lava pools that the game map draws in red are ochre on purpose (M-04): fill rm-f-canopy, the deepest ochre among the classes, with the thin edge rm-s-water_edge where they meet the floor. Where the lava fills an alcove, the wall is its edge.",
+   "id": "no-decor",
+   "text": "decor.svg has no shapes on purpose. The only landmarks of the game map are the three lava pools, and since F001 and F002 these are the cartographer's pits, which compose fills (W-12).",
    "applies_to": {
     "box": [
      1228,
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "f7c10ba061421f507e38b2f023f31c2636441f87",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   },
+   "outputs": {
+    "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
