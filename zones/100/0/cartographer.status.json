@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d976f9b88b6757a894785828036b55fa83377156",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -102,10 +119,10 @@
   },
   {
    "id": "field-wall-unsure",
-   "text": "The corner of the long field wall at x 1044 to 1083 and the corner at (1201, 1424) to (1232, 1455) stand in the pictures, 6 to 8 yalms high, but the walkable floor runs through them. The first is on the game map; both are drawn as walls.",
+   "text": "The corner of the long field wall at x 1040 to 1083 and the corner at (1201, 1424) to (1232, 1455) stand in the pictures, 6 to 8 yalms high, but the walkable floor runs through them. The first is on the game map; both are drawn as walls.",
    "applies_to": {
     "box": [
-     1040,
+     1036,
      1420,
      1235,
      1462
@@ -157,7 +174,7 @@
   },
   {
    "id": "pond-cut-out",
-   "text": "The floor is cut out round Knightwell. The hole has no edge line: the pond, its water and edge are yours.",
+   "text": "The floor is cut out round Knightwell along the edge of the dark water in the texture, with soft bends (new in r1, F004). The hole has no edge line: set water-knightwell and edge-knightwell to this new edge.",
    "applies_to": {
     "box": [
      900,
@@ -193,7 +210,7 @@
   },
   {
    "id": "hill-gaps",
-   "text": "The game map draws the rows of low hills as closed ridges, for example at (850, 960) to (935, 1000) and (1050, 1190) to (1140, 1150). In the data people can walk over the saddles between them, so each hill has its own outline, with short lines where the neck is steep, and the saddles stay open. The faint arches (slopes) mark hillocks people can walk over.",
+   "text": "The game map draws the rows of low hills as closed ridges, for example at (850, 960) to (935, 1000) and (1050, 1190) to (1140, 1150). In the data people can walk over the saddles between them, so each hill has its own outline, with short lines where the neck is steep, and the saddles stay open. The faint arches (slopes) mark hillocks people can walk over. At the end of the data, at (896, 1600) and (1312, 1536), a hill is cut off: its outline is closed there and has no floor inside.",
    "applies_to": {
     "box": [
      842,
@@ -225,6 +242,21 @@
    },
    "outputs": {
     "drawing.svg": "f539122106a4ca1709fc669c0ac7f957d83c0bd3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d976f9b88b6757a894785828036b55fa83377156",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   },
+   "outputs": {
+    "drawing.svg": "536933899403af56bacecee541afa37059d51819"
    }
   }
  ]

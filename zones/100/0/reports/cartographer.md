@@ -1,6 +1,12 @@
-# West Ronfaure, 100/0, round r0
+# West Ronfaure, 100/0, rounds r0 and r1
 
-First drawing. There were no remarks and no findings.
+r0 was the first drawing, with no remarks and no findings. r1 answers four findings.
+
+## Changed in r1
+- F004: the hole for Knightwell follows the water in the texture, with soft bends.
+- F002: the short lines on the necks between the small hills lie on the steep rock, on every row of hills, with a gap of about 7 px where people can walk.
+- F005: the west corner of the long field wall is at x 1040.
+- F007: the two hills cut off by the end of the data are closed outlines without floor inside.
 
 ## What I drew
 - The cliffs as natural lines along the foot of the rock, where the walkable floor ends, simplified by hand. The floor's edge runs on the same points.
@@ -19,7 +25,7 @@ First drawing. There were no remarks and no findings.
 ## Unsure
 - Whether players really get into the south field. It rests on the walkable data alone. If not, the map should end at the hills, as the game map does.
 - The exit to La Theine Plateau has no separate way past it, as the floor there belongs to that south field.
-- Two field wall corners, at (1044, 1424) and (1201, 1424), show in the pictures, but the walkable floor runs through them. Both are drawn as walls.
+- Two field wall corners, at (1040, 1424) and (1201, 1424), show in the pictures, but the walkable floor runs through them. Both are drawn as walls.
 - Whether the ruined walls the game map leaves out are too many.
 
 ## Checks
