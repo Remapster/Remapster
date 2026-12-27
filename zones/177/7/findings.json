@@ -1,0 +1,70 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:11Z",
+   "reviewed": {
+    "decor.svg": "1f1a047fd097b577dd9a3fac2d3993c7e4c7d03e",
+    "drawing.svg": "e1b03b30e6071a29f67e9f3990a14c6a518cee5d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3ff2ce350a7bdfab13181d7c44f41bcc77d179c9"
+   },
+   "coverage": {
+    "H-6": "west bend and top of the ramp: walls whole, treads lie across the way and stay faint",
+    "I-6": "east bend of the ramp: walls whole, treads turn with the way; the walls stop square at its open end, see the finding",
+    "H-7": "north corridor, foot of the ramp and two cells: walls join, both cells open at their doors",
+    "I-7": "north-east chamber: oval closed under the ramp's end on purpose, 16 yalms lower; west and south gates open; the short way past the passage has a hard edge, see the finding",
+    "J-7": "only the closed east tip of the north-east chamber: whole, and closed as the data has no floor behind that gate",
+    "F-7": "only the closed west tip of the north-west chamber: whole",
+    "G-7": "north-west chamber: oval whole, east and south gates open, outer gates closed; the south neck is as narrow as the posts at its two ends, fine",
+    "G-8": "west corridor, two cells and the way to the middle chamber: walls join, both cells open at their doors",
+    "F-9": "only the closed west tip of the south-west chamber: whole",
+    "G-9": "south-west chamber: oval whole, north and east gates open, outer gates closed; same neck as in G-7",
+    "H-8": "middle chamber: closed all round but for its gate _mxz, 18 px wide as in the data",
+    "H-9": "south corridor and two cells: walls join, both cells open at their doors",
+    "I-8": "east corridor and two cells: walls join, both cells open at their doors",
+    "I-9": "south-east chamber: oval whole, north and west gates open, outer gates closed",
+    "J-9": "only the closed east tip of the south-east chamber: whole"
+   },
+   "summary": "The map matches the data and the game map: ring, four corner chambers, eight cells, middle chamber and the way north are all there, joined and open where people walk. The roles have nothing to fix. The one blemish is for compose: the way past the passage at the ramp's end does not fade out."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-7/b1",
+   "box": [
+    1130,
+    830,
+    1174,
+    846
+   ],
+   "ids": [
+    "floor-2",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way past the passage does not fade out and has no sides",
+   "text": "At the ramp's end (passage to map 177/1) the 11 px of floor-2 are one even pale patch that stops in a hard straight edge at y 844, and wall-1 and wall-2 stop square at y 833 instead of going on beside it. In map.svg the context group holds only the fill at one opacity, no walls and no fade. E-02 and E-03 want the walls to go on along the way and all of it to fade to nothing at the open end. The piece cannot be longer, as wall-19 of the north-east chamber lies at about y 849; so a fade over the 11 px there are would be right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
