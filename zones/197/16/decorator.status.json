@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0d79e0716199ac721b18a0b6c3c8b6e9ed879059",
+    "edges.geojson": "70317cbb101c8899a5ecd424aabbb25debb72b91",
+    "features.geojson": "88dfcc2963513382793800f05f0e365a2bbf20a8",
+    "frame.json": "a549fe8be704d13472f8ec5eaca5d936d28e62ae",
+    "trim.json": "7453172524948ed4d7f0fbaed47de3b34d07136c",
+    "walkable.geojson": "663a04ffc1b70264868845fa6ff3361838c33165"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-arrows",
+   "text": "Three red arrows, one at each lip where a tunnel ends high in a round chamber's wall: people drop into the chamber and cannot walk back. The game map shows neither lips nor arrows. The stencil has its full size and is mirrored across its length, so that its bow follows the bend of the tunnel and it crosses only the lip.",
+   "applies_to": {
+    "box": [
+     860,
+     840,
+     1140,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs-no-objects",
+   "text": "No stairs: the climbs show no lines across them in the texture, so they are ramps. The boulders, the hanging column in the west chamber at (683, 990) and the mounds in the south chamber are left out, as the game map draws none.",
+   "applies_to": {
+    "box": [
+     570,
+     710,
+     1210,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hole-no-arrow",
+   "text": "The hole in the northwest wall of the west chamber has no red arrow: it is not known whether anybody gets up there.",
+   "applies_to": {
+    "box": [
+     574,
+     900,
+     616,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0d79e0716199ac721b18a0b6c3c8b6e9ed879059",
+    "edges.geojson": "70317cbb101c8899a5ecd424aabbb25debb72b91",
+    "features.geojson": "88dfcc2963513382793800f05f0e365a2bbf20a8",
+    "frame.json": "a549fe8be704d13472f8ec5eaca5d936d28e62ae",
+    "trim.json": "7453172524948ed4d7f0fbaed47de3b34d07136c",
+    "walkable.geojson": "663a04ffc1b70264868845fa6ff3361838c33165"
+   },
+   "outputs": {
+    "decor.svg": "412dfdbdd318a7bdae67fad2a3a96f4a4f09c7b9",
+    "labels.json": "ea977559bcb23d841165f5ee2f5d4cf9682e7d2a"
+   }
+  }
+ ]
+}

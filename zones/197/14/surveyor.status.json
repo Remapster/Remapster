@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (chamber 0.999; all floor 0.997); marked not floor, in none of these shares: 33 m.u.² of reached floor: chamber.ops[1] 30.1 (shelves and bulges in the walls and vault of the doorway and the chamber, over 3.3 yalms, no way up: the floor there lies at 0); chamber.ops[2] 4.5 (the machine in the middle of the chamber; the floor round and under it counts); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1b2f5d3d0b8b10c00c1f5fcfff8bf10e3255fa13",
+    "frame.json": "40bbfe1eb97753d18206e194910aaeefb306eac0",
+    "walkable.geojson": "093cef60230b35fb0a6504a0e34cc09ba84ff922"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chamber-outline",
+   "text": "The wall lines trace the chamber only in part: most of its north and south sides have no line. Draw it closed all round, along the foot of the wall: about 7 map units (28 px) round the centre (344, 264), px (1376, 1056), with eight small wall piers that stand 1 to 2 map units into the floor. Its only opening is the one to the west.",
+   "applies_to": {
+    "box": [
+     336,
+     256,
+     352,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "strip-behind-wall",
+   "text": "The picture shows a narrow strip outside the foot of the chamber wall, up to about 0.7 map units wide, and walkable.geojson counts it as floor. It lies behind the wall's face, under the shelves, and nobody gets there. The wall line goes on the inner edge, for example y 257.4 at x 342, not y 256.6.",
+   "applies_to": {
+    "box": [
+     336,
+     256,
+     352,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-doorway",
+   "text": "The way into the chamber narrows at x 337.5 to y 263.2 to 264.8, px (1350, 1053) to (1350, 1059), about 4 yalms. The small hall west of it, x 330 to 336, has its walls at about y 262 and 266; what shows beyond them there are bulges of the wall, 2 yalms and more up.",
+   "applies_to": {
+    "box": [
+     330,
+     260,
+     338,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors",
+   "text": "Door _5h0 at px (1322, 1056) is a real door across the way, at the west end of the small hall: leave the way open there. _5h1 at px (1370, 1056) is no doorway: its box is 0.3 yalm and lies at the front of the machine, on open floor. It needs no opening. The game keeps no part of this map apart as a room, so hall and chamber are floor with walls.",
+   "applies_to": {
+    "box": [
+     329,
+     260,
+     344,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine",
+   "text": "The thing in the middle of the chamber is a machine, named dupricater in the data, about 4 by 4 map units and 10 yalms high, with two horns to the west. The trim cuts it off about 2 yalms up, so the picture shows its hollow outline with floor inside. The floor goes on under it. The game map does not draw it. The wall line round it is the machine, not a wall of the chamber.",
+   "applies_to": {
+    "box": [
+     342,
+     261.8,
+     346.2,
+     266.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-pieces",
+   "text": "The ten pieces of level 1 in the brief are no floor: nine are shelves in the chamber wall, 3.5 to 5 yalms up with no way to them, and P22 is a part of the machine. Nothing of them belongs in floor-L1 or walls-hidden.",
+   "applies_to": {
+    "box": [
+     336,
+     256,
+     352,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-middle",
+   "text": "The paved round middle of the chamber, about 4.5 map units round (344, 264), lies 0.4 yalm lower than the ring about it. People walk over that edge: no ledge.",
+   "applies_to": {
+    "box": [
+     339.5,
+     259.5,
+     348.5,
+     268.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-shapes",
+   "text": "The trims remove no shape the game map draws, only roofs, vaults and the upper part of the machine. The game map's chamber sits about 1 map unit east and south of the data, and its tunnel up to 2 south: take positions from the data. The uneven line it draws at x 314 to 318, north and south of the tunnel's mouth, is the wall of the cave on map 197/17; this map's data stops at x 320, where the way is open.",
+   "applies_to": {
+    "box": [
+     276,
+     228,
+     354,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1b2f5d3d0b8b10c00c1f5fcfff8bf10e3255fa13",
+    "frame.json": "40bbfe1eb97753d18206e194910aaeefb306eac0",
+    "walkable.geojson": "093cef60230b35fb0a6504a0e34cc09ba84ff922"
+   },
+   "outputs": {
+    "trim.json": "cd5fb946bf4e03af2e75ba8e8647fd449033164c"
+   }
+  }
+ ]
+}

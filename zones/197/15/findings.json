@@ -1,0 +1,79 @@
+{
+ "format": "remapster-findings/2",
+ "map": "197/15",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:36Z",
+   "reviewed": {
+    "decor.svg": "628d700053d525cfe2621acc4a82f4c625b3b596",
+    "drawing.svg": "b7af18225581c584297bec7ea9af999bebe8ae6c",
+    "labels.json": "25c709b6f45e458a00b6b1fbbef05ffb12aa0fae",
+    "map.svg": "97bbb50bd2554d500c13436eae9a458a1c239155"
+   },
+   "coverage": {
+    "F-7": "north-west chamber: closed outline, right size and place, natural floor; clean",
+    "F-8": "way south from the chamber, open all along, both walls whole; clean",
+    "G-8": "only the top of the bend in G-9 touches the lower edge; clean",
+    "H-7": "top of the bend of the way to 197/16; both walls join; clean",
+    "I-7": "north chamber with its boulder and the west bend; boulder outline open enough to read, mouth to the south open; clean",
+    "H-8": "way to 197/16 is open and fades out past the cut, sides whole; clean",
+    "I-8": "two ways side by side, both open, walls whole; clean",
+    "J-7": "east half of the north chamber, one clean outline",
+    "H-9": "wide bend of the west way, both walls whole, way open; clean",
+    "M-7": "exit arrow points north as on the game map and starts just past the faded end; name clear and nearest to the tip",
+    "M-8": "way to the exit open, bends east as the data does and fades out; clean",
+    "L-8": "wide bend, both walls whole, way open; clean",
+    "K-8": "crossing open to all sides, the short hook north is a dead end as on the game map; clean",
+    "K-9": "lower edge of two ways, walls join; clean",
+    "F-9": "west chamber, mouth to the north open, boulder wall-t883f2 stands free; clean",
+    "L-9": "only the lower edge of the bend from L-8, one whole line; clean",
+    "K-10": "east wall of the south-east chamber, whole; clean",
+    "G-9": "boulder wall-t91f9d has the size the height map shows, people pass on both sides; way east open; clean",
+    "I-10": "south way, both walls whole, open; the climb over 40 yalms is a slope, so no line; clean",
+    "J-10": "way to 197/17 open and fades out past the cut; south-east chamber with its boulder in the right place; clean",
+    "I-11": "foot of the south bend, line whole; clean",
+    "J-11": "foot of the south bend, line whole; clean",
+    "J-8": "the way from the north-east is open; the tail of the red arrow runs over the corner of its west wall, see the finding; the rest is clean",
+    "I-9": "middle chamber, its mouths to the west open; the arrow's head ends some 5 px from the west wall, see the finding; the rest is clean",
+    "J-9": "ledge-1 stands at the real drop, from about 41 to 33 yalms, but is pale under the arrow's border, see the finding; boulder and ways right"
+   },
+   "summary": "The map shows every way, chamber, exit and passage of the game map, in the shapes of the data, and every way is open. The five boulders and the drop into the middle chamber are right. The only blemish is the red arrow at that drop, which is large for its place and pales the ledge."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "J-9/a1",
+   "box": [
+    1184,
+    1062,
+    1260,
+    1142
+   ],
+   "ids": [
+    "one-way-1",
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way arrow is too large for this drop and pales the ledge",
+   "text": "The arrow one-way-1 is right in kind and direction, but the stencil is about 96 px long and the way it starts in is only about 12 px wide. Its body runs over the corner of the corridor's west wall near (1242, 1086), its head ends about 5 px from the chamber's west wall, one wing touches the border of the boulder wall-tc6712, and its light border fades most of ledge-1, the very line it crosses. I tried other positions and turns: each only trades one overlap for another, so the decorator cannot mend it by moving the arrow. Right would be an arrow that fits a small place, or a border that leaves the ledge and the walls at full strength. This is for the editors to decide, as L-06 gives a stencil one size. Also in: I-9, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

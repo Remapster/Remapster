@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9e855fd222d8a1187ddda48ae18efc8f110471b0",
+    "features.geojson": "1b2f5d3d0b8b10c00c1f5fcfff8bf10e3255fa13",
+    "frame.json": "40bbfe1eb97753d18206e194910aaeefb306eac0",
+    "trim.json": "cd5fb946bf4e03af2e75ba8e8647fd449033164c",
+    "walkable.geojson": "093cef60230b35fb0a6504a0e34cc09ba84ff922"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine",
+   "text": "The machine (dupricater) in the middle of the chamber has no wall line: the floor runs on under it, and the traced line wall-t4760e round it is left out on purpose. The drops check names it for that reason. The game map does not draw the machine; a landmark there would show what the chamber is for, if the decorator wants one.",
+   "applies_to": {
+    "box": [
+     1368,
+     1047,
+     1385,
+     1065
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-circle",
+   "text": "The chamber is a plain circle, as on the game map. The small wall piers, about 1.5 yalms deep, are left out (W-07). walkable.geojson shows floor up to 3 px outside the circle: that strip lies behind the wall's face and nobody gets there.",
+   "applies_to": {
+    "box": [
+     1346,
+     1026,
+     1407,
+     1086
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-doorway",
+   "text": "The way into the chamber is narrow on purpose, about 4 yalms, where the game map draws it as wide as the hall (R-06). Its lines stand about 1 px outside the measured edges on each side, so that the opening stays clear between two 3 px lines.",
+   "applies_to": {
+    "box": [
+     1342,
+     1046,
+     1352,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5h1",
+   "text": "Door _5h1 is a small box at the front of the machine, on open floor. It needs no opening, so 'no line' in the doors check is no mistake.",
+   "applies_to": {
+    "box": [
+     1368,
+     1053,
+     1373,
+     1059
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-wall-west",
+   "text": "The game map also draws the wall of the cave on 197/17, north and south of the tunnel's mouth. It is left out: this map has no data there. The way runs on faintly to x 1248 instead, where it meets the cave.",
+   "applies_to": {
+    "box": [
+     1104,
+     912,
+     1280,
+     1208
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs seen on this map. The paved middle of the chamber lies 0.4 yalm lower than the ring round it, and people walk over that edge: no line.",
+   "applies_to": {
+    "box": [
+     1358,
+     1038,
+     1394,
+     1074
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9e855fd222d8a1187ddda48ae18efc8f110471b0",
+    "features.geojson": "1b2f5d3d0b8b10c00c1f5fcfff8bf10e3255fa13",
+    "frame.json": "40bbfe1eb97753d18206e194910aaeefb306eac0",
+    "trim.json": "cd5fb946bf4e03af2e75ba8e8647fd449033164c",
+    "walkable.geojson": "093cef60230b35fb0a6504a0e34cc09ba84ff922"
+   },
+   "outputs": {
+    "drawing.svg": "14d96f92f4e98e90f694edfd00c9db730612e449"
+   }
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b91f845dbedd676a3d0d3de54c690e94dea3a945",
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ne-drop",
+   "text": "ledge-1 is a drop, not a wall: the way from the north-east climbs to about 41 yalms and ends at this lip, 6 to 8 yalms over the floor of the middle chamber. From the heights people can jump down and not climb back, so a red one-way arrow (E-09) fits here, from north-east to south-west; not tested in the game. The game map draws the way open into the chamber.",
+   "applies_to": {
+    "box": [
+     1220,
+     1088,
+     1244,
+     1114
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "The five small closed outlines in the chambers are boulders, 4 to 6 yalms high, that people walk round: about (844,1106), (828,1134), (1205,923), (1220,1138) and (1339,1255) in px. They are no holes or pits. The game map does not draw them; they are kept because they are 10 to 16 yalms wide.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-bend",
+   "text": "The way past the exit to Rolanberry Fields is the floor of the data, which bends east behind the zone line. The game map lets it end going north. The exit arrow points north, as on the game map.",
+   "applies_to": {
+    "box": [
+     1614,
+     944,
+     1668,
+     984
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages",
+   "text": "The ways to 197/16 and 197/17 run on for about 32 px past the edge of the data, in the shape the floor has on those maps. Both go down from about 32 to 16 yalms as slopes; no stairs were seen in the pictures, although the brief calls them stairs.",
+   "applies_to": {
+    "box": [
+     1040,
+     944,
+     1070,
+     1026
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-shelf",
+   "text": "The bulge in the east wall of the middle chamber that the texture shows is a rock shelf some 5 yalms up. The wall runs past it on purpose, away from the traced line.",
+   "applies_to": {
+    "box": [
+     1238,
+     1102,
+     1254,
+     1118
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b91f845dbedd676a3d0d3de54c690e94dea3a945",
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   },
+   "outputs": {
+    "drawing.svg": "b7af18225581c584297bec7ea9af999bebe8ae6c"
+   }
+  }
+ ]
+}
