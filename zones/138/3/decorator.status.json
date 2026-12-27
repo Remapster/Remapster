@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1dc0330fe91151e44631847b3c4a09c67a11ff8a",
+    "edges.geojson": "1e889f8c9b365f7e38adbc53f6916b8c35713f07",
+    "features.geojson": "0d043335c880b160f35ffae95eccced14a82e588",
+    "frame.json": "a4069437503c63ce8861b17b24b48a8c5477d7f8",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "cc780761cbf1a5f625b1d809037c59c4d5a7ed96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -112,6 +130,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "small-one-way-arrows",
+   "text": "F001: the twelve one-way arrows in the rotundas are the stencil at 28 % of its size, set back about 6 px from the edge, because the rotundas are only about 52 px wide. This is on purpose. The decor that came from the original, 161/15, has no such arrows; if they stay here, that map needs the same ones.",
+   "applies_to": {
+    "box": [
+     870,
+     806,
+     1114,
+     1178
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -129,6 +165,23 @@
    },
    "outputs": {
     "decor.svg": "f230c0e1151172dc1c57bc921f07f60576c36fa6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1dc0330fe91151e44631847b3c4a09c67a11ff8a",
+    "edges.geojson": "1e889f8c9b365f7e38adbc53f6916b8c35713f07",
+    "features.geojson": "0d043335c880b160f35ffae95eccced14a82e588",
+    "frame.json": "a4069437503c63ce8861b17b24b48a8c5477d7f8",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "cc780761cbf1a5f625b1d809037c59c4d5a7ed96"
+   },
+   "outputs": {
+    "decor.svg": "792d3a180c2a40291faccbda2a46b845cac52fb2",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
