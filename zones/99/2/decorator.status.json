@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -43,12 +43,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6ad93dce2d0fb0e21126dc1c5b7bd40caba74f66",
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "platforms-no-arrow",
-   "text": "Places 2 and 4: the two new platforms have no stairs, since they are smooth slopes, and no one-way arrow. In 3D each has posts and rails at its sides and an open end about 12 yalm above the floor of map 99/1, which looks made for jumping down. Nothing in the data here proves that the game lets people drop there. If an editor confirms it, each gets a rm-one-way across its open end: north at about (972, 1008) pointing south, south at about (960, 1105) pointing north.",
    "applies_to": {
     "box": [
      948,
@@ -57,6 +68,8 @@
      1128
     ]
    },
+   "id": "platforms-no-arrow",
+   "text": "Places 2 and 4: the two new platforms have no stairs, since they are smooth slopes, and no one-way arrow. In 3D each has posts and rails at its sides and an open end about 12 yalm above the floor of map 99/1, which looks made for jumping down. Nothing in the data here proves that the game lets people drop there. If an editor confirms it, each gets a rm-one-way across its open end: north at about (972, 1008) pointing south, south at about (960, 1105) pointing north.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +78,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "war-machines-not-drawn",
-   "text": "Places 1, 5, 6, 7 and 8: the new objects seen in 3D are war machines with upright shields, and banners, along the edge of the ring. The game map does not draw them, they are thin at this scale and people walk past them, so nothing is drawn. The floor there is unchanged.",
    "applies_to": {
     "box": [
      900,
@@ -75,6 +86,8 @@
      1108
     ]
    },
+   "id": "war-machines-not-drawn",
+   "text": "Places 1, 5, 6, 7 and 8: the new objects seen in 3D are war machines with upright shields, and banners, along the edge of the ring. The game map does not draw them, they are thin at this scale and people walk past them, so nothing is drawn. The floor there is unchanged.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +96,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "drop-north-half-size",
-   "text": "New in r1: a one-way arrow (E-09), drop-north, across ledge-1 at (992, 780), pointing north: the way beyond lies about 6 yalm above the corridor. It is on purpose at half the stencil's size (56 by 20), which departs from 'in its own size' (L-06). The corridor is 12 px wide and turns 38 px north of the ledge, so at full size the head covered both side walls and ran out through the wall at y 730. That people drop here is read from the 3D shape, the cartographer's note and F002; it was not tested in the game.",
    "applies_to": {
     "box": [
      984,
@@ -93,30 +104,32 @@
      800
     ]
    },
+   "id": "drop-north-half-size",
+   "text": "A one-way arrow (E-09), drop-north, across ledge-1 at (992, 780), pointing north: the way beyond lies about 6 yalm above the corridor. It is on purpose at half the stencil's size (56 by 20), which departs from 'in its own size' (L-06). The corridor is 12 px wide and turns 38 px north of the ledge, so at full size the head covered both side walls and ran out through the wall at y 730. That people drop here is read from the 3D shape, the cartographer's note and F002; it was not tested in the game. The head now lies over some of the stair lines stairs-north-7, which came from the original; both still read, so neither was changed. The light border on the side walls is F003, for compose, and still shows in this preview.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "stairs-as-original",
-   "text": "In 3D the North Passage has steps south of its corner, about y 750 to 768, and the texture shows dark bands across other parts of it and of the West Passage that may be steps too. The approved original draws no stairs there and the brief lists no change, so none are drawn. If stairs are wanted (F-08), they belong on both maps.",
    "applies_to": {
     "box": [
-     984,
      728,
-     1128,
-     900
+     728,
+     1320,
+     1128
     ]
    },
+   "id": "stairs-from-original",
+   "text": "The stairs in the North, West and East Passage and the two braziers in the South Hall came with the original, 151/2, which changed on master. They stay as they came. They fit this map's floor; in 3D the steps of the North Passage south of its corner and west of (1060, 736), those of the West and East Passage, and both braziers, are there in this zone too. The brief lists no change at any of them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
