@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -84,7 +84,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a7c2800bbd30948fb80883fc44fd61cb6a8b7771",
+      "drawing.svg": "eb1a625645aa16f49ed91774be36594364bd5863",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "af9745608c05fe6ef21ae25d1bca9dbe5365e703"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrow is too large for its tunnel and fades the walls"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "F-7/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two deep clefts in tunnels are not shown: the editors decide how"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -99,7 +130,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+      "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+      "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+     },
+     "cartographer": {
+      "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+      "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+      "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+      "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+      "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+     },
+     "decorator": {
+      "drawing.svg": "eb1a625645aa16f49ed91774be36594364bd5863",
+      "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+      "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+      "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+      "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+      "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -122,6 +181,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

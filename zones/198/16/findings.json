@@ -46,6 +46,50 @@
     "L-10": "passage to 198/14 at 1472,1312 open and fading, in the data but not on the game map"
    },
    "summary": "The map is true to the data and close to the game map: all caves, tunnels and the nine passages are there, walls join, and every spot can be reached. The one-way arrow at the drop in H-9 is too large for its tunnel. Eight deep clefts in the floor are not drawn, two of them in tunnels: how to show those is for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T10:03Z",
+   "reviewed": {
+    "decor.svg": "a7c2800bbd30948fb80883fc44fd61cb6a8b7771",
+    "drawing.svg": "eb1a625645aa16f49ed91774be36594364bd5863",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "af9745608c05fe6ef21ae25d1bca9dbe5365e703"
+   },
+   "coverage": {
+    "H-4": "two pits, wall-2 and wall-3, in the right places and filled; cave head now with its real corners",
+    "H-5": "cave walls redrawn with their bends, joined; tunnel mouths open",
+    "I-5": "tunnel bend and nook follow the data",
+    "G-5": "two pits, wall-4 and wall-5, right and clear of the walls",
+    "G-6": "passage to 198/15 open and fading",
+    "H-6": "passage at 1056,704 open and fading; dead-end head right",
+    "E-7": "round cave and loop keep their bends now, walls joined",
+    "F-7": "tunnel open; the cleft at 729,931 still not drawn, see F002",
+    "E-8": "junction, niche and tunnel south right",
+    "F-8": "passage to 198/15 fades short of the bone cave; bone cave right",
+    "G-7": "big cave with its real bends, walls joined",
+    "H-7": "crossing and both dead ends right",
+    "G-8": "south lobe and tunnel mouth right",
+    "H-8": "passage to 198/15 open and fading",
+    "I-7": "round chamber with its corners, tunnels right",
+    "J-7": "passage to 198/15 open and fading",
+    "I-8": "big east cave right, slabs outside left out",
+    "J-8": "tunnel open; the cleft at 1305,995 still not drawn, see F002; fork right",
+    "E-9": "passage to 198/15 at 640,1120 open and fading",
+    "G-9": "pit wall-6 in the right place; tunnel and niche right",
+    "H-9": "ledge right; the arrow head and its light border still lie over the walls, see F001",
+    "J-9": "passage at 1216,1184 fades; niche and tunnel to the den right",
+    "K-8": "pit wall-7 in the right place, clear of the wall; cave with its bends",
+    "K-9": "den kept its shape, open at _5i0 (about 6 px clear for a 3 px door, which would close under the ink); the other six door ids sit on chests and crates; junction right",
+    "I-9": "neck and tunnel south follow the data",
+    "I-10": "bend and niche right",
+    "J-10": "west end of the shell cave right",
+    "K-10": "shell cave with its bends, way to 198/14 open",
+    "L-9": "tunnel and passage at 1568,1152 right, open and fading",
+    "L-10": "passage to 198/14 open and fading"
+   },
+   "summary": "The walls are drawn again with the real bends of the rock, all joined, and the six clefts at cave edges are pits now. Every spot can be reached and all nine passages are open. Two things are left, neither for a role that draws: the one-way arrow in H-9 is too large for its tunnel (compose), and the editors have to decide on the two clefts in tunnels."
   }
  ],
  "findings": [
@@ -76,6 +120,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the head still lies over the north wall, and the light border still fades both walls and the ledge. The decorator cannot place it better; it is with compose."
     }
    ]
   },
@@ -103,6 +154,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Neither tunnel cleft is drawn. The cartographer tried both at true size: the outline merges with the walls and the tunnel reads as closed. The choice stays with the editors, and it now also covers the two tunnel clefts of F004."
     }
    ]
   },
@@ -118,7 +176,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "Six clefts at the edges of caves have no pit",
@@ -148,6 +206,13 @@
       "floor-2",
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "All six are there as filled pits, wall-2 to wall-7, at the openings and clear of the ways. The question is a fair one. At 1012,564 I measured it: the long sides fall 3 to 4 yalms within 1 to 2 px, but at the south-west end the ground rises from -24.4 to -20.4 without a step over 1 yalm per px, so people can probably walk out there. I did not measure the other five. Keep the pits all the same: the steep sides need a line in any case (W-05), a ledge open at one end would be unreadable at this size, and F004 says 198/15 draws the same clefts as pits (Z-01). If the editors hold that a cleft with a way out is no pit, both maps change together."
     }
    ]
   },
@@ -185,6 +250,13 @@
       "floor-2",
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "Six of the eight are drawn as asked. The other two, at 729,931 and 1305,995, are left out for a good reason: the rim is 1 to 3 px wide, so an outline at true size closes the tunnel to the eye, which this finding asks to avoid. They are carried on in F002, for the editors."
     }
    ],
    "role": "cartographer",
@@ -204,7 +276,7 @@
    "category": "missing",
    "title": "The eight pits are not drawn, though map 198/15 draws its five",
    "text": "Map 198/15 draws its cracks in the ground as pits (wall-1 to wall-5 there, data-pit, about 4.5 yalms deep and 22 to 25 square yalms). The same cracks on this map are plain floor, so a player who walks from one map to the other sees them on one only. The texture shows each as a black opening and the heightmap a drop. Six are like those of 198/15, floor about -20, bottom -24.6: near (1011, 564) and (1035, 563) in H-4, (947, 628) and (948, 651) in G-5, (948, 1163) in G-9, (1419, 1011) in K-8. Two are deeper, bottom -28.4, and lie across most of a tunnel: near (729, 931) in F-7, about 723 to 734 by 924 to 938, and near (1305, 995) in J-8. No floor lies below them on any map, so they are pits (W-12), not holes. Right: each a small closed rm-s-wall with data-pit=\"1\", in the shape of its opening in the texture and cut out of its floor, drawn as on 198/15. At the two in the tunnels the walkable floor runs on past them: keep the outline to the opening itself, so that the tunnel does not read as closed. Also in: H-4, G-5, G-9, K-8, J-8.",
-   "status": "open"
+   "status": "accepted"
   },
   {
    "id": "F005",
@@ -245,6 +317,13 @@
       "floor-2",
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The walls follow the bends of the rock now, in F-7 and on the whole map, and all still join. Judged by the measured edge and the game map; I have no picture of 198/15 here, so whether the two maps look alike side by side is for the zone review."
     }
    ],
    "role": "cartographer",
@@ -262,7 +341,7 @@
    "category": "design",
    "title": "The cave walls are smoother than those of 198/15",
    "text": "The rock is the same on both maps, but the walls here run in long, even curves, while those of 198/15 keep small bends and corners (compare its wall-tfe823 round (680, 924) with wall-t70a1e here). The game map draws both maps with the same uneven edge. Side by side they do not look drawn by one hand (Z-01). Right: where the traced walls have a clear bend of 1.5 yalms or more that is rounded off here, let the line follow it, as 198/15 does. Nooks smaller than that stay out.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
