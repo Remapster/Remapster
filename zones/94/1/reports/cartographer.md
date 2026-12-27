@@ -1,6 +1,9 @@
-# Windurst Waters [S], map 94/1: the cartographer, r0
+# Windurst Waters [S], map 94/1: the cartographer, r1
 
-First drawing. There were no remarks and no findings to answer.
+## This round
+
+- F004, fixed: the front terrace before the Residential Area has its two bays again (ledge-102, ledge-103). Nothing else in the drawing changed.
+- The brief changed only by taking up the handoff of r0; it asked for nothing new.
 
 ## What is drawn
 
