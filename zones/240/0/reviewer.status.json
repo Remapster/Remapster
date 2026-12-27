@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 4,
@@ -141,7 +141,48 @@
    "new_remarks": [
     "decorator:labels-as-before"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "303422890ba9eec9742c23b1ae4a1eacae1f276b",
+      "drawing.svg": "8014d7158b220dcecd6e72a881d24a7c8bd8025f",
+      "labels.json": "077e6fe8a547330f6f1267d1c0b6bf4fe8246710",
+      "map.svg": "0896573d286bbfc6f2d53d534369c5a0c036fb23"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "A-9/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "the islets' lines have full strength"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "M-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "two gold buildings throw a drop's shadow"
+      }
+     ],
+     "remarks": {
+      "cartographer:islets": "58d4771d056c",
+      "cartographer:rock-passages": "b77d8dd66f24",
+      "cartographer:upper-river-bridge": "38407c95c69a",
+      "decorator:labels-as-before": "2da26c21c796",
+      "decorator:upper-river-bridge": "cbb02581f8ef",
+      "reviewer:islets": "58d4771d056c",
+      "reviewer:rock-passages": "b77d8dd66f24",
+      "reviewer:upper-river-bridge": "38407c95c69a",
+      "surveyor:upper-river-bridge": "656c92f02207"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -150,7 +191,58 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:upper-river-bridge",
+     "cartographer:rock-passages",
+     "cartographer:islets",
+     "cartographer:upper-river-bridge",
+     "decorator:upper-river-bridge",
+     "decorator:labels-as-before",
+     "reviewer:rock-passages",
+     "reviewer:islets",
+     "reviewer:upper-river-bridge"
+    ],
+    "remarks": {
+     "surveyor:upper-river-bridge": "656c92f02207",
+     "cartographer:rock-passages": "b77d8dd66f24",
+     "cartographer:islets": "58d4771d056c",
+     "cartographer:upper-river-bridge": "38407c95c69a",
+     "decorator:upper-river-bridge": "cbb02581f8ef",
+     "decorator:labels-as-before": "2da26c21c796",
+     "reviewer:rock-passages": "b77d8dd66f24",
+     "reviewer:islets": "58d4771d056c",
+     "reviewer:upper-river-bridge": "38407c95c69a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+      "surveyor.feedback.json": "5124e50848c08d46022f82bc56fee66a6886382a",
+      "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "915159201c3c01d1e293b945e7c464b8a95a091e",
+      "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+      "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+      "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+     },
+     "decorator": {
+      "decorator.feedback.json": "25c4b00b78b740e66c1bc62f194a53e46ad07fb2",
+      "drawing.svg": "8014d7158b220dcecd6e72a881d24a7c8bd8025f",
+      "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
+      "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+      "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+      "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+      "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -173,6 +265,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 5 started: regeneration ticket #415; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 5 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
