@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "200/1",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -58,6 +58,77 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/d4",
+   "box": [
+    1046,
+    918,
+    1066,
+    968
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The broken stairs have no red arrow, the same stairs on 200/2 have one",
+   "text": "At ledge-1 (1050 to 1062, 941) the stairs from the junction at (1056, 926) break off: the floor falls from 2.0 to 0.1 yalms within 2 px, so people get down to the south and not back up. 200/2 has the same broken stairs twice, with the same drop and shape in the 3D view, and marks each with the red one-way arrow (drop-broken-stairs at (1138, 864), drop-broken-stairs-south at (864, 1235)). Here only the line is drawn, so it reads as a wall that closes the corridor. Right: the stencil rm-one-way across ledge-1, turned to point south, in the size of those on 200/2, with its tail on the junction and its head on the lower floor (E-09, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/b4",
+   "box": [
+    840,
+    734,
+    876,
+    834
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way past the exit is drawn otherwise than on 200/2",
+   "text": "Both exits to Sauromugue Champaign are built alike: the exit lies at the pillars, and an S-bend of about 62 px follows. 200/2 draws the bend as the way past the exit (its floor-2, layer context), which fades out where the data ends. Here the bend from (864, 830) to (864, 768) is part of floor-1 with full walls, and floor-2 adds 32 px more, up to y 736, where the data has no floor. The game map ends its way at about y 815. Right: as on 200/2, the bend north of y 830 goes from floor-1 to context, its walls out of the drawing, and the way ends at y 768. The decorator then lets the exit's arrow start at the new end (E-05).",
+   "status": "open"
   }
  ]
 }
