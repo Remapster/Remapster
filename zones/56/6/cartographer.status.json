@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "eb611f286c9b034934ccfc3f5a57df64d7f14e15",
+    "features.geojson": "c3a454fec374e4ca3bcd2ad7616147b739af0974",
+    "frame.json": "f3df8fa2c4c17be5ac87825bafd0f0738fb9b927",
+    "trim.json": "52ebad1f11eed7a84d867c98a25b03c4121fbf8b",
+    "walkable.geojson": "068fb0dca8ce9e44982e879105faaa176b304d91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +78,7 @@
   },
   {
    "id": "loft-no-stair-north",
-   "text": "The east loft of this chamber has no stair in the data, so its edge is closed on purpose.",
+   "text": "The east loft of this chamber has no stair in the data, so its edge is closed on purpose. Nobody can reach it, so its lines are paler.",
    "applies_to": {
     "box": [
      806,
@@ -80,7 +97,7 @@
   },
   {
    "id": "loft-no-stair-south",
-   "text": "The west loft of this chamber has no stair in the data, so its edge is closed on purpose.",
+   "text": "The west loft of this chamber has no stair in the data, so its edge is closed on purpose. Nobody can reach it, so its lines are paler.",
    "applies_to": {
     "box": [
      964,
@@ -118,7 +135,7 @@
   },
   {
    "id": "rocks",
-   "text": "Closed outlines at [871,883,897,911], [914,1017,946,1043] and [1136,990,1157,1011] are rocks that stand on the cavern floor, not holes. The small closed outlines in the tunnels are rock pillars.",
+   "text": "Closed outlines at [871,883,897,911], [914,1017,946,1043] and [1136,990,1157,1011] are rocks that stand on the cavern floor, not holes. The small closed outlines in the tunnels are rock pillars. So is the closed outline at [848,1131,859,1142] in the round cave.",
    "applies_to": {
     "box": [
      870,
@@ -226,6 +243,21 @@
    },
    "outputs": {
     "drawing.svg": "9d7282de2893eea81931b606d91d848052914143"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "eb611f286c9b034934ccfc3f5a57df64d7f14e15",
+    "features.geojson": "c3a454fec374e4ca3bcd2ad7616147b739af0974",
+    "frame.json": "f3df8fa2c4c17be5ac87825bafd0f0738fb9b927",
+    "trim.json": "52ebad1f11eed7a84d867c98a25b03c4121fbf8b",
+    "walkable.geojson": "068fb0dca8ce9e44982e879105faaa176b304d91"
+   },
+   "outputs": {
+    "drawing.svg": "ce223f91e5003963c814a17e1f4ccd8c0d5d9121"
    }
   }
  ]
