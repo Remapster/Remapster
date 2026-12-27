@@ -72,6 +72,41 @@
     "J-10": "well closed and filled up to its line, treads inside; clean"
    },
    "summary": "The floor is now natural ground and all walls are uneven lines, which fits the rock the game shows, and shapes, openings and joints held. Every way is open. One small blemish is left for compose, where the way to 158/1 fades out."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:17Z",
+   "reviewed": {
+    "decor.svg": "e09e1e70151592264f11b155cd9a2d496b8dc1fc",
+    "drawing.svg": "d4650ca1f25cbf7cbd515f070c18840353bbf013",
+    "labels.json": "4f283270dba45d865f3a070a21899eae041675cb",
+    "map.svg": "c4c29032a99224a06e31d12c5da52788e66b3762"
+   },
+   "coverage": {
+    "F-6": "clean curve again, plain laid floor up to the line; clean",
+    "G-6": "east half of the chamber, one even curve; clean",
+    "F-7": "south-west side, clean",
+    "G-7": "corridor straight and joined at both ends, both mouths open; clean",
+    "I-6": "treads faint and even, and the steps are real in 3D and in the heights; the free end of ledge-1 is square again (F002)",
+    "J-6": "stairs and wall go round without a gap; clean",
+    "I-7": "corridor open and joined; shadow on the low side of the drop; clean",
+    "J-7": "stairs end at the drop, its line meets the outer wall; clean",
+    "H-7": "north lobe a clean arc with sharp, joined corners; clean",
+    "H-8": "plain even floor; the ceiling rims and pillars are left out, as they should be",
+    "I-8": "east lobe a clean arc, corners joined; clean",
+    "G-8": "west lobe a clean arc, corners joined; clean",
+    "G-9": "south-west corridor straight, open at both ends, walls joined; clean",
+    "H-9": "south lobe whole, corners joined; clean",
+    "F-9": "stairs with real steps, 16 in this quarter turn by the heights; well filled up to its line; clean",
+    "F-10": "the way runs on, its outer wall rounder than before and fading; the pale stepped strip along ledge-2 is still there (F004)",
+    "G-10": "chamber floor, wall and ledge meet; clean",
+    "I-9": "hall lobe whole; the drop in the south-east chamber joins wall and well, shadow on the low side; clean",
+    "J-9": "stairs up to 172, treads inside the wall; clean",
+    "I-10": "stairs start at y 1216 as in the data; clean",
+    "J-10": "stairs, wall and well round and closed; clean"
+   },
+   "summary": "The floor is laid and the walls are built with clean curves again, as on the maps above and below, and nothing was lost in the change: every way is open and all lines join. The step lines are right, as the flights have real steps. Two small blemishes are left, both for compose."
   }
  ],
  "findings": [
@@ -112,7 +147,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "fixed",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The rock floor and rock walls are drawn as laid floor and built walls",
@@ -163,6 +198,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "All four floors are natural ground and all listed walls and ledges are natural lines; corners, mouths and wells are still joined and open as before, and no floor shows outside a line."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong to ask for natural ground on this map alone. W-02 names a tower as laid stone, and by F005 the maps above and below draw the same stone as laid floor with built walls (Z-01)."
     }
    ]
   },
@@ -181,7 +223,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "fixed",
+   "status": "open",
    "loop": 1,
    "raised": 0,
    "title": "The free end of ledge-1 is cut off square",
@@ -200,6 +242,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "As a natural line, ledge-1 now runs to a point at its free end at (1197, 832)."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "It is back: with built walls the free end of ledge-1 at (1197, 832) has its full width and a square end again. While the line was natural, compose tapered it, so the taper seems to be missing for built lines only."
     }
    ]
   },
@@ -279,6 +328,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still there: a pale strip 2 to 4 px wide with a stepped edge keeps its full tone along the lower half of ledge-2, while the way beside it fades out."
     }
    ]
   },
@@ -330,6 +386,13 @@
       "ledge-2",
       "ledge-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four floors are laid floor, all walls and ledges built lines with the clean curves of the game map; both wells keep their hole fill, and all corners and mouths are as before."
     }
    ],
    "role": "cartographer",
@@ -369,7 +432,7 @@
    "category": "wrong",
    "title": "The eleventh floor is drawn as a cave",
    "text": "The floor is natural ground, darker at its edges, and the walls are uneven, so going up from 158/1 or down from 158/3 looks like entering a cave. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. The holes keep their data-hole mark. Also in: F-6, G-7, I-6, F-9, I-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -394,6 +457,13 @@
      "by": "decorator",
      "reply": "refused",
      "text": "These are steps, not a smooth ramp, so by F-08 the lines stay. 3D, looking uphill from low down, shows level treads with upright faces between them: `mg view 158/2 --at 795,1205 --yaw 20 --pitch -3 --height 157.6 --fov 70` (south-west, clearest), `--at 1185,835 --yaw 20 --pitch -8 --level L0` (north-east, the treads end at the inner rim), `--at 1176,1222 --yaw 160 --pitch -5 --height 161.6 --fov 70` (south-east). Looking downhill or from above the faces are hidden and the same ground looks smooth, for instance `--at 1216,1250 --yaw 270 --pitch -10 --height 166 --fov 70`. The height maps agree: sampled every quarter degree at 48 px from the middle of each flight, the height is level for 3.5 to 7 degrees, then jumps by about 0.25 yalm, some 16 times in a quarter turn; a smooth ramp would not have these level parts. That the game map draws no steps does not decide it: F-08 has them found in the texture and the height map. On 158/6 I cannot judge from here; if its turn has the same steps, the lines are missing there. If the zone is to have no step lines all the same, for one look on all its maps, say so and I take them out."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The decorator is right, the lines stay. In 3D, looking uphill from (795, 1205), (1185, 835) and (1176, 1222), there are level treads with upright faces, and the north-east flight has a stepped side at the inner rim. The heights agree: every half degree along three quarter turns, at 30 and 48 px from the middle, they stay level for some degrees and then jump, 16 times in 4 yalm, so 0.25 yalm a step. The jumps skip whole units of the height map, which a smooth ramp would not. F-08 asks for lines on such stairs."
     }
    ],
    "role": "decorator",
@@ -413,7 +483,7 @@
    "category": "wrong",
    "title": "Step lines on smooth ramps",
    "text": "Three of the four round chambers have step lines. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stairs.ne-1 to -36, stairs.se-1 to -36 and stairs.sw-1 to -12; the ledges between the turns stay. Also in: J-6, F-9, I-9, J-9.",
-   "status": "open"
+   "status": "accepted"
   }
  ]
 }

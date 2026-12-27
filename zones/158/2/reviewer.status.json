@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -116,7 +116,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e09e1e70151592264f11b155cd9a2d496b8dc1fc",
+      "drawing.svg": "d4650ca1f25cbf7cbd515f070c18840353bbf013",
+      "labels.json": "4f283270dba45d865f3a070a21899eae041675cb",
+      "map.svg": "c4c29032a99224a06e31d12c5da52788e66b3762"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-7/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of ledge-1 is cut off square"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "F-10/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "A jagged strip of the way's floor stays unfaded along ledge-2"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -131,7 +162,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+      "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+      "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+     },
+     "cartographer": {
+      "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+      "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+      "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+      "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+      "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+     },
+     "decorator": {
+      "drawing.svg": "d4650ca1f25cbf7cbd515f070c18840353bbf013",
+      "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+      "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+      "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+      "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+      "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -159,6 +218,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
