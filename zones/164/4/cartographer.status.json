@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3f3b68d64bb847ed1890e65e005c351914e51812",
+    "features.geojson": "cd4bc39e8c787c98cfed26f89e47f44e815be6b8",
+    "frame.json": "4f982d0ccbac038c5dba4fa0b6c10d9ab22752dd",
+    "trim.json": "a0ca7b0d6b3c78114a4c79897a0b34e9183c23dc",
+    "walkable.geojson": "23768d7a189f6f7a658b71ce71a33c79f5cdad13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "mound-ramps",
+   "text": "The three mounds are ledges about 4 to 5 yalm high, open on purpose at one corner each, where the ground slopes up: north-east on the west mound (877, 911), south-west on the middle one (978, 944), north-west on the east one (1170, 976). The game map closes the outline there. Its darker patch beside each mound is a hollow in the ground, about 1.5 yalm deep, that people walk through; it has no line.",
+   "applies_to": {
+    "box": [
+     836,
+     900,
+     1212,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stage-steps",
+   "text": "On each mound stands a wooden stage, about 3 yalm over the ground, which the game map does not draw. Its outline is open at a flight of wooden steps, plain floor in the drawing: (861-867, 932-941) going down south, (988-994, 914-923) going down north, (1180-1186, 997-1006) going down south.",
+   "applies_to": {
+    "box": [
+     846,
+     912,
+     1202,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-decks",
+   "text": "The five wooden decks before the iron doors are upper floor (floor-L1) over walkable ground. The game map does not draw them. Each deck's line is open where it meets the rock shelf at the door. The small side wing with crates on each deck is left out, which svgq drops may name.",
+   "applies_to": {
+    "box": [
+     786,
+     786,
+     1262,
+     1069
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-stubs",
+   "text": "Behind each of the five iron doors a dark passage of about 16 px ends blind in the data. It is drawn because it is walkable floor behind a door that needs an opening; the game map draws none, and there is no exit or passage in the data.",
+   "applies_to": {
+    "box": [
+     786,
+     786,
+     1262,
+     1069
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-stairs-flights",
+   "text": "The built way north climbs from -18 to -5.9 yalm: flights in the leg x 921-934 going up north, in the leg y 794-806 going up west, and in the leg x 858-870 going up north, level at the corners and between x 890 and 905. Plain floor in the drawing. It leads to map 164/1.",
+   "applies_to": {
+    "box": [
+     856,
+     766,
+     936,
+     836
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "clutter-left-out",
+   "text": "Left out on purpose: the plank floors of the shacks (under 1 yalm high), shelves, crates, fences and targets, a rock of about 8 square yalm at (946, 1054), and the banks of 1 to 1.5 yalm that run along the foot of the hall walls. The walkable floor runs on over those banks and the game map draws none.",
+   "applies_to": {
+    "box": [
+     788,
+     786,
+     1262,
+     1146
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3f3b68d64bb847ed1890e65e005c351914e51812",
+    "features.geojson": "cd4bc39e8c787c98cfed26f89e47f44e815be6b8",
+    "frame.json": "4f982d0ccbac038c5dba4fa0b6c10d9ab22752dd",
+    "trim.json": "a0ca7b0d6b3c78114a4c79897a0b34e9183c23dc",
+    "walkable.geojson": "23768d7a189f6f7a658b71ce71a33c79f5cdad13"
+   },
+   "outputs": {
+    "drawing.svg": "3f470a39f523c15f625f48dbf970d5b3e1903eda"
+   }
+  }
+ ]
+}
