@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "53f5e04e9d552b876ce4ca173104963bbc269b88",
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tint-over-floor",
+   "text": "The walked shallows have their water wash (water.shallows, rm-f-water) on the drawing layer decorations, not water: compose lays the floor over the water layer, which hid the tint on all walked water. It carries on through the closed central basin, so that no seam shows at the five open mouths; only the ring round the Celestial Capital is on the water layer (water.sea). decor-check lists it on every shore wall: that is meant, as it ends 1 px inside the shore, under the line.",
+   "applies_to": {
+    "box": [
+     420,
+     440,
+     1628,
+     1724
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "neck-tint-end",
+   "text": "The way to Temenos is water too and is tinted to its end at y 446. compose fades its floor and sides there but not the tint, so the tint ends in a straight edge.",
+   "applies_to": {
+    "box": [
+     990,
+     440,
+     1060,
+     512
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "causeway-drawn-on",
+   "text": "The game map draws the causeway on to the Celestial Capital; the floorplan ends it at y 1372. The rest, y 1240 to 1372, is drawn as a landmark, and the arrow to the Grand Palace of Hu'Xzoi starts at its end, inside the disc. svgq labels reports that arrow as 136 px past its road: that is meant.",
+   "applies_to": {
+    "box": [
+     1012,
+     1180,
+     1036,
+     1445
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "capital-outline-from-data",
+   "text": "The scalloped edge round the Celestial Capital follows the texture, so it lies up to about 25 px off the game map's in places. Ring and disc agree with both.",
+   "applies_to": {
+    "box": [
+     740,
+     800,
+     1300,
+     1370
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-edges-drawn",
+   "text": "The thin lines in the shallows are the edges of the shelves, as the game map has them. People walk over them: no walls.",
+   "applies_to": {
+    "box": [
+     420,
+     480,
+     1628,
+     1724
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "53f5e04e9d552b876ce4ca173104963bbc269b88",
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   },
+   "outputs": {
+    "decor.svg": "3c77cb5bc2e8b6915a26f8045a63f5b1eb6459a6",
+    "labels.json": "58e82e3ebd4fc70f397597cf228a7ca6cd226830"
+   }
+  }
+ ]
+}
