@@ -1,0 +1,60 @@
+{
+ "format": "remapster-findings/2",
+ "map": "194/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:28Z",
+   "reviewed": {
+    "decor.svg": "64427c60a629bc0c185c80138c417872591dc3d3",
+    "drawing.svg": "dae5f033920aa6f787ccb8f479f3378ad9c404bd",
+    "labels.json": "f329692879ebd9222e3d05225cfdb80212827ae0",
+    "map.svg": "555bec8f5027864d4948b3e622f7bb41964f00e8"
+   },
+   "coverage": {
+    "H-7": "north chamber closed and joined, open to the ring; platform with its two sides, front open for the steps; _5ef is a device stone, no doorway",
+    "I-7": "exit stairs fade out to the north, arrow starts at their end and points north as on the game map; label clear",
+    "I-8": "stairs lie over the ring and the room with solid sides, walls join at every crossing; _5e3 is hidden below the stairs, as reach lists it and the handoff explains; _5e9 open; _5ee is a device stone, no doorway",
+    "J-8": "round room open to the corridor, dome whole; _5ec is a small slot in the round room's east wall, seen in 3D, and no doorway, so the closed wall is right",
+    "H-8": "ring, pillars and stairs clean; stairs open onto the ring's west side; _5eg is a device stone, no doorway; _5e1 opens at about corridor width, the stubs are too short to show; the undrawn sides of the platform steps are 2.5 px long",
+    "H-9": "south chamber closed and joined, open to the ring through _5e2; _5eh and _5ei are device stones, no doorways",
+    "I-9": "ring corner and platform clean; _5ej is a device stone, no doorway"
+   },
+   "summary": "The map follows the game map's plan and adds the two chambers and the round room from the data. Walls join, the ways are open, the exit and its label stand where the game map has them. Only the tower's name under the title is missing, which is for the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-2",
+   "box": [
+    890,
+    192,
+    1160,
+    240
+   ],
+   "ids": [
+    "title.line"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's name is not under the title",
+   "text": "The game map prints ~Marguerite Tower~ under its title. The finished map has Map #3 there (title.line), and the tower's name is nowhere on it. Right would be Marguerite Tower as the line under the title, instead of or beside the number, if the editors want it. See the decorator's handoff tower-name-in-title.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
