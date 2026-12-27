@@ -37,6 +37,29 @@
     "K-9": "The dead end at (1376, 1104) is closed, as on the game map. Clean."
    },
    "summary": "The caves, tunnels, gully and storehouses follow the data and the game map, every way and passage is open, and the water and drops are right. One fault is left: four loose dashes on the rope bridge, which the style guide rules out on a narrow bridge."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:59Z",
+   "reviewed": {
+    "decor.svg": "3445f0e24ec8860d3b4b3b639aee33939f14471e",
+    "drawing.svg": "51d53a65f304dc05abe0f39e96c1525fb8b3560e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3cf8048b521d4d436b2ebe8dee7dcc6bfa0d329b"
+   },
+   "coverage": {
+    "F-7": "Unchanged and clean: three decks with their stairs, all ways open.",
+    "G-7": "Unchanged and clean: rim and pool as before.",
+    "F-8": "Unchanged and clean: junctions, pillars and tunnels as before.",
+    "G-8": "The dashes are gone and the bridge is plain floor between wall-56 and wall-57; the banks and water beside it are whole. The new doors line for _jko is the trap door in the bridge floor and needs no line.",
+    "H-7": "Unchanged and clean: ledge, rock and open ramp in the north round hall.",
+    "H-8": "Unchanged and clean: junctions and the gate _jk4 open as before.",
+    "F-9": "Unchanged and clean: the way to 56/10 is open and fades.",
+    "G-9": "Unchanged and clean: lake, rocks, pale shore and the two ways south as before.",
+    "H-9": "Unchanged and clean: the way to 56/10 fades, both storehouse decks as before."
+   },
+   "summary": "The caves, tunnels, gully and storehouses follow the data and the game map, every way and passage is open, and the water and drops are right. The loose dashes on the rope bridge are gone and nothing else changed; no finding is open."
   }
  ],
  "findings": [
@@ -56,7 +79,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Crumbs of dashes on the rope bridge",
@@ -79,6 +102,13 @@
       "wall-54",
       "wall-t9ba0b.1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The two bank lines are out: the bridge is plain floor between wall-56 and wall-57, and the banks and water on both sides are whole."
     }
    ]
   }
