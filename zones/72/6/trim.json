@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the entrance hall, the corridor and the way to Bhaflau Thickets, all on one floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      218,
+      230,
+      298,
+      284
+     ],
+     "h": [
+      7.5,
+      20
+     ],
+     "why": "cornices along the walls, vault ribs, tops of the arches and piers, 8 yalms and more over the floor: no way up, the highest real floor is at 5.9"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_ts_pole01_h"
+     ],
+     "why": "tops of the four low posts round the north basin"
+    }
+   ]
+  }
+ ]
+}

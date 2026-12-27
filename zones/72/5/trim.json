@@ -1,0 +1,6 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "ruins", "why": "the halls, chambers and corridors; one walking level throughout, at -4.5 to 8 yalms",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "notfloor", "box": [160, 170, 360, 375], "h": [10.5, 40], "why": "tops of walls, ceilings, window arches and pillars; the highest floor people walk on lies at 8 yalms"},
+           {"op": "notfloor", "box": [280, 210, 360, 335], "h": [5, 10.5], "why": "the same tops in the eastern part, where the floor lies at 4 yalms and lower"},
+           {"op": "cut", "above": 3, "why": "ceilings and upper walls of the halls, chambers and corridors"}]}]}

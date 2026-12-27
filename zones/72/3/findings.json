@@ -1,0 +1,327 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/3",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:22Z",
+   "reviewed": {
+    "decor.svg": "9906e34a2ff886ba6678af78ec3159de9eac7987",
+    "drawing.svg": "9f9580b96d811f4339797160e368267a91d6f9a1",
+    "labels.json": "9adc22f93e8b0e3e932efb73cbbfaf7051c98b16",
+    "map.svg": "851818e6c3875a68c290c6fcc32e0b27b5ca0752"
+   },
+   "coverage": {
+    "F-7": "west chamber and the bend of the northwest corridor: walls meet their corners, the doorway north is open",
+    "G-7": "north chamber, both corridors and the west chamber's east half: all doorways open, walls join",
+    "F-8": "bend of the southwest corridor: closed corner, floor up to the line",
+    "G-8": "south chamber and the corridor to the hall: doorways open; door _20b has its opening between wall-1 and wall-2, the tool only searches too near",
+    "H-7": "north stairs: walls closed at the shut north door, five faint treads over the real flight; the piece the game map lacks is walkable in the data",
+    "H-8": "hall: walls join, corridor mouths open, door _20q open between wall-3 and wall-4; the four column bases have their true shape and place",
+    "G-9": "only paper; the traced arcs of the outer rim are scenery and rightly left out",
+    "H-9": "parapet, balcony and terrace sit on the data, the 4.5 yalm drop has its ledge and shadow; three basins are real, at their place, with clear floor round them",
+    "I-8": "the hall's east corridor ends in a wall, as on the game map; the door there is shut and has no floor behind it",
+    "I-9": "only paper; the strip of rim and rock in the texture is scenery and rightly left out"
+   },
+   "summary": "A clean, simple map: hall, corridors and three chambers match the data and the game map, every doorway is open and all walls join. The ledge between hall and terrace, the north stairs and the three basins are more than the game map shows, and each is borne out by the data. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:38Z",
+   "reviewed": {
+    "decor.svg": "11c0370d021b03ccf6a43f4ef9908fbbffda52b2",
+    "drawing.svg": "7d0a74d0087d6babcb768b71912093b7ae37afa9",
+    "labels.json": "9adc22f93e8b0e3e932efb73cbbfaf7051c98b16",
+    "map.svg": "abe37ce5e273c19b036423a3224bd2de261ffb1e"
+   },
+   "coverage": {
+    "G-7": "unchanged and clean: chambers and corridors, doorways open",
+    "G-8": "unchanged and clean: south chamber, corridor and the opening of door _20b",
+    "H-7": "the five treads now run from wall to wall, faint, and touch no wall",
+    "H-8": "hall unchanged; the tail of the red arrow starts here between the two south column bases, clear of both",
+    "G-9": "only paper, unchanged",
+    "H-9": "platforms in thin brown without pond fill, both terrace columns drawn, the red arrow crosses the ledge west of the balcony",
+    "I-8": "unchanged: the east corridor ends in a wall at the shut door",
+    "I-9": "only paper, unchanged"
+   },
+   "summary": "The five zone findings are put right: platforms as thin brown squares with plain rings, a red arrow into the low court, treads from wall to wall, and both columns of the court. The rest of the map is unchanged and clean. No new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three discs are plain rm-s-decoration rings without the pond fill, in the same place and size.",
+     "changed": [
+      "basin.west.water",
+      "basin.east.water",
+      "basin.balcony.water"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the three discs are plain brown rings with no pond fill, in the same place and size"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    970,
+    1086,
+    1078,
+    1136
+   ],
+   "ids": [
+    "basin.west.water",
+    "basin.east.water",
+    "basin.balcony.water"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The discs of the platforms are filled as ponds",
+   "text": "The turquoise disc is the top of a low platform that people step on: the walkable floor runs across it, and the game map shows no water here (S-01). The same platforms are drawn without water on 72/1, 72/4, 72/5, 72/8, 72/9, 72/10, 72/11 and 72/12, so one thing reads as a pond here and as a platform there (Z-01). Right: these circles as plain rm-s-decoration rings without the pond fill, as on 72/1 (platform-west-disc). Keep their place and size.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The stencil rm-one-way, in its own size, crosses the ledge on the west side of the half-round balcony. Its tail is in the hall, its head on the court. It points down and to the left (116 degrees, not 90) because the court is only about 55 px deep there and the arrow has to pass between the balcony's platform and the new column at (996, 1126). For the same reason its anchor lies about 11 px before the edge. The arrow itself touches no platform, column or outer wall; only its soft light border reaches some of them.",
+     "changed": [
+      "one-way.court"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the red arrow starts in the hall, crosses the ledge west of the balcony and ends in the court, clear of platforms, column and outer wall; the slant is needed, as straight down on the edge the head would meet the outer wall"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    961,
+    1090,
+    1087,
+    1178
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the south side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing down, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F018",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three squares have the thin brown rm-s-decoration outline and keep the paper fill.",
+     "changed": [
+      "basin.west.base",
+      "basin.east.base",
+      "basin.balcony.base"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the three squares have the thin brown outline and keep the paper fill"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    970,
+    1086,
+    1078,
+    1136
+   ],
+   "ids": [
+    "basin.west.base",
+    "basin.east.base",
+    "basin.balcony.base"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the outline is the dark rm-s-building, as heavy as a wall. Right: rm-s-decoration.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F025",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All five lines run from x 1014 to 1034, wall to wall.",
+     "changed": [
+      "stairs.north.1",
+      "stairs.north.2",
+      "stairs.north.3",
+      "stairs.north.4",
+      "stairs.north.5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all five treads run from x 1014 to 1034, from wall to wall, and stay faint"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    1012,
+    916,
+    1036,
+    940
+   ],
+   "ids": [
+    "stairs.north.1",
+    "stairs.north.2",
+    "stairs.north.3",
+    "stairs.north.4",
+    "stairs.north.5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The stair lines stop short of the walls",
+   "text": "The lines are 12 px long in a corridor of 24 px. The height map climbs across the whole width, and the same flight goes from side to side on 72/1, 72/4, 72/5, 72/6, 72/7, 72/8, 72/9, 72/10 and 72/12 (F-08, Z-01). Right: each line from wall to wall, x 1014 to 1034.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F029",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both columns are drawn as small closed built outlines from the traced lines, at (996, 1126) and (1052, 1126), and the terrace floor is left out inside them.",
+     "changed": [
+      "wall-t22a7d",
+      "wall-t64252",
+      "floor-10"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both columns are small closed built outlines at (996, 1126) and (1052, 1126), at the place and size of the traced lines, with no floor inside"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9/c2",
+   "box": [
+    991,
+    1121,
+    1057,
+    1131
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 1126), (1052, 1126).",
+   "status": "fixed"
+  }
+ ]
+}

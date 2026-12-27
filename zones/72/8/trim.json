@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+ {"name": "hall", "why": "the hall and the corridor to Bhaflau Thickets, seen without their ceilings",
+  "target": [{"source": "main", "level": 0}],
+  "ops": [
+   {"op": "notfloor", "box": [248, 236, 290, 276], "h": [6, 20], "why": "cornices, capitals, arches and ceiling beams of the hall, 8 yalms and more over its floor; no way leads up"},
+   {"op": "notfloor", "box": [203, 251, 248, 282], "h": [7, 20], "why": "cornices, capitals and door lintels of the corridor, whose floor lies at 0 to 4.5 yalms; no way leads up"},
+   {"op": "notfloor", "box": [263.5, 242.5, 269.7, 248.5], "h": [3, 4.3], "why": "tops of the four posts round the north basin"},
+   {"op": "cut", "above": 2.5, "why": "ceilings, vaults, arches and door frames over the hall and the corridor"}]}]}

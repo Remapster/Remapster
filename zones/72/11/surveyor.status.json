@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (hall 0.999; all floor 0.998); marked not floor, in none of these shares: 100.6 m.u.² of reached floor: hall.ops[1] 94.9 (wall cornices, ceiling lattice, capitals and arch tops; the highest floor is the corridor at 4 yalms); hall.ops[2] 5.8 (tops of the four posts round the teleporter); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+    "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+    "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-edge",
+   "text": "The walkable floor ends at the row of arches (v about 226 at its middle), and the game map draws the hall's north wall there. The trim cuts the arches down to their six pillar bases, so the preview has only bits of line there. Its two long curves further north are the outer rim beyond the arches, where the data has no walkable floor: they are not the hall's wall.",
+   "applies_to": {
+    "box": [
+     233,
+     219,
+     279,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-half",
+   "text": "The hall has two floors that do not overlap: the south half with the rounded balcony at 0 yalms, and the north half 4.5 yalms below it. The edge between them is a real drop (v about 241, round the balcony to v about 234), though the game map does not draw it. I saw no stairs or ramp between the two. The data counts the lower half as reached, but whether people can jump down, or are stopped at the edge, is not settled.",
+   "applies_to": {
+    "box": [
+     240,
+     225,
+     272,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-upper-floor",
+   "text": "The upper-level pieces in the brief (P2, P3, P17, P18, P19, P101 and the small ones) are no floor: a cornice along the walls at 9 yalms, ceiling ribs and capitals at 13.5, arch tops, and the post tops round the teleporter. P2 and P3 are not bridges. Draw no floor-L1 for them.",
+   "applies_to": {
+    "box": [
+     236,
+     225,
+     273,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-exit",
+   "text": "The zone line to Mount Zhayolm is at the doorway (240, 296). The game map lets the way run on south and stops at about v 300. The data has one more corner piece behind the doorway, which turns east and ends at a door at (248, 304); the trim shows it, but the game map does not draw that turn.",
+   "applies_to": {
+    "box": [
+     236,
+     294,
+     249,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor",
+   "text": "The corridor climbs from 0 to 4 yalms by the stairs at v 269 to 275. Its doorways at (256, 264), (256, 280), (248, 288) and (240, 296) are narrower than the corridor and open in the trim; the door _209 of the brief is the first.",
+   "applies_to": {
+    "box": [
+     236,
+     255,
+     260,
+     298
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outside-scenery",
+   "text": "The two long rocks and the round tower pieces north of the hall are scenery seen through the arches. The game map does not draw them and they have no floor; two short lines at v 180 come from the rocks.",
+   "applies_to": {
+    "box": [
+     220,
+     178,
+     288,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Of the shapes the game map draws, the trim removes one: the upper part of the arches along the north side, because they hide the floor under them. Their pillar bases stay.",
+   "applies_to": {
+    "box": [
+     238,
+     225,
+     274,
+     235
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+    "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+    "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+   },
+   "outputs": {
+    "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f"
+   }
+  }
+ ]
+}
