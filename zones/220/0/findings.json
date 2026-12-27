@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "220/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -110,6 +110,43 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-12/c1",
+   "box": [
+    923,
+    1432,
+    1127,
+    1626
+   ],
+   "ids": [
+    "wall-t2e6bb",
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The stairs down to the Lower Deck are not drawn",
+   "text": "The way to the Lower Deck (220/101) is the stairs in the cabin: a wide flight goes down south from about y 1432 to y 1563, between x 974 and 1076, to a landing at y 1563 to 1626. From there one flight goes down west and one east. The main deck heightmap shows the steps of the first flight, and so does mg view 220 0 --at 1025,1390 --yaw 180 --pitch -25 --height 9 --of zone. The map has only the dashed outline wall-t2e6bb there, which reads as one more room, so a player does not see where to go down. 220/101 does draw its two side flights, at x 913 to 978 and 1072 to 1137. The style guide has a flight drawn that leads in or out of a building, and this one leads out of the cabin to the other map. Right: thin stair lines inside the dashed outline, across the climb: level ones on the wide flight, upright ones on the two side flights (x 923 to 974 and 1076 to 1127, y 1563 to 1626), in the same place and style as on 220/101. The landing between them stays plain. The outline itself is the rope rail round the stairwell and can stay as it is.",
+   "status": "open"
   }
  ]
 }
