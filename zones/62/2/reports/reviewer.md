@@ -1,19 +1,16 @@
-# Review r0 of map 62/2 (Halvung)
+# Review r1 of map 62/2 (Halvung)
 
-All 37 cells looked at. Nine findings: four medium, five low.
-
-Medium: the ledges of the platform in the end hall (K-11), two lava pools at the mouth of the south corridor in the northern hall (H-6), and exit z1qk, where the road (E-7, cartographer) and the arrow (E-7, decorator) belong together and need the cartographer first.
+All 31 cells looked at. F001 to F008 are fixed, nothing new. F009 (small tone patches with hard edges, K-9 and F-7, for compose) stays open; it is low and goes to the editors.
 
 ## What I am unsure of
 
-- **Exit z1qk.** In the data the tunnel does turn east past the exit. I ask to end the road before that turn, as the game map does, because the arrow has no room at the east end. If an editor wants the whole tunnel, the arrow needs another answer.
-- **The platform in K-11.** Its sides are sheer in the height map and in 3D, but the walkable data shows one floor over it, without a gap. The steep strip is only about 2 px wide. I did not check whether the game lets a player climb there; at 4 to 7 yalm I judge that it does not.
-- **Door _1q9 (L-9).** It stands exactly where this map's data ends. The same doorway may belong on map 62/1; I see only this map.
-- **Tones on ramps.** The hard steps in D-9, E-7 and I-9 are the shades of long ramps (H-02), so I raised none of them.
+- **Exit z1qk (E-7).** The road now ends before the tunnel's turn to the east, as on the game map. The data has about 50 px more of it. An editor may want that piece.
+- **The platform in the end hall (K-11).** Its sides are now ledges. They are sheer in the heights and in 3D; the walkable data shows no gap there, and nobody tried it in the game.
+- **Door _1q9 (L-9).** It stands on the edge between this map and 62/1. I see only this map, so somebody should check that 62/1 draws the same doorway.
+- **Cauldron and furnace.** The cauldron (J-8) is now a ring with a dot, the furnace (G-7) two rings. I let that pass, as they are two things of different size on the map.
 
 ## Tool lines that are no findings
 
-- reach: z1qk and the low chamber are cut off as their handoffs say. Both reasons hold: the high tunnel joins only the two exits, and the chamber's way is the dashed tunnel.
-- doors: _1qt, _1qu, _1qv, _jqc, _jq4, _jq5, _jq6 and _jq7 are 1.4 yalm wide, 1.3 tall and stand free inside chambers; they are no doorways.
-- drops: apart from K-11, the tall ones I followed up are roofs cut open in the lower trim, pillars, or banks beside a drawn pit.
+- reach: z1qk and the low chamber are cut off as their handoffs say.
+- doors: the seven left are 1.4 yalm wide and stand free inside chambers, no doorways.
 - lint: the two slivers at the pools in H-9 do not show on the finished map.
