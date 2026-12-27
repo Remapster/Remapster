@@ -21,3 +21,6 @@ There were no remarks and no findings.
 - The mountain is smaller than on the game map, because stencils may grow by 10 % at most.
 - The strip in J-13 is not on the game map (handoff `strip-south`).
 - `svgq.py reach` lists 16 areas cut off from the exits. The climbing places explain some of them; I did not check each one.
+
+## Round r1
+No findings or remarks were for me. The floorplan changed in E-6 (`wall-37`), J-5 and K-5 (the terrace now runs to the river) and M-9 (a hill with floor). I traced the river banks again and looked at all three spots in the preview: the water still ends on its banks, and the game map draws nothing more there. The decor and labels are unchanged. The handoff still holds. `reach` still lists 16 areas: the west terrace is now joined, and the new hill in M-9 is cut off, as F004 asked.
