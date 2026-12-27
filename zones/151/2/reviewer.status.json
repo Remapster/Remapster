@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -132,7 +132,46 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #424",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "21406fc5e61a78d3648f6a716fa582fdd79cb84f",
+      "drawing.svg": "007461e1a3a7a3df98503215d9e4a972b27dc2ce",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8c747a7212e33fa524db8a16091e69e067fef06d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-6/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The climbs get no height tone: the whole floor is toned as one area"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "I-7/b1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "compose adds a stair line in the middle of each level landing"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "I-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The two free ends of the idol platform's line are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -145,7 +184,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+      "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+      "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+     },
+     "cartographer": {
+      "edges.geojson": "01da87dd08afbdabd0e67c326d12d85580c8edbb",
+      "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+      "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+      "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+      "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+     },
+     "decorator": {
+      "drawing.svg": "007461e1a3a7a3df98503215d9e4a972b27dc2ce",
+      "edges.geojson": "01da87dd08afbdabd0e67c326d12d85580c8edbb",
+      "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+      "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+      "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+      "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -173,6 +240,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 2 started: regeneration ticket #424; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
