@@ -13,3 +13,7 @@
 - The barrels are simplified: 6 in the north rack, 7 in the south one. The south rack also holds sacks or jars, which are not told apart.
 - The stairs have more lines than steps, because the guide asks for lines 4 to 6 px apart.
 - Left out as too small: a barrel with fishing rods beside each counter, and the goods hanging in the shop.
+
+## Round r1
+- The machine's space is now a pit in the floorplan. The shaft and pipes stay and read well on it; the shaft's top edge moved 3 px south, off the pit's wall line.
+- Nothing else changed. The uneven fade past the stair tops is F002, for compose.
