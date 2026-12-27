@@ -68,6 +68,28 @@
     "I-9": "corridor bend with its gap at the south gallery and gate _i96 open; clean"
    },
    "summary": "The map has what the ticket asks for: built walls that join, laid floor, a filled pit round the lift, four filled holes, the open and fading corridor to 9/6 and the name Elevator. One way is shut: the stairs from 9/6 beside the east gallery end at a closed line. The lift itself is drawn with one ring too many."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-27T06:49Z",
+   "reviewed": {
+    "decor.svg": "ecadb340be1a59437bbb1041f4871419a3b9b313",
+    "drawing.svg": "1c26caa44f35979d2bd64c9b19564630e2a8bfdd",
+    "labels.json": "4029e935ee9d0722eba47df85cfe36eacfedd4a7",
+    "map.svg": "7d264847469a260d5c0aab442e94e694e71ddd75"
+   },
+   "coverage": {
+    "G-7": "corridor to 9/6 with its faint flight, open and fading in the west; unchanged and clean",
+    "H-7": "corridor bend and joins right, Elevator clear of every line; unchanged and clean",
+    "G-8": "north-west room, stand, hole and openings unchanged and clean",
+    "H-8": "inner circle gone, the lift is one plain disc open to the causeway, with the leader's dot in its middle; pit filled up to its lines; the leader crosses the hall's one closed line at clear angles, fine",
+    "G-9": "corridor to the south room, unchanged and clean",
+    "H-9": "south hole, drop hole and both rooms unchanged and clean; the way reach names at (1068, 1095) is a wall top",
+    "I-8": "both flights from 9/6 drawn, landing and foot open, hole filled right up to the lines and the stairs' floor; the loose end at (1108, 1003) is where the parapet ends beside the opening, fine; rooms clean",
+    "I-9": "corridor bend and its openings unchanged and clean"
+   },
+   "summary": "The map has what the ticket asks for: built walls that join, laid floor, a filled pit round the lift, filled holes, open passages and the name Elevator. The stairs from 9/6 to the east gallery are now open from end to end, and the lift is one plain disc. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -284,7 +306,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "wall-te849f closes the stairs from 9/6 at their landing",
@@ -309,6 +331,13 @@
       "wall-t6fe44",
       "floor-4"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "no line lies between the landing and the second flight; its foot at y 1003 is open, and the hole is filled up to it with no gap. No duplicate of F002: that was the gallery's edge at x 1133, which is still open; this was the landing at y 980"
     }
    ]
   },
@@ -327,7 +356,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The circle lift-platform is one ring too many",
@@ -349,6 +378,13 @@
      "changed": [
       "lift-platform"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lift-platform is gone; the disc inside wall-tb7847 is the platform, with the leader's dot in its middle. No duplicate of F003: that was the lift missing and without a name, and it is still drawn and named"
     }
    ]
   }
