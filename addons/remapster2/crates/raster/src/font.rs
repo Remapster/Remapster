@@ -1,13 +1,10 @@
 //! Looks at a font before anything reads it.
 use crate::svg;
 use resvg::usvg::{
-    Group, Node,
+    FontdbResolver, Group, Node,
     fontdb::{Database, Source, Style},
 };
-use std::{
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{ops::RangeInclusive, sync::Arc, time::Instant};
 
 /// The faces of a collection.
 const FACES: usize = 8;
@@ -17,9 +14,29 @@ const NAMES: usize = 16 << 10;
 pub const POINTS: usize = 3000;
 /// How far a letter may reach, and the next one be away, by the size of the text.
 pub const WIDE: f32 = 4.0;
-/// For all letters of a file together. Ours need a hundredth of it. The library stops at a million steps for each letter, which are
-/// some milliseconds, and a file can have thousands of such letters.
-const PATIENCE: Duration = Duration::from_secs(3);
+/// A letter may take so many times as long as one of ours, on the average of its kind. It is drawn again for each text that has it, and
+/// the library stops only at a million steps, which are 280 times as long. Of 960 faces on a computer the slowest needs 16 times.
+/// It is no time in seconds, as a good font would be refused then on a slow computer, or while the game leaves us no time.
+const SLOW: f32 = 40.0;
+/// The look at all fonts of a package may take as long as so many of our letters. A face has 316 letters to look at, so these are
+/// 190 faces like ours, or a second. While it lasts nothing else is done: no map is drawn, no pin is written.
+pub const ALL: f32 = 60_000.0;
+/// The letters that are looked at, by their kinds: those that most texts are made of may not hide behind the others.
+const KINDS: [&[RangeInclusive<char>]; 3] = [
+    &['a'..='z', 'A'..='Z', '0'..='9'],
+    &['!'..='/', ':'..='@', '['..='`', '{'..='~'],
+    &['\u{a1}'..='\u{ff}', '\u{100}'..='\u{17e}'],
+];
+
+/// What came of a look at the letters of a font.
+#[derive(Debug, Default)]
+pub struct Looked {
+    pub mistake: Option<String>,
+    /// How long it took, in letters of ours.
+    pub cost: f32,
+    /// It is one too many, and may be a good one.
+    pub is_too_many: bool,
+}
 
 /// What is wrong with the file of a font from anybody, in plain words, if anything is.
 pub fn mistake(data: &[u8]) -> Option<String> {
@@ -53,34 +70,71 @@ pub fn tamed(mut data: Vec<u8>) -> Vec<u8> {
     data
 }
 
-/// What is wrong with the letters of a tamed font.
-pub fn letters(data: &Arc<Vec<u8>>) -> Option<String> {
+/// Looks at the letters of a tamed font. `ours`: our fonts, which it is measured by. `left`: what it may cost.
+pub fn letters(data: &Arc<Vec<u8>>, ours: &FontdbResolver, left: f32) -> Looked {
+    let mut looked = Looked::default();
+    looked.mistake = look(data, ours, left, &mut looked);
+    looked
+}
+
+fn look(data: &Arc<Vec<u8>>, ours: &FontdbResolver, left: f32, looked: &mut Looked) -> Option<String> {
     const SIZE: f32 = 100.0;
-    let start = Instant::now();
+    const TOO_MANY: &str = "The fonts of this package take too long together, so this one is left out.";
+    if left <= 0.0 {
+        looked.is_too_many = true;
+        return Some(TOO_MANY.into());
+    }
     let mut fonts = Database::new();
     let faces = fonts.load_font_source(Source::Binary(data.clone()));
     if faces.is_empty() {
         return Some("This is no font that the map can read.".into());
     }
+    let text = |letter: char, weight: u16, style: &str| {
+        format!(
+            "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'><text font-family='serif' font-size='{SIZE}' \
+             font-weight='{weight}' font-style='{style}'>&#{};</text></svg>",
+            u32::from(letter)
+        )
+    };
+    let timed = |text: &str, fonts: &FontdbResolver| {
+        let start = Instant::now();
+        let tree = svg::parse(text.as_bytes(), "", fonts);
+        (start.elapsed().as_secs_f32(), tree)
+    };
     for id in &faces {
         let Some(face) = fonts.face(*id).cloned() else { continue };
         // Alone, or another one with the same name would be drawn in its place.
         let mut one = fonts.clone();
         faces.iter().filter(|other| *other != id).for_each(|other| one.remove_face(*other));
         one.set_serif_family(face.families.first().map(|(name, _)| name.clone()).unwrap_or_default());
-        let one = resvg::usvg::FontdbResolver::new(move || one);
+        let one = FontdbResolver::new(move || one);
         let style = if face.style == Style::Normal { "normal" } else { "italic" };
-        for letter in ('!'..='~').chain('\u{a1}'..='\u{17e}') {
-            if start.elapsed() > PATIENCE {
+        // One of ours, anew for each kind, as a computer is not always as fast. The least of some is without what others did meanwhile.
+        let plain = text('g', 400, "normal");
+        let unit = || (0..5).map(|_| timed(&plain, ours).0).fold(f32::INFINITY, f32::min).max(1e-7);
+        let (mut kind, mut one_of_ours, mut cost) = (KINDS.len(), 0.0, 0.0);
+        let all = KINDS.iter().enumerate().flat_map(|(n, all)| all.iter().cloned().flatten().map(move |l| (n, l)));
+        for (n, letter) in all {
+            if n != kind {
+                (kind, one_of_ours, cost) = (n, unit(), 0.0);
+            }
+            let text = text(letter, face.weight.0, style);
+            let (mut took, tree) = timed(&text, &one);
+            let mut tries = 1.0;
+            while took > SLOW * one_of_ours && tries < 3.0 {
+                took = took.min(timed(&text, &one).0);
+                tries += 1.0;
+            }
+            cost += took / one_of_ours;
+            looked.cost += tries * took / one_of_ours;
+            if cost > SLOW * KINDS[n].iter().cloned().flatten().count() as f32 {
                 return Some("The letters of this font take too long to draw. Use a plainer font.".into());
             }
-            let text = format!(
-                "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'><text font-family='serif' font-size='{SIZE}' \
-                 font-weight='{}' font-style='{style}'>&#{};</text></svg>",
-                face.weight.0,
-                u32::from(letter)
-            );
-            let Ok(tree) = svg::parse(text.as_bytes(), "", &one) else { continue };
+            if looked.cost > left {
+                looked.is_too_many = true;
+                return Some(TOO_MANY.into());
+            }
+            let Ok(tree) = tree else { continue };
             let Some(Node::Text(text)) = tree.root().children().first() else { continue };
             let Some(ink) = text.flattened().abs_bounding_box() else { continue };
             let room = text.abs_bounding_box();
@@ -202,24 +256,29 @@ mod tests {
         assert!(mistake(&named(3)).unwrap().contains("too long"));
         let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../themes/paper/paper/fonts");
         let ours = tamed(std::fs::read(folder.join("UncialAntiqua-Regular.ttf")).unwrap());
-        assert_eq!(letters(&Arc::new(ours.clone())), None);
+        let letters = |data| letters(&Arc::new(data), &crate::look::PLAIN, ALL).mistake;
+        assert_eq!(letters(ours.clone()), None);
         // The size of the square that all letters are drawn on.
         let mut large = ours;
         let at = table(&large, b"head") + 18;
         large[at..at + 2].copy_from_slice(&100_u16.to_be_bytes());
-        assert!(letters(&Arc::new(large)).unwrap().contains("much larger"));
+        assert!(letters(large).unwrap().contains("much larger"));
     }
 
-    /// Eight faces whose letters go through parts inside of parts. All of them together took 17 s.
+    /// Eight faces whose letters go through parts inside of parts. All of them together took 17 s, and one face alone 1.4 s, but then
+    /// each text that was drawn with it took as long again.
     #[test]
-    fn a_font_that_takes_too_long_is_given_up() {
+    fn a_font_that_is_slow_to_draw_is_given_up_at_once() {
         let packed = &include_bytes!("../../../tests/slow-letters.ttc.zst")[..];
         let mut data = Vec::new();
         std::io::Read::read_to_end(&mut ruzstd::decoding::StreamingDecoder::new(packed).unwrap(), &mut data).unwrap();
-        assert_eq!(mistake(&data), None);
-        let start = Instant::now();
-        assert!(letters(&Arc::new(tamed(data))).unwrap().contains("take too long"));
-        assert!(start.elapsed() < 2 * PATIENCE, "{:?}", start.elapsed());
+        for faces in [8, 1] {
+            data[11] = faces;
+            assert_eq!(mistake(&data), None);
+            let looked = letters(&Arc::new(tamed(data.clone())), &crate::look::PLAIN, ALL);
+            assert!(looked.mistake.as_ref().unwrap().contains("take too long to draw"), "{looked:?}");
+            assert!(looked.cost < ALL / 5.0, "it leaves enough for the other fonts: {looked:?}");
+        }
     }
 
     #[test]

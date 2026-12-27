@@ -4,6 +4,10 @@ The rest was tested under Wine. The first four need a real computer, the fifth a
 
 **Note for each test:** what `rmap version` says, the launcher, the version of Windows, the graphics card, the size of the game's picture and whether the game is in a window or fills the screen. After anything odd: a screenshot, and `error.log` if there is one.
 
+## Before each release (5 minutes, no game)
+
+GitHub builds the DLL and never loads it, so everything in `crates/game` that needs a running game is tested only when somebody runs `tools/build.sh standin`. It must say "0 failures" each time. Among other things it checks that the map notices when another addon has removed its hook, as `lua reload bootleg` did, and says so in chat.
+
 ## 1. Any Windows 10 or 11 (30 minutes)
 
 | do | should happen |
@@ -17,6 +21,7 @@ The rest was tested under Wine. The first four need a real computer, the fifth a
 | Go from a town to an [S] zone and to Dynamis, with the full map open just before and right after. Then turn "Old paper" off and on in the settings. | The paper and the colours beside the map change with the zone. No edge shows where the map ends, and nothing stalls. |
 | Add a pin by a right click on the full map. Type a name at once, without a click. Choose another symbol, colour and number, click into the field and type another one with your own keyboard: capitals, accents, @. Paste one with Ctrl+V. Press Alt+Tab twice. With Num Lock off, walk with the number pad while you click into the field. While you type, press keys that you have bound, and the ones that you walk with. | The name is as you typed it. The game does nothing, no bind fires, and you walk on until you let go. After Enter, Escape, "Done" or a click beside the field every key works again. Note each letter that does not come. |
 | Open the big menu of the game, then click "Full map" on the minimap or type `rmap full`. The same while your character has fallen, and there with Alt+M too. | The full map opens over the menu and stays. Alt+M closes it. |
+| Type `rmap full` twice into the chat line, with no menu open. The same with the full map pinned, and with the big menu open. | Once opens the full map and once more closes it. |
 | Hold a key to walk, click into the name field, and let go. Alt+Tab out while you type, and back. Zone while the field is open. | No key stays stuck. |
 | Alt+Tab out and back, ten times. Once with the full map open, once with a mouse button held. | The game and the map are as before. No key or button stays stuck. |
 | Lock Windows (Win+L) and come back. Let the screen go to sleep once. | The same. |

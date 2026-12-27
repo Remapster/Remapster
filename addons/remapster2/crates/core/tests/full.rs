@@ -707,6 +707,34 @@ fn under_a_menu_that_stays_the_map_opens_pinned() {
     assert_eq!(p.hits.full, Full::Open, "as always, and Escape closes it");
 }
 
+/// The line that a command is typed in counts as a menu of the game, so it hides the map that the command is to close.
+#[test]
+fn a_command_in_chat_closes_the_map_that_its_line_hides() {
+    for pinned in [false, true] {
+        let mut p = Player::closed(SCREEN, 0.0, 0.0);
+        for shows in [Full::Open, Full::Hidden, Full::Open] {
+            if pinned && shows == Full::Hidden {
+                p.after(Action::TogglePin);
+            }
+            p.now.menu_open = true;
+            (0..60).for_each(|_| _ = p.frame());
+            p.act(Action::ToggleFull);
+            (0..3).for_each(|_| _ = p.frame());
+            p.now.menu_open = false;
+            p.settle();
+            assert_eq!(p.hits.full, shows, "pinned: {pinned}");
+        }
+        // Twice in the same line: the second one takes back the first.
+        p.now.menu_open = true;
+        p.settle();
+        p.act(Action::ToggleFull);
+        p.act(Action::ToggleFull);
+        p.now.menu_open = false;
+        p.settle();
+        assert_eq!(p.hits.full, Full::Hidden);
+    }
+}
+
 /// The game has its menu open for as long as somebody lies there, up to an hour.
 #[test]
 fn a_fallen_player_can_open_the_map_with_the_key() {
