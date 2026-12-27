@@ -58,6 +58,33 @@
     "J-8": "unchanged; the passage to 56/10 is open"
    },
    "summary": "The stairs in the store cave now lead onto the south loft. The rest of the map is as it was in the last review, and nothing is open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:14Z",
+   "reviewed": {
+    "decor.svg": "2c00c5659ff463d84dd41cfc791290a54eb21238",
+    "drawing.svg": "6fcf257ee0d5b03247b6971d3b5edd478f99121a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a84c0351a07a95d9ac642222461704ee02c0718e"
+   },
+   "coverage": {
+    "F-9": "unchanged; ravine, banks and bridge follow the data",
+    "G-9": "the north-east arrow starts on the bank and crosses ledge-5; the rest is unchanged",
+    "F-10": "door _jk7 is a doorway with a short wall from each side and stays open; the south-west arrow starts on the bank, crosses ledge-7 and points to the lower floor",
+    "G-10": "the head of the north-east arrow lies on the lower floor, clear of the rock pillar and the pool",
+    "H-8": "unchanged; clean",
+    "I-8": "unchanged; ledge-14 ends open at its ramp, which is right",
+    "H-9": "the tunnel at door _1kq is open, the walls doors reports are its own two sides; ledge-13 ends open at its ramp",
+    "I-9": "the large cave, its pool and pillar as before; all ways out are open",
+    "E-10": "only the west edge of the round chamber reaches in here; unchanged",
+    "H-10": "chamber, tunnels and both pillars look as before; clean",
+    "I-10": "unchanged; ledge-17 ends open at its ramp, which is right",
+    "F-11": "unchanged; the passage to 56/9 runs on and fades out",
+    "G-11": "unchanged; the second passage to 56/9 runs on and fades out"
+   },
+   "summary": "Both points of the zone review are put right: the two one-way arrows of the west cave and the doorway of _jk7. The rest of the map is as it was, and nothing is open."
   }
  ],
  "findings": [
@@ -135,6 +162,13 @@
       "drop.north-east",
       "drop.south-west"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both arrows are there: tail on the bank, across ledge-5 and ledge-7, head on the lower floor and clear of water and wall lines"
     }
    ],
    "role": "decorator",
@@ -149,7 +183,7 @@
    "category": "missing",
    "title": "The one-way drops of the halls have no arrow",
    "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 6. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: north-east at 866,1178 and south-west at 789,1248. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -181,6 +215,13 @@
       "wall-7",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-45 and wall-46 make a doorway at (754, 1248), 7 px clear on the finished map, and the way through is open"
     }
    ],
    "role": "cartographer",
@@ -195,7 +236,7 @@
    "category": "correctness",
    "title": "Inner doors are drawn as wide as the tunnel",
    "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk7 at 754,1248.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
