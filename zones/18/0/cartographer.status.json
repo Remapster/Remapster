@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "five-parts",
+   "text": "The map is five separate parts with empty air between them. No floor joins them in the data, so the gaps stay paper. reach lists four parts as islands: that is meant.",
+   "applies_to": {
+    "box": [
+     440,
+     320,
+     1670,
+     1760
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "parts-are-street",
+   "text": "brief.md warns of floor behind doors _0i0 and _0ic. Both parts are open ground that the game map draws like the rest, so they are floor with walls, not rooms. The three door necks at (576,1248), (1024,800) and (1408,544) are open, with no line at the posts.",
+   "applies_to": {
+    "box": [
+     440,
+     320,
+     1120,
+     1470
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits",
+   "text": "Eleven holes that lie inside an area of floor, four of them only about 10 by 8 px, are marked as pits: empty air shows below and there is no floor to land on. The two large gaps that ways run round, at (1273,653) to (1554,884) and (878,1421) to (1108,1641), are left as paper like the air outside. This split is my judgement; the style guide does not name the case.",
+   "applies_to": {
+    "box": [
+     620,
+     653,
+     1554,
+     1641
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ruin-walls",
+   "text": "The short straight lines inside the floor are broken walls about 12 yalm or longer, placed from the gaps they leave in the walkable floor. The game map does not show them. Shorter walls, posts, rocks and the low mounds have no line; drops lists many of them.",
+   "applies_to": {
+    "box": [
+     718,
+     586,
+     1516,
+     1670
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spire-way",
+   "text": "Past the exit the neck and the island of the Spire of Dem are drawn by hand from the texture, as context floor from y 996. compose fades it near y 1265, so the small round end south of that does not show. The island is plain floor and needs the Spire as a landmark, centre about (1088,1152), radius about 62 px. The exit label crosses the island's edge near y 1205.",
+   "applies_to": {
+    "box": [
+     952,
+     976,
+     1224,
+     1304
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "eased-necks",
+   "text": "At two very narrow necks in the south part the edge is moved 1 to 4 px outward, towards the ragged edge in the texture, so that the way reads as open.",
+   "applies_to": {
+    "box": [
+     950,
+     1495,
+     1095,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   },
+   "outputs": {
+    "drawing.svg": "068ff4cd463f4f70b5d43b3c86bddb35603e8264"
+   }
+  }
+ ]
+}
