@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "34/15",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -77,5 +77,38 @@
    "summary": "The map shows every hall, corridor, well room and hexagon room of the data in its true place, with all 33 doors open and both middle corridors fading out as on the game map. Walls join, the five wells are filled as pits, and nothing needs a change. The only visible difference from the game map is five hexagon rooms that have no floor in the data."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-4",
+   "box": [
+    872,
+    557,
+    909,
+    595
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The ring in the five hexagon rooms is on map 34/16 only",
+   "text": "Map 34/16 draws a ring in the middle of each hexagon room at the end of a tower's side corridor (ring-north-tower and four more). The same rooms on 34/15 are empty, though the texture shows the same round thing in all five and the 3D view from (912,576) to the west is the same on both maps. One landmark has one drawing on all maps (Z-01). Right: the same circle as on 34/16, rm-f-paper rm-s-building with r 6 on landmarks, at the same px: (890,576), (512,1094), (1536,826), (902,1536), (1414,1536). Also in: G-5, D-9, L-6, G-12, K-12.",
+   "status": "open"
+  }
+ ]
 }
