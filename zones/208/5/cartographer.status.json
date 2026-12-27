@@ -1,0 +1,114 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cb2fa25deb743f2a14e422e517449a45077c45fa",
+    "features.geojson": "71761a3bf386521b43a36b0b4028b82c83e06572",
+    "frame.json": "9e34fc3b65e8d15b3d1555b42dc20d2382811767",
+    "trim.json": "879c8e03c2dcf936fa5251a3acbd81dbb8315c0f",
+    "walkable.geojson": "63e4ea03530e541c3472066d727d67530f0123af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "way-past-exits",
+   "text": "The way past each exit to Western Altepa Desert is drawn as a short piece only, as on the game map (E-02). The data has floor further on: from z5sm west and south to (380, 1088), from z5sw west and south to (1024, 704). It is left out on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-rocks-out",
+   "text": "Groups of rocks stand at the sides of the tunnel at (548, 1032), (624, 940) and (644, 1024), with roots at two of them. The wall runs past them as on the game map; the small upper pieces P204, P333, P573 and P956 are their tops, so there is no upper level.",
+   "applies_to": {
+    "box": [
+     487,
+     920,
+     668,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doorways",
+   "text": "All 12 doors are openings 14 px wide with short straight sides between hall and corridor, their true width (R-06 of the dungeon page). The game map draws them as wide as the corridor. The halls behind them are floor with walls, no rooms: the game keeps none apart.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-furniture-out",
+   "text": "Pillars, pedestals and stone blocks up to about 1.8 yalm high stand in the halls and both small chambers, all small. They have no line (W-05, W-08), and the pilaster notches of the walls are ruled straight (W-07). What measure drops still lists in the halls is these and cracks in the floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sand-in-west-chamber",
+   "text": "Sand lies on the west half of the first chamber. It is drawn as laid floor, since its walls are built; the natural ground ends at the tunnel's mouth at x 723.",
+   "applies_to": {
+    "box": [
+     723,
+     864,
+     787,
+     928
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cb2fa25deb743f2a14e422e517449a45077c45fa",
+    "features.geojson": "71761a3bf386521b43a36b0b4028b82c83e06572",
+    "frame.json": "9e34fc3b65e8d15b3d1555b42dc20d2382811767",
+    "trim.json": "879c8e03c2dcf936fa5251a3acbd81dbb8315c0f",
+    "walkable.geojson": "63e4ea03530e541c3472066d727d67530f0123af"
+   },
+   "outputs": {
+    "drawing.svg": "6c90c673fe1ab493b701376d8ecb5730f41314ff"
+   }
+  }
+ ]
+}
