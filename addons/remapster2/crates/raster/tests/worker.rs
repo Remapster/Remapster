@@ -91,6 +91,15 @@ fn step(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
     }
 }
 
+/// What comes after a file that cannot be used: a line in the log, and one in chat for the first file.
+fn told(worker: &mut Worker, first: bool, file: &str) {
+    if first {
+        assert!(matches!(step(worker, &Wanted::default()), Some(Done::Say(line)) if line.contains("damaged")));
+    }
+    let done = step(worker, &Wanted::default());
+    assert!(matches!(&done, Some(Done::Log(line)) if line.contains(&format!("\"{file}\""))), "{done:?}");
+}
+
 fn key(map: MapId, level: u8, x: u8, y: u8) -> TileKey {
     TileKey { map, level, x, y, paper: true }
 }
@@ -137,7 +146,12 @@ fn a_bad_map_is_told_once_and_the_others_go_on() {
     let missing = MapId { zone: 9, map: 0 };
     let mut both = wanted(&[key(OTHER, 0, 0, 0), key(missing, 0, 0, 0), key(MAP, 0, 0, 0)], 0);
     assert!(matches!(step(&mut worker, &both), Some(Done::NoMap(OTHER))));
-    assert!(matches!(step(&mut worker, &both), Some(Done::NoMap(map)) if map == missing));
+    assert!(matches!(step(&mut worker, &both), Some(Done::Say(line)) if line.contains("damaged")));
+    assert!(matches!(step(&mut worker, &both), Some(Done::Log(line)) if line.contains("\"1-1\"")));
+    assert!(
+        matches!(step(&mut worker, &both), Some(Done::NoMap(map)) if map == missing),
+        "it is not in the pack at all"
+    );
     tile(step(&mut worker, &both));
     both.map = Some(OTHER);
     assert!(step(&mut worker, &both).is_none());
@@ -158,6 +172,7 @@ fn a_missing_or_newer_index_has_format_0() {
         let mut worker =
             Worker::new(Folders { maps: pack.0.clone(), themes: PathBuf::new(), settings: PathBuf::new() });
         assert_eq!(index(&mut worker).format, 0);
+        told(&mut worker, true, "index");
         assert!(step(&mut worker, &Wanted::default()).is_none());
     }
 }
@@ -220,7 +235,10 @@ fn damaged_files_are_no_maps_and_the_thread_goes_on() {
         let mut worker = pack.worker();
         let want = wanted(&[key(OTHER, 2, 1, 1), key(MAP, 0, 0, 0)], 0);
         match step(&mut worker, &want) {
-            Some(Done::NoMap(OTHER)) => refused += 1,
+            Some(Done::NoMap(OTHER)) => {
+                refused += 1;
+                told(&mut worker, true, "1-1");
+            }
             Some(Done::Tile { .. }) if n % 2 == 1 || file == whole => drawn += 1,
             other => panic!("copy {n}: {other:?}"),
         }
@@ -281,6 +299,9 @@ fn data_is_sent_once_and_bad_data_is_empty() {
     // The other map has no file, and a third is not in the index.
     for map in [OTHER, MapId { zone: 7, map: 7 }] {
         assert_eq!(*data(step(&mut worker, &want(Some(map))), map), MapData::default());
+        if map == OTHER {
+            told(&mut worker, true, "1-1");
+        }
         assert!(step(&mut worker, &want(Some(map))).is_none());
     }
     // Wanted again: after another one, and after none.
@@ -311,6 +332,7 @@ fn data_is_sent_once_and_bad_data_is_empty() {
         write(1, &LABELS.replacen(from, to, 1));
         let mut worker = pack.worker();
         assert_eq!(*data(step(&mut worker, &want(Some(OTHER))), OTHER), MapData::default(), "{from} as {to}");
+        told(&mut worker, true, "1-1");
         // The thread goes on.
         assert_eq!(data(step(&mut worker, &want(Some(MAP))), MAP), good);
     }
@@ -351,6 +373,7 @@ fn names_come_right_after_the_coarsest_tile() {
     let tiles = [key(MAP, 0, 0, 0), key(MAP, 2, 1, 1), key(MAP, 2, 2, 1)];
     let mut want = Wanted { data: Some(MAP), labels: names(1), ..wanted(&tiles, 0) };
     data(step(&mut worker, &want), MAP);
+    told(&mut worker, true, "1-0");
     assert_eq!(tile(step(&mut worker, &want)).0, tiles[0]);
     let labels = |done| match done {
         Some(Done::Labels { version, sheet, places }) => {

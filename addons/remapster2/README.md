@@ -54,7 +54,11 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 
 ## Errors
 
-After a panic, or an error that it cannot go on with, the map turns itself off. Chat has one line with the way to try again and the file to send: `error.log` in the players' folder. When the DLL cannot get into the game's drawing at all, chat says that a restart helps, and the error is in the file too. So are errors that cost only a few frames. Each entry has the time, the version, the launcher, the seconds since the start, the size of the picture, the number of the zone, the memory in use and the error, cut at its first quotation mark, as a name could follow. It never has names of characters or chat. It begins again at 64 KB (`game/src/report.rs`).
+After a panic, or an error that it cannot go on with, the map turns itself off. Chat has one line with the way to try again and the file to send: `error.log` in the players' folder. When the DLL cannot get into the game's drawing at all, chat says that a restart helps, and the error is in the file too. So are errors that cost only a few frames, and files of the map pack that are missing, damaged or of another version. Those look like a zone without a map, so chat says once that the zip has to be unpacked again.
+
+Another addon can put back the game's drawing function that it found at its own start, and ours is out until the game restarts. The launcher's side then still runs and `Present` no longer comes: after five seconds chat says it once (`look_for_hook` in `game/src/addon.rs`). It does not put itself back.
+
+Each entry has the time, the version, the launcher, the seconds since the start, the size of the picture, the number of the zone, the memory in use and the error, cut at its first quotation mark, as a name could follow. It never has names of characters or chat. It begins again at 64 KB (`game/src/report.rs`).
 
 ## Keys, commands and gamepad
 
@@ -65,7 +69,7 @@ After a panic, or an error that it cannot go on with, the map turns itself off. 
 | right click on the full map | opens a menu for what is under the mouse |
 | the gamepad's back button, only on Ashita | the same as Escape |
 
-The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. `open` in the settings is the key that opens the map.
+The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. A fallen player has such a menu open until the raise, and can use the key all the same. `open` in the settings is the key that opens the map.
 
 On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key as `open` in the settings to keep it.
 
@@ -73,7 +77,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 |---|---|
 | `full` | opens and closes the full map |
 | `close` | closes the full map |
-| `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map |
+| `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map. Somebody who opens the map while a menu of the game stays open gets it pinned, as another one would not show |
 | `center`, `back` | shows where you are in the full map, or the map that it showed before |
 | `in`, `out` | zooms the map that you see |
 | `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you face, or `camera` for where the camera looks. Alone it goes to the next one |
@@ -209,7 +213,7 @@ Each zone has a tone, such as that of the [S] zones or of Dynamis ([SPEC 47](../
 
 ## Pins
 
-Players put them on the maps: a symbol in one of four colours, a number from 1 to 9 and a name. "Add a pin" is in the menu of a right click on an empty spot of the full map, "Edit the pin" and "Delete the pin" in that of a pin. The window of a pin has no "Cancel": the pin changes with every choice. While it is open, the pin can be dragged. The minimap shows pins and cannot change them.
+Players put them on the maps: a symbol in one of four colours, a number from 1 to 9 and a name. "Add a pin" is in the menu of a right click on an empty spot of the full map, "Edit the pin" and "Delete the pin" in that of a pin. A new pin waits for its name at once, so that nothing of it lands in the game's chat. The window of a pin has no "Cancel": the pin changes with every choice. While it is open, the pin can be dragged. The minimap shows pins and cannot change them.
 
 | | |
 |---|---|

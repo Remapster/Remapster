@@ -8,6 +8,7 @@ use rm_core::{
     work::{Done, Files, Keep, Wanted},
 };
 use rm_raster::{Folders, Worker};
+use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
 use std::{fs, path::PathBuf, sync::Arc, time::Duration};
 
 /// A folder for the settings and one for the themes, to write in.
@@ -18,6 +19,9 @@ impl Here {
         let here = Self(std::env::temp_dir().join(format!("remapster2-files-{name}-{}", std::process::id())));
         let _ = fs::remove_dir_all(&here.0);
         fs::create_dir_all(here.0.join("settings")).unwrap();
+        fs::create_dir_all(here.0.join("maps")).unwrap();
+        let index = format!(r#"{{"format":{},"names":{{}},"zones":{{}}}}"#, rm_core::pack::FORMAT);
+        fs::write(here.0.join("maps/index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
         here
     }
 
@@ -27,7 +31,7 @@ impl Here {
             Worker::new(Folders { maps: folder("maps"), themes: folder("themes"), settings: folder("settings") });
         worker.look_every(Duration::ZERO);
         let wanted = Wanted { me: Name::new("Tester"), ..Default::default() };
-        Run { worker, wanted, files: None, shared: Settings::default(), own: Settings::default() }
+        Run { worker, wanted, files: None, shared: Settings::default(), own: Settings::default(), first_start: false }
     }
 
     fn read(&self, file: &str) -> Option<String> {
@@ -52,6 +56,8 @@ struct Run {
     files: Option<Box<Files>>,
     shared: Settings,
     own: Settings,
+    /// One of them said that nobody was here before.
+    first_start: bool,
 }
 
 impl Run {
@@ -62,6 +68,7 @@ impl Run {
             match self.worker.step(&self.wanted, &mut Vec::new) {
                 Some(Done::Files(files)) => {
                     new += 1;
+                    self.first_start |= files.first_start;
                     self.shared = files.shared.clone().unwrap_or(std::mem::take(&mut self.shared));
                     if let Some((who, own)) = &files.own {
                         assert_eq!(*who, self.wanted.me);
@@ -480,4 +487,50 @@ fn settings_of_0_2_0_survive() {
     let (_, said) = run.go();
     assert!(said.len() == 1 && said[0].contains("line 2"), "{said:?}");
     assert!(here.read(OWN).unwrap().contains("moss"));
+}
+
+/// Whoever unpacked only a part of the zip has to hear of that, and not only see that there are no maps.
+#[test]
+fn a_pack_that_is_missing_or_damaged_is_told_once_without_the_folder() {
+    for break_it in [
+        |maps: &PathBuf| fs::remove_dir_all(maps).unwrap(),
+        |maps: &PathBuf| fs::write(maps.join("index.json.zst"), b"").unwrap(),
+        |maps: &PathBuf| {
+            let old = compress_to_vec(&br#"{"format":1,"names":{},"zones":{}}"#[..], Fastest);
+            fs::write(maps.join("index.json.zst"), old).unwrap();
+        },
+    ] {
+        let here = Here::new("damaged");
+        break_it(&here.0.join("maps"));
+        let mut run = here.start();
+        let (mut said, mut logged) = (vec![], vec![]);
+        for _ in 0..200 {
+            match run.worker.step(&run.wanted, &mut Vec::new) {
+                Some(Done::Say(line)) => said.push(line),
+                Some(Done::Log(line)) => logged.push(line),
+                _ => {}
+            }
+        }
+        assert!(said.len() == 1 && said[0].contains("unpack the whole zip"), "{said:?}");
+        assert!(logged.len() == 1 && logged[0].contains("\"index\""), "{logged:?}");
+        assert!(!logged[0].contains(here.0.to_str().unwrap()), "{logged:?}");
+    }
+}
+
+#[test]
+fn only_a_player_without_any_file_of_ours_is_new() {
+    let here = Here::new("new");
+    // A package that somebody put there first.
+    fs::create_dir_all(here.0.join("settings/themes")).unwrap();
+    let is_new = || {
+        let mut run = here.start();
+        run.go();
+        run.first_start
+    };
+    assert_eq!([is_new(), is_new()], [true, false]);
+    let old = Here::new("not-new");
+    old.write("settings/Tester.toml", "");
+    let mut run = old.start();
+    run.go();
+    assert!(!run.first_start);
 }

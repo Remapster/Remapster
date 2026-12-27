@@ -674,6 +674,56 @@ fn the_pin_and_the_games_menus_decide_what_shows_and_where() {
     assert!(p.hits == nothing && p.g.list.vertices.is_empty(), "everything hides while zoning");
 }
 
+/// The game's menu stays: whoever asks for the map meanwhile gets it over that, pinned, and not later when the menu closes.
+#[test]
+fn under_a_menu_that_stays_the_map_opens_pinned() {
+    for open_before in [false, true] {
+        let mut p = Player::closed(SCREEN, 0.0, 0.0);
+        if open_before {
+            p.after(Action::ToggleFull);
+        }
+        p.now.menu_open = true;
+        p.settle();
+        assert_eq!(p.hits.full, Full::Hidden);
+        p.after(Action::ToggleFull);
+        (0..30).for_each(|_| _ = p.frame());
+        assert_eq!(p.hits.full, Full::Pinned);
+        // And the same button closes it.
+        p.after(Action::ToggleFull);
+        (0..30).for_each(|_| _ = p.frame());
+        assert_eq!(p.hits.full, Full::Hidden);
+        p.now.menu_open = false;
+        p.settle();
+        assert_eq!(p.hits.full, Full::Hidden, "it does not come later");
+    }
+    // A command is typed in a menu too, which is gone right after that.
+    let mut p = Player::closed(SCREEN, 0.0, 0.0);
+    p.now.menu_open = true;
+    p.settle();
+    p.act(Action::ToggleFull);
+    (0..3).for_each(|_| _ = p.frame());
+    p.now.menu_open = false;
+    p.settle();
+    assert_eq!(p.hits.full, Full::Open, "as always, and Escape closes it");
+}
+
+/// The game has its menu open for as long as somebody lies there, up to an hour.
+#[test]
+fn a_fallen_player_can_open_the_map_with_the_key() {
+    let mut p = Player::closed(SCREEN, 0.0, 0.0);
+    p.now.menu_open = true;
+    p.settle();
+    assert!(!p.hits.toggles, "it may mean something else in a menu");
+    p.now.fallen = true;
+    p.settle();
+    assert!(p.hits.toggles);
+    p.after(Action::ToggleFull);
+    (0..30).for_each(|_| _ = p.frame());
+    assert!(p.hits.full == Full::Pinned && p.hits.toggles);
+    p.after(Action::ToggleFull);
+    assert_eq!(p.hits.full, Full::Hidden);
+}
+
 #[test]
 fn nothing_opens_while_everything_hides() {
     let mut p = Player::closed(SCREEN, 0.0, 0.0);

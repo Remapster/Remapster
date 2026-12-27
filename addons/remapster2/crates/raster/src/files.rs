@@ -77,6 +77,7 @@ pub struct Files {
     told_old: bool,
     /// Texts that cannot be written were told once.
     cannot_write: bool,
+    first_start: bool,
     out: VecDeque<Done>,
 }
 
@@ -104,6 +105,7 @@ impl Files {
             shares: false,
             told_old: false,
             cannot_write: false,
+            first_start: false,
             out: VecDeque::new(),
         }
     }
@@ -120,6 +122,9 @@ impl Files {
     /// What is new in the files or was changed by the player.
     pub fn step(&mut self, wanted: &Wanted) -> Option<Done> {
         if self.looked.is_none() {
+            // Before anything is written. Only the folder of the themes can be there, with one that somebody else made.
+            let files = fs::read_dir(&self.settings).into_iter().flatten().flatten();
+            self.first_start = !files.into_iter().any(|entry| entry.path().is_file());
             self.themes.make_folder();
             self.look();
         }
@@ -187,6 +192,7 @@ impl Files {
             shared: shared.then(|| self.shared.clone()),
             own: own.then(|| (self.me, self.own.clone())),
             read: self.read,
+            first_start: std::mem::take(&mut self.first_start),
         })));
     }
 

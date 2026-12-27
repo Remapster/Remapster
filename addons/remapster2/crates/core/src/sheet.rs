@@ -454,7 +454,8 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
     let words = |size: f32, menu: bool| {
         let (text, normal) = (&text, &normal);
         Word::ALL.into_iter().map(move |(_, word)| {
-            only(says(widget, word)[usize::from(menu)], text(words.get(word).into(), size, normal))
+            let written = if menu { words.get(word).into() } else { words.note(word) };
+            only(says(widget, word)[usize::from(menu)], text(written, size, normal))
         })
     };
     // The names of characters have nothing beyond ASCII.

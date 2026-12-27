@@ -18,10 +18,12 @@ pub enum Command {
     Stats,
     Version,
     Help,
+    /// None of ours, or one with something behind it that it does not know.
+    Unknown,
 }
 
+/// The most used commands come last.
 pub const HELP: [&str; 10] = [
-    "rmap: settings, edit, full, close, pin, center, back, in, out, lock, paper, show, hide, top, under, stats, version",
     "rmap compass, rmap minimap: shows it or not",
     "rmap rotate north, rotate you, rotate camera: what is up on the minimap; rotate: the next of them",
     "rmap cone: shows what the camera sees, or not; cone camera, cone you: where that starts",
@@ -31,6 +33,7 @@ pub const HELP: [&str; 10] = [
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
     "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players, party or pins",
     "rmap watch NAME: a ring around the dots of that name; unwatch NAME, or unwatch for all of them",
+    "rmap: settings, edit, full, close, pin, center, back, in, out, lock, paper, show, hide, top, under, stats, version",
 ];
 /// Where gamepads work.
 pub const PAD_HELP: &str = "rmap pad 9: which button of a gamepad without XInput closes the full map";
@@ -38,6 +41,10 @@ pub const PAD_HELP: &str = "rmap pad 9: which button of a gamepad without XInput
 /// What comes after the command's name.
 pub fn parse(line: &str) -> Command {
     let line = line.trim();
+    if line.is_empty() || line.eq_ignore_ascii_case("help") { Command::Help } else { read(line) }
+}
+
+fn read(line: &str) -> Command {
     let (word, rest) = line.split_once(' ').unwrap_or((line, ""));
     let rest = rest.trim();
     match (word.to_ascii_lowercase().as_str(), rest) {
@@ -53,9 +60,9 @@ pub fn parse(line: &str) -> Command {
         ("in", "") => Command::Act(Action::ZoomIn),
         ("out", "") => Command::Act(Action::ZoomOut),
         ("rotate", "") => Command::Act(Action::Turn(None)),
-        ("rotate", way) => find(TURNINGS, way).map_or(Command::Help, |to| Command::Act(Action::Turn(Some(to)))),
+        ("rotate", way) => find(TURNINGS, way).map_or(Command::Unknown, |to| Command::Act(Action::Turn(Some(to)))),
         ("cone", "") => Command::Act(Action::ToggleCone),
-        ("cone", from) => find(CONE_FROM, from).map_or(Command::Help, |from| Command::Act(Action::ConeFrom(from))),
+        ("cone", from) => find(CONE_FROM, from).map_or(Command::Unknown, |from| Command::Act(Action::ConeFrom(from))),
         ("lock", "") => Command::Act(Action::ToggleLock),
         ("paper", "") => Command::Act(Action::TogglePaper),
         ("compass", "") => Command::Act(Action::ToggleWidget(Widget::Compass)),
@@ -71,15 +78,15 @@ pub fn parse(line: &str) -> Command {
         ("share", "") => Command::Act(Action::Share),
         ("reset", "") => Command::Act(Action::Reset),
         ("reset", all) if all.eq_ignore_ascii_case("all") => Command::Act(Action::ResetAll),
-        ("layer", name) => Layer::from_name(name).map_or(Command::Help, Command::Layer),
+        ("layer", name) => Layer::from_name(name).map_or(Command::Unknown, Command::Layer),
         ("watch", _) if !name(rest).is_empty() => Command::Act(Action::Watch(name(rest), true)),
         ("unwatch", _) => Command::Act(Action::Watch(name(rest), false)),
-        ("pad", n) => n.parse().map_or(Command::Help, Command::Pad),
+        ("pad", n) => n.parse().map_or(Command::Unknown, Command::Pad),
         ("who", "") => Command::Who(1),
-        ("who", n) => n.parse().map_or(Command::Help, Command::Who),
+        ("who", n) => n.parse().map_or(Command::Unknown, Command::Who),
         ("stats", "") => Command::Stats,
         ("version", "") => Command::Version,
-        _ => Command::Help,
+        _ => Command::Unknown,
     }
 }
 
@@ -95,7 +102,7 @@ fn theme(text: &str) -> Command {
     let widget = Widget::from_name(first).or(first.eq_ignore_ascii_case("full").then_some(Widget::Fullmap));
     let of = if widget.is_some() { rest } else { text }.trim_matches('"').trim();
     let (package, pack) = of.split_once('/').map_or((None, of), |(package, pack)| (Some(name(package)), pack));
-    if name(pack).is_empty() { Command::Help } else { Command::Act(Action::UseTheme(widget, package, name(pack))) }
+    if name(pack).is_empty() { Command::Unknown } else { Command::Act(Action::UseTheme(widget, package, name(pack))) }
 }
 
 /// The name as somebody wrote it, with quotes or without.
@@ -128,8 +135,12 @@ mod tests {
         assert_eq!((parse("stats"), parse("version")), (Command::Stats, Command::Version));
         assert_eq!((parse("reset"), parse("RESET All")), (Command::Act(Action::Reset), Command::Act(Action::ResetAll)));
         assert_eq!((parse("who"), parse("who 11")), (Command::Who(1), Command::Who(11)));
+        for help in ["", " ", "help", "HELP"] {
+            assert_eq!(parse(help), Command::Help);
+        }
         for wrong in [
-            "",
+            "foo",
+            "help me",
             "reset me",
             "edit on",
             "compass on",
@@ -146,7 +157,7 @@ mod tests {
             "layer",
             "layer trees",
         ] {
-            assert_eq!(parse(wrong), Command::Help, "{wrong}");
+            assert_eq!(parse(wrong), Command::Unknown, "{wrong}");
         }
     }
 
@@ -165,7 +176,7 @@ mod tests {
         assert_eq!(parse("theme zip moon"), Command::Act(Action::ZipTheme(Name::new("moon"))));
         assert_eq!(parse("theme zip"), theme(None, None, "zip"));
         for wrong in ["theme minimap", "theme a/", "theme \"\"", "theme minimap a/"] {
-            assert_eq!(parse(wrong), Command::Help, "{wrong}");
+            assert_eq!(parse(wrong), Command::Unknown, "{wrong}");
         }
         assert_eq!(parse("skin chalk"), Command::Act(Action::Themes));
         assert_eq!(parse("layout"), Command::Act(Action::Themes));

@@ -142,6 +142,11 @@ pub fn client_size(window: HWND) -> Option<[f32; 2]> {
     (ok && r.right > 0 && r.bottom > 0).then_some([r.right as f32, r.bottom as f32])
 }
 
+pub fn is_minimized(window: HWND) -> bool {
+    // SAFETY: a window that is gone is none.
+    unsafe { IsIconic(window) != 0 }
+}
+
 /// The clock that input events carry.
 pub fn milliseconds() -> u32 {
     // SAFETY: takes nothing.

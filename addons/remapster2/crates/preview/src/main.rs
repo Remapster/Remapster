@@ -215,6 +215,11 @@ fn run() -> Result<(), String> {
                     core.done(Done::Pins { pins, applied: Vec::new(), good: true });
                 }
                 Done::More => {}
+                // Nobody plays here who could be new.
+                Done::Files(mut files) => {
+                    files.first_start = false;
+                    core.done(Done::Files(files));
+                }
                 Done::Say(line) | Done::Console(line) | Done::Log(line) => eprintln!("{line}"),
                 done => core.done(done),
             }

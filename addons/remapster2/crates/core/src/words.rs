@@ -1,7 +1,7 @@
 //! Everything that is written besides names: `data/words.toml`, and what a player has in a file of their own over that.
 use crate::{
     read::{Mistake, Reader},
-    state::Layer,
+    state::{Chord, Layer},
     theme::named,
 };
 
@@ -46,14 +46,14 @@ impl Word {
     }
 }
 
-/// In the order of `Word`.
+/// In the order of `Word`, and what `note` adds for the key of the full map.
 #[derive(Clone, Debug, Default, PartialEq)]
-pub struct Words(Vec<String>);
+pub struct Words(Vec<String>, String);
 
 impl Words {
     /// Those that we ship.
     pub fn ours() -> Self {
-        let mut words = Self(vec![String::new(); Word::ALL.len()]);
+        let mut words = Self(vec![String::new(); Word::ALL.len()], String::new());
         words.read(OURS);
         words
     }
@@ -72,6 +72,17 @@ impl Words {
     pub fn get(&self, word: Word) -> &str {
         self.0.get(word as usize).map_or("", |w| w)
     }
+
+    /// The same, with this key for the full map in `note`.
+    pub fn with_key(&self, key: Option<Chord>) -> Self {
+        Self(self.0.clone(), key.map_or_else(String::new, |key| format!(" ({})", key.shown())))
+    }
+
+    /// What stands beside a button while the mouse is on it.
+    pub fn note(&self, word: Word) -> String {
+        let key = if word == Word::Full { self.1.as_str() } else { "" };
+        format!("{}{key}", self.get(word))
+    }
 }
 
 #[cfg(test)]
@@ -80,7 +91,7 @@ mod tests {
 
     #[test]
     fn a_file_of_a_player_goes_over_ours_which_has_all() {
-        let mut words = Words(vec![String::new(); Word::ALL.len()]);
+        let mut words = Words(vec![String::new(); Word::ALL.len()], String::new());
         assert_eq!(words.read(OURS), (vec![], vec![]));
         assert_eq!(words, Words::ours());
         let mistakes = words.read("shops = \"L\u{e4}den\"\nshopz = \"x\"\n").0;

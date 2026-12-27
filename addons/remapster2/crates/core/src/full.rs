@@ -25,6 +25,9 @@ const HISTORY: usize = 32;
 /// How long "No map yet" stays after a click, in seconds, and how much of that it takes to fade.
 const SAID: f32 = 2.5;
 const FADE: f32 = 0.4;
+/// So long a menu of the game has to stay open, in seconds, for a map that somebody asks for meanwhile to show over it. A command is
+/// typed in such a menu too, and that one closes at once.
+const LINGERS: f32 = 0.2;
 
 const MIDDLE: [f32; 2] = [UNITS / 2.0; 2];
 
@@ -98,6 +101,8 @@ pub struct Full {
     /// The last frame: which map, and how it lay on the screen.
     shown: Option<(MapId, View)>,
     number: u32,
+    /// It was asked for while a menu of the game was open, so many seconds ago, and the menu is still there.
+    asked: Option<f32>,
 }
 
 impl Default for Full {
@@ -117,6 +122,7 @@ impl Default for Full {
             said: 0.0,
             shown: None,
             number: 0,
+            asked: None,
         }
     }
 }
@@ -158,11 +164,23 @@ impl Full {
         (self.said / FADE).min(1.0)
     }
 
-    /// Always opens the same way: the player's map, all that is drawn on it, not pinned.
-    pub fn toggle(&mut self) {
-        let open = !self.open;
-        self.close();
+    /// Always opens the same way: the player's map, all that is drawn on it, not pinned. One that a menu of the game hides is asked
+    /// for and not closed.
+    pub fn toggle(&mut self, menu_open: bool) {
+        let open = !self.open || !self.visible(menu_open) && self.asked.is_none();
+        if !self.open || !open {
+            self.close();
+        }
         self.open = open;
+        self.asked = (open && menu_open).then_some(0.0);
+    }
+
+    /// Somebody who asks for it under a menu that stays open wants to see it now: only a pinned one shows there.
+    pub fn wait(&mut self, passed: f32, menu_open: bool) {
+        self.asked = self.asked.filter(|_| menu_open).map(|waited| waited + passed);
+        if self.asked.is_some_and(|waited| waited >= LINGERS) {
+            (self.pinned, self.asked) = (true, None);
+        }
     }
 
     pub fn close(&mut self) {

@@ -47,6 +47,8 @@ pub struct Snapshot {
     pub eye: Option<Eye>,
     /// One of the game's own menus or dialogs is open.
     pub menu_open: bool,
+    /// The player's character has no HP left. The game has a menu open until they are raised or go home.
+    pub fallen: bool,
     /// The mouse, in back-buffer pixels.
     pub mouse: Option<[f32; 2]>,
     /// The index of the player's target, while the game shows that it is one.
@@ -257,6 +259,14 @@ impl Cell {
 impl fmt::Display for Cell {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         write!(f, "({}-{})", Self::letter(self.column), Self::number(self.row))
+    }
+}
+
+impl Chord {
+    /// As people write it: Alt+M.
+    pub fn shown(self) -> String {
+        let large = |key: &str| key[..1].to_ascii_uppercase() + &key[1..];
+        self.to_string().split('+').map(large).collect::<Vec<_>>().join("+")
     }
 }
 

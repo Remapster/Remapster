@@ -108,6 +108,12 @@ pub struct Core {
     names_of_themes: PerWidget<String>,
     /// Something for the player to read.
     says: Option<String>,
+    /// How the player writes our command, which each launcher has in another way.
+    pub command: &'static str,
+    /// Nobody has played with the map before, and nothing was said yet.
+    greets: bool,
+    /// The pack's index was read, or cannot be.
+    indexed: bool,
     /// The game's own compass is not one that can be hidden.
     cannot_hide: bool,
     /// Chat has said that the game's clock goes with it.
@@ -192,7 +198,7 @@ struct Coming {
 impl Core {
     /// It shows nothing before `Done::Files`.
     pub fn new() -> Self {
-        Self { strength: 1.0, ours: PerWidget::new(Theme::ours), ..Self::default() }
+        Self { strength: 1.0, ours: PerWidget::new(Theme::ours), command: "rmap", ..Self::default() }
     }
 
     /// Takes what the tile thread finished.
@@ -202,7 +208,7 @@ impl Core {
             Done::More | Done::Say(_) | Done::Console(_) | Done::Log(_) => {}
             Done::Paper { version, part, pixels } => self.paper.drawn(version, part, pixels),
             Done::Index(index) => {
-                self.index = index;
+                (self.index, self.indexed) = (index, true);
                 self.paper.forget();
                 self.broken.clear();
                 self.marks = Marks::new(&self.index);
@@ -273,6 +279,7 @@ impl Core {
     /// Something in the files is new.
     fn files(&mut self, files: Files) {
         let first = self.files.is_none();
+        self.greets |= files.first_start;
         self.shared = files.shared.clone().unwrap_or(std::mem::take(&mut self.shared));
         if let Some((who, own)) = files.own.clone() {
             (self.own, self.own_of) = (own, who);
@@ -300,6 +307,22 @@ impl Core {
         self.dots.watch_only(watched.map_or(&[], |names| names));
         self.zoom_for = None;
         self.lay_out();
+    }
+
+    /// Tells a new player once how to go on, as there is nothing to see of all this.
+    fn greet(&mut self, zone: u16) {
+        if !self.greets || !self.indexed || !self.known() || self.says.is_some() {
+            return;
+        }
+        self.greets = false;
+        let command = self.command;
+        let opens = self.behaviour.open.map_or_else(|| format!("{command} full"), |key| key.shown());
+        // Without a pack there is another line in chat.
+        let none = self.index.format != 0 && self.index.zones.get(&zone).is_none_or(|zone| zone.maps.is_empty());
+        let start = if none { "This zone has no map yet. " } else { "" };
+        self.says = Some(format!(
+            "{start}{opens} opens the full map, and a right click on it a menu with pins and settings. {command} lists the commands."
+        ));
     }
 
     /// Finds the place of everything on this screen, and asks for its pictures when they are others.
@@ -584,7 +607,7 @@ impl Core {
             Action::ToggleFull if self.can_show() => {
                 (self.edit, self.panel) = (None, None);
                 self.pins.window = None;
-                self.full.toggle();
+                self.full.toggle(self.menu_open);
             }
             Action::ToggleFull => {}
             Action::CloseFull => self.full.close(),
@@ -628,6 +651,8 @@ impl Core {
                     self.panel = None;
                     self.pins.add(id, at);
                     self.show_pins();
+                    // A window with a name to write opens, and people write. Chat would say it to everybody around.
+                    self.pins.window.iter_mut().for_each(|window| window.field = Some(Field::new("")));
                 }
             }
             Action::EditPin(pin) => {
@@ -965,6 +990,10 @@ impl Core {
         }
         let now = &Snapshot { visible: now.visible && self.known(), ..*now };
         (self.visible, self.menu_open, self.number) = (now.visible, now.menu_open, now.number);
+        if now.visible {
+            self.full.wait(passed, now.menu_open);
+            self.greet(now.zone);
+        }
         self.target = now.target;
         self.dots.after(passed, now);
         self.can_scan = now.can_scan;
@@ -975,8 +1004,9 @@ impl Core {
         }
         self.close_what_ended(now);
         self.hits.opens = self.behaviour.open;
-        // While a menu hides it, or before it opens, the key would change nothing that can be seen.
-        self.hits.toggles = !self.types() && self.can_show() && (!now.menu_open || self.full_visible());
+        // In a menu the key may be the game's. A fallen player has one open all the time, in which there is nothing to type.
+        let has_key = !now.menu_open || now.fallen || self.full_visible();
+        self.hits.toggles = !self.types() && self.can_show() && has_key;
         if self.full_visible() {
             self.full_map(passed, now, list);
         } else {
@@ -1592,6 +1622,7 @@ impl Core {
             self.find_places();
         }
         let Some(files) = &self.files else { return };
+        let words = &files.words.with_key(self.behaviour.open);
         let minimap = self.arranged(Widget::Minimap, &files.worn[Widget::Minimap]);
         let compass = self.arranged(Widget::Compass, &files.worn[Widget::Compass]);
         let Some(layout) = Layout::new(&minimap, self.screen) else { return };
@@ -1599,19 +1630,19 @@ impl Core {
         let mut all = Widget::ALL.map(|widget| {
             let Worn { theme, pictures, .. } = &files.worn[widget];
             match widget {
-                Widget::Minimap => layout.art(&minimap, &files.words, &self.marks.pictures, *pictures),
+                Widget::Minimap => layout.art(&minimap, words, &self.marks.pictures, *pictures),
                 Widget::Fullmap => ArtRequest {
                     widget,
                     files: *pictures,
                     css: theme.css(),
-                    items: sheet::items(widget, theme, &files.words, layout.scale, &self.marks.pictures),
+                    items: sheet::items(widget, theme, words, layout.scale, &self.marks.pictures),
                     ..Default::default()
                 },
                 Widget::Compass if shows_compass => ArtRequest {
                     widget,
                     files: *pictures,
                     css: compass.css(),
-                    items: sheet::items(widget, &compass, &files.words, layout.scale, &[]),
+                    items: sheet::items(widget, &compass, words, layout.scale, &[]),
                     ..Default::default()
                 },
                 Widget::Compass => ArtRequest { widget, ..Default::default() },
