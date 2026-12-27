@@ -1,6 +1,8 @@
-# Cartographer, map 195/15, round r0
+# Cartographer, map 195/15, round r1
 
-No remarks and no findings were open.
+## This round
+- F001, fixed: ten holes that drop to 195/16 are drawn in the bone pits, three each in the north, west and south halls and one in the middle chamber. They are 8 px wide, a little over the 6 to 7 px of the data, so that the fill shows. I looked at two of the ten from below in 3D and saw the shafts; the other eight rest on the walkable data and the finding.
+- Nothing else changed.
 
 ## What I drew
 - The whole map as built walls on whole px. The layout repeats four times round (928,992), so I drew one quarter from the traced lines and pictures and turned it. Most lines therefore have new ids, though they run within about 1 px of the traced ones.
@@ -11,7 +13,7 @@ No remarks and no findings were open.
 
 ## Left out or changed on purpose
 - The four broken walls close their doorways, as on the game map, though the walkable data joins the floor there.
-- Piers between the hall niches, 2 yalm corner notches of the small chambers, two shallow piers in the eastern halls, bone beds, slabs and coffins.
+- Piers between the hall niches, 2 yalm corner notches of the small chambers, two shallow piers in the eastern halls, bone beds without a hole, slabs and coffins.
 - The floor data that sticks out behind walls, such as at (1248,918).
 - The bend of the corridor past the exit.
 
