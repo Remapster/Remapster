@@ -1,0 +1,196 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1c396fdf0bfd6974fef88c6ced7ef1dd7aaeb94b",
+    "features.geojson": "ca23a88983131334d8b495b2cf618a99babb6fc3",
+    "frame.json": "942664b6b8ca7171d79e732ff76fe30969ab24ea",
+    "trim.json": "fda305e6e5c9c3e0b675e419f17ab019ac109370",
+    "walkable.geojson": "e7e93c127a675a4cb7b4bb44888a910f0c2f779a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-beach-centre",
+   "text": "The beach west of the north ship lies under the cliff edge of the high ground, 7 yalm and more down, and no way leads up or in. The game map shows it as plain land. The data has floor there, so it is drawn with its floor and paler lines (F-03).",
+   "applies_to": {
+    "box": [
+     1026,
+     812,
+     1090,
+     920
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-beach-east",
+   "text": "The beach north of the high ground at I-7: nobody gets there, so its lines are paler. Its floor stops straight at x 1216, where the data stops (F-04); the land goes on as an outline only, as on the game map.",
+   "applies_to": {
+    "box": [
+     1150,
+     770,
+     1220,
+     854
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-land",
+   "text": "The land in the north-east and the two coasts at the top are outlines without floor: nobody walks there on this map. The coasts go on past the data to about y 746, after the game map, and end free there on purpose.",
+   "applies_to": {
+    "box": [
+     838,
+     744,
+     1408,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spur-floor",
+   "text": "Three small pieces of data floor behind the cut rock spurs, at (868,776), (1052,776) and (1244,1036), are left out: the spurs close the way. So the listed passages to 55/8 at (1052,768) and (1078,768) have no floor here; the second lies in the water. The listed way to 55/3 at (1050,1284) is floating wreckage, no way.",
+   "applies_to": {
+    "box": [
+     850,
+     764,
+     1262,
+     1052
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "The five closed round shapes at the gates and the small one at (881,1137) are solid rock, no holes. Each gate is open between its boulder and the cliff; the plank gate itself is not drawn.",
+   "applies_to": {
+    "box": [
+     760,
+     936,
+     1224,
+     1236
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ships",
+   "text": "The three ships are floor. One line across each deck marks the stern deck, about 2.6 yalm higher, with a gap at the stairs. More stairs lead up to the bow deck: (1106,884), about (815,1150) and (1048,1262), over most of the width. Side rails, the narrow side galleries, masts and cabins under the stern are left out.",
+   "applies_to": {
+    "box": [
+     762,
+     814,
+     1124,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plank-bridges",
+   "text": "Twelve plank bridges over the water, straightened. Loose planks in the water are left out. All of the paper outside the coast lines round the islands and ships, and the bays between, is sea.",
+   "applies_to": {
+    "box": [
+     704,
+     768,
+     1344,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-tunnel",
+   "text": "The way round the west gate, east of the rock at (866,960), is a short open tunnel through the cliff. The 3D view shows it from both ends and the data has level floor in it. The game map shows solid rock there. It stays drawn.",
+   "applies_to": {
+    "box": [
+     854,
+     936,
+     884,
+     982
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1c396fdf0bfd6974fef88c6ced7ef1dd7aaeb94b",
+    "features.geojson": "ca23a88983131334d8b495b2cf618a99babb6fc3",
+    "frame.json": "942664b6b8ca7171d79e732ff76fe30969ab24ea",
+    "trim.json": "fda305e6e5c9c3e0b675e419f17ab019ac109370",
+    "walkable.geojson": "e7e93c127a675a4cb7b4bb44888a910f0c2f779a"
+   },
+   "outputs": {
+    "drawing.svg": "ee40fb69dd22c0d62840125e46ac310306c57683"
+   }
+  }
+ ]
+}

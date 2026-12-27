@@ -1,0 +1,21 @@
+# Ilrusi Atoll (55/4), cartographer, r0
+
+No remarks and no findings were given.
+
+## Drawn
+- Beaches, caves and islands as natural ground; the three ships and the plank bridges as laid floor.
+- Shores follow the ground 0.3 yalm above the water, simplified. The lines were drawn new along the traced ones, so they do not carry the traced ids.
+- Five gate boulders and one rock pillar as closed shapes, the two ridges as rock. All five gates are open.
+- Four ledges round the two high grounds beside the north ship, where the game map has them too.
+- The corridor to 55/8 at (992,832) goes on past the edge and fades.
+- A tunnel round the west gate at (866,960) that the game map leaves out; the 3D view and the heights show it open.
+
+## Left out on purpose
+- Floor behind the three cut rock spurs, and the listed passages at (1052,768), (1078,768) and (1050,1284).
+- On the ships: rails, side galleries, masts, cabins. Loose planks in the water.
+- Slopes and humps inside the islands, up to about 3 yalm, that have no clear edge; the game map draws none.
+
+## Unsure
+- The two northern beaches: I judged from the heights and the game map that nobody gets there. The data counts them as walkable. Their lines are paler.
+- The eastern one ends in a straight floor edge at x 1216, where the data stops.
+- The coasts north of y 768 come from the game map alone.
