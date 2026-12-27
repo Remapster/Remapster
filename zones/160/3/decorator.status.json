@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "46f3566d2d1b1d5d4375d96568f897a21d12d5e7",
+    "edges.geojson": "60b92dac65e403993eda2ff83cce71c8f511a50b",
+    "features.geojson": "e4a59d6074a3e9789210e20d36ae6a7a7cc71365",
+    "frame.json": "dc91ab38da5d0ab7b333ff8d763c7c22bfd9c080",
+    "trim.json": "0aa0ebb50603e2d521d70a004b47b8e25c50ad0f",
+    "walkable.geojson": "133594a39d613cac727e764c6354158db8da2b5e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -78,14 +96,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-things-left-out",
-   "text": "Left out because the game map draws none and they are about 8 px or smaller: two single stone pillars at (788, 1152) and (819, 1138), and the two stone lanterns before the grate at (906, 949) and (906, 971). The hanging banners and cloths are overhead and are left out too.",
+   "id": "ruin-sizes",
+   "text": "The ruin in the low hall (F001) is drawn from the finding's positions and this map's heights; the drawing of 160/2 was not in the folder. If its sizes or line class differ, send the attributes of stone-m1 to stone-m5 and stone-m4-top and they will be copied. The west round stone touches the big block, as in the data. The game map draws none of these stones, nor the lanterns (F003). Banners and cloths hang overhead and are left out.",
    "applies_to": {
     "box": [
      780,
-     940,
-     912,
-     1174
+     1130,
+     826,
+     1172
     ]
    },
    "for": [
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "02175afb1e7ae4085bc95d3fee7572266263d605",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "46f3566d2d1b1d5d4375d96568f897a21d12d5e7",
+    "edges.geojson": "60b92dac65e403993eda2ff83cce71c8f511a50b",
+    "features.geojson": "e4a59d6074a3e9789210e20d36ae6a7a7cc71365",
+    "frame.json": "dc91ab38da5d0ab7b333ff8d763c7c22bfd9c080",
+    "trim.json": "0aa0ebb50603e2d521d70a004b47b8e25c50ad0f",
+    "walkable.geojson": "133594a39d613cac727e764c6354158db8da2b5e"
+   },
+   "outputs": {
+    "decor.svg": "23b3f9ccfe2f7f67780290155c697224cd08a30e",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

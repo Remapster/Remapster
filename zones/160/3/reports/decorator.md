@@ -1,16 +1,16 @@
-# Decorator, map 160/3 (Den of Rancor), round r0
+# Decorator, map 160/3 (Den of Rancor), round r1
 
-There were no remarks and no findings.
+## Findings
+- F001, fixed: the stone ruin in the low hall is drawn as five stones, with the round pillar on the big block.
+- F003, fixed: the two lanterns at the grate are drawn as small circles.
 
-## Drawn
-- Two one-way arrows, `drop-west` and `drop-east`, where the north corridors drop into the low hall. The ground falls about 6 to 7 yalm on a very steep face.
+The floorplan changed only under the ruin; the two one-way arrows of round r0 stay as they were.
 
 ## Not drawn, and why
 - Water: the map has none.
 - Labels: the game map prints only the title, and there are no exits to other zones. Passages get no name.
 - Stairs: the slopes have no lines across them in the texture, so they are ramps.
-- Two small pillars in the low hall and two stone lanterns at the grate: about 8 px or smaller, and not on the game map.
 
 ## Unsure
-- That the two drops work one way only is judged from their steepness, not tried in the game.
-- The pillars and lanterns could be added as small shapes if the editors want them.
+- The drawing of 160/2 was not in the folder. Positions of the stones come from F001, sizes from this map's heights; sizes and line width should be compared with 160/2.
+- That the two drops into the low hall work one way only is judged from their steepness, not tried in the game.
