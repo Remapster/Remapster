@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "177/6",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -105,6 +105,45 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    837,
+    751,
+    1211,
+    1305
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3",
+    "wall-tb7da6",
+    "wall-te8125",
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "177/6 is drawn as natural ground, the other six maps of the palace as built",
+   "text": "Floor and walls here are natural (rm-f-floor_field, rm-s-wall). My earlier finding F001 asked for the opposite on 177/9 and was wrong: I had seen only the bare corridors of three maps then. All nine maps have the same worn stone, but it is a building. mg view shows bands of six-sided tiles and moulded pillars round the oval halls (177/7 at 896,896, yaw 90), tile bands and ornament on the walls (177/1 at 1024,416, yaw 90) and carved doors (177/3 at 1152,896, yaw 270). The corridors repeat one ribbed piece, and the game map draws them straight. So the ground is laid stone (W-01, W-02, F-01), and 177/1, 177/2, 177/3, 177/4, 177/7 and 177/8 are drawn so. Z-01 wants one hand. Right: all floor as rm-f-floor_built, the short way past the passage too, and all walls as rm-s-wall_built: long straight corridors with cut corners, the halls as smooth rounds without the half columns, the small rooms as straight-edged crosses, as on 177/2. The tiled middles then have the same colour as the floor round them and need no shape of their own. The hall door at (896, 1088) is 18 px wide, with a short wall on each side, as at (832, 1152) on 177/2. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
+   "status": "open"
   }
  ]
 }
