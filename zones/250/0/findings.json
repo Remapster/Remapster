@@ -51,6 +51,45 @@
     "I-11": "Pakhroib's hut, basin and platform edge right; door _6yc lies at the hut's gold edge (R-06); leader clear"
    },
    "summary": "The map is close to the game map in shape, landmarks and names, and every walkable way is open and easy to follow. One thing misleads: the shut way south of the auction looks like an open exit. The rest are blemishes at the quay gates, the Village Gate and one leader."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:05Z",
+   "reviewed": {
+    "decor.svg": "baa7892ae63fbfeeb6bf7301a26c92116fec4216",
+    "drawing.svg": "457342e73b56a011c5c59234e152e478906257f9",
+    "labels.json": "479176fd87d441973b953b8ed086c264df6c0115",
+    "map.svg": "698b09c253e1cfd7e44748276faac81f957edf5f"
+   },
+   "coverage": {
+    "F-6": "unchanged, coast and rock right",
+    "G-6": "unchanged, piers and leader right",
+    "F-7": "unchanged, shore closed",
+    "G-7": "both quay gates now read as open gateways with posts, clear of the agency and walls",
+    "H-6": "unchanged, coast joins the quay",
+    "I-6": "unchanged, coast and rocks right",
+    "H-7": "the gate's east post stands just inside the quay's edge, clear of the wall; tunnel unchanged",
+    "I-7": "unchanged, Celodehki's hut and leader right",
+    "D-7": "unchanged, auction hut and stalls right",
+    "E-7": "unchanged, platform edge and ring closed",
+    "D-8": "wall-23 starts cleanly on the rock line; dead-end tunnel paler behind it",
+    "E-8": "stub now closed by wall-23, joined at both ends; the real way east stays open",
+    "H-8": "unchanged, walkway open over the dashed ledge",
+    "I-8": "unchanged, M & P's hut and leader right",
+    "F-8": "unchanged, tunnel mouths open",
+    "G-8": "unchanged, stair right",
+    "F-9": "palisade now on both sides of an open gateway, joined to the rock; the lookout on top hides its end, as it stands on that post",
+    "G-9": "unchanged, tunnel and clearing edge right",
+    "F-10": "unchanged, exit way open and fading",
+    "G-10": "unchanged, clearing's corner closed",
+    "H-10": "unchanged, tunnel and south platform right",
+    "I-10": "unchanged, Ryuhkowa's leader crosses the tunnel as accepted before",
+    "H-11": "Mihgo's leader clear of the chimney, dot inside the hut",
+    "I-11": "unchanged, Pakhroib's hut and basin right; Mihgo's leader passes on bare paper",
+    "J-10": "unchanged, clearing's foot closed, leaders on bare paper"
+   },
+   "summary": "All four findings are fixed and nothing new came up. The map follows the game map, its ways are open where people walk and closed where they do not, and names and leaders are clear."
   }
  ],
  "findings": [
@@ -72,7 +111,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shut way south of the auction looks open",
@@ -94,6 +133,13 @@
      "changed": [
       "wall-23"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-23 runs across the mouth and joins the rock line on both sides, as on the game map; the tunnel behind is paler"
     }
    ]
   },
@@ -113,7 +159,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two gates on the quay read as barriers",
@@ -136,6 +182,13 @@
       "quay.gate-west",
       "quay.gate-east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "each gate has a post at both ends and is open in the middle; one sees that people walk through"
     }
    ]
   },
@@ -154,7 +207,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "West half of the Village Gate's palisade is not drawn",
@@ -176,6 +229,13 @@
      "changed": [
       "wall-24"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-24 runs from the rock to the gate post under the lookout; the gateway between the two halves stays open"
     }
    ]
   },
@@ -194,7 +254,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Mihgo's leader grazes a chimney",
@@ -216,6 +276,13 @@
      "changed": [
       "house.mihgo"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader now stands about 5 px clear of the chimney's ring and still ends well inside the hut"
     }
    ]
   }

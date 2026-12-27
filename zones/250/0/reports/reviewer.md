@@ -1,11 +1,9 @@
-# Review r0, map 250/0 (Kazham)
+# Review r1, map 250/0 (Kazham)
 
-One medium finding (the shut way south of the auction looks open) and three low ones.
+All four findings are fixed; no new ones.
 
-Unsure of:
+Still unsure of, none of it raised:
 
-- The auction's south tunnel: the walkable floor stops at its stub, and 3D shows a rope fence and roots, but the fence seems to have a gap. I go by the data and by the game map, whose rock line runs across.
-- The two quay gates: the game map draws them as lines, so I only ask that they read as gates.
-- The Village Gate's west palisade: the game map leaves it out, 3D shows it.
-- Ryuhkowa's leader crosses three lines. I accept it, as the game map takes the same way.
-- The lookout at the Village Gate: the surveyor calls it gold on the game map, but the fill is unclear there, so paper is accepted.
+- Ryuhkowa's leader crosses three lines. Accepted, as the game map takes the same way.
+- The west half of the Village Gate's palisade is on the map from the 3D view; the game map leaves it out.
+- The lookout at the Village Gate has the paper colour, as its fill is unclear on the game map; the surveyor calls it gold.
