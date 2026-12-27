@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f16b4480e873d58a55298d00f9ea5da8322108fc",
+    "frame.json": "ad7627dc0f55451d48e7c417a3d6bfaa27f068fb",
+    "walkable.geojson": "355a4d629898368f4f20b8179d398ecc2316f8e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-walls",
+   "text": "The stairs, three pairs of flights each round a corner, have no wall lines in the preview, although solid walls stand on both sides (seen in 3D at the first pair, taken to be the same at the others): other tracing settings and cut heights did not bring them. Draw both walls straight on, joining the lines before and after. Stairs, in map units: 156-163 x 209-221 and 163-174 x 221-227 (from 16 down to 8 yalms); 242-253 x 221-227 and 253-259 x 227-240 (8 to 0); 210-221 x 253-259 and 221-227 x 259-270 (8 to 0).",
+   "applies_to": {
+    "box": [
+     156,
+     208,
+     259,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-partitions",
+   "text": "The six halls look like open squares in the picture, because the 3 yalm cut goes through their partitions, which are real walls up to the ceiling. The wall lines and the gaps in walkable.geojson show where they stand. The game map draws only the square halls, no partitions.",
+   "applies_to": {
+    "box": [
+     240,
+     240,
+     336,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-doors",
+   "text": "The thin dark strips in the halls are the 18 doors (r_tobira02), closed in the data and cut at 3 yalms. They are openings, not walls. The floor behind them, listed in brief.md as six separate pieces, is the inner part of each maze hall.",
+   "applies_to": {
+    "box": [
+     240,
+     240,
+     336,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rubble",
+   "text": "Rubble heaps (kuzure) block three corridors, about (224,192), (288,222) and (288,320). Behind each the floor goes on for about 25 map units and turns a corner, black in the picture, but nobody reaches it. The game map draws the corridor at x 224 up to about the rubble, and neither of the two at x 288.",
+   "applies_to": {
+    "box": [
+     220,
+     164,
+     296,
+     348
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ladder-shaft",
+   "text": "The black square in the small side chamber is a shaft with a wooden railing round it and a ladder (r_hasigo01) going down 20 yalms, to -12. The data has no walkable floor at its foot, and brief.md lists no exit or passage there. It is a hole in the floor, not a pillar.",
+   "applies_to": {
+    "box": [
+     204,
+     286,
+     208,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-door-south",
+   "text": "On the south side of the chamber at (192,288) a closed double door stands at about y 297, seen in 3D. It is not in the list of doors (the listed _0s0 is on the north side). Behind it is a short piece of floor nobody reaches. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     188,
+     296,
+     196,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-to-coast",
+   "text": "The corridor west of (160,192) lies past the zone line to Misareaux Coast, about 80 map units long in the picture. The game map draws only its first piece, to about x 140.",
+   "applies_to": {
+    "box": [
+     79,
+     188,
+     163,
+     208
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "map-2-passages",
+   "text": "The stubs at (320,240) and (320,304) are the passages to map 28/2, open there. The data of this map stops at them.",
+   "applies_to": {
+    "box": [
+     316,
+     239,
+     324,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f16b4480e873d58a55298d00f9ea5da8322108fc",
+    "frame.json": "ad7627dc0f55451d48e7c417a3d6bfaa27f068fb",
+    "walkable.geojson": "355a4d629898368f4f20b8179d398ecc2316f8e1"
+   },
+   "outputs": {
+    "trim.json": "497caa96eddbd1fd2d5e90cb023aa686b12de1d4"
+   }
+  }
+ ]
+}

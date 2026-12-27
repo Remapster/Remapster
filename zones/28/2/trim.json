@@ -1,0 +1,228 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the whole map: corridors and halls; at the two crossings in the east the upper way lies on top",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      315.5,
+      166,
+      325,
+      179
+     ],
+     "h": [
+      -9,
+      2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      0,
+      315.5,
+      512
+     ],
+     "why": "ceilings of the corridors and halls, west part"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      315.5,
+      206,
+      512,
+      512
+     ],
+     "why": "ceilings of the corridors and the great hall, east part"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      324.5,
+      155,
+      512,
+      206
+     ],
+     "why": "ceiling of the north low way east of the crossing"
+    },
+    {
+     "op": "cut",
+     "h": 11,
+     "box": [
+      315.5,
+      155,
+      324.5,
+      206
+     ],
+     "why": "ceiling of the north upper way: floor at 8 nobody reaches, so a cut over the floor would take the floor too"
+    },
+    {
+     "op": "cut",
+     "h": 11,
+     "box": [
+      315.5,
+      140,
+      334,
+      155
+     ],
+     "why": "ceiling of the north end of the upper way, floor at 8"
+    },
+    {
+     "op": "cut",
+     "h": -3,
+     "box": [
+      298,
+      329,
+      315.5,
+      344
+     ],
+     "why": "ceiling of the south low way west of the crossing, floor at -8"
+    },
+    {
+     "op": "cut",
+     "h": -3,
+     "box": [
+      324.5,
+      329,
+      352,
+      346
+     ],
+     "why": "ceiling of the south low way east of the crossing, floor at -8"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:293",
+      "0:297"
+     ],
+     "why": "two rock doors that hang over the way at (192, 215) and (256, 215); a door is an opening"
+    }
+   ]
+  },
+  {
+   "name": "low-ways",
+   "why": "only the two low ways in the east, floor at -8, which run on under the upper way",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      298,
+      165,
+      352,
+      179
+     ],
+     "h": [
+      -9,
+      2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      298,
+      329,
+      352,
+      346
+     ],
+     "h": [
+      -9,
+      2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -4.5,
+     "box": [
+      298,
+      160,
+      352,
+      180
+     ],
+     "why": "the upper way over the north crossing, and the low way's ceiling"
+    },
+    {
+     "op": "cut",
+     "h": -4.5,
+     "box": [
+      298,
+      329,
+      352,
+      346
+     ],
+     "why": "the upper way over the south crossing, and the low way's ceiling"
+    },
+    {
+     "op": "cut",
+     "h": -50,
+     "box": [
+      0,
+      0,
+      298,
+      512
+     ],
+     "why": "all that halls shows, west"
+    },
+    {
+     "op": "cut",
+     "h": -50,
+     "box": [
+      352,
+      0,
+      512,
+      512
+     ],
+     "why": "all that halls shows, east"
+    },
+    {
+     "op": "cut",
+     "h": -50,
+     "box": [
+      298,
+      0,
+      352,
+      160
+     ],
+     "why": "the north end of the upper way, in halls"
+    },
+    {
+     "op": "cut",
+     "h": -50,
+     "box": [
+      298,
+      180,
+      352,
+      329
+     ],
+     "why": "all that halls shows, between the two low ways"
+    },
+    {
+     "op": "cut",
+     "h": -50,
+     "box": [
+      298,
+      346,
+      352,
+      512
+     ],
+     "why": "the south end of the upper way, in halls"
+    }
+   ]
+  }
+ ]
+}
