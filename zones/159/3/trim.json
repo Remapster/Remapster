@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+ {"name": "halls", "why": "the only storey: corridors, square halls, side chambers, the walled garden and the cave to Den of Rancor",
+  "target": [{"source": "main", "level": 0}],
+  "ops": [
+   {"op": "cut", "above": 2.5, "why": "the ceilings over all corridors, halls and the cave, and the lintels of the doorways, the lowest at 3.0 yalm"},
+   {"op": "notfloor", "box": [270, 184, 400, 293], "h": [3.3, 8.4], "why": "cornices high on the walls, door lintels and shelves in the eastern half, where people walk at -1.5 to 2.1 yalm"},
+   {"op": "notfloor", "box": [205, 236.5, 263, 277], "h": [11.3, 13.8], "why": "cornices high on the walls of the western hall and the junction, where people walk at 8 yalm"},
+   {"op": "notfloor", "box": [160, 218, 212, 241], "h": [19.3, 22], "why": "cornices high on the walls of the entrance corridor, where people walk at 16 yalm"}]}]}

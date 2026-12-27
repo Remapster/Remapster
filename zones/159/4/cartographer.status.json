@@ -1,0 +1,210 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "019ad40d27175bba495f4aeb9b5e4af6468b7410",
+    "features.geojson": "1b0d2e29407c4abb528aa0d5ce69fe1c41a468a1",
+    "frame.json": "f05cec52c3df249dcd314a2b8ab96ed77e3bdc06",
+    "trim.json": "9d8e1fe5538f79fd121d4f6bfcf9b3169fb69ff5",
+    "walkable.geojson": "9e7968328010ef5fb92f577a70f18e74ec4819bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "inner-rooms-open",
+   "text": "The game map draws only a plain square inside each ring of corridors. The data has a small room there, behind door _4f6 (west) and _4f5 (east), so it is drawn, open at its door. From the corridor these doors look like plain wall: they are hidden doors. The paper between the two lines is solid wall. A round vessel, about 1.4 yalm tall, stands in the middle of the west room; the east room has something in the same place, seen in the heights only.",
+   "applies_to": {
+    "box": [
+     804,
+     1124,
+     860,
+     1181
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inner-room-east",
+   "text": "As inner-rooms-open, mirrored, for the east room behind door _4f5.",
+   "applies_to": {
+    "box": [
+     1188,
+     1124,
+     1244,
+     1181
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-rooms",
+   "text": "Four small rooms behind doors _4fw, _4fv, _4fu, _4ft. Each has a porch before its door, 26 px wide, and the opening is the door's true width, 12 px, narrower than on the game map.",
+   "applies_to": {
+    "box": [
+     908,
+     1290,
+     1140,
+     1332
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-north-west",
+   "text": "Stairs, drawn as plain floor. From the hall down: along x 947 to 973 from y 845 to 883, a turn of fanned steps round (947, 883), west along y 883 to 909 from x 947 to 909, a flat landing from x 909 to 883, steps on from x 883 to 845, a turn round (845, 909), then south along x 819 to 845 from y 909 to 945.",
+   "applies_to": {
+    "box": [
+     819,
+     845,
+     973,
+     947
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-north-east",
+   "text": "The same stairs mirrored about x 1024.",
+   "applies_to": {
+    "box": [
+     1075,
+     845,
+     1229,
+     947
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-south-west",
+   "text": "Stairs, drawn as plain floor: along x 819 to 845 from y 1231 to 1267, a turn round (845, 1267), then east along y 1267 to 1293 from x 845 to 883. They climb from the ring of corridors to the south corridor.",
+   "applies_to": {
+    "box": [
+     819,
+     1229,
+     883,
+     1293
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-south-east",
+   "text": "The same stairs mirrored about x 1024.",
+   "applies_to": {
+    "box": [
+     1165,
+     1229,
+     1229,
+     1293
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-columns",
+   "text": "Six round columns stand in the hall, floor to ceiling, each under 9 square yalm. They have no wall line, and the game map does not draw them. The half round pillars along all corridors are left out too, so the walls run straight past them.",
+   "applies_to": {
+    "box": [
+     947,
+     704,
+     1101,
+     826
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-map-2",
+   "text": "The two short bays towards the middle are the passages to map 2. The game map closes them with a wall; here they are open and fade out.",
+   "applies_to": {
+    "box": [
+     883,
+     1135,
+     1165,
+     1169
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "019ad40d27175bba495f4aeb9b5e4af6468b7410",
+    "features.geojson": "1b0d2e29407c4abb528aa0d5ce69fe1c41a468a1",
+    "frame.json": "f05cec52c3df249dcd314a2b8ab96ed77e3bdc06",
+    "trim.json": "9d8e1fe5538f79fd121d4f6bfcf9b3169fb69ff5",
+    "walkable.geojson": "9e7968328010ef5fb92f577a70f18e74ec4819bf"
+   },
+   "outputs": {
+    "drawing.svg": "e4cb94476abd4cd17829765b4099a692e05b13da"
+   }
+  }
+ ]
+}

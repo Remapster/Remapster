@@ -1,0 +1,63 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "temple",
+   "why": "the whole map: one walk that climbs from the low halls to the upper ones, no floor over other floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "ceilings, upper walls and door lintels over the halls, corridors, stairs and small rooms; the lowest lintels, of the two inner rooms, are 2.95 over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      195,
+      236.5,
+      317,
+      304
+     ],
+     "h": [
+      12,
+      15.5
+     ],
+     "why": "tops of the wall mouldings, 3 to 6 yalm over the lower corridors (floor at 9): narrow ledges; the stairs beside them are still at 9 to 10 where the ledges end, so no step leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220.5,
+      316,
+      291.5,
+      333
+     ],
+     "h": [
+      19,
+      25.5
+     ],
+     "why": "tops of the wall mouldings, lintels and shelves, 2 yalm and more over the south corridor and its four small rooms (floor at 17); the stairs at both ends go down from there, so no step leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      175,
+      276,
+      211.5
+     ],
+     "h": [
+      28,
+      32
+     ],
+     "why": "tops of the wall mouldings, about 4 yalm over the north hall and its two ways in (floor at 25); the stairs go down from there, so no step leads up"
+    }
+   ]
+  }
+ ]
+}
