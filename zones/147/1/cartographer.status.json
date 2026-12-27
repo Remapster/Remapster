@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -81,7 +98,7 @@
   },
   {
    "id": "stairs-down",
-   "text": "The four dashed, curved strips are covered stairways from the mud ways (about -1) down to map 147/15 (-14). They end open at the edge of this map's data. The floor past each end is there on the context layer, but the composed preview shows no fade or sides for it. The stairs themselves are the decorator's.",
+   "text": "The four dashed, curved strips are covered stairways from the mud ways (about -1) down to map 147/15 (-14). Past the edge of this map's data each goes on for about 35 px along the true bend of the way on map 147/15, in paper colour on the context layer. compose adds no sides and no fade to these four pieces, so I drew their dashed sides myself; the paler floor comes from compose. The fade to nothing (E-02, E-03) is still missing: it is compose's part, and seems to be skipped where the way runs under floor of this map. The stairs themselves are the decorator's.",
    "applies_to": {
     "box": [
      723,
@@ -139,28 +156,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islet-north",
-   "text": "A grassy islet in the mud, about 2 yalm above it, with a short plank leaning on its north-west side. The plank is not drawn.",
-   "applies_to": {
-    "box": [
-     815,
-     1132,
-     835,
-     1152
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "left-out",
-   "text": "Huts, furnace huts, boulders and islets under about 10 yalm across have no outline, as in the brief and on the game map. The five furnace huts on the south island (876 to 982, 1192 to 1244) could become a landmark.",
+   "text": "Huts, furnace huts and boulders have no outline, as in the brief and on the game map. Nor do the flat reed patches in the mud, which rise less than 1 yalm. The five furnace huts on the south island (876 to 982, 1192 to 1244) could become a landmark.",
    "applies_to": {
     "box": [
      600,
@@ -195,6 +192,145 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "islet-ramp",
+   "text": "A plank ramp leads from the mud up to this islet, from (813,1133) to (819,1139). The islet is open there and the ramp is plain floor with two side edges. Any mud fill has to leave the ramp and the islet free.",
+   "applies_to": {
+    "box": [
+     809,
+     1129,
+     833,
+     1151
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-752-1234",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     746,
+     1227,
+     759,
+     1241
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-826-1242",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     818,
+     1235,
+     832,
+     1249
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-811-1218",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     805,
+     1211,
+     818,
+     1225
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-840-1170",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     834,
+     1163,
+     847,
+     1177
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-854-1174",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     847,
+     1167,
+     862,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-724-1346",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     717,
+     1340,
+     731,
+     1353
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -211,6 +347,21 @@
    },
    "outputs": {
     "drawing.svg": "bc2e2215aeec7683652523661e0e6416c647d6ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   },
+   "outputs": {
+    "drawing.svg": "26b03145c6bc436d91a4a7b1671823b15ce5bbed"
    }
   }
  ]
