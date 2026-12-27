@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -198,7 +198,30 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #436",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ecf9fce208578541dd11e90e72b215b2360ca055",
+      "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814",
+      "labels.json": "14a4d1d646d5b428dc8c5aaa39f037919d5a1320",
+      "map.svg": "c0f243f2ca9b7778186894e3c7bb126b57d68f45"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast fades while the hill line beside it stays dark"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -211,7 +234,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     },
+     "cartographer": {
+      "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     },
+     "decorator": {
+      "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814",
+      "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -254,6 +305,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 3 started: regeneration ticket #436; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
