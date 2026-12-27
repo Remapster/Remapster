@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -153,7 +153,35 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #403",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f35060161fd00749d7fee368ebe6c38520a0d373",
+      "drawing.svg": "9197f0f0a25fe8995a1e0a0578bfbfa9f2c117cc",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "78d93ff6f085bfc08aa5dbc64183b8cb700ad866"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-7/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "the corridor walls are cut off square at the warps"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-rooms-only": "556f580587ba",
+      "decorator:north-rooms-only": "04732433f677",
+      "reviewer:north-rooms-only": "28b339037e72",
+      "surveyor:north-rooms-only": "69409e81e3b9"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -166,7 +194,48 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:north-rooms-only",
+     "cartographer:north-rooms-only",
+     "decorator:north-rooms-only",
+     "reviewer:north-rooms-only"
+    ],
+    "remarks": {
+     "surveyor:north-rooms-only": "69409e81e3b9",
+     "cartographer:north-rooms-only": "556f580587ba",
+     "decorator:north-rooms-only": "04732433f677",
+     "reviewer:north-rooms-only": "28b339037e72"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "surveyor.feedback.json": "3882b2e557bc6d8a4ddcfb732e14e22651aebd86",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "7add84f631ba40e31ae00b526e4b7062f3bc9914",
+      "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "trim.json": "c0d15b5cd57a609d640fd62028ebb5ad29edaebc",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     },
+     "decorator": {
+      "decorator.feedback.json": "ea9c5cff84e477cdb4ea4318ab8aa90ace6b9542",
+      "drawing.svg": "9197f0f0a25fe8995a1e0a0578bfbfa9f2c117cc",
+      "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+      "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+      "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+      "trim.json": "c0d15b5cd57a609d640fd62028ebb5ad29edaebc",
+      "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -204,6 +273,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 3 started: regeneration ticket #403; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
