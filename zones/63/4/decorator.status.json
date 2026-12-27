@@ -1,0 +1,124 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "04eb588629bbab6db4ba3e93ae4c88f7e1353376",
+    "edges.geojson": "700111bfd8b4aeeee623e6f532308c4336bc3302",
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "trim.json": "5850f5f599b6a26cf042f276936c32c367e94e63",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-colour",
+   "text": "The lava lake and the six lava pits are filled with rm-f-canopy (#d1ac64), a darker ochre. M-04 says lava stays ochre, so the red rm-f-lava of tokens.css is not used. No other ochre class is named for lava; this one stands out from floor and land, as the darker areas of the game map do.",
+   "applies_to": {
+    "box": [
+     864,
+     994,
+     994,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits-drawn",
+   "text": "The six small filled shapes in the round caves are lava pits. The game map leaves them out, the texture map shows them. They have the same fill as the lake.",
+   "applies_to": {
+    "sub_area": "lava-pits"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars-left-out",
+   "text": "Two rock pillars in the lake, at about (896, 1080) and (968, 1040), are left out on purpose, as on the game map: nobody reaches them.",
+   "applies_to": {
+    "box": [
+     878,
+     1026,
+     978,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only its title, and the brief lists no exits and no place names.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-sides-differ",
+   "text": "In the preview the ways past the passages at (800, 1024) and (736, 1280) have solid sides, the other five dashed ones. All seven are tunnels in rock. If E-02 wants them alike, floor-2 and floor-5 need data-covered=\"yes\".",
+   "applies_to": {
+    "box": [
+     720,
+     980,
+     812,
+     1318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "04eb588629bbab6db4ba3e93ae4c88f7e1353376",
+    "edges.geojson": "700111bfd8b4aeeee623e6f532308c4336bc3302",
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "trim.json": "5850f5f599b6a26cf042f276936c32c367e94e63",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   },
+   "outputs": {
+    "decor.svg": "d04e08c20d2d7c1f8e44e39141ad3e6f2b158bfe",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
