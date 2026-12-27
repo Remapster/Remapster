@@ -310,6 +310,18 @@
       2,
       0
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "coast.north-west now ends at (742, 560) and coast.north-east at (1412, 598); both fade out over their last piece, as in the south. water.sea fades with them: west of the reef it ends at about x 600 to 660, and in the east it thins out into open sea below about y 612. The coast beside the reef has not moved. The tunnels of 54/1 at (1860-1984, 480-590) and of 54/3 at (410-500, 880-980) are clear of the sea.",
+     "changed": [
+      "coast.north-west",
+      "coast.north-east",
+      "water.sea"
+     ]
     }
    ],
    "role": "decorator",
@@ -346,6 +358,20 @@
      "zone": [
       2,
       0
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "The assumed coast between the headland and the reef is gone. West of the reef a short line, coast.reef-west, fades out at (634, 1078). The sea is now two waters with paper between them, and both tunnels lie clear of it. The cove has not moved and keeps its full strength; the south point has not moved either and fades at its end as before. What differs from the finding: the north side of the headland, coast.headland, fades from about x 342 and ends at x 400, not east of x 440. compose fades a coast where the sea's edge leaves it, and farther east that edge would run into the tunnel of 54/3. The 3D view shows no water north of the headland there. coast.south-west is split in three (coast.headland, coast.south-west, coast.south-point) so that the fade stays off the cove.",
+     "changed": [
+      "coast.south-west",
+      "coast.headland",
+      "coast.south-point",
+      "coast.reef-west",
+      "water.sea"
      ]
     }
    ],
