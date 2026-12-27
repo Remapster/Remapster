@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the one floor of the map: corridors, chambers and the ramps between them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings and roofs over the corridors"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "door_normal_ll",
+      "door_normal_rr",
+      "door_rock_ll",
+      "door_rock_rr",
+      "_door_boss_ka1"
+     ],
+     "why": "door leaves and the sign over the big door, which stand in the openings; the frames stay"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_tank_base"
+     ],
+     "why": "the pot hanging over the floor of the chamber at 294, 249"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "door_kansi",
+      "_tank_base",
+      "_boss_kazari4"
+     ],
+     "why": "tops of the ornaments beside the doors, of the hanging pot and of the poles in the boss hall"
+    }
+   ]
+  }
+ ]
+}

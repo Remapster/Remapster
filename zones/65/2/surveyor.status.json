@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.999; all floor 0.995); marked not floor, in none of these shares: 23.4 m.u.² of reached floor: caves.ops[3] 23.4 (tops of the ornaments beside the doors, of the hanging pot and of the poles in the boss hall); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-west",
+   "text": "A drop inside the junction, which the wall lines do not have: the upper floor in the northwest (-42.1) ends about 3.7 yalm over the lower floor in the southeast (-45.7). Draw the ledge from wall to wall, about (px) 980,942 - 986,932 - 992,925 - 1000,922 - 1008,924. People can only go down here, from northwest to southeast. The game map leaves the junction open.",
+   "applies_to": {
+    "box": [
+     243,
+     228,
+     254,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-east",
+   "text": "The same drop mirrored: the upper floor in the northeast (-41.9) ends about 3.7 yalm over the lower floor in the southwest (-45.6). Draw the ledge from wall to wall, about (px) 1106,917 - 1114,919 - 1120,924 - 1125,931 - 1126,938. People can only go down here, from northeast to southwest. The game map leaves the junction open.",
+   "applies_to": {
+    "box": [
+     275,
+     227,
+     284,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-end-northeast",
+   "text": "The tunnel west of the chamber at (296, 184) is cut straight at x = 288: the zone's geometry ends there in an open mouth, so leave the wall open. The data names no exit or passage here; where it leads is not known to the surveyor. The game map stops north of the chamber, at about y = 179, just past the door at (296, 176).",
+   "applies_to": {
+    "box": [
+     287,
+     180,
+     300,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end-not-on-game-map",
+   "text": "The game map ends in the west at the door at (208, 328). The data has more floor behind it, all on one level with the rest: the long hall with four short dead ends and the round chamber. The trim shows it all, as every walkable floor shows. The round chamber has no other way out in the data.",
+   "applies_to": {
+    "box": [
+     151,
+     310,
+     208,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors",
+   "text": "The door leaves are removed, so that the seven doors are openings; the wooden frames stay and show as a short dark bar across the way. That bar is no wall. The doorway is narrower than the tunnel: take its width from the brief.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pot",
+   "text": "A large pot hung on posts over small jars is removed here, for the floor under it. The brief lists its top as the upper-level piece P8: it is no floor, draw none. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     292,
+     247,
+     295,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-pieces",
+   "text": "The map has one level. All 24 pieces of level 1 are small: tops of ornaments beside the doors, of poles and of the pot, and bulges of the cave wall. Draw none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "raised-sides",
+   "text": "Some chambers rise in soft steps of 1 to 2 yalm towards one side, the east side at (297, 184), (297, 217) and (297, 249) and the west side at (261, 249) and (310, 184). The short wall lines inside the first ones are these steps, not walls.",
+   "applies_to": {
+    "box": [
+     259,
+     180,
+     316,
+     254
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   },
+   "outputs": {
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a"
+   }
+  }
+ ]
+}
