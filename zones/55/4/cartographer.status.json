@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1c396fdf0bfd6974fef88c6ced7ef1dd7aaeb94b",
+    "features.geojson": "ca23a88983131334d8b495b2cf618a99babb6fc3",
+    "frame.json": "942664b6b8ca7171d79e732ff76fe30969ab24ea",
+    "trim.json": "fda305e6e5c9c3e0b675e419f17ab019ac109370",
+    "walkable.geojson": "e7e93c127a675a4cb7b4bb44888a910f0c2f779a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -83,7 +100,7 @@
   },
   {
    "id": "spur-floor",
-   "text": "Three small pieces of data floor behind the cut rock spurs, at (868,776), (1052,776) and (1244,1036), are left out: the spurs close the way. So the listed passages to 55/8 at (1052,768) and (1078,768) have no floor here; the second lies in the water. The listed way to 55/3 at (1050,1284) is floating wreckage, no way.",
+   "text": "Three small pieces of data floor behind the cut rock spurs, at (868,776), (1052,776) and (1244,1036), are left out: the spurs close the way. So the listed passages to 55/8 at (1052,768) and (1078,768) have no floor here; the second lies in the water. The listed way to 55/3 at (1050,1284) is floating wreckage; the real way is the gangplank at the bow of the south ship.",
    "applies_to": {
     "box": [
      850,
@@ -139,7 +156,7 @@
   },
   {
    "id": "plank-bridges",
-   "text": "Twelve plank bridges over the water, straightened. Loose planks in the water are left out. All of the paper outside the coast lines round the islands and ships, and the bays between, is sea.",
+   "text": "Twelve plank bridges over the water, straightened, and a thirteenth at (1076,1295) that leads off this map. Loose planks in the water are left out. All of the paper outside the coast lines round the islands and ships, and the bays between, is sea.",
    "applies_to": {
     "box": [
      704,
@@ -158,13 +175,32 @@
   },
   {
    "id": "west-tunnel",
-   "text": "The way round the west gate, east of the rock at (866,960), is a short open tunnel through the cliff. The 3D view shows it from both ends and the data has level floor in it. The game map shows solid rock there. It stays drawn.",
+   "text": "The way round the west gate at (866,960) is a short tunnel through the cliff, open at both ends. The game map shows solid land there, so it is drawn as a covered way (E-08), with its two sides dashed.",
    "applies_to": {
     "box": [
      854,
      936,
      884,
      982
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-gangplank",
+   "text": "The passage to 55/3 is the gangplank at the bow of the south ship, door _1j6, at about (1074,1285). Its label belongs there, not at the brief's (1050,1284). The game map draws the hull closed.",
+   "applies_to": {
+    "box": [
+     1066,
+     1280,
+     1090,
+     1322
     ]
    },
    "for": [
@@ -190,6 +226,21 @@
    },
    "outputs": {
     "drawing.svg": "ee40fb69dd22c0d62840125e46ac310306c57683"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1c396fdf0bfd6974fef88c6ced7ef1dd7aaeb94b",
+    "features.geojson": "ca23a88983131334d8b495b2cf618a99babb6fc3",
+    "frame.json": "942664b6b8ca7171d79e732ff76fe30969ab24ea",
+    "trim.json": "fda305e6e5c9c3e0b675e419f17ab019ac109370",
+    "walkable.geojson": "e7e93c127a675a4cb7b4bb44888a910f0c2f779a"
+   },
+   "outputs": {
+    "drawing.svg": "1a5a84ef23199795007e96c6f15eece4531e6d3b"
    }
   }
  ]
