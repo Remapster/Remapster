@@ -1,0 +1,231 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ae0fd8921b17cfb9b672b2419a77dde4352484c4",
+    "features.geojson": "5cf1a5fdd0b38c61a41f39864d380b2fc716ca18",
+    "frame.json": "3844a1b40cbd6f501281d9cf631f4034fae13059",
+    "trim.json": "215a56f2a9da061fc62943f31b5703bfb4bae99a",
+    "walkable.geojson": "e15c50cc1dfc514716c636f595b71604ef0c88b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-shafts",
+   "text": "All five towers: the middle chamber is drawn as plain floor, as on the game map. In 3D there is an open shaft round a square ring there, but the data has invisible floor across it that counts as walkable, so it is not marked as a pit. The machine in the middle can be a landmark: centres (1024,576), (512,960), (1536,960), (768,1536), (1280,1536). The ring, about 1.4 yalm high with ramps on four sides, has no ledge.",
+   "applies_to": {
+    "box": [
+     995,
+     547,
+     1053,
+     605
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-false-doors",
+   "text": "The two alcoves beside each tower chamber are closed towards that chamber, as on the game map. The walkable data runs through, but 3D views of the north and west towers show blank walls and shut doors there; the other three towers are drawn the same way by their matching floor.",
+   "applies_to": {
+    "box": [
+     960,
+     560,
+     1000,
+     592
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-link-doors",
+   "text": "The way from the link corridor into the tower chamber is drawn open in all five towers, as the game map and the walkable data have it. In the 3D model a door stands shut there in the north tower (1024,608) and the south-east tower (1280,1504), and none in the west, east and south-west towers. Neither door is in the brief's list.",
+   "applies_to": {
+    "box": [
+     1014,
+     600,
+     1034,
+     616
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-warp-chamber",
+   "text": "The game map draws a hexagonal chamber on both sides of each tower. The data has floor for one only, so one is drawn and the other side ends at a closed stub: north tower (1120,576), west (512,864), east (1536,1056), south-west (672,1536), south-east (1184,1536).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-chambers",
+   "text": "The two small chambers the game map draws at about (1003,1324) and (1043,1324) are left out: the data has no floor there. The same goes for similar small chambers it draws beside the west and east chambers.",
+   "applies_to": {
+    "box": [
+     990,
+     1310,
+     1058,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-south-hall",
+   "text": "The hall below the balcony, with a round chamber on each side, is not on the game map. It lies 6 yalm under the balcony at (1024,1412) and no walkway leads to it, so the drawing shows it cut off. I did not confirm whether players can drop from the balcony; no arrow is asked for.",
+   "applies_to": {
+    "box": [
+     944,
+     1392,
+     1104,
+     1440
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "balcony-under",
+   "text": "The floor under the balcony's lip runs on for only 2 to 3 px. The covered wall there is left out, as there is no room for its dashes beside the rim.",
+   "applies_to": {
+    "box": [
+     1010,
+     1402,
+     1038,
+     1422
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-exits",
+   "text": "The brief lists no exits or passages, so svgq reach has no start and calls the whole palace an island. That is expected.",
+   "applies_to": {
+    "box": [
+     416,
+     480,
+     1632,
+     1632
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-south-end",
+   "text": "The central corridor ends at (1024,1146) at a large door with a crystal on it, unlike the false doors elsewhere. No exit, passage or door is listed there, so the wall is closed. If it is a way out, the wall has to be opened.",
+   "applies_to": {
+    "box": [
+     1014,
+     1136,
+     1034,
+     1150
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-stairs",
+   "text": "Two flights of steps in the central corridor, going down to the south, at about y 1081 to 1093 and y 1107 to 1119, between x 1017 and 1031. The floor there is plain in the drawing.",
+   "applies_to": {
+    "box": [
+     1017,
+     1078,
+     1031,
+     1122
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-ledges",
+   "text": "The free lines inside the west, east and south chambers are ledges beside ramps and the raised walk (0 to 6 and 4 to 6 yalm). Their open ends are where the ramps start; the small closed shapes beside the round cells are solid pillars.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ae0fd8921b17cfb9b672b2419a77dde4352484c4",
+    "features.geojson": "5cf1a5fdd0b38c61a41f39864d380b2fc716ca18",
+    "frame.json": "3844a1b40cbd6f501281d9cf631f4034fae13059",
+    "trim.json": "215a56f2a9da061fc62943f31b5703bfb4bae99a",
+    "walkable.geojson": "e15c50cc1dfc514716c636f595b71604ef0c88b3"
+   },
+   "outputs": {
+    "drawing.svg": "e2c85bde67567ee5f1571c9b6c48305cc8a35db0"
+   }
+  }
+ ]
+}
