@@ -101,8 +101,16 @@ pub struct Full {
     /// The last frame: which map, and how it lay on the screen.
     shown: Option<(MapId, View)>,
     number: u32,
-    /// It was asked for while a menu of the game was open, so many seconds ago, and the menu is still there.
-    asked: Option<f32>,
+    asked: Option<Asked>,
+}
+
+/// Somebody asked for the map while a menu of the game was open, and the menu is still there.
+#[derive(Debug)]
+struct Asked {
+    /// Seconds since then.
+    waited: f32,
+    /// The menu hid an open map. If that menu was only the line of the command, it was asked to close.
+    was_open: bool,
 }
 
 impl Default for Full {
@@ -164,21 +172,28 @@ impl Full {
         (self.said / FADE).min(1.0)
     }
 
-    /// Always opens the same way: the player's map, all that is drawn on it, not pinned. One that a menu of the game hides is asked
-    /// for and not closed.
+    /// Always opens the same way: the player's map, all that is drawn on it, not pinned. What becomes of one that a menu of the game
+    /// hides `wait` finds out.
     pub fn toggle(&mut self, menu_open: bool) {
-        let open = !self.open || !self.visible(menu_open) && self.asked.is_none();
-        if !self.open || !open {
+        let (was_open, hidden) = (self.open, self.open && !self.visible(menu_open) && self.asked.is_none());
+        if !hidden {
             self.close();
+            self.open = !was_open;
         }
-        self.open = open;
-        self.asked = (open && menu_open).then_some(0.0);
+        self.asked = (self.open && menu_open).then_some(Asked { waited: 0.0, was_open });
     }
 
-    /// Somebody who asks for it under a menu that stays open wants to see it now: only a pinned one shows there.
+    /// Somebody who asks for it under a menu that stays open wants to see it now: only a pinned one shows there. A menu that is gone
+    /// at once was the line of the command, and before that line the map was open or not.
     pub fn wait(&mut self, passed: f32, menu_open: bool) {
-        self.asked = self.asked.filter(|_| menu_open).map(|waited| waited + passed);
-        if self.asked.is_some_and(|waited| waited >= LINGERS) {
+        let Some(asked) = &mut self.asked else { return };
+        asked.waited += passed;
+        if !menu_open {
+            if asked.was_open {
+                self.close();
+            }
+            self.asked = None;
+        } else if asked.waited >= LINGERS {
             (self.pinned, self.asked) = (true, None);
         }
     }
@@ -189,6 +204,7 @@ impl Full {
 
     pub fn toggle_pin(&mut self) {
         self.pinned = self.open && !self.pinned;
+        self.asked = None;
     }
 
     /// It cannot be seen now. A press that is still on it ends here, as its release may never come.
