@@ -13,6 +13,7 @@ import logging
 import os
 
 from . import alternate as AL
+from . import byhand
 from . import layout as LY
 from .imgio import json_text
 
@@ -34,7 +35,7 @@ def _places(data):
 def text(bundle, read):
     """The file's text for the map whose files `read` gives (name: bytes or None); None when it has no label of its own to keep."""
     data = read('labels.json')
-    if data is None:
+    if data is None or byhand.left('labels.json', data) == data:       # a `fresh` left it: the places are in the file that is there
         return None
     units, labels = _places(data)
     patch = read(AL.PATCH)
@@ -64,7 +65,11 @@ def for_decorator(bundle, run=None):
     if data is None or (os.path.exists(os.path.join(bundle.zone, 'labels.json')) and H.for_role(bundle, 'decorator', run)):
         return None
     try:
-        return json_text(LY.px_labels(data.decode('utf-8')))
+        doc, labels = LY.px_labels(data.decode('utf-8')), AL._read(os.path.join(bundle.zone, 'labels.json'))
+        if labels:                                # what an editor removed since does not come back
+            doc = byhand.keep({'units': 'px', 'removed': LY.px_labels(labels.decode('utf-8')).get('removed', [])}, doc)[0]
+            doc.pop('removed', None)
+        return json_text(doc)
     except BROKEN as e:                           # it helps, and stops no run
         logging.getLogger('mapgen').warning(f'{os.path.join(bundle.zone, FILE)}: not given to the decorator: {e}')
         return None

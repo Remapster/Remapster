@@ -27,7 +27,7 @@ import subprocess
 import sys
 import time
 
-from . import osys, zonefile
+from . import byhand, osys, zonefile
 from . import svgpatch as P
 from .bundle import work_root
 from .imgio import atomic_write, json_text
@@ -333,7 +333,12 @@ def start(bundle, of, found, client=None):
     copy = lambda n: blob(bundle, have[n], n, of.map)
     atomic_write(_path(bundle, IGNORE), ''.join(f'/{n}\n' for n in (*FILES, BUILT)))      # first: git never sees the files
     labels = json.loads(copy('labels.json'))
-    labels['labels'] = [x for x in labels['labels'] if x.get('type') != 'exit']
+    # a name that an editor placed or removed on the original: an ordinary one here, or none (SPEC 50)
+    labels['labels'] = byhand.unmarked(x for x in labels['labels'] if x.get('type') != 'exit')
+    labels.pop(byhand.REMOVED, None)
+    mine = _read(_path(bundle, 'labels.json'))
+    if mine and byhand.left('labels.json', mine) == mine:          # what a `fresh` left of this map's own
+        atomic_write(_path(bundle, 'labels.json'), json_text(byhand.keep(json.loads(mine), labels)[0]))
     for n, data in (('labels.json', json_text(labels)), ('trim.json', copy('trim.json'))):
         if not os.path.exists(_path(bundle, n)):  # else somebody made one for this map
             atomic_write(_path(bundle, n), data)

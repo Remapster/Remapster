@@ -201,6 +201,7 @@ class Doc:
         self.errors, self.whole = [], [0, 0]
 
 
+BY_HAND, REMOVED = 'data-by-hand', 'removed'      # on a shape of decor.svg that a person changed ("1") or removed (docs/mapgen/EDITOR.md)
 TONE = 'data-tone-'                     # on drawing.svg's root: the tone points an agent set (tone.py)
 
 
@@ -271,7 +272,7 @@ def from_px(root, kind='drawing'):
             if k not in ('id', 'data-name'):
                 wrong('an area group has only an id and a data-name', f'{aid} ({k})')
         for el in g:
-            if local(el) in (None, 'desc', 'title'):
+            if local(el) in (None, 'desc', 'title') or el.get(BY_HAND) == REMOVED:
                 continue
             layer = (_drawing_layer if kind == 'drawing' else _decor_layer)(el, wrong)
             twin = copy.deepcopy(el)
@@ -507,11 +508,13 @@ def px_labels(text):
     if isinstance(doc, dict) and doc.get('units') == 'px':
         return doc
     labels = doc.get('labels', []) if isinstance(doc, dict) else doc
-    labels = labels_scaled(labels, PX)
-    for lab in labels:
+    out = {'units': 'px', 'labels': labels_scaled(labels, PX)}
+    if isinstance(doc, dict) and doc.get('removed'):        # by a person (SPEC 50)
+        out['removed'] = labels_scaled(doc['removed'], PX)
+    for lab in out['labels'] + out.get('removed', []):
         if isinstance(lab.get('note'), str):              # where the game map prints it
             lab['note'] = px_text(lab['note'])
-    return {'units': 'px', 'labels': labels}
+    return out
 
 
 def px_box(b):

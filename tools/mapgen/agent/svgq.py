@@ -166,6 +166,7 @@ LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 28), 
               'water': (28, None), 'sea': (36, None), 'grid': (42, None)}
 STYLE_CLASS = {'label.exit': 'exit', 'label.exit.city': 'exit_city', 'label.exit.field': 'exit',
                'label.exit.residential': 'exit'}
+LOOK_SIZE = 0.3, 4.0      # the smallest and the largest share of its style's size that a label may have
 TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door', 'building': 'building',
               'water_name': 'water', 'sea': 'sea', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
@@ -505,9 +506,10 @@ class Item:
     area_id = None
 
 
-def for_addon(el):
-    """Whether it is one of map.svg's hidden groups, the same shapes again for the addon (SPEC 41): nothing to look at."""
-    return el.get('data-for') == 'addon'
+def unseen(el):
+    """Whether it is one of map.svg's hidden groups, the same shapes again for the addon (SPEC 41), or a shape that an editor removed
+    (SPEC 50): nothing to look at."""
+    return el.get('data-for') == 'addon' or el.get('data-by-hand') == 'removed'
 
 
 class Doc:
@@ -531,14 +533,14 @@ class Doc:
         self.areas = [] if self.layered else [g.get('id') for g in tops if g.get('id')]
         self.items, self.by_id = [], {}
         for el in self.root.iter():
-            if isinstance(el.tag, str) and el.get('id') and not any(for_addon(a) for a in (el, *el.iterancestors())):
+            if isinstance(el.tag, str) and el.get('id') and not any(unseen(a) for a in (el, *el.iterancestors())):
                 self.by_id.setdefault(el.get('id'), el)
         self._walk(self.root, (self.k, 0.0, 0.0, self.k, 0.0, 0.0), None, None, None)
 
     def _walk(self, node, m, area, layer, parent):
         for el in node:
             tag = local(el)
-            if tag in (None, 'defs', 'desc', 'title', 'metadata', 'style', 'symbol') or for_addon(el):
+            if tag in (None, 'defs', 'desc', 'title', 'metadata', 'style', 'symbol') or unseen(el):
                 continue
             mm = compose(m, transform_matrix(el.get('transform'))) if el.get('transform') else m
             lay = el.get('data-layer') or layer
@@ -1418,7 +1420,11 @@ def label_layout(lab):
     lb = lab.get('label') or {}
     cls = label_class(lab)
     size, sub_px = LABEL_SIZE[cls]
-    step, line = (SEA_LINE, SEA_LINE) if cls == 'sea' else (size, size * 1.05)
+    look = lab.get('look') if isinstance(lab.get('look'), dict) else {}
+    own = look.get('size', 1)                      # a person's (docs/mapgen/SPEC.md 50)
+    own = min(max(own, LOOK_SIZE[0]), LOOK_SIZE[1]) if isinstance(own, (int, float)) and not isinstance(own, bool) else 1
+    size, sub_px, sea_line = size * own, sub_px and sub_px * own, SEA_LINE * own
+    step, line = (sea_line, sea_line) if cls == 'sea' else (size, size * 1.05)
     sub_size = sub_px if sub_px else size * 0.67
     text = text_of(lb.get('text'))
     sub = text_of(lb.get('sub'))
@@ -1568,16 +1574,27 @@ def labels_file(a):
     return p
 
 
+def removed_labels(path):
+    """The ids of the labels that an editor removed (`removed` in labels.json)."""
+    if not path or not os.path.exists(path):
+        return set()
+    with open(path, encoding='utf-8') as fh:
+        doc = json.load(fh)
+    return {lab.get('id') for lab in doc.get('removed', [])} if isinstance(doc, dict) else set()
+
+
 def exit_labels(near=None):
     """The exit labels compose draws: exits.json beside this file, else beside `near` (a labels file given with -l)
-    or in its folder's parent, in px. Their zone names are resolved where the repository is found (text_of)."""
+    or in its folder's parent, in px, without those that an editor removed. Their zone names are resolved where the repository is found
+    (text_of)."""
+    gone = removed_labels(near or placed('labels.json'))
     nd = os.path.dirname(os.path.abspath(near)) if near else None
     for d in (HERE, nd, os.path.dirname(nd) if nd else None):
         p = os.path.join(d, 'exits.json') if d else None
         if p and os.path.exists(p):
             with open(p, encoding='utf-8') as fh:
                 doc = json.load(fh)
-            exits = [e for e in doc.get('exits', []) if e.get('label')]      # not the passage stubs: no text
+            exits = [e for e in doc.get('exits', []) if e.get('label') and e.get('id') not in gone]      # not the passage stubs: no text
             if doc.get('units') == 'map':
                 exits = json.loads(json.dumps(exits))
                 for e in exits:

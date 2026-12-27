@@ -30,6 +30,7 @@ CHECKED = ('walkable.geojson',)
 FEEDBACK = '*.feedback.json'
 FROM_ORIGINAL = ('drawing.svg', 'decor.svg', 'labels.json', FEEDBACK)
 PICTURE = 'renders/map.webp'
+RUN = 'mapgen-artifacts/run.json'           # each run of a map writes it anew, and nothing else does (artifacts.py)
 WORLD = 'zones/world.json'
 MAP_FILE = re.compile(r'zones/(\d+)/(\d+)/(.+)')
 ZONE_FILE = re.compile(r'zones/(\d+)/zone\.json')

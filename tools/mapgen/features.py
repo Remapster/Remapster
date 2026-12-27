@@ -28,6 +28,7 @@ from tools.gatherers.gatherers import RidLinks
 from . import collision, zonefile
 from .bundle import feature, zone_dir
 from .frame import project, remapster_entry, zone_doc
+from .imgio import atomic_write
 from .params import settings_path
 
 KINDS = {'_': 'door', 'z': 'zone_line', 'm': 'sub_area', '@': 'lift', 'e': 'event'}
@@ -435,8 +436,5 @@ def save_ornaments(bundle, frame, gen, client_date, repo='.', write_repo=True):
     doc['generated'] = gen
     bundle.write_json(doc, 'ornaments.json')
     if committed:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, 'w', encoding='utf-8') as fh:
-            json.dump(doc, fh, indent=2, ensure_ascii=False)
-            fh.write('\n')
+        atomic_write(path, json.dumps(doc, indent=2, ensure_ascii=False) + '\n')
     return doc

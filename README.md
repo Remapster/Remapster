@@ -18,6 +18,7 @@ At the root are `mg` (mapgen), `mgpy` (Python with its packages) and `xi` (the m
 - **Make a map:** [install it with Claude](docs/mapgen/NEW-COMPUTER.md) ([by hand](docs/mapgen/INSTALL.md)), then start Claude Code in the repository and ask for the map: "draw Rabao". It works by [the coordinator skill](.claude/skills/remapster-coordinator/SKILL.md). The commands are in [`tools/mapgen/README.md`](tools/mapgen/README.md).
 - **How the maps look**: [the style guide](.claude/skills/remapster-style-guide/index.html), pages to open in a browser.
 - **The terms** we use for maps, runs and roles: [the terminology skill](.claude/skills/remapster-terminology/SKILL.md).
+- **Edit the labels of a map by hand:** [`docs/map-editor.md`](docs/map-editor.md). It needs neither the game nor Claude.
 - **Change how maps look:** [`docs/style/README.md`](docs/style/README.md).
 - **Use the addon:** below.
 

@@ -69,14 +69,22 @@ def covered_share(pts, over, start, floor):
     return n / max(sum(len(h) > 0 for h in over), 1)
 
 
+MODELS = True          # False: ask no models, what the map had stands (the map editor, which never changes a way)
+
+
 def triangles(bundle, ways):
     """[(tri, h) near each way] from the map's models, in map units and yalm; None without them."""
+    if not MODELS:
+        return None
     from . import extract as X
     from .frame import project
     try:
         sc = X.scene(bundle)
     except (Exception, SystemExit) as e:          # another computer, without the game or the cache
-        log.warning(f'compose: no models to tell what lies over the ways past the exits ({type(e).__name__}: {e})')
+        if isinstance(e, FileNotFoundError):
+            log.warning('compose: the game is not on this computer, so what lies over the ways past the exits stays as the map had it')
+        else:
+            log.warning(f'compose: no models to tell what lies over the ways past the exits ({type(e).__name__}: {e})')
         return None
     frame, out = bundle.frame(), [([], []) for _ in ways]
     r, k = frame['record'], frame['s']            # the ways' boxes in the world, so that few points have to be projected

@@ -15,9 +15,9 @@ On Windows that is so far:
   - `bake.exe`, built by `mg install` with `-mcpu=baseline` and `-ffp-contract=off`, bakes the same bytes as on Linux on four made-up terrains, up to 950,000 spans. No real map was tried, because no game files may be on that VM.
   - rsvg-convert draws 48/0, 231/0 and 246/0 at 2048 px into the same PNG files as on Linux, with `PANGOCAIRO_BACKEND=fc`.
   - The doctor's checks of Git Bash beside `git.exe`, of a `claude.exe` in `.local\bin` but not on `PATH`, of the `claude.cmd` of npm, of the memory, and of a work root longer than 60 characters, on a network share, or on a drive that is not there.
+- tried on GitHub's Windows runner (2026-12-27), and works: the clone with the sparse checkout (step 0), and `compose` and `picture` without the game, claude or Recast. The `renders/map.webp` of 16 maps of all kinds have the same bytes as on Linux. In five of the `map.svg` some corners of the shading lie up to 0.15 map units elsewhere, and in a sixth one path begins at another corner. The picture does not show it.
 - **not tried**:
   - a user without administrator rights;
-  - the clone from GitHub with the sparse checkout (step 0);
   - the skill `remapster-install`, with NEW-COMPUTER.md;
   - a work root in a temporary folder.
 
@@ -39,7 +39,7 @@ Windows, in PowerShell (240 seconds the first time on Bev's VM, most of it the f
 .\mg.cmd doctor
 ```
 
-`install` downloads the fonts, rsvg-convert and the compiler for Recast, checks every file against a SHA-256 pinned in the repository, and builds Recast. `install fonts`, `install rsvg` or `install recast` does one of them. `--force` downloads, unpacks and builds again what is there already. `doctor` then checks everything else this page names, and says for each fault how to mend it on your system. It writes nothing. The steps below say what both do, and what to install by hand.
+`install` installs the fonts, downloads rsvg-convert and the compiler for Recast, checks every file against a SHA-256 pinned in the repository, and builds Recast. `install fonts`, `install rsvg` or `install recast` does one of them. `--force` downloads, unpacks and builds again what is there already. `doctor` then checks everything else this page names, and says for each fault how to mend it on your system. It writes nothing. The steps below say what both do, and what to install by hand.
 
 ## What needs what
 
@@ -101,7 +101,7 @@ git sparse-checkout set --no-cone '/*' '!/img/maps/' '!/addons/remapster/img/map
 git checkout master
 ```
 
-Every later command runs from this folder, the repository root. On Windows this clone is **not tried**.
+Every later command runs from this folder, the repository root.
 
 ## 1. uv and Python
 
@@ -224,13 +224,13 @@ Everything mapgen writes outside git (the runs, the caches rebuilt from the DATs
 
 Composed maps and the style previews use Crimson Pro (upright and italic) and Uncial Antiqua, both free from Google Fonts. Without them `rsvg-convert` falls back to another serif and the labels change size. See `docs/style/README.md`.
 
-`mg install fonts` downloads them from a pinned commit of github.com/google/fonts, checks each file's SHA-256, and installs them for the current user. No administrator is needed.
+`mg install fonts` takes them from `addons/remapster2/themes/paper/paper/fonts/`, checks each file's SHA-256, and installs them for the current user. A file that is missing there, or is another version, comes from a pinned commit of github.com/google/fonts. No administrator is needed.
 
 - Linux: into `~/.local/share/fonts/remapster/` (`$XDG_DATA_HOME/fonts/remapster/`), then `fc-cache`.
 - Windows: into `%LOCALAPPDATA%\Microsoft\Windows\Fonts\`, each named in the user's font list in the registry (`HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Fonts`), as Windows' own "Install" does. `mg install fonts` works there (Bev's Windows 11 VM, 2026-12-22). A user without administrator rights is **not tried**.
 - macOS **(not tried)**: into `~/Library/Fonts/`.
 
-Each file is downloaded into `build/third_party/downloads/fonts/` first, and only a checked one goes into the font folder, in place of a file of the same name and another content. On Windows a font that another program has open cannot be replaced: then the one there stays, and `install fonts` says so. Run it again.
+A download goes into `build/third_party/downloads/fonts/` first. Only a checked file goes into the font folder, in place of a file of the same name and another content. On Windows a font that another program has open cannot be replaced: then the one there stays, and `install fonts` says so. Run it again.
 
 ## 7. The role skills for Codex
 

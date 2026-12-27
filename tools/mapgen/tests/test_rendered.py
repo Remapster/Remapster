@@ -2,6 +2,7 @@
 import fnmatch
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -181,7 +182,8 @@ class Reads(unittest.TestCase):
             folder = os.path.realpath(b.zone) + os.sep
             names = {p[len(folder):].replace(os.sep, '/') for p in opened if p.startswith(folder)}
         known = lambda n: any(fnmatch.fnmatchcase(n, p) for p in RD.FILES + RD.CHECKED)
-        self.assertEqual({n for n in names if not known(n) and not n.startswith('.') and not n.endswith(('.tmp', 'map.png'))}, set())
+        passing = lambda n: n.startswith('.') or n.endswith('map.png') or re.search(r'\.tmp\d*$', n)
+        self.assertEqual({n for n in names if not known(n) and not passing(n)}, set())
         for name in ('drawing.svg', 'decor.svg', 'labels.json', 'title.json', 'heightmap.L0.webp', 'heightmap.L0.json', 'map.svg',
                      'frame.json', 'ornaments.json', 'settings.json'):
             self.assertIn(name, names)

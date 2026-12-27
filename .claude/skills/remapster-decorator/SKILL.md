@@ -19,7 +19,7 @@ The cartographer drew the walls and floors. You add what makes them read as a re
 
 - `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
-- `decorator.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide.
+- `decorator.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide. A remark with `drawings` was made on the map: what its `text` calls the circle, the arrow or the line is there, with its place and shape in px of the 2048 px map, and `pin` is the spot it is about.
 - `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. Yours are `index.html`, `exits.html` (rooms too), `water.html` (landmarks too), `labels.html` and the page of this map's type. Read them in two commands, half of them each, as a longer output is cut, and look at their sheets before you draw; that of `exits` is mostly the cartographer's, open it when you need it.
 - `brief.md`: exits, the ways to the other maps of the zone, markers, water, floor nobody walks, the doors and rooms, and what the earlier roles tell you. Read it once, whole. Where the map is an alternate, "What differs from the original" lists the places to change: the decor and the names are the original's, finished and approved, and you leave the rest of them alone. The steps below are then for those places and the exits only. Take out what lies behind a closed way or another closing (gate, wall, palisade), with its name and arrow (E-11), and the name of each building or room that people can enter on the original but not here; its shape stays (N-15).
 - `drawing.svg`: the floorplan. It is not yours to change.
@@ -85,6 +85,7 @@ Put each thing in the group of its area and name its drawing layer: `water`, `st
 - With a `labels.before.json`, each name keeps its place from there, exits too, before the place the game map prints. Move one only when the drawing under it changed, or a rule or a remark asks for it, then as little as possible, and say why in `note`. An editor's remark always goes before the old place. `svgq.py labels` lists what moved 24 px or more.
 - A leader's dot is its `anchor`: put it in the middle of the shape, clear of every line (N-11), not on the marker or the door. If most buildings on the map have a leader, give the others beside them one too (N-10).
 - The exit labels are in `labels.json` from the start. They are yours: move them and the start of their arrow to fit, and keep their `id` and `link`.
+- A label with `"by_hand": true`, and a shape in `decor.svg` with `data-by-hand="1"`, is an editor's. Leave it as it is and place the rest round it. What an editor removed is in the list `removed` of `labels.json`, or is a shape with `data-by-hand="removed"`: leave both where they are, and never add such a name again. mg puts back what you change there; when something about it is wrong, write that in `handoff.json`.
 
 ## For the other roles
 

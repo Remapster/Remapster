@@ -1,5 +1,6 @@
 """What lies over a way past an exit (overhead.py)."""
 import unittest
+from unittest import mock
 
 import numpy as np
 from shapely.geometry import box
@@ -31,6 +32,10 @@ class OverheadTests(unittest.TestCase):
         self.assertEqual(share(floor, plate(0, 0, 20, 4, 1)), 0)                 # a kerb
         self.assertEqual(share(floor, plate(0, 0, 20, 4, -6)), 0)                # what lies under a bridge
         self.assertLess(share(floor, plate(0, 0, 5, 4, 5)), O.SHARE)             # a gate at its start, open beyond
+
+    def test_without_models_none_are_asked_for(self):
+        with mock.patch.object(O, 'MODELS', False), mock.patch('tools.mapgen.extract.scene', side_effect=AssertionError):
+            self.assertIsNone(O.triangles(None, []))
 
     def test_the_floor_is_followed_down_a_slope(self):
         """A way that goes down 12 yalm: its own floor is nothing over it, and a roof as high as the exit is."""

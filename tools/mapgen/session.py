@@ -583,6 +583,14 @@ def _not_drawn(bundle, role, e):
              'Take it out (a door stays an opening in the wall; stairs go on the decor\'s `stairs`):'] + [f'- {x}' for x in found]) if found else []
 
 
+def _put_back(bundle, role, e):
+    """What agent-out put back of an editor's work after the role's last round (sandbox.take_out, SPEC 50)."""
+    prev = [r for r in runs(bundle, role) if r['round'] < e['round']]
+    back = prev[-1].get('put_back') if prev else None
+    return (['Your last round changed what an editor did by hand; agent-out put it back, in your out/ too. Leave it, and write in handoff.json '
+             'when something about it is wrong:'] + [f'- {x}' for x in back]) if back else []
+
+
 def _not_drawn_review(bundle):
     """The same, of the drawing roles' last rounds, for the reviewer."""
     found = [f'{r} {x}' for r in ('cartographer', 'decorator') for x in (last_run(bundle, r) or {}).get('not_drawn', [])]
@@ -658,6 +666,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
         lines += [f'- keep: {x}' for x in e['keep']]
     lines += _answers(bundle, role)
     lines += _not_drawn(bundle, role, e)
+    lines += _put_back(bundle, role, e)
     lines += _failed(e)
     if k == 0 and not e.get('changed_inputs') and 'notes' in e:
         lines.append(f'Feedback for you, in {role}.feedback.json: {_list(e["notes"])}.')

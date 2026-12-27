@@ -45,7 +45,8 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
                              the original's. Those two are built from it (`mg build`) and not in git. After an edit in them:
                              `mg patch <map>`, then commit the patch (SPEC 46)
   .gitignore                 of an alternate: names the built files
-  labels.json                the decorator's labels (ornament entries; in px when it says "units": "px")
+  labels.json                the decorator's labels (ornament entries; in px when it says "units": "px"). "by_hand": true is on
+                             what an editor changed (`mg edit`), and "removed" has what one took off the map; both stay (SPEC 50)
   ornaments.json             the map's labels and ornaments (docs/ornaments/format.md), for a map that has the file or settings.json
   title.json                 the map's title: texts, size and place as `mg title` found them, and `by_hand`, which is the
                              editors' and goes first (SPEC 43); map.svg has a title only by this file

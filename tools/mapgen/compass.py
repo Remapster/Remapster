@@ -102,13 +102,10 @@ def read(bundle):
     return T.read_json(os.path.join(bundle.zone, FILE), HAND, [f + n for f in ('', FAR) for n in PLACES])
 
 
-def build(bundle, repo='.', dry=False):
-    """compass.json of a map with a drawing, by what is on the map and where its title stands. Returns the line that says what it
-    did, None for a map without a drawing."""
-    alternate.ready(bundle)
-    if not os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
-        return None
-    hand = (read(bundle) or {'by_hand': {}})['by_hand']
+def work_out(bundle, repo='.', hand=None):
+    """(what compass.json gets, a line that says it), by what is on the map and where its title stands. `hand`: in place of the by_hand
+    of the file."""
+    hand = (read(bundle) or {'by_hand': {}})['by_hand'] if hand is None else hand
     zone = WITHOUT.get(int(bundle.map.split('/')[0]))
     compass, there, title = Compass(repo), T.obstacles(bundle, repo), T.standing(bundle, repo)
     if title:
@@ -122,8 +119,17 @@ def build(bundle, repo='.', dry=False):
     else:
         line = f'compass: {got["place"]}' + (f', at {got["size"]:.0%} of its size' if got['size'] != 1 else '')
         line += '' if T.free(mask, compass.box_at(got['at'], got['size'])) else '; it covers something there'
+    return {'format': FORMAT, 'units': 'px', 'generated': got, 'by_hand': hand}, line
+
+
+def build(bundle, repo='.', dry=False):
+    """compass.json of a map with a drawing. Returns the line that says what it did, None for a map without a drawing."""
+    alternate.ready(bundle)
+    if not os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
+        return None
+    doc, line = work_out(bundle, repo)
     if not dry:
-        bundle.write_json({'format': FORMAT, 'units': 'px', 'generated': got, 'by_hand': hand}, FILE)
+        bundle.write_json(doc, FILE)
     return line
 
 

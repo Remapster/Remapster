@@ -60,6 +60,7 @@ FONTS = {     # file: (family, its name in Windows' font list, path in google/fo
     'UncialAntiqua-Regular.ttf': ('Uncial Antiqua', 'Uncial Antiqua (TrueType)', 'ofl/uncialantiqua/UncialAntiqua-Regular.ttf',
                                   '33a5128b59d1c95d4f3788164f4ab3a1196f0a982263cb2cd278c47418366766'),
 }
+FONTS_HERE = os.path.join(CODE, 'addons', 'remapster2', 'themes', 'paper', 'paper', 'fonts')     # the addon has the same files
 FAMILIES = sorted({f[0] for f in FONTS.values()})
 WIN_FONTS_KEY = r'Software\Microsoft\Windows NT\CurrentVersion\Fonts'
 
@@ -433,15 +434,18 @@ def fonts_missing():
 
 
 def install_fonts(force=False):
-    """Download the fonts of the maps (each checked) into the download cache, then put them into the user's own fonts,
-    in place of a file of the same name and another content. Returns their folder. `force`: downloaded again."""
+    """Put the fonts of the maps (each checked) into the user's own fonts, in place of a file of the same name and another
+    content. They are the addon's in this checkout; one that is not there, or is another, is downloaded into the download
+    cache (`force`: again). Returns their folder."""
     import urllib.parse
     folder = fonts_dir()
     os.makedirs(folder, exist_ok=True)
     files = []
     for name, (_, _, path, digest) in FONTS.items():
         url = f'https://raw.githubusercontent.com/google/fonts/{FONTS_COMMIT}/{urllib.parse.quote(path)}'
-        got = get(url, digest, os.path.join(CACHE, 'fonts', f'{digest[:12]}-{name}'), force)
+        got = os.path.join(FONTS_HERE, name)
+        if not os.path.isfile(got) or sha256(got) != digest:
+            got = get(url, digest, os.path.join(CACHE, 'fonts', f'{digest[:12]}-{name}'), force)
         there = os.path.join(folder, name)
         if not os.path.isfile(there) or sha256(there) != digest:   # the same file stays, even with force: a program
             try:                                                      # that has it open keeps it on Windows

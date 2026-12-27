@@ -26,6 +26,7 @@ import tempfile
 from . import advance as A
 from . import alternate as AL
 from . import artifacts as AF
+from . import byhand as BH
 from . import config as C
 from . import downloads as D
 from . import history as H
@@ -457,6 +458,14 @@ def made(bundle, hand=()):
         [os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in files]
 
 
+def _by_hand(bundle):
+    """{file: its bytes} what an editor did in labels.json and decor.svg, which stays (SPEC 50). An alternate's decor.svg goes: it is built
+    from the patch, and nothing of it can stay without one."""
+    names = ['labels.json'] + ([] if AL.is_one(bundle) else ['decor.svg'])
+    found = {n: BH.left(n, AL._read(os.path.join(bundle.zone, n)) or b'') for n in names}
+    return {n: data for n, data in found.items() if data}
+
+
 def _head(repo, path):
     """The file as committed, or None."""
     p = subprocess.run(['git', '-C', repo, 'show', f'HEAD:./{path}'], capture_output=True, stdin=subprocess.DEVNULL)
@@ -485,6 +494,8 @@ def _unexplained(bundle, repo, paths):
         elif how == 'D' and name.startswith(f'{AF.FOLDER}/'):
             continue
         elif how == 'D' and any(fnmatch.fnmatch(name, n) for n in made(bundle)):
+            continue
+        elif how == 'M' and name in ('labels.json', 'decor.svg') and AL._read(os.path.join(bundle.zone, name)) == BH.left(name, _head(repo, path) or b''):
             continue
         elif how in ('??', 'A', 'M') and name == OL.FILE:
             with open(os.path.join(bundle.zone, name), encoding='utf-8') as fh:
@@ -529,6 +540,7 @@ def fresh(bundle, by, repo='.', force=False):
     except A.Stop as e:
         raise SystemExit(str(e)) from None
     places, said = OL.now(bundle)
+    mine = _by_hand(bundle)
     old = os.path.join(bundle.zone, OL.FILE)
     doc, composed = F.load(bundle), os.path.join(bundle.zone, 'map.svg')
     hand = hand_work(composed, repo) if os.path.exists(composed) else []
@@ -545,13 +557,17 @@ def fresh(bundle, by, repo='.', force=False):
     if places:
         atomic_write(old, places)
     for p in drop:
-        os.remove(p)
+        name = os.path.relpath(p, bundle.zone)
+        atomic_write(p, mine[name]) if name in mine else os.remove(p)
+    drop = [p for p in drop if os.path.relpath(p, bundle.zone) not in mine]
     out.append('removed: ' + (', '.join(os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in drop) or 'nothing'))
+    if mine:
+        out.append(f'kept: what an editor did by hand in {", ".join(mine)}')
     n = H.mark_fresh(bundle, by)
     if n:
         out.append(f'history: kept, {n} roles start without it')
-    mine, empty = H.mark_zone_fresh(bundle, by)
-    more = [os.path.relpath(mine, repo)] if mine else []
+    zone_marked, empty = H.mark_zone_fresh(bundle, by)
+    more = [os.path.relpath(zone_marked, repo)] if zone_marked else []
     if empty:
         AF.fresh(os.path.dirname(bundle.zone))
         theirs = os.path.relpath(os.path.join(os.path.dirname(bundle.zone), AF.FOLDER), repo).replace(os.sep, '/')

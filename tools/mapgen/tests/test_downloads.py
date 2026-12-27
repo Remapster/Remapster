@@ -388,6 +388,7 @@ class Fonts(Folder):
             return path
         with mock.patch.object(D, 'fonts_dir', return_value=os.path.join(self.dir, 'fonts')), \
                 mock.patch.object(D, 'CACHE', os.path.join(self.dir, 'cache')), \
+                mock.patch.object(D, 'FONTS_HERE', os.path.join(self.dir, 'addon')), \
                 mock.patch.object(D, 'sha256', side_effect=lambda p: pathlib.Path(p).read_text()), \
                 mock.patch.object(D, 'get', side_effect=get or good) as got, mock.patch.object(D.osys, 'WINDOWS', False), \
                 mock.patch.object(D.osys, 'MACOS', False), mock.patch.object(D.shutil, 'which', return_value=None):
@@ -401,6 +402,14 @@ class Fonts(Folder):
                 self.assertEqual(fh.read(), digest)
         self.assertFalse(self.install()[1].call_args.args[3])
         self.assertTrue(self.install(force=True)[1].call_args.args[3])
+
+    def test_the_addon_s_fonts_need_no_download(self):
+        first, *rest = D.FONTS
+        for name in D.FONTS:
+            self.assertEqual(D.sha256(os.path.join(D.FONTS_HERE, name)), D.FONTS[name][3])
+            self.file(f'addon/{name}', (D.FONTS[name][3] if name != first else 'another version').encode())
+        got = self.install()[1]
+        self.assertEqual([c.args[1] for c in got.call_args_list], [D.FONTS[first][3]])      # only the one that is another
 
     def test_a_user_s_file_stays_until_the_download_is_good(self):
         name = next(iter(D.FONTS))

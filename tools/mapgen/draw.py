@@ -230,8 +230,20 @@ HEAD = (7.0, 5.0, 2.0)      # map units: an arrowhead's length (28 px), width (2
 HEAD_LEAST = 0.75           # the smallest head of a short arrow, as a share of HEAD (21 x 15 px)
 HEAD_LENGTHS = (13.0, 20.0) # map units, tail to tip: up to 52 px an arrow has the smallest head, from 80 px on the whole one
 HOME_ARROW = 12.0           # map units: the longest arrow of an exit to the Residential Area (style guide E-07)
+LOOK = {'size': (0.3, 4.0), 'opacity': (0.0, 1.0), 'glow': (0.0, 3.0)}     # a label's own `look`, the least and the most (SPEC 50)
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
            'map.subtitle': 'Map #{n}'}
+
+
+def look_of(o):
+    """The `look` of a label or ornament: the size and the glow as shares of its style's, the opacity in place of it. The nearest that is
+    allowed of a number out of range; what is no number is as the style has it."""
+    look = o.get('look')
+    return {k: min(max(look[k], least), most) for k, (least, most) in LOOK.items() if is_number(look.get(k))} if isinstance(look, dict) else {}
+
+
+def is_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def resolve_text(text, zone_name):
@@ -290,6 +302,8 @@ def label_layout(o, frame, tokens, zone_name):
     k = tokens['units']['px_per_map_unit']
     lb = o.get('label') or {}
     name, fill = STYLE_CLASS.get(o.get('style'), (TYPE_CLASS.get(o['type'], 'area'), ''))
+    own = look_of(o)
+    k /= own.get('size', 1)                        # all that follows is in shares of the letters' size
     size = tokens['labels'][name]['size_px'] / k
     dx, dy = lb.get('offset', [0, 0])
     cx, cy = x + dx, y + dy
@@ -306,7 +320,7 @@ def label_layout(o, frame, tokens, zone_name):
     x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
     y0 = top - size * 0.8
     return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'name': name, 'fill': fill, 'size': size, 'lines': lines, 'sub': sub,
-            'sub_size': sub_size, 'anchor': anchor, 'top': top, 'line': line, 'look': look, 'rotate': lb.get('rotate'),
+            'sub_size': sub_size, 'anchor': anchor, 'top': top, 'line': line, 'look': look, 'own': own, 'rotate': lb.get('rotate'),
             'box': (x0, y0, x0 + w, y0 + (total - 1) * line + size * 1.05)}
 
 
@@ -416,15 +430,18 @@ def label_svg(o, frame, tokens, zone_name):
         lay['lines'] = [t.upper() for t in lay['lines']]          # rsvg-convert knows no text-transform
     rot = f' transform="{" ".join(turn)}"' if turn else ''
     cls = f'rm-mt-{lay["name"]}' + (f' {fill}' if fill else '')
-    # .rm-mt-* sets fill after .rm-f-* in tokens.css, so the colour of a styled exit goes inline to win
-    colour = f' style="fill:{tokens["palette"][fill[5:]]["value"]}"' if fill else ''
+    # .rm-mt-* sets fill after .rm-f-* in tokens.css, so the colour of a styled exit goes inline to win, and so does a label's own look
+    style = [f'fill:{tokens["palette"][fill[5:]]["value"]}'] if fill else []
+    style += [f'font-size:{size:.4g}px'] if 'size' in lay['own'] else []
+    style += [f'fill-opacity:{lay["own"]["opacity"]:g}'] if 'opacity' in lay['own'] else []
+    style = f' style="{";".join(style)}"' if style else ''
     spans = ''.join(f'<tspan x="{cx:.2f}" y="{top + i * lay["line"]:.2f}"{plain}>{spaced(t)}</tspan>'
                     for i, t in enumerate(lay['lines']))
     if lay['sub']:
         spans += (f'<tspan x="{cx:.2f}" y="{top + len(lay["lines"]) * lay["line"]:.2f}" '
                   f'style="font-size:{lay["sub_size"]:.2f}px">{escape(lay["sub"])}</tspan>')
     out = [leader_svg(o, lay),
-           f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{lay["anchor"]}"{colour}{rot}>{spans}</text>']
+           f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{lay["anchor"]}"{style}{rot}>{spans}</text>']
     arrow = o.get('arrow')
     if arrow and 'angle' in arrow:
         t = math.radians(arrow['angle'])

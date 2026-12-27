@@ -20,7 +20,7 @@ from PIL import Image
 from scipy import ndimage
 from shapely.geometry import LineString, Polygon, box
 
-from tools.mapgen import cli, compose, edge, draw as D, imgio, osys, svgread as SR, vectors
+from tools.mapgen import addon, cli, compose, edge, draw as D, imgio, osys, svgread as SR, vectors
 from tools.mapgen.bundle import Bundle, feature, zone_dir
 from tools.mapgen.frame import ZONES_DIR
 from tools.mapgen.tests import soup
@@ -1439,6 +1439,54 @@ class ComposeTests(unittest.TestCase):
         with open(self.repo.in_zones('ornaments.json')) as fh:
             self.assertEqual(len(json.load(fh)['generated']), 2)
 
+    def test_a_look_in_the_map_and_in_the_ornament_file(self):
+        """SPEC 50: each other strength of glow is a group of its own, every glow under every text; `by_hand` stays in labels.json."""
+        self.repo.settings()
+        self.repo.ornaments({**self.ornament_doc(), 'generated': []})
+        at = {'plain': None, 'none': 0, 'strong': 3, 'faint': 0.5}
+        labels = [{'id': i, 'type': 'place', 'by_hand': True, 'anchor': {'map': [160, 60 + 20 * n]}, 'label': {'text': 'Terrace'}, 'note': 'by hand',
+                   **({} if glow is None else {'look': {'size': 1.5, 'glow': glow}})} for n, (i, glow) in enumerate(at.items())]
+        path = compose.build(self.terraces(labels=labels), self.repo.root)
+        svg, data = addon.build(path)[:2]                                            # the addon's files have the size, and no glow
+        self.assertNotIn('glow', svg)
+        self.assertEqual([t['style']['font-size'] for t in data['labels']], ['9px', '13.5px', '13.5px', '13.5px'])
+        root = parse(path)
+        self.assertEqual([e.get('id') for e in by_id(root, 'labels.gen')], ['labels.glow', 'labels.glow.2', 'labels.glow.3', 'labels.text', 'labels.text.1',
+                                                                            'labels.text.2', 'labels.text.3'])
+        self.assertEqual([parent_id(root, f'agent:{i}') for i in at], ['labels.text', 'labels.text.1', 'labels.text.2', 'labels.text.3'])
+        most = TOKENS['shading']['label_glow']['opacity']
+        self.assertEqual([by_id(root, f'labels.glow{n}').get('opacity') for n in ('', '.2', '.3')], [f'{most:g}', '1', f'{most / 2:g}'])
+        with open(self.repo.in_zones('ornaments.json')) as fh:
+            made = json.load(fh)['generated']
+        self.assertEqual([o.get('look') for o in made], [None, {'size': 1.5, 'glow': 0}, {'size': 1.5, 'glow': 3}, {'size': 1.5, 'glow': 0.5}])
+        self.assertFalse([o for o in made if 'by_hand' in o])
+
+    def test_what_a_person_removed_is_not_drawn(self):
+        """SPEC 50: no label and no generated exit label whose id is in `removed`; the exit stays in the ornament file."""
+        self.repo.settings()
+        self.repo.ornaments({**self.ornament_doc(), 'overrides': {}})
+        lab = lambda i: {'id': i, 'type': 'place', 'anchor': {'map': [160, 60]}, 'label': {'text': i}}
+        b = self.terraces(labels=[lab('here'), lab('gone')])
+        with open(self.repo.in_zones('labels.json'), 'w') as fh:
+            json.dump({'labels': [lab('here'), lab('gone')], 'removed': [lab('gone'), {'id': 'exit:z1'}]}, fh)
+        root = parse(compose.build(b, self.repo.root))
+        self.assertEqual([t.get('id') for t in by_id(root, 'labels.gen').iter('{*}text')], ['agent:here'])
+        with open(self.repo.in_zones('ornaments.json')) as fh:
+            self.assertEqual([o['id'] for o in json.load(fh)['generated']], ['exit:z1', 'agent:here'])
+
+    def test_the_paper_round_a_label_by_its_glow(self):
+        """SPEC 50: on darker ground the share is of the paper, round that label alone."""
+        at = {'plain': (300, None), 'half': (340, 0.5), 'none': (380, 0), 'more': (420, 2)}
+        labels = [{'id': i, 'type': 'place', 'anchor': {'map': [320, y]}, 'label': {'text': 'Mmmmmmmm'}, **({} if g is None else {'look': {'glow': g}})}
+                  for i, (y, g) in at.items()]
+        dec = decor('', '<path id="lake" class="rm-f-water" d="M230,280 L410,280 L410,440 L230,440 Z"/>')
+        root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros(x.shape))}, decor=dec, labels=labels), self.repo.root))
+        a = image_of(by_id(root, 'rm-halo').find(f'{{{compose.NS["svg"]}}}image'))[..., 0]
+        full = 255 * TOKENS['halo']['strength']
+        for i, taken in (('plain', full), ('half', full / 2), ('none', 0), ('more', full)):
+            y = at[i][0]
+            self.assertAlmostEqual(255 - int(a[int((y - 8) * 4):int((y + 8) * 4), 1240:1320].min()), taken, delta=2, msg=i)
+
     def test_a_label_on_darker_ground_has_a_mask_and_one_on_paper_a_glow(self):
         """N-09: a mask on what is darker than the paper, a glow on paper and what is lighter. Never both; gold glows."""
         at = {'paper': (400, 300), 'gold': (400, 200), 'water': (320, 420), 'floor': (120, 70), 'mostly-floor': (205, 100), 'mostly-paper': (238, 40), 'ground': (60, 440)}
@@ -1573,6 +1621,21 @@ class ComposeTests(unittest.TestCase):
         b = Bundle(KEY, repo=self.repo.root)
         b.write_json(soup.frame(), 'frame.json')
         self.assertIsNone(compose.build(b, self.repo.root))
+
+
+class NoGameTests(unittest.TestCase):
+    def test_compose_needs_no_game(self):
+        """The map editor runs on computers without the game."""
+        from tools.gatherers import dat
+        from tools.mapgen import cli
+        with TempRepo() as repo, mock.patch.object(dat, 'DEFAULT_ROOT', None), \
+                mock.patch.object(compose, 'build', return_value=None) as build:
+            repo.bundle(drawing='<svg xmlns="http://www.w3.org/2000/svg"/>', heights={})
+            self.addCleanup(os.chdir, os.getcwd())
+            os.chdir(repo.root)
+            self.assertEqual(cli.main(['compose', KEY]), 0)
+            os.chdir(REPO)
+        build.assert_called_once()
 
 
 @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
@@ -2060,6 +2123,29 @@ class LabelTests(unittest.TestCase):
             svg = D.label_svg({**o, 'style': style}, self.fr, TOKENS, lambda z: '')
             self.assertIn(f'd="M200.00,{tip:.2f} L{200 - wide:.2f},', svg)
             self.assertEqual(svg[svg.index('.arrow'):].count('label_residential'), blue, style)
+
+    def test_a_look_of_its_own(self):
+        """SPEC 50: the size carries the lines, their distance, the box and the wrap along; without a look nothing is written."""
+        o = {'id': 'a', 'type': 'building', 'anchor': {'map': [100, 100]}, 'label': {'text': 'Gems by Kshama', 'sub': 'below', 'wrap': 60}}
+        with_look = lambda f, look: f({**o, **({'look': look} if look else {})}, self.fr, TOKENS, lambda z: '')
+        draw, lay = (lambda **look: with_look(D.label_svg, look)), (lambda **look: with_look(D.label_layout, look))
+        self.assertNotIn('style="fill', draw())
+        self.assertNotIn('style="font-size:8', draw())
+        one, two = lay(), lay(size=2)
+        self.assertEqual((len(one['lines']), len(two['lines'])), (1, 2))
+        for k in ('size', 'sub_size', 'line'):
+            self.assertAlmostEqual(two[k], 2 * one[k])
+        self.assertAlmostEqual(two['box'][3] - two['box'][1], 3 * 2 * one['line'])
+        self.assertIn('style="font-size:17px;fill-opacity:0.3"', draw(size=2, opacity=0.3))
+        self.assertIn(';font-size:21px"', D.label_svg({**o, 'type': 'exit', 'style': 'label.exit.field', 'look': {'size': 2}}, self.fr, TOKENS, lambda z: ''))
+        self.assertEqual(D.look_of({'look': {'size': 99, 'opacity': -1, 'glow': 'much'}}), {'size': 4, 'opacity': 0})
+        self.assertEqual((draw(size='big'), draw(glow=2)), (draw(), draw()))
+
+    def test_look_problems_stop_nothing(self):
+        doc = {'units': 'px', 'labels': [{'id': 'a', 'type': 'place', 'look': {'size': 9, 'opacity': '1', 'colour': 'red'}}]}
+        self.assertEqual(compose.label_problems(doc), ['label 1 (a): `look.colour` is unknown', 'label 1 (a): `look.size` is 9, not from 0.3 to 4',
+                                                       'label 1 (a): `look.opacity` is not a number'])
+        self.assertEqual(compose.label_problems(doc, looks=False), [])
 
     def test_label_box(self):
         o = {'id': 'a', 'type': 'place', 'anchor': {'map': [100, 100]}, 'label': {'text': 'Square', 'align': 'left'}}

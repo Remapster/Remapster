@@ -23,6 +23,7 @@ import time
 import shapely
 
 from . import alternate as AL
+from . import byhand
 from . import differs as D
 from . import merge
 from . import notes as N
@@ -118,7 +119,7 @@ def plan(bundle, patch, files, labels):
             merged[n], told = merge.svg(a, c, b)
             a, c, b = (_drawn(n, x) for x in (a, c, b))
         else:
-            a, b = (json.loads(x)['labels'] for x in (old, new))
+            a, b = (byhand.unmarked(json.loads(x)['labels']) for x in (old, new))       # the alternate has them without
             merged[n], told = merge.labels(a, labels, b)
             a, c, b = _named(a), _named(labels), _named(b)
         decide += [{'file': n, 'id': i, 'why': why} for why, i in told]
@@ -229,10 +230,12 @@ def update(bundle):
             return out + [f'{bundle.map}: nothing in {patch[0]} has changed since'
                           + (f'. The list of the last update is in {os.path.join(bundle.root, kept[-1])}' if kept else '')]
         doc, merged, new = got
+        new, back = byhand.keep(labels, {**labels, 'labels': new})
+        new = new['labels']
         now = AL._text(bundle, patch[0], doc['to'], merged)
         for n in AL.FILES:
             AL._build(bundle, AL.parse(now.encode('utf-8')), n)         # it gives the files, or nothing is written
-        said = text(doc)
+        said = text(doc) + [f'  - {x}' for x in back]
         kept = os.path.join(bundle.root, f'update-{time.strftime("%Y%m%d-%H%M%S")}.md')
         atomic_write(kept, '\n'.join(said) + '\n')
         if new != labels['labels']:                                      # first: stopped after it, the same command goes on

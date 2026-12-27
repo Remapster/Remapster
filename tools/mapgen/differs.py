@@ -30,6 +30,7 @@ import numpy as np
 import shapely
 
 from . import alternate
+from . import byhand
 from . import zonecut
 from .agent import svgq
 from .bundle import polygons
@@ -338,9 +339,9 @@ def changes(bundle):
                     part = _moved(old.get(x['id']), new.get(x['id']), *inks)
                     if not part.is_empty:
                         add(what, name, x['id'], x['layer'], part)
-    data = json.loads(alternate.blob(bundle, head['labels.json'][0], 'labels.json', of))['labels']
+    data = byhand.unmarked(json.loads(alternate.blob(bundle, head['labels.json'][0], 'labels.json', of))['labels'])
     with open(os.path.join(bundle.zone, 'labels.json'), encoding='utf-8') as fh:
-        old, new = ({x['id']: x for x in rows if x.get('type') != 'exit'} for rows in (data, json.load(fh)['labels']))
+        old, new = ({x['id']: x for x in rows if x.get('type') != 'exit'} for rows in (data, byhand.unmarked(json.load(fh)['labels'])))
     r = svgq.label_diff(list(old.values()), list(new.values()))
     for what, ids in (('new', r['added']), ('gone', r['removed']), ('changed', [x['id'] for x in r['changed']])):
         for i in ids:
