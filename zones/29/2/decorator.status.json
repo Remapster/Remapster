@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "22fc6d6f4895e9f50e1444581443cac325f44a3b",
+    "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   }
   }
  ],
  "handoff": [
@@ -44,7 +57,7 @@
   },
   {
    "id": "hill-arc",
-   "text": "The game map draws the north foot of a hill as an open arch at about 1350 to 1393,1295 to 1335. The floorplan has no line for it. The decor draws it: east of x 1376 it follows the height map, west of that the geometry is cut off and it follows the game map alone. Its ends are open on purpose, as on the game map.",
+   "text": "F006: please draw this line as a natural wall (rm-s-wall on walls, data-unreached=\"1\", in central-land), so that compose tapers its two open ends. No decor class does that: rm-s-decoration was tried on water, landmarks and decorations and stays an even stroke. Course, place and shape as the reviewer accepted them: M1350,1316 L1358,1311 L1364,1303 L1371,1296 L1381,1294 L1389,1297 L1393,1308 L1391,1318 L1391,1323 L1393,1333. It is the north foot of a hill on the game map: east of x 1376 it follows the height map, west of that the geometry is cut off and it follows the game map alone. The decor's hill-arc stays until the wall is in the floorplan, so that the hill is not missing; the decorator then takes it out.",
    "applies_to": {
     "box": [
      1346,
