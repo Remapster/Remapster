@@ -53,6 +53,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+    "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+    "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+    "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+    "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -115,7 +132,7 @@
   },
   {
    "id": "platform-south",
-   "text": "Platform about 2 yalms high in the south round room: a ring round (962, 1280), radius about 14, with an arm west to x 934, about 14 wide. The game map draws it as a circle with a small square. Not in the floorplan, as it is a landmark: it still needs drawing.",
+   "text": "The warp platform in the south round room, about 2 yalms high, is drawn as a ledge (ledge-2): a ring round (963, 1280), radius 16, open to the west, and the two sides of its ramp out to x 934. People walk up the ramp from its open foot. The floor shows inside; it needs no landmark or fill on top (F007).",
    "applies_to": {
     "box": [
      930,
@@ -134,7 +151,7 @@
   },
   {
    "id": "platform-north",
-   "text": "The same platform in the north round room: a ring round (1086, 896), radius about 14, with an arm east to x 1114. Not in the floorplan, as it is a landmark: it still needs drawing.",
+   "text": "The warp platform in the north round room, about 2 yalms high, is drawn as a ledge (ledge-1): a ring round (1085, 896), radius 16, open to the east, and the two sides of its ramp out to x 1114. People walk up the ramp from its open foot. The floor shows inside; it needs no landmark or fill on top (F007).",
    "applies_to": {
     "box": [
      1066,
@@ -253,6 +270,21 @@
    },
    "outputs": {
     "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+    "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+    "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+    "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+    "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+   },
+   "outputs": {
+    "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352"
    }
   }
  ]
