@@ -1,0 +1,6386 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "sea",
+   "why": "the whole map as people see it: open water between its banks, the shelves in the shallows, the causeway and the shrines",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_tm_*",
+      "_tl_*",
+      "_tn_*"
+     ],
+     "why": "corals and sea plants: their crowns hide the floor round their stems; the game map draws none"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_water_id0?u"
+     ],
+     "why": "the underside of the water, 2 yalms down: its dark pattern hides the shelves in the shallows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      318.75,
+      136.0,
+      320.75,
+      200.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      359.25,
+      272.0,
+      361.25,
+      328.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      331.25,
+      307.0,
+      340.75,
+      313.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      347.25,
+      323.5,
+      354.25,
+      333.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      135.25,
+      238.0,
+      141.25,
+      252.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.25,
+      123.5,
+      253.25,
+      132.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      275.25,
+      152.0,
+      285.25,
+      156.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      179.25,
+      144.0,
+      189.25,
+      148.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      163.25,
+      288.0,
+      173.25,
+      292.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      211.25,
+      190.5,
+      224.25,
+      197.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      350.75,
+      144.0,
+      353.25,
+      169.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      221.75,
+      368.0,
+      248.75,
+      369.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.25,
+      374.5,
+      293.75,
+      377.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.75,
+      178.5,
+      228.25,
+      190.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.75,
+      395.0,
+      268.75,
+      401.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.75,
+      387.5,
+      237.25,
+      393.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      354.75,
+      286.5,
+      367.75,
+      292.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      355.25,
+      272.0,
+      365.25,
+      276.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      311.25,
+      158.5,
+      318.75,
+      177.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      141.25,
+      224.0,
+      164.25,
+      225.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      142.75,
+      263.5,
+      160.25,
+      265.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      358.75,
+      184.0,
+      361.25,
+      203.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      328.25,
+      144.0,
+      350.75,
+      145.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258.75,
+      123.5,
+      264.75,
+      129.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      370.75,
+      251.5,
+      376.75,
+      257.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      338.75,
+      171.5,
+      344.75,
+      177.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      187.25,
+      158.5,
+      192.25,
+      165.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      112.25,
+      246.0,
+      117.25,
+      252.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      339.75,
+      326.5,
+      360.25,
+      329.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      186.75,
+      171.5,
+      192.25,
+      177.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245.75,
+      182.5,
+      265.25,
+      185.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      138.75,
+      267.5,
+      145.25,
+      273.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      162.75,
+      211.5,
+      169.25,
+      217.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      135.75,
+      190.5,
+      154.25,
+      193.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      339.75,
+      288.0,
+      345.25,
+      293.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219.75,
+      168.0,
+      225.25,
+      173.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.25,
+      160.0,
+      244.25,
+      161.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      168.25,
+      219.0,
+      172.75,
+      225.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.25,
+      128.0,
+      268.25,
+      133.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      344.25,
+      243.0,
+      348.75,
+      249.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      328.25,
+      322.5,
+      332.25,
+      337.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      183.75,
+      154.5,
+      188.25,
+      161.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      344.25,
+      283.5,
+      349.25,
+      289.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.75,
+      160.0,
+      256.75,
+      165.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.25,
+      147.5,
+      272.75,
+      153.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.25,
+      360.0,
+      298.25,
+      361.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.75,
+      128.0,
+      250.25,
+      133.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240.25,
+      150.5,
+      257.25,
+      152.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      158.75,
+      261.5,
+      160.25,
+      283.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      136.25,
+      200.0,
+      152.25,
+      201.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      328.25,
+      310.5,
+      333.25,
+      316.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      314.75,
+      155.5,
+      323.25,
+      164.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      368.25,
+      206.5,
+      384.25,
+      208.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      307.25,
+      120.0,
+      312.25,
+      125.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      379.25,
+      232.0,
+      384.25,
+      237.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219.25,
+      128.0,
+      224.25,
+      133.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      363.25,
+      160.0,
+      368.25,
+      165.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.75,
+      378.0,
+      233.25,
+      387.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264.25,
+      190.5,
+      280.25,
+      192.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272.25,
+      120.0,
+      288.25,
+      121.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      352.25,
+      216.0,
+      368.25,
+      217.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      112.25,
+      232.0,
+      128.25,
+      233.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160.25,
+      163.0,
+      164.75,
+      169.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      342.75,
+      191.5,
+      345.25,
+      200.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      144.25,
+      168.0,
+      149.25,
+      172.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232.25,
+      128.0,
+      237.25,
+      132.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296.25,
+      344.0,
+      301.25,
+      348.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200.25,
+      136.0,
+      205.25,
+      140.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160.25,
+      144.0,
+      165.25,
+      148.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296.25,
+      120.0,
+      301.25,
+      124.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      368.25,
+      254.5,
+      373.25,
+      260.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      344.25,
+      237.0,
+      345.25,
+      265.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      147.75,
+      225.5,
+      153.25,
+      229.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      283.75,
+      377.5,
+      289.25,
+      381.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.75,
+      369.5,
+      236.25,
+      373.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      206.75,
+      184.0,
+      209.25,
+      192.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      112.25,
+      233.5,
+      113.25,
+      260.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      320.75,
+      179.0,
+      324.75,
+      184.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247.25,
+      178.5,
+      252.25,
+      182.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214.75,
+      407.0,
+      223.75,
+      416.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310.75,
+      199.0,
+      318.75,
+      208.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      286.75,
+      121.5,
+      288.25,
+      136.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      358.75,
+      282.5,
+      364.25,
+      300.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      146.75,
+      187.5,
+      152.75,
+      190.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      355.25,
+      184.0,
+      358.75,
+      189.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      315.25,
+      136.0,
+      318.75,
+      141.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      174.75,
+      144.0,
+      196.25,
+      145.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      182.75,
+      148.5,
+      185.25,
+      156.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      136.25,
+      186.5,
+      140.25,
+      200.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.75,
+      152.0,
+      292.25,
+      153.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      335.75,
+      278.5,
+      345.25,
+      281.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      127.75,
+      270.5,
+      138.75,
+      272.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208.25,
+      128.0,
+      219.25,
+      129.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.25,
+      360.0,
+      268.25,
+      369.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.25,
+      370.5,
+      284.25,
+      374.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      315.25,
+      171.5,
+      321.25,
+      181.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274.75,
+      187.5,
+      280.25,
+      190.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      350.25,
+      160.0,
+      363.25,
+      161.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      328.25,
+      143.5,
+      329.25,
+      161.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      378.75,
+      203.5,
+      384.25,
+      206.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      166.75,
+      222.5,
+      176.75,
+      225.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.75,
+      402.0,
+      225.25,
+      409.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310.75,
+      125.0,
+      312.75,
+      136.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.25,
+      161.5,
+      229.25,
+      164.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272.25,
+      121.5,
+      277.25,
+      124.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      350.75,
+      319.5,
+      353.25,
+      336.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304.25,
+      336.0,
+      314.25,
+      337.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      336.25,
+      327.0,
+      338.25,
+      334.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      352.25,
+      217.5,
+      357.25,
+      220.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190.75,
+      159.5,
+      192.75,
+      178.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      336.25,
+      263.5,
+      337.25,
+      278.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      141.25,
+      238.5,
+      144.75,
+      248.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      294.75,
+      152.0,
+      304.25,
+      153.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.25,
+      182.5,
+      282.25,
+      366.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      361.25,
+      190.5,
+      369.25,
+      193.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      382.75,
+      256.0,
+      384.75,
+      265.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      136.25,
+      175.5,
+      138.25,
+      182.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      197.75,
+      184.0,
+      206.75,
+      185.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      136.25,
+      229.0,
+      137.25,
+      257.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      343.25,
+      166.5,
+      350.75,
+      170.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      259.75,
+      150.5,
+      267.25,
+      152.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200.25,
+      174.5,
+      208.25,
+      177.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      367.75,
+      168.0,
+      376.25,
+      169.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      155.25,
+      265.5,
+      158.75,
+      269.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      347.25,
+      145.5,
+      350.75,
+      149.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      359.25,
+      255.5,
+      367.75,
+      271.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.25,
+      113.0,
+      250.25,
+      119.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      329.25,
+      145.5,
+      333.25,
+      148.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      328.25,
+      189.0,
+      329.25,
+      201.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      344.25,
+      224.0,
+      352.25,
+      225.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      113.25,
+      233.5,
+      117.25,
+      236.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      218.75,
+      187.5,
+      222.75,
+      190.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      166.25,
+      209.0,
+      170.25,
+      213.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310.25,
+      160.5,
+      325.25,
+      164.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      337.25,
+      264.0,
+      346.25,
+      265.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296.25,
+      343.5,
+      297.25,
+      360.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270.75,
+      415.5,
+      280.25,
+      420.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296.25,
+      167.5,
+      297.25,
+      179.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      142.25,
+      264.5,
+      146.25,
+      270.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237.25,
+      128.0,
+      254.25,
+      129.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270.75,
+      143.0,
+      276.75,
+      147.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      377.25,
+      256.0,
+      382.75,
+      258.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      351.25,
+      207.5,
+      354.25,
+      217.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      351.75,
+      318.5,
+      359.25,
+      320.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.75,
+      398.5,
+      272.25,
+      401.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      351.75,
+      272.0,
+      368.75,
+      273.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      348.75,
+      246.5,
+      352.25,
+      249.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304.25,
+      335.5,
+      306.25,
+      342.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      368.25,
+      286.5,
+      369.25,
+      297.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      165.25,
+      144.0,
+      172.25,
+      145.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      325.75,
+      336.0,
+      336.75,
+      337.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      150.75,
+      183.5,
+      153.25,
+      188.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      149.25,
+      168.0,
+      156.25,
+      169.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208.25,
+      127.5,
+      210.25,
+      134.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      384.75,
+      264.0,
+      391.75,
+      265.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246.75,
+      160.0,
+      258.75,
+      161.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.75,
+      190.0,
+      214.75,
+      193.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      299.75,
+      142.5,
+      305.25,
+      145.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      139.75,
+      214.5,
+      146.25,
+      216.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278.75,
+      156.5,
+      281.25,
+      160.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      349.75,
+      161.5,
+      354.25,
+      166.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      382.75,
+      179.5,
+      384.25,
+      187.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      157.75,
+      288.0,
+      174.25,
+      289.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304.25,
+      145.0,
+      305.75,
+      151.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.25,
+      361.0,
+      249.75,
+      367.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.25,
+      182.5,
+      234.25,
+      184.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      133.75,
+      280.0,
+      140.25,
+      281.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      158.75,
+      166.5,
+      167.75,
+      170.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.25,
+      112.0,
+      264.75,
+      134.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214.75,
+      163.5,
+      216.75,
+      169.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      117.25,
+      246.5,
+      120.25,
+      249.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      335.75,
+      174.5,
+      338.75,
+      177.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      138.25,
+      176.0,
+      144.25,
+      177.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      301.25,
+      120.0,
+      307.25,
+      121.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      183.75,
+      174.5,
+      186.75,
+      177.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278.75,
+      183.5,
+      288.25,
+      187.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      213.75,
+      413.5,
+      226.25,
+      416.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      358.75,
+      302.5,
+      362.25,
+      314.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      286.75,
+      167.5,
+      295.75,
+      170.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246.75,
+      175.5,
+      249.25,
+      180.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      147.75,
+      262.5,
+      156.25,
+      263.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      254.75,
+      163.5,
+      257.25,
+      168.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      334.75,
+      288.0,
+      349.75,
+      289.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232.25,
+      132.5,
+      233.25,
+      140.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      332.25,
+      326.5,
+      337.25,
+      329.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      357.25,
+      174.5,
+      361.25,
+      177.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237.25,
+      414.5,
+      241.25,
+      417.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      152.25,
+      190.0,
+      153.25,
+      200.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      382.75,
+      237.0,
+      384.25,
+      243.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      382.75,
+      197.5,
+      384.25,
+      203.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      375.25,
+      224.0,
+      376.75,
+      232.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      157.75,
+      214.5,
+      162.75,
+      216.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.75,
+      128.0,
+      272.25,
+      129.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      134.25,
+      245.0,
+      144.25,
+      249.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      309.75,
+      162.5,
+      321.75,
+      167.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      368.25,
+      299.5,
+      369.25,
+      306.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      357.75,
+      313.5,
+      359.25,
+      318.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      128.25,
+      263.5,
+      129.25,
+      270.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.75,
+      133.0,
+      224.25,
+      138.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      341.75,
+      194.5,
+      345.75,
+      199.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      374.75,
+      247.5,
+      378.25,
+      251.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      324.75,
+      182.5,
+      328.25,
+      185.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      163.75,
+      292.5,
+      170.25,
+      293.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296.25,
+      119.5,
+      297.25,
+      130.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.25,
+      112.0,
+      249.25,
+      134.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      360.25,
+      180.0,
+      361.75,
+      184.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      352.25,
+      206.5,
+      353.75,
+      223.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      368.25,
+      268.0,
+      369.75,
+      272.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      233.25,
+      390.0,
+      238.25,
+      394.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160.25,
+      157.0,
+      161.25,
+      163.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310.75,
+      160.0,
+      328.75,
+      161.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      353.75,
+      287.0,
+      370.75,
+      289.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      328.25,
+      316.5,
+      329.25,
+      322.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      350.25,
+      321.0,
+      362.25,
+      325.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      135.25,
+      237.0,
+      136.75,
+      257.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198.75,
+      141.5,
+      201.25,
+      144.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      317.75,
+      193.5,
+      318.75,
+      199.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264.25,
+      185.0,
+      265.25,
+      190.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      329.75,
+      309.5,
+      341.75,
+      313.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      345.25,
+      242.5,
+      346.25,
+      254.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.75,
+      386.5,
+      234.25,
+      391.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      350.75,
+      181.0,
+      352.75,
+      184.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      291.75,
+      166.5,
+      296.25,
+      169.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      301.25,
+      344.0,
+      304.75,
+      345.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219.25,
+      169.5,
+      226.25,
+      173.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      337.25,
+      263.5,
+      338.25,
+      270.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      363.75,
+      254.5,
+      368.25,
+      257.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205.25,
+      136.0,
+      208.75,
+      137.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      159.75,
+      149.0,
+      161.75,
+      151.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      136.25,
+      182.5,
+      137.25,
+      202.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      344.25,
+      281.5,
+      346.25,
+      290.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272.25,
+      119.5,
+      273.75,
+      127.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      350.75,
+      269.0,
+      352.75,
+      272.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      366.75,
+      165.0,
+      368.75,
+      168.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      311.75,
+      136.0,
+      315.25,
+      137.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      375.75,
+      232.0,
+      379.25,
+      233.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240.25,
+      416.5,
+      241.75,
+      420.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      351.75,
+      184.0,
+      355.25,
+      185.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      217.25,
+      168.0,
+      219.75,
+      170.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      125.75,
+      262.5,
+      128.25,
+      265.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310.25,
+      167.5,
+      311.25,
+      172.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.25,
+      409.0,
+      225.75,
+      412.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      349.75,
+      154.5,
+      350.75,
+      159.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271.75,
+      414.5,
+      276.25,
+      415.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      309.75,
+      130.5,
+      310.75,
+      135.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.25,
+      164.5,
+      225.75,
+      167.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.25,
+      397.5,
+      270.25,
+      402.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      144.25,
+      172.5,
+      145.75,
+      175.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      355.75,
+      276.5,
+      362.25,
+      277.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      134.75,
+      244.0,
+      145.75,
+      248.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      317.75,
+      146.5,
+      318.75,
+      151.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.25,
+      403.5,
+      226.25,
+      406.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      168.25,
+      173.0,
+      169.75,
+      176.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      358.75,
+      255.0,
+      362.75,
+      260.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      144.25,
+      277.0,
+      145.75,
+      280.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      357.75,
+      285.5,
+      365.75,
+      294.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.25,
+      112.0,
+      263.25,
+      116.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      309.75,
+      202.5,
+      310.75,
+      207.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      317.75,
+      186.5,
+      318.75,
+      191.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      329.25,
+      193.0,
+      330.25,
+      197.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      329.25,
+      153.0,
+      330.25,
+      157.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      297.25,
+      169.0,
+      298.25,
+      173.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      157.75,
+      274.5,
+      158.75,
+      279.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      368.25,
+      260.5,
+      369.75,
+      263.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      357.75,
+      194.5,
+      358.75,
+      199.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      357.75,
+      306.5,
+      358.75,
+      311.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      168.25,
+      207.5,
+      169.25,
+      226.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      135.75,
+      213.0,
+      137.25,
+      216.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261.75,
+      121.5,
+      263.25,
+      132.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      311.25,
+      198.5,
+      329.75,
+      199.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      331.75,
+      306.5,
+      340.25,
+      307.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      342.25,
+      168.5,
+      344.25,
+      171.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      179.75,
+      148.5,
+      186.25,
+      149.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.25,
+      366.5,
+      281.25,
+      370.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215.25,
+      406.5,
+      225.75,
+      407.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208.75,
+      180.0,
+      209.75,
+      184.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      275.75,
+      156.5,
+      282.25,
+      157.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      233.25,
+      378.5,
+      234.25,
+      382.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      276.75,
+      376.0,
+      294.25,
+      377.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.25,
+      360.0,
+      263.25,
+      364.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      157.75,
+      286.5,
+      160.75,
+      288.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      295.25,
+      359.0,
+      299.25,
+      361.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214.75,
+      197.0,
+      216.25,
+      200.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      281.75,
+      371.0,
+      284.75,
+      378.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      111.75,
+      262.5,
+      114.25,
+      264.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      334.75,
+      176.0,
+      346.25,
+      177.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270.75,
+      368.0,
+      272.25,
+      370.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      183.25,
+      155.0,
+      188.75,
+      160.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      342.25,
+      193.0,
+      346.25,
+      197.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232.25,
+      142.5,
+      234.75,
+      144.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      142.75,
+      278.5,
+      144.25,
+      281.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.75,
+      394.0,
+      266.25,
+      395.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      130.75,
+      269.5,
+      134.25,
+      270.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      201.25,
+      184.5,
+      209.75,
+      186.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      362.75,
+      189.5,
+      366.25,
+      190.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      266.75,
+      189.5,
+      270.25,
+      190.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      338.75,
+      277.5,
+      342.25,
+      278.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      213.75,
+      160.0,
+      216.25,
+      161.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      342.75,
+      286.5,
+      350.25,
+      289.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      334.75,
+      334.5,
+      337.25,
+      337.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      343.25,
+      263.0,
+      347.25,
+      264.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296.25,
+      142.0,
+      297.75,
+      152.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      375.75,
+      246.5,
+      378.75,
+      248.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      338.25,
+      173.0,
+      343.25,
+      178.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278.75,
+      141.5,
+      280.25,
+      144.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192.75,
+      166.5,
+      194.75,
+      168.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      315.75,
+      178.5,
+      324.25,
+      181.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.25,
+      369.5,
+      236.75,
+      372.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      286.25,
+      125.5,
+      297.75,
+      127.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.75,
+      126.0,
+      259.75,
+      130.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      233.25,
+      161.5,
+      239.25,
+      162.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.75,
+      181.5,
+      260.75,
+      182.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      337.25,
+      145.5,
+      343.25,
+      146.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      331.75,
+      337.5,
+      333.75,
+      339.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249.75,
+      149.5,
+      252.75,
+      150.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      147.25,
+      225.5,
+      153.75,
+      228.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.25,
+      369.5,
+      247.25,
+      370.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      166.75,
+      207.0,
+      167.75,
+      226.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      133.75,
+      249.5,
+      141.75,
+      251.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      299.75,
+      153.5,
+      301.75,
+      155.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282.25,
+      121.5,
+      285.25,
+      122.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      350.25,
+      208.0,
+      351.25,
+      211.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      145.25,
+      201.5,
+      151.25,
+      202.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      291.25,
+      361.5,
+      294.25,
+      362.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      221.75,
+      181.5,
+      230.25,
+      182.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      374.25,
+      229.0,
+      375.25,
+      232.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      357.75,
+      281.5,
+      361.75,
+      283.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      338.25,
+      327.5,
+      339.75,
+      329.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200.25,
+      135.5,
+      202.25,
+      142.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      349.75,
+      214.5,
+      356.25,
+      216.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285.75,
+      380.0,
+      289.75,
+      382.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      341.75,
+      292.0,
+      345.75,
+      294.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      357.75,
+      262.5,
+      359.25,
+      264.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246.75,
+      366.0,
+      249.25,
+      369.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.25,
+      151.5,
+      266.25,
+      153.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247.25,
+      127.0,
+      253.75,
+      132.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      317.75,
+      154.0,
+      321.25,
+      169.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      157.75,
+      168.0,
+      169.25,
+      169.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      181.75,
+      153.5,
+      185.75,
+      155.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271.25,
+      142.5,
+      276.25,
+      143.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      305.75,
+      146.0,
+      306.75,
+      148.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      211.75,
+      189.5,
+      214.25,
+      197.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      346.25,
+      325.0,
+      347.25,
+      330.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      133.25,
+      240.0,
+      145.25,
+      241.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278.75,
+      413.5,
+      280.25,
+      415.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      186.25,
+      159.5,
+      193.25,
+      162.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      286.75,
+      181.5,
+      288.25,
+      183.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285.75,
+      133.5,
+      286.75,
+      136.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279.75,
+      182.5,
+      284.25,
+      183.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      328.75,
+      188.0,
+      329.75,
+      192.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249.75,
+      362.0,
+      250.75,
+      364.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      221.75,
+      169.0,
+      225.75,
+      174.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      350.25,
+      320.5,
+      354.25,
+      334.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160.75,
+      156.0,
+      161.75,
+      160.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      172.25,
+      144.0,
+      198.75,
+      144.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      111.75,
+      253.0,
+      113.75,
+      255.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      114.75,
+      245.5,
+      117.75,
+      251.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      287.25,
+      166.5,
+      289.25,
+      171.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      350.75,
+      222.5,
+      353.25,
+      224.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      303.25,
+      343.0,
+      305.25,
+      345.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.25,
+      135.0,
+      209.25,
+      137.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160.25,
+      143.5,
+      161.25,
+      153.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      138.75,
+      237.5,
+      142.25,
+      238.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      337.25,
+      289.5,
+      348.25,
+      290.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      373.75,
+      224.0,
+      375.25,
+      225.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      132.75,
+      280.0,
+      145.25,
+      280.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      151.75,
+      197.0,
+      154.25,
+      198.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.25,
+      398.5,
+      273.25,
+      400.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      343.75,
+      190.5,
+      345.25,
+      201.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      144.25,
+      262.5,
+      144.75,
+      276.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      283.25,
+      373.5,
+      285.75,
+      381.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      368.25,
+      263.5,
+      368.75,
+      268.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      269.75,
+      146.0,
+      270.75,
+      154.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      167.25,
+      221.0,
+      168.75,
+      227.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      189.75,
+      170.0,
+      190.75,
+      178.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      269.75,
+      418.0,
+      270.75,
+      420.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      235.75,
+      162.0,
+      237.75,
+      163.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      137.25,
+      237.5,
+      138.25,
+      254.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      135.75,
+      189.5,
+      141.75,
+      190.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      361.25,
+      316.5,
+      362.25,
+      318.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      321.25,
+      172.0,
+      321.75,
+      176.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      354.25,
+      184.5,
+      361.75,
+      186.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      369.25,
+      300.5,
+      370.25,
+      302.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      353.25,
+      206.0,
+      354.75,
+      208.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      369.25,
+      286.5,
+      370.25,
+      290.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      145.75,
+      225.5,
+      154.25,
+      226.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      187.75,
+      157.5,
+      189.75,
+      165.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      345.25,
+      257.5,
+      346.25,
+      259.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.75,
+      129.5,
+      243.75,
+      130.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      349.75,
+      322.0,
+      362.75,
+      324.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.25,
+      129.5,
+      270.25,
+      130.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      382.25,
+      181.0,
+      382.75,
+      185.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285.75,
+      129.5,
+      286.75,
+      131.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      369.25,
+      292.5,
+      370.25,
+      294.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      358.75,
+      277.5,
+      359.25,
+      281.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      309.25,
+      163.5,
+      322.25,
+      166.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.25,
+      394.5,
+      268.25,
+      402.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      161.75,
+      289.5,
+      173.75,
+      290.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.75,
+      370.0,
+      245.75,
+      371.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      213.75,
+      409.5,
+      214.75,
+      411.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      165.75,
+      210.0,
+      170.75,
+      212.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      357.75,
+      297.5,
+      358.75,
+      299.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      297.25,
+      353.5,
+      298.25,
+      355.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.75,
+      369.5,
+      238.25,
+      370.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.25,
+      380.0,
+      230.75,
+      384.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      352.25,
+      246.5,
+      353.25,
+      248.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      150.25,
+      185.0,
+      153.75,
+      187.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      297.25,
+      153.5,
+      303.25,
+      154.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249.25,
+      121.5,
+      250.25,
+      123.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.25,
+      384.5,
+      233.75,
+      386.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      212.75,
+      415.0,
+      227.25,
+      416.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      295.75,
+      349.5,
+      297.75,
+      351.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      147.75,
+      202.0,
+      149.75,
+      203.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      339.75,
+      146.0,
+      341.75,
+      147.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      333.75,
+      306.0,
+      337.75,
+      306.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      339.75,
+      178.0,
+      341.75,
+      179.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      352.25,
+      169.0,
+      353.25,
+      171.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      159.25,
+      284.0,
+      160.25,
+      286.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      344.25,
+      223.5,
+      346.75,
+      226.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240.25,
+      150.0,
+      242.75,
+      160.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      137.25,
+      279.5,
+      139.75,
+      282.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      159.25,
+      165.5,
+      165.75,
+      171.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      337.25,
+      272.5,
+      337.75,
+      276.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      329.25,
+      143.5,
+      330.25,
+      150.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      140.75,
+      224.0,
+      177.25,
+      224.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      314.25,
+      157.0,
+      315.25,
+      178.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252.25,
+      179.0,
+      252.75,
+      182.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      281.25,
+      377.5,
+      292.25,
+      378.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      382.25,
+      260.0,
+      382.75,
+      263.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      346.75,
+      323.5,
+      361.75,
+      327.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      113.25,
+      240.5,
+      113.75,
+      244.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      329.25,
+      310.0,
+      330.25,
+      318.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      162.25,
+      213.0,
+      169.75,
+      215.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.75,
+      373.5,
+      234.25,
+      374.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      329.25,
+      337.5,
+      334.75,
+      338.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      165.75,
+      293.5,
+      169.25,
+      294.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      137.25,
+      215.5,
+      147.25,
+      216.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.75,
+      178.0,
+      226.25,
+      178.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      172.25,
+      222.0,
+      174.25,
+      226.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      158.25,
+      279.5,
+      158.75,
+      283.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.25,
+      184.5,
+      265.75,
+      188.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      149.75,
+      229.5,
+      153.25,
+      230.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      206.25,
+      188.0,
+      206.75,
+      191.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      332.25,
+      323.0,
+      332.75,
+      326.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      137.25,
+      232.5,
+      137.75,
+      236.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.25,
+      161.5,
+      251.75,
+      165.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      129.25,
+      264.5,
+      129.75,
+      268.0
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      292.25,
+      152.0,
+      305.25,
+      152.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      380.75,
+      176.0,
+      384.25,
+      176.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278.25,
+      184.5,
+      279.75,
+      375.5
+     ],
+     "h": [
+      -4.2,
+      2.4
+     ],
+     "why": "water sheet buried under a solid bank"
+    }
+   ]
+  },
+  {
+   "name": "under-causeway",
+   "why": "the water that runs on under the causeway and its gate, south of the Celestial Capital",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      253.5,
+      359.5,
+      258.5,
+      380
+     ],
+     "h": [
+      -0.2,
+      1.0
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_tm_*",
+      "_tl_*",
+      "_tn_*"
+     ],
+     "why": "corals and sea plants: their crowns hide the floor round their stems; the game map draws none"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_water_id0?u"
+     ],
+     "why": "the underside of the water, 2 yalms down: its dark pattern hides the shelves in the shallows"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "gat_*"
+     ],
+     "box": [
+      250,
+      340,
+      262,
+      386
+     ],
+     "h": [
+      -1,
+      40
+     ],
+     "why": "the causeway with its gate and ramp: it lies over the water"
+    }
+   ]
+  }
+ ]
+}
