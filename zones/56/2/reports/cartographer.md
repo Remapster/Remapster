@@ -1,6 +1,6 @@
-# Periqia, map 56/2, round r0
+# Periqia, map 56/2, rounds r0 and r1
 
-There were no remarks and no findings.
+**Round r1.** F001 (the way north-east round the pillar at 998, 1120 nearly shut): fixed. The pillar's line and the outer wall now lie on the edges in the data. Nothing else in the drawing changed. brief.md changed only by the handoffs of round r0.
 
 **Drawn.** Natural walls and natural floor for all tunnels and caves, as the ground is rock everywhere. The seven storage halls repeat one shape, turned east or west. The rock pillars in the caves are open islands. The five passages are open and run on 40 px. No rooms: the halls are floor with walls (R-02).
 
