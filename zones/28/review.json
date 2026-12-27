@@ -1,0 +1,61 @@
+{
+ "format": "remapster-findings/2",
+ "map": "28",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:11Z",
+   "reviewed": {
+    "28/1": "9551ced6e9fedce12f57870fedc17c4ab8115a8a",
+    "28/2": "6db36ab0a550a827509f9a730454f1fa801fb6ee"
+   },
+   "summary": "The two maps fit together. Both passages lie at the same place on both maps, are open on both and have the same doorway width. No floor is missing from both or drawn twice, and walls, stairs, pits and ways nobody can reach look like one hand. Only the rubble differs: on 28/2 it is looser than on 28/1.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "28/2",
+   "role": "decorator",
+   "cell": "J-5/c4",
+   "box": [
+    1267,
+    691,
+    1293,
+    717
+   ],
+   "ids": [
+    "rubble-nc-1",
+    "rubble-nc-2",
+    "rubble-nc-3",
+    "rubble-sc-1",
+    "rubble-sc-2",
+    "rubble-sc-3",
+    "rubble-sc-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rubble that blocks a corridor is looser than on 28/1",
+   "text": "On 28/1 a blocked corridor has a tight pile of large stones that takes nearly its whole width (rubble-north-1 to -4, rubble-northeast-1 to -4, rubble-southeast-1 to -4). The same kind of collapse on 28/2 has small stones with open floor between them, here and in J-10 and J-11 (rubble-sc-1 to -4). They look much like rubble-w-1 to -3 in F-6 and F-7, which people walk past, so only the paler lines behind say that the way ends. In 3D the heaps on both maps are alike and reach from wall to wall. Right: larger stones, close together across the corridor, as on 28/1. Leave rubble-w as it is, with its gap.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "28/1",
+  "28/2"
+ ]
+}
