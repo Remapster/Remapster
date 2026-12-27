@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="cavern" data-name="Lebros Cavern">
+<path id="lava-1" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M990,992 C988.3,992.3 985.3,994.3 984,996 C982.7,997.7 982,999.8 982,1002 C982,1004.2 982.7,1007 984,1009 C985.3,1011 987.7,1013 990,1014 C992.3,1015 995.8,1014.3 998,1015 C1000.2,1015.7 1001.2,1017.7 1003,1018 C1004.8,1018.3 1007.7,1018 1009,1017 C1010.3,1016 1011,1014 1011,1012 C1011,1010 1008.8,1006.8 1009,1005 C1009.2,1003.2 1010.7,1001.8 1012,1001 C1013.3,1000.2 1016,1001 1017,1000 C1018,999 1018.5,997.3 1018,995 C1017.5,992.7 1015.8,988.5 1014,986 C1012.2,983.5 1009.7,981.2 1007,980 C1004.3,978.8 1000.7,978.8 998,979 C995.3,979.2 992.5,980 991,981 C989.5,982 988.8,984.2 989,985 C989.2,985.8 990.2,986.3 992,986 C993.8,985.7 997.7,983.2 1000,983 C1002.3,982.8 1004.7,983.8 1006,985 C1007.3,986.2 1008,988.2 1008,990 C1008,991.8 1007.3,994.7 1006,996 C1004.7,997.3 1001.3,996.7 1000,998 C998.7,999.3 998.7,1002.2 998,1004 C997.3,1005.8 997,1007.8 996,1009 C995,1010.2 993.5,1011.3 992,1011 C990.5,1010.7 988,1008.5 987,1007 C986,1005.5 985.7,1003.5 986,1002 C986.3,1000.5 987.7,998.8 989,998 C990.3,997.2 993.2,997.7 994,997 C994.8,996.3 994.7,994.8 994,994 C993.3,993.2 991.7,991.7 990,992 Z"/>
+<path id="lava-2" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M1056,990 C1055.7,988.3 1053.7,985.3 1052,984 C1050.3,982.7 1048.2,982 1046,982 C1043.8,982 1041,982.7 1039,984 C1037,985.3 1035,987.7 1034,990 C1033,992.3 1033.7,995.8 1033,998 C1032.3,1000.2 1030.3,1001.2 1030,1003 C1029.7,1004.8 1030,1007.7 1031,1009 C1032,1010.3 1034,1011 1036,1011 C1038,1011 1041.2,1008.8 1043,1009 C1044.8,1009.2 1046.2,1010.7 1047,1012 C1047.8,1013.3 1047,1016 1048,1017 C1049,1018 1050.7,1018.5 1053,1018 C1055.3,1017.5 1059.5,1015.8 1062,1014 C1064.5,1012.2 1066.8,1009.7 1068,1007 C1069.2,1004.3 1069.2,1000.7 1069,998 C1068.8,995.3 1068,992.5 1067,991 C1066,989.5 1063.8,988.8 1063,989 C1062.2,989.2 1061.7,990.2 1062,992 C1062.3,993.8 1064.8,997.7 1065,1000 C1065.2,1002.3 1064.2,1004.7 1063,1006 C1061.8,1007.3 1059.8,1008 1058,1008 C1056.2,1008 1053.3,1007.3 1052,1006 C1050.7,1004.7 1051.3,1001.3 1050,1000 C1048.7,998.7 1045.8,998.7 1044,998 C1042.2,997.3 1040.2,997 1039,996 C1037.8,995 1036.7,993.5 1037,992 C1037.3,990.5 1039.5,988 1041,987 C1042.5,986 1044.5,985.7 1046,986 C1047.5,986.3 1049.2,987.7 1050,989 C1050.8,990.3 1050.3,993.2 1051,994 C1051.7,994.8 1053.2,994.7 1054,994 C1054.8,993.3 1056.3,991.7 1056,990 Z"/>
+<path id="lava-3" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M993,1055 C994.7,1054.7 997.7,1052.7 999,1051 C1000.3,1049.3 1001,1047.2 1001,1045 C1001,1042.8 1000.3,1040 999,1038 C997.7,1036 995.3,1034 993,1033 C990.7,1032 987.2,1032.7 985,1032 C982.8,1031.3 981.8,1029.3 980,1029 C978.2,1028.7 975.3,1029 974,1030 C972.7,1031 972,1033 972,1035 C972,1037 974.2,1040.2 974,1042 C973.8,1043.8 972.3,1045.2 971,1046 C969.7,1046.8 967,1046 966,1047 C965,1048 964.5,1049.7 965,1052 C965.5,1054.3 967.2,1058.5 969,1061 C970.8,1063.5 973.3,1065.8 976,1067 C978.7,1068.2 982.3,1068.2 985,1068 C987.7,1067.8 990.5,1067 992,1066 C993.5,1065 994.2,1062.8 994,1062 C993.8,1061.2 992.8,1060.7 991,1061 C989.2,1061.3 985.3,1063.8 983,1064 C980.7,1064.2 978.3,1063.2 977,1062 C975.7,1060.8 975,1058.8 975,1057 C975,1055.2 975.7,1052.3 977,1051 C978.3,1049.7 981.7,1050.3 983,1049 C984.3,1047.7 984.3,1044.8 985,1043 C985.7,1041.2 986,1039.2 987,1038 C988,1036.8 989.5,1035.7 991,1036 C992.5,1036.3 995,1038.5 996,1040 C997,1041.5 997.3,1043.5 997,1045 C996.7,1046.5 995.3,1048.2 994,1049 C992.7,1049.8 989.8,1049.3 989,1050 C988.2,1050.7 988.3,1052.2 989,1053 C989.7,1053.8 991.3,1055.3 993,1055 Z"/>
+<path id="lava-4" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M1056,1058 C1056.3,1059.7 1058.3,1062.7 1060,1064 C1061.7,1065.3 1063.8,1066 1066,1066 C1068.2,1066 1071,1065.3 1073,1064 C1075,1062.7 1077,1060.3 1078,1058 C1079,1055.7 1078.3,1052.2 1079,1050 C1079.7,1047.8 1081.7,1046.8 1082,1045 C1082.3,1043.2 1082,1040.3 1081,1039 C1080,1037.7 1078,1037 1076,1037 C1074,1037 1070.8,1039.2 1069,1039 C1067.2,1038.8 1065.8,1037.3 1065,1036 C1064.2,1034.7 1065,1032 1064,1031 C1063,1030 1061.3,1029.5 1059,1030 C1056.7,1030.5 1052.5,1032.2 1050,1034 C1047.5,1035.8 1045.2,1038.3 1044,1041 C1042.8,1043.7 1042.8,1047.3 1043,1050 C1043.2,1052.7 1044,1055.5 1045,1057 C1046,1058.5 1048.2,1059.2 1049,1059 C1049.8,1058.8 1050.3,1057.8 1050,1056 C1049.7,1054.2 1047.2,1050.3 1047,1048 C1046.8,1045.7 1047.8,1043.3 1049,1042 C1050.2,1040.7 1052.2,1040 1054,1040 C1055.8,1040 1058.7,1040.7 1060,1042 C1061.3,1043.3 1060.7,1046.7 1062,1048 C1063.3,1049.3 1066.2,1049.3 1068,1050 C1069.8,1050.7 1071.8,1051 1073,1052 C1074.2,1053 1075.3,1054.5 1075,1056 C1074.7,1057.5 1072.5,1060 1071,1061 C1069.5,1062 1067.5,1062.3 1066,1062 C1064.5,1061.7 1062.8,1060.3 1062,1059 C1061.2,1057.7 1061.7,1054.8 1061,1054 C1060.3,1053.2 1058.8,1053.3 1058,1054 C1057.2,1054.7 1055.7,1056.3 1056,1058 Z"/>
+<path id="lava-5" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M1120,1054 C1119.7,1052.3 1117.7,1049.3 1116,1048 C1114.3,1046.7 1112.2,1046 1110,1046 C1107.8,1046 1105,1046.7 1103,1048 C1101,1049.3 1099,1051.7 1098,1054 C1097,1056.3 1097.7,1059.8 1097,1062 C1096.3,1064.2 1094.3,1065.2 1094,1067 C1093.7,1068.8 1094,1071.7 1095,1073 C1096,1074.3 1098,1075 1100,1075 C1102,1075 1105.2,1072.8 1107,1073 C1108.8,1073.2 1110.2,1074.7 1111,1076 C1111.8,1077.3 1111,1080 1112,1081 C1113,1082 1114.7,1082.5 1117,1082 C1119.3,1081.5 1123.5,1079.8 1126,1078 C1128.5,1076.2 1130.8,1073.7 1132,1071 C1133.2,1068.3 1133.2,1064.7 1133,1062 C1132.8,1059.3 1132,1056.5 1131,1055 C1130,1053.5 1127.8,1052.8 1127,1053 C1126.2,1053.2 1125.7,1054.2 1126,1056 C1126.3,1057.8 1128.8,1061.7 1129,1064 C1129.2,1066.3 1128.2,1068.7 1127,1070 C1125.8,1071.3 1123.8,1072 1122,1072 C1120.2,1072 1117.3,1071.3 1116,1070 C1114.7,1068.7 1115.3,1065.3 1114,1064 C1112.7,1062.7 1109.8,1062.7 1108,1062 C1106.2,1061.3 1104.2,1061 1103,1060 C1101.8,1059 1100.7,1057.5 1101,1056 C1101.3,1054.5 1103.5,1052 1105,1051 C1106.5,1050 1108.5,1049.7 1110,1050 C1111.5,1050.3 1113.2,1051.7 1114,1053 C1114.8,1054.3 1114.3,1057.2 1115,1058 C1115.7,1058.8 1117.2,1058.7 1118,1058 C1118.8,1057.3 1120.3,1055.7 1120,1054 Z"/>
+<path id="lava-6" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M968,1100 C966.5,1101.7 964.2,1105.3 964,1108 C963.8,1110.7 965.5,1114.2 967,1116 C968.5,1117.8 971,1119 973,1119 C975,1119 977.5,1118 979,1116 C980.5,1114 981.8,1109.3 982,1107 C982.2,1104.7 981.5,1103.5 980,1102 C978.5,1100.5 975,1098.3 973,1098 C971,1097.7 969.5,1098.3 968,1100 Z M969,1108 C969,1107 970,1105.5 971,1105 C972,1104.5 974,1104.5 975,1105 C976,1105.5 977,1107 977,1108 C977,1109 976,1110.5 975,1111 C974,1111.5 972,1111.5 971,1111 C970,1110.5 969,1109 969,1108 Z"/>
+<path id="lava-7" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M1111,800 C1110.3,801 1109.8,802.3 1110,804 C1110.2,805.7 1110.8,808.2 1112,810 C1113.2,811.8 1115.7,814.2 1117,815 C1118.3,815.8 1118.5,816.5 1120,815 C1121.5,813.5 1125.3,808.7 1126,806 C1126.7,803.3 1126,800.3 1124,799 C1122,797.7 1116.2,797.8 1114,798 C1111.8,798.2 1111.7,799 1111,800 Z"/>
+<path id="lava-8" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M1054,861 C1053,863.2 1053.7,868.8 1054,871 C1054.3,873.2 1054.8,873.5 1056,874 C1057.2,874.5 1059.2,874.5 1061,874 C1062.8,873.5 1065.2,872.5 1067,871 C1068.8,869.5 1073.2,867.2 1072,865 C1070.8,862.8 1063,858.7 1060,858 C1057,857.3 1055,858.8 1054,861 Z"/>
+<path id="lava-9" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M798,989 C797,991.2 797.7,996.8 798,999 C798.3,1001.2 798.8,1001.5 800,1002 C801.2,1002.5 803.2,1002.5 805,1002 C806.8,1001.5 809.3,1000.5 811,999 C812.7,997.5 816.2,995.2 815,993 C813.8,990.8 806.8,986.7 804,986 C801.2,985.3 799,986.8 798,989 Z"/>
+<path id="lava-10" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M855,992 C854.3,993 853.8,994.3 854,996 C854.2,997.7 854.8,1000.2 856,1002 C857.2,1003.8 859.7,1006.2 861,1007 C862.3,1007.8 862.5,1008.5 864,1007 C865.5,1005.5 869.3,1000.7 870,998 C870.7,995.3 870,992.3 868,991 C866,989.7 860.2,989.8 858,990 C855.8,990.2 855.7,991 855,992 Z"/>
+<path id="lava-11" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M1175,992 C1174.3,993 1173.8,994.3 1174,996 C1174.2,997.7 1174.8,1000.2 1176,1002 C1177.2,1003.8 1179.7,1006.2 1181,1007 C1182.3,1007.8 1182.5,1008.5 1184,1007 C1185.5,1005.5 1189.3,1000.7 1190,998 C1190.7,995.3 1190,992.3 1188,991 C1186,989.7 1180.2,989.8 1178,990 C1175.8,990.2 1175.7,991 1175,992 Z"/>
+<path id="lava-12" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M1041,1184 C1041.7,1186.3 1047.3,1189.3 1050,1190 C1052.7,1190.7 1055.7,1190.2 1057,1188 C1058.3,1185.8 1058.8,1179.3 1058,1177 C1057.2,1174.7 1054,1174.2 1052,1174 C1050,1173.8 1047.8,1174.3 1046,1176 C1044.2,1177.7 1040.3,1181.7 1041,1184 Z"/>
+<path id="lava-13" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M858,1242 C858,1244.3 859.2,1248.7 861,1250 C862.8,1251.3 866.8,1250.3 869,1250 C871.2,1249.7 873.5,1250 874,1248 C874.5,1246 873.2,1240.5 872,1238 C870.8,1235.5 868.3,1233.8 867,1233 C865.7,1232.2 865,1232.5 864,1233 C863,1233.5 862,1234.5 861,1236 C860,1237.5 858,1239.7 858,1242 Z"/>
+<path id="lava-14" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M936,1048 C935.5,1049.8 935.8,1051.7 937,1052 C938.2,1052.3 942,1051.7 943,1050 C944,1048.3 943.5,1043.5 943,1042 C942.5,1040.5 941.2,1040 940,1041 C938.8,1042 936.5,1046.2 936,1048 Z"/>
+<path id="lava-15" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M932,1062 C931.5,1064.2 931.5,1070.8 932,1073 C932.5,1075.2 933.7,1075.5 935,1075 C936.3,1074.5 939,1072 940,1070 C941,1068 941.8,1064.7 941,1063 C940.2,1061.3 936.5,1060.2 935,1060 C933.5,1059.8 932.5,1059.8 932,1062 Z"/>
+<path id="lava-16" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M1106,1105 C1104.5,1105.5 1104.7,1107 1105,1108 C1105.3,1109 1106.2,1110.3 1108,1111 C1109.8,1111.7 1114.7,1112.5 1116,1112 C1117.3,1111.5 1116.3,1109.2 1116,1108 C1115.7,1106.8 1115.7,1105.5 1114,1105 C1112.3,1104.5 1107.5,1104.5 1106,1105 Z"/>
+<path id="lava-17" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M936,1112 C935.7,1113.8 935.8,1115.7 937,1116 C938.2,1116.3 942,1115.7 943,1114 C944,1112.3 943.7,1107.5 943,1106 C942.3,1104.5 940.2,1104 939,1105 C937.8,1106 936.3,1110.2 936,1112 Z"/>
+<path id="lava-18" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M1124,1112 C1124.2,1113.3 1123.5,1115.8 1126,1116 C1128.5,1116.2 1137.7,1114.3 1139,1113 C1140.3,1111.7 1135.7,1109 1134,1108 C1132.3,1107 1130.5,1107 1129,1107 C1127.5,1107 1125.8,1107.2 1125,1108 C1124.2,1108.8 1123.8,1110.7 1124,1112 Z"/>
+<path id="lava-19" data-name="Lava pool" data-layer="decorations" class="rm-f-canopy rm-s-water_edge" fill-rule="evenodd" d="M932,1126 C932,1128 933.7,1134.7 935,1136 C936.3,1137.3 939,1135.5 940,1134 C941,1132.5 941.8,1128.7 941,1127 C940.2,1125.3 936.5,1124.2 935,1124 C933.5,1123.8 932,1124 932,1126 Z"/>
+</g>
+</svg>
