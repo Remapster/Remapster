@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e5fc7f8d78d2a54d3d4ede6df1f440b8e8dadf53",
+      "drawing.svg": "be3bbc58c631578d3f4d64eed653ccdbd1cf751e",
+      "labels.json": "419cd0fb8483bbe5bc1d6635ea54873c6e293cd2",
+      "map.svg": "eb9929b44df658918bcaff75251078cedaf7a180"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "J-6/a4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "two mountain signs tangle with the outlines of their small rocks"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-5/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "the largest mountain sign runs over the outline of the middle mountains"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-10/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "wall-46 turns off on a slant where the ruin has a square corner"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-11/a3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-47 closes the gap people walk through beside the tomb arch"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "free ends of the ruined walls are cut square, some pointed and some not"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
