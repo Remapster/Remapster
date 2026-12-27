@@ -1,16 +1,22 @@
-# Pso'Xja, map 9/5, round 2
+# Pso'Xja, map 9/5, regeneration, round 0
 
-- F003, fixed: the lift's platform is drawn as a circle of radius 8 in the ring, and named Lift just above the hall.
-- The new drawing (joined lines in the round hall, the gallery's stair head) touches none of the decor.
+The ticket asks for the style guide of today. There were no findings and no feedback for the decorator.
 
-From round 1, unchanged:
+Changed:
 
-- Water: none. Landmarks: the game's map draws none.
-- Decorations: a small circle for the device on each stand, and a one-way arrow into the drop hole of the south room.
+- Stairs: three flights drawn, in the corridor to map 9/6, up to the stand in the north-west room, and from map 9/6 onto the east gallery.
+- Lift: its label is now Elevator (E-10), not Lift, with a leader to the platform.
+- North-east room: the small circle for the device is gone, because its stand is no longer drawn there.
+- North-west room: the device's circle now has the paper colour inside.
+
+Unchanged:
+
+- The lift's platform, a circle of radius 8, as F003 settled it.
+- Holes and the lift shaft: compose fills them, nothing of the decorator's lies on them. The drop hole has no arrow (W-11).
+- No water. The game map prints no name but the title and draws no landmark. exits.json lists no exits, so there are no exit labels.
 
 Unsure of:
 
-- Lift has no leader; it did not fit inside the shaft at the size of its type.
-- Platform size and style follow the finding's text; map 9/7 is not in this folder to compare.
-- Markers drop_k and map_i stand on the drop hole and the lift, and may cover part of the arrow and the platform; the preview shows no markers.
-- The corridor at (866, 864) leads to map 9/6 but has no exit entry, so it has no label.
+- The other maps of the zone had Lift when F003 was settled. They are not in this folder, so I could not check them.
+- The platform's circle lies inside the cartographer's ring for the lift's opening. Together they may be one ring too many.
+- `svgq.py leaders` still reports the Elevator leader. The ring and the hall's wall are one line in the drawing, so it counts as crossed twice.

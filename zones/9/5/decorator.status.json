@@ -43,30 +43,66 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f4c8e91eb4aa99e492348fee6b402003d844b67e",
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "953be39d924d8fc406519aad73685b1ae6f2cb08",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "lift-label",
-   "text": "Lift stands just above the round hall, without a leader. Under the ring its box crosses the hall's wall by half a px, and a leader from above would run along the causeway and over the platform. It is the only label: the game's map prints no name but the title in its banner, and exits.json lists no exits.",
    "applies_to": {
     "box": [
      1003,
      929,
-     1068,
+     1125,
      1045
     ]
    },
+   "text": "The lift is now named Elevator, as E-10 asks; F003 had settled on Lift before that rule. The other maps of the zone with a lift (9/4, 9/7, 9/13, 9/15) had Lift then and may need the same change (Z-01). The name does not fit in the ring or the shaft, so it stands above the hall with a leader. svgq leaders reports the leader: it crosses the platform's circle, which is its own place, and wall-tb4885 twice, because the ring and the hall's wall are one closed line there. It also counts 16 px along that line. In the preview it passes the causeway's corner with a gap and crosses both lines at a clear angle.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift-platform",
+   "applies_to": {
+    "box": [
+     1008,
+     1008,
+     1040,
+     1040
+    ]
+   },
+   "text": "The circle of radius 8 is kept as F003 settled it, the same as on 9/7. The cartographer's line wall-tb7847 round it, radius 14, is the edge of the lift's opening. If the two rings read as too much, the circle can go: the opening is the lift's true size.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   },
   {
    "id": "devices",
-   "text": "The small circles on the two stands are the devices against the wall there: a tall one in the north-west room, a low drum in the north-east room. The game's map leaves them out; they explain the stands' lines.",
    "applies_to": {
     "box": [
      849,
@@ -75,48 +111,31 @@
      1007
     ]
    },
+   "text": "The small circle on the north-west stand is the tall device against the wall. The one in the north-east room is taken out: that stand is no longer drawn, as it lies inside a room, and the game map shows neither.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "drop-arrow",
-   "text": "The red arrow points into the hole where people drop to the storey below (marker drop_k). The game's map does not draw it.",
+   "id": "stairs",
    "applies_to": {
     "box": [
-     985,
-     1163,
-     999,
-     1191
+     851,
+     851,
+     1134,
+     992
     ]
    },
+   "text": "Three flights are drawn (F-08): in the corridor to 9/6, x 902 to 952; up to the north-west stand; and from 9/6 onto the east gallery, x 1108 to 1133, seen in 3D. The game map shows none of them. The flight in the north-east room is left out, as it lies wholly inside a room. The second flight down inside the east pit is left to 9/6.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "pits-plain",
-   "text": "The pits and the lift shaft are left without a wash: like the game's map, they show the paper, which is darker than the floor. No water shows from above on this map.",
-   "applies_to": {
-    "box": [
-     853,
-     964,
-     1146,
-     1146
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -169,6 +188,23 @@
    "outputs": {
     "decor.svg": "aeede3b7d8a3659b493d893afd7cf123a895b473",
     "labels.json": "174cee7ca0c87719493f8799b038c979ac4dd5dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f4c8e91eb4aa99e492348fee6b402003d844b67e",
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "953be39d924d8fc406519aad73685b1ae6f2cb08",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "decor.svg": "03125b2cc404783e1f75362ffdcaac9a8a703c97",
+    "labels.json": "4029e935ee9d0722eba47df85cfe36eacfedd4a7"
    }
   }
  ]
