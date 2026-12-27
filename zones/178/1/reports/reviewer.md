@@ -1,11 +1,12 @@
-# Review r0 of 178/1, The Shrine of Ru'Avitau
+# Review r0 after the zone review, 178/1, The Shrine of Ru'Avitau
 
-No findings. All 49 cells were looked at.
+F001, F002 and F003 are fixed, and there are no new findings. All 32 cells were looked at.
+
+I had passed both faults in the review before this one: the open side ways on the word of a handoff, without the 3D view, and the brown basins because my data shows this map only. This time I looked into all five side ways in 3D.
 
 What I am unsure of:
 
-- **Eight corridor doors do not show** (_4y0 to _4y7). The dungeon page (R-06) wants a doorway at its true width, also where the game map draws it as wide as the corridor. W-07 lets anything under 1.5 yalms deep go. I measured _4y5 only: its frame stands out about as far as the ribs all along that corridor, so I accepted the cartographer's reason. The other seven I took to be alike. An editor may want them drawn.
-- **The short ledges in the five entrance halls** end square beside the slope. I read the gap between them as an opening in a built wall, where W-10 keeps the full width. Read as open ends, they would have to taper, which is for compose. I measured the drop (1.6 yalms) in the north-west hall only.
-- **The spiral shows its top turn only.** Nothing on the map says that a passage lies at the bottom, as E-04 asks for no such label.
-- **Height tone:** the ramps (up 8 yalms) and the spiral hardly change colour, as one step of tone is 15 yalms here. That follows from the map's own heights, and none is set by hand.
-- I did not open the 3D view. The decorator's word that the ramps and the spiral have risers, and that ledge-1 has a raised rim, is taken from the handoffs.
+- **The basins as water.** The game map of this map does not tint them, and the 3D view of the west one shows a dark, sunken channel with no water that I can see. S-01 draws water where the game map shows it. I accepted the pond colour because the zone review asks for one style on all maps (Z-01). I cannot see the other four maps here.
+- **The far end of the basins** is a simple shape. The channel in the texture runs on a few px past it, to the grille.
+- **Eight corridor doors do not show** (_4y0 to _4y7), as in the last review: R-06 wants true door widths, W-07 lets anything under 1.5 yalms deep go. I measured _4y5 only.
+- **The short ledges in the five entrance halls** end square beside the slope, as in the last review. I read the gap as an opening in a built wall (W-10).

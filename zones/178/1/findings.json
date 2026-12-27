@@ -65,6 +65,52 @@
     "H-12": "Mirror half: ledge-12 and the way south, arrow and label clear; nothing wrong"
    },
    "summary": "The map shows every hall, corridor, cell, fountain and pit of the game map in its true place, with all five exits and the three ways to other maps open. Walls join, the labels are clear, and the drops without a line are fountain rims, ribs along the corridors or pits under floor that people walk on. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:28Z",
+   "reviewed": {
+    "decor.svg": "37cee92daff197ec0cf77a7a4dbb35f6615fadf3",
+    "drawing.svg": "724b103acc63b6d29b0a7d1bcbee73fe883a59b0",
+    "labels.json": "10323a457e3356f40c9f717104f414fcfaa38309",
+    "map.svg": "a5e73e1394cc18f090301f335900564682c0fe8e"
+   },
+   "coverage": {
+    "E-4": "Unchanged: exit way open and fading, arrow and label clear",
+    "E-5": "The hall's wall now runs straight past the slab, the stub behind it is pale and meets the wall; ledges and corridor as before; nothing wrong",
+    "F-5": "Unchanged: oval room closed, corridor opens into it",
+    "K-4": "Unchanged: exit way open and fading, arrow and label clear",
+    "J-5": "Unchanged: oval room closed, corridor opens into it",
+    "K-5": "The hall's wall runs straight past the slab, the stub behind it is pale and meets the wall; nothing wrong",
+    "E-6": "Unchanged: south end of the entrance hall, closed",
+    "F-6": "Unchanged: long hall with narrow mouths, open at both ends",
+    "J-6": "Unchanged: long hall with narrow mouths, open at both ends",
+    "K-6": "Unchanged: south end of the entrance hall, closed",
+    "D-10": "Unchanged: oval room closed, open south to the corridor",
+    "C-11": "Unchanged: exit way open and fading, arrow clear",
+    "D-11": "The hall's wall runs straight past the slab, the stub behind it is pale and meets the wall; the way north stays open; nothing wrong",
+    "E-10": "Unchanged: long hall with narrow mouths, open at both ends",
+    "E-11": "Unchanged: east end of the entrance hall, closed",
+    "F-10": "Unchanged: oval room, corridor and hall join",
+    "G-10": "Unchanged: fountain, hall and corridor join",
+    "F-11": "Basin now has its round end, a neck and a wider far end, filled as a pond right up to the closed line; the hall's wall still meets it on both sides; nothing wrong",
+    "G-11": "The entrance hall's wall runs straight past the slab, the stub behind it is pale and meets the wall; south bay unchanged; nothing wrong",
+    "H-10": "Unchanged: oval room, ring, cells and corridor join",
+    "I-10": "Unchanged: fountain, hall and corridor join",
+    "H-11": "Unchanged: the way from the round bay into the entrance hall stays open",
+    "I-11": "Unchanged: south bay of the hall closed",
+    "J-10": "Unchanged: hall, corridor and oval room join",
+    "K-10": "Unchanged: long hall with narrow mouths, open at both ends",
+    "J-11": "Basin mirrors the one in F-11: round end, neck and wider far end, filled as a pond up to its closed line, met by the hall's wall on both sides; nothing wrong",
+    "K-11": "Unchanged: west end of the entrance hall, closed",
+    "L-10": "Unchanged: oval room closed, open south to the corridor",
+    "L-11": "The hall's wall runs straight past the slab, the stub behind it is pale and meets the wall; the way north stays open; nothing wrong",
+    "M-11": "Unchanged: exit way open and fading, arrow clear",
+    "G-12": "Unchanged: exit end of the hall and way south, open and fading",
+    "H-12": "Unchanged: way south and arrow clear"
+   },
+   "summary": "All three findings of the zone review are fixed. The side ways of the five entrance halls are shut by the hall's wall with a pale stub behind, and the two basins have their neck and are filled as ponds. All exits and passages are still open, and nothing beside the changes broke. No new findings."
   }
  ],
  "findings": [
@@ -95,6 +141,13 @@
       "wall-17",
       "wall-38"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-17 and wall-38 have no data-pit any more; each closed outline has a round end in the hall, a neck and a wider far end, as the game map draws it, and the hall's wall meets it on both sides."
     }
    ],
    "role": "cartographer",
@@ -113,7 +166,7 @@
    "category": "design",
    "title": "The two basins are brown pits here and water on the four other maps that have them",
    "text": "The basin at the edge of a great hall is one model in this zone: a sunken channel with a round end in the hall, a neck between posts and a grille at the far end. 178/2, 178/3, 178/5 and 178/15 draw it as water with a narrow neck; here it has data-pit and the brown fill, and a plain straight-sided outline (Z-01). The game map draws the outline with a narrow neck on this map too, but tints it blue only on the other four. One kind of thing has one style, so this map follows them. Right: take data-pit off both lines, and let each outline go in at the neck, as on 178/2 at (451, 630), at this map's smaller scale. The decorator has a finding for the water. Also in: J-11.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -142,6 +195,13 @@
       "basin-west",
       "basin-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "basin-west and basin-east are rm-f-pond on the same points as wall-17 and wall-38; the colour reaches the line all round, with no strip of floor between."
     }
    ],
    "role": "decorator",
@@ -156,7 +216,7 @@
    "category": "missing",
    "title": "The two basins have no water here, on the four other maps that have them they do",
    "text": "178/2, 178/3, 178/5 and 178/15 fill the same basins with rm-f-pond (Z-01). Here they are brown, from the pit mark on wall-17 and wall-38, which the cartographer is to take off. Right: fill both basins with rm-f-pond, following the cartographer's new outlines point for point. Also in: J-11.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -193,6 +253,13 @@
       "wall-64",
       "wall-65"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In all five halls the wall runs straight past the doorway and wall-61 to wall-65 behind it are pale and meet it. The 3D view from inside each hall shows a carved slab that fills the doorway. The ways on into the zone stay open."
     }
    ],
    "role": "cartographer",
@@ -214,7 +281,7 @@
    "category": "wrong",
    "title": "The shut side ways of the five entrance halls look open here, on 178/2 they are closed and pale",
    "text": "Opposite the way on into the zone, each entrance hall has a doorway with a carved slab in it that fills it from side to side, and a short stub of floor behind. It is the same in the two entrance halls of 178/2, in 3D as well, and the doors list has no door there on either map. 178/2 draws the hall's wall straight past it and the stub behind with data-unreached. Here the wall is open and the stub has full lines, so a player would try to walk in (Z-01, F-03). The game map draws none of them. Right: close the hall's wall across the doorway and put data-unreached=\"1\" on the lines of the stub, as on 178/2 at (698, 1408), in all five halls. Also in: K-5, D-11, L-11, G-11.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
