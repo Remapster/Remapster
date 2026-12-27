@@ -1,0 +1,210 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "360d50a9e25310fa6dbbaf1b980eac4c10904090",
+    "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+    "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+    "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c",
+    "walkable.geojson": "c293e3328659eeca86ec8e33e8944e8ea1b519d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-pool",
+   "text": "The floor is cut out for the north pool. The water reaches the rock on its east side and fills the mouth of the tunnel to the east. People wade through it there (steps of about 0.5 yalm), so the gap in the floor between chamber and tunnel is water, not a closed way.",
+   "applies_to": {
+    "box": [
+     942,
+     356,
+     986,
+     412
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-pool-rock",
+   "text": "The tongue of rock that reaches into the pool from the east is in the data. The game map shows only a small dent there.",
+   "applies_to": {
+    "box": [
+     950,
+     384,
+     984,
+     400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-pool",
+   "text": "The floor is cut out for the middle pool, with its shallow west arm. The east wall stands at the outer rim of the rock: the bank between water and wall is only 2 to 3 px wide, so the water can run up to the wall.",
+   "applies_to": {
+    "box": [
+     914,
+     872,
+     984,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-ledge",
+   "text": "A ledge right across the tunnel: about 4 yalm down from south to north, one way. It needs the red one-way arrow, pointing north (E-09). The game map does not draw it. No wall closes the way here by mistake.",
+   "applies_to": {
+    "box": [
+     846,
+     1054,
+     884,
+     1074
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "holes",
+   "text": "The four small closed lines in the south chambers are holes (data-hole). In the 3D view of the whole zone, looking down each, there is cave floor below. The game map does not draw them. No arrow (W-11).",
+   "applies_to": {
+    "box": [
+     898,
+     1328,
+     1022,
+     1470
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The three small closed lines are rock pillars, not holes. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     840,
+     882,
+     879,
+     948
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-beyond",
+   "text": "The short ways past the five passages were read by eye from the 3D view of the whole zone, so their bends are true but their edges only to about 3 px.",
+   "applies_to": {
+    "box": [
+     850,
+     510,
+     1220,
+     1155
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-solid",
+   "text": "The way past the exit is set to data-covered no: it is an open cave tunnel like the ones on the map, so its sides are solid as at the passages.",
+   "applies_to": {
+    "box": [
+     966,
+     246,
+     1002,
+     298
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rough-steps",
+   "text": "The rippled rock in the tunnels near the passages is a stepped slope in natural rock, not a built stairway. I left it as plain floor.",
+   "applies_to": {
+    "box": [
+     984,
+     1152,
+     1066,
+     1262
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "360d50a9e25310fa6dbbaf1b980eac4c10904090",
+    "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+    "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+    "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c",
+    "walkable.geojson": "c293e3328659eeca86ec8e33e8944e8ea1b519d0"
+   },
+   "outputs": {
+    "drawing.svg": "785b99c7ef320dd0c0628ce2e8a80c7930b6552c"
+   }
+  }
+ ]
+}
