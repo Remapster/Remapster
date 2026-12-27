@@ -1,0 +1,117 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tenth-floor",
+   "why": "the tenth floor: halls, corridors, the lift platform and the upper turn of both spiral ramps",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      143,
+      163
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      304,
+      288,
+      319,
+      310.8
+     ],
+     "h": [
+      143,
+      149
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      193.8,
+      304,
+      214.6,
+      310.8
+     ],
+     "h": [
+      143,
+      149
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      297.6,
+      299,
+      304,
+      310.8
+     ],
+     "h": [
+      143,
+      146
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "vaults, ceilings and the bulging upper walls over the halls, corridors and ramps"
+    }
+   ]
+  },
+  {
+   "name": "below",
+   "why": "what lies under the tenth-floor trim: the lower end of both spiral ramps, and the lift shaft under the great hall with its ledge at 112 and its bottom at 79",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      78,
+      128
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      193,
+      288,
+      222.5,
+      319
+     ],
+     "h": [
+      143,
+      149
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      289,
+      287,
+      323,
+      319
+     ],
+     "h": [
+      143,
+      149
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the hall floor and lift platform over the shaft, and the upper turn of the ramps over their lower end"
+    }
+   ]
+  }
+ ]
+}

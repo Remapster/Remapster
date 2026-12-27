@@ -1,0 +1,47 @@
+trim: out/trim.json
+Floor no picture shows: 1 places of 20 m.u.² or more, 78.4 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+1 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1024,1023 px (box [1005, 1005, 1043, 1043]): 78.4 m.u.², height 78.9 to 81.1, under it nothing; the data says players reach it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+tenth-floor | 8040.2 | 46.9 | 0.9609 | 0.0391 | 0.0000 | 0.0000 | 100.0
+below | 1205.8 | 5.4 | 0.8929 | 0.0347 | 0.0724 | 0.0000 | 113.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 8645.8 m.u.² (bare 47.1 left out), visible in a layer 0.9529, in no trim's target 0.0007; by bake {'main': 0.9529}; unreached floor visible in a trim 0.8553
+
+tenth-floor: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:30 zil_wco1 32.9 [241.3, 209.3, 266.9, 234.9] floor [143.9, 146.4] surface [146.5, 149.4]
+  0:31 ii_tua_co1 31.5 [251.9, 187.9, 270.7, 206.7] floor [143.9, 146.4] surface [146.5, 149.4]
+  0:33 ii_robtua_coi1 30.1 [273.3, 187.9, 298.9, 204.3] floor [143.9, 146.7] surface [146.5, 149.4]
+  0:41 zil_robtua_coi3 30.0 [187.9, 273.3, 204.3, 298.9] floor [143.9, 146.5] surface [146.5, 149.4]
+  0:34 ii_robtua_coi1 29.8 [213.5, 219.1, 238.7, 228.1] floor [143.9, 146.6] surface [146.5, 149.4]
+  0:38 ii_robtua_coi1 29.8 [315.1, 213.5, 324.1, 238.7] floor [143.9, 146.6] surface [146.5, 149.4]
+  0:37 ii_robtua_coi1 29.3 [187.9, 213.5, 196.9, 238.7] floor [143.9, 146.5] surface [146.5, 149.4]
+  0:42 zil_robtua_coi3 25.8 [315.9, 273.3, 324.1, 298.1] floor [143.9, 146.4] surface [146.5, 149.4]
+  0:251 zil_warp 10.5 [201.5, 201.5, 205.5, 205.5] floor [143.5, 143.7] surface [145.9, 145.9]
+  0:229 zil_spiral2_p1 6.1 [211.7, 299.3, 221.7, 303.9] floor [143.5, 145.4] surface [145.7, 148.0]
+  0:57 zil_spiral3 4.3 [290.5, 305.9, 302.7, 318.1] floor [145.0, 148.8] surface [148.5, 151.7]
+  0:44 zil_spiral3 4.0 [209.3, 305.9, 221.5, 318.1] floor [145.0, 148.8] surface [148.5, 151.7]
+  0:59 zil_spiral5 3.6 [305.1, 289.9, 317.5, 302.9] floor [149.1, 156.0] surface [156.2, 159.7]
+  0:226 zil_spiral4_1 3.4 [193.9, 305.1, 206.7, 317.5] floor [145.0, 151.6] surface [152.5, 155.7]
+  0:50 zil_coi1 3.2 [209.3, 307.1, 221.7, 318.1] floor [145.0, 150.7] surface [150.0, 153.9]
+
+below: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:224 zil_central2_p1 12.4 [242.3, 250.5, 260.7, 269.3] floor [78.9, 124.7] surface [110.2, 127.1]
+  0:224 zil_central2_p1 6.8 [242.9, 250.7, 259.1, 268.7] floor [78.9, 118.5] surface [113.5, 121.2]
+  0:42 zil_robtua_coi3 6.1 [315.1, 287.1, 322.9, 298.5] floor [143.9, 144.5] surface [146.4, 147.1]
+  0:229 zil_spiral2_p1 4.4 [211.7, 299.3, 221.7, 303.9] floor [143.5, 145.4] surface [145.7, 148.0]
+  0:230 zil_spiral2_p1 4.2 [290.3, 299.3, 300.3, 303.9] floor [143.5, 145.4] surface [145.7, 148.0]
+  0:41 zil_robtua_coi3 2.4 [193.1, 288.1, 196.9, 298.5] floor [143.9, 144.5] surface [146.4, 147.0]
+  0:224 zil_central2_p1 2.2 [251.3, 258.9, 253.1, 260.7] floor [78.9, 79.4] surface [113.2, 114.7]
+  0:57 zil_spiral3 0.7 [290.7, 304.1, 299.1, 307.1] floor [143.5, 145.1] surface [148.0, 148.7]
+  0:61 zil_coi1 0.6 [290.3, 293.3, 296.1, 300.3] floor [145.7, 146.5] surface [148.7, 149.1]
+  0:44 zil_spiral3 0.4 [213.1, 304.1, 221.3, 307.3] floor [143.5, 145.1] surface [148.0, 148.7]
+  0:49 zil_coi1 0.4 [216.3, 293.3, 219.3, 297.5] floor [145.7, 146.5] surface [148.8, 149.4]
+  0:229 zil_spiral2_p1 0.4 [212.1, 301.5, 212.9, 303.9] floor [143.5, 145.1] surface [147.9, 148.9]
+  0:230 zil_spiral2_p1 0.4 [299.1, 301.5, 299.9, 303.9] floor [143.5, 145.1] surface [147.9, 148.9]
+  0:44 zil_spiral3 0.1 [212.9, 304.1, 212.9, 304.3] floor [143.5, 143.5] surface [148.9, 148.9]
+  0:57 zil_spiral3 0.1 [299.1, 304.1, 299.1, 304.3] floor [143.5, 143.5] surface [148.9, 148.9]
+passed (each layer and all floor at least 0.98): False
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again
