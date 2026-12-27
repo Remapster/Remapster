@@ -1,0 +1,28 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+field | 19484.0 | 0.3 | 0.9997 | 0.0003 | 0.0000 | 0.0000 | 3255.3
+tower-stairs | 25.3 | 0.0 | 0.9907 | 0.0000 | 0.0093 | 0.0000 | 39.5
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 19509.0 m.u.² (bare 0.3 left out), visible in a layer 0.9997, in no trim's target 0.0000; by bake {'main': 0.9997}; unreached floor visible in a trim 0.9663
+
+field: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:97 sar_mado2_m 1.9 [185.9, 336.9, 190.1, 342.0] floor [-2.7, -1.8] surface [-0.0, 3.5]
+  0:500 sar_mado2_m 1.9 [202.0, 129.9, 207.1, 134.1] floor [17.3, 18.2] surface [20.0, 23.4]
+  0:331 sal_yama5_m 1.4 [196.2, 131.2, 197.1, 132.7] floor [6.1, 6.4] surface [22.0, 35.5]
+  0:616 sar_kai_m 0.2 [303.5, 255.6, 303.7, 256.3] floor [5.2, 5.6] surface [9.6, 9.9]
+  0:617 sar_kai_m 0.2 [187.7, 340.3, 188.3, 340.5] floor [-3.1, -2.7] surface [1.4, 1.7]
+  0:618 sar_kai_m 0.2 [203.5, 131.6, 203.7, 132.3] floor [16.9, 17.3] surface [21.4, 21.6]
+  0:499 sar_mado2b_m 0.1 [185.9, 338.3, 189.2, 342.0] floor [-2.7, -1.7] surface [-0.1, 0.9]
+  0:645 wi_h_gate03 0.1 [319.3, 272.5, 319.3, 274.0] floor [6.1, 6.3] surface [9.3, 9.9]
+  0:88 sal_yama7_m 0.0 [223.1, 324.1, 223.1, 324.2] floor [12.8, 12.8] surface [17.8, 17.8]
+  0:105 sal_yama7_m 0.0 [231.1, 348.1, 231.1, 348.2] floor [12.8, 12.8] surface [17.8, 17.8]
+  0:166 sal_yama7_m 0.0 [227.8, 207.1, 227.8, 207.1] floor [28.8, 28.8] surface [33.8, 33.8]
+  0:261 sal_yama7_m 0.0 [199.1, 220.1, 199.1, 220.2] floor [32.8, 32.8] surface [37.8, 37.8]
+  0:328 sal_yama7_m 0.0 [219.8, 143.1, 219.8, 143.1] floor [32.8, 32.8] surface [37.8, 37.8]
+  0:334 sal_yama7_m 0.0 [215.1, 131.0, 215.1, 131.0] floor [28.8, 28.8] surface [34.3, 34.3]
+  0:338 sar_mado2b_m 0.0 [204.9, 130.3, 205.0, 130.3] floor [17.3, 17.3] surface [20.9, 20.9]
+passed (each layer and all floor at least 0.98): True
+cover run 8 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 8` brings it back); this text is in scratch/cover-history/008/cover.txt: read or grep it there rather than run cover again

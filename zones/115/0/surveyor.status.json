@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 1.000, tower-stairs 0.991; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "towers-opened",
+   "text": "The game map draws three towers, at about (204, 132), (304, 256) and (188, 340). The trims cut their roofs, because people walk on the round floor inside; the field trim shows that floor. Each tower still belongs on the map as a landmark.",
+   "applies_to": {
+    "feature": "the three Horutoto towers"
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-stairs",
+   "text": "From each tower's floor, stairs lead down to a Horutoto Ruins door (exits z37a, z37c, z37e). They run under the field, a rock or a cliff, so only the tower-stairs trim shows them. That trim leaves out the rest of the map on purpose, and patches of ground beside the towers are left over in it: take only the stairs from it, and all else from the field trim.",
+   "applies_to": {
+    "feature": "the stairs under the three towers"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-tower-gap",
+   "text": "The empty ring with four spokes around the east tower is its outer wall, cut away. It is no hole in the ground.",
+   "applies_to": {
+    "box": [
+     300,
+     251,
+     310,
+     261
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels",
+   "text": "The field trim opens three tunnels to exits: to Windurst Waters at (319, 277), to Port Windurst at (293, 327) and to Balga's Dais at (210, 301). The white gap in the cliff beside the last one comes from the cut. In the game a roof or rock lies over all three, and the game map draws none of them.",
+   "applies_to": {
+    "feature": "the tunnels to Windurst Waters, Port Windurst and Balga's Dais"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees-removed",
+   "text": "All trees and palms are out of both trims, since their crowns hid floor. The game map draws a few trees, among them one at Starfall Hillock and some in the west: place them after the game map.",
+   "applies_to": {
+    "feature": "trees"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-and-stones",
+   "text": "The black patch at (280, 304) is a pit in a gap of the east cliff. Three stone tables stand behind it, on a clearing the data says nobody reaches. The clearing ends straight at x 296 because the data ends there.",
+   "applies_to": {
+    "box": [
+     276,
+     295,
+     297,
+     313
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-without-water",
+   "text": "The data has no water surface that shows from above. The dark ground along the south coast looks like the sea bed, and no wall line follows the shore there: take the sea and its shore from the game map. The banks beside it are floor nobody reaches.",
+   "applies_to": {
+    "box": [
+     136,
+     335,
+     313,
+     410
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-cliffs",
+   "text": "The bands of cliff outside the field, north, west and south of it, are scenery without reached floor. They have only scraps of wall lines.",
+   "applies_to": {
+    "feature": "the cliff bands outside the field"
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   },
+   "outputs": {
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4"
+   }
+  }
+ ]
+}
