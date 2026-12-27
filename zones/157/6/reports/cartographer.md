@@ -1,6 +1,8 @@
-# Middle Delkfutt's Tower, 157/6, round r0
+# Middle Delkfutt's Tower, 157/6, round r1
 
-First drawing. There were no remarks and no findings.
+## This round
+- F002, fixed: the small jogs at the doorways are gone, here and at the south passage, as on the zone's other maps. Nothing else in the drawing changed.
+- The brief changed only by taking in the last handoff; it asks for nothing new.
 
 ## What is drawn
 - The hall with its eight lobes and solid core, six round rooms, the corridors and the passage south to 157/5.
@@ -9,7 +11,7 @@ First drawing. There were no remarks and no findings.
 
 ## Moved or left out on purpose
 - Half pillars along the walls, the ribs of the corridors and the thin pipes in the hall: too small. The four drops `svgq finish` still lists beside walked floor are three of those pipes, seen in the 3D view and the heights: at (1048,940), (941,1037) and (1108,1005). The surveyor lists only the first of these, and two others.
-- The pillars at the doorways are kept, so that the openings have their true width (about 20 px, corridors 28).
+- The pillars at the doorways, about 1.25 yalm into each side: the corridors run straight in, 28 px wide (34 at the south passage).
 - Traced lines dropped: wall-t2239c (a crystal), wall-tea765 (the cut edge of the data at the passage), wall-t61ad9 (a piece of a platform's rim, now part of the ring).
 - The core is a bowed square as in the data, not the plain square of the game map.
 - The passage's floor runs on 36 px past the data's edge, where it fades.

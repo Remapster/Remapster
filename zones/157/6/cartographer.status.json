@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0f8d5c9a4b51dc74f0499984dd5a904627c6873a",
+    "features.geojson": "e00f948db3817c63ef142e6a2ad608fe0b6e5a5f",
+    "frame.json": "001f66b587c980da133352d0818eaf626b5a4c75",
+    "trim.json": "4743664a485677af2d26a49235e06229dc12e97c",
+    "walkable.geojson": "c644d33db5f82471953eaacc6144d624026c5b7e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -139,7 +156,7 @@
   },
   {
    "id": "doorways",
-   "text": "The small steps in the walls where corridors meet rooms are the door pillars: the openings are about 20 px wide, the corridors 28. The game map leaves them out; they are kept for the true width of a doorway. The other half pillars and the ribs of the corridor walls are left out on purpose, as are the thin standing pipes in the hall.",
+   "text": "The corridor walls run straight into the rooms and the hall, 28 px wide (34 at the south passage), as on the zone's other maps (F002). The pillars that stand about 4 px, 1.25 yalm, into each side of the doorways are left out on purpose, like the other half pillars, the ribs of the corridor walls and the thin standing pipes in the hall.",
    "for": [
     "reviewer"
    ],
@@ -181,6 +198,21 @@
    },
    "outputs": {
     "drawing.svg": "54ffa0791d57d89f15eb77e4af47205443c2e423"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0f8d5c9a4b51dc74f0499984dd5a904627c6873a",
+    "features.geojson": "e00f948db3817c63ef142e6a2ad608fe0b6e5a5f",
+    "frame.json": "001f66b587c980da133352d0818eaf626b5a4c75",
+    "trim.json": "4743664a485677af2d26a49235e06229dc12e97c",
+    "walkable.geojson": "c644d33db5f82471953eaacc6144d624026c5b7e"
+   },
+   "outputs": {
+    "drawing.svg": "28c5ee13b1d40bbaec213fa8bb7734ee805b0cf9"
    }
   }
  ]
