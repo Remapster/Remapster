@@ -70,6 +70,35 @@
     "I-10": "gate _jj8, gangplank and south shore as before, clean"
    },
    "summary": "Both findings are fixed: the gangplank to map 55/3 is open and fades south, and the west tunnel is a covered way. The map is clean, follows the data and the game map, and every way is open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:14Z",
+   "reviewed": {
+    "decor.svg": "f5e38a435f8d5156c2dd2c64fb6543424395307a",
+    "drawing.svg": "b67144039d32c0fd3d26c7195dc222a281ef4b92",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8942dfde90b240cd941020f1a349217757fd45ac"
+   },
+   "coverage": {
+    "H-6": "the strip north to 55/8 has dashed sides that meet wall-2 and wall-7 and fade out, clean",
+    "I-6": "unreached beach and coast as before, clean",
+    "H-7": "tunnel stays solid up to the passage and open; ledges and beach as before",
+    "I-7": "north ship, its gangplanks and ledges wall-29 and wall-30 as before, clean",
+    "G-6": "coast fades out north and the beach is closed at the spur, as before",
+    "F-7": "coast and west boulder as before, clean",
+    "G-7": "beach walls join, north mouth of the west tunnel open, clean",
+    "F-8": "islets, bridges and gate _jj4 as before, all open",
+    "G-8": "south mouth of the west tunnel and gate _jj6 open, walls join, clean",
+    "F-9": "west ship as before, both ends open, clean",
+    "G-9": "islet, bridge and beach as before, clean",
+    "H-8": "chamber, halls and inlet as before, walls join and ways are open",
+    "I-8": "rock wall-18, halls and south pocket as before, open, clean",
+    "H-9": "gate _jj7 and shore as before, open, clean",
+    "I-9": "both ways beside the ridge as before, open, clean"
+   },
+   "summary": "The tunnel north to map 55/8 now has dashed sides, so F003 is fixed. The rest is as in the last review: clean, true to the data and the game map, and every way is open."
   }
  ],
  "findings": [
@@ -204,6 +233,13 @@
      "changed": [
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides of the strip north to 55/8 are dashed, meet the solid walls and fade out at the open end"
     }
    ],
    "role": "cartographer",
@@ -221,7 +257,7 @@
    "category": "design",
    "title": "Tunnel passages solid here, dashed on the other map",
    "text": "The strip north to 55/8 has solid sides; 55/8 draws the same tunnel with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
