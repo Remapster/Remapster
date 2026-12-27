@@ -1,0 +1,335 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "island-north-centre",
+   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
+   "applies_to": {
+    "box": [
+     907,
+     694,
+     1037,
+     1032
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-north",
+   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
+   "applies_to": {
+    "box": [
+     728,
+     598,
+     877,
+     882
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-south-east",
+   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
+   "applies_to": {
+    "box": [
+     1195,
+     1173,
+     1387,
+     1395
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-sand-clearing",
+   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
+   "applies_to": {
+    "box": [
+     752,
+     1334,
+     864,
+     1489
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-exit-z7a2",
+   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
+   "applies_to": {
+    "box": [
+     907,
+     1094,
+     1165,
+     1427
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-exit-z7a4",
+   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
+   "applies_to": {
+    "box": [
+     550,
+     848,
+     664,
+     1045
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-exit-z7a6",
+   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
+   "applies_to": {
+    "box": [
+     557,
+     928,
+     877,
+     1401
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "land-is-paper",
+   "text": "Only the sunken paths, clearings, landings and beaches are floor, as on the game map. The green land between them (about 11 yalms) has steep banks and stays paper, although the walkable data covers it. The upper step some 10 px behind the shore is left out on purpose: the game map has one line there and nobody walks between the two.",
+   "applies_to": {
+    "box": [
+     444,
+     548,
+     1500,
+     1508
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "landing-shore",
+   "text": "Where a path or beach meets the water the shore is the lighter water edge, not a wall: people step into the water, or a boat, there. The five river crossings lie where two such edges face each other. The water itself is yours: rivers, and the sea in the west and south.",
+   "applies_to": {
+    "box": [
+     568,
+     712,
+     1208,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-south-west",
+   "text": "The data ends straight here. The coast from (524,1440) to (860,1500) is drawn freely, to close the land as the game map does. The game map lets a channel run to the sea between (690,1430) and (720,1500); in the data the river ends at a bank at y 1430, so it is closed here.",
+   "applies_to": {
+    "box": [
+     520,
+     1440,
+     864,
+     1526
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-coasts",
+   "text": "The banks end open where the data ends: rivers in the north, west and east, the west coast at (523,1286) and the south-east coast at (1354,1354). Let water fade out there, and land run on behind the south-east coast as on the game map.",
+   "applies_to": {
+    "box": [
+     444,
+     580,
+     1500,
+     1430
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sand-clearing-added",
+   "text": "The sand clearing and its path are real floor that the game map leaves out (it has trees there). Keep trees off it. The funnel at its south end (828,1486) drops to about -7 yalms and leads to no known floor; it is not marked as a pit.",
+   "applies_to": {
+    "box": [
+     752,
+     1334,
+     864,
+     1489
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The four exits run through tunnels under the land: dashed covered ways. Past z7a2 and z7a6 the way bends, as the tunnel does, so that it does not cut the coast beside it. Those two pieces start about 8 to 10 px before the zone line, to be long enough to fade.",
+   "applies_to": {
+    "box": [
+     534,
+     1086,
+     1010,
+     1328
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "path-width",
+   "text": "The narrow paths are drawn about 2 to 3 px wider on each side than the reddish ground, up to the bank, so that two walls leave light floor between them as on the game map.",
+   "applies_to": {
+    "box": [
+     550,
+     598,
+     1387,
+     1489
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-z7a0-land",
+   "text": "This land is parted from the others by the rivers, as the lands of the other three exits are. No mistake.",
+   "applies_to": {
+    "box": [
+     1068,
+     720,
+     1355,
+     1107
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   },
+   "outputs": {
+    "drawing.svg": "9c8cb0f287fd8f687433697b1cccaa22b5eff670"
+   }
+  }
+ ]
+}
