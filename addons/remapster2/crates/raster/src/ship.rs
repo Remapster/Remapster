@@ -3,14 +3,8 @@
 //!
 //! The file `shipped-themes.toml` beside the settings has the hash of the one that we wrote last. It is not part of the settings: the
 //! folder `themes` is one for all characters, and a reset leaves it alone.
-use crate::zip;
-use std::{
-    fs,
-    io::{self, Write},
-    path::{Path, PathBuf},
-    process,
-    time::{Duration, SystemTime},
-};
+use crate::{whole, zip};
+use std::{fs, io, path::Path};
 
 /// Other packages with its name in the folder `themes`.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -26,8 +20,6 @@ pub enum Others {
 pub const FILE: &str = "paper.zip";
 /// Beside the settings.
 const KEPT: &str = "shipped-themes.toml"; // no character has a name with a -
-/// What a game left behind that ended while it wrote. No game writes for so long.
-const OLD: Duration = Duration::from_secs(3600);
 
 /// FNV-1a. It has to be the same in every version of the addon, and only tells whether somebody changed the file.
 pub fn hash(data: &[u8]) -> u64 {
@@ -40,8 +32,8 @@ pub fn hash(data: &[u8]) -> u64 {
 /// knows whose the file is.
 pub fn ship(themes: &Path, settings: &Path, ours: &[u8], others: Others) -> io::Result<bool> {
     let (path, kept) = (themes.join(FILE), settings.join(KEPT));
-    clean(themes);
-    clean(settings);
+    whole::clean(themes);
+    whole::clean(settings);
     if others == Others::Folder {
         return Ok(false);
     }
@@ -117,62 +109,31 @@ enum Place {
     Has(u64),
 }
 
-/// Another file first, so that there is always a whole one, whatever happens to the game. No other game has one with its name, as two
-/// can start at once.
 fn put(path: &Path, data: &[u8], place: Place) -> io::Result<()> {
-    let folder = path.parent().unwrap_or(path);
-    let new = beside(path);
-    let write = || {
-        fs::create_dir_all(folder)?;
-        let mut file = fs::File::create_new(&new)?;
-        file.write_all(data)?;
-        file.sync_all()?;
-        drop(file);
-        match place {
-            Place::Any => fs::rename(&new, path),
-            Place::Has(hash_of_it) => match read(path)? {
-                Some(there) if hash(&there) == hash_of_it => fs::rename(&new, path),
-                _ => Ok(()),
-            },
-            // This one never takes the place of another. Not every disk can do it.
-            Place::Free => match fs::hard_link(&new, path) {
-                Err(e) if e.kind() != io::ErrorKind::AlreadyExists && fs::symlink_metadata(path).is_err() => {
-                    fs::rename(&new, path)
-                }
-                _ => Ok(()),
-            },
-        }
-    };
-    let done = write();
-    _ = fs::remove_file(&new); // if it is still there
+    let done = whole::write(path, data, |new| match place {
+        Place::Any => whole::replace(new, path),
+        Place::Has(hash_of_it) => match read(path)? {
+            Some(there) if hash(&there) == hash_of_it => whole::replace(new, path),
+            _ => Ok(()),
+        },
+        // This one never takes the place of another. Not every disk can do it.
+        Place::Free => match fs::hard_link(new, path) {
+            Err(e) if e.kind() != io::ErrorKind::AlreadyExists && fs::symlink_metadata(path).is_err() => {
+                fs::rename(new, path)
+            }
+            _ => Ok(()),
+        },
+    });
     // The other game may have been faster, and has it open now.
     let is_there = || read(path).is_ok_and(|there| there.as_deref() == Some(data));
     done.or_else(|e| if is_there() { Ok(()) } else { Err(named(path, "write", &e)) })
 }
 
-/// Begins with a dot, so that nobody takes it for a package.
-fn beside(path: &Path) -> PathBuf {
-    // Two games can have the same number, each in a Windows of its own.
-    let time = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).map_or(0, |t| t.as_nanos());
-    let name = path.file_name().unwrap_or_default().to_string_lossy();
-    path.with_file_name(format!(".{name}-{}-{time}.new", process::id()))
-}
-
-fn clean(folder: &Path) {
-    for entry in fs::read_dir(folder).into_iter().flatten().flatten() {
-        let name = entry.file_name().to_string_lossy().into_owned();
-        let is_ours = [FILE, KEPT].iter().any(|file| name.starts_with(&format!(".{file}-"))) && name.ends_with(".new");
-        let time = || entry.metadata().ok()?.modified().ok()?.elapsed().ok();
-        if is_ours && time().is_some_and(|age| age > OLD) {
-            _ = fs::remove_file(entry.path());
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::{env, thread::sleep, time::Duration};
+    use crate::whole::{OLD, beside};
+    use std::{env, path::PathBuf, process, thread::sleep, time::Duration};
 
     const ONE: &[u8] = b"the first paper";
     const TWO: &[u8] = b"the second paper";

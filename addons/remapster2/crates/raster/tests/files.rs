@@ -9,7 +9,12 @@ use rm_core::{
 };
 use rm_raster::{Folders, Worker};
 use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
-use std::{fs, path::PathBuf, sync::Arc, time::Duration};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    sync::Arc,
+    time::Duration,
+};
 
 /// A folder for the settings and one for the themes, to write in.
 struct Here(PathBuf);
@@ -135,7 +140,8 @@ fn settings_are_written_merged_and_reset() {
     run.go();
     assert!(here.read(OWN).unwrap().contains("size = 200") && !here.read(OWN).unwrap().contains("fades"));
     assert!(here.read(SHARED).unwrap().contains("fades = true"));
-    assert!(!here.0.join("settings/Tester.new").exists());
+    let mut all = fs::read_dir(here.0.join("settings")).unwrap().flatten();
+    assert!(!all.any(|e| e.file_name().to_string_lossy().ends_with(".new")));
     // It is there in the next session, and for others only what is for all.
     let mut again = here.start();
     again.go();
@@ -299,14 +305,34 @@ fn a_share_counts_as_a_whole_or_not_at_all() {
     }
 }
 
+/// The file cannot be written until the function that comes back is called: on Windows somebody has it open, elsewhere nobody may write
+/// into its folder.
+fn held(path: &Path) -> impl FnOnce() + use<> {
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        let open = fs::File::options().read(true).share_mode(1).open(path).unwrap(); // others may read it, and no more
+        move || drop(open)
+    }
+    #[cfg(not(windows))]
+    {
+        let folder = path.parent().unwrap().to_path_buf();
+        let before = fs::metadata(&folder).unwrap().permissions();
+        let mut locked = before.clone();
+        locked.set_readonly(true);
+        fs::set_permissions(&folder, locked).unwrap();
+        move || fs::set_permissions(&folder, before).unwrap()
+    }
+}
+
 /// The settings of this character go only when those for all are written.
 #[test]
 fn a_share_that_cannot_be_written_leaves_the_own_file() {
     let here = Here::new("share-fails");
     here.write(OWN, "[minimap]\nsize = 333\n");
-    fs::create_dir(here.0.join("settings/default.new")).unwrap();
     let mut run = here.start();
     run.go();
+    fs::create_dir(here.0.join(SHARED)).unwrap(); // in the way of the file
     run.keep(0, |k| {
         k.shared = k.own.clone();
         k.own = Settings::default();
@@ -314,7 +340,7 @@ fn a_share_that_cannot_be_written_leaves_the_own_file() {
     let (_, said) = run.go();
     assert!(said.len() == 1 && said[0].contains("cannot write settings/default.toml"), "{said:?}");
     assert!(here.read(OWN).unwrap().contains("333"));
-    fs::remove_dir(here.0.join("settings/default.new")).unwrap();
+    fs::remove_dir(here.0.join(SHARED)).unwrap();
     run.go();
     assert!(here.read(OWN).is_none() && here.read(SHARED).unwrap().contains("333"));
 }
@@ -326,15 +352,14 @@ fn a_write_that_fails_leaves_nothing_behind() {
     here.write(OWN, "sise = 3\n");
     let mut run = here.start();
     run.go();
-    // A folder in the place of the new file.
-    fs::create_dir(here.0.join("settings/Tester.new")).unwrap();
+    let release = held(&here.0.join(OWN));
     run.keep(0, |k| k.own.stands[Widget::Minimap].size = Some(200.0));
     for _ in 0..3 {
         run.go();
     }
     // With shipped-themes.toml, which says what the addon wrote into the folder themes.
-    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 3);
-    fs::remove_dir(here.0.join("settings/Tester.new")).unwrap();
+    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 2);
+    release();
     run.go();
     assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 3);
     assert!(here.read("settings/Tester with mistakes.toml").unwrap().contains("sise"));
