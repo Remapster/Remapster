@@ -33,6 +33,7 @@ mod ruler;
 pub mod scan;
 pub mod settings;
 mod sheet;
+mod sheets;
 pub mod state;
 pub mod swap;
 pub mod theme;
@@ -52,7 +53,7 @@ use draw::{DrawList, Rect, Tex, Upload, WHITE};
 use edit::{Desk, Edit};
 use full::{Full, Pointer};
 use input::{Button, Hits, Typed};
-use layout::{Drawn, Layout};
+use layout::Layout;
 use marks::Marks;
 use menu::{Menu, Thing};
 use names::Names;
@@ -65,7 +66,8 @@ use pins::Pin;
 use places::{HEIGHTS, Part, SIZES, Shape, WIDTHS};
 use scan::{Heard, Ready, Scan, Sight, Tip};
 use settings::{Choice, Settings};
-use sheet::{Icon, Pictures, Sheet, faint, weather_name};
+use sheet::{Icon, Pictures, faint, weather_name};
+use sheets::Sheets;
 use state::{Action, Cell, Crowd, Hold, Layer, Name, Snapshot};
 use std::{collections::BTreeSet, ops::RangeInclusive, sync::Arc};
 use theme::{Theme, Tint};
@@ -74,7 +76,7 @@ use view::{View, Zoom};
 use widget::{PerWidget, Widget};
 use window::{Content, Window, note, note_half, rect};
 use words::Word;
-use work::{Art, ArtRequest, Done, Files, Keep, MapId, Pack, Wanted, Worn};
+use work::{ArtRequest, Done, Files, Keep, MapId, Pack, Wanted, Worn};
 use zones::Floor;
 
 /// How fast the minimap fades, per second.
@@ -86,13 +88,11 @@ const RANGE_LINE: f32 = 2.5;
 pub struct Core {
     /// What the files say, but for the settings. `None`: they were not read yet, and nothing shows.
     files: Option<Files>,
-    /// The themes of the pictures in `sheets`. Those of the files may be newer, for which `art` asks: a theme changes as a whole.
-    worn: PerWidget<Worn>,
     /// The theme that we ship.
     ours: PerWidget<Theme>,
     /// Whose pins each of the two that show the maps has.
     pins_of: PerWidget<Widget>,
-    /// `worn` with what the player changed, in the colours of the tone of the map that shows: what everything is drawn with.
+    /// `Sheets::worn` with what the player changed, in the colours of the tone of the map that shows: what everything is drawn with.
     themes: PerWidget<Theme>,
     paper: Paper,
     behaviour: Behaviour,
@@ -161,19 +161,7 @@ pub struct Core {
     window: Option<Window>,
     strip: Option<Strip>,
     compass: Compass,
-    art: PerWidget<Arc<ArtRequest>>,
-    /// The pictures of the mask and of the frame that `art` asks for, and those that are in their textures.
-    asked: [Option<Drawn>; 2],
-    drawn: [Option<Drawn>; 2],
-    /// What each widget needs of the pictures.
-    items: PerWidget<Vec<Art>>,
-    /// Whether the two that show the maps have one sheet, which is that of the minimap: as `art` asks for it, and as it is now.
-    joined: [bool; 2],
-    /// There when all pictures of `art` are uploaded or about to be.
-    sheets: PerWidget<Option<Sheet>>,
-    /// The versions of `art` that those are of.
-    uploaded: PerWidget<u32>,
-    coming: PerWidget<Coming>,
+    sheets: Sheets,
     names: Names,
     tiles: Tiles,
     /// The textures were lost since the last frame.
@@ -185,14 +173,6 @@ pub struct Core {
     told: Wanted,
     told_hits: Hits,
     hits: Hits,
-}
-
-/// The pictures of a request that are finished but not uploaded yet, one for each frame, and the sheets of those who use them.
-#[derive(Default)]
-struct Coming {
-    /// The last one goes first.
-    uploads: Vec<Upload>,
-    sheets: Vec<(Widget, Sheet)>,
 }
 
 impl Core {
@@ -216,18 +196,7 @@ impl Core {
                 self.ask_for_art(true);
             }
             Done::Art { widget, version, sheet, places, around } => {
-                // An older one is for another screen size or another look, or for textures that are gone.
-                if version == self.art[widget].version {
-                    let size = [sheet.w as f32, sheet.h as f32];
-                    let of = |w: Widget| (w, Sheet::new(Tex::Sheet(widget), size, places.clone(), &self.items[w]));
-                    let users = Widget::ALL.into_iter().filter(|w| self.sheet_of(*w) == widget);
-                    let sheets = users.map(of).collect();
-                    // The sheet comes last: until then the old one is used, whose pictures are elsewhere on it.
-                    let around = around.into_iter().flat_map(|a| [Tex::Mask, Tex::Frame].into_iter().zip(a));
-                    let all = std::iter::once((Tex::Sheet(widget), sheet)).chain(around);
-                    let uploads = all.map(|(to, pixels)| Upload { to, pixels }).collect();
-                    self.coming[widget] = Coming { uploads, sheets };
-                }
+                self.sheets.drawn(widget, version, sheet, &places, around);
             }
             Done::Tile { key, pixels } => {
                 self.received += 1;
@@ -353,19 +322,19 @@ impl Core {
     fn dress(&mut self) {
         let tone = self.paper.tone();
         self.themes = PerWidget::new(|widget| {
-            let theme = self.arranged(widget, &self.worn[widget]);
+            let theme = self.arranged(widget, &self.sheets.worn[widget]);
             tone.map_or_else(|| theme.clone(), |tone| theme.on(&tone, &self.ours[widget]))
         });
         self.window = Window::new(&self.themes[Widget::Fullmap], self.screen);
         // Most often both have the same pins, and then nothing is drawn again when another one shows.
-        let [a, b] = Widget::MAPS.map(|w| (&self.themes[w], self.worn[w].pictures));
+        let [a, b] = Widget::MAPS.map(|w| (&self.themes[w], self.sheets.worn[w].pictures));
         let same = a.1 == b.1 && a.0.pins_as(b.0);
         self.pins_of = PerWidget::new(|w| if same { Widget::Minimap } else { w });
     }
 
     /// Whether the paper of the maps goes on beside them in the look of a widget.
     fn papered(&self, widget: Widget) -> bool {
-        self.behaviour.paper && self.worn[widget].theme.on_our_paper(&self.ours[widget])
+        self.behaviour.paper && self.sheets.worn[widget].theme.on_our_paper(&self.ours[widget])
     }
 
     /// The map that shows now is one of this zone. Says whether its tiles lie on paper.
@@ -387,10 +356,10 @@ impl Core {
         }
         let before = (self.own.clone(), self.zoom_for);
         let [minimap, compass] = [Widget::Minimap, Widget::Compass].map(|w| &self.themes[w]);
-        let of = self.worn[Widget::Minimap].of;
+        let of = self.sheets.worn[Widget::Minimap].of;
         change(&mut self.own, &Now { behaviour: &self.behaviour, minimap, compass, of });
         // What is as it would be without it is not kept, so that a file can still change it.
-        let (mut behaviour, mut theme) = (Behaviour::default(), (*self.worn[Widget::Minimap].theme).clone());
+        let (mut behaviour, mut theme) = (Behaviour::default(), (*self.sheets.worn[Widget::Minimap].theme).clone());
         self.shared.behave(&mut behaviour);
         self.shared.arrange(Widget::Minimap, of, &mut theme);
         self.own.thin_out(&self.shared, &behaviour, of, &theme);
@@ -779,7 +748,7 @@ impl Core {
         }
         let mut own = self.own.clone();
         let desk = desk(&self.behaviour, &self.layout, &self.strip);
-        if edit.drag(at, number, desk, self.worn[Widget::Minimap].of, &mut own) {
+        if edit.drag(at, number, desk, self.sheets.worn[Widget::Minimap].of, &mut own) {
             self.change(|to, _| *to = own);
         }
     }
@@ -1091,11 +1060,11 @@ impl Core {
         let Some(Layout { scale, screen: clip, .. }) = self.layout else { return };
         if let Some(edit) = &self.edit {
             self.hits.buttons.clear();
-            let Some(sheet) = &self.sheets[Widget::Fullmap] else { return };
+            let Some(sheet) = &self.sheets.ready[Widget::Fullmap] else { return };
             let mut p = Pictures { list, clip, sheet };
             let desk = desk(&self.behaviour, &self.layout, &self.strip);
             edit.draw(&mut p, &self.themes[Widget::Fullmap], desk, (scale, clip), now.mouse, &mut self.hits);
-        } else if let (Some(menu), Some(sheet)) = (&self.menu, &self.sheets[Widget::Minimap]) {
+        } else if let (Some(menu), Some(sheet)) = (&self.menu, &self.sheets.ready[Widget::Minimap]) {
             let mut p = Pictures { list, clip, sheet };
             menu.draw(&mut p, &self.themes[Widget::Minimap], scale, clip, now.mouse, &mut self.hits);
         }
@@ -1111,7 +1080,7 @@ impl Core {
     fn say_button(&self, now: &Snapshot, list: &mut DrawList) {
         let Some(layout) = &self.layout else { return };
         let (scale, clip) = (layout.scale, layout.screen);
-        let (Some(sheet), theme) = (&self.sheets[Widget::Minimap], &self.themes[Widget::Minimap]) else { return };
+        let (Some(sheet), theme) = (&self.sheets.ready[Widget::Minimap], &self.themes[Widget::Minimap]) else { return };
         let mut p = Pictures { list, clip, sheet };
         let mouse = self.pointing(now).filter(|_| self.home().is_some());
         let Some(item) = mouse.and_then(|at| layout.items.iter().rfind(|i| i.area().has(at))) else { return };
@@ -1131,7 +1100,7 @@ impl Core {
 
     fn compass(&mut self, passed: f32, now: &Snapshot, list: &mut DrawList) {
         let mouse = self.pointing(now);
-        let (Some(strip), Some(sheet)) = (&self.strip, &self.sheets[Widget::Compass]) else { return };
+        let (Some(strip), Some(sheet)) = (&self.strip, &self.sheets.ready[Widget::Compass]) else { return };
         // It has no pictures while it is off, nor right after somebody switched it on.
         if !self.behaviour.compass || sheet.places.is_empty() {
             return;
@@ -1160,62 +1129,14 @@ impl Core {
         }
     }
 
-    /// Whose sheet the pictures of a widget are on, as `art` asks for them.
-    fn sheet_of(&self, widget: Widget) -> Widget {
-        if self.joined[0] && Widget::MAPS.contains(&widget) { Widget::Minimap } else { widget }
-    }
-
-    /// Hands out one picture for each frame, those of the widget that shows first. A theme is worn when all of its pictures are there.
+    /// A theme that is worn from now on changes what everything looks like.
     fn upload_art(&mut self, to: &mut Vec<Upload>) {
-        let front = self.sheet_of(self.front());
-        let order = [front].into_iter().chain(Widget::ALL.into_iter().filter(|w| *w != front));
-        let [asked, now] = self.joined;
-        if asked == now {
-            let next = order.into_iter().find_map(|w| self.coming[w].uploads.pop().map(|upload| (w, upload)));
-            next.into_iter().for_each(|(widget, upload)| self.hand_out(widget, upload, to));
-        } else if Widget::MAPS.into_iter().all(|w| !self.coming[w].uploads.is_empty()) {
-            // One sheet becomes two or the other way round, so both of them change in the same frame.
-            let order = order.filter(|w| Widget::MAPS.contains(w));
-            let around = order.clone().find(|w| self.coming[*w].uploads.len() > 1);
-            for widget in order.filter(|w| around.is_none_or(|around| around == *w)) {
-                let upload = self.coming[widget].uploads.pop();
-                upload.into_iter().for_each(|upload| self.hand_out(widget, upload, to));
-            }
-            if around.is_none() {
-                self.joined[1] = asked;
-            }
-        } else if let Some(upload) = self.coming[Widget::Compass].uploads.pop() {
-            self.hand_out(Widget::Compass, upload, to);
-        }
+        let front = self.front();
         let Some(files) = &self.files else { return };
-        let mut changed = false;
-        for widget in Widget::ALL {
-            let of = self.sheet_of(widget);
-            // Also when it needed no other pictures.
-            if self.uploaded[of] == self.art[of].version && self.worn[widget] != files.worn[widget] {
-                self.worn[widget] = files.worn[widget].clone();
-                changed = true;
-            }
-        }
-        if changed {
+        if self.sheets.upload(front, &files.worn, to) {
             self.lay_out();
             self.names.draw_again();
             self.pins.draw_again(false);
-        }
-    }
-
-    fn hand_out(&mut self, widget: Widget, upload: Upload, to: &mut Vec<Upload>) {
-        for (n, tex) in [Tex::Mask, Tex::Frame].into_iter().enumerate() {
-            if upload.to == tex {
-                self.drawn[n] = self.asked[n];
-            }
-        }
-        to.push(upload);
-        if self.coming[widget].uploads.is_empty() {
-            for (user, sheet) in self.coming[widget].sheets.drain(..) {
-                self.sheets[user] = Some(sheet);
-            }
-            self.uploaded[widget] = self.art[widget].version;
         }
     }
 
@@ -1240,7 +1161,7 @@ impl Core {
         let place = &self.themes[Widget::Compass].place;
         let compass = [place.width, place.height];
         let what = panel::Now { behaviour: &self.behaviour, minimap, compass, names, one, can_hide: !self.cannot_hide };
-        let sheet = &self.sheets[Widget::Fullmap];
+        let sheet = &self.sheets.ready[Widget::Fullmap];
         let (Some(panel), Some(layout), Some(sheet)) = (&mut self.panel, &self.layout, sheet) else { return };
         let mut p = Pictures { list, clip: layout.screen, sheet };
         let (screen, over) = ([layout.scale, layout.screen.w, layout.screen.h], shows.then_some(layout.view));
@@ -1281,8 +1202,7 @@ impl Core {
         let view = View::new(at, layout.view.middle(), zoom * layout.scale, turn);
         self.tiles.look_home(look(id, on_paper, &view, Reach::Round(layout.reach)), &mut list.uploads);
         // Without the mask there is no telling where the map ends.
-        let (Some(sheet), [Some(mask), Some(frame)]) =
-            (&self.sheets[Widget::Minimap], self.drawn.map(|d| Some(d?.over(layout.view))))
+        let (Some(sheet), Some([mask, frame])) = (&self.sheets.ready[Widget::Minimap], self.sheets.around(layout.view))
         else {
             return;
         };
@@ -1298,7 +1218,7 @@ impl Core {
         let layers = self.behaviour.layers.minimap;
         let of = self.pins_of[Widget::Minimap];
         let wanted = layers.has(Layer::Pins).then_some((id, false));
-        self.pins.want(wanted, (of, self.worn[of].pictures), theme, layout.scale);
+        self.pins.want(wanted, (of, self.sheets.worn[of].pictures), theme, layout.scale);
         let dot = theme.sizes.dots * layout.scale;
         let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
         let holds = |at| layout.holds(at, dot / 2.0);
@@ -1416,10 +1336,10 @@ impl Core {
         let with_pins = layers.has(Layer::Pins);
         let pins_of = self.pins_of[Widget::Fullmap];
         let wanted = shown.as_ref().map(|(id, _)| (*id, true)).filter(|_| with_pins);
-        self.pins.want(wanted, (pins_of, self.worn[pins_of].pictures), theme, window.scale);
+        self.pins.want(wanted, (pins_of, self.sheets.worn[pins_of].pictures), theme, window.scale);
         self.names.labels.show(layers);
         self.map_drawn = false;
-        let Some(sheet) = &self.sheets[Widget::Fullmap] else { return };
+        let Some(sheet) = &self.sheets.ready[Widget::Fullmap] else { return };
 
         let (mut on_map, mut tip) = (None, None);
         let dot = theme.sizes.dots * window.scale;
@@ -1543,7 +1463,7 @@ impl Core {
             let around = Around { scale: window.scale, within: window.map, over, mouse, clock: self.clock };
             let mut picture = Pictures { list, clip: window.all, sheet };
             // Its symbols lie on the usual paper in every zone.
-            let theme = &self.worn[Widget::Fullmap].theme;
+            let theme = &self.sheets.worn[Widget::Fullmap].theme;
             edited.draw(&mut picture, &self.pins, pin, theme, &around, &mut self.hits);
         }
         self.pins.window = edited;
@@ -1564,8 +1484,8 @@ impl Core {
     pub fn wanted(&mut self) -> Option<Wanted> {
         let (told, map) = (&self.told, self.tiles.map());
         let data = self.names.missing().filter(|_| self.visible);
-        let front = self.sheet_of(self.front());
-        if told.art.iter().zip(self.art.iter()).all(|((_, told), (_, art))| told.version == art.version)
+        let front = self.sheets.of(self.front());
+        if told.art.iter().zip(self.sheets.asked.iter()).all(|((_, told), (_, art))| told.version == art.version)
             && told.front == front
             && told.zip.0 == self.zip.0
             && told.labels.version == self.names.request.version
@@ -1582,7 +1502,7 @@ impl Core {
             return None;
         }
         self.told = Wanted {
-            art: self.art.clone(),
+            art: self.sheets.asked.clone(),
             front,
             zip: self.zip,
             labels: self.names.request.clone(),
@@ -1615,8 +1535,7 @@ impl Core {
     fn ask_for_art(&mut self, lost: bool) {
         let Some(files) = &self.files else { return };
         if lost {
-            self.worn = files.worn.clone();
-            (self.sheets, self.coming, self.drawn) = (PerWidget::default(), PerWidget::default(), [None; 2]);
+            self.sheets.forget(files.worn.clone());
             self.names.forget();
             self.pins.draw_again(true);
             self.find_places();
@@ -1627,7 +1546,7 @@ impl Core {
         let compass = self.arranged(Widget::Compass, &files.worn[Widget::Compass]);
         let Some(layout) = Layout::new(&minimap, self.screen) else { return };
         let shows_compass = self.behaviour.compass;
-        let mut all = Widget::ALL.map(|widget| {
+        let all = Widget::ALL.map(|widget| {
             let Worn { theme, pictures, .. } = &files.worn[widget];
             match widget {
                 Widget::Minimap => layout.art(&minimap, words, &self.marks.pictures, *pictures),
@@ -1648,36 +1567,7 @@ impl Core {
                 Widget::Compass => ArtRequest { widget, ..Default::default() },
             }
         });
-        for art in &all {
-            self.items[art.widget].clone_from(&art.items);
-        }
-        // Most players have one theme for both that show the maps, and then nothing is drawn or kept twice.
-        let [minimap, full, _] = &mut all;
-        let joined = minimap.join(full);
-        let flips = std::mem::replace(&mut self.joined[0], joined) != joined;
-        if lost {
-            self.joined[1] = joined;
-        }
-        for mut art in all {
-            let widget = art.widget;
-            art.version = self.art[widget].version;
-            let off = widget == Widget::Compass && !shows_compass;
-            let missing = lost || flips && Widget::MAPS.contains(&widget);
-            // One that is off asks for nothing, but once more after it was on, which makes its texture small.
-            if if off { !self.art[widget].items.is_empty() } else { missing || art != *self.art[widget] } {
-                art.version += 1;
-                self.art[widget] = Arc::new(art);
-                // Older ones, or those of a sheet that nobody wants any more.
-                self.coming[widget] = Coming::default();
-                if widget == Widget::Minimap {
-                    self.asked = layout.drawn().map(Some);
-                }
-            }
-            // Nothing waits for those pictures.
-            if off {
-                self.uploaded[widget] = self.art[widget].version;
-            }
-        }
+        self.sheets.ask(all, layout.drawn(), lost);
     }
 }
 
