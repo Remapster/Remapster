@@ -78,12 +78,12 @@ impl Names {
             return;
         }
         self.old = false;
-        let css = theme.css();
+        let (css, map_css) = (theme.css(), theme.map_css());
         let version = self.asked.version + 1;
         let mut request = match data {
             Some((map, data)) => {
                 let labels = Labels::new(*map, data, index, scale, theme, words);
-                let request = labels.request(version, Widget::Fullmap, &css);
+                let request = labels.request(version, Widget::Fullmap, &css, &map_css);
                 if same && self.labels.count() > 0 {
                     self.next = Some(labels);
                 } else {

@@ -33,7 +33,11 @@ impl Labels {
         let [plate, icon] =
             [sizes.plate, sizes.icons * theme.markers.size.scale].map(|size| (size * scale).round().max(1.0));
         let sides = [4.0 * scale.round().max(1.0), plate, icon, icon];
-        let art = ICONS.iter().zip(sides).map(|(name, size)| Art::Icon { name: (*name).into(), size: size as u32 });
+        let art = ICONS.iter().zip(sides).map(|(name, size)| Art::Icon {
+            name: (*name).into(),
+            size: size as u32,
+            on_map: true,
+        });
         let [left, top, right, bottom] =
             index.zones.get(&map.zone).and_then(|z| z.maps.get(&map.map)?.drawn).unwrap_or(pack::SHEET);
         let fits = (OPENING[0] / (right - left)).min(OPENING[1] / (bottom - top));
@@ -46,6 +50,7 @@ impl Labels {
             look: Sizes { sizes, pad: theme.names.pad, tip: theme.text.size.icons },
             markers: theme.markers.clone(),
             tips: theme.style(theme.text.size.weight, Tint::OnInk),
+            on_ink: theme.map_fill(Tint::OnInk),
             leader: theme.colour(Tint::Name).premultiplied(),
             font: Some(&theme.names.font).filter(|f| !f.is_empty()).map(|f| escaped(f)),
             opening,
@@ -156,7 +161,7 @@ impl Labels {
                 self.art.len() - 1
             };
             let (text, glow) = if exit.is_some() {
-                (text(format!("class=\"fill-on-ink\"{font}")), None)
+                (text(format!("{}{font}", self.on_ink)), None)
             } else {
                 let opacity = label
                     .style
@@ -181,8 +186,9 @@ impl Labels {
 
     /// The pictures of all texts, and of what lies under and beside them. `version` 0 is given for no labels. The names come in
     /// the order of their importance, so when there are more than the sheet can hold, the least important ones are missing.
-    pub fn request(&self, version: u32, widget: Widget, css: &str) -> ArtRequest {
-        ArtRequest { version, widget, css: css.into(), items: self.art.clone(), ..Default::default() }
+    pub fn request(&self, version: u32, widget: Widget, css: &str, map_css: &str) -> ArtRequest {
+        let [css, map_css] = [css, map_css].map(String::from);
+        ArtRequest { version, widget, css, map_css, items: self.art.clone(), ..Default::default() }
     }
 }
 

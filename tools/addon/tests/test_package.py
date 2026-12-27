@@ -90,7 +90,7 @@ class Package(unittest.TestCase):
             'data/themes/paper/paper/theme.toml': b'c = 1\n', 'data/themes/paper/paper/compass/theme.toml': b'c = 1\n', 'data/themes/paper/paper/map.toml': b'd = 1\n', 'data/themes/paper/paper/map-dynamis.toml': b'd = 1\n', 'data/themes/paper/paper/icons/gear.svg': SVG, 'data/themes/paper/paper/icons/inn.png': png(),
             'data/themes/paper/paper/fonts/A[wght].ttf': b'\0\1\0\0font', 'data/themes/paper/paper/fonts/A-OFL.txt': b'OFL\n',
             'data/themes/midnight/package.toml': b'b = 1\n', 'data/themes/midnight/midnight/map-woe.toml': b'd = 1\n', 'data/themes/dark-clean/dark-clean/icons-dynamis/coin.svg': SVG,
-            'data/themes/midnight/midnight/pictures/stars.jpg': jpg(), 'data/themes/game/package.toml': b'b = 1\n', 'data/themes/game/game-8/map-woe.toml': b'd = 1\n',
+            'data/themes/midnight/midnight/pictures/stars.jpg': jpg(), 'data/themes/game/package.toml': b'b = 1\n', 'data/themes/game/game-8/theme.toml': b'd = 1\n',
         }
         self.known = {of_repository(path): leaks.git_hash(b) for path, b in self.data.items()} | {'README.md': '0'}
         self.maps = {'1-2.svg.zst': packed(SVG), '1-2.json.zst': packed(b'{"a":1}'), 'index.json.zst': packed(b'{}'), 'SHA256SUMS': b'0  x\n'}

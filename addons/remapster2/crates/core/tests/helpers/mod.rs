@@ -465,6 +465,15 @@ pub fn shapes(list: &DrawList, wanted: &Wanted, of: Widget) -> Vec<(String, Rect
     all_of(list, &wanted.art[of], Tex::Sheet(of)).into_iter().map(|(art, at, color)| (name(art), at, color)).collect()
 }
 
+/// The letters of the names of pins and their colours, without the glow under each.
+pub fn pin_letters(list: &DrawList, request: &ArtRequest) -> Vec<(String, Argb)> {
+    let one = |(art, _, colour): (&Art, Rect, Argb)| match art {
+        Art::Text { text, style, .. } if !style.contains("stroke") => Some((text.clone(), colour)),
+        _ => None,
+    };
+    all_of(list, request, Tex::Pins).into_iter().filter_map(one).collect()
+}
+
 fn pictures<'a>(list: &DrawList, request: &'a ArtRequest, tex: Tex) -> Vec<(&'a Art, [f32; 2])> {
     let middle = |r: Rect| [r.x + r.w / 2.0, r.y + r.h / 2.0];
     all_of(list, request, tex).into_iter().map(|(art, at, _)| (art, middle(at))).collect()

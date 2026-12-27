@@ -195,7 +195,7 @@ fn the_edges_of_the_numbers_on_pins_follow_the_zone() {
         for (zone, is_dynamis) in [(9, false), (10, true), (9, false)] {
             g.settle(&in_zone(zone, 0.0, 0.0));
             assert!(has(&g, Tex::Pins));
-            assert_eq!(g.wanted.pin_art.css.contains(&dynamis), is_dynamis, "zone {zone}, full map: {full}");
+            assert_eq!(g.wanted.pin_art.map_css.contains(&dynamis), is_dynamis, "zone {zone}, full map: {full}");
         }
     }
 }

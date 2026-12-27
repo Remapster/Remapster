@@ -40,8 +40,8 @@ pub struct TileKey {
 pub enum Art {
     /// The widget has no use for this one. It keeps its number.
     None,
-    /// `icons/<name>.svg`, drawn `size` pixels wide and high.
-    Icon { name: String, size: u32 },
+    /// `icons/<name>.svg`, drawn `size` pixels wide and high. `on_map`: in the colours of what lies on the maps.
+    Icon { name: String, size: u32, on_map: bool },
     /// The picture of a marker: `icons/<name>.svg`, drawn as an icon is, or `icons/<name>.png`, pixel for pixel. A large PNG is
     /// drawn at half its size, unless `whole`. `scale`: what a PNG is drawn at by that size; `size` has it already. `plate`: what lies
     /// under it, and how large that is by the longer side of the picture.
@@ -68,6 +68,8 @@ pub struct ArtRequest {
     pub joined: bool,
     /// Style rules for the icons, the text, the mask and the frame: this is how a theme colours them.
     pub css: String,
+    /// The same for what lies on the maps: some icons, all markers and pins.
+    pub map_css: String,
     pub items: Vec<Art>,
     /// Whole SVG documents, drawn at their own size in pixels from the top left corner. When a side is not a power of two, the
     /// picture that comes back is larger and empty there. Empty: none is needed.
@@ -80,14 +82,18 @@ pub struct ArtRequest {
 impl ArtRequest {
     /// Whether it asks for the same.
     pub fn same(&self, other: &Self) -> bool {
-        self.files == other.files && self.tone == other.tone && self.css == other.css && self.items == other.items
+        self.looks() == other.looks() && self.items == other.items
+    }
+
+    fn looks(&self) -> (u32, Tone, &str, &str) {
+        (self.files, self.tone, &self.css, &self.map_css)
     }
 
     /// Takes over the pictures of another request, which asks for nothing then. False when both do not fit on one sheet, as one
     /// of the pictures is to look different.
     pub fn join(&mut self, other: &mut Self) -> bool {
         let fit = |(a, b): (&Art, &Art)| a == b || *a == Art::None || *b == Art::None;
-        let fits = (self.files, self.tone, &self.css) == (other.files, other.tone, &other.css)
+        let fits = self.looks() == other.looks()
             && self.items.len() == other.items.len()
             && self.items.iter().zip(&other.items).all(fit);
         if fits {

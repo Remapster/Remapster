@@ -8,6 +8,7 @@ use pins::PinFile;
 use rm_core::{
     map_look::MapLook,
     pack::Index,
+    sheet::GAME,
     widget::{PerWidget, Widget},
     work::{ArtRequest, Done, LEVELS, MapId, PAPER_PARTS, PaperRequest, TileKey, Wanted},
 };
@@ -239,7 +240,13 @@ impl Worker {
             self.out.push_back(Done::Log(format!("{left_out} pictures of the {of} had no room")));
         }
         for name in missing {
-            if self.missing.insert(name.clone()) {
+            if !self.missing.insert(name.clone()) {
+                continue;
+            }
+            if name == GAME[0] {
+                let says = "The windows of the game cannot be read, so those of the theme are flat.";
+                self.out.push_back(Done::Log(says.into()));
+            } else if name != GAME[1] {
                 let of = art.widget.called();
                 let says = format!("The theme of the {of} needs a picture {name} in its folder icons.");
                 self.out.push_back(Done::Say(files::plain(says))); // a theme can have any name in it

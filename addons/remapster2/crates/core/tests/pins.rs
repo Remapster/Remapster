@@ -6,7 +6,9 @@ use rm_core::{
     draw::{Tex, Vertex},
     input::{Hits, Mouse, MouseEvent, MouseKind, Typed},
     pins::{LETTERS, Look, ON_A_MAP, Pin, PinColour, Symbol},
+    read::Colour,
     state::*,
+    theme::rules,
     work::MapId,
 };
 
@@ -110,13 +112,6 @@ impl Player {
     fn file(&mut self) -> Vec<Pin> {
         self.wait();
         self.g.worker.pins()
-    }
-
-    /// What is drawn from the sheet of the full map with this name or text, by its colours.
-    fn colours(&self, name: &str) -> Vec<u32> {
-        let (_, Tex::Sheet(of)) = of_full(&self.g.wanted) else { panic!("no sheet") };
-        let all = shapes(&self.g.list, &self.g.wanted, of).into_iter();
-        all.filter(|(shape, ..)| shape == name).map(|(.., colour)| colour).collect()
     }
 
     /// The middles of the pins that show, and whether all of them are upright.
@@ -315,7 +310,10 @@ fn a_name_can_be_read_on_every_map() {
         p.wait();
         p.act(Action::ToggleFull);
         p.wait();
-        [p.colours("Z"), p.colours("q")].concat()
+        let request = &p.g.wanted.pin_art;
+        // The letters are white pictures, which get their colour when they are drawn.
+        assert!(request.css.contains(&rules("white", Colour([0xFF; 4]))));
+        pin_letters(&p.g.list, request).into_iter().map(|(_, colour)| colour).collect::<Vec<_>>()
     };
     assert_eq!(of(PAPER), [0xFF33261B; 2]);
     let dark = "[colours]\npaper = \"#161b33\"\nname = \"#dbe4f8\"\n";

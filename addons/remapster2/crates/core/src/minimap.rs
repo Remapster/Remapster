@@ -214,6 +214,7 @@ impl Layout {
             widget: Widget::Minimap,
             files,
             css: theme.css(),
+            map_css: theme.map_css(),
             items: sheet::items(Widget::Minimap, theme, words, self.scale, marks),
             mask: document(mask.side, &self.outline(mask.around, 0.0, r##"fill="#fff""##)),
             frame: document(frame.side, &self.rim(theme)),
