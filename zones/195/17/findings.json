@@ -1,0 +1,98 @@
+{
+ "format": "remapster-findings/2",
+ "map": "195/17",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:31Z",
+   "reviewed": {
+    "decor.svg": "91d90574e47df62363cab261df8280cee4e13bdd",
+    "drawing.svg": "667f9e48adda9ee3d78ad8eb135d9d40dcd20a66",
+    "labels.json": "475ba3498eafcfbdffb9473b7de59f0d05ab28bb",
+    "map.svg": "411092b3ca1244c01166d661dac2b18f76b8bf2a"
+   },
+   "coverage": {
+    "I-6": "laid corridor bends east, walls straight and joined, clean",
+    "J-6": "passage to 195/15 open, runs on and fades, clean",
+    "I-7": "corridor and two side chambers with open doorways, walls join; stairs faint; compose adds a tread on the landing at y 896 (finding)",
+    "G-7": "west passage open and fading, natural walls follow the cave; faint tone seam at x 896 (finding)",
+    "H-7": "laid corridor straight, corner joined, stairs faint; compose adds a tread on the landing at x 1027 (finding)",
+    "G-8": "cave bend, both walls smooth and joined, clean",
+    "H-8": "junction open three ways, walls go from built to natural at the stairs' foot; the four small drops are rubble and the foot of the rock wall, no ledge needed",
+    "I-8": "only the south chamber's wall at the top edge, rest bare paper, clean",
+    "H-9": "loop round the rock open on all sides, walls joined, clean",
+    "I-9": "cave way south and the start of the exit branch follow the data, clean",
+    "J-9": "exit branch bends south as in the data; the lighter tone from about x 1235 is the ramp's next shade, as meant",
+    "I-10": "junction open, south branch closed round its pedestal as in the data, clean",
+    "J-10": "exit open and fading, arrow starts at the road's end and points south, name below it as on the game map"
+   },
+   "summary": "The map shows every way of the data and the game map: the cave with its loop, the laid corridor with its two side chambers, both passages and the exit to Batallia Downs. All ways are open, the walls join, and the exit's name and arrow stand as on the game map. Only two low blemishes that compose makes are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-7/c4",
+   "box": [
+    1020,
+    922,
+    1034,
+    934
+   ],
+   "ids": [
+    "stair-west-5.half0",
+    "stair-north-low-5.half1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "compose draws a tread on two level landings",
+   "text": "compose adds stair-west-5.half0 at x 1027 and stair-north-low-5.half1 at y 896. Neither is in decor.svg. The floor is level at the first (24.12 yalm from x 1023 to 1029) and nearly so at the second (39.95 yalm at y 893 and 896), and the texture shows no treads at the first. So two flights read as one. Right: these two lines are not added and the landings stay plain. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-7/c2",
+   "box": [
+    895,
+    858,
+    899,
+    870
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Faint darker strip across the west passage",
+   "text": "At x 896 to about 897.6, where floor-1 and floor-3 meet, a slightly darker strip crosses the way from wall to wall. The two pieces share their edge in drawing.svg, so the overlap comes from compose's height tone. Right: the floor goes on past the passage without a seam (E-02).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

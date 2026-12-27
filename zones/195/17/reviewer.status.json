@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "91d90574e47df62363cab261df8280cee4e13bdd",
+      "drawing.svg": "667f9e48adda9ee3d78ad8eb135d9d40dcd20a66",
+      "labels.json": "475ba3498eafcfbdffb9473b7de59f0d05ab28bb",
+      "map.svg": "411092b3ca1244c01166d661dac2b18f76b8bf2a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/c4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "compose draws a tread on two level landings"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-7/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Faint darker strip across the west passage"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "91acfedfd9ef7ecdce1f51b3d1077e09f0a04a0e",
+      "frame.json": "02f130f6b30c73aaadab2632c3415305bc9894fa",
+      "walkable.geojson": "799c896b08e0e18909c90b332a08263e8c26fa93"
+     },
+     "cartographer": {
+      "edges.geojson": "157e77f18c5e198aa0e5a2475c04f476e7b29c6b",
+      "features.geojson": "91acfedfd9ef7ecdce1f51b3d1077e09f0a04a0e",
+      "frame.json": "02f130f6b30c73aaadab2632c3415305bc9894fa",
+      "trim.json": "9b9aa63082f81839065611c1485617b9a743722a",
+      "walkable.geojson": "799c896b08e0e18909c90b332a08263e8c26fa93"
+     },
+     "decorator": {
+      "drawing.svg": "667f9e48adda9ee3d78ad8eb135d9d40dcd20a66",
+      "edges.geojson": "157e77f18c5e198aa0e5a2475c04f476e7b29c6b",
+      "features.geojson": "91acfedfd9ef7ecdce1f51b3d1077e09f0a04a0e",
+      "frame.json": "02f130f6b30c73aaadab2632c3415305bc9894fa",
+      "trim.json": "9b9aa63082f81839065611c1485617b9a743722a",
+      "walkable.geojson": "799c896b08e0e18909c90b332a08263e8c26fa93"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
