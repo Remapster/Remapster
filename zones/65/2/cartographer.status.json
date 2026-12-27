@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -117,7 +134,7 @@
   },
   {
    "id": "open-mouth",
-   "text": "The data ends at x = 1152 with an open mouth. floor-2 in context is the short piece past it, 34 px, which fades out, as on 65/1 and 65/3. Where it leads is not known, so it gets no name and no arrow.",
+   "text": "The data ends at x = 1152 with an open mouth. floor-2 in context is the short piece past it, 34 px, which fades out. Its sides are dashed (data-covered), as rock lies over the way, the same as on 65/1 and 65/3. Where it leads is not known, so it gets no name and no arrow.",
    "applies_to": {
     "box": [
      1114,
@@ -238,6 +255,21 @@
    },
    "outputs": {
     "drawing.svg": "5b0c460a2ef49c8b1413e489bdce53e982796aaf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   },
+   "outputs": {
+    "drawing.svg": "df093281c569c9a1248d789fe88c6242ee3a90fd"
    }
   }
  ]

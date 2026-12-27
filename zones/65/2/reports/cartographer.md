@@ -1,6 +1,9 @@
-# Report, map 65/2 (Mamook), round r1
+# Report, map 65/2 (Mamook), round r2
 
 **This round**
+- F009, fixed: the short piece past the open tunnel mouth has dashed sides, as on 65/1 and 65/3. Nothing else changed.
+
+**Earlier rounds**
 - F007, fixed: a short piece in `context` goes on past the open tunnel mouth and fades out.
 - F003, fixed: both jambs show at the doors _1t8, _1t9 and _1t0, and at _1t7, which had the same fault. The tunnel walls bend out by 1 to 2 px there. The openings are about 6 px in the preview; the door measures 6.4 px.
 - F006, partly: the tone points are set (main floor -45.4, highest -15), but the floor still has one tone. compose gives each area between walls one tone, and the whole cave is one area. A trial with the floor in four pieces changed nothing and was taken out. It needs a change in compose.
