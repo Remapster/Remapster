@@ -61,6 +61,200 @@
     ],
     "outputs": "1c2b50fa8cef36ec"
    }
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-27",
+   "what": "accepted by Bev with 2 errors (surveyor-failure-4): 2.09 % of the reached floor lies past the east edge of the sheet (x 512 to 533), where the game gives no map; by the rule in floor.html the map ends there and that is no gap. Of the floor inside the sheet about 99.9 % shows, so no trim can do better.; took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "62b777dce9f39bf6d631d051faa64038bcd7d0e8",
+    "walkable.geojson": "f3f1f828b9ba17c63b04e3e002dc4f5f916afd10"
+   },
+   "accepted": {
+    "stage": "surveyor",
+    "failure": "surveyor-failure-4",
+    "loop": 1,
+    "by": "Bev",
+    "at": "2026-12-27",
+    "why": "2.09 % of the reached floor lies past the east edge of the sheet (x 512 to 533), where the game gives no map; by the rule in floor.html the map ends there and that is no gap. Of the floor inside the sheet about 99.9 % shows, so no trim can do better.",
+    "errors": [
+     "cover: trim waterways shows 0.978 of its floor (goal 0.98)",
+     "cover: all trims show 0.978 of the floor (goal 0.98)"
+    ]
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "accepted": [
+  {
+   "stage": "surveyor",
+   "failure": "surveyor-failure-4",
+   "loop": 1,
+   "by": "Bev",
+   "at": "2026-12-27",
+   "why": "2.09 % of the reached floor lies past the east edge of the sheet (x 512 to 533), where the game gives no map; by the rule in floor.html the map ends there and that is no gap. Of the floor inside the sheet about 99.9 % shows, so no trim can do better.",
+   "errors": [
+    "cover: trim waterways shows 0.978 of its floor (goal 0.98)",
+    "cover: all trims show 0.978 of the floor (goal 0.98)"
+   ]
+  }
+ ],
+ "handoff": [
+  {
+   "id": "floor-past-east-edge",
+   "text": "Real floor runs on past the east edge of the map frame, to about x 533 in map units (halls and tunnels between y 84 and 320). The frame ends at 512, so no trim can show it. It is 2.09% of the reached floor and the reason the cover stands at 97.83%. The game map draws nothing east of about x 463. Unless the frame is changed, the tunnels and halls at the edge are cut by the frame, not by a wall: leave them open there.",
+   "applies_to": {
+    "box": [
+     490,
+     84,
+     512,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-draws-less",
+   "text": "The trim shows all floor in the data. The game map draws only some of it: among others it leaves out the north-west and north-east halls (y under about 145), the halls between x 165 and 245 south of y 215, those between x 262 and 345 except the tunnel at y 203, nearly everything east of x 463, the lone hall at 262,356 and the round arena at 454,371. Several of the tunnels it does draw stop at a gate where the data goes on. No feedback says whether the rest is wanted.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     512,
+     390
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-crossings",
+   "text": "Two real crossings, at 446,155 and 446,251: the west-east walkway is on top (9.7 yalm) and the north-south one runs under it (1.3 yalm). They do not meet. The upper one is kept as a bridge; it hides 2.3 square map units of the lower at each place, which the picture does not show.",
+   "applies_to": {
+    "box": [
+     440,
+     150,
+     452,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arena-east-gallery",
+   "text": "The east side of the round arena is an upper gallery at 19 to 21 yalm, over a wall, with statues along its front. Nobody can reach it. The arena floor is at 12.5 and the ring round it at 13.3. The gallery covers no floor people walk on.",
+   "applies_to": {
+    "box": [
+     456,
+     355,
+     470,
+     387
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lone-hall",
+   "text": "A hall with no way to it in the data (floor at 5.8 yalm). The game map does not draw it. The short stub on its west side ends at a closed gate frame.",
+   "applies_to": {
+    "box": [
+     245,
+     339,
+     278,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "glowing-oval",
+   "text": "The small chamber with gilded inlay at the end of the south-east tunnel has a white oval at 448.5,331. Nothing is drawn inside the oval, also untrimmed: it is an opening in the model with a bright rim, not a hole made by the trim. Its floor counts as not reached. The game map does not draw this chamber.",
+   "applies_to": {
+    "box": [
+     439,
+     327,
+     453,
+     335
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-ground-is-channel",
+   "text": "The dark ground beside the walkways, out to the straight outer edges of each block, is the bottom of the channels at -5 yalm, not floor. It is what the game map colours green beside the walkways. The walkable floor is the lighter planks and stone. The wall lines also trace the outer edges of the blocks.",
+   "applies_to": {
+    "box": [
+     70,
+     66,
+     512,
+     372
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-from-view",
+   "text": "The trim removes only what is over the floor: ceilings, arches, the upper parts of the gates and the dome of the arena. The game map draws none of them as shapes of their own, except the gates, which it marks by bars across the tunnels; their places are in the brief's door list.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "62b777dce9f39bf6d631d051faa64038bcd7d0e8",
+    "walkable.geojson": "f3f1f828b9ba17c63b04e3e002dc4f5f916afd10"
+   },
+   "outputs": {
+    "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9"
+   }
   }
  ]
 }
