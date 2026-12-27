@@ -1,0 +1,21 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "oubliette",
+   "why": "the whole map, ceilings off",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and door lintels over the corridors and chambers"
+    }
+   ]
+  }
+ ]
+}

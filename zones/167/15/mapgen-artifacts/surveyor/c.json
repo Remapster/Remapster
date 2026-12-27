@@ -1,0 +1,114 @@
+{
+ "layers": [
+  {
+   "layer": "dungeon",
+   "target_u2": 2700.7,
+   "bare_u2": 5.0,
+   "visible_share": 0.9999,
+   "hidden_share": 0.0001,
+   "empty_share": 0.0,
+   "outside_share": 0.0,
+   "unreached_floor_visible_u2": 100.2,
+   "hiders": [
+    {
+     "id": "0:65",
+     "mesh": "tua_sst1_b",
+     "hidden_u2": 0.1,
+     "box": [
+      253.1,
+      171.3,
+      253.1,
+      177.7
+     ],
+     "floor_h": [
+      27.8,
+      29.8
+     ],
+     "surface_h": [
+      31.6,
+      33.6
+     ]
+    },
+    {
+     "id": "0:129",
+     "mesh": "tua_sst1_a",
+     "hidden_u2": 0.1,
+     "box": [
+      253.1,
+      164.9,
+      253.1,
+      165.1
+     ],
+     "floor_h": [
+      31.8,
+      31.8
+     ],
+     "surface_h": [
+      35.6,
+      35.6
+     ]
+    },
+    {
+     "id": "0:16",
+     "mesh": "sant_02_c",
+     "hidden_u2": 0.0,
+     "box": [
+      285.1,
+      196.9,
+      285.1,
+      196.9
+     ],
+     "floor_h": [
+      24.9,
+      24.9
+     ],
+     "surface_h": [
+      28.5,
+      28.5
+     ]
+    }
+   ]
+  }
+ ],
+ "overall": {
+  "reached_u2": 2699.4,
+  "bare_u2": 5.0,
+  "visible_share": 0.9986,
+  "untargeted_share": 0.0014,
+  "by_source": {
+   "main": 0.9986
+  },
+  "unreached_floor_visible_share": 0.8063
+ },
+ "tol_yalm": 1.5,
+ "goal": 0.98,
+ "passed": true,
+ "rooms": [],
+ "notfloor": [
+  {
+   "by": "dungeon.ops[1]",
+   "why": "tops of door frames and of the masonry over the walls, 1.6 yalm and more over the corridor floor at 24.0: nobody can get there",
+   "box": [
+    156,
+    198.5,
+    322,
+    306
+   ],
+   "h": [
+    25.6,
+    34
+   ],
+   "spans": 3108,
+   "reached_u2": 124.3
+  }
+ ],
+ "notfloor_u2": 124.3,
+ "left_out": {
+  "patches": [],
+  "more": 0,
+  "more_u2": 0,
+  "other": 0,
+  "other_u2": 0,
+  "unreached": []
+ }
+}

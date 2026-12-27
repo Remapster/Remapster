@@ -1,0 +1,244 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-spots",
+   "text": "Stairs seen, left as plain floor. Entrance stairs: the floor climbs from 0 near (600, 1184) to 4 at (544, 1184), 12 at (544, 1248) and 16 near (575, 1248), with treads west of about x 575 on both east-west legs and along the leg at x 544. Stairs down to 167/17: treads from about x 836 to 858 at y 1120, then from y 1126 south to the cut at y 1152. Short steps lead from the chamber mouths down into the sewer gutters.",
+   "applies_to": {
+    "box": [
+     536,
+     1112,
+     876,
+     1256
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dry-pits",
+   "text": "The four chamber basins (6 yalm deep) and the pits of the crossing room and the two wide halls (2 yalm deep) are drawn as pits (W-12), not water. The basin of the round chamber was looked at in 3D with the dark filter, and the crossing room and one hall pit in 3D: bare stone, no water surface. The other three basins have the same depth and texture but were not looked at in 3D. The game map shows plain floor at all of them.",
+   "applies_to": {
+    "box": [
+     760,
+     848,
+     1384,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing-pits-widened",
+   "text": "In the crossing room the three pits are drawn up to the room's walls, over a ledge 2 yalm wide that would vanish between two lines. The walkways between them are drawn 8 px wide where the data has about 6, so that they stay open.",
+   "applies_to": {
+    "box": [
+     782,
+     1102,
+     818,
+     1138
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pits",
+   "text": "The small dark blocks in the two wide halls are pits against the walls with a footbridge 6 px wide between each pair. The game map leaves them out. The smaller one of each pair is only 6 by 4 px, so nearly all of it is line.",
+   "applies_to": {
+    "box": [
+     858,
+     914,
+     1062,
+     1004
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gutters-left-out",
+   "text": "Not drawn on purpose: the gutter down the middle of the sewer corridors and the sunken floors of the north and south square rooms (about 1 yalm deep), and the gutters 3 px wide and 2 yalm deep in the square rooms at (1056, 1056) and (1184, 1056). The game map has none of them, and two wall lines would close up over them.",
+   "applies_to": {
+    "box": [
+     720,
+     768,
+     1328,
+     1396
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mouth-jambs",
+   "text": "The two short slanting lines at each mouth of the chambers with basins are the door frames, which stand about 7 yalm into the chamber. Their free ends are meant. The east chamber has no such frames.",
+   "applies_to": {
+    "box": [
+     984,
+     856,
+     1384,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-position",
+   "text": "The zone line to West Ronfaure lies on the stairs at (544, 1215), but the floor goes on to (640, 1248), and the game map draws the way and its arrow there. The way is open and fades at x 640, not at the zone line.",
+   "applies_to": {
+    "box": [
+     536,
+     1200,
+     680,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cross-walls",
+   "text": "The short lines across the halls and corridors are brick walls with one narrow doorway each, 5 to 6 px wide (F002). Their free ends at the doorway are meant. In the narrow corridors only the long side is drawn: the short one is about 1 px and lies in the side wall. The game map leaves them all out.",
+   "applies_to": {
+    "box": [
+     640,
+     836,
+     1320,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "flat-tone",
+   "text": "Both stairways have the plain floor colour: compose lays one tone over the whole connected floor, whatever heights mg tone is given (F001). So only drawn stairs can show the climb to West Ronfaure (up, 16 yalm) and the way down to 167/17 (8 yalm).",
+   "applies_to": {
+    "box": [
+     536,
+     1112,
+     876,
+     1256
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   },
+   "outputs": {
+    "drawing.svg": "041f1241a102b0a4e2f394f7e1e8f32e5da1753e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   },
+   "outputs": {
+    "drawing.svg": "ec2ac8b5bd060f741155e7098aeba961750ee193"
+   }
+  }
+ ]
+}
