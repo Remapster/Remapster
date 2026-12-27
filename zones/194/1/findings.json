@@ -22,6 +22,24 @@
     "H-7": "south end of the hall matches the data and the game map; the two south platforms are like the others, and their loose ends and drops are the same case as in H-6"
    },
    "summary": "A small tower map that follows the game map's shape and adds the true sizes, the stairways, the six platforms, the two pillars and the way on to map 194/5. The ways are clear, the walls join and the exit is named as on the game map. One blemish: the opening at door _5e4 comes out as wide as the corridor behind it."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:42Z",
+   "reviewed": {
+    "decor.svg": "bfcc05ef2d969b54ba32676a4a63e8f5790add41",
+    "drawing.svg": "30ee9fa4ccc871fbfeb728e1130b7bc4488bdf2e",
+    "labels.json": "a654a2fb7f9142821c62ac53c1711ba0d595e3c5",
+    "map.svg": "af0d0dab8e4e35a1858721550fc86057af07a877"
+   },
+   "coverage": {
+    "G-6": "unchanged: west side hall and corridor match the data and the game map; the new name stands well below",
+    "H-6": "unchanged: hall outline, platforms and pillars as before. The loose ends lint names are the platforms' open sides at their flights, and the drops are the short sides of those flights, with no room for a line",
+    "I-6": "unchanged: east side hall matches; the opening at door _5e4 is still as wide as the corridor (F001)",
+    "H-7": "Amaryllis Tower stands centred under the hall, about 26 px clear of its south wall and between two horizontal grid lines"
+   },
+   "summary": "The map now has the name Amaryllis Tower under the central hall, clear of every line. Ways, walls, stairs and exit are as before and right. Only the low blemish at door _5e4 is left, for compose."
   }
  ],
  "findings": [
@@ -53,6 +71,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "map.svg still has both wall ends cut at the corridor's walls (y 794 and y 806), so the opening is 12 px between the lines and not the door's 7.3 px. compose has had no change for it"
     }
    ]
   },
@@ -82,6 +107,13 @@
      "changed": [
       "place.amaryllis-tower"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Amaryllis Tower stands as a place label centred at (1024, 912), spelled as on the game map, between the grid lines at y 832 and y 960 and about 26 px from the nearest wall"
     }
    ],
    "role": "decorator",
@@ -96,7 +128,7 @@
    "category": "missing",
    "title": "The name Amaryllis Tower is missing",
    "text": "The game map prints ~Amaryllis Tower~ under the title, as on 194/5 and 194/14. Of these three maps of one tower only 194/14 has the name, so a player who comes from there through 194/5 cannot tell that this is the same tower. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the central hall, round (1024, 912).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
