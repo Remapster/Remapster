@@ -19,29 +19,26 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "sinkhole-is-hole",
-   "meant": true,
-   "applies_to": {
-    "box": [
-     1376,
-     736,
-     1420,
-     780
-    ]
-   },
-   "text": "The sinkhole at K-6 is drawn as a hole (W-11), not as plain floor as the surveyor advised under the trap floor rule (R-07). In 3D it is an open round shaft in the sand, and its closed lid _5sn has no picture and lies about 1.5 yalm under the rim, too deep to be the cave's floor. People drop through it to the lower tunnel, and it is the only way from this map's halls to that tunnel. No arrow (W-11). If the reviewer wants a trap floor: remove the ring wall-t359fa and close the floor over it.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
   {
    "id": "lower-tunnel-apart",
    "meant": true,
@@ -53,7 +50,7 @@
      792
     ]
    },
-   "text": "The lower tunnel is joined to the cave only by the sinkhole, so the reach check calls exit z5se not reachable. That is right as drawn. The game map leaves this tunnel out.",
+   "text": "The lower tunnel is joined to the cave only by the trap floor in the sand pit at K-6, through which people drop. So the reach check calls exit z5se not reachable. That is right as drawn. The game map leaves this tunnel out.",
    "for": [
     "decorator",
     "reviewer"
@@ -72,7 +69,7 @@
      792
     ]
    },
-   "text": "The two dashed lines from the sinkhole east are the tunnel's walls under the cave. Its round west end is not drawn, as it lies almost on the ring of the sinkhole. The solid cave wall across the tunnel at u 1446 to 1456 is the upper cave's edge, and people walk under it.",
+   "text": "The dashed line in and beside the sand pit is the lower tunnel's wall with its round west end, under the cave. The trap floor _5sn above it is plain floor (R-07). The solid cave wall across the tunnel at u 1446 to 1456 is the upper cave's edge, and people walk under it.",
    "for": [
     "decorator",
     "reviewer"
@@ -92,25 +89,6 @@
     ]
    },
    "text": "Seven solid pillars that the game map leaves out. They are 36 by 36 px by the heights and the 3D view, not 9 by 36 as the brief says. They are no holes: leave them empty.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "cave-rocks",
-   "applies_to": {
-    "box": [
-     1306,
-     680,
-     1374,
-     746
-    ]
-   },
-   "text": "Two free rocks stand in the upper cave, at (1361,690) and (1312,735). The larger is about 3 yalms high. They have no wall line, as they are small and the game map has none. A rock landmark would fit if wanted.",
    "for": [
     "decorator",
     "reviewer"
@@ -155,6 +133,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "sand-pit-rim",
+   "applies_to": {
+    "box": [
+     1354,
+     714,
+     1430,
+     784
+    ]
+   },
+   "text": "The ledge round the sand pit is open on the west, about from (1365,740) to (1358,753), where the slope is gentler. On the south and east the pit's floor climbs to the cave's wall itself, so no ledge stands there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-outlines",
+   "applies_to": {
+    "box": [
+     1306,
+     679,
+     1374,
+     746
+    ]
+   },
+   "text": "The two closed outlines in the cave are solid rocks (wall-23, wall-24), no holes. They need no stencil.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -171,6 +187,21 @@
    },
    "outputs": {
     "drawing.svg": "8f9ef4202dc51394fac90d5d25b05474fa3f7f52"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   },
+   "outputs": {
+    "drawing.svg": "4cdfc3e0618b2f24d385e625a54f84821bba9449"
    }
   }
  ]
