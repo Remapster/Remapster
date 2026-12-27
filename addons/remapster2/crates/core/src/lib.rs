@@ -16,6 +16,7 @@ mod edit;
 mod full;
 pub mod input;
 pub mod labels;
+pub mod map_look;
 mod marks;
 mod menu;
 mod minimap;

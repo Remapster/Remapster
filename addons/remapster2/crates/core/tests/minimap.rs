@@ -109,15 +109,19 @@ fn draws_in_order_and_nothing_leaves_the_view_or_the_screen() {
                 .list
                 .batches
                 .iter()
-                .map(|b| if let Tex::Tile(_) = b.tex { "tile".into() } else { format!("{:?}", b.tex) })
+                .map(|b| match b.tex {
+                    Tex::Tile(_) => "tile".into(),
+                    Tex::Paper(_) => "paper".into(),
+                    tex => format!("{tex:?}"),
+                })
                 .collect();
             let mut order = order;
             order.dedup();
-            assert_eq!(order, ["Mask", "tile", "Sheet(Minimap)", "Frame", "Sheet(Minimap)"]);
+            assert_eq!(order, ["paper", "tile", "Sheet(Minimap)", "Frame", "Sheet(Minimap)"]);
             let (left, top) = (1920.0 - 260.0 - 28.0 + over * 118.0, 88.0 - over * 148.0);
             for b in &g.list.batches {
-                let map = matches!(b.tex, Tex::Tile(_) | Tex::Mask);
-                assert_eq!(b.mask.is_some(), matches!(b.tex, Tex::Tile(_)));
+                let map = matches!(b.tex, Tex::Tile(_) | Tex::Paper(_));
+                assert_eq!(b.mask.is_some(), map);
                 for v in &g.list.vertices[b.first as usize..(b.first + b.count) as usize] {
                     assert!((0.0..=1920.0).contains(&v.x) && (0.0..=1080.0).contains(&v.y), "{v:?}");
                     assert!(
@@ -424,7 +428,7 @@ fn every_tile_that_arrives_is_counted_also_one_that_is_dropped() {
     g.settle(&now);
     let before = g.wanted.received;
     assert!(before > 0 && g.core.wanted().is_none());
-    let key = TileKey { map: MapId { zone: 77, map: 0 }, level: 0, x: 0, y: 0, paper: false };
+    let key = TileKey { map: MapId { zone: 77, map: 0 }, level: 0, x: 0, y: 0, look: 0 };
     g.core.done(Done::Tile { key, pixels: Pixels::default() });
     assert_eq!(g.core.wanted().unwrap().received, before + 1);
     assert!(g.core.wanted().is_none());

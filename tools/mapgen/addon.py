@@ -11,13 +11,14 @@ import re
 
 from lxml import etree
 
-from . import edge
+from . import colour_names, edge, paper
 from . import vectors as V
 from .imgio import atomic_write
 
 SVG = V.SVG
 HREFS = 'href', '{http://www.w3.org/1999/xlink}href'
-FORMAT = 1                 # of both files: a new number when the addon has to read them another way
+FORMAT = 2                 # of both files: a new number when the addon has to read them another way
+TOKENS = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'style', 'tokens.json')
 AT_REST = {'fill-opacity': '1', 'stroke-opacity': '1', 'letter-spacing': 'normal', 'text-transform': 'none'}
 TEXT = ('font-family', 'font-size', 'font-weight', 'font-style', 'fill', 'fill-opacity', 'text-transform', 'letter-spacing')
 
@@ -183,6 +184,11 @@ def place(el):
 
 def build(path):
     """(the addon's SVG as text, its data) of a map.svg."""
+    return built(path)[:2]
+
+
+def built(path):
+    """The same, and {(layer, colour)} of what has no name for the addon's themes."""
     root = edge.off(etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot())
     data = {'format': FORMAT, **projection(root, path)}
     for i in ('ornaments.gen', 'grid.letters', 'texture'):       # the addon has the name in its header, letters of its own at the window's edges, and draws no pictures
@@ -193,10 +199,14 @@ def build(path):
     data['labels'] = labels(root)
     data['leaders'] = leaders(root, {t['id'] for t in data['labels']})
     check(root, path)                                 # before the ids go, so that it can say where
+    with open(TOKENS, encoding='utf-8') as tokens, open(path, encoding='utf-8') as head:
+        look = json.load(tokens), paper.drawn(head.read(1 << 16))
+    colour_names.name_labels(data['labels'], *look)
+    without = colour_names.name(root, *look)
     trimmed(root)
     check(root, path)
     root.set('data-format', str(FORMAT))
-    return etree.tostring(root, encoding='unicode') + '\n', data
+    return etree.tostring(root, encoding='unicode') + '\n', data, without
 
 
 def main(argv):
@@ -215,7 +225,7 @@ def main(argv):
             path = key if key.endswith('.svg') else os.path.join(Bundle(zonefile.told(key)).zone, 'map.svg')
             if not os.path.exists(path):
                 raise SystemExit(f'{path}: no such file')
-            svg, data = build(path)
+            svg, data, without = built(path)
         except (Exception, SystemExit) as e:          # the other maps are still made, also after a file that is cut off
             print(e if isinstance(e, SystemExit) else f'{key}: {type(e).__name__}: {e}')
             code = 1
@@ -224,4 +234,6 @@ def main(argv):
         atomic_write(f'{name}.svg', svg)
         atomic_write(f'{name}.json', json.dumps(data, ensure_ascii=False, indent=1) + '\n')
         print(f'{data["map"]}: {name}.svg ({len(svg.encode()) // 1024} KB) and .json ({len(data["labels"])} labels, {len(data["leaders"])} leaders)')
+        if without:
+            print(f'  no theme of the addon can change {", ".join(f"{colour} in {layer}" for layer, colour in sorted(without))}')
     return code

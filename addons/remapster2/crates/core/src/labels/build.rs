@@ -1,13 +1,13 @@
 //! What there is to write on a map: its names, exits and markers, and the pictures that they need.
 use super::{EXIT_ART, Exit, ICONS, Item, Labels, Leader, Line, PORTAL_ART, Sizes, Start, Tip, faded};
 use crate::{
-    draw::Rect,
+    draw::{Argb, Rect},
     pack::{self, Index, MapData},
     paint::escaped,
-    read::Colour,
     sheet,
     state::{Action, Layer},
     theme::{Theme, Tint},
+    widget::Widget,
     words::{Word, Words},
     work::{Art, ArtRequest, MapId},
 };
@@ -44,6 +44,7 @@ impl Labels {
             scale,
             look: Sizes { sizes, pad: theme.names.pad, tip: theme.text.size.icons },
             tips: theme.style(theme.text.size.weight, Tint::OnInk),
+            leader: theme.colour(Tint::Name).premultiplied(),
             font: Some(&theme.names.font).filter(|f| !f.is_empty()).map(|f| escaped(f)),
             opening,
             art: art.collect(),
@@ -141,6 +142,8 @@ impl Labels {
             Some(own) => font += &format!(" font-family=\"{own}\""),
             None => font += &attributes(label, &["font-family"]),
         }
+        let name = [Tint::NameWater, Tint::WayOut, Tint::WayHome].map(Tint::name);
+        let name = name.into_iter().find(|n| *n == label.colour.replace('_', "-")).unwrap_or(Tint::Name.name());
         // Between them in either order, as each has its own line in the file.
         let (smallest, largest) = (self.look.sizes.smallest, self.look.sizes.largest.max(self.look.sizes.smallest));
         for line in &label.lines {
@@ -153,51 +156,54 @@ impl Labels {
             let (text, glow) = if exit.is_some() {
                 (text(format!("class=\"fill-on-ink\"{font}")), None)
             } else {
-                let opacity = label.style.get("fill-opacity").and_then(|v| v.parse().ok()).unwrap_or(1.0_f32);
+                let opacity = label
+                    .style
+                    .get("fill-opacity")
+                    .and_then(|v| v.parse().ok())
+                    .filter(|v: &f32| v.is_finite())
+                    .unwrap_or(1.0);
                 let opacity = (opacity * label.opacity).clamp(FAINTEST, 1.0);
-                let look = format!("{} fill-opacity=\"{opacity}\"", attributes(label, &["fill"]));
                 let width = 2.0 * self.look.sizes.glow * self.scale;
                 let glow = format!(
                     "class=\"fill-paper stroke-paper\" stroke-width=\"{width}\" stroke-linejoin=\"round\"{font}"
                 );
-                (text(format!("class=\"{}\"{font}{look}", escaped(&label.class))), Some(text(glow)))
+                (text(format!("class=\"fill-{name}\"{font} opacity=\"{opacity}\"")), Some(text(glow)))
             };
             let at = [line.x - hangs[0], line.y - hangs[1]].map(|v| v * k);
             item.lines.push(Line { text, glow, size, at });
         }
-        item.leader = leader.map(|l| Leader::new(l, self.scale, self.look.sizes.line));
+        item.leader = leader.map(|l| Leader::new(l, self.scale, self.look.sizes.line, self.leader));
         item.exit = exit.map(|e| e.0);
         self.items.push(item);
     }
 
     /// The pictures of all texts, and of what lies under and beside them. `version` 0 is given for no labels. The names come in
     /// the order of their importance, so when there are more than the sheet can hold, the least important ones are missing.
-    pub fn request(&self, version: u32, css: &str) -> ArtRequest {
-        ArtRequest { version, css: css.into(), items: self.art.clone(), ..Default::default() }
+    pub fn request(&self, version: u32, widget: Widget, css: &str) -> ArtRequest {
+        let (files, over_frame) = (0, None);
+        let (css, items, mask, frame) = (css.into(), self.art.clone(), String::new(), String::new());
+        ArtRequest { version, widget, files, css, items, mask, frame, over_frame }
     }
 }
 
 impl Leader {
-    fn new(leader: &pack::Leader, scale: f32, thinnest: f32) -> Self {
-        let color = |text: &str, opacity| {
-            let color = Colour::new(text).map_or(0xFF00_0000, Colour::premultiplied);
-            faded(color, opacity)
-        };
+    fn new(leader: &pack::Leader, scale: f32, thinnest: f32, color: Argb) -> Self {
+        let color = |opacity| faded(color, opacity);
         let from_place = |p: &[f32; 2]| [0, 1].map(|i| p[i] - leader.points[0][i]);
         let start = leader.start.as_ref().map(|s| {
             let shape = s
                 .points
                 .as_ref()
                 .map(|points| Start::Shape(points.iter().map(|p| from_place(p).map(|v| v * TEXT * scale)).collect()));
-            (shape.unwrap_or(Start::Dot(DOT.max(s.r.unwrap_or(0.0) * TEXT) * scale)), color(&s.colour, s.opacity))
+            (shape.unwrap_or(Start::Dot(DOT.max(s.r.unwrap_or(0.0) * TEXT) * scale)), color(s.opacity))
         });
         let half = (leader.width * TEXT).max(thinnest) / 2.0 * scale;
         let points = leader.points.iter().map(from_place).collect();
-        Self { points, half, color: color(&leader.colour, leader.opacity), start }
+        Self { points, half, color: color(leader.opacity), start }
     }
 }
 
-/// The label's own look for its text, as SVG attributes, so that a style rule of the theme for its class wins over it.
+/// The label's own look for its text, as SVG attributes.
 fn attributes(label: &pack::Label, names: &[&str]) -> String {
     let mut out = String::new();
     for name in names {

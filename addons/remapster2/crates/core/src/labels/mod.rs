@@ -37,6 +37,8 @@ pub struct Labels {
     look: Sizes,
     /// SVG attributes for the text of a tooltip.
     tips: String,
+    /// The colour of the lines from the names to their places.
+    leader: Argb,
     /// Of all names, instead of the fonts of the map.
     font: Option<String>,
     /// The zoom at which this map opens, about, in pixels per map unit.

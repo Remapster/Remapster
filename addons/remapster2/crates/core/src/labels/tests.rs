@@ -27,6 +27,7 @@ fn name(id: &str, priority: u8, at: [f32; 2]) -> pack::Label {
         rotate: 0.0,
         opacity: 1.0,
         style: [("font-size".to_string(), "10px".to_string())].into(),
+        colour: "name".into(),
         lines: vec![pack::Line { text: "0123456789".into(), x: at[0], y: at[1], font_size: None }],
         priority,
     }
@@ -37,9 +38,9 @@ fn way(label: Option<&str>, at: [f32; 2], zone: u16, map: Option<u8>) -> pack::E
 }
 
 fn line(label: &str, points: &[[f32; 2]]) -> Line {
-    let start = LeaderStart { r: Some(0.6), points: None, colour: "#6e4523".into(), opacity: 1.0 };
-    let (points, colour) = (points.to_vec(), "#6e4523".to_string());
-    Line { label: label.into(), points, colour, opacity: 1.0, width: 0.5, start: Some(start) }
+    let start = LeaderStart { r: Some(0.6), points: None, opacity: 1.0 };
+    let points = points.to_vec();
+    Line { label: label.into(), points, opacity: 1.0, width: 0.5, start: Some(start) }
 }
 
 /// Zone 1 has the maps 0 and 3, zone 2 has a name and no map.
@@ -74,7 +75,7 @@ fn a_marker_stands_on_its_anchor_with_its_tooltip_above_its_middle() {
     )
     .unwrap();
     let mut labels = Labels::new(HERE, &data, &index, 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
-    let mut places = places(&labels.request(1, ""));
+    let mut places = places(&labels.request(1, Widget::Fullmap, ""));
     let pin = labels.items[0].icon;
     assert_eq!(labels.art[pin], sheet::marker("pin", 22.0, 1.0));
     (places[pin].w, places[pin].h) = (33, 43);
@@ -91,7 +92,7 @@ fn a_marker_stands_on_its_anchor_with_its_tooltip_above_its_middle() {
 
 fn labels(data: &MapData) -> Labels {
     let mut labels = Labels::new(HERE, data, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
-    labels.drawn([1024.0; 2], places(&labels.request(1, "")));
+    labels.drawn([1024.0; 2], places(&labels.request(1, Widget::Fullmap, "")));
     labels
 }
 
@@ -271,7 +272,7 @@ fn a_name_that_could_not_be_drawn_leaves_its_place_to_others() {
     long.lines.push(pack::Line { text: "missing".into(), x: 256.0, y: 266.0, font_size: None });
     let data = MapData { labels: vec![long, name("b", 1, [256.0, 261.0])], ..Default::default() };
     let mut labels = Labels::new(HERE, &data, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
-    let request = labels.request(1, "");
+    let request = labels.request(1, Widget::Fullmap, "");
     let mut places = places(&request);
     assert!(draw(&labels, 2.0, None).0.vertices.is_empty(), "no pictures yet");
     labels.drawn([1024.0; 2], places.clone());
@@ -328,14 +329,36 @@ fn the_exit_under_the_mouse_is_brighter_and_an_icon_says_where_it_leads() {
     assert!(lit.vertices.len() > list.vertices.len() + 6 * 9);
     assert!(lit.vertices.iter().all(|v| v.y >= CLIP.y));
     let tips = |a: &Art| matches!(a, Art::Text { text, .. } if text == "There");
-    assert!(labels.request(1, "").items.iter().any(tips));
+    assert!(labels.request(1, Widget::Fullmap, "").items.iter().any(tips));
+}
+
+#[test]
+fn a_name_has_the_colour_that_the_map_gives_it() {
+    for (colour, class) in [
+        ("way_home", "way-home"),
+        ("way_out", "way-out"),
+        ("name_water", "name-water"),
+        ("name", "name"),
+        ("\"/>", "name"),
+    ] {
+        let label = pack::Label { colour: colour.into(), ..name("a", 1, [0.0; 2]) };
+        let map = MapData { labels: vec![label], ..Default::default() };
+        let labels = Labels::new(HERE, &map, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
+        let request = labels.request(1, Widget::Fullmap, "");
+        let start = format!("class=\"fill-{class}\"");
+        assert!(
+            matches!(&request.items[ICONS.len()], Art::Text { style, .. } if style.starts_with(&start)),
+            "{colour}"
+        );
+    }
 }
 
 #[test]
 fn what_a_file_says_cannot_leave_its_attribute() {
     let mut bad = name("a", 1, [0.0; 2]);
     bad.class = "x\"><use href='#a'/><g a=\"".into();
-    bad.style.insert("fill".into(), "\"&<".into());
+    bad.style.insert("fill".into(), "red".into());
+    bad.style.insert("font-weight".into(), "\"&<".into());
     let labels = Labels::new(
         HERE,
         &MapData { labels: vec![bad], ..Default::default() },
@@ -344,8 +367,9 @@ fn what_a_file_says_cannot_leave_its_attribute() {
         &Theme::ours(Widget::Fullmap),
         &Words::ours(),
     );
-    let request = labels.request(1, "");
+    let request = labels.request(1, Widget::Fullmap, "");
     let Some(Art::Text { style, .. }) = request.items.get(ICONS.len()) else { panic!("{request:?}") };
-    assert!(style.starts_with("class=\"x&quot;>&lt;use") && style.contains("fill=\"&quot;&amp;&lt;\""), "{style}");
+    // The colour is one of the look of the map, so neither the class nor the colour of the file is in it.
+    assert!(style.starts_with("class=\"fill-name\"") && style.contains("font-weight=\"&quot;&amp;&lt;\""), "{style}");
     assert!(!style.contains('<'));
 }

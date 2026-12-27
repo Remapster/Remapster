@@ -21,16 +21,16 @@ from .rules import NEAR, PX, UNITS, Atlas, Stop, is_exit
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = 'build/maps-pack'
-FORMAT = 3                    # crates/core/src/pack.rs
-COMPOSED_FORMAT = 1           # tools/mapgen/addon.py
+FORMAT = 4                    # crates/core/src/pack.rs
+COMPOSED_FORMAT = 2           # tools/mapgen/addon.py
 LEVEL = 19
 AT_ONCE = min(8, os.cpu_count() or 1)
 SUMS = 'SHA256SUMS'
 # The lines that are drawn as walls, and how far from a place its name can get, in map units: closer in it is nearer.
-WALL = re.compile(r'<path class="rm-(?:f-ink|m-wall_built|m-building)" d="([^"]*)"')
+WALL = re.compile(r'<path class="rm-(?:f-ink|m-wall_built|m-building)(?: (?:fill|stroke)-\w+)?" d="([^"]*)"')
 WALLS_NEAR = 90
 # The arrow at an exit, as compose draws it: a line and a head, whose first point is the tip.
-ARROW = re.compile(r'<path class="rm-m-leader" d="M([\d.]+),([\d.]+) [^"]*"/><path class="rm-f-label" d="M([\d.]+),([\d.]+) ')
+ARROW = re.compile(r'<path class="rm-m-leader stroke-\w+" d="M([\d.]+),([\d.]+) [^"]*"/><path class="rm-f-label fill-\w+" d="M([\d.]+),([\d.]+) ')
 ARROW_NEAR = 40               # how far a tip can be from the name it belongs to, in map units
 # How many numbers each command of a path takes.
 PATH = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'Q': 4, 'A': 7, 'Z': 0}
@@ -220,7 +220,7 @@ def build(atlas, folder):
         raise Stop('no composed map, so no pack')
     sheet, tokens = paper.read(atlas.repo)
     files |= paper.make(sheet, tokens)
-    files['index.json'] = text({'format': FORMAT, 'themes': paper.themes(tokens), 'zone_themes': {z: said['theme'] for z, said in sorted(atlas.listed.items()) if 'theme' in said},
+    files['index.json'] = text({'format': FORMAT, 'tones': {z: said['theme'] for z, said in sorted(atlas.listed.items()) if 'theme' in said},
                                 'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()]),
                                 'kinds': dict(sorted(kinds.shown.items()))})
     if kinds.left:

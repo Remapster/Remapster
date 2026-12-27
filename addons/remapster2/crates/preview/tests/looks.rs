@@ -1,4 +1,4 @@
-//! The whole look in a few pictures, compared with those in `looks/`: our theme and the one of `tests/themes/chalk`, on a map that is
+//! The whole look in a few pictures, compared with those in `looks/`: our theme and those of `tests/themes`, on maps that are
 //! made up. After a change that is meant, look at the new ones and keep them:
 //!
 //! ```text
@@ -12,20 +12,33 @@ use std::{
 };
 
 const HERE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/looks");
-const CHALK: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/themes/chalk");
+const THEMES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/themes");
 /// What goes with the look for tests: it is set in another way, and has some other words.
 const SETTINGS: &str = "[themes]\nminimap = \"chalk/chalk\"\nfullmap = \"chalk/chalk\"\n[minimap]\nturns = false\nlocked = false\n\
     over-menus = true\n[zoom]\ncity = 4\nworld = 1.4\n[layers]\nminimap = [\"travel\", \"players\", \"party\"]\n";
 const WORDS: &str = "settings = \"Einstellungen\"\ntravel = \"Reisen\"\ncentre-here = \"Hier zentrieren\"\n";
 
-const INDEX: &str = r#"{ "format": 3, "names": { "1": "Old Town", "2": "The Fields" }, "zones": { "1": { "type": "city",
+const INDEX: &str = r#"{ "format": 4, "names": { "1": "Old Town", "2": "The Fields" }, "zones": { "1": { "type": "city",
     "maps": { "0": { "file": "1-0", "name": "Harbour", "scale": 0.5, "off_x": -256, "off_y": -256 } } } },
     "kinds": { "home": { "icon": "homepoint", "layer": "travel", "name": "Home Point", "anchor": [0.5, 0.7907] },
         "inn": { "icon": "itemshop", "layer": "shops", "name": "Inn" } } }"#;
 const MAP: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='#edd08e' d='M0 0H512V512H0Z'/>\
     <path fill='#f4e0b0' stroke='#4a2a12' stroke-width='3' d='M120 150H230V210H300V130H400V360H250V300H120Z'/>\
     <path fill='#d9b25a' stroke='#4a2a12' stroke-width='2' d='M320 160H370V220H320Z'/></svg>";
-const NAMES: &str = r##"{ "format": 3, "labels": [
+/// One whose shapes have the names of their colours, as those in the pack: a wall and an arrow under the grid, trees, water, light and
+/// shade, and a way out that has them in its colours.
+const NAMED: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><style>#grid{mix-blend-mode:multiply}</style>\
+    <path class=\"fill-paper\" fill='#edd08e' d='M0 0H512V512H0Z'/><path class=\"fill-ground\" fill='#eac883' d='M120 130H400V360H120Z'/>\
+    <path class=\"fill-ground_edge\" fill='#e3bd73' d='M120 130H400V145H120Z'/><path class=\"fill-road\" fill='#f5e1b1' d='M120 210H400V235H120Z'/>\
+    <g class=\"shading\" style='mix-blend-mode:multiply'><path class=\"fill-white-shadow-20\" fill='#ded7d1' d='M320 145H400V360H320Z'/></g>\
+    <path class=\"fill-ground-shadow-20\" fill='#ccaa72' d='M400 280H440V340H400Z'/>\
+    <path class=\"fill-water stroke-water_edge\" fill='#8f8c62' fill-opacity='.5' stroke='#432206' stroke-width='2' d='M140 260H220V330H140Z'/>\
+    <path class=\"fill-building stroke-wall\" fill='#e8c058' stroke='#432206' stroke-width='3' d='M250 160H300V200H250Z'/>\
+    <g class=\"is-tree\"><path class=\"fill-paper\" fill='#edd08e' d='M250 340L275 280L300 340Z'/><path class=\"fill-tree\" fill='#805c2e' d='M257 336L275 290L293 336Z'/></g>\
+    <path class=\"stroke-wall\" fill='none' stroke='#432206' stroke-width='3' d='M440 280H400V130H120V360H400V340H440'/>\
+    <path class=\"fill-one_way stroke-one_way_edge\" fill='#9c2f2a' stroke='#fff3cf' d='M330 320V270H320L335 245L350 270H340V320Z'/>\
+    <g id='grid' class=\"stroke-grid\" stroke='#d8d0bb' stroke-width='1.5'><path d='M0 170H512M0 305H512M190 0V512M335 0V512'/></g></svg>";
+const NAMES: &str = r##"{ "format": 4, "labels": [
         { "id": "a", "class": "rm-mt-exit", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 3,
           "style": { "font-size": "12px" }, "lines": [{ "text": "The Fields", "x": 80, "y": 230, "font-size": null }] },
         { "id": "b", "class": "rm-mt-area", "anchor": "start", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 1,
@@ -34,13 +47,13 @@ const NAMES: &str = r##"{ "format": 3, "labels": [
     "exits": [{ "label": "a", "kind": null, "x": 118, "y": 230, "zone": 2, "map": null }],
     "markers": [{ "kind": "home", "x": 200, "y": 180 }, { "kind": "inn", "x": 280, "y": 330 }] }"##;
 
-/// The same maps in a tone, on an old paper of four flat fields.
-const TONE: &str = r##""themes": { "past": { "paper": "#edd08e", "tint": [[0.6, 0, 0, 0.1], [0, 0.6, 0, 0.1], [0, 0, 0.6, 0.2]] } },
-    "zone_themes": { "1": "past" }, "zones": { "1": {"##;
+/// The same maps in Dynamis, on an old paper of four flat fields.
+const TONE: &str = r##""tones": { "1": "dynamis" }, "zones": { "1": {"##;
 const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
-/// Each with what the preview tool gets. What begins with "old" has the tone, and what begins with "test" the look for tests.
-const LOOKS: [(&str, &str); 13] = [
+/// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
+/// begins with "named" the map with the names of its colours.
+const LOOKS: [(&str, &str); 16] = [
     ("old-full", "--full --crowd 9 --eye 6,43"),
     ("paper", "--crowd 9 --mouse 100,100 --eye 6,43 --camera 300"),
     (
@@ -60,6 +73,9 @@ const LOOKS: [(&str, &str); 13] = [
     ("test-full", "--full --crowd 9 --menu 520,330"),
     // What is written on ink: the name in the window of a pin, the seconds of the widescan, and the note at a marker.
     ("test-full-pin", "--full --pins 6 --pin-at 459,240 --type Meet"),
+    ("named", "--full"),
+    ("named-night", "--full --theme looks/night"),
+    ("named-blueprint", "--full --theme looks/blueprint"),
     ("test-full-notes", "--full --pins 6 --scan 0.2 --mouse 416,190"),
 ];
 
@@ -86,16 +102,20 @@ fn the_looks_are_as_they_were() {
     fs::create_dir_all(folder.join("settings")).unwrap();
     fs::write(folder.join("settings/default.toml"), SETTINGS).unwrap();
     fs::write(folder.join("settings/my-words.toml"), WORDS).unwrap();
-    copy(Path::new(CHALK), &folder.join("themes/chalk")); // the map writes its own theme beside it
+    for pack in ["chalk", "looks"] {
+        copy(&Path::new(THEMES).join(pack), &folder.join("themes").join(pack));
+    } // the map writes its own theme beside them
     let old = INDEX.replace(r#""zones": { "1": {"#, TONE);
-    for (pack, index) in [("pack", INDEX), ("old", &old)] {
+    // As the maps of Dynamis are in the pack: on the ground of their paper.
+    let brown = MAP.replacen("#edd08e", "#b99e80", 1);
+    for (pack, index, map) in [("pack", INDEX, MAP), ("old", &old, &brown), ("named", INDEX, NAMED)] {
         fs::create_dir_all(folder.join(pack)).unwrap();
-        for (name, text) in [("index.json", index), ("1-0.svg", MAP), ("1-0.json", NAMES)] {
+        for (name, text) in [("index.json", index), ("1-0.svg", map), ("1-0.json", NAMES)] {
             fs::write(folder.join(pack).join(format!("{name}.zst")), compress_to_vec(text.as_bytes(), Fastest))
                 .unwrap();
         }
     }
-    fs::write(folder.join("old/paper-past.jpg.zst"), SHEET).unwrap();
+    fs::write(folder.join("old/paper-dynamis.jpg.zst"), SHEET).unwrap();
     let mut wrong = Vec::new();
     std::thread::scope(|s| {
         let all = LOOKS.map(|(name, options)| {
@@ -103,16 +123,20 @@ fn the_looks_are_as_they_were() {
             s.spawn(move || {
                 let new = folder.join(format!("{name}.png"));
                 let mut tool = Command::new(env!("CARGO_BIN_EXE_rm-preview"));
-                tool.arg(folder.join(if name.starts_with("old") { "old" } else { "pack" }))
-                    .args("1-0 -10 10 20 0 960x540".split(' '))
-                    .arg(&new);
-                if name.starts_with("test") {
+                tool.current_dir(folder); // where it leaves its own theme
+                let pack = ["old", "named"].into_iter().find(|pack| name.starts_with(pack)).unwrap_or("pack");
+                tool.arg(folder.join(pack)).args("1-0 -10 10 20 0 960x540".split(' ')).arg(&new);
+                if options.contains("--theme ") || name.starts_with("test") {
                     tool.arg("--themes").arg(folder.join("themes"));
+                }
+                if name.starts_with("test") {
                     tool.arg("--player").arg(folder.join("settings"));
                 }
                 let done = tool.args(options.split(' ')).output().unwrap();
                 let said = String::from_utf8_lossy(&done.stderr);
-                assert!(done.status.success() && said.is_empty(), "{name}: {said}");
+                // The small pack here has the old paper of one tone only.
+                let fine = |line: &str| line.starts_with("The paper \"default\" of the maps is flat");
+                assert!(done.status.success() && said.lines().all(|l| l.is_empty() || fine(l)), "{name}: {said}");
                 let kept = Path::new(HERE).join(format!("{name}.png"));
                 if std::env::var_os("KEEP").is_some() {
                     fs::create_dir_all(HERE).unwrap();

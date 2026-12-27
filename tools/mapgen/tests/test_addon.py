@@ -108,7 +108,7 @@ class AddonTests(unittest.TestCase):
         leader, = self.data['leaders']
         self.assertEqual((leader['label'], leader['points'][:2], leader['start']['r']), ('agent:shop', [[60, 50], [70, 50]], 0.6))
         self.assertEqual((leader['colour'], leader['width'], leader['opacity']), ('#6e4523', 0.5, 1))
-        lines = [e.get('d') for e in root.iter(f'{SVG}path') if e.get('class') == 'rm-m-leader']
+        lines = [e.get('d') for e in root.iter(f'{SVG}path') if e.get('class') == 'rm-m-leader stroke-way_out']
         arrow = by_id(parse(self.path), 'exit:z1.arrow')[0].get('d')
         self.assertEqual(lines, [arrow])              # an arrow shows a direction on the map
         self.assertIn('M20,150 L60,150', self.svg)
@@ -120,6 +120,28 @@ class AddonTests(unittest.TestCase):
         self.assertAlmostEqual(d['scale'] * 37 - d['off_x'], u)
         self.assertAlmostEqual(-d['scale'] * -12 - d['off_y'], v)
         self.assertEqual((d['zone'], d['map_id']), (1, 0))              # soup.frame's
+
+    def test_every_colour_has_its_name(self):
+        root = etree.fromstring(self.svg.encode())
+        names = {c for e in root.iter() for c in (e.get('class') or '').split() if not c.startswith('rm-')}
+        self.assertLessEqual({'fill-paper', 'fill-ground', 'fill-ground_edge', 'fill-road', 'fill-water', 'fill-tree', 'fill-grass', 'fill-light', 'stroke-wall',
+                              'stroke-grid', 'stroke-way_out', 'shading', 'is-tree'}, names)
+        self.assertTrue(any(n.startswith(('fill-ground-', 'fill-paper-')) for n in names), names)     # the way past the exit
+        doc = V.Map(root)
+        for e in root.iter(*V.DRAWN):
+            up = [e, *e.iterancestors()]
+            if any(a.tag in (f'{SVG}mask', f'{SVG}clipPath') for a in up):
+                continue
+            for key in ('fill', 'stroke'):
+                own = next((a for a in up if doc.style(a, key)), None)
+                if own is not None and (value := doc.style(own, key)) not in ('none', '#ffffff'):
+                    self.assertRegex(own.get('class') or '', f'{key}-', f'{value} of {etree.tostring(e)[:200]}')
+
+    def test_a_colour_of_an_editor_stays(self):
+        root = etree.fromstring(addon.build(self.changed(lambda root: by_id(root, 'walls.art').append(
+            etree.fromstring(f'<path xmlns="{SVG[1:-1]}" fill="#123456" d="M1,1 L9,9 L1,9 Z"/>'))))[0].encode())
+        mine, = [e for e in root.iter(f'{SVG}path') if e.get('fill') == '#123456']
+        self.assertIsNone(mine.get('class'))
 
     def test_it_stops_at_what_the_addon_cannot_draw(self):
         put = lambda text: lambda root: by_id(root, 'walls.art').append(etree.fromstring(text.replace(' ', f' xmlns="{SVG[1:-1]}" ', 1)))

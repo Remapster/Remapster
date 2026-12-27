@@ -71,7 +71,7 @@ impl Names {
         let mut request = match data {
             Some((map, data)) => {
                 let labels = Labels::new(*map, data, index, scale, theme, words);
-                let request = labels.request(version, &css);
+                let request = labels.request(version, Widget::Fullmap, &css);
                 if same && self.labels.count() > 0 {
                     self.next = Some(labels);
                 } else {

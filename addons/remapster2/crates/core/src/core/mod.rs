@@ -14,6 +14,7 @@ use crate::{
     edit::Edit,
     full::Full,
     input::Hits,
+    map_look::{Numbers, Tone},
     marks::Marks,
     menu::Menu,
     minimap::Layout,
@@ -47,12 +48,15 @@ const RANGE_LINE: f32 = 2.5;
 pub struct Core {
     /// What the files say, but for the settings. `None`: they were not read yet, and nothing shows.
     files: Option<Files>,
-    /// The theme that we ship.
-    ours: PerWidget<Theme>,
     /// Whose pins each of the two that show the maps has.
     pins_of: PerWidget<Widget>,
-    /// `Sheets::worn` with what the player changed, in the colours of the tone of the map that shows: what everything is drawn with.
+    /// `Sheets::worn` with what the player changed, in the colours of the map that shows: what everything is drawn with.
     themes: PerWidget<Theme>,
+    /// Of the map that shows.
+    tone: Tone,
+    /// The numbers of the looks that its tiles have in each widget.
+    looks: PerWidget<u32>,
+    numbers: Numbers,
     paper: Paper,
     behaviour: Behaviour,
     /// Of all characters.
@@ -134,7 +138,7 @@ pub struct Core {
 impl Core {
     /// It shows nothing before `Done::Files`.
     pub fn new() -> Self {
-        Self { strength: 1.0, ours: PerWidget::new(Theme::ours), command: "rmap", ..Self::default() }
+        Self { strength: 1.0, command: "rmap", ..Self::default() }
     }
 
     /// Takes what the tile thread finished.
@@ -145,7 +149,6 @@ impl Core {
             Done::Paper { version, part, pixels } => self.paper.drawn(version, part, pixels),
             Done::Index(index) => {
                 (self.index, self.indexed) = (index, true);
-                self.paper.forget();
                 self.broken.clear();
                 self.marks = Marks::new(&self.index);
                 // With the pictures of its markers.
@@ -418,6 +421,7 @@ impl Core {
             && told.pin_art.version == self.pins.asked.version
             && Arc::ptr_eq(&told.pins, self.pins.changes())
             && told.paper == self.paper.asked
+            && Arc::ptr_eq(&told.looks, &self.numbers.known)
             && told.data == data
             && told.map == map
             && told.tiles == self.tiles.asked()
@@ -434,6 +438,7 @@ impl Core {
             labels: self.names.asked.clone(),
             pin_art: self.pins.asked.clone(),
             pins: self.pins.changes().clone(),
+            looks: self.numbers.known.clone(),
             paper: self.paper.asked,
             map,
             me: self.me,
@@ -466,8 +471,8 @@ fn hand_over(scan: &mut Scan, dots: &mut Dots, scene: &Scene, clock: f64, holds:
     }
 }
 
-fn look(map: MapId, paper: bool, view: &View, reach: Reach) -> Viewed {
-    Viewed { map, at: view.at.map(|v| v / pack::UNITS), across: view.pixels_per_unit * pack::UNITS, reach, paper }
+fn viewed(map: MapId, look: u32, view: &View, reach: Reach) -> Viewed {
+    Viewed { map, at: view.at.map(|v| v / pack::UNITS), across: view.pixels_per_unit * pack::UNITS, reach, look }
 }
 
 fn heading(now: &Snapshot) -> f32 {

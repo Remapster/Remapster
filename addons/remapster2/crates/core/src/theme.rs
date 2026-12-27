@@ -4,7 +4,7 @@
 //! A theme comes from several files, one laid over the other: what the nearer one leaves out is as in the one below it, and at the
 //! bottom is always ours. So one from before an update still works after it, and three colours are a whole theme.
 use crate::{
-    pack::Tone,
+    map_look::{MapLook, MapTint, Tone},
     parts::{self, Arrangement, Entries, Part, Spot},
     read::{Colour, Mistake, Reader, Section, find, listed, number},
     widget::Widget,
@@ -21,7 +21,7 @@ const OURS_OF: [&str; Widget::ALL.len()] = [
 
 /// What not every widget has: the section, its keys, or none for all of it, and who has them. Everything else is for all.
 #[rustfmt::skip]
-const ONLY: [(&str, &[&str], &[Widget]); 17] = [
+const ONLY: [(&str, &[&str], &[Widget]); 22] = [
     ("place", &["corner", "offset"], &[Widget::Minimap, Widget::Compass]),
     ("place", &["size", "shape"], &[Widget::Minimap]),
     ("place", &["width", "height"], &[Widget::Compass]),
@@ -40,6 +40,11 @@ const ONLY: [(&str, &[&str], &[Widget]); 17] = [
     ("names", &[], &[Widget::Fullmap]),
     ("cone", &[], &Widget::MAPS),
     ("entries", &[], &[Widget::Fullmap]),
+    ("menu", &["row", "icons", "pad", "beside", "away", "gap", "corners", "row-corners"], &Widget::MAPS),
+    ("menu", &["quiet"], &[Widget::Fullmap]),
+    ("text", &["tips"], &Widget::MAPS),
+    ("text", &["second"], &[Widget::Fullmap]),
+    ("sizes", &["arrow", "pins", "floors"], &Widget::MAPS),
 ];
 
 /// A section with nothing but numbers: the name of each in the file, and from where to where it can go.
@@ -91,18 +96,34 @@ pub(crate) use named;
 
 named! {
     /// A colour of the theme. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 39:
-    Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", OnButton "on-button", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Panel "panel", Cream "cream",
-    Party "party", Alliance "alliance", Pet "pet", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked", Cone "cone", ConeEdge "cone-edge",
-    Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark",
+    Tint, 44:
+    Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", OnButton "on-button", Panel "panel", Cream "cream",
+    Party "party", Alliance "alliance", Pet "pet", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked",
+    Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark", Ring "ring",
     PinRed "pin-red", PinGreen "pin-green", PinBlue "pin-blue", PinPurple "pin-purple",
+    // Those of the maps, which `MapLook` has.
+    Paper "paper", Grid "grid", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Cone "cone", ConeEdge "cone-edge",
+    Name "name", NameWater "name-water", WayOut "way-out", WayHome "way-home",
 }
 
 /// The names of what a picture can use besides those of `Tint`.
 pub const MORE_COLOURS: [&str; 2] = ["white", "pin"];
 
-/// Those that the maps have too.
-const OF_THE_MAPS: [Tint; 6] = [Tint::Paper, Tint::Grid, Tint::Ruler, Tint::OnRuler, Tint::BarDark, Tint::BarLight];
+/// Those that are in map.toml and not in theme.toml.
+const OF_THE_MAPS: [(Tint, MapTint); 12] = [
+    (Tint::Paper, MapTint::Paper),
+    (Tint::Grid, MapTint::Grid),
+    (Tint::Ruler, MapTint::Ruler),
+    (Tint::OnRuler, MapTint::OnRuler),
+    (Tint::BarDark, MapTint::BarDark),
+    (Tint::BarLight, MapTint::BarLight),
+    (Tint::Cone, MapTint::Cone),
+    (Tint::ConeEdge, MapTint::ConeEdge),
+    (Tint::Name, MapTint::Name),
+    (Tint::NameWater, MapTint::NameWater),
+    (Tint::WayOut, MapTint::WayOut),
+    (Tint::WayHome, MapTint::WayHome),
+];
 
 impl Tint {
     pub fn name(self) -> &'static str {
@@ -351,7 +372,7 @@ impl Theme {
         }
         theme.read(OURS, None);
         theme.read(OURS_OF[widget as usize], Some(widget));
-        theme
+        theme.on(MapLook::ours(Tone::Normal))
     }
 
     /// Takes over what is right. `widget`: whose file it is; `None` is one for all of them, in which nothing is wrong that any of them
@@ -360,6 +381,11 @@ impl Theme {
         self.colours.resize(Tint::ALL.len(), Colour::default());
         let mut r = Reader::new(text);
         r.leave_out(|section, key| {
+            if section == "colours" && OF_THE_MAPS.iter().any(|(tint, _)| tint.name() == key) {
+                return Some(format!(
+                    "\"{key}\" is a colour of the maps. Write it below [colours] in a file map.toml beside this one."
+                ));
+            }
             let widget = widget?;
             if (section, key) == ("", "base") {
                 return Some(
@@ -381,7 +407,10 @@ impl Theme {
         r.section("colours", |s| {
             let [ink, on_button] = [Tint::Ink, Tint::OnButton].map(|tint| tint as usize);
             let is_ink = self.colours[on_button] == self.colours[ink];
-            for ((name, tint), colour) in Tint::ALL.into_iter().zip(&mut self.colours) {
+            let of_the_maps = |tint| OF_THE_MAPS.iter().any(|(of, _)| *of == tint);
+            for ((name, tint), colour) in
+                Tint::ALL.into_iter().zip(&mut self.colours).filter(|((_, t), _)| !of_the_maps(*t))
+            {
                 // Else a theme could hide the dots and leave the rings around those that somebody watches.
                 let dot =
                     matches!(tint, Tint::Party | Tint::Alliance | Tint::Pet | Tint::Player | Tint::Npc | Tint::Monster);
@@ -443,24 +472,13 @@ impl Theme {
         self.colours.get(tint as usize).copied().unwrap_or_default()
     }
 
-    /// This theme on the maps of a tone: the colours that are those of the maps change with them. One that the theme has of its own
-    /// stays as it is. `ours`: the theme that we ship.
-    pub fn on(&self, tone: &Tone, ours: &Self) -> Self {
-        let mut theme = self.clone();
-        for tint in OF_THE_MAPS.map(|tint| tint as usize) {
-            if self.colours[tint] == ours.colours[tint] {
-                theme.colours[tint] = tone.change(self.colours[tint]);
-            }
+    /// This theme with the colours of the maps in this look.
+    pub fn on(mut self, look: &MapLook) -> Self {
+        self.colours.resize(Tint::ALL.len(), Colour::default());
+        for (tint, of) in OF_THE_MAPS {
+            self.colours[tint as usize] = look.colour(of);
         }
-        if self.on_our_paper(ours) {
-            theme.colours[Tint::Paper as usize] = tone.paper;
-        }
-        theme
-    }
-
-    /// Whether the paper of the maps goes on beside them. A theme with a colour of its own there has that instead.
-    pub fn on_our_paper(&self, ours: &Self) -> bool {
-        self.colour(Tint::Paper) == ours.colour(Tint::Paper)
+        self
     }
 
     /// Whether the pins and their names look the same in another theme, if their pictures and fonts are the same.
@@ -557,7 +575,8 @@ mod tests {
                 let ours = ONLY.iter().all(|(s, keys, of)| {
                     *s != section || !(keys.contains(&key) || keys.is_empty()) || of.contains(&widget)
                 });
-                assert_eq!(there, ours, "{name} of the {}", widget.name());
+                // What two have can stand in the file for all, and in none of its own of the third.
+                assert!(there || !ours, "{name} of the {}", widget.name());
             }
             assert_eq!(files.map(|(mistakes, _)| mistakes), [vec![], vec![]]);
             assert!(theme.css().contains(".fill-ink{fill:#33261b;fill-opacity:1}"), "{}", theme.css());
@@ -694,7 +713,7 @@ mod tests {
         for (wrong, says) in [
             ("[1]", "a list of lines such as"),
             ("[{ colour = \"ink\", width = 4 }]", "a list of lines such as"),
-            ("[{ colour = \"pink\", width = 4, strength = 1, inside = 0 }]", "a colour of a theme: paper"),
+            ("[{ colour = \"pink\", width = 4, strength = 1, inside = 0 }]", "a colour of a theme: button"),
         ] {
             let (mistakes, _) = theme.read(&format!("[border]\nlines = {wrong}\n"), None);
             assert!(mistakes.len() == 1 && mistakes[0].line == 2 && mistakes[0].says.contains(says), "{mistakes:?}");

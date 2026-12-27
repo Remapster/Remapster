@@ -92,13 +92,16 @@ impl Core {
         theme
     }
 
-    /// Puts the themes in the colours of the tone.
+    /// Puts the themes in the colours of the map that shows.
     fn dress(&mut self) {
-        let tone = self.paper.tone();
+        let tone = self.tone as usize;
         self.themes = PerWidget::new(|widget| {
-            let theme = self.arranged(widget, &self.sheets.worn[widget]);
-            tone.map_or_else(|| theme.clone(), |tone| theme.on(&tone, &self.ours[widget]))
+            let worn = &self.sheets.worn[widget];
+            self.arranged(widget, worn).on(&worn.looks[tone])
         });
+        for widget in Widget::MAPS {
+            self.looks[widget] = self.numbers.of(&self.sheets.worn[widget].looks[tone], self.behaviour.paper);
+        }
         self.window = Window::new(&self.themes[Widget::Fullmap], self.screen);
         // Most often both have the same pins, and then nothing is drawn again when another one shows.
         let [a, b] = Widget::MAPS.map(|w| (&self.themes[w], self.sheets.worn[w].pictures));
@@ -106,21 +109,22 @@ impl Core {
         self.pins_of = PerWidget::new(|w| if same { Widget::Minimap } else { w });
     }
 
-    /// Whether the paper of the maps goes on beside them in the look of a widget.
+    /// Whether the old paper of the maps goes on beside them.
     pub(super) fn papered(&self, widget: Widget) -> bool {
-        self.behaviour.paper && self.sheets.worn[widget].theme.on_our_paper(&self.ours[widget])
+        self.behaviour.paper && self.sheets.worn[widget].looks[self.tone as usize].sheet.is_some()
     }
 
-    /// The map that shows now is one of this zone. Says whether its tiles lie on paper.
-    pub(super) fn paper_of(&mut self, zone: u16) -> bool {
+    /// The map that shows now is one of this zone, in this widget. Gives the number of the look that its tiles have.
+    pub(super) fn look_of(&mut self, zone: u16, widget: Widget) -> u32 {
         let tone = self.index.tone(zone);
-        if self.paper.turn_to(tone) {
+        if self.tone != tone {
+            self.tone = tone;
             self.dress();
             // The edges of their numbers have the colour of the paper.
             self.pins.draw_again(false);
         }
-        self.paper.ask(Widget::MAPS.into_iter().any(|widget| self.papered(widget)));
-        self.behaviour.paper && tone.is_some()
+        self.paper.ask(self.papered(widget).then_some(self.looks[widget]));
+        self.looks[widget]
     }
 
     /// The player changed something: it counts at once, and the tile thread writes it down.

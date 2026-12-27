@@ -2,14 +2,13 @@
 #![forbid(unsafe_code)]
 use files::Files;
 use look::Look;
-use paper::Paper;
+use map_look::Maps;
 use pins::PinFile;
-use resvg::usvg::{FontdbResolver, Tree};
 use rm_core::{
-    draw::Pixels,
+    map_look::MapLook,
     pack::Index,
     widget::{PerWidget, Widget},
-    work::{ArtRequest, Done, LEVELS, MapId, PAPER_PARTS, PaperRequest, TILE, TILE_MAP, TileKey, Wanted},
+    work::{ArtRequest, Done, LEVELS, MapId, PAPER_PARTS, PaperRequest, TileKey, Wanted},
 };
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
@@ -23,11 +22,13 @@ mod art;
 mod files;
 mod font;
 mod look;
+mod map_look;
 mod marker;
 mod pack;
 mod package;
 mod paper;
 mod pins;
+mod readable;
 mod ship;
 mod svg;
 mod themes;
@@ -60,8 +61,7 @@ pub struct Worker {
     index: Option<Arc<Index>>,
     /// The version of the art that was drawn last.
     art: PerWidget<u32>,
-    /// The maps have a look of their own, which no theme changes.
-    fonts: FontdbResolver,
+    maps: Maps,
     /// The same for the names.
     labels: u32,
     /// And for the pins.
@@ -70,10 +70,6 @@ pub struct Worker {
     data: Option<MapId>,
     /// Maps that were read once: whether they can be drawn.
     good: BTreeMap<MapId, bool>,
-    /// The map that is being drawn, by its file.
-    map: Option<(String, Tree)>,
-    /// The paper of the last tone that was needed. `None` when it cannot be read: then its tiles are flat.
-    paper: Option<(String, Option<Paper>)>,
     /// The version of the paper that was sent last, and which part of it comes next.
     papered: (u32, u8),
     /// How many tiles were handed out, and those the core had not received yet, oldest first.
@@ -92,13 +88,11 @@ impl Worker {
             out: VecDeque::new(),
             index: None,
             art: PerWidget::default(),
-            fonts: look::compose(Widget::Fullmap, None).1.fonts,
+            maps: Maps::new(look::compose(Widget::Fullmap, None).look.fonts),
             labels: 0,
             pin_art: 0,
             data: None,
             good: BTreeMap::new(),
-            map: None,
-            paper: None,
             papered: (0, PAPER_PARTS),
             sent: 0,
             on_the_way: VecDeque::new(),
@@ -162,29 +156,32 @@ impl Worker {
         }
 
         // So that a map that cannot be drawn is known even before one of its tiles is wanted.
+        let look_of = |number: u32| wanted.looks.iter().find(|(n, _)| *n == number).map(|(_, look)| look);
+        // It is read in the look of its first tile, or this would have to be done again for that.
+        let first = wanted.tiles.first().and_then(|key| look_of(key.look));
         if let Some(map) = wanted.map
             && !self.good.contains_key(&map)
-            && let Some(bad) = self.load(&index, map)
+            && let Some(bad) = self.load(&index, map, first.unwrap_or(MapLook::ours(index.tone(map.zone))))
         {
             return Some(bad);
         }
-        let next = wanted
-            .tiles
-            .iter()
-            .find(|key| self.good.get(&key.map) != Some(&false) && valid(key) && !self.on_the_way.contains(key));
+        let mut next = wanted.tiles.iter().filter_map(|key| Some((*key, look_of(key.look)?)));
+        let next = next
+            .find(|(key, _)| self.good.get(&key.map) != Some(&false) && valid(key) && !self.on_the_way.contains(key));
         // The map itself comes first, however coarse, then the paper around it and its names, then what makes it sharper.
-        let coarse_is_there = next.is_none_or(|key| key.level > 0);
-        let PaperRequest { version, tone } = wanted.paper;
+        let coarse_is_there = next.is_none_or(|(key, _)| key.level > 0);
+        let PaperRequest { version, look } = wanted.paper;
         if version != self.papered.0 {
             self.papered = (version, 0);
         }
         let part = self.papered.1;
         if part < PAPER_PARTS && coarse_is_there {
             self.papered.1 += 1;
-            if let Some(tone) = tone
-                && let Some(paper) = self.paper(&index, tone.as_str())
-            {
-                return Some(Done::Paper { version, part, pixels: paper.part(part, spare()) });
+            if let Some(look) = look.and_then(look_of) {
+                self.read_paper(look);
+                if let Some(pixels) = self.maps.paper_part(look, part, spare()) {
+                    return Some(Done::Paper { version, part, pixels });
+                }
             }
         }
         if wanted.labels.version != self.labels && coarse_is_there {
@@ -193,23 +190,12 @@ impl Worker {
                 return Some(self.drawn(&wanted.labels, art::labels));
             }
         }
-        let key = *next?;
-        if let Some(bad) = self.load(&index, key.map) {
+        let (key, look) = next?;
+        if let Some(bad) = self.load(&index, key.map, look) {
             return Some(bad);
         }
-        if key.paper
-            && let Some(tone) = index.tone(key.map.zone).map(|(name, _)| name)
-        {
-            self.paper(&index, tone.as_str());
-        }
-        let (_, tree) = self.map.as_ref()?;
-        let paper = self.paper.as_ref().and_then(|(_, paper)| paper.as_ref()).filter(|_| key.paper);
-        let drawn = guarded(|| {
-            let mut pixels = tile(tree, key, spare());
-            paper.inspect(|paper| paper.lay([key.level, key.x, key.y], &mut pixels));
-            Ok(pixels)
-        });
-        match drawn {
+        self.read_paper(look);
+        match self.maps.tile(key, look, spare()) {
             Ok(pixels) => {
                 self.sent += 1;
                 self.on_the_way.push_back(key);
@@ -251,52 +237,27 @@ impl Worker {
         done
     }
 
-    /// Makes `map` the current one, unless it cannot be drawn.
-    fn load(&mut self, index: &Index, map: MapId) -> Option<Done> {
+    /// Makes `map` the current one in this look, unless it cannot be drawn.
+    fn load(&mut self, index: &Index, map: MapId, look: &MapLook) -> Option<Done> {
         let Some(file) = file(index, map) else { return Some(self.bad(map)) };
-        if self.map.as_ref().is_none_or(|(current, _)| current != file) {
-            // First, so that two maps are never in memory together.
-            self.map = None;
-            let read = guarded(|| {
-                let tree = svg::parse(&pack::svg(&self.folders.maps, file)?, "", &self.fonts)?;
-                if tree.size().width() != tree.size().height() {
-                    return Err("not square".into());
-                }
-                Ok(tree)
-            });
-            let tree = match read {
-                Ok(tree) => tree,
-                Err(why) => {
-                    self.damaged(file, &why);
-                    return Some(self.bad(map));
-                }
-            };
-            self.map = Some((file.into(), tree));
+        if let Err(why) = self.maps.load(&self.folders, file, index.tone(map.zone), look) {
+            self.damaged(file, &why);
+            return Some(self.bad(map));
         }
         self.good.insert(map, true);
         None
     }
 
-    /// The paper of a tone, read if it is not the last one. When that does not go, the log says so, once.
-    fn paper(&mut self, index: &Index, tone: &str) -> Option<&Paper> {
-        if self.paper.as_ref().is_none_or(|(name, _)| name != tone) {
-            // First, so that two are never in memory together.
-            self.paper = None;
-            let read = guarded(|| {
-                let about = index.tones.get(tone).ok_or("not in the index")?;
-                let [r, g, b, _] = about.paper.0;
-                Paper::read(&self.folders, tone, [r, g, b])
-            });
-            if let Err(why) = &read
-                && self.missing.insert(format!("paper of {tone}"))
-            {
-                // Players send us the log, and their name may be in the folder.
-                let why = why.replace(&self.folders.maps.display().to_string(), "maps");
-                self.out.push_back(Done::Log(format!("The paper \"{tone}\" of the maps is flat: {why}")));
-            }
-            self.paper = Some((tone.into(), read.ok()));
+    /// The old paper of a look. When that does not go, the log says so, once.
+    fn read_paper(&mut self, look: &MapLook) {
+        if let Some(sheet) = look.sheet
+            && let Err(why) = self.maps.read_paper(&self.folders, sheet)
+            && self.missing.insert(format!("paper of {}", sheet.name()))
+        {
+            // Players send us the log, and their name may be in the folder.
+            let why = why.replace(&self.folders.maps.display().to_string(), "maps");
+            self.out.push_back(Done::Log(format!("The paper \"{}\" of the maps is flat: {why}", sheet.name())));
         }
-        self.paper.as_ref()?.1.as_ref()
     }
 
     /// A file of the map pack cannot be used, most often as somebody unpacked only a part of the zip or into the wrong folder. Without
@@ -314,7 +275,7 @@ impl Worker {
 
     fn bad(&mut self, map: MapId) -> Done {
         self.good.insert(map, false);
-        self.map = None;
+        self.maps.forget();
         Done::NoMap(map)
     }
 }
@@ -327,70 +288,7 @@ fn valid(key: &TileKey) -> bool {
     key.level < LEVELS && u32::from(key.x.max(key.y)) < 1 << key.level
 }
 
-fn tile(tree: &Tree, key: TileKey, data: Vec<u8>) -> Pixels {
-    let scale = (TILE_MAP << key.level) as f32 / tree.size().width();
-    let from = [key.x, key.y].map(|n| i32::from(n) * TILE_MAP as i32 - 1);
-    svg::draw(tree, [scale; 2], from, TILE, TILE, data)
-}
-
 /// A panic in the libraries costs one map and not the thread. What was half done is dropped by the caller.
 fn guarded<T>(work: impl FnOnce() -> Result<T, String>) -> Result<T, String> {
     catch_unwind(AssertUnwindSafe(work)).unwrap_or_else(|_| Err("panic".into()))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use resvg::usvg::FontdbResolver;
-
-    /// How two pictures differ: the largest step of a colour, and the share of pixels with a step above 4 of 255.
-    fn compare(a: impl Iterator<Item = u8>, b: impl Iterator<Item = u8>) -> (u8, f64) {
-        let steps: Vec<u8> = a.zip(b).map(|(a, b)| a.abs_diff(b)).collect();
-        let (pixels, _) = steps.as_chunks::<4>();
-        let off = pixels.iter().filter(|p| p.iter().any(|d| *d > 4)).count();
-        (steps.iter().copied().max().unwrap(), off as f64 / pixels.len() as f64)
-    }
-
-    /// The four tiles around the middle of the map against one picture of the same place, borders included. Tiles that all
-    /// look like the one picture agree with each other, so filtering shows no seam.
-    fn seams(tree: &Tree, level: u8) -> (u8, f64) {
-        let (side, middle) = (2 * TILE_MAP + 2, 1u8 << (level - 1));
-        let scale = (TILE_MAP << level) as f32 / tree.size().width();
-        let from = (i32::from(middle) - 1) * TILE_MAP as i32 - 1;
-        let whole = svg::draw(tree, [scale; 2], [from; 2], side, side, Vec::new());
-        let map = MapId { zone: 0, map: 0 };
-        [(0, 0), (1, 0), (0, 1), (1, 1)]
-            .map(|(x, y)| {
-                let one =
-                    tile(tree, TileKey { map, level, x: middle - 1 + x, y: middle - 1 + y, paper: false }, Vec::new());
-                let row = |i: u32| {
-                    let start = (((u32::from(y) * TILE_MAP + i) * side + u32::from(x) * TILE_MAP) * 4) as usize;
-                    &whole.data[start..start + (TILE * 4) as usize]
-                };
-                compare(one.data.iter().copied(), (0..TILE).flat_map(row).copied())
-            })
-            .into_iter()
-            .fold((0, 0.0), |worst, one| (worst.0.max(one.0), worst.1.max(one.1)))
-    }
-
-    #[test]
-    fn tiles_look_like_one_large_picture() {
-        let wave = |a: f32| {
-            (0..=64).map(|i| format!("L{},{} ", i * 8, 256.0 + a * (i as f32 * 0.7).sin())).collect::<String>()
-        };
-        let svg = format!(
-            "<svg xmlns='http://www.w3.org/2000/svg' width='2048' height='2048' viewBox='0 0 512 512'>\
-             <clipPath id='c'><path d='M0,512 {0} L512,512 Z'/></clipPath><rect width='512' height='512' fill='#edd08e'/>\
-             <path shape-rendering='crispEdges' opacity='.8' clip-path='url(#c)' fill='#8f8c62' d='M0,512 {1} L512,512 Z'/>\
-             <g fill='none' stroke='#432206' stroke-width='.75'><path d='M0,256 {0}'/>\
-             <path stroke-dasharray='1.25 .75' d='M0,250 {1}'/><path d='M10,10 C500,20 20,500 500,500'/></g></svg>",
-            wave(60.0),
-            wave(90.0)
-        );
-        let tree = svg::parse(svg.as_bytes(), "", &FontdbResolver::default()).unwrap();
-        for level in [1, 3, 5] {
-            let (step, share) = seams(&tree, level);
-            assert!(share < 0.0005, "level {level}: {:.3}% differ, by up to {step}", share * 100.0);
-        }
-    }
 }
