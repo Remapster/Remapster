@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c429637d0a22ebab2e5b2e1548a0d61361de0c3b",
+    "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+    "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+    "trim.json": "4bfce3ee836aef16e0fa3b3a5db613abd3c1a50a",
+    "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-foot",
+   "text": "The walls stand at the foot of the rock, not on the outer traced lines. Along the chambers a step of about 3.5 yalms goes up to a shelf 3 to 5 yalms wide; the shelf is rock wall, as the surveyor says, and the game map draws its wall at the foot too. So walkable.geojson and the traced lines reach up to about 20 px further out, and drops are reported outside the walls.",
+   "applies_to": {
+    "box": [
+     740,
+     767,
+     1450,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollows",
+   "text": "The dark hollows in the chambers (2 to 3 yalms deep) and the small ones in the tunnels have no line and no pit mark: the walkable floor runs over them and the game map draws none. drops lists their edges; they are left out on purpose.",
+   "applies_to": {
+    "box": [
+     765,
+     825,
+     1435,
+     1245
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "brown-patch-southwest",
+   "text": "The game map has a brown patch in this corner, about 890,1215 to 920,1265. The data has a hollow here, 882,1213 to 909,1233, about 3.5 yalms deep, with walkable floor over it. The floor is left plain: a landmark for the decorator to judge.",
+   "applies_to": {
+    "box": [
+     880,
+     1210,
+     920,
+     1265
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "brown-patch-east",
+   "text": "The game map has a second brown patch here, and the data the same kind of hollow, 1394,1199 to 1423,1219. The floor is left plain: a landmark for the decorator to judge, like the one in the southwest corner.",
+   "applies_to": {
+    "box": [
+     1392,
+     1186,
+     1434,
+     1222
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "jungle-way",
+   "text": "Past the zone line to Yhoator Jungle the way is drawn 41 px straight south and fades, as on the game map. The bend and the piece going east to x 1472 lie past the exit and are left out on purpose.",
+   "applies_to": {
+    "box": [
+     1365,
+     1293,
+     1472,
+     1392
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5p4",
+   "text": "Door _5p4 has no floor on this map, so there is no opening to draw.",
+   "applies_to": {
+    "box": [
+     1008,
+     304,
+     1040,
+     336
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-shift",
+   "text": "The game map lies roughly 5 to 15 px right of and below the data in most places. The drawing follows the data.",
+   "applies_to": {
+    "box": [
+     740,
+     728,
+     1450,
+     1334
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c429637d0a22ebab2e5b2e1548a0d61361de0c3b",
+    "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+    "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+    "trim.json": "4bfce3ee836aef16e0fa3b3a5db613abd3c1a50a",
+    "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+   },
+   "outputs": {
+    "drawing.svg": "ac3d18dc35335d2195890bfac05133b2bb5af7dc"
+   }
+  }
+ ]
+}
