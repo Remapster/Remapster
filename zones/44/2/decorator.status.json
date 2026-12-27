@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3bd3890b5c9378277dee57453ca5ca5d9daa94cb",
+    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the data names no place, and there are no exits.",
+   "applies_to": {
+    "box": [
+     640,
+     680,
+     1400,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-short-ends",
+   "text": "The sea ends just past the north mouth and the west channel and fades there, as on the game map. Drawn on to the edge of the map (S-05) it made a stripe up to the top border.",
+   "applies_to": {
+    "box": [
+     620,
+     690,
+     1110,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "palms-over-coast",
+   "text": "Some palm crowns reach over the coast line, as on the game map: the land there is narrow. All trunks stand on land nobody walks on.",
+   "applies_to": {
+    "box": [
+     820,
+     940,
+     1240,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3bd3890b5c9378277dee57453ca5ca5d9daa94cb",
+    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+   },
+   "outputs": {
+    "decor.svg": "1a75184c458bb716388d9e3d5db07fe6dac47154",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
