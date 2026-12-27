@@ -1,0 +1,327 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+    "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+    "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+    "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+    "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "halls-gold",
+   "text": "The game map fills this hall (Pioneers) with gold, so it has plain floor and no outline (R-06). The street wall stops at its corners: the gold shape has to reach from one wall end to the other.",
+   "applies_to": {
+    "box": [
+     620,
+     953,
+     691,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "halls-gold-couriers",
+   "text": "Couriers hall, gold on the game map: plain floor, no outline (R-06). The gold shape closes the gap between the wall ends.",
+   "applies_to": {
+    "box": [
+     818,
+     886,
+     936,
+     1005
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "halls-gold-inventors",
+   "text": "Inventors hall, gold on the game map: plain floor, no outline (R-06). The gold shape closes the gap between the wall ends.",
+   "applies_to": {
+    "box": [
+     1205,
+     1197,
+     1324,
+     1318
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "halls-gold-mummers",
+   "text": "Mummers hall, gold on the game map: plain floor, no outline (R-06). The gold shape closes the gap between the wall ends.",
+   "applies_to": {
+    "box": [
+     803,
+     1293,
+     921,
+     1411
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "auction-gold",
+   "text": "Auction house: an L of gold on the game map. People walk in this colonnade, so its back wall is drawn as street wall.",
+   "applies_to": {
+    "box": [
+     637,
+     1211,
+     757,
+     1332
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "residence-gold",
+   "text": "Residential building, gold on the game map. The wall is open on the south-west side, at the exit; nothing is drawn past it (E-07).",
+   "applies_to": {
+    "box": [
+     929,
+     1451,
+     999,
+     1513
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rala-east-below",
+   "text": "The way to Rala Waterways runs 15 yalm under the landing and leaves west under the wall at x 1391. That wall belongs to the upper ramp and is meant to cross the dashed way.",
+   "applies_to": {
+    "box": [
+     1355,
+     1000,
+     1418,
+     1022
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rala-north-west",
+   "text": "Way to Rala Waterways under the ground: covered way, then context. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     704,
+     638,
+     756,
+     693
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rala-south",
+   "text": "Way to Rala Waterways under the ground. Its floor stops at x 1174, short of 32 px past the exit, because the square lies right beside it, higher up.",
+   "applies_to": {
+    "box": [
+     1172,
+     1489,
+     1213,
+     1506
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "avenue-north-end",
+   "text": "The avenue ends at the gate, as on the game map. The data has paving beyond it that nobody reaches; it is no exit.",
+   "applies_to": {
+    "box": [
+     990,
+     384,
+     1048,
+     495
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "harbour-west",
+   "text": "The harbour floor runs to the avenue wall as in the data; the game map ends it at about x 1078. Stalls and crates stand in the part nobody walks.",
+   "applies_to": {
+    "box": [
+     1045,
+     587,
+     1113,
+     691
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "city-wall",
+   "text": "City wall from the pictures, only as far as the game map draws it, lines at half strength as nobody gets there (F-03). Its lines are open at the far ends. The sea lies on both sides.",
+   "applies_to": {
+    "box": [
+     295,
+     390,
+     790,
+     1725
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "porches",
+   "text": "Porches of single doors, about 5 by 3 yalm, are left out all over the town as on the game map (W-09). The deep shop fronts are drawn.",
+   "applies_to": {
+    "box": [
+     447,
+     790,
+     1430,
+     1630
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen: west street (747,1049)-(766,1061) and (789,1115)-(799,1126); east street (1309,1062)-(1340,1074) and (1274,1102)-(1293,1113); lower road (1058,1384)-(1084,1430) and (1110,1384)-(1122,1430); south street, two flights between (1034,1490) and (1093,1545); rings of steps round the fountain at (1020,1088), radius 45 to 60; low steps along the open front of every deep shop front.",
+   "applies_to": {
+    "box": [
+     740,
+     1028,
+     1340,
+     1548
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "landmarks",
+   "text": "On the game map and not drawn here: fountain (1020,1088), lighthouse base (1314,452) radius 12, hexagonal tower (764,908), rocks in the sea at (760,415), (772,464), (796,455), and the piers under Big Bridge.",
+   "applies_to": {
+    "box": [
+     740,
+     400,
+     1330,
+     1110
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+    "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+    "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+    "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+    "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+   },
+   "outputs": {
+    "drawing.svg": "c4182c43598d1765bc17c1e546d17592beec6933"
+   }
+  }
+ ]
+}
