@@ -1,10 +1,16 @@
-# Garlaige Citadel [S], map 164/3, round r0
+# Garlaige Citadel [S], map 164/3, rounds r0 and r1
 
-No remarks and no open findings. The whole map is drawn new from the traced lines.
+## Round r1
+- F001, F004: the way past door _4kv has solid sides now, like the one past _4k9.
+- F005: the jambs at gate _4k9 are gone; the opening is as wide as the gate.
+- F008: only the planks of the platform are laid floor; the rock behind them and the tunnel are natural floor.
+- Nothing else changed.
+
+The rest of this report is from round r0, when the whole map was drawn new from the traced lines.
 
 ## What I did
 - Corridors, cells and the upper hall have straight built walls on laid floor; the cave has uneven walls on natural ground. The change is at doors _mk2 and _mk3.
-- Every door has its narrow opening.
+- Every door has its narrow opening. The gate _4k9 is as wide as its corridor.
 - The ways to 164/2 at (672, 960) and (800, 960) run on for 32 px.
 - The platform at door _mkh is upper floor, with the cave wall dashed under it.
 - The two wooden stages in the cave have a ledge where they drop more than 1 yalm.

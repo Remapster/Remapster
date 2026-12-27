@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -74,7 +91,7 @@
   },
   {
    "id": "platform",
-   "text": "Wooden platform on posts, 3 to 4 yalm over the cave floor, with a ladder in the notch of its south side. The cave wall runs on under it, dashed.",
+   "text": "Wooden platform on posts, 3 to 4 yalm over the cave floor, with a ladder in the notch of its south side. The cave wall runs on under it, dashed. Only the planks are laid floor; the rock behind them and the tunnel are natural floor on the same level.",
    "applies_to": {
     "box": [
      1034,
@@ -192,6 +209,21 @@
    },
    "outputs": {
     "drawing.svg": "82c44de5c9e523bcbc4b46ee0a7b8cdf018ff741"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   },
+   "outputs": {
+    "drawing.svg": "4b266c481f922698c9d268c309af92dc7bd322da"
    }
   }
  ]
