@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "157/6",
- "next_id": 1,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -43,5 +43,119 @@
    "summary": "The map is the game map made better: the same rooms, corridors and hall in the same places, with the true shape of the core and the true width of the doorways. Every way is open, the walls join, and the stairs, the three warp platforms, the faint tower outline and the name Sixth Floor are all there. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    945,
+    395,
+    1085,
+    435
+   ],
+   "ids": [
+    "sixth-floor"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Sixth Floor is smaller and paler than the other floor names",
+   "text": "The label has the type region (32 px, 60 %) and stands at x 1015. Fifth Floor on 157/5 and Seventh Floor on 157/7 have the type place (36 px, 75 %) and stand at x 1024. The three names are the same kind of thing (Z-01). Right: type place, centred at x 1024.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    1006,
+    816,
+    1042,
+    882
+   ],
+   "ids": [
+    "wall-tdbc8b",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Doorways are pinched on this map only",
+   "text": "Each doorway between a corridor and a round chamber or the hall has a small jog on both sides and is 20 px wide. The walkable floor is about 26 px wide there (x 1011 to 1037 at y 824 to 834), and the corridor about 32. 157/4, 157/5, 157/7 and 157/9 have the same doorways, some at the same place, and draw the corridor straight in, 26 to 28 px wide, as the game map does (R-06 of the dungeon page, W-07, Z-01). Right: the corridor walls run straight to the chamber, without the jogs. Also in: F-6, H-8, I-8, J-8, F-7, F-8, H-9.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    480,
+    480,
+    1560,
+    1560
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The tower's outline lies off centre",
+   "text": "Its centre is at about (1013,1016), while the tower's centre, by the pillar and the round chambers, is (1024,1024), where 157/4, 157/5 and 157/8 have the outline. It seems traced from the game map without the shift that lines the game map up with the data. The line jumps when a player changes maps (Z-01). Right: move it 11 px east and 8 px south.",
+   "status": "open"
+  }
+ ]
 }
