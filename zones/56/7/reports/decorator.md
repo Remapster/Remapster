@@ -1,6 +1,8 @@
-# Periqia, map 56/7: report of the decorator, round r0
+# Periqia, map 56/7: report of the decorator, rounds r0 and r1
 
 There were no remarks and no findings.
+
+Round r1: the cartographer shortened the edge between the stairs and the south loft of the store cave, so that the way onto the loft is open. The stairs fit it as they are; nothing of the decor changed.
 
 ## Drawn
 - **Water**: the ravine in the west cave, as a river that runs on to map 56/6; the south pool, the east pool and the two small pools beside the rope bridge, as ponds. All reach to the banks the cartographer drew.
