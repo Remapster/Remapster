@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e92e96c86dbda6b855aa812d37cb498fbd4d23da",
+    "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+    "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+   }
   }
  ],
  "handoff": [
@@ -52,8 +65,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cave-rocks-left-out",
-   "text": "The loose rocks in the four caves are left out: the game map draws none, and people walk round them easily. If they are wanted, they can be added as small plain outlines, for example near (993,960), (573,1318), (1578,1212) and (791,1804).",
+   "id": "pit-rims-no-arrow",
+   "text": "The rims of the two sand bowls at E-11 and M-9 have no red arrow: each is drawn open where the slope is gentler, so the ledge is not the only way in or out, and the trap floor inside gets none (E-09, R-07).",
    "for": [
     "reviewer"
    ],
