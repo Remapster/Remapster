@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -196,7 +196,62 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d942148ebb19149b005332df497d594451bc5ce7",
+      "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+      "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85",
+      "map.svg": "36eca9cfc4c478703a55d80deabf48936ac651f4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "H-9/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The canal's shadow spills onto the higher landing"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-9/b2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A darker bar lies across the floor where the passage begins"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "F-5/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Walls past two exits have a small kink at the corner"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "F-5/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The light border of the red arrow washes out the walls and the ledge"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "G-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The outer wall past z4p4 is pale up to its corner, the inner one is not"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -211,7 +266,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+     },
+     "cartographer": {
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+     },
+     "decorator": {
+      "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -239,6 +322,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

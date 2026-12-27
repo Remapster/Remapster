@@ -76,6 +76,42 @@
     "H-10": "only the south wall of the landing from H-9; clean"
    },
    "summary": "The map is now sound throughout. The two exits in F-5 read as two ways, one under the other, the red arrow starts on the right side, and the low tunnels stand out from the walkways by their tone. Only small blemishes are left, all of them for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:48Z",
+   "reviewed": {
+    "decor.svg": "d942148ebb19149b005332df497d594451bc5ce7",
+    "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+    "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85",
+    "map.svg": "36eca9cfc4c478703a55d80deabf48936ac651f4"
+   },
+   "coverage": {
+    "F-5": "unchanged: the two ways pass one under the other and the red arrow starts right; its light border still fades the lines",
+    "G-5": "unchanged; the arrow's border still fades the corridor's walls",
+    "G-6": "unchanged; canal head, alcove and name are clean",
+    "H-6": "unchanged; clean",
+    "G-7": "unchanged: the kink at (858,934), the pale outer wall and the faint bar at y 951 past z4p4 are still there",
+    "H-7": "two new step lines at the canal's south end, y 940 and 944, lie on the steps of the height map; clean",
+    "I-6": "two new step lines at the canal's north end, y 783 and 787, fit the height map; the rest unchanged",
+    "I-7": "unchanged; clean",
+    "J-7": "two new step lines before the walkway at the east end, x 1311 and 1315, fit the height map; clean",
+    "K-7": "unchanged; the way on fades out, clean",
+    "F-8": "unchanged; chamber, stairs and the hall's north basins fit",
+    "E-9": "the pillar is now a plain circle at (672,1120) with paper inside, and the octagon is gone; clean",
+    "F-9": "four step lines in the middle channel at x 755, 759, 777 and 781 lie on the steps of the height map; clean",
+    "G-8": "two new step lines at the canal's north end, y 1039 and 1043, inside the canal; the rest unchanged",
+    "H-8": "the pillar is now a circle at (1056,1056) of the size of the stone one, the octagon is gone; clean",
+    "G-9": "two new step lines at the west end, x 860 and 864, fit the height map; clean",
+    "H-9": "two new step lines before the walkway, x 1069 and 1073; the shadow still reaches the higher landing",
+    "I-8": "the two step lines at the ring's south-west corner bend as the steps do in the height map; the rest unchanged",
+    "J-8": "unchanged; clean",
+    "I-9": "unchanged; the sunk end rightly has its ledge and no step lines",
+    "J-9": "two new step lines at x 1261 and 1265; the bar at x 1279 is still there and now looks like a third one",
+    "H-10": "only the south wall of the landing from H-9; clean"
+   },
+   "summary": "The map is sound. The two pillars are now circles as on map 169/2, and the hall's channel and the canal ends have their step lines where the height map shows the steps. Only five small blemishes for compose are left."
   }
  ],
  "findings": [
@@ -354,6 +390,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the landing round (1056,1206) is still darker, 236,211,156 against 241,218,164 on the walkways"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the landing round (1056,1206) is 236,211,156 against 241,218,164 on the walkways"
     }
    ]
   },
@@ -391,6 +434,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the bar at x 1279 is still there, 203,170,116 against 221,192,136 beside it. A fainter one lies across the way past z4p4 at y 951 to 952, where floor-1 meets floor-20 (G-7)"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the bar at x 1278 to 1280 is still there, 203,170,116 against 221,192,136 beside it. With the two real step lines now at x 1261 and 1265 it is easily taken for a third; the height map has no step there, and the decorator says it is not theirs. The fainter one past z4p4 at y 951 is there too"
     }
    ]
   },
@@ -429,6 +479,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "gone in F-5, where the wall is now drawn whole; the inner corner past z4p4 at (858,934) still slants from x 852 on"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "gone in F-5; the inner corner past z4p4 at (858,934) in G-7 still slants from x 852 on"
     }
    ]
   },
@@ -466,6 +523,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the light border still turns the corridor's walls and ledge-9 grey, now 10 px farther east"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the border still turns the walls of the corridor and ledge-9 grey"
     }
    ]
   },
@@ -496,6 +560,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the outer side of floor-20 is pale up to its corner, the inner side is at full strength"
     }
    ]
   },
@@ -527,6 +598,13 @@
       "wall-t7aa8c",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both octagons are gone and plain floor runs under the pillars"
     }
    ],
    "role": "cartographer",
@@ -545,7 +623,7 @@
    "category": "design",
    "title": "The pillars of two round rooms are octagons here and circles on map 2",
    "text": "wall-t09938 (round room at 1056,1056) and wall-t7aa8c (round room at 672,1120) draw the pillar as an eight-sided wall. Map 169/2 draws the same pillar in seven round rooms as a circle of 6 px radius, a landmark by the decorator. In 3D it is the same round stone pillar on both maps. Z-01 asks for one drawing. Right: take out these two outlines and keep plain floor there, as the decorator draws the circles. Also in: E-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F012",
@@ -574,6 +652,13 @@
       "pillar-east",
       "pillar-west"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both pillars are circles of 6 px radius with paper inside, at (1056,1056) and (672,1120), the size of the stone pillar in the texture"
     }
    ],
    "role": "decorator",
@@ -588,7 +673,7 @@
    "category": "design",
    "title": "Draw the pillars of the two round rooms as on map 2",
    "text": "Map 169/2 draws the pillar in the middle of its round rooms as a circle: rm-f-paper with rm-s-building, radius 6, on landmarks (pillar.north there). Here the cartographer's wall-t09938 and wall-t7aa8c are octagons, and there is a finding to take them out. Right: the same circle at (1056, 1056) and at (672, 1120). Also in: E-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F013",
@@ -624,6 +709,13 @@
       "stairs-end-south-canal",
       "stairs-end-ring-south-west"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the four lines in the middle channel lie on its steps, and eight canal ends have two lines each at the steps of the height map. The two sunk ends fall 2 yalms at once and rightly keep a ledge instead"
     }
    ],
    "role": "decorator",
@@ -638,7 +730,7 @@
    "category": "missing",
    "title": "The hall's middle channel has no step lines, the same hall on map 2 has them",
    "text": "The great hall here and the west hall of map 169/2 are the same building: the height maps show the same low, broad steps down to the bridge in the middle channel. Map 2 draws them (stair.west-hall-bed.1 to .4), this map draws none. Right: the same four lines across the channel, at x 755, 759, 777 and 781, from y 1112 to 1128. Map 2 also has two such lines at the lower end of each canal bed (stair.bed-west.1 and .2 and the like), and map 1 has none there: its height map shows the steps at the end of the west canal, at x 1069 and 1073. Look at the ends of the other canals too. Also in: H-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

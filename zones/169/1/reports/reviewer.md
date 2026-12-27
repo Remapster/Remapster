@@ -1,10 +1,10 @@
-# Review r1 of map 169/1
+# Review r0 of map 169/1, after the zone review
 
-All five findings for the cartographer and the decorator are fixed. What is left is low and for compose: F006 to F009, and one new finding on the pale outer wall past z4p4.
+F011, F012 and F013 are fixed. No new findings. F006 to F010 are open, all low and for compose, and none of them has changed.
 
 Unsure:
 
-- Exit z4p6: that people can only drop in there is judged from the heights, not checked in the game. If it holds, the exit's name and arrow mark a way nobody can take from this map; the style guide has no rule for that.
-- Tone: the cartographer had to set the main floor at -12.5, above the walkways at -16, as the tone scale must span 120 yalms. The result looks right. The editors may want to know of the workaround.
-- The way on to the zone's other map at (1088,1184) keeps the plain tone though it lies at -21.5. I accept it, as the data has only 2 px of floor there.
-- The hall's low walls and the water are left out, as before; I agree with both.
+- I see map 169/1 only. That the pillars and step lines now look the same as on 169/2 I take from the findings' numbers, not from a picture of that map.
+- F007 matters a little more now: the bar at x 1279 stands beside two real step lines and looks like one of them.
+- Exit z4p6: that people can only drop in there is judged from the heights, not checked in the game.
+- The main floor of the tone is set at -12.5, above the walkways at -16, because mg tone allows no narrower scale.
