@@ -1,6 +1,9 @@
-# Decorator, map 177/5 (Ve'Lugannon Palace), round r1
+# Decorator, map 177/5 (Ve'Lugannon Palace), round r2
 
-No feedback and no findings were open for the decorator, in r0 or r1.
+No feedback and no findings were open for the decorator, in r0, r1 or r2.
+
+## Round r2
+The cartographer drew the whole map as laid floor with straight walls (F003), and the stairway walls moved by up to 6 px. All 41 stair lines are fitted to the new walls, and evenly spaced where the flights meet the bends. Nothing else of the decor changed. The discs of round r1 are gone from the floorplan again, as all floor is laid floor now.
 
 ## Round r1
 The cartographer drew the four cells as crosses and the discs in the eastern halls as laid floor. The stairway did not change, so the stairs stay as they were. The handoff note that the discs are left out is gone.
