@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "95c019c197c1b2357f3c0815ba9ca13cbde267e7",
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "floor-discs",
-   "text": "The four small circles are raised round plates in the hall floor, 24 px wide, each in front of a door. The game map does not draw them. I added them because they are real things on the floor that help people find the doors. They are no signs for how a door opens (R-07); if they read as such, they can go: ids disc-1 to disc-4.",
+   "text": "The four small double circles (radius 12 and 5) are raised round plates in the hall floor, each in front of a door. The game map does not draw them. They are drawn as on maps 3, 5 and 7 of the zone (F004).",
    "applies_to": {
     "box": [
      1012,
@@ -128,6 +146,23 @@
    },
    "outputs": {
     "decor.svg": "dba17e6fa85220f50c311ebeab3e74394b368d24",
+    "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "95c019c197c1b2357f3c0815ba9ca13cbde267e7",
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   },
+   "outputs": {
+    "decor.svg": "05e8c6423bb96f561103d3e020f08768e0b4485f",
     "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8"
    }
   }
