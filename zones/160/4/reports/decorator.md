@@ -1,6 +1,6 @@
-# Decorator, map 160/4 (Den of Rancor), r0
+# Decorator, map 160/4 (Den of Rancor), r1
 
-No feedback, remarks or findings to answer.
+- **F004**: fixed. The two lanterns at the gate are drawn as small circles, as the finding describes them for 160/2.
 
 - **Water**: none. The data flags the dark patch in the south-west of the chamber, but it is gravel in the 3D view and plain ground on the game map.
 - **Landmarks**: the game map draws none.

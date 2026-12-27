@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "469f6f178f8a5312c43d7a523de4f5a2c4110a86",
+    "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+    "walkable.geojson": "40d652da441722b135657161866c5d2c1d9fc6ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "pillars-drawn",
-   "text": "The eight roped stone pillars are drawn as small paper-coloured blocks, though the game map has none: they are solid, 6 to 10 yalms tall, and frame the way to the gate and the mouth of the north-west tunnel. In the crossing each touching pair is one block with a line between. The four pillars at the gate stand against the wall and the two lanterns are tiny, so both are left out.",
+   "text": "The eight roped stone pillars are drawn as small paper-coloured blocks, though the game map has none: they are solid, 6 to 10 yalms tall, and frame the way to the gate and the mouth of the north-west tunnel. In the crossing each touching pair is one block with a line between. The two lanterns at the gate are drawn as small circles (F004). The four pillars at the gate stand against the wall and are left out.",
    "applies_to": {
     "feature": "pillar-1"
    },
@@ -116,6 +134,23 @@
    },
    "outputs": {
     "decor.svg": "04d0cb0810a9588d3e2a83f8c255e02f9bff94a0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "469f6f178f8a5312c43d7a523de4f5a2c4110a86",
+    "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+    "walkable.geojson": "40d652da441722b135657161866c5d2c1d9fc6ba"
+   },
+   "outputs": {
+    "decor.svg": "f420e9c0809d5de8d38ba4e5e732e4395b407917",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
