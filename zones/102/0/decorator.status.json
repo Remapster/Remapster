@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "45abf7b5abc4fad2e968bce1851d1e3c31582271",
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -79,13 +97,31 @@
   },
   {
    "id": "fewer-trees",
-   "text": "The game map draws about 95 small trees. Trees that found no room 30 px apart, or stood on a ledge, a road, a tunnel or a name, are left out or moved up to 42 px; each group is kept, except that the one at I-5 has two trees left beside the tunnel.",
+   "text": "The game map draws about 95 small trees. Those that found no room about 30 px apart, clear of ledges, roads, tunnels and names, are left out or moved. I-5 has two trees left beside the tunnel. The lone pair at (1076,1185) and (1101,1202) is left out, as the exit name of z2ua stands there. Of the group south of the road at F-8 and G-9 four trees stand, two of them below the exit name; of the one at E-8 two stand south of the road and none is left at (704,990), where the road runs.",
    "applies_to": {
     "box": [
      340,
      540,
      1640,
      1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-exit-names",
+   "text": "The exit names of z2u6 and z2ua have the types door and building in place of exit, only for their size: an exit's own size cannot be changed, and it fits nowhere clear of the road (F002, F003). They keep their id and link. z2u6 has a leader and no arrow, as z2u8.",
+   "applies_to": {
+    "box": [
+     765,
+     915,
+     1110,
+     1215
     ]
    },
    "for": [
@@ -112,6 +148,23 @@
    "outputs": {
     "decor.svg": "881dd37b379123bbf939b759acc47d0c4c1955f0",
     "labels.json": "b7237ecd687ca43b9e0c2e0d3065db97a0824d28"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "45abf7b5abc4fad2e968bce1851d1e3c31582271",
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   },
+   "outputs": {
+    "decor.svg": "a9594c62464549b26808b1c9d38f29f478578952",
+    "labels.json": "62f0497d51b6a6ff99d8d721d093d0e3ef1461dc"
    }
   }
  ]

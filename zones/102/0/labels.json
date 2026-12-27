@@ -93,32 +93,36 @@
     {
       "anchor": {
         "map": [
-          770,
+          772,
           921
         ]
       },
-      "arrow": {
-        "angle": 180.0,
-        "gap": 2,
-        "length": 30
-      },
       "id": "exit.zone_line:z2u6",
       "label": {
-        "align": "right",
+        "align": "center",
         "offset": [
-          -39,
-          35
+          45,
+          121
         ],
         "text": "Ordelle's Caves",
         "valign": "middle",
-        "wrap": 180
+        "wrap": 130
       },
       "link": {
         "zone": 193
       },
-      "note": "exits.json: the exit label compose generates (rid:z2u6>z5d1); wrapped and set beside the way: a rock and two ledges leave no room for one line",
-      "style": "label.exit",
-      "type": "exit"
+      "note": "exits.json: the exit label compose generates (rid:z2u6>z5d1); two types smaller, wrapped and moved off the road with a leader (F002): the only clear floor near the exit",
+      "type": "door",
+      "leader": {
+        "points": [
+          [
+            23,
+            89
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
     },
     {
       "anchor": {
@@ -165,25 +169,24 @@
       "arrow": {
         "angle": 270.0,
         "gap": 2,
-        "length": 44
+        "length": 18
       },
       "id": "exit.zone_line:z2ua",
       "label": {
-        "align": "left",
+        "align": "center",
         "offset": [
-          -146,
-          -59
+          -43,
+          -45
         ],
         "text": "Ordelle's Caves",
         "valign": "middle",
-        "wrap": 180
+        "wrap": 320
       },
       "link": {
         "zone": 193
       },
-      "note": "exits.json: the exit label compose generates (rid:z2ua>z5d5); wrapped: between the rock and the ledge, at the end of the drawn way",
-      "style": "label.exit",
-      "type": "exit"
+      "note": "exits.json: the exit label compose generates (rid:z2ua>z5d5); next smaller type, on one line below the road (F003)",
+      "type": "building"
     },
     {
       "id": "water.the-ephemere",
