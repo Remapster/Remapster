@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "111/0",
- "next_id": 11,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -172,6 +172,68 @@
     "H-12": "covered way dashed on both sides, then the faint way past the exit; arrow starts at its end"
    },
    "summary": "The terraces, ramps, canyons and all ten exits agree with the data and the game map, and no wall closes a way. The six towers are drawn as rooms with their stairs, and the sea meets its coast. Three blemishes are left: a crowded arrow at the middle tower, a needless leader at the southwest tower, and a straight box of bare paper behind the gate of Fei'Yin."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:20Z",
+   "reviewed": {
+    "decor.svg": "2dc236901f67213947834af1fa53e3e8d5e352a6",
+    "drawing.svg": "eb62d653e0541578534fa2e937fd401af1cd1ce2",
+    "labels.json": "526ee7149813cfc542d16aa7148bd76862cc3e97",
+    "map.svg": "b141e02b57b5f6a0559820a8b579582ec3964c70"
+   },
+   "coverage": {
+    "I-4": "half-strong outline of the unreached ground behind the gate, clean",
+    "J-4": "ground now meets both sides of the way to Fei'Yin (F010); the way past the exit is an even pale box without sides or fade, raised for compose",
+    "I-5": "west cliff of the Fei'Yin field and the gate wall join, clean",
+    "J-5": "gate wall open at the way, two leg outlines closed, field open; clean",
+    "K-4": "only the bend of the coast in the south-east corner, clean",
+    "L-4": "coast line fades out at its open end and the sea thins softly there, no hard edge",
+    "K-5": "east cliff of the field and the coast, sea full up to its line, clean",
+    "F-6": "canyon to Xarcabard open, fades out past the zone line, clean",
+    "G-6": "canyon joins the terrace, open; the arrow head and the name of the middle tower keep clear of it",
+    "F-7": "north-west tower, its porch and covered way open; one arrow goes west from beside the tower, no leader",
+    "G-7": "upper terrace closed by its cliffs, canyon mouth open, ramp lines begin in the south-east; clean",
+    "I-6": "name of the north tower on bare paper, the arrow head below it touches no line; terrace nook closed",
+    "H-7": "cliffs between the terraces join, ramp open to the west; the middle tower's long arrow crosses them, as the remark allows",
+    "I-7": "north tower whole, arrow starts beside the covered way and leaves its dashes visible; cliffs join, terraces step in tone",
+    "J-6": "ramp from the Fei'Yin field open between its two tapered cliff lines, canyon south of it open",
+    "K-6": "east cliff closed, coast line with full sea up to it, clean",
+    "J-7": "north pit drawn as a pond, as the ticket asks; the way passes round it, canyon open",
+    "K-7": "coast follows the shore, sea full along it, clean",
+    "F-8": "canyon from the north-west tower runs open to the highest terrace, clean",
+    "G-8": "highest terrace closed by its cliffs, ramp to the south open between tapered lines",
+    "F-9": "canyon to Ranguemont Pass open, no arrow or leader crosses it any more (F009), cliffs join",
+    "G-9": "south-west tower whole, covered way free, no leader; cliffs between the three terraces join",
+    "H-8": "the middle tower's one arrow starts north of the covered way and leaves both dashed sides free (F008); it crosses two cliffs, as the remark allows",
+    "I-8": "ramp between the terraces open to the west, cliffs join, clean",
+    "H-9": "middle pit drawn as a pond, as the ticket asks; ramp to the south-west open, cliffs join",
+    "I-9": "ramp open to the west between tapered lines, ways to the south open, clean",
+    "J-8": "east tower whole, arrow starts beside its wall; cliff meets the coast, clean",
+    "K-8": "coast joins the cliff, sea full; the first letter of the sea's name stands clear on coloured water",
+    "J-9": "terrace edge closed, the east tower's arrow crosses it, as the remark allows; clean",
+    "K-9": "coast and the south cliff join, no gap, sea full up to the line",
+    "E-10": "tunnel to Ranguemont Pass with dashed sides, open, clean",
+    "F-10": "canyon and its wider field open to the south, no leader left in it (F009)",
+    "E-11": "tunnel mouth meets the open canyon, dashed sides end at the solid ones, clean",
+    "F-11": "canyon open, the south-west tower's name begins well clear of it",
+    "G-10": "the south-west tower's arrow crosses only the cliff under its tower, squarely; south pit drawn as a pond, as the ticket asks",
+    "H-10": "south tower whole with its covered way, cliffs join, way round the pit open",
+    "G-11": "arrow head on bare paper above its name, name clear of every line",
+    "H-11": "canyon to Batallia Downs goes over into the dashed tunnel, open, clean",
+    "I-10": "cliffs join, way to the south open; the south tower's arrow crosses the canyon wall, its head lies on bare paper",
+    "J-10": "south cliff closed; the east tower's arrow head and name stand clear on bare paper",
+    "I-11": "bend of the canyon to Batallia Downs open, the south tower's name stands clear",
+    "K-10": "coast with full sea along it; the end of the east tower's name keeps clear of the cliff",
+    "K-11": "coast line and sea fade together at the open south end, no hard edge",
+    "H-12": "tunnel to Batallia Downs dashed and open, fades out at its end, arrow starts beyond it",
+    "M-13": "only the game map's compass stands here, which mapgen places elsewhere; ours has the sea thinning out softly, nothing is missing"
+   },
+   "remarks": {
+    "decorator:psoxja-one-arrow": "followed: six towers, six names, one straight arrow each and no leader; the tails start 18 or 21 px from the tower's middle, the heads lie on bare paper near their names, and no name is shared or touches a line"
+   },
+   "summary": "The regeneration ticket is carried out: Sea of Shumeyo stands in sea lettering on three lines between the grid lines, on coloured water, and the three pits are still ponds. Each Pso'Xja tower has one arrow and its own name, all exits can be reached, and the three open findings are fixed. One low blemish is left for compose: the way past the gate of Fei'Yin is a pale box with a hard end."
   }
  ],
  "findings": [
@@ -524,7 +586,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The arrow of the middle tower covers its covered way",
@@ -546,6 +608,13 @@
      "changed": [
       "exit.zone_line:z33g"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader is gone and the one arrow starts at about (1004,1051), north of the covered way; both dashed sides show. Its head lies on bare paper under the name."
     }
    ]
   },
@@ -564,7 +633,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The southwest tower's leader is a second line beside its arrow and runs along the cliff",
@@ -586,6 +655,13 @@
      "changed": [
       "exit.zone_line:z33e"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader is gone. One arrow goes south from the tower, crosses only the cliff below it, squarely, and ends above its name."
     }
    ]
   },
@@ -604,7 +680,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "A straight box of bare paper shows round the way to Fei'Yin",
@@ -626,6 +702,43 @@
      "changed": [
       "floor-9"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ground now reaches both sides of the way, x 1240 and 1257, so the wide bare box is gone. The hard end of the way itself is compose's and is a new finding."
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "compose",
+   "cell": "J-4/b4",
+   "box": [
+    1238,
+    530,
+    1259,
+    568
+   ],
+   "ids": [
+    "floor-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The way past the exit to Fei'Yin is a pale box with a hard end",
+   "text": "Past the exit, floor-8 is drawn from y 567 to 532 in one even pale tone. It ends in a straight edge at y 532, its floor meets floor-7 with a visible seam at y 567, and its two sides have no lines, while the walls wall-tc509c and wall-tb7650 are cut off square at about y 566. E-02 asks that the floor goes on without a seam, that the sides go on as the walls, and that all of it fades out at the open end. The way to Xarcabard (F-6) shows it right. A likely cause is that natural ground, floor-9, lies on three sides of this way; the cartographer says in F010 that neither ground under the way nor data-covered helped. Right: the two side lines and the pale floor run on from the exit and fade softly into the ground before y 532.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
