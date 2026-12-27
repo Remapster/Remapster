@@ -10,3 +10,8 @@
 Unsure of:
 - Whether the egg rows are wanted, as the game map does not show them. To remove them, take out the ids `egg-rack-*` and `egg-*`.
 - Whether the slab tops at the south ends of the two halls should have red arrows. I left them out, see `handoff.json`.
+
+## r1
+
+- The cartographer added a fourth slab top in the south-west corner of the great hall and of the square hall. None of the decor or labels touches it, so nothing of mine changed.
+- The new slab tops get no red arrows either, for the same reason as the others.
