@@ -1,0 +1,314 @@
+{
+ "format": "remapster-findings/2",
+ "map": "194",
+ "next_id": 10,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:31Z",
+   "reviewed": {
+    "194/1": "51e66b89fde7860091479a44d92a4f9147acf7de",
+    "194/14": "75eafe70b26162b5278402f227015cca934999f3",
+    "194/2": "f6ddad5715ae9c8e0fd2896f083ff5dd30c295e0",
+    "194/3": "555bec8f5027864d4948b3e622f7bb41964f00e8",
+    "194/4": "6c3a1ed8c86a19e2cc5c57bfff3194df8de07b1c",
+    "194/5": "ceef1b3ccb135f6bdff19d592691886377fd0813"
+   },
+   "summary": "The two passages (194/1 to 194/5, 194/5 to 194/14) meet and are open from both sides, the exits have the right names, and no floor is on two maps beyond the strips. What does not fit is the names: the game map names the tower on all six maps, and only 194/14 shows its name. The platforms and the domed round chamber, the same in the game, are drawn in different ways from map to map.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "194/1",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    912,
+    730,
+    1139,
+    870
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Amaryllis Tower is missing",
+   "text": "The game map prints ~Amaryllis Tower~ under the title, as on 194/5 and 194/14. Of these three maps of one tower only 194/14 has the name, so a player who comes from there through 194/5 cannot tell that this is the same tower. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the central hall, round (1024, 912).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "194/5",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    716,
+    742,
+    1206,
+    1087
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Amaryllis Tower is missing",
+   "text": "The game map prints ~Amaryllis Tower~ under the title, as on 194/1 and 194/14. The passage in the west leads to 194/14, which has the name; this map, the largest part of the tower, has none. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the caves, round (980, 1140).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "194/2",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    842,
+    652,
+    1270,
+    861
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Lilac Tower is missing",
+   "text": "The game map prints ~Lilac Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room above the middle chamber, between the two wings, round (1056, 740).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "194/3",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    979,
+    912,
+    1268,
+    1200
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Marguerite Tower is missing",
+   "text": "The game map prints ~Marguerite Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the south chamber, round (1056, 1250).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "194/4",
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    848,
+    976,
+    1396,
+    1136
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Dahlia Tower is missing",
+   "text": "The game map prints ~Dahlia Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the large hall, round (1216, 1166).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "194/3",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    979,
+    912,
+    1133,
+    1200
+   ],
+   "ids": [
+    "device-nw",
+    "device-ne",
+    "device-sw",
+    "device-se",
+    "device-north",
+    "device-south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platforms have a circle that the other maps do not have",
+   "text": "The raised platforms with a short flight of steps are the same object on 194/1, 194/2, 194/3 and 194/4: seen in 3D, each has two glass orbs at its front corners and one small device in the middle. 194/1 and 194/2 draw only the platform and its steps, 194/3 adds the device, 194/4 adds the orbs (Z-01: one drawing for one thing). The plain drawing of 194/1 and 194/2 is the clearest at this size, and the game map shows neither device nor orbs. Take out the six circles named here; the steps stay. Also in: H-7, H-9, I-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "194/4",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    985,
+    981,
+    1223,
+    1131
+   ],
+   "ids": [
+    "orb-nw-w",
+    "orb-nw-e",
+    "orb-ne-w",
+    "orb-ne-e",
+    "orb-sw-w",
+    "orb-sw-e",
+    "orb-se-w",
+    "orb-se-e",
+    "orb-north-w",
+    "orb-north-e",
+    "orb-south-w",
+    "orb-south-e"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platforms have pairs of circles that the other maps do not have",
+   "text": "The raised platforms with a short flight of steps are the same object on 194/1, 194/2, 194/3 and 194/4: seen in 3D, each has two glass orbs at its front corners and one small device in the middle. 194/1 and 194/2 draw only the platform and its steps, 194/3 adds the device, 194/4 adds the orbs (Z-01: one drawing for one thing). The plain drawing of 194/1 and 194/2 is the clearest at this size, and the game map shows neither device nor orbs. Take out the twelve circles named here; the steps stay. Also in: I-8, I-9, J-8, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "194/5",
+   "role": "decorator",
+   "cell": "F-8",
+   "box": [
+    716,
+    972,
+    756,
+    1012
+   ],
+   "ids": [
+    "tower-pedestals",
+    "tower-dome",
+    "stairs-tower-step"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The dome is drawn otherwise than on the other three maps",
+   "text": "The round chamber with the dome is the same on 194/2, 194/3, 194/4 and 194/5: the four 3D views from its door are alike, dome, pedestals and low ring step. 194/2, 194/3 and 194/4 draw it as two circles, one in the other. Here it is a small circle with six dark dots, which reads as a nut, inside a pale ring (Z-01: one drawing for one landmark). Draw it as on 194/3 (dome, r 8, and dome-top, r 3), centred on (736, 992), in place of the three shapes named here.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "194/2",
+   "role": "decorator",
+   "cell": "G-5",
+   "box": [
+    859,
+    655,
+    869,
+    663
+   ],
+   "ids": [
+    "stairs-round"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two stair lines in the round chamber that the other maps do not have",
+   "text": "The round chamber with the dome is the same on 194/2, 194/3, 194/4 and 194/5: the four 3D views from its door are alike, dome, pedestals and low ring step. Only this map has two short stair lines north of the dome. The low step there runs round the whole chamber and is no flight that leads anywhere, and 194/3 and 194/4 leave it out (Z-01). Take out stairs-round.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "194/1",
+  "194/2",
+  "194/3",
+  "194/4",
+  "194/5",
+  "194/14"
+ ]
+}
