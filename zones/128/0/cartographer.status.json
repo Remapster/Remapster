@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "326029e1a2f2872ff56f5c23818858fee69e6086",
+    "features.geojson": "03445a32af8f1f7917f7250e8d37a73e8fe00fef",
+    "frame.json": "54e4c573b461509fd8412bb9a1f3013b6080b2a3",
+    "trim.json": "51a0c01a8d01c20425e351919552164203e15383",
+    "walkable.geojson": "8a87445608b0557032290cd0a3d575c257cd1459"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-east",
+   "applies_to": {
+    "box": [
+     1180,
+     1008,
+     1192,
+     1048
+    ]
+   },
+   "meant": true,
+   "text": "ledge-1 is drawn on purpose; the game map does not show it. The ground falls about 3 yalms to the east here, over 4 to 5 px, as a rock face (about 45 to 60 degrees). Whether players can climb back west is not known: the data counts the face as floor, and at its south end (y 1044) it is a little gentler. Put a red one-way arrow only if somebody confirms it in the game. If players can walk up, the line should be opened there or removed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-south-east-behind-ledge",
+   "applies_to": {
+    "box": [
+     1070,
+     1230,
+     1106,
+     1266
+    ]
+   },
+   "meant": true,
+   "text": "reach calls this exit cut off, because ledge-1 lies between it and the west exit. That is meant: people drop down the ledge to the east, and this exit leads out from there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels-covered",
+   "applies_to": {
+    "box": [
+     605,
+     978,
+     804,
+     1068
+    ]
+   },
+   "text": "Both tunnels run under the hill, so they are covered ways (E-08): paper floor and dashed sides, from the mouth where the rock closes over them. The game map draws this western one as a pale way with thin solid sides.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-south-east-not-on-game-map",
+   "applies_to": {
+    "box": [
+     1054,
+     1117,
+     1260,
+     1260
+    ]
+   },
+   "text": "The game map does not draw this tunnel. The data has it, with a second exit to Cape Teriggan, so it is drawn like the western one. It needs its own exit label and arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ends",
+   "applies_to": {
+    "box": [
+     596,
+     1020,
+     642,
+     1068
+    ]
+   },
+   "text": "Past both exit lines the floor goes on 32 px to the west and fades. The data's tunnels bend north there for about 40 px more; that piece lies past the zone line and is left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-caves",
+   "applies_to": {
+    "box": [
+     990,
+     914,
+     1012,
+     936
+    ]
+   },
+   "text": "The narrow notch is a short cave people can walk into, no stray line. The second one is at 976 to 990, 1112 to 1133. Both are drawn 1 to 2 px wider than they are, so that their floor stays visible between the lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "326029e1a2f2872ff56f5c23818858fee69e6086",
+    "features.geojson": "03445a32af8f1f7917f7250e8d37a73e8fe00fef",
+    "frame.json": "54e4c573b461509fd8412bb9a1f3013b6080b2a3",
+    "trim.json": "51a0c01a8d01c20425e351919552164203e15383",
+    "walkable.geojson": "8a87445608b0557032290cd0a3d575c257cd1459"
+   },
+   "outputs": {
+    "drawing.svg": "8175c1bd7710bc4c2f333a0bb6192f185d2aa3bd"
+   }
+  }
+ ]
+}
