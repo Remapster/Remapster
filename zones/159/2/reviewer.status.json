@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -100,7 +100,62 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "5b6d7a0f1db6d3d2b5618d4c3418cf1e7cb90c9f",
+      "drawing.svg": "0472dacbf34236e85f0ae9f9d84b787b53dc065b",
+      "labels.json": "2f7abfbc03ef54ce49a7468d678c191f5f3d4c0c",
+      "map.svg": "8d1b0fd755e0bfac35db979c6e0c7fc9edd594e1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-7/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The light border of the one-way arrows washes out the drop lines"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "E-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A pale strip along the inner cave walls"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-7/c3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A faint dark patch on the flat floor of the long hall"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-8/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Garden: outer wall and shore a little off"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "K-8/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "Den of Rancor stands twice for two exits 93 px apart"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -113,7 +168,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+      "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+      "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+     },
+     "cartographer": {
+      "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+      "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+      "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+      "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+      "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+     },
+     "decorator": {
+      "drawing.svg": "0472dacbf34236e85f0ae9f9d84b787b53dc065b",
+      "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+      "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+      "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+      "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+      "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -136,6 +219,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

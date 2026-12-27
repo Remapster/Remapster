@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "159/2",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -51,6 +51,34 @@
     "I-11": "south-west corner of the hall and its table right, clean"
    },
    "summary": "The map is sound: every way, door, stair and drop matches the data, and it reads as the game map with the missing parts added. No fault needs a role to go back at once. What is left are one exit without an arrow, which the label format cannot give, and small blemishes in the shading and in the garden."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T10:02Z",
+   "reviewed": {
+    "decor.svg": "5b6d7a0f1db6d3d2b5618d4c3418cf1e7cb90c9f",
+    "drawing.svg": "0472dacbf34236e85f0ae9f9d84b787b53dc065b",
+    "labels.json": "2f7abfbc03ef54ce49a7468d678c191f5f3d4c0c",
+    "map.svg": "8d1b0fd755e0bfac35db979c6e0c7fc9edd594e1"
+   },
+   "coverage": {
+    "E-6": "unchanged; pale strip in the cave still there (F003), rest right",
+    "I-6": "unchanged, clean but for the arrow's pale border (F002)",
+    "J-6": "unchanged; the drop line still pales under the arrow (F002)",
+    "K-6": "unchanged, clean",
+    "E-7": "unchanged; walls and drop still pale under the arrow (F002)",
+    "I-7": "unchanged; the faint patch by the door is still there (F004)",
+    "J-7": "the cave now has its own arrow, from its open end and clear of the other cave; pale strip still there (F003)",
+    "K-7": "the arrow now turns east from the cave's end and keeps clear of the other; pale strip still there (F003)",
+    "G-8": "unchanged; wall and shore as before (F005)",
+    "I-8": "unchanged, clean",
+    "J-8": "the new name Den of Rancor stands clear of the corridor wall and of the grid lines",
+    "I-9": "unchanged, clean",
+    "J-9": "unchanged, clean",
+    "E-10": "unchanged; pale strip in the cave still there (F003)"
+   },
+   "summary": "Both eastern caves now have their arrow and name, clear of each other and of the walls, so every exit is marked. Nothing else changed. Only low blemishes are left: four for compose and one for the cartographer."
   }
  ],
  "findings": [
@@ -70,7 +98,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The western of the two eastern cave exits has no arrow",
@@ -82,6 +110,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The cave end at J-7 now has an arrow and a name, exit.zone_line:z4fg. That the name stands twice is a finding of its own, for compose."
     }
    ]
   },
@@ -118,6 +153,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at E-7 and J-6 again: the ledges and the side walls are still pale under the arrows' light border."
     }
    ]
   },
@@ -151,6 +193,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The pale strip along the inner cave wall is still there in E-6, J-7, K-7 and E-10."
     }
    ]
   },
@@ -181,6 +230,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint oval west of the door _mfb is still there, seen at zoom 10."
     }
    ]
   },
@@ -212,6 +268,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since; wall-t61e1f and the shore are the same."
     }
    ]
   },
@@ -242,6 +305,13 @@
       "exit.zone_line:z4fg",
       "exit.zone_line:z4fc"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each cave has an arrow from its own open end to a name of its own. The arrows part, cross no wall and do not point at the other cave, so the two no longer read as one way. The second name is accepted here, as the finding itself allowed it."
     }
    ],
    "role": "decorator",
@@ -259,7 +329,38 @@
    "category": "missing",
    "title": "The cave at J-7 leaves the zone with no arrow and seems to join the cave at K-7",
    "text": "Two caves lead to Den of Rancor here: the one of the long hall (fades out near 1332,900) and the one of the north-eastern stairs (fades out near 1420,945). They share one label, which E-05 allows, but only the second has an arrow. The open end of the first points at the side of the second, about 25 px away, so a player reads one cave that joins the long hall to the north-eastern stairs. In the data they are two separate ways out (z4fg and z4fc in exits.json); every other exit on the zone's maps has its arrow. Right: an arrow from the end of each cave towards the one name, as the sheet of E-05 shows, clear of the walls and of the other cave. If a label can hold one arrow only, give the J-7 cave an exit label of its own, with its arrow.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "K-8/a2",
+   "box": [
+    1308,
+    985,
+    1780,
+    1077
+   ],
+   "ids": [
+    "exit.zone_line:z4fg",
+    "exit.zone_line:z4fc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Den of Rancor stands twice for two exits 93 px apart",
+   "text": "The two eastern caves each have a label Den of Rancor, side by side, while E-05 asks for one shared name for exits to the same zone within 160 px. The decorator had no other way, as a label holds one arrow only, and the map reads well as it is. Right: a label that can hold two arrows; then exit.zone_line:z4fg can go and exit.zone_line:z4fc gets an arrow from each cave. Until then the two names are the better choice: do not take one away.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
