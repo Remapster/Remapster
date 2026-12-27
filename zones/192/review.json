@@ -19,6 +19,19 @@
     "192/2": 2,
     "192/4": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:22Z",
+   "reviewed": {
+    "192/1": "e5a8e8579ecc95f5e2035143bef6858a0b66a65e",
+    "192/2": "28e230043a6c6c6aedab36ec8bbef48008499554",
+    "192/3": "5d86bf79d529911eda1f5600154e3958f5055673",
+    "192/4": "ed9a89e91607f952ed212acdf994bcec3b7060d8"
+   },
+   "summary": "The four maps fit together. The label Rose Tower is gone from 192/4, and the six platforms on 192/2 have the same device dots as those on 192/1. Nothing else changed on the two maps, the five passages stand as they were, and there is nothing new to raise.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -38,7 +51,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "\"Rose Tower\" names one hall here, but it is the name of two whole maps",
@@ -50,6 +63,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The label is off the map and the paper there is clean. No map of the zone now carries the name under the game map's title, so all four are alike. The exit label Toraimarai Canal is as it was."
     }
    ]
   },
@@ -74,7 +94,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The six platforms lack the device that 192/1 draws on the same platforms",
@@ -86,6 +106,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six platforms have a dot of the same size and colour as on 192/1, on the round device of the texture. The two in the middle lie 1 px from the points I gave, which keeps them off the ledge."
     }
    ]
   }
