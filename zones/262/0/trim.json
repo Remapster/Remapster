@@ -1,0 +1,111 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the sunken paths, the land between them, the rivers and the shore, without the plants",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_en_thic01_h",
+      "_en_thic02_h"
+     ],
+     "why": "thickets on the land between the paths, leaves up to 9 yalms over it"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_en_poi1",
+      "_en_poi1b",
+      "_en_poi2_h",
+      "_en_poi2b_h",
+      "_en_poi2c",
+      "_goz_ll_gr04",
+      "en_coco_h"
+     ],
+     "why": "palms, other trees and coconuts over paths and land"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_yu_w18_h",
+      "_yu_w11_h",
+      "_yu_w08_h",
+      "_yu_w06_h",
+      "_yu_w11x_h",
+      "_go_wz02_h",
+      "_ug_w01_h",
+      "_ug_w01b_h",
+      "_or_w17_h",
+      "_or_w18_h",
+      "_or_w19_h",
+      "_or_w20_h",
+      "_or_w21_h"
+     ],
+     "why": "small plants, reeds and flowers along paths and banks"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_obj_i5"
+     ],
+     "why": "trees leaning out over the rivers from the banks"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      157,
+      202,
+      167,
+      215
+     ],
+     "why": "the hill over the tunnel to exit z7a4, Dho Gates"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      297,
+      170.5,
+      308.5,
+      183.5
+     ],
+     "why": "the hill over the tunnel to exit z7a0, Sih Gates"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      137.5,
+      315.5,
+      147,
+      327.5
+     ],
+     "why": "the hill over the tunnel to exit z7a6, Dho Gates"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      249,
+      276,
+      260.5,
+      285
+     ],
+     "why": "the hill over the tunnel to exit z7a2, Sih Gates"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (forest 0.999; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "land-between-paths",
+   "text": "What people use are the sunken, reddish paths and clearings (about 1.5 to 3 yalms high). The green land between them lies at about 11 yalms, behind steep banks of 5 to 9 yalms with small terraces. The data counts banks and land as one walkable floor with the paths, but in the 3D view the banks look too steep to climb, and the game map draws only the paths. I found no way up, but have not proved that there is none. So draw the path edges as the walls, and do not take the outer edge of the walkable floor for the edge of the map's paths.",
+   "applies_to": {
+    "box": [
+     111,
+     137,
+     375,
+     377
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "path-edges-broken",
+   "text": "Because the data's floor runs on up the banks, the wall lines along the paths are only short pieces, also with the shortest line set to 5 yalms. Join them along the foot of the bank: the edge between reddish path and green land in the texture (use --filter dark), and the step in the heights. The round clearings at (195,157), (307,212) and (331,237) have the same edge.",
+   "applies_to": {
+    "box": [
+     111,
+     137,
+     375,
+     377
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-double-lines",
+   "text": "Along the rivers two lines run side by side in many places: the bank at the water, and the step up to the land some 4 map units behind it. The strip between is a low ledge at the water.",
+   "applies_to": {
+    "box": [
+     111,
+     145,
+     375,
+     372
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-tunnels",
+   "text": "At each of the four exits (z7a0 and z7a2 to Sih Gates, z7a4 and z7a6 to Dho Gates) the path goes down into a tunnel under the land. The trim takes the hill off the first part, up to the zone line. The hilltops lost there are the upper pieces P3 to P6 of the brief: no bridges, only land over the tunnel. White slivers beside the tunnels are gaps left by the cut. Past the zone line the tunnel winds down to -42 yalms, partly still under the land; the grey loops outside the land at (153,197) and (314,162) are parts of it. The game map draws none of it: a short piece is enough.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plants-removed",
+   "text": "The trim removes all thickets, palms, leaning trees and small plants: they hid the floor. The game map draws woods round the outside and a few palms; those are drawn as stencils and need nothing from the trim. Rocks and tree stumps stay.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-rocks",
+   "text": "The two round things in the rivers at (211,221) and (259,245) are rocks standing in deep water, not floor.",
+   "applies_to": {
+    "box": [
+     207,
+     217,
+     263,
+     249
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "puddles",
+   "text": "Dark brown patches at the ends and bends of paths, such as (275,322.5), (233,197), (248,203) and (246,307), are shallow puddles with reeds. They are no holes and no drops; the data has no floor for people on them, so small gaps in the floor there mean nothing.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sand-clearing",
+   "text": "The pale area is a sandy clearing at about 0 yalm, reached by the path from the river landing at (211,335). The game map leaves it out and draws trees there. At its south end, (207,371.5), an opening goes down to about -7 yalms; the data has no exit and no reachable floor there.",
+   "applies_to": {
+    "box": [
+     188,
+     341,
+     211,
+     373
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "map-ends-square",
+   "text": "The outer edges of land and sea are straight, stepped ends of the data, not cliffs. The game map lets woods and sea run on there. The rivers in the north, west and east are cut off the same way: leave them open.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors-over-rivers",
+   "text": "No door of the brief is a door of a room: this map has no rooms. _7a0 to _7aj stand in the rivers, in pairs at five crossings, beside the colonization markers; I take them for things that appear in play. Draw no wall and no opening for them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   },
+   "outputs": {
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605"
+   }
+  }
+ ]
+}
