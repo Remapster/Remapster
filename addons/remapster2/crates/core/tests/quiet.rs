@@ -3,7 +3,7 @@
 mod stand_in;
 use rm_core::{
     input::Hits,
-    state::{Action, Crowd, Hold, Snapshot, Someone},
+    state::{Action, Crowd, Eye, Hold, Snapshot, Someone},
 };
 use rm_core::{theme::Theme, widget::Widget, words::Words};
 use stand_in::*;
@@ -145,6 +145,21 @@ fn nor_does_the_compass() {
                 g.renderer.draw(&mut g.list, usize::MAX);
             }
         }
+    }
+}
+
+/// The camera goes round, and the cone with it, with each way to turn, on both maps.
+#[test]
+fn nor_does_the_view_cone() {
+    let mut g = Game::new(PAPER);
+    let turned = |i: usize| {
+        let to = i as f32 * 0.05;
+        let still = snapshot(1, 40.0, 30.0, 1.0);
+        Snapshot { camera: Some(to), eye: Some(Eye { at: still.at, half: 0.4 + 0.3 * to.sin() }), ..still }
+    };
+    for act in [Action::Nothing, Action::Turn(None), Action::Turn(None), Action::ToggleFull] {
+        g.core.act(act);
+        assert_eq!(quiet(&mut g, (0..200).map(turned)), 0);
     }
 }
 

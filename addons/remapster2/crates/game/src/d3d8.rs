@@ -1,5 +1,7 @@
 //! The part of Direct3D 8 that we use, by place in the method tables of d3d8.h. No crate has it: Microsoft's starts at
 //! Direct3D 9. What this module exports is safe once `Device::from_raw` got a live device.
+use crate::view::{self, Matrix};
+use rm_core::state::Eye;
 use std::{ffi::c_void, marker::PhantomData, mem::transmute, ptr::null_mut};
 
 pub type Raw = *mut c_void;
@@ -56,8 +58,9 @@ mod texture {
 
 const A8R8G8B8: u32 = 21;
 const TRIANGLES: u32 = 4;
-/// D3DTS_VIEW.
+/// D3DTS_VIEW and D3DTS_PROJECTION.
 const VIEW: u32 = 2;
+const PROJECTION: u32 = 3;
 
 #[repr(C)]
 struct CreationParameters {
@@ -240,12 +243,17 @@ impl Device<'_> {
         matches!((self.back_buffer(), target()), (Ok(back), Ok(target)) if back.0 == target.0)
     }
 
-    /// Where the game's camera looks: radians, 0 is north, growing clockwise. It is the view that the game gave Direct3D to draw the
-    /// world with, and stays there until the next frame. `None` when that is no camera in the game's world.
-    pub fn camera(self) -> Option<f32> {
-        let mut view = [[0.0; 4]; 4];
-        call!(self.0, device::GET_TRANSFORM, VIEW => u32, &mut view => *mut [[f32; 4]; 4]).ok()?;
-        crate::view::direction(&view)
+    /// The game's camera: where it looks, and what it sees if that can be told. These are the matrices that the game gave Direct3D to
+    /// draw the world with, and they stay there until the next frame. `None` when that is no camera in the game's world.
+    pub fn camera(self) -> Option<(f32, Option<Eye>)> {
+        let matrix = |which: u32| {
+            let mut matrix = [[0.0; 4]; 4];
+            call!(self.0, device::GET_TRANSFORM, which => u32, &mut matrix => *mut Matrix).ok()?;
+            Some(matrix)
+        };
+        let view = matrix(VIEW)?;
+        let to = view::direction(&view)?;
+        Some((to, matrix(PROJECTION).and_then(|projection| view::eye(&view, &projection))))
     }
 
     fn create_texture(self, w: u32, h: u32, pool: u32) -> Res<Com> {

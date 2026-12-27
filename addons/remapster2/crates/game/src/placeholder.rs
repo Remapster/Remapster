@@ -158,7 +158,7 @@ impl Core {
             Action::Show(on) => self.shown = on,
             Action::ZoomIn => self.zoomed = true,
             Action::ZoomOut => self.zoomed = false,
-            Action::ToggleRotate => self.turn = !self.turn,
+            Action::Turn(_) => self.turn = !self.turn,
             _ => {}
         }
     }

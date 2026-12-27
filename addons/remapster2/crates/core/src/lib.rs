@@ -8,6 +8,7 @@
 pub mod behaviour;
 mod board;
 mod compass;
+mod cone;
 mod dots;
 pub mod draw;
 mod edit;
@@ -43,7 +44,7 @@ pub mod words;
 pub mod work;
 mod zones;
 
-use behaviour::{Behaviour, ZONE_KINDS};
+use behaviour::{Behaviour, Turning, ZONE_KINDS};
 use board::{Board, Shown};
 use compass::{Compass, Strip};
 use dots::{Dots, Scene};
@@ -467,7 +468,11 @@ impl Core {
                 self.keep_zoom();
             }
             Action::ZoomAt { closer, at } => self.full.zoom_at(closer, at),
-            Action::ToggleRotate => self.change(|own, now| own.turns = Some(!now.behaviour.turns)),
+            Action::Turn(to) => {
+                self.change(|own, now| own.turns = Some(to.unwrap_or(now.behaviour.turns.next(true))));
+            }
+            Action::ToggleCone => self.change(|own, now| own.cone = Some(!now.behaviour.cone)),
+            Action::ConeFrom(from) => self.change(|own, _| own.cone_from = Some(from)),
             Action::ToggleLock => self.change(|own, now| own.locked = Some(!now.behaviour.locked)),
             Action::Show(show) => self.hidden = !show,
             Action::OnTop(on) => self.change(|own, _| own.over = Some(on)),
@@ -569,11 +574,11 @@ impl Core {
             }
             // The same button closes it.
             Action::OpenLayers => {
-                let layers = self.behaviour.layers.minimap;
+                let (layers, turns) = (self.behaviour.layers.minimap, self.behaviour.turns);
                 let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.part == Part::Layers));
                 self.menu = button
                     .filter(|_| menu.is_none() && self.behaviour.minimap)
-                    .map(|b| Menu::of_layers(layers, rect(b.area())));
+                    .map(|b| Menu::of_minimap(layers, turns, rect(b.area())));
             }
             // Nothing opens for later while everything hides.
             Action::ToggleFull if self.can_show() => {
@@ -894,7 +899,9 @@ impl Core {
 
     /// Whether the next frame does something with `Snapshot::camera`. Asked before `frame`.
     pub fn needs_camera(&self) -> bool {
-        self.behaviour.compass && !self.hidden
+        let b = &self.behaviour;
+        let on_minimap = b.minimap && (b.cone || b.turns == Turning::Camera);
+        !self.hidden && (b.compass || on_minimap || b.cone && self.full.visible(self.menu_open))
     }
 
     /// Whether the full map has a place now, as far as the last snapshot says.
@@ -1099,7 +1106,7 @@ impl Core {
         let theme = &self.themes[Widget::Compass];
         let around = compass::Around {
             now,
-            camera: now.camera.filter(|c| c.is_finite()).unwrap_or(heading(now)),
+            camera: camera(now),
             map: self.floor.id(),
             dots: &self.dots,
             scan: &self.scan,
@@ -1233,7 +1240,11 @@ impl Core {
         let Some(at) = map.place(now.at) else { return };
 
         let (heading, m) = (heading(now), &self.behaviour);
-        let (turn, arrow) = if m.turns { (-heading, 0.0) } else { (0.0, heading) };
+        let turn = match m.turns {
+            Turning::North => 0.0,
+            Turning::You => -heading,
+            Turning::Camera => -camera(now),
+        };
         let view = View::new(at, layout.view.middle(), zoom * layout.scale, turn);
         self.tiles.look_home(look(id, on_paper, &view, Reach::Round(layout.reach)), &mut list.uploads);
         // Without the mask there is no telling where the map ends.
@@ -1264,7 +1275,9 @@ impl Core {
         let sight =
             Sight { scene: &scene, dots: &self.dots, clock: self.clock, half: dot / 2.0, here: true, ends: false };
         let (range, width) = (theme.colour(Tint::Scan).premultiplied(), RANGE_LINE * layout.scale);
-        self.scan.draw_range(&mut Pictures { list, clip, sheet }, &sight, range, width, Some(mask));
+        let mut on_map = Pictures { list, clip, sheet };
+        cone::draw(&mut on_map, theme, layout.scale, m, now, &scene, Some(mask));
+        self.scan.draw_range(&mut on_map, &sight, range, width, Some(mask));
         let mut picture = Pictures { list, clip: layout.screen, sheet };
         if let Some(data) = self.names.data_of(id) {
             self.marks.see(id, data, &self.index);
@@ -1278,7 +1291,7 @@ impl Core {
             self.pins.draw(picture.list, layout.screen, shown, |at, half| layout.holds(at, half));
         }
         self.dots.draw(&mut picture, &scene, true, holds);
-        picture.icon(Icon::Arrow, view.middle, arrow, WHITE);
+        picture.icon(Icon::Arrow, view.middle, heading + turn, WHITE);
         let paint = Paint { tex: Tex::Frame, part: whole, color: WHITE, mask: None };
         quad(picture.list, layout.screen, frame.corners(), paint);
         let north = layout.north.map(|size| layout.north_spot(turn, size));
@@ -1401,6 +1414,9 @@ impl Core {
             let ends = self.behaviour.tracking_continuity;
             let sight = Sight { scene: &scene, dots, clock: self.clock, half: dot / 2.0, here: here_too, ends };
             let (range, width) = (theme.colour(Tint::Scan).premultiplied(), RANGE_LINE * window.scale);
+            if here_too {
+                cone::draw(&mut picture, theme, window.scale, &self.behaviour, now, &scene, None);
+            }
             self.scan.draw_range(&mut picture, &sight, range, width, None);
             let held = self.full.holding() || self.pins.window.as_ref().is_some_and(|w| w.held.is_some());
             on_map = mouse.filter(|m| !held && window.open_map(*m, view));
@@ -1714,6 +1730,11 @@ fn look(map: MapId, paper: bool, view: &View, reach: Reach) -> Look {
 
 fn heading(now: &Snapshot) -> f32 {
     if now.heading.is_finite() { now.heading % std::f32::consts::TAU } else { 0.0 }
+}
+
+/// Where the camera looks, or the player while nobody knows that.
+fn camera(now: &Snapshot) -> f32 {
+    now.camera.filter(|c| c.is_finite()).map_or(heading(now), |c| c % std::f32::consts::TAU)
 }
 
 /// Each cell of the map from its own tile or a coarser one. False when there was none yet.

@@ -1,5 +1,7 @@
 //! `//rmap` on Windower, `/rmap` on Ashita.
 use rm_core::{
+    behaviour::{CONE_FROM, TURNINGS},
+    read::find,
     state::{Action, Layer, Name},
     widget::Widget,
 };
@@ -18,9 +20,11 @@ pub enum Command {
     Help,
 }
 
-pub const HELP: [&str; 8] = [
-    "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, paper, show, hide, top, under, stats, version",
+pub const HELP: [&str; 10] = [
+    "rmap: settings, edit, full, close, pin, center, back, in, out, lock, paper, show, hide, top, under, stats, version",
     "rmap compass, rmap minimap: shows it or not",
+    "rmap rotate north, rotate you, rotate camera: what is up on the minimap; rotate: the next of them",
+    "rmap cone: shows what the camera sees, or not; cone camera, cone you: where that starts",
     "rmap hidecompass: hides the game's own compass with its clock and position, or gives it back",
     "rmap theme: which themes there are; theme NAME: that one for all; theme minimap NAME, also fullmap or compass: only for that",
     "rmap theme zip NAME: makes a zip to share of a theme package; GUIDE.md in the folder data/themes says how to make one",
@@ -48,7 +52,10 @@ pub fn parse(line: &str) -> Command {
         ("hide", "") => Command::Act(Action::Show(false)),
         ("in", "") => Command::Act(Action::ZoomIn),
         ("out", "") => Command::Act(Action::ZoomOut),
-        ("rotate", "") => Command::Act(Action::ToggleRotate),
+        ("rotate", "") => Command::Act(Action::Turn(None)),
+        ("rotate", way) => find(TURNINGS, way).map_or(Command::Help, |to| Command::Act(Action::Turn(Some(to)))),
+        ("cone", "") => Command::Act(Action::ToggleCone),
+        ("cone", from) => find(CONE_FROM, from).map_or(Command::Help, |from| Command::Act(Action::ConeFrom(from))),
         ("lock", "") => Command::Act(Action::ToggleLock),
         ("paper", "") => Command::Act(Action::TogglePaper),
         ("compass", "") => Command::Act(Action::ToggleWidget(Widget::Compass)),
@@ -99,6 +106,7 @@ fn name(text: &str) -> Name {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rm_core::behaviour::{ConeFrom, Turning};
 
     fn watch(name: &str, on: bool) -> Command {
         Command::Act(Action::Watch(Name::new(name), on))
@@ -108,6 +116,11 @@ mod tests {
     fn words_in_any_case() {
         assert_eq!(parse("  FULL "), Command::Act(Action::ToggleFull));
         assert_eq!(parse("escape"), Command::Act(Action::Escape));
+        assert_eq!(parse("rotate"), Command::Act(Action::Turn(None)));
+        assert_eq!(parse("Rotate Camera"), Command::Act(Action::Turn(Some(Turning::Camera))));
+        assert_eq!(parse("rotate you"), Command::Act(Action::Turn(Some(Turning::You))));
+        assert_eq!(parse("cone"), Command::Act(Action::ToggleCone));
+        assert_eq!(parse("cone you"), Command::Act(Action::ConeFrom(ConeFrom::You)));
         assert_eq!(parse("Pad  7"), Command::Pad(7));
         assert_eq!(parse("Compass"), Command::Act(Action::ToggleWidget(Widget::Compass)));
         assert_eq!(parse("HideCompass"), Command::Act(Action::ToggleHideCompass));
@@ -120,6 +133,8 @@ mod tests {
             "reset me",
             "edit on",
             "compass on",
+            "rotate me",
+            "cone off",
             "hidecompass on",
             "full map",
             "pad",
