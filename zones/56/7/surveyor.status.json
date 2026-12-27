@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.988, under 0.995; all floor 0.994); marked not floor, in none of these shares: 57.4 m.u.² of reached floor: caves.ops[2] 43.8 (tops of the rock mass between ravine and canyon, 11 to 28 yalm over the ground, no way up); caves.ops[3] 5.6 (top of the rock pillar beside the south pool); caves.ops[4] 5.4 (top of the rock pillar beside the east pool); caves.ops[5] 1.3 (ledge in the cliff 15 yalm over the way in); caves.ops[6] 1.3 (ledge in the cliff 15 yalm over the way in); caves.ops[7] 0.2 (lintel of the gate to the store cave); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "The trim caves is the whole map. The trim under is the same map without the two timber lofts and the rope bridge: use it only for the floor under them. Its small holes near (200, 311), (210, 295) and (211, 299) are cuts in the cliff faces, not gaps in the floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-ledges",
+   "text": "The west cave has two levels: ledges at 13 to 16 yalm over a cave floor at 2 to 8 yalm. The edges are real drops of about 8 yalm and the game map draws them, but the wall lines miss most of them and no tracing setting brings them. Draw them from the heightmap. East ledge: from the wall at (219, 288) west to (213, 289), south to (212, 294), west round the bridge head at (205, 294), and back along (208, 298), (212, 301) to the wall at (219, 303). South-west ledge: from the wall at (193, 306) along (200, 308) to the bridge head at (204, 310), round (208, 313), and back along (200, 314), (198, 319) to the wall at (193, 319). The points are read from the pictures, to about 1 map unit.",
+   "applies_to": {
+    "box": [
+     192,
+     287,
+     220,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridge",
+   "text": "A whole rope bridge, planks at 13 yalm, joins the two ledges from (206, 298) to (206, 310). The walkable data misses the floor in its middle, about v 303 to 306, but the planks go through: draw one bridge. The cave floor at 2 to 4 yalm runs on under it.",
+   "applies_to": {
+    "box": [
+     204.8,
+     298,
+     207.3,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "store-cave",
+   "text": "The cave behind the gate at (286, 232) has two timber lofts at 19 yalm, north and south, each over a barred storeroom with its floor at 16 yalm. Wooden stairs at (279, 236) go up to the south loft. No stairs lead to the north loft. The gate in the front of the north storeroom stands open, that of the south storeroom is shut. The game map shows neither lofts nor storerooms.",
+   "applies_to": {
+    "box": [
+     272,
+     225.5,
+     284.5,
+     238.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Gates with an open way through stand across the tunnels at (286, 232), (253, 280) and (188, 312). They are openings, also where a dark bar or a wall line lies across. The game map draws a wall at (286, 232), between the store cave and the tunnel.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-mass",
+   "text": "The white hole here is solid rock, 11 to 28 yalm over the ground with no way up. The game map draws it as the wall between the ravine and the west cave. The scraps at (197, 299) and (202, 291) are cut rock, not floor.",
+   "applies_to": {
+    "box": [
+     194,
+     289,
+     204.5,
+     302.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Two tall rock pillars stand beside the pools at (210, 316) and (285, 293), 18 to 22 yalm high. The trims cut them down to a stump. Nobody can stand on them or walk through them, and the game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-cut",
+   "text": "The straight edge at u 190, from v 275 to 301, is where the data was cut: the cave and its ravine go on to map 56/6. The game map draws them further west.",
+   "applies_to": {
+    "box": [
+     189,
+     274,
+     192,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The straight ends at (238, 232), (343, 240), (318, 264), (318, 312), (181, 336) and (229, 336) are passages to other maps. The wall lines close some of them; they are open.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "The small round lines in the caves around (262, 216), (262, 280), (262, 312), (294, 249) and (326, 249) are boulders up to 6 yalm high standing on the floor, not drops.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   },
+   "outputs": {
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (street 0.995, under 0.996; all floor 0.993); marked not floor, in none of these shares: 35.8 m.u.² of reached floor: street.ops[0] 2.5 (the lintels and ropes of the wooden gates across the tunnels: nobody stands there); street.ops[1] 11.3 (tops of free-standing rocks, up to 36 yalms high: nobody gets up there); street.ops[2] 25.9 (the tops and ledges of the cliffs round the gully, 10 to 60 yalms over its floor: hilltops nobody reaches); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "storehouses",
+   "text": "Each of the seven wooden storehouses in the square caves has two storeys: a ground storey open to the cave (floor about 16.3 yalms) and an upper deck (about 19.2) reached by its own stairs from the cave floor (15.3). The street trim shows the decks, the under trim the ground storeys. The short lines in them are posts, rails and crates.",
+   "applies_to": {
+    "box": [
+     178,
+     206,
+     302,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridge",
+   "text": "A rope bridge runs north to south over the gully at u 224, v 251 to 261, about 13 to 14 yalms up, between two rock abutments. Street shows the bridge; under takes away the bridge and both abutments and shows the stream bed below, which runs on from the northern pool to the lake in the south. The two small white holes in under, near (219, 247) and (228, 264), are the feet of the removed abutments, not gaps in the floor.",
+   "applies_to": {
+    "box": [
+     218,
+     244,
+     230,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-from-street",
+   "text": "Removed in both trims: the rock roof of all caves, and the cliffs and tall rocks round the gully above 3 yalms over the floor. The game map draws none of these as shapes of their own. The rope bridge is missing only in under; street keeps it.",
+   "applies_to": {
+    "box": [
+     163,
+     206,
+     372,
+     289
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-blocks",
+   "text": "The water in the gully shows as squares with steps: that is how the data stores it, not its shore. The shore is the pale bank round the dark bed. The bed is one stream, from the pool at (224, 240) under the bridge to the lake at (222, 280); the game map fills only the pool and the lake.",
+   "applies_to": {
+    "box": [
+     214,
+     234,
+     230,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "data-cut",
+   "text": "The gully goes on to the south on map 56/10. Its straight edges at v 272 (u 224 to 237), at u 224 (v 272 to 288) and at v 288 are where the data is cut, not walls: leave them open. The preview draws a line on part of the edge at v 272.",
+   "applies_to": {
+    "box": [
+     211,
+     271,
+     238,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-with-lines",
+   "text": "The tunnels go on to other maps at (184, 207) to 56/4, (168, 255) to 56/7, (200, 272) and (248, 273) to 56/10. The preview closes some of these mouths with a line: open them.",
+   "applies_to": {
+    "box": [
+     163,
+     206,
+     252,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-dead-ends",
+   "text": "The four tunnel ends in the east, at (332, 232), (324, 280), (344, 276) and (372, 264), are dead ends: the whole zone shows nothing beyond them and brief.md lists no passage there.",
+   "applies_to": {
+    "box": [
+     320,
+     228,
+     374,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-halls",
+   "text": "In each of the two round halls the floor climbs a storey (7.7 to 19.2 yalms in all) on a ramp. The angular line in the middle of the hall is the edge of this ramp, a real drop, not a room.",
+   "applies_to": {
+    "box": [
+     239,
+     225,
+     305,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   },
+   "outputs": {
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c"
+   }
+  }
+ ]
+}
