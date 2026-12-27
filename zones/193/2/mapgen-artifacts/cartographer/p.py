@@ -1,0 +1,5 @@
+s=open('scratch/build.py').read()
+s=s.replace("(1063,708),(1067,717)]","(1064,708),(1067,720)]")
+s=s.replace("e=T['wall-t9920b'][::-1]\n","e=[(1067,720)]+T['wall-t9920b'][::-1][2:]\n")
+s=s.replace("(1346,920),(1334,919)]","(1346,919),(1334,920)]").replace("e2=T['wall-t4daf7']+","e2=[(1334,920)]+T['wall-t4daf7'][1:]+")
+open('scratch/build.py','w').write(s)
