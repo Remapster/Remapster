@@ -1,0 +1,74 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "desert",
+   "why": "the open desert with its cliffs, oases and open ruin trenches, as seen from above",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": []
+  },
+  {
+   "name": "tunnels",
+   "why": "the ruin ways under the sand between the open trenches, and the caves at the exits",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "de_fl_*",
+      "de_mob*",
+      "de_hi*",
+      "de_sl*",
+      "de_moa*",
+      "de_oa*",
+      "de_koisi*"
+     ],
+     "why": "the desert land and its plants over the ruins and exit caves; the desert trim shows them"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      165,
+      160,
+      324,
+      312
+     ],
+     "why": "sand slabs and roofs over the ruin ways east, north-west and south"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      95,
+      298,
+      128,
+      344
+     ],
+     "why": "sand slabs and roofs over the ruin ways at the west of Scorchvale"
+    },
+    {
+     "op": "cut",
+     "h": 12,
+     "box": [
+      118,
+      350,
+      142,
+      400
+     ],
+     "why": "sand slabs and roofs over the southern ruin way, whose floor lies at about 8"
+    }
+   ]
+  }
+ ]
+}
