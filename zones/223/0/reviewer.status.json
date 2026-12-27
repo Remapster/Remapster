@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:no-sea"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3dabd4bd708a4aa0d1de3dd66fca452336d5933a",
+      "drawing.svg": "2fd2fd826aa8d4619545dd1c5a36aa286594e13f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5a5f092f810b392da155d3a87b8e3cf33f82047c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-13/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The stern deck's edge lies on top of the ship's side"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Stepped patch in the floor of the way down"
+      }
+     ],
+     "remarks": {
+      "decorator:no-sea": "eafa548d5a13"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:no-sea"
+    ],
+    "remarks": {
+     "decorator:no-sea": "eafa548d5a13"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "dd5fa09cfe53b31c5af37c75cd97c7798031d64d",
+      "walkable.geojson": "a76cb2bedf6da55cfccf58825f00fcdcaf0f4ca6"
+     },
+     "cartographer": {
+      "edges.geojson": "1ad8ebdebebfcca5ae326ab2c7eb9c54aa6ceee3",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "dd5fa09cfe53b31c5af37c75cd97c7798031d64d",
+      "trim.json": "f7334fe1f5a4ee4dee7bf57f7df6cb4beb175c81",
+      "walkable.geojson": "a76cb2bedf6da55cfccf58825f00fcdcaf0f4ca6"
+     },
+     "decorator": {
+      "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+      "drawing.svg": "2fd2fd826aa8d4619545dd1c5a36aa286594e13f",
+      "edges.geojson": "1ad8ebdebebfcca5ae326ab2c7eb9c54aa6ceee3",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "dd5fa09cfe53b31c5af37c75cd97c7798031d64d",
+      "trim.json": "f7334fe1f5a4ee4dee7bf57f7df6cb4beb175c81",
+      "walkable.geojson": "a76cb2bedf6da55cfccf58825f00fcdcaf0f4ca6"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
