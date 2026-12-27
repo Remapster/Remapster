@@ -1,0 +1,56 @@
+leaders: NOT OK, 5 of 7: exit.zone_line:z454 crosses 3 lines: wall-926, wall-t1255c.2, wall-t307f6.1 (one line may be crossed: its own room's outline, or the street edge), runs along wall-t1255c.2 (walls) for 17.7 px; exit.zone_line:z456 crosses 2 lines: wall-t0baef.3, wall-t4e02e.1 (one line may be crossed: its own room's outline, or the street edge), runs along wall-t4e02e.1 (walls) for 20.1 px; exit.zone_line:z45a crosses 2 lines: wall-951, wall-t5832f.1 (one line may be crossed: its own room's outline, or the street edge), runs along wall-1012 (walls) for 22.7 px; place.devils-finger crosses 2 lines: wall-t307f6.3, wall-tc748a (one line may be crossed: its own room's outline, or the street edge), runs along wall-tc748a (walls) for 16.2 px; building.abbey crosses 4 lines: ledge-971, ledge-980, wall-951, wall-t5832f.1 (one line may be crossed: its own room's outline, or the street edge), runs along wall-951 (walls) for 17.9 px
+exit.zone_line:z454  "Monastic Cavern"  straight, 164.3 px, 0 bends, from 1244.6,1218.2
+    end: floor floor-41; door door._45e 22.6 px away
+    crosses 3 lines: wall-926, wall-t1255c.2, wall-t307f6.1 (one line may be crossed: its own room's outline, or the street edge)
+    runs along wall-t1255c.2 (walls) for 17.7 px
+    crossing walls wall-926 at 1247.8,1235.4
+    crossing walls wall-t307f6.1 at 1261.9,1313
+    crossing walls wall-t1255c.2 at 1259.2,1297.8 1249.9,1247
+exit.zone_line:z456  "Monastic Cavern"  straight, 327.6 px, 1 bends, from 924.6,964.7
+    end: floor floor-40; door door._459 20.5 px away
+    crosses 2 lines: wall-t0baef.3, wall-t4e02e.1 (one line may be crossed: its own room's outline, or the street edge)
+    runs along wall-t4e02e.1 (walls) for 20.1 px
+    crossing walls wall-t4e02e.1 at 945.2,876.2 937.7,908.3
+    crossing walls wall-t0baef.3 at 950,855.6
+exit.zone_line:z45a  "Monastic Cavern"  straight, 413.5 px, 0 bends, from 1109.1,1091.6
+    end: floor floor-5, floor-107; door door._458 72.1 px away
+    crosses 2 lines: wall-951, wall-t5832f.1 (one line may be crossed: its own room's outline, or the street edge)
+    also crosses the water's edge, which is fine: wall-1012, wall-962
+    runs along wall-1012 (walls) for 22.7 px
+    crossing walls wall-962 at 1114.2,1114.9
+    crossing walls wall-1012 at 1129.2,1185
+    crossing walls wall-951 at 1139.9,1234.4
+    crossing walls wall-t5832f.1 at 1146.2,1263.8
+place.devils-finger  "Devil's Finger"  straight, 387.6 px, 0 bends, from 1251,1016
+    end: floor floor-105; door door._45f 11.3 px away
+    crosses 2 lines: wall-t307f6.3, wall-tc748a (one line may be crossed: its own room's outline, or the street edge)
+    also crosses the water's edge, which is fine: ledge-943, wall-51050
+    runs along wall-tc748a (walls) for 16.2 px
+    crossing walls wall-t307f6.3 at 1514,1032.6
+    crossing walls ledge-943 at 1268,1017.1
+    crossing walls wall-tc748a at 1491.4,1031.2 1376.3,1023.9
+    crossing walls wall-51050 at 1264.1,1016.8
+place.maison  "Maison de / Beaulaurand"  straight, 260.4 px, 0 bends, from 530,1152
+    end: floor floor-4; door door._45j 166.1 px away
+    crosses 1 line: wall-t65635.1
+    crossing walls wall-t65635.1 at 523,1184.9
+building.abbey  "Bellenorque Abbey"  straight, 518.8 px, 0 bends, from 1047,1064
+    end: floor floor-7; door door._458 10 px away
+    crosses 4 lines: ledge-971, ledge-980, wall-951, wall-t5832f.1 (one line may be crossed: its own room's outline, or the street edge)
+    also crosses its own building's lines, which is fine: abbey
+    also crosses the water's edge, which is fine: wall-1012, wall-962
+    runs along wall-951 (walls) for 17.9 px
+    crossing landmarks abbey at 1050.5,1075
+    crossing walls ledge-980 at 1058.5,1100.3
+    crossing walls wall-962 at 1064,1117.7
+    crossing walls ledge-971 at 1060.9,1107.7
+    crossing walls wall-1012 at 1068.1,1130.4
+    crossing walls wall-951 at 1106.1,1250.7
+    crossing walls wall-t5832f.1 at 1110.9,1265.7
+door.elevator  "Elevator"  straight, 90.1 px, 0 bends, from 1009,1070
+    end: floor floor-5, floor-106; door door._451 4.7 px away
+    also crosses the water's edge, which is fine: wall-1006, wall-51060, wall-962
+    crossing walls wall-51060 at 1002,1072.2
+    crossing walls wall-962 at 996.6,1074
+    crossing walls wall-1006 at 985.4,1077.5
+7 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)

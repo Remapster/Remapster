@@ -1,0 +1,68 @@
+labels: OK: all 12 labels clear
+exit.zone_line:z450  "Jugner Forest"  box 1221.9 645.1 1460 689.2  OK
+    exit, class exit (42 px), anchor 1311.16 831.92
+    clearance 2.5 px (to label water.pechune)
+exit.zone_line:z452  "Monastic Cavern"  box 1345.7 785.1 1644.3 829.2  OK
+    exit, class exit (42 px), anchor 1406.4 860.92
+    clearance 12.5 px (to walls wall-t7ee2b.1)
+exit.zone_line:z454  "Monastic Cavern"  box 1290.8 1365.1 1589.3 1409.2  OK
+    its leader crosses the wall wall-926
+    its leader crosses the wall wall-t1255c.2
+    its leader crosses the wall wall-t307f6.1
+    exit, class exit (42 px), anchor 1244.64 1218.2
+    leader 1244.6,1218.2 1274.1,1379.8
+    clearance 21.5 px (to walls wall-1018)
+exit.zone_line:z456  "Monastic Cavern"  box 849.3 593.1 1147.9 637.2  OK
+    its leader crosses the wall wall-t0baef.3
+    its leader crosses the wall wall-t4e02e.1
+    exit, class exit (42 px), anchor 924.6 964.72
+    leader 924.6,964.7 998.6,646.7 998.6,645.6
+    clearance 36.2 px (to label water.pechune)
+exit.zone_line:z458  "Monastic Cavern"  box 730.7 1421.1 1029.3 1465.2  OK
+    exit, class exit (42 px), anchor 1052.48 1411.84
+    clearance 32 px (to walls wall-t65635.1)
+exit.zone_line:z45a  "Monastic Cavern"  box 1212.7 1481.1 1511.3 1525.2  OK
+    its leader crosses the wall wall-1012
+    its leader crosses the wall wall-951
+    its leader crosses the wall wall-962
+    its leader crosses the wall wall-t5832f.1
+    exit, class exit (42 px), anchor 1109.12 1091.56
+    leader 1109.1,1091.6 1196.1,1495.8
+    clearance 21.5 px (to label building.abbey)
+water.pechune  "The Pechune"  box 1055.4 673.4 1194.6 702.8  OK
+    water_name, class water (28 px), anchor 1056 745
+    clearance 2.5 px (to label exit.zone_line:z450)
+water.rofeule  "The Rofeule"  box 362.6 872.4 491.4 901.8  OK
+    water_name, class water (28 px), anchor 536 935
+    clearance 28 px (to walls wall-1002)
+place.devils-finger  "Devil's Finger"  box 1643 1027.8 1837.6 1065.6  OK
+    its leader crosses the wall ledge-943
+    its leader crosses the wall wall-51050
+    its leader crosses the wall wall-t307f6.3
+    its leader crosses the wall wall-tc748a
+    place, class area (36 px), anchor 1251 1016
+    leader 1251,1016 1637.8,1040.4
+    clearance 76.2 px (to walls wall-t307f6.3)
+place.maison  "Maison de / Beaulaurand"  box 276.8 1388.8 463.2 1464.4  OK
+    its leader crosses the wall wall-t65635.1
+    place, class area (36 px), anchor 530 1152
+    leader 530,1152 476.2,1406.8
+    clearance 151.2 px (to walls wall-t65635.1)
+building.abbey  "Bellenorque Abbey"  box 1220.4 1546.7 1489.6 1582.4  OK
+    its leader crosses the wall ledge-971
+    its leader crosses the wall ledge-980
+    its leader crosses the wall wall-1012
+    its leader crosses the wall wall-951
+    its leader crosses the wall wall-962
+    its leader crosses the wall wall-t5832f.1
+    building, class building (34 px), anchor 1047 1064
+    leader 1047,1064 1203.7,1558.6
+    clearance 21.5 px (to label exit.zone_line:z45a)
+door.elevator  "Elevator"  box 822.1 1088.3 909.9 1115.6  OK
+    its leader crosses the wall wall-1006
+    its leader crosses the wall wall-51060
+    its leader crosses the wall wall-962
+    door, class door (26 px), anchor 1009 1070
+    leader 1009,1070 923.2,1097.4
+    clearance 0 px (to walls wall-t8f974)
+12 of 12 labels clear of grid lines, walls, room outlines, decoration (by 3 px), the frame's edge and water
