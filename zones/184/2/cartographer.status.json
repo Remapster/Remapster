@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-to-draw",
+   "text": "Three spiral stairs are left as plain floor. North-west and south-west: the flight starts at the east end of the curved ledge at 16 yalms and goes down clockwise (north) or anticlockwise (south) to 12 yalms at x=704, then on to 184/1. South-east: the flight starts in the east of the ring at 16 yalms and climbs anticlockwise over north (20) and west (24) to 28 yalms at x=1216 in the south, then on to 184/3. The treads show players which ring is a stair.",
+   "applies_to": {
+    "box": [
+     1162,
+     1162,
+     1270,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-over-way",
+   "text": "The line across the mouth of the west corridor (ledge-3) is the edge of the stair, about 26 yalms high, over the corridor at 16. People walk under it from the south room to the east corridor. The game map draws the same line. The room below is as wide as the stair, so there is no wall of its own to dash.",
+   "applies_to": {
+    "box": [
+     1176,
+     1250,
+     1204,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-top-open",
+   "text": "The upper stair ends at x=1216, y 1235 to 1270, where the data was cut: the passage to 184/3. It is open on purpose, though the floor east of it lies 12 yalms lower. Its piece of way (floor-6) lies over floor of this map and does not show in the preview. The game map has a line at the east of the ring, at about y=1219, which is left out: the stair starts there and is level with the floor.",
+   "applies_to": {
+    "box": [
+     1210,
+     1200,
+     1274,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "third-floor-left-out",
+   "text": "The ring of floor at 31.6 yalms over the south room and the patch over the south-east stair belong to 184/3 and are not drawn, as the surveyor suggested.",
+   "applies_to": {
+    "box": [
+     964,
+     1224,
+     1084,
+     1336
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-eyes",
+   "text": "The small circles in the middle of both stairs down are openings behind a rim about 1.5 yalms high. The floor seen in them belongs to 184/1. As the rim cannot be stepped over, they are neither floor nor marked as a hole. The same circle on the south-east stair is floor of this map.",
+   "applies_to": {
+    "box": [
+     684,
+     812,
+     724,
+     852
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plain-walls",
+   "text": "The bulges along the corridor and room walls are left out on purpose, so many traced lines are moved by up to about 6 px. The two corridors at the corner do not join: the band between them is wall, drawn as wide as on the game map, a little wider than in the data.",
+   "applies_to": {
+    "box": [
+     996,
+     740,
+     1052,
+     796
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-differences",
+   "text": "The block in the central hall has its true size from the data, larger than the square of the game map. The scalloped outline of the tower round the whole game map has no geometry and is not drawn. The round east room has a small hole down to 184/1, which the game map leaves out.",
+   "applies_to": {
+    "box": [
+     960,
+     960,
+     1088,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-parts",
+   "text": "The south-west rooms do not join the rest of this map: people reach them by the stairs from 184/1.",
+   "applies_to": {
+    "box": [
+     584,
+     968,
+     920,
+     1400
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "drawing.svg": "38865b9a702fc9274e24eeb0d883d02e9c8c425c"
+   }
+  }
+ ]
+}
