@@ -5,48 +5,44 @@
       "type": "door",
       "anchor": {
         "map": [
-          941,
+          960,
           896
         ]
       },
       "label": {
-        "text": "Lift",
+        "text": "Elevator",
         "offset": [
-          -68,
-          0
+          -87,
+          32
         ],
-        "align": "center"
+        "align": "center",
+        "rotate": -90
       },
-      "note": "brief: lift @096, to maps 9/12 and 9/13. The game map prints no name here. Outside the hall with a leader: it does not fit beside the lift without crossing a platform edge.",
-      "leader": {
-        "points": [],
-        "shape": "straight",
-        "start": "dot"
-      }
+      "note": "brief: lift @096; the text is the style guide's (E-10)"
     },
     {
       "id": "lift.east",
       "type": "door",
       "anchor": {
         "map": [
-          1107,
+          1088,
           896
         ]
       },
       "label": {
-        "text": "Lift",
+        "text": "Elevator",
         "offset": [
-          68,
+          72,
           0
         ],
-        "align": "center"
+        "align": "left"
       },
-      "note": "brief: lift @095, to maps 9/12 and 9/13. The game map prints no name here. Outside the hall with a leader: it does not fit beside the lift without crossing a platform edge.",
       "leader": {
         "points": [],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "brief: lift @095; the text is the style guide's (E-10)"
     }
   ],
   "units": "px"
