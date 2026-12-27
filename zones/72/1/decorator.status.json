@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names-in-ruins",
+   "text": "labels.json is empty on purpose: the game map prints no name inside the ruins and the brief lists no exit. Its only text is the title and, under it at about (1020, 384), the line ~Zhayolm Remnants~. That line belongs to the title banner, which mapgen adds, so it is no label here. If it should show, it needs a second line in the title.",
+   "applies_to": {
+    "box": [
+     760,
+     350,
+     1280,
+     420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-one-way-arrow",
+   "text": "No red arrow (E-09) at the 4.5 yalm drop to the south terrace. The data counts the terrace as reached, but I could not confirm that people can step over the edge. The arrow is also 112 px long and may not be made smaller, while the terrace is at most 62 px deep: it would run across the arc.",
+   "applies_to": {
+    "box": [
+     960,
+     1112,
+     1088,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platforms-no-water",
+   "text": "The three basins are drawn as platforms, a square with a disc, without water colour: neither the game map nor the water data has water there. The game map draws neither them nor the four large pillars; they are added because people find their way by them, and the brief has its teleporters at the two in the corners.",
+   "applies_to": {
+    "box": [
+     968,
+     1028,
+     1084,
+     1138
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-stairs-drawn",
+   "text": "The stairs behind the door at (1024, 960) climb from 0 to 4 yalms between y 938 and 918. The game map leaves this hall out; the data has it as walkable floor.",
+   "applies_to": {
+    "box": [
+     1008,
+     892,
+     1040,
+     964
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "decor.svg": "1f6abe02a5c14b9f958a58005631e39047c9a2d1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
