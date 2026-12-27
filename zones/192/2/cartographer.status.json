@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+    "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+    "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+    "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+    "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine-stairs",
+   "text": "The six machines in the hall are platforms about 2.5 yalms high. Their sides (and, for the two in the middle, their back) are drawn as short ledges. They are open on purpose where the stairs go up: the four in the corners towards the middle of the hall, the one at (544,1280) to the north, the one at (544,1344) to the south. Each has one flight of steps, about 4 px wide, that needs drawing. The loose ends that lint names there are these openings.",
+   "applies_to": {
+    "box": [
+     476,
+     1244,
+     612,
+     1380
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars-drawn",
+   "text": "The six closed squares in two rows are massive pillars that people walk round, not holes or rooms. The game map leaves them out. Their round lobes, about 1 px, are left out here.",
+   "applies_to": {
+    "box": [
+     502,
+     1289,
+     586,
+     1335
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors-as-wide-as-corridor",
+   "text": "The doors _5c3, _5c4, _5c6 and _5c7 fill their corridor but for 1 to 2 px on each side. Jambs that short would vanish in the wall line, so the opening is the corridor itself.",
+   "applies_to": {
+    "box": [
+     461,
+     1300,
+     622,
+     1462
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dwelling",
+   "text": "The cave behind the door _5ca is a furnished dwelling. The game lists no room there, so it is floor with rock walls, narrowed to the door. Its four small alcoves are left out, and the furniture has no lines. The drops reported inside it are furniture and hangings. The game map does not draw this cave.",
+   "applies_to": {
+    "box": [
+     830,
+     1032,
+     880,
+     1078
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-chambers-added",
+   "text": "The corridors, the square room and the round chamber south of the hall are walkable in the data and missing on the game map. The corridor ends at a plain wall in the east (614,1440). In the round chamber stands a closed stone dome, about 16 px wide, at (480,1504): no wall line is drawn for it, it could be a landmark.",
+   "applies_to": {
+    "box": [
+     460,
+     1382,
+     616,
+     1525
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "paved-strips",
+   "text": "The light strips along the straight walls in the caves are laid stone beside a built wall. The paving ends without a step, so there is no line at its edge.",
+   "applies_to": {
+    "box": [
+     728,
+     974,
+     1244,
+     1396
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-east",
+   "text": "Both ways to map 1 run on 32 px at the width of the corridor. On map 1 the northern one opens into a square room a few px past the cut; that room is not drawn here, as it belongs to map 1.",
+   "applies_to": {
+    "box": [
+     1368,
+     900,
+     1394,
+     1104
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+    "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+    "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+    "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+    "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+   },
+   "outputs": {
+    "drawing.svg": "4e44664f809c4ddb5430f184d7002ecd059f3cfb"
+   }
+  }
+ ]
+}
