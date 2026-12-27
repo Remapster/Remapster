@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ccee68e9f188693a4ef952d116be55c7506009d3",
+      "drawing.svg": "915f28caacccd8a8515cd619f342330c758d4690",
+      "labels.json": "2f78a272035a2ccb39e1e1395f95254cbb9b9ea3",
+      "map.svg": "4ac5ec65ae1a080ee752178e0018c38e322139fa"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-5/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The cave's mouth in Witchfire Glen looks shut"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-5/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The floor's angular holes cut into the edges of the ponds"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-7/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "hill-3's foot touches the field's wall"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-10/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The hut under the north wall of the south field is not drawn"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "E-12/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The hut's porch is not drawn"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "F-13/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The wooden bridge has the floor of grass"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 4 low, sent back from the cartographer"
+  }
+ ]
+}
