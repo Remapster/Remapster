@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.997; all floor 0.996); marked not floor, in none of these shares: 1109.7 m.u.² of reached floor: caves.ops[1] 1109.7 (ledges on the walls, corner beams and arch tops 5.8 to 11.5 yalms up: no way leads there, the floor below is what people walk); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "71761a3bf386521b43a36b0b4028b82c83e06572",
+    "frame.json": "9e34fc3b65e8d15b3d1555b42dc20d2382811767",
+    "walkable.geojson": "63e4ea03530e541c3472066d727d67530f0123af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-ledges",
+   "text": "The map has one floor. Everything in walkable.floor-L1 and floor-L2 from 5 yalms up, and the brief's upper pieces P1, P2, P482, P484 and so on ('crosses the floor'), is a ledge on the walls, a corner beam or an arch top 5.8 to 11.5 yalms up. No stair or ramp to them was seen. They are no bridges: draw no bar, no upper level and no dashed walls for them. The trim takes them away; the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     180,
+     150,
+     395,
+     365
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-exit-tail",
+   "text": "The exit z5sm to Western Altepa Desert lies in the tunnel at (122, 253) map units. The tunnel's floor runs on past it, west and then south to (95, 272), where the data ends. The game map ends its tunnel near the exit, at about x 112.",
+   "applies_to": {
+    "box": [
+     88,
+     246,
+     124,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-exit-tail",
+   "text": "The exit z5sw to Western Altepa Desert lies in the corridor at (284, 160) map units. The floor runs on past it, west and then south to (256, 176), where the data ends. The game map ends its corridor near the exit and draws no bend south.",
+   "applies_to": {
+    "box": [
+     251,
+     154,
+     285,
+     177
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-rocks",
+   "text": "Four groups of rocks stand at the sides of the cave tunnel, about at (120, 251), (137, 258), (156, 235) and (161, 256) map units. The small upper pieces there (P204, P333, P573, P956) are their tops, no floor level. The red spots in the picture are the hollow insides of rocks and roots cut at 3 yalms.",
+   "applies_to": {
+    "box": [
+     114,
+     230,
+     167,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-furniture",
+   "text": "Pillars, low stone blocks and pedestals stand along two sides of the four big halls and in the small ones; the trim cuts the tall pillars at 3 yalms. The short wall lines in the preview that stick into the halls come from them, not from walls. The regular notches in the edges of halls and corridors are the pilasters of the walls.",
+   "applies_to": {
+    "box": [
+     180,
+     188,
+     387,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-plates",
+   "text": "The round patterned discs on the floor are low plates one walks over (0.35 yalm high; the data names them 'switch', so probably the weight plates for the doors), no holes and no walls: at (266, 208), (272, 310), (320, 192), (256, 256), (384, 256) and (320, 320) map units. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     250,
+     188,
+     390,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "71761a3bf386521b43a36b0b4028b82c83e06572",
+    "frame.json": "9e34fc3b65e8d15b3d1555b42dc20d2382811767",
+    "walkable.geojson": "63e4ea03530e541c3472066d727d67530f0123af"
+   },
+   "outputs": {
+    "trim.json": "879c8e03c2dcf936fa5251a3acbd81dbb8315c0f"
+   }
+  }
+ ]
+}
