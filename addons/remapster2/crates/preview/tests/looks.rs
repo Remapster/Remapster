@@ -105,10 +105,6 @@ fn copy(from: &Path, to: &Path) {
 fn the_looks_are_as_they_were() {
     let folder = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("looks");
     let _ = fs::remove_dir_all(&folder);
-    fs::create_dir_all(folder.join("settings")).unwrap();
-    fs::write(folder.join("settings/default.toml"), SETTINGS).unwrap();
-    fs::write(folder.join("settings/my-words.toml"), WORDS).unwrap();
-    copy(&Path::new(THEMES).join("chalk"), &folder.join("themes/chalk")); // the map writes its own themes beside it
     let old = INDEX.replace(r#""zones": { "1": {"#, TONE);
     // As the maps of Dynamis are in the pack: on the ground of their paper.
     let brown = MAP.replacen("#edd08e", "#b99e80", 1);
@@ -128,15 +124,21 @@ fn the_looks_are_as_they_were() {
             let folder = &folder;
             s.spawn(move || {
                 let new = folder.join(format!("{name}.png"));
+                // Each has its own player: one writes a pin after a second, and another would show it.
+                let player = folder.join(format!("player-{name}"));
+                fs::create_dir_all(player.join("settings")).unwrap();
+                fs::write(player.join("settings/default.toml"), SETTINGS).unwrap();
+                fs::write(player.join("settings/my-words.toml"), WORDS).unwrap();
+                copy(&Path::new(THEMES).join("chalk"), &player.join("themes/chalk")); // the map writes its own themes beside it
                 let mut tool = Command::new(env!("CARGO_BIN_EXE_rm-preview"));
                 tool.current_dir(folder); // where it leaves its own theme
                 let pack = ["old", "named"].into_iter().find(|pack| name.starts_with(pack)).unwrap_or("pack");
                 tool.arg(folder.join(pack)).args("1-0 -10 10 20 0 960x540".split(' ')).arg(&new);
                 if options.contains("--theme ") || name.starts_with("test") {
-                    tool.arg("--themes").arg(folder.join("themes"));
+                    tool.arg("--themes").arg(player.join("themes"));
                 }
                 if name.starts_with("test") {
-                    tool.arg("--player").arg(folder.join("settings"));
+                    tool.arg("--player").arg(player.join("settings"));
                 }
                 let done = tool.args(options.split(' ')).output().unwrap();
                 let said = String::from_utf8_lossy(&done.stderr);
