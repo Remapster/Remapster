@@ -1,0 +1,108 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2cda31aba9d80a9ce9504bab1b3f6846ff4e9688",
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no name inside the map, only the title and the line ~Eighth Floor~ under it, which belongs to the title mapgen adds. There are no exits, and passages get no name (E-04).",
+   "applies_to": {
+    "box": [
+     464,
+     384,
+     1584,
+     1584
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-outline",
+   "text": "The thin scalloped ring round the floor is the tower's outline, as the game map draws it. This map's data has no such shape, so it is traced from the game map, made symmetric round the tower's centre at (1024, 1024). It lies up to about 10 px from the game map's line. It is not a wall people reach.",
+   "applies_to": {
+    "feature": "tower-outline"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grating",
+   "text": "The circle in the round room is the edge of the sunken grating round the hole, seen in the texture map. The game map does not draw it; it is there to explain the hole. It has no fill, though decor-check speaks of one.",
+   "applies_to": {
+    "feature": "grating"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northwest-treads",
+   "text": "Three treads of the stair down lie north of y 832, on the floor of map 157/7 that fades out, so that the stair does not seem to end at the cut. They stop where the fade begins, as compose does not fade treads.",
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     853,
+     892
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2cda31aba9d80a9ce9504bab1b3f6846ff4e9688",
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   },
+   "outputs": {
+    "decor.svg": "aff4015faaf9584143b51ad6de8039bd2cb14545",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
