@@ -21,12 +21,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "25c4b00b78b740e66c1bc62f194a53e46ad07fb2",
+    "drawing.svg": "8014d7158b220dcecd6e72a881d24a7c8bd8025f",
+    "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+    "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+    "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "upper-river-bridge",
-   "text": "Remark upper-river-bridge: the bridge stays as the cartographer drew it. The river is one shape that runs on beneath it; the bridge's floor covers the water.",
    "applies_to": {
     "box": [
      1114,
@@ -35,6 +52,8 @@
      598
     ]
    },
+   "id": "upper-river-bridge",
+   "text": "Remark upper-river-bridge: the bridge stays as the cartographer drew it. The river is one shape that runs on beneath it; the bridge's floor covers the water.",
    "for": [
     "reviewer",
     "cartographer"
@@ -44,8 +63,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "orastery-gold",
-   "text": "R-06 fills the Orastery with gold, so no stairs, room or door gap show there. The two inner lines beside the outside stairs show down to y 904, open at the north (F001). Two dashed lines from the hall to the south door (602,949) show the covered way to the half ring (F007, E-08). The game map does not draw these two.",
    "applies_to": {
     "box": [
      546,
@@ -54,6 +71,8 @@
      964
     ]
    },
+   "id": "orastery-gold",
+   "text": "R-06 fills the Orastery with gold, so no stairs, room or door gap show there. The two inner lines beside the outside stairs show down to y 904, open at the north (F001). Two dashed lines from the hall to the south door (602,949) show the covered way to the half ring (F007, E-08). The game map does not draw these two.",
    "for": [
     "reviewer"
    ],
@@ -62,8 +81,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "southwest-coast",
-   "text": "The data ends the west shore at a tile edge at (243,1728), and the game map fades out there. The coast from there to the map's edge is drawn by eye, so that the land west of the bay closes.",
    "applies_to": {
     "box": [
      0,
@@ -72,6 +89,8 @@
      1826
     ]
    },
+   "id": "southwest-coast",
+   "text": "The data ends the west shore at a tile edge at (243,1728), and the game map fades out there. The coast from there to the map's edge is drawn by eye, so that the land west of the bay closes.",
    "for": [
     "reviewer"
    ],
@@ -80,26 +99,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "shop-names",
-   "text": "The game map prints the shop names partly on water. N-06 keeps names off water, so they stand on the capes and the west shore with leaders. Only the smallest type fits Hohbiba-Mubiba's and Guruna-Maguruna there, so all four shops have it, to be lettered alike (F003).",
-   "applies_to": {
-    "box": [
-     148,
-     846,
-     1370,
-     1216
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "residential-arch",
-   "text": "The game map draws a small half circle across the mouth of the way to the Residential Area: an arch people walk under. It is left out, as a line across the way would look like a wall.",
    "applies_to": {
     "box": [
      1580,
@@ -108,6 +107,8 @@
      460
     ]
    },
+   "id": "residential-arch",
+   "text": "The game map draws a small half circle across the mouth of the way to the Residential Area: an arch people walk under. It is left out, as a line across the way would look like a wall.",
    "for": [
     "reviewer"
    ],
@@ -116,8 +117,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "islet-lines",
-   "text": "The lines of the five islets and of the lighthouse island have full strength. S-02 gives parts nobody can reach half the opacity: data-unreached=\"1\" on wall-t8fd25, wall-td1238, wall-t38f47, wall-t89e15, wall-t9d735 and wall-t1f6b6 does it.",
    "applies_to": {
     "box": [
      131,
@@ -126,12 +125,50 @@
      1964
     ]
    },
+   "id": "islet-lines",
+   "text": "The lines of the five islets and of the lighthouse island have full strength. S-02 gives parts nobody can reach half the opacity: data-unreached=\"1\" on wall-t8fd25, wall-td1238, wall-t38f47, wall-t89e15, wall-t9d735 and wall-t1f6b6 does it.",
    "for": [
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "labels-as-before",
+   "text": "Remark labels-as-before sets the place, type and leader of 11 names, and they are taken over exactly. So shop names on open water, the smaller type of Fishmonger Landing and the Lighthouse without a leader are meant. The four shops are lettered alike, in the building type (F003). The leader check flags five dots as off a room's measured floor; they stand in the middle of the drawn shapes, as the remark asks. water-names.json suggests another place for Blacktea River; the remark keeps it where it is.",
+   "applies_to": {
+    "box": [
+     352,
+     352,
+     1840,
+     1920
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "root-feet",
+   "text": "The game map and the height map show both roots at the residential gate with a round foot. wall-t94405 and wall-t7c176, with floor-17 and floor-18, have a cornered one, at (1529,458) to (1558,458) and (1629,458) to (1659,458). The decor's round roots cover it; a round line there would fit them exactly.",
+   "applies_to": {
+    "box": [
+     1526,
+     444,
+     1662,
+     470
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -151,6 +188,24 @@
    "outputs": {
     "decor.svg": "6e1a8d6c94f6ad0c809f7cc87e91447e365078fe",
     "labels.json": "acead1faf7b51d2bb902c6ff96539d527fb03e6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "25c4b00b78b740e66c1bc62f194a53e46ad07fb2",
+    "drawing.svg": "8014d7158b220dcecd6e72a881d24a7c8bd8025f",
+    "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+    "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+    "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+   },
+   "outputs": {
+    "decor.svg": "303422890ba9eec9742c23b1ae4a1eacae1f276b",
+    "labels.json": "077e6fe8a547330f6f1267d1c0b6bf4fe8246710"
    }
   }
  ]
