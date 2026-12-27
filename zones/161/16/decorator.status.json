@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e00e9ac6c22fae0214ad7a14e989a7bdffbfaab6",
+    "edges.geojson": "6a507609bf5d95a0852922f5fc08f7597ebbdef6",
+    "features.geojson": "2c1475e0f8fa40b9606e97bfa20bb345cd1325ff",
+    "frame.json": "723f44083a3e4e7bbdc38da08ba36d36588aacbb",
+    "trim.json": "32ad1179a6be546c8006ec8220d0cc18ea20e491",
+    "walkable.geojson": "fe2d40e8cbbc9648eb158a8bbfc4fc9f80f40386"
+   }
   }
  ],
  "handoff": [
   {
    "id": "stairs-not-ramps",
-   "text": "The four climbs from the sunken ways are stairs, not smooth ramps: mg view shows about eight stone steps in each (seen from 998,955 north; 1030,998 east; 986,1030 south; 955,986 west). The height map smooths them. They have stair lines, four each at 4 px apart (F-08), in the decor. The floorplan needs no change.",
+   "text": "The four climbs from the sunken ways are stairs: mg view shows stone steps in each, though the height map smooths them. Each has four stair lines at 4 px apart (F-08), fewer than its steps. The cartographer agrees since r1.",
    "applies_to": {
     "box": [
      916,
@@ -35,7 +48,6 @@
     ]
    },
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
