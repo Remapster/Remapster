@@ -22,6 +22,24 @@
     "H-8": "both ways to map 192/3 run on, open, and fade out"
    },
    "summary": "The map matches the game map and adds the way down to Toraimarai Canal, the four pillars and the teleporter platform, all of which the data has. Walls join, every doorway is open, and both ways south and the exit are open and fade out. No faults found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:21Z",
+   "reviewed": {
+    "decor.svg": "b4486b5e139d559516b468ef2ef0b60ab842d8f0",
+    "drawing.svg": "7f95dd8c0bd10d1a663d413c2d878565c37275fa",
+    "labels.json": "c6bafe466be2b2dce341814cd580c1e904f8d954",
+    "map.svg": "ed9a89e91607f952ed212acdf994bcec3b7060d8"
+   },
+   "coverage": {
+    "H-6": "unchanged: both chambers, the platform and the way down join, door _5c9 open",
+    "H-7": "unchanged: hall closed and joined, four pillars; no trace of the label",
+    "I-7": "Rose Tower is gone and left nothing behind; the four cells and their doorways are whole; _5cj and _5ck are no wall openings, so no line is right",
+    "H-8": "unchanged: both ways to map 192/3 run on, open, and fade out"
+   },
+   "summary": "The label Rose Tower is gone, as asked, and nothing else on the map changed. Walls, doorways, both ways south and the exit are as sound as in the last review. No faults found."
   }
  ],
  "findings": [
@@ -51,6 +69,13 @@
      "changed": [
       "place.rose-tower"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "place.rose-tower is out of labels.json and off the map, the paper there is clean, and the exit label Toraimarai Canal is unchanged"
     }
    ],
    "role": "decorator",
@@ -68,7 +93,7 @@
    "category": "wrong",
    "title": "\"Rose Tower\" names one hall here, but it is the name of two whole maps",
    "text": "The game map prints ~Rose Tower~ under the title, as the name of the whole map, and it prints the same name on 192/3. The label place.rose-tower stands beside the hall of 192/4 as if only that hall were the Rose Tower. A player who comes from 192/3, which is the same tower and has no such label, reads it as a new place. The other maps leave out the name under their title as well: ~Lily Tower~ on 192/1, ~Beetle's Burrow~ on 192/2. Right is the same on all four (Z-01), and the title is mapgen's (N-12): take the label place.rose-tower out of labels.json on 192/4. The exit label Toraimarai Canal stays as it is.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
