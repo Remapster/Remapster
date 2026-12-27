@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "29/2",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -66,6 +66,65 @@
     "M-11": "south-east corner of the coast closed; the walkable-looking corner further south has no floor in this data and is not on the game map"
    },
    "summary": "The 16 walkable islands are all there, closed, and on their true rims, and the floor, tones and positions agree with the data and the game map. The faults are in the scenery nobody reaches: one hill line of the game map breaks off in the south, and a few lines look built or are cut off square."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:51Z",
+   "reviewed": {
+    "decor.svg": "32a93a9de355a28e566fd967202772e78fe9af9f",
+    "drawing.svg": "22fc6d6f4895e9f50e1444581443cac325f44a3b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "eb3dee70736395245974630b05baf100f59c92b0"
+   },
+   "coverage": {
+    "G-6": "north rim of island-1 unchanged and clean",
+    "H-6": "north-west tip of island-10 unchanged, closed",
+    "G-7": "island-1 whole and closed, unchanged",
+    "H-7": "west side of island-10 clean; the top of the central coast in the south moved by a hair only and is joined",
+    "I-6": "north rim of island-10 with its notch, unchanged",
+    "J-6": "island-5 closed, unchanged",
+    "I-7": "island-10's bend and island-16 unchanged and closed",
+    "J-7": "island-8 with its four notches unchanged; the coast's tip in the south-east is still joined",
+    "K-6": "west part of island-11 unchanged",
+    "L-6": "east rim of island-11 with its notch, unchanged",
+    "K-7": "island-15 unchanged and closed; coast corner in the south-west joined",
+    "L-7": "south tip of island-11 and west side of island-3 unchanged",
+    "F-7": "rims of island-2 and island-1 unchanged",
+    "E-8": "island-12 unchanged and closed; still nothing that says where the zone marker south of it leads (F007)",
+    "F-8": "island-14 unchanged and closed",
+    "M-7": "island-3 whole and closed, unchanged",
+    "L-8": "north-east coast unbroken, its small bends redrawn by compose within a px or two",
+    "M-8": "south tip of island-3 unchanged",
+    "G-8": "west coast and hill line unbroken, only compose's small bends differ",
+    "H-8": "coast and hill line keep apart, nothing touches",
+    "G-9": "coast as before, unbroken",
+    "H-9": "the west end of wall-19 and wall-20 is round and uneven now, like rock; the two stay apart",
+    "I-8": "north coast as before; the top of wall-19 and wall-20 has soft bends now",
+    "J-8": "coast, hill line and plateau unbroken and apart",
+    "I-9": "wall-19 and wall-20 bend softly in every leg, corners round, closed and nowhere touching",
+    "J-9": "L-shaped plateau, mound ring and the north end of wall-18 as before, clean",
+    "K-8": "plateau in its bay as before, clear of the coast all the way round",
+    "K-9": "both round hills and the long hill line as before, clean",
+    "L-9": "east bay as before, unbroken",
+    "C-9": "island-9 closed, unchanged",
+    "C-10": "the platform is laid floor with a straight edge now, under the marker; the rim stays closed round it",
+    "D-10": "east half of island-13 closed; the rim joins the platform's edge",
+    "I-10": "east end of wall-27 has the game map's small bay now and tapers",
+    "J-10": "both ends of wall-18 as before, at the cut of the data",
+    "M-9": "island-6 closed, unchanged; F007 waits for the editors",
+    "L-10": "coast and hill line apart and unbroken",
+    "M-10": "east coast with its notch as before",
+    "G-10": "coast has the game map's bays now, and the hill line beside it runs on and keeps clear of it",
+    "H-10": "wall-22 runs on past the cut along the game map's line and tapers at 962,1335; wall-27 is wavy like the rest",
+    "G-11": "the coast's end bends softly and tapers, as on the game map",
+    "H-11": "south end of wall-27 tapers after its small bay",
+    "K-10": "hill lines and plateau as before; both ends of hill-arc are still cut off square",
+    "K-11": "south end of the plateau closed, as before",
+    "L-11": "the hooks are gone, both lines taper out side by side with a clear gap",
+    "M-11": "south-east corner of the coast closed, as before"
+   },
+   "summary": "The map is sound: 16 closed islands on their true rims, and the central land now reads as natural rock and runs out in the south as on the game map. Five of the seven findings are fixed. What is left is one short hill line with square ends, and the editors' question about the two zone markers."
   }
  ],
  "findings": [
@@ -85,7 +144,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the lines round the inner plateau look built",
@@ -108,6 +167,13 @@
       "wall-19",
       "wall-20"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-19 and wall-20 bend softly in every leg and have round corners; they stay closed, in place and apart, and read as rock"
     }
    ]
   },
@@ -126,7 +192,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "a hill line of the game map breaks off at the data's cut",
@@ -148,6 +214,13 @@
      "changed": [
       "wall-22"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-22 runs on past the cut with the bulge and bends of the game map and tapers at 962,1335, clear of wall-17"
     }
    ]
   },
@@ -167,7 +240,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the lines drawn by the game map alone are too straight",
@@ -190,6 +263,13 @@
       "wall-17",
       "wall-27"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the southern coast and wall-27 have the game map's small bays, and no change of hand shows at the cut any more"
     }
    ]
   },
@@ -209,7 +289,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "small hooks at two line ends in the south-east",
@@ -232,6 +312,13 @@
       "wall-17",
       "wall-22"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both hooks are gone and both ends taper; 1518,1398 for wall-17 is a good end, as it keeps clear of wall-22"
     }
    ]
   },
@@ -250,7 +337,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the paved platform is drawn as natural ground",
@@ -274,6 +361,13 @@
       "wall-28",
       "wall-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the platform is laid floor with a straight built edge under the marker, and the rim joins it without a gap; no ledge is right at a kerb of about 1 yalm that people walk over"
     }
    ]
   },
@@ -292,7 +386,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "both ends of hill-arc are cut off square",
@@ -311,6 +405,13 @@
      "by": "decorator",
      "reply": "partly",
      "text": "Not tapered yet. I tried rm-s-decoration on the layers water, landmarks and decorations: compose draws it as an even stroke with round ends each time, thinner and paler than the walls beside it, and never as a wall. So the line is handed to the cartographer as a wall line, with its points, in the handoff hill-arc. Until that wall is in the floorplan my line stays as it was, square ends included, so that the hill is not missing; then I take it out."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "the square ends are still there, but the decorator has no class that tapers, so this is a duplicate of the new finding for the cartographer, 'hill-arc needs to be a wall line to taper', which carries its points"
     }
    ]
   },
@@ -335,6 +436,43 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json is still empty and the two zone markers still stand in the open air; it waits for the editors"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "K-10/a4",
+   "box": [
+    1346,
+    1290,
+    1397,
+    1337
+   ],
+   "ids": [
+    "hill-arc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "hill-arc needs to be a wall line to taper",
+   "text": "The hill line at 1350,1316 to 1393,1333 is a decor shape with two square ends in the open, while every other open line tapers (W-10). The decorator tried rm-s-decoration on three layers and compose tapered it on none, so it has to come from the floorplan. Right is a line of class rm-s-wall on walls, with data-unreached, along the points in the decorator's handoff hill-arc: 1350,1316, 1358,1311, 1364,1303, 1371,1296, 1381,1294, 1389,1297, 1393,1308, 1391,1318, 1391,1323, 1393,1333. Place and shape stay as they are. Once it is there the decorator takes the decor shape hill-arc out, so that the line is not drawn twice. This takes the place of F006.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

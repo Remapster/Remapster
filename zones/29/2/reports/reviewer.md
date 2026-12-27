@@ -1,20 +1,14 @@
-# Review r0 of 29/2, Riverne - Site #B01
+# Review r1 of 29/2, Riverne - Site #B01
 
-All 50 cells were looked at. The 16 walkable islands are complete and closed. On seven of them the rim was also compared with walkable.geojson, and it agrees apart from the notches, which are cracks about 5 to 8 yalm deep and are on the game map too.
+All 45 cells of this review were looked at. F001 to F005 are fixed. Nothing else on the map got worse: apart from the lines that were changed, only the small bends compose gives the coast differ.
 
-There are seven findings: one medium for the cartographer (a hill line in the south that breaks off), four low for the cartographer, one low for the decorator, and one for `data`.
+Left are one low finding for the cartographer and one for `data`:
+
+- **hill-arc** still ends square. The decorator cannot taper it and handed it to the cartographer. F006 was for the decorator, so I withdrew it and raised the same fault for the cartographer. As it is low, the loop may end before it is fixed.
+- **F007**: two zone markers (zones 31 and 25), but no exit in the data.
 
 ## Unsure
 
-- **The way out.** The data has two zone markers (zones 31 and 25) but no exit. I could not tell from this folder whether they belong to this map.
-- **How players get from island to island.** Nothing joins the 16 islands on foot in the data, and the map does not say how to move between them. The style guide lists signs for warps as not built yet, so this is no finding.
-- **The flat sheets.** The surveyor treats the flat, invisible floor under each island as not floor. Nothing is drawn at most of the points sampled, and the game map ends at the same rims, so I agree; it was not tested in the game.
-- **The hills of the central land.** The game map has a second line along the hills and a gap through the northern hill (H-8). The height map shows no such gap, so I accept the drawing as it is.
-- **Severity of the broken hill line.** Nobody can walk there, so it misleads no player; it is medium because a line of the game map is plainly missing.
-
-## The tools' output
-
-- `lint`: eight loose ends, all at the cut of the data or where the game map's lines run out. Three of them are in findings.
-- `reach`: 16 separate islands, all marked as meant; the reason holds.
-- `drops`: the ones beside walked floor that I sampled lie in the cracks at the notches or just inside the rims. I did not go through all 584.
-- `doors`, `labels`, `leaders`, `decor-check`: nothing to look at.
+- **The way out.** I still cannot tell from this folder whether the two zone markers belong to this map or to the zone's other one.
+- **The flat sheets.** That the invisible sheets under the islands are not floor is the surveyor's judgement. I agree with it, but it was not tested in the game.
+- **Drops.** The tool still lists 584 beside walked floor, as many as in r0. I sampled them then and did not go through them again.
