@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+    "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+    "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+    "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+    "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+    "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief lists no exits or passages.",
+   "applies_to": {
+    "box": [
+     690,
+     710,
+     1305,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The height changes in the tunnels near (905, 1050), (1155, 1150), (975, 895) and (1030, 980) are ramps: the texture shows bare rock with no lines across the climb, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     880,
+     850,
+     1190,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crystals-at-dead-ends",
+   "text": "In 3D a small violet crystal stands in each of the two dead ends, about (1036, 910) and (972, 970), within 6 px of the zone_to and zone_from_2 markers. The game map draws neither, so they are left out. If the editors want them, the crystal stencil fits there, but the markers would lie over it.",
+   "applies_to": {
+    "box": [
+     944,
+     864,
+     1072,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+    "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+    "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+    "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+    "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+    "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+   },
+   "outputs": {
+    "decor.svg": "3ef46003daa1a71993f160ded120e2582e7ff2ae",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
