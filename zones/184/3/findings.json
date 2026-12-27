@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "184/3",
- "next_id": 3,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -103,6 +103,108 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-10",
+   "box": [
+    1160,
+    1216,
+    1216,
+    1273
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "the stairs down to 184/2 stop halfway",
+   "text": "The stair lines cover only the south-east quarter and end at x 1216. The flight goes on down through the south-west quarter (floor-5), from 28 to about 24 yalms by the data of 184/2, but is drawn as plain floor and reads as a landing. 184/2 draws lines on its stairs down as far as the ledge that covers them, at (704, 832) and (704, 1216). Right: the lines go on over floor-5 to the ledge at (1180, 1220) (F-08, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    967,
+    967,
+    1081,
+    1081
+   ],
+   "ids": [
+    "wall-tb970d"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "the central pillar has another shape than on 184/1 and 184/2",
+   "text": "The same pillar is a plain square on 184/1 (wall-t66b3a) and 184/2 (wall-td7f87), 966 to 1082 both ways, and has cut corners here. The game map draws a square on all three. Right: the same square as on the other two (Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    900,
+    390,
+    1150,
+    440
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "the name Third Floor is missing",
+   "text": "The game map prints ~Third Floor~ under its title, near (1024, 416). 184/15 has its own, Basement, as a place label at (1024, 416); 184/1, 184/2 and 184/3 have none. Right: \"Third Floor\" in the same type at the same position as Basement on 184/15 (N-03, Z-01).",
+   "status": "open"
   }
  ]
 }
