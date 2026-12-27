@@ -1,13 +1,11 @@
-# Decorator, 54/10, round r1
+# Decorator, 54/10, round r2
 
-- **F005**, fixed: the pocket of sea between the eastern wreck and the shore is filled.
-- **F006**, fixed: the east coast starts north of the way to 54/1 and no longer crosses it.
-- The new ledges, door jambs and the moved `ledge-10` in the floorplan asked for no change in the decor.
+- **F008**, fixed: the outer coast has full strength, as on the maps beside it. The short piece by the eastern wreck's stern (`coast.stern`) too. The short lines beside reef nobody reaches stay pale.
 
 ## The decor as a whole
 
 - **Water**: the sea between the reefs, and the pools in the land. Rocks and land stay paper.
-- **Coast**: the outer coast of the game map, in pale lines, as the floorplan has none there.
+- **Coast**: the outer coast of the game map, as strong as the walls, because the floorplan has none there.
 - **Stairs**: seven short flights on the decks of the three wrecks, from the texture map.
 - **Drops**: two one-way arrows at the high ledges by the footbridge.
 - **Labels**: none. The game map prints only its title, and the map has no exits.
