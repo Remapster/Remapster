@@ -1,0 +1,204 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+    "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+    "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+    "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+    "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "modules-regular",
+   "text": "The map is built of repeated modules (towers, corner rooms, round junctions, halls). Each module is drawn once and placed on the measured grid, so walls lie up to about 3 px off the data where small frames, wall columns and corner bumps are left out. Neighbouring small rooms share one wall line with the corridor, as on the game map.",
+   "applies_to": {
+    "box": [
+     410,
+     480,
+     1640,
+     1635
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-arms-one-side",
+   "text": "The game map shows an arm with a round end on two opposite sides of each tower. The data has floor on one side only (north tower west, west tower south, east tower north, both southern towers east). Only that arm is drawn; the other side ends in a closed stub.",
+   "applies_to": {
+    "box": [
+     410,
+     480,
+     1640,
+     1635
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shafts-are-pits",
+   "text": "The open shaft in each of the five tower rings is marked as a pit. Under the north tower lies a second ring 16 yalm down, but it has the same opening, so no walkable floor lies under the shaft itself; it is drawn like the other four. The lower ring lies wholly under the upper one and is not drawn.",
+   "applies_to": {
+    "box": [
+     992,
+     544,
+     1056,
+     608
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-shaft-platform",
+   "text": "The walkable data has a small round platform with a walkway from the south inside the middle shaft, so the pit goes round it. The texture shows only a ring and two rails there. The game map draws a plain ring.",
+   "applies_to": {
+    "box": [
+     1004,
+     1068,
+     1044,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "galleries-left-out",
+   "text": "The ledges 16 yalm up in the north hall and the south hall are left out on purpose: they lie on top of the colonnade, no stairs to them were found, the game map does not draw them, and they would hide the hall floor people walk on.",
+   "applies_to": {
+    "box": [
+     1002,
+     864,
+     1046,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-level-rooms",
+   "text": "Four rooms on two levels, at (896,1024), (896,1216), (1152,1024) and (1152,1216). The lines inside are drops: the north and south parts lie at 6 yalm, the west and east parts at 0, and a middle deck at 3 joins the ramps. All four are turned the same way, so the eastern ones are not the mirror of the western ones. The game map draws these rooms empty.",
+   "applies_to": {
+    "box": [
+     867,
+     998,
+     1181,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps",
+   "text": "Ramps or stairs, left as plain floor between two drop lines: two in every corner room (0 to -2 yalm), two in each sunken room (0 to -4) and one at each corner of its inner square (-4 to -5), and the two long ones north of the north hall (0 to -6) at (1024,752) and (1024,848). Check in the texture whether they have steps.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing-bridges",
+   "text": "The bridges at 6 yalm over the crossings at (896,1088), (896,1152), (1152,1088) and (1152,1152) are drawn 8 px wide, about 2 px wider than the deck, so that floor shows between their edges. The game map draws plain crossings.",
+   "applies_to": {
+    "box": [
+     882,
+     1074,
+     1166,
+     1166
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label-over-arm",
+   "text": "At its starting place the exit's label lies over the round end of the southwest tower's arm. It needs another place or a narrower wrap.",
+   "applies_to": {
+    "box": [
+     882,
+     1500,
+     1170,
+     1590
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+    "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+    "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+    "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+    "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+   },
+   "outputs": {
+    "drawing.svg": "1e07a1de32482d3f996418ce15e7343e799e08a2"
+   }
+  }
+ ]
+}
