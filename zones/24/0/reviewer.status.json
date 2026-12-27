@@ -1,0 +1,55 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "90238b854d039ce8867144a2f99194c641a6147a",
+      "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+      "labels.json": "92e63cd928cd22c275943159cf7a103b3b4e638b",
+      "map.svg": "d9be9b4ef4fee652914b9ec7474015bcbe0fd64c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-7/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "tree-4 stands in the only ramp of its bank"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  }
+ ]
+}
