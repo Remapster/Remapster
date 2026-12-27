@@ -131,6 +131,8 @@ class Labels:
 
     @staticmethod
     def save(bundle, data, state):
+        if 'labels' not in state:
+            return {}
         old = parsed('labels.json', data['labels.json']) if data['labels.json'] else {'labels': [], 'units': 'px'}
         was, was_gone = ({e['id']: e for e in old.get(k, []) if 'id' in e} for k in ('labels', 'removed'))
         mine = [e for e in state.get('labels', []) if FROM not in e]
@@ -270,29 +272,41 @@ def _three(base, mine, now, same):
     return mine, not same(now, base)
 
 
+def _ids(*lists):
+    """Whether these are lists of things with an id of their own, so that each can count for itself."""
+    return all(isinstance(xs, list) and all(isinstance(x, dict) and isinstance(x.get('id'), str) for x in xs) and
+               len({x['id'] for x in xs}) == len(xs) for xs in lists)
+
+
+def _merged(was, mine, new, same):
+    """([what counts], [ids that both changed]) of three {id: thing}: the files' in their order, then what the person added."""
+    out, both = [], []
+    for i in dict.fromkeys([*new, *mine, *was]):
+        got, clash = _three(was.get(i), mine.get(i), new.get(i), same)
+        both += [i] if clash else []
+        out += [got] if got is not None else []
+    return out, both
+
+
 def rebase(state, base, now):
     """(the person's `state` on the state `now` of the files, [what both changed]). `base` is the state that the person began from.
-    What the person changed stays; what only the files changed is taken. A label counts as one thing, by its id."""
-    out, both = {}, []
-    was, mine, new = _placed(base), _placed(state), _placed(now)
+    What the person changed stays; what only the files changed is taken. A label counts as one thing, by its id, and so does each
+    entry of another list whose entries have one. A key that `state` does not have was not changed."""
+    out, mine = {}, {**base, **state}
     same = lambda a, b: (a and a[0]) == (b and b[0]) and _plain(a and a[1]) == _plain(b and b[1])
-    lists = {'labels': [], 'removed': []}
-    for i in [*new, *(i for i in mine if i not in new), *(i for i in was if i not in new and i not in mine)]:
-        got, clash = _three(was.get(i), mine.get(i), new.get(i), same)
-        if clash:
-            both.append(i)
-        if got:
-            lists[got[0]].append(got[1])
-    lists['labels'].sort(key=lambda e: FROM in e)      # as the state has them: those of compose last
-    for k in dict.fromkeys([*now, *state, *base]):
-        if k in lists:
-            out[k] = lists[k]
-            continue
-        got, clash = _three(base.get(k), state.get(k), now.get(k), lambda a, b: a == b)
-        if clash:
-            both.append(k)
-        if got is not None:
-            out[k] = got
+    placed, both = _merged(_placed(base), _placed(mine), _placed(now), same)
+    for k in dict.fromkeys([*now, *mine]):
+        three = [x.get(k) for x in (base, mine, now)]
+        if k in ('labels', 'removed'):            # those of compose last, as `read` has them
+            out[k] = sorted((e for where, e in placed if where == k), key=lambda e: FROM in e)
+        elif any(three) and _ids(*(x or [] for x in three)):
+            out[k], clash = _merged(*({x['id']: x for x in xs or []} for xs in three), lambda a, b: a == b)
+            both += clash
+        else:
+            got, clash = _three(*three, lambda a, b: a == b)
+            both += [k] if clash else []
+            if got is not None:
+                out[k] = got
     return copy.deepcopy(out), both
 
 
