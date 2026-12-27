@@ -21,6 +21,19 @@
     "184/3": 2,
     "184/15": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:31Z",
+   "reviewed": {
+    "184/1": "460e6c85fd7ec9f9d8636d672c01f83bc3758f8b",
+    "184/15": "cf33fae12fa5149670d4b69c631b690970e2ec0f",
+    "184/2": "5167356f213f09f60b51666fc88ce3dc403d0383",
+    "184/3": "0d900a362635f4daa7b8e4e65307a6e32b18cbb8"
+   },
+   "summary": "All eight findings are fixed. The four maps now look drawn by one hand: built walls and floor, the same pillar and tower outline, a floor name on each. The passages and stairs line up and are open from both sides. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -80,7 +93,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the basement is drawn as a cave, the floors above it as built",
@@ -92,6 +105,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All floor and walls are in the built classes, with straight corridors and round halls as arcs, as on the three floors above. Compared with 184/1 at both passages: at (1024, 704) the sides are x 1005 and 1043 here and 1009 and 1039 there, the wider stairs beginning at the seam; at (768, 1088) they are 749 and 787 against 750 and 787. Both are open on both maps."
     }
    ]
   },
@@ -114,7 +134,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the stairs up to 184/3 are closed at their foot",
@@ -126,6 +146,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The south-east quarter is plain main floor, open to the east corridor and to the foot of the stairs. The line at x 1216 is the end of the upper flight, 12 yalms over that floor, and is right. No dashes are needed: the west corridor visibly runs under the flight's edge."
     }
    ]
   },
@@ -145,7 +172,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the stairs down to 184/2 stop halfway",
@@ -157,6 +184,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The stair lines run on over the south-west quarter to the curved ledge, in the same fan, and meet the flight 184/2 draws there."
     }
    ]
   },
@@ -176,7 +210,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the central pillar has another shape than on 184/1 and 184/2",
@@ -188,6 +222,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The pillar is a square, 966 to 1082 both ways, as on 184/1 and 184/2."
     }
    ]
   },
@@ -207,7 +248,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the tower's outline has another line style than on the other maps",
@@ -219,6 +260,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline has the same class and paleness as on the other three maps."
     }
    ]
   },
@@ -235,7 +283,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the name First Floor is missing",
@@ -247,6 +295,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "First Floor stands at (1024, 416), in the type and size of Basement on 184/15."
     }
    ]
   },
@@ -263,7 +318,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the name Second Floor is missing",
@@ -275,6 +330,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Second Floor stands at (1024, 416), in the type and size of Basement on 184/15."
     }
    ]
   },
@@ -291,7 +353,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the name Third Floor is missing",
@@ -303,6 +365,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Third Floor stands at (1024, 416), in the type and size of Basement on 184/15."
     }
    ]
   }
