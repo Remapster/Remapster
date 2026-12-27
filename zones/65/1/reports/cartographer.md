@@ -1,20 +1,29 @@
-# Report: 65/1, r0
+# Report: 65/1, r1
 
-First round: no remarks and no findings to answer.
+## This round
+- F001, fixed: Both tunnels are open and about 13 px wide up to x 864 and x 928, with a short way beyond as context floor. wall-38 is now in three parts.
+- F002, fixed: A ledge now runs from (1113, 928) down to wall-58 at (1107, 939).
+- F003, fixed: One line now goes round the corner, open in the east at (1164, 881). ledge-45 is part of ledge-30.
+- F004, fixed: All the edges you name have their ledge, joined to the line that stopped there. The bank of the mound at I-8 goes on under the footbridge as a hidden line. At F-9 both ledges end at the sides of the plank, which stays an opening. I looked for more of the same and found three: the bank at I-8 from (1206, 1076) up to (1198, 1055), the bank at F-9 from (724, 1112) to (701, 1101), and the step between the east terrace and the tunnel mouth at K-9, 3.7 yalm (ledge-164).
+- F006, fixed: A ledge now runs from ledge-79.1 at (665, 1056) up to wall-89 at (661, 1047).
+
+The ledges beside the water were missing because my search for drops had skipped a band along the water. I went over the whole map again for drops without a line.
+
+With these ledges, some terraces at I-7 and K-9 have drops all round and no way up. The handoff names them.
 
 ## What I drew
 - One floor for the whole map, as natural ground, with natural walls round it. The outline follows the walkable floor and is smoothed.
 - The ledges in the seven courts: high corners, terraces, shelves and ramps. The traced lines had only part of them, so I traced the rest from the height map and looked at each. Lines round jars, rocks and roots are left out.
 - Six plank ways on the upper level: four footbridges, the walk with a platform at F-8, and the one over the pond at F-7. Ledges below them are on `walls-hidden`.
 - The 14 clay prison cells, each open at its door.
-- Five exits and four passages, open, with a short way beyond. Beyond an exit I stop at a straight piece, though the data has another bend.
+- Five exits and six passages, open, with a short way beyond. Beyond an exit I stop at a straight piece, though the data has another bend.
 
 ## Left out or moved on purpose
 - The overgrown rock shelves behind the terraces: the wall runs along their front.
 - The ground inside the five closed round houses.
 - The planks at the court corners and the one at F-9: drawn as openings.
 - The tall rock on the two mounds is cut out of the floor.
-- Water is cut out of the floor, the creeks too. The edges of the water are the decorator's.
+- Water is cut out of the floor, the creeks too. Where high ground falls into it I drew a ledge; the other edges are the decorator's.
 
 ## Drops across a tunnel
 11 lines cross a tunnel from wall to wall. Each is a drop in the height map:
@@ -31,6 +40,8 @@ First round: no remarks and no findings to answer.
 - drop-k9: A drop across the whole tunnel: one way, from about (1418, 1120) px at -8.4 yalm down to about (1407, 1120) px at -10.8 yalm. The line across the way is meant.
 
 ## Unsure
+- The two tunnels at G-6: which map each leads to. The brief does not list them.
+- The shelves on the two mounds have a line on their outer edge only.
 - drop-g8, drop-h8, drop-i8 and drop-k9 are not in the traced lines. I drew them from the height map and pictures in 3D. If people can walk up there, take the line out.
 - The creeks: the game map leaves them plain, and the editors have not said which to follow. If they are to be plain, their floor has to be filled.
 - The southwest corner of the court at I-7: I found no way up to it.
