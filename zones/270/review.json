@@ -1,0 +1,55 @@
+{
+ "format": "remapster-findings/2",
+ "map": "270",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:52Z",
+   "reviewed": {
+    "270/1": "54bbd640ce7c8e30f9419d27b5f7c990bd34e758",
+    "270/2": "26af1654ec39db9b436f88ba049e3f57abe88b2f"
+   },
+   "summary": "The two maps look like one hand: the same walls, natural ground, title and level of detail, and both follow the game map. Their floors lie apart, so nothing is drawn twice, and no floor is missing. They share no passage that the data shows and no name but the zone's. One drop on 270/1 is shaded the wrong way round, which is compose's.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "270/1",
+   "role": "compose",
+   "cell": "H-9/c3",
+   "box": [
+    980,
+    1130,
+    1090,
+    1175
+   ],
+   "ids": [
+    "ledge-t57022"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The drop at ledge-t57022 is shaded the wrong way round",
+   "text": "The dead end west of ledge-t57022 lies about 10 yalms below the floor east of it (heightmap: about -21 against about -11). The map shows the opposite: the low dead end has a lighter tone (237,208,149) than the high side (234,200,131), and the shadow of the drop lies on the high, east side, from x 1053 to about 1085. A player takes the dead end for the higher floor. Right is: the dead end no lighter than the floor east of it, and the shadow on its side, along the west of the line, as at ledge-t104ca (H-7) and ledge-t5a176 (I-10). The likely cause: walkable.geojson has no floor in the dead end, so its height may come from elsewhere. The high sides of ledge-t18f58 (E-4) and ledge-t3b72e (D-13) are not in walkable.geojson either, and those two drops of about 10 yalms have no shadow at all; it belongs south of the line in E-4 and west of it in D-13. The lines and the floor shapes are right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "270/1",
+  "270/2"
+ ]
+}
