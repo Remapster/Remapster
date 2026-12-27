@@ -1,4 +1,7 @@
-# Sauromugue Champaign, 120/0, rounds r0 and r1
+# Sauromugue Champaign, 120/0, rounds r0 to r2
+
+## Round r2
+- F006: the way between the northern rock in G-5 and the cliff is open to the eye. A check of the whole field for other ways drawn too narrow found none of this kind.
 
 ## Round r1
 - F001: the way between the rock in L-7 and the cliff is open to the eye again.
