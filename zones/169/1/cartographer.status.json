@@ -1,0 +1,245 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "fountain-drop",
+   "text": "The line across the way at exit z4p6 is meant: the landing past it stands 4 yalms over the walkway east of it, a drop people take from west to east only. Judged from the shapes. It needs the red one-way arrow, pointing east.",
+   "applies_to": {
+    "box": [
+     752,
+     664,
+     806,
+     680
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways-cross",
+   "text": "The way past z4p6 really runs on west and south under the way past z4p0. Only its first 27 px are drawn, so that the two do not read as a crossroads; the fade would otherwise eat into the upper way.",
+   "applies_to": {
+    "box": [
+     700,
+     646,
+     780,
+     706
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sump-west",
+   "text": "The west end of this canal lies 2 yalms under the canal bed, before a barred arch. Nobody walks there. It is drawn as floor with a ledge, not as a pit, as it is the end of the canal and has a stone floor.",
+   "applies_to": {
+    "box": [
+     917,
+     729,
+     927,
+     743
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sump-south",
+   "text": "As at the north-west canal: the sunk end of the canal before a barred arch, floor with a ledge, not a pit.",
+   "applies_to": {
+    "box": [
+     1109,
+     1113,
+     1119,
+     1127
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bed-tunnels",
+   "text": "The narrow canals, the two round chambers and the way to exit z4p4 are not on the game map. They are walkable floor at canal bed level or lower, so they are drawn, with plain walls: the whole map is under a roof, so the dashed sides of a covered way would say nothing here. The octagon in each round chamber is a massive pillar, no hole.",
+   "applies_to": {
+    "box": [
+     650,
+     920,
+     1116,
+     1142
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-ends",
+   "text": "At the ends of the canals the bed runs on through a low arch under the walkway. The two lines across the bed there, and at the three small bridges, are the edges of the walkway above and close nothing.",
+   "applies_to": {
+    "box": [
+     840,
+     770,
+     1332,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-low-walls",
+   "text": "Left out on purpose: the low walls with gaps in the middle basin of the hall, at y 1103 and y 1137, on a step of 1 yalm. Drawn, they made a cage of the hall, and their gaps closed up. Four low passages lead from the north and south basins under the cross walkways into the middle basin, at x 747 to 754 and x 782 to 789; the short faint lines mark them.",
+   "applies_to": {
+    "box": [
+     733,
+     1078,
+     803,
+     1162
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs down to the canal bed: box 1186,806 to 1191,826 (down to the north), 985,902 to 990,921 (down to the south), 930,1062 to 935,1082 (down to the north), 1051,1190 to 1061,1202 (down to the north), 1243,1100 to 1253,1114 (down to the south). In the hall: from the middle walkway west and east into the north basin (y 1068 to 1076) and the south basin (y 1164 to 1172), on the middle walkway itself at y 1095 to 1114 and y 1126 to 1145, along the west and east sides beside the landings, and down to the four low passages. Corridors that climb: 774 to 806 by 602 to 634, and 730 to 762 by 986 to 1058, and 803 to 827 by 1178 to 1190.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gated-alcoves",
+   "text": "In three alcoves a wall with a gate stands across the walkway: doors _4pf, _4p9 and _4pa. The short lines there are these walls, open at the gate.",
+   "applies_to": {
+    "box": [
+     929,
+     741,
+     952,
+     759
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-4pb",
+   "text": "Door _4pb fills its corridor but for 2 px on each side. No jambs are drawn, as they would vanish in the wall lines.",
+   "applies_to": {
+    "box": [
+     816,
+     984,
+     828,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-canal",
+   "text": "The curved canal north of (1184,770) is scenery with no floor in the data and not on the game map: left out.",
+   "applies_to": {
+    "box": [
+     1148,
+     724,
+     1196,
+     769
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   },
+   "outputs": {
+    "drawing.svg": "5ceac6e1004d4eed5dda3a8bb1e64dc7879a2bc1"
+   }
+  }
+ ]
+}
