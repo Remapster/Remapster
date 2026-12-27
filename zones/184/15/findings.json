@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "184/15",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -124,6 +124,81 @@
      "text": "ledge-18 runs along the end of floor-2 from (1043, 1024) to (1077, 1024) and meets wall-tb78a3 and wall-16 without a gap; the way in at y 1024 to 1037 stays open, and the two floors now read apart"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-8",
+   "box": [
+    576,
+    644,
+    1672,
+    1307
+   ],
+   "ids": [
+    "floor-1",
+    "wall-tf47f0",
+    "wall-t8ed4b",
+    "wall-t3a0f3",
+    "floor-3",
+    "wall-teb6bf",
+    "wall-1",
+    "wall-ta50be",
+    "wall-te5825",
+    "wall-t80fe0",
+    "wall-td48c1",
+    "wall-t2ba8a",
+    "wall-3",
+    "wall-5",
+    "wall-7",
+    "wall-tbff39",
+    "wall-9",
+    "wall-2",
+    "wall-4",
+    "wall-6",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-tf3280",
+    "wall-tccb0a",
+    "wall-t1a1ef",
+    "wall-ta98a9",
+    "floor-4",
+    "wall-t8fe50",
+    "wall-tfc5f7",
+    "wall-t339ba",
+    "wall-t5e0aa",
+    "wall-8",
+    "wall-tb78a3",
+    "wall-16",
+    "ledge-18",
+    "wall-17",
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "the basement is drawn as a cave, the floors above it as built",
+   "text": "On 184/15 all floor is rm-f-floor_field and all walls are rm-s-wall: uneven lines, dark ground with a darker edge. On 184/1, 184/2 and 184/3 the same tower has rm-f-floor_built and straight rm-s-wall_built. The texture shows the same laid stone on all four, with the same inset tiles along the corridors (184/15 at (590..700, 896), 184/1 at (640, 930..1090)) and the same round tiled floor in the round halls (184/15 at (896, 1152), 184/2 at (640, 1024)). At the passages to 184/1, (1024, 704) and (768, 1088), one corridor changes from built to cave. Right: the floor and wall ids named here in the built classes, with straight corridors, clean corners and round halls as arcs, as on 184/1 (F-01, W-01, Z-01). The openings, doors and passages stay where they are.",
+   "status": "open"
   }
  ]
 }
