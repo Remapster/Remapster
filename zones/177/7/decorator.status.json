@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e1b03b30e6071a29f67e9f3990a14c6a518cee5d",
+    "edges.geojson": "9304ff751f9926c490a32c1dc14f841cbb3ea506",
+    "features.geojson": "5c6a6288313c9a93a65221a1aa0a31accec629bd",
+    "frame.json": "6896ab212aa5bc7ff90011b8e2bb229e7463c580",
+    "trim.json": "a05985f539dd9d9240a018fc1ccc5750a1bb909e",
+    "walkable.geojson": "c56fc18fdf61727fcd8fe8787f2ae38a22deb01b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name inside the map, only the title, and the brief lists no exit. The passage to map 177/1 gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     826,
+     740,
+     1222,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-treads",
+   "text": "The game map draws no steps on the way north, but the texture and the height map show one flight from -16 to about 0 yalms. It has 40 lines, about 5 to 6 px apart along the middle of the way. In the two bends they fan out, so they are about 3 px apart at the inner wall and 8 px at the outer one (F-08).",
+   "applies_to": {
+    "box": [
+     1000,
+     745,
+     1176,
+     834
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-pillars-left-out",
+   "text": "Each corner chamber has four pillars at its wall, two north and two south, about 13 px wide. The walkable data has gaps round them. The game map draws none, so they are left out (M-03). If they are wanted, they would be decorations.",
+   "applies_to": {
+    "box": [
+     826,
+     846,
+     1222,
+     1202
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e1b03b30e6071a29f67e9f3990a14c6a518cee5d",
+    "edges.geojson": "9304ff751f9926c490a32c1dc14f841cbb3ea506",
+    "features.geojson": "5c6a6288313c9a93a65221a1aa0a31accec629bd",
+    "frame.json": "6896ab212aa5bc7ff90011b8e2bb229e7463c580",
+    "trim.json": "a05985f539dd9d9240a018fc1ccc5750a1bb909e",
+    "walkable.geojson": "c56fc18fdf61727fcd8fe8787f2ae38a22deb01b"
+   },
+   "outputs": {
+    "decor.svg": "1f1a047fd097b577dd9a3fac2d3993c7e4c7d03e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
