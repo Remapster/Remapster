@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-walls",
+   "text": "Walls and floor are rock everywhere on this map, although the traced lines came as built. Drawn as natural walls and natural ground. The regular 3 to 4 px scallops along the corridors and the half-round pillars in the hall walls are left out on purpose (W-07), as on the game map.",
+   "applies_to": {
+    "box": [
+     836,
+     748,
+     1212,
+     1306
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "paved-disc",
+   "text": "The middle of the south-west hall is laid hexagon tile, 0.4 yalm lower than the rock round it: floor in the laid colour, no line, as people walk over the edge. Three rock pillars about 3 yalms wide stand on it at (878, 1133), (915, 1133) and (896, 1164). They are under 9 square yalms and left out (W-08). The game map shows neither.",
+   "applies_to": {
+    "box": [
+     860,
+     1116,
+     932,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-rooms",
+   "text": "The four small rooms are floor with walls, not interiors: the game does not keep them apart (R-02), and the game map draws them like the halls. They are crosses in the data, round on the game map; the data's shape is drawn. The openings at _mxm, _mxn, _mxo and _mxp are 12 px wide at the narrowest, the width of the door.",
+   "applies_to": {
+    "box": [
+     836,
+     844,
+     1212,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-mxq",
+   "text": "No line at the gate _mxq: the corridor is 26 px wide there, the gate's box 19 px, and the picture shows no wall beside the gate. The way narrows to 20 px just south of it, at the mouth of the hall.",
+   "applies_to": {
+    "box": [
+     880,
+     1080,
+     912,
+     1104
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp",
+   "text": "The U in the south is a smooth ramp from -16 up to about 0 at the passage to 177/1, with no steps: no stairs to draw. The level 1 pieces in the brief are rock shelves and are left out.",
+   "applies_to": {
+    "box": [
+     1000,
+     1212,
+     1178,
+     1306
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   },
+   "outputs": {
+    "drawing.svg": "a76ff2722b12a3b18d115d7f24e2db5572b04736"
+   }
+  }
+ ]
+}
