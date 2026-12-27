@@ -1,4 +1,4 @@
-# Decorator, map 192/2, round r0
+# Decorator, map 192/2, rounds r0 and r1
 
 There were no remarks and no findings.
 
@@ -15,6 +15,9 @@ There were no remarks and no findings.
 - Table, carpet and crates in the dwelling, the figures round the dome, the globes on the machines, and the low steps along the walls of the round chamber: too small to read.
 
 ## Unsure
-- The gallery in the dwelling is about 4 yalms over the floor in its middle, and the floorplan has no ledge there. It is in the handoff for the cartographer.
 - The game map has the subtitle "~Beetle's Burrow~" under its title. The preview shows no title, so I cannot see whether mapgen adds it.
 - The corner machines have their three lines about 4 px apart, so the lowest lies about 1 px past the foot of the steps.
+
+## Round r1
+- The cartographer added the two ledges of the gallery in the dwelling (F001). Their gap in the north-west lies where the steps are, so the steps stay as they were. The handoff entry about the gallery is settled and taken out.
+- Nothing else in the floorplan changed, and nothing else in the decor.
