@@ -1,0 +1,198 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (atoll 0.981, arch 1.000; all floor 0.981); marked not floor, in none of these shares: 267.7 m.u.² of reached floor: atoll.ops[1] 0.2 (yards and mast tops of the north wreck); atoll.ops[2] 0.2 (yards and mast tops of the south wreck); atoll.ops[3] 10.5 (hollow of the north wreck under its stern deck: a closed hull, its door has nothing behind it); atoll.ops[4] 11 (hollow of the south wreck under its stern deck, the same hull); atoll.ops[5] 10.3 (islet ground buried inside solid rock 0:3784 (iwa07, the tall rock at K-9); the rock itself stays); atoll.ops[6] 6 (islet ground buried inside solid rock 0:3784 (iwa07, the tall rock at K-9, its foot); the rock itself stays); atoll.ops[7] 1.3 (islet ground buried inside solid rock 0:3780 (iwa03, the saddle north of the tall rock, its south edge); the rock itself stays); atoll.ops[8] 1.5 (islet ground buried inside solid rock 0:3780 (iwa03, the same south edge, west part); the rock itself stays); atoll.ops[9] 9.1 (islet ground buried inside solid rock 0:3780 (iwa03, the same saddle, its north edge); the rock itself stays); atoll.ops[10] 5 (islet ground buried inside solid rock 0:1846 (join00, the mound up to the south wreck); the rock itself stays); atoll.ops[11] 7.9 (islet ground buried inside solid rock 0:1846 (join00, the same mound); the rock itself stays); atoll.ops[12] 12.8 (islet ground buried inside solid rock 0:3798 (join00, the mound up to the north wreck); the rock itself stays); atoll.ops[13] 7.8 (islet ground buried inside solid rock 0:3779 (iwa03, the saddle at H-7); the rock itself stays); atoll.ops[14] 8.1 (islet ground buried inside solid rock 0:1585 (iwa09, the pillar at E-8); the rock itself stays); atoll.ops[15] 1 (islet ground buried inside solid rock 0:1243 (iwa03, the saddle at the foot of that pillar); the rock itself stays); atoll.ops[16] 5.1 (islet ground buried inside solid rock 0:3773 (iwa03, the saddle at G-7); the rock itself stays); atoll.ops[17] 53.9 (tops of the big rock on the north-west islet (E-7, F-7), steep all round; the game map draws it as a closed loop); atoll.ops[18] 41.8 (tops of the rock with the arch (F-9, G-9), steep all round; the game map draws it as a closed loop); atoll.ops[19] 53.7 (tops of the big rock on the east islet (I-9, J-9), steep all round; the game map draws it as a closed loop); atoll.ops[20] 7.3 (top of the tall rock at K-9); atoll.ops[21] 5.6 (top of the pillar at E-8); atoll.ops[22] 2.9 (end of a plank way buried inside the rock stump 0:141 (F-9)); atoll.ops[23] 3.2 (end of a plank way buried inside the rock stump 0:981 (F-7)); atoll.ops[24] 1.9 (islet ground buried inside solid rock 0:1242 (join00, the mound under the stairs at K-8)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arch-way",
+   "text": "A natural arch goes through the big rock here, north to south, about 3.5 map units wide, floor at about 9 yalm. The atoll trim shows the rock over it; the arch trim shows the way, with the rock cut at 12 yalm. The game map draws the rock as one loop with a narrow neck and no way through. By the style guide it is a covered way (exits page).",
+   "applies_to": {
+    "box": [
+     211,
+     284.8,
+     216.2,
+     291.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arch-trim-lines",
+   "text": "Use the arch trim only inside this box. Elsewhere it repeats the atoll trim, and its short lines there are leftovers. The white areas in it are the cut rock, not holes.",
+   "applies_to": {
+    "box": [
+     202,
+     283,
+     229,
+     293
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-with-gap",
+   "text": "The small white spot in the atoll picture is the open top of the rock tower: the game's model has no lid there. It is solid rock, no pit.",
+   "applies_to": {
+    "box": [
+     221,
+     286,
+     226,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wrecks",
+   "text": "Two ship wrecks. People walk up a mound of rock and a gangplank onto their decks, and the game map draws both as floor, so their decks count as floor and not as ships at a quay. Main deck about 7 yalm, raised decks about 10. North wreck here; the south wreck lies at box 240 286 265 309.",
+   "applies_to": {
+    "box": [
+     231,
+     219,
+     258,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-masts",
+   "text": "Removed: the four masts with their yards, over the open decks. The game map does not draw them. Thin remains of yards and ropes still cross the decks and give no edge.",
+   "applies_to": {
+    "box": [
+     231,
+     219,
+     265,
+     309
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-sterns",
+   "text": "Under the stern deck of each wreck the data has a floor at about 7 yalm. It is the hollow of the hull: I saw no floor joined to the door and gaps down to the water. Marked as not floor. South wreck: box 241.5 301.4 247.4 308.2.",
+   "applies_to": {
+    "box": [
+     232,
+     227.8,
+     237.6,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-tops",
+   "text": "The data says players reach the tops of the three big rocks; the walls are steep all round and the game map draws closed loops. Marked as not floor: leave them empty inside the loop. Here the north-west one; the others at 201 282 230 294 and 299 275 310 294.",
+   "applies_to": {
+    "box": [
+     169,
+     234,
+     188,
+     245
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "buried-ground",
+   "text": "Several rocks stand on the islets' ground as separate models, so the data has floor inside the solid rock. I marked those pieces as not floor, one box each, instead of removing the rocks. The style guide does not list this case. Without it the cover is under 98%.",
+   "applies_to": {
+    "box": [
+     150,
+     205,
+     370,
+     310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-k8",
+   "text": "The plank stairs to map 55/4 leave north from the top of this mound; the data is cut there.",
+   "applies_to": {
+    "box": [
+     345,
+     254,
+     352,
+     262
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   },
+   "outputs": {
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa"
+   }
+  }
+ ]
+}
