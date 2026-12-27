@@ -1,89 +1,89 @@
 {
- "labels": [
-  {
-   "anchor": {
-    "map": [
-     1248,
-     759
-    ]
-   },
-   "arrow": {
-    "angle": 0.0,
-    "gap": 10,
-    "length": 80
-   },
-   "id": "exit.zone_line:z040",
-   "label": {
-    "align": "left",
-    "offset": [
-     106,
-     9
-    ],
-    "text": "Buburimu Peninsula",
-    "valign": "middle",
-    "wrap": 230
-   },
-   "link": {
-    "zone": 118
-   },
-   "note": "exits.json: the exit label compose generates (rid:z040>z3a9); gamemap: printed on two lines at (1352, 776), arrow at (1268, 760)",
-   "style": "label.exit",
-   "type": "exit"
-  },
-  {
-   "id": "place.sunset-docks",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1094,
-     864
-    ]
-   },
-   "label": {
-    "text": "Sunset Docks",
-    "offset": [
-     -101,
-     -311
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "leader": {
-    "points": [
-     [
-      -16,
-      -36
-     ],
-     [
-      -16,
-      -311
-     ]
-    ],
-    "shape": "straight",
-    "start": "none"
-   },
-   "note": "gamemap: printed at (850, 552) with a leader to the docks; the leader bends through the open slope, so that it crosses no ledge and keeps off the grid line at 1088"
-  },
-  {
-   "id": "water.bibiki-bay",
-   "type": "sea",
-   "anchor": {
-    "map": [
-     1284,
-     1152
-    ]
-   },
-   "label": {
-    "text": "Bibiki\nBay",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1284, 1220), on a grid line; moved up between two grid lines; a bay has the lettering of the seas (N-14)"
-  }
- ],
- "units": "px"
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1248,
+          759
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 10,
+        "length": 80
+      },
+      "id": "exit.zone_line:z040",
+      "label": {
+        "align": "left",
+        "offset": [
+          106,
+          9
+        ],
+        "text": "Buburimu Peninsula",
+        "valign": "middle",
+        "wrap": 230
+      },
+      "link": {
+        "zone": 118
+      },
+      "note": "exits.json: the exit label compose generates (rid:z040>z3a9); gamemap: printed on two lines at (1352, 776), arrow at (1268, 760)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1094,
+          864
+        ]
+      },
+      "id": "place.sunset-docks",
+      "label": {
+        "align": "right",
+        "offset": [
+          -101,
+          -311
+        ],
+        "text": "Sunset Docks",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            -16,
+            -36
+          ],
+          [
+            -16,
+            -311
+          ]
+        ],
+        "shape": "straight",
+        "start": "none"
+      },
+      "note": "gamemap: printed at (850, 552) with a leader to the docks; the leader bends through the open slope, so that it crosses no ledge and keeps off the grid line at 1088",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1288,
+          1218
+        ]
+      },
+      "id": "water.bibiki-bay",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Bibiki\nBay",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1284, 1220); stands at the place given in water-names.json, its two lines on either side of the grid line at 1216",
+      "type": "sea"
+    }
+  ],
+  "units": "px"
 }
