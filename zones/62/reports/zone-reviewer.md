@@ -1,13 +1,10 @@
-# Zone review r0, zone 62 (Halvung)
+# Zone review r1, zone 62 (Halvung)
 
-Looked at: all four maps whole beside the game map, the six places in `passages.json` from both sides, and the lava, halls and end rooms of 62/1, 62/2 and 62/3 beside the texture and heights.
-
-Five findings: two for the cartographer (62/1, 62/3), three for the decorator (two on 62/1, one on 62/3). Four are medium, one is low. None for 62/2 and 62/4.
+Looked at: 62/1 and 62/3 whole and at the changed spots, against 62/2. All five findings are fixed. Two new ones, both low: the cauldron on 62/2 (decorator), and a question about the small lava pools (data).
 
 ## What I am unsure of
 
-- **The colour of lava, for the editors.** I took 62/2 (brown pit) as right: M-04 keeps lava ochre, and W-12 fills an open pit nobody can walk on with brown. But the game map fills some of the lava with gold, and L-01 says gold where it fills. No page says outright how lava is drawn. If the editors want gold there, 62/2 is the map to change, and the four medium findings turn round.
-- **How people get to 62/3.** It has no exit, and `passages.json` has no passage to it. I found no way in on the maps, so it may be a warp; warps have no sign yet, so I raised nothing.
-- **Sides of the passages.** The way past the same passage has dashed sides on 62/1 at three of the places and solid ones on 62/2. compose decides that by what lies over the way, so I raised nothing.
-- **A faint light strip** across the way at (672, 864) on 62/1, where two floors meet at the passage. It is very small, and I left it out of the findings.
-- **The pools of the end rooms on 62/1.** I checked three of the ten against the texture up close. The other seven are the same kind of room, and the zone picture has the same square of lava at each.
+- **Can people walk over the small lava pools?** In r0 I called every pool a pit under W-12 without testing whether people can walk there. The cartographer of 62/3 doubted it, and the data supports the doubt: in the pools I measured there is an unseen floor over the lava, about 1 to 2 yalm below the floor beside it, and `walkable.geojson` counts it as floor. Whether people can step in and out needs a look in the game. If they can, the small pools on 62/1, 62/2 and 62/3 should be floor, not brown, and the fixes I asked for on them go back. The long chasms and the lakes are not in doubt: there is only lava at the spots I measured, 13 yalm or more below the ways.
+- **The colour of lava, for the editors.** The game map fills some lava with gold; M-04 keeps lava ochre and W-12 fills a pit brown. The three maps now agree on brown, but no page says outright how lava is drawn.
+- **How people get to 62/3.** It has no exit, and `passages.json` has no passage to it. It may be a warp; I raised nothing.
+- **Sides of the passages.** Dashed on 62/1 at three places, solid on 62/2. compose decides that, so I raised nothing.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "62",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -19,6 +19,19 @@
     "62/1": 2,
     "62/3": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:42Z",
+   "reviewed": {
+    "62/1": "1848a8f22bff86dabc359cad8700d41c064b3ed0",
+    "62/2": "ff3a4fc01f5596fc6355f8f590e19ba2088db8a3",
+    "62/3": "83d9c48c324864299b76fbec9dd394144e945fb0",
+    "62/4": "78585874df17b7c89f3f43522166d1afbe19474c"
+   },
+   "summary": "Lava now has one look on 62/1, 62/2 and 62/3, and all five findings are fixed. The passages between 62/1 and 62/2 are as they were, open on both. Two low points are left: the cauldron is drawn in two sizes, and the editors should check whether people can walk over the small lava pools.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -72,7 +85,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lava has the tone of floor here, and is a brown pit on 62/2",
@@ -84,6 +97,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The chasms, the pools and the lava of the great halls are closed brown pits, like those on 62/2. Bridges and side walks are open floor. Whether people can walk over the small pools is a question for all three maps, in a finding of its own."
     }
    ]
   },
@@ -108,7 +128,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Lava is drawn as gold buildings, and is a brown pit on 62/2",
@@ -120,6 +140,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The six gold shapes are gone; the brown pits show there, as on 62/2."
     }
    ]
   },
@@ -136,7 +163,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cauldron of 62/2 is not drawn here",
@@ -148,6 +175,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The cauldron stands at (478, 1103) in the size the texture shows. The one on 62/2 is the smaller, so that has a finding of its own."
     }
    ]
   },
@@ -167,7 +201,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lava pools in the halls and end rooms are missing",
@@ -179,6 +213,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All named pools, the twin pools and both lakes are closed brown pits, the lakes with their large rocks. The way between the pair at the east way is open."
     }
    ]
   },
@@ -203,7 +244,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Lava is drawn as gold, and is a brown pit in the matching hall of 62/2",
@@ -212,6 +253,79 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The six gold shapes are gone; lakes and twin pools are brown, like the matching hall of 62/2."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "62/2",
+   "role": "decorator",
+   "cell": "J-8",
+   "box": [
+    1303,
+    1059,
+    1321,
+    1077
+   ],
+   "ids": [
+    "cauldron",
+    "cauldron.inner"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The cauldron is smaller than the same one on 62/1",
+   "text": "62/1 now has this cauldron at (478, 1103) as two open circles of radius 8 and 4 px, measured from the texture. Here it has radius 5.5 px and a filled dot of 1.5 px in the middle, though the stone ring and dark disc in the texture are the same size on both maps. One drawing for one landmark (Z-01): draw it here as on 62/1, two circles with the paper colour inside, radius 8 and 4 px.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "62/3",
+   "role": "data",
+   "cell": "H-8",
+   "box": [
+    971,
+    971,
+    1034,
+    1110
+   ],
+   "ids": [
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "To check in the game: can people walk over the small lava pools?",
+   "text": "The pools are drawn as pits, which W-12 keeps for places nobody can walk on. The data has an unseen floor over the lava in them, about 1 to 2 yalm below the floor beside it: in the end room at (705, 1275) it lies at -31.1, the floor beside at -30.0 and the lava at -32.95. walkable.geojson counts it as floor. So people can perhaps step in and out, and then the pools are floor and should not be brown. The same holds for the small pools in the halls and end rooms of 62/1 and 62/2, and the three maps should stay alike whatever is decided. The long chasms and the lakes are not in doubt: at the spots measured there is only lava, 13 yalm or more below the ways.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
