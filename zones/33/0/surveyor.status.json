@@ -61,6 +61,140 @@
     ],
     "outputs": "5719f603faccd57b"
    }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "accepted by remy with 2 errors (surveyor-failure-4): What the cover misses is the flat water floor that the data continues under the solid banks (ground at 2 to 5 yalms). Nobody can stand there and no trim can show it. I compared the picture of the survey with the game map: the shore is whole and agrees. The floor ends at the foot of the banks, as the handoff shore-is-the-edge says.; took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   },
+   "accepted": {
+    "stage": "surveyor",
+    "failure": "surveyor-failure-4",
+    "loop": 1,
+    "by": "remy",
+    "at": "2026-12-27",
+    "why": "What the cover misses is the flat water floor that the data continues under the solid banks (ground at 2 to 5 yalms). Nobody can stand there and no trim can show it. I compared the picture of the survey with the game map: the shore is whole and agrees. The floor ends at the foot of the banks, as the handoff shore-is-the-edge says.",
+    "errors": [
+     "cover: trim sea shows 0.883 of its floor (goal 0.98)",
+     "cover: all trims show 0.884 of the floor (goal 0.98)"
+    ]
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "accepted": [
+  {
+   "stage": "surveyor",
+   "failure": "surveyor-failure-4",
+   "loop": 1,
+   "by": "remy",
+   "at": "2026-12-27",
+   "why": "What the cover misses is the flat water floor that the data continues under the solid banks (ground at 2 to 5 yalms). Nobody can stand there and no trim can show it. I compared the picture of the survey with the game map: the shore is whole and agrees. The floor ends at the foot of the banks, as the handoff shore-is-the-edge says.",
+   "errors": [
+    "cover: trim sea shows 0.883 of its floor (goal 0.98)",
+    "cover: all trims show 0.884 of the floor (goal 0.98)"
+   ]
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cover-fails-buried-water",
+   "text": "The cover does not pass: 0.8839 of the floor shows, 0.98 is asked. Nearly all that is missing (about 5800 of 50105 square map units) is the flat water floor at height 0, which the data continues in square tiles under the solid banks (ground at 2 to 5 yalm). No trim can show it: with the banks cut away the cover calls it empty, with the underside of the water removed (r0) and with it kept (r2). Decision for an editor: may floor buried under solid ground count as no floor? The style guide does not list it, so the surveyor has not marked it. If yes, scratch/option-notfloor.json is ready to become out/trim.json: the same trims with 500 small notfloor boxes over the banks; the cover then passes with 0.9820.",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore-is-the-edge",
+   "text": "Floor ends at the foot of the banks, as the game map draws it. The walkable floor goes on under the banks and ends there in straight sides and square corners: do not draw those, follow the banks in the picture of the sea trim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore-lines-broken",
+   "text": "The wall lines along the banks are broken into short pieces, and long stretches have none, because the water floor runs on under the banks. Other tracing settings (shortest line 14, waist 2, cliff drop 4) did not close them. Take the shore from the picture and use the traced pieces as a guide.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "causeway",
+   "text": "The causeway with its gate stands up to 10 yalm over the water, and water floor runs on under it. The sea trim shows it from above, the trim under-causeway shows the water below. Use under-causeway for this strip only: everything else in it is the same as in sea.",
+   "applies_to": {
+    "box": [
+     250,
+     350,
+     262,
+     386
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plants-and-water-pattern-removed",
+   "text": "Removed in both trims: corals and sea plants, whose crowns hid the floor, and the underside of the water with its dark pattern. The game map draws neither.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "celestial-capital-no-floor",
+   "text": "The Celestial Capital, its ring and the spokes stay in the pictures because the game map draws them. The data has almost no floor there and marks none of it as reached. Its many traced lines are building detail, not walls beside floor.",
+   "applies_to": {
+    "box": [
+     186,
+     200,
+     326,
+     345
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   },
+   "outputs": {
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc"
+   }
   }
  ]
 }
