@@ -1,0 +1,207 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "aqueduct",
+   "why": "the only floor of the map: halls, tunnels and channels",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls of the halls and tunnels, all closed from above"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "h": [
+      9,
+      27
+     ],
+     "why": "tops of lintels, door frames and pillar capitals, and the top of the shaft at C-8: the highest walked floor is at 6 to 7 yalm"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "h": [
+      3.4,
+      5.4
+     ],
+     "why": "tops of the arches over the mouths of the halls, capitals and lamp brackets: walked floor lies at 0 or 6, with only ladders between"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      88,
+      184,
+      236,
+      232
+     ],
+     "h": [
+      8.2,
+      8.9
+     ],
+     "why": "water outlets high in the hall walls at 8.4 yalm, dry: no stair or ladder leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      88,
+      280,
+      206,
+      328
+     ],
+     "h": [
+      8.2,
+      8.9
+     ],
+     "why": "water outlets high in the hall walls at 8.4 yalm, dry: no stair or ladder leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280,
+      206,
+      328,
+      241
+     ],
+     "h": [
+      8.2,
+      8.9
+     ],
+     "why": "water outlets high in the hall walls at 8.4 yalm, dry: no stair or ladder leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      218,
+      234,
+      262,
+      310
+     ],
+     "h": [
+      6,
+      7.2
+     ],
+     "why": "ribs across the ceiling of the sewer tunnels, walked floor there is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262,
+      280,
+      312,
+      293
+     ],
+     "h": [
+      6,
+      7.2
+     ],
+     "why": "ribs across the ceiling of the sewer tunnels, walked floor there is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      298,
+      72,
+      372,
+      104
+     ],
+     "h": [
+      6,
+      7.2
+     ],
+     "why": "ribs across the ceiling of the sewer tunnels, walked floor there is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      345,
+      164,
+      424,
+      282
+     ],
+     "h": [
+      6,
+      7.2
+     ],
+     "why": "ribs across the ceiling of the sewer tunnels, walked floor there is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      306,
+      50,
+      334,
+      72
+     ],
+     "h": [
+      1.9,
+      8.3
+     ],
+     "why": "small water outlets in the walls of the small rooms, 2 to 8 yalm up: no way to reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      242,
+      210,
+      270,
+      232
+     ],
+     "h": [
+      1.9,
+      8.3
+     ],
+     "why": "small water outlets in the walls of the small rooms, 2 to 8 yalm up: no way to reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      306,
+      274,
+      334,
+      302
+     ],
+     "h": [
+      1.9,
+      8.3
+     ],
+     "why": "small water outlets in the walls of the small rooms, 2 to 8 yalm up: no way to reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      402,
+      146,
+      430,
+      170
+     ],
+     "h": [
+      1.9,
+      8.3
+     ],
+     "why": "small water outlets in the walls of the small rooms, 2 to 8 yalm up: no way to reach them"
+    }
+   ],
+   "tracing": {
+    "city_deepest_line_yalm": 5
+   }
+  }
+ ]
+}
