@@ -61,6 +61,154 @@
     ],
     "outputs": "5cb85a28ff7ede56"
    }
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-27",
+   "what": "accepted by Bev with 2 errors (surveyor-failure-4): The oval room, 7.9 % of the target. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. Outside it 99.8 % of the target shows.; took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ad0f9fa3ec456a5b61b317d1abff5b3507b0d8d1",
+    "frame.json": "87025432ab443d4a74e51014b5805fadeb3478dd",
+    "walkable.geojson": "5f2ae3374124979ee232aa199affb467e9149556"
+   },
+   "accepted": {
+    "stage": "surveyor",
+    "failure": "surveyor-failure-4",
+    "loop": 1,
+    "by": "Bev",
+    "at": "2026-12-27",
+    "why": "The oval room, 7.9 % of the target. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. Outside it 99.8 % of the target shows.",
+    "errors": [
+     "cover: trim palace shows 0.920 of its floor (goal 0.98)",
+     "cover: all trims show 0.916 of the floor (goal 0.98)"
+    ]
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "accepted": [
+  {
+   "stage": "surveyor",
+   "failure": "surveyor-failure-4",
+   "loop": 1,
+   "by": "Bev",
+   "at": "2026-12-27",
+   "why": "The oval room, 7.9 % of the target. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. Outside it 99.8 % of the target shows.",
+   "errors": [
+    "cover: trim palace shows 0.920 of its floor (goal 0.98)",
+    "cover: all trims show 0.916 of the floor (goal 0.98)"
+   ]
+  }
+ ],
+ "handoff": [
+  {
+   "id": "oval-room-floor",
+   "text": "The middle of the oval room has no floor surface in the game's model, only walls and a ceiling at -7. So it shows blank in the trim, about 337 square map units, and no trim can show it. This is why the cover stays at 92%. The walkable data has flat floor there at -16.1, joined to the corridors, and the game map draws the room as one filled oval. Draw the whole oval as floor, from walkable.floor-L0.png. The traced lines along the lips at its north and south mouths are the edge of the blank, not walls: leave them out. The room's own outline is mostly missing in the traced lines: take it from the floor's edge and the thin ring in the picture.",
+   "applies_to": {
+    "box": [
+     277,
+     240,
+     299,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-room-tubes",
+   "text": "Four tubes run out east and west through the wall of the oval room. They are columns or pipes of the model, not corridors, and the game map does not draw them. Leave out what lies outside the oval.",
+   "applies_to": {
+    "box": [
+     271,
+     246,
+     305,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-lines",
+   "text": "The eastern way climbs from -16 at the oval room to about 0 at its south-west end. Its walls bulge over the floor, so the traced lines have gaps on the inner side and short strokes at the two outer bends that are no walls. Follow the edge of the floor.",
+   "applies_to": {
+    "box": [
+     304,
+     249,
+     327,
+     295
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-passage",
+   "text": "The straight edge at the south-west end of the ramp is the passage to 177/1, where the data is cut: open, no wall.",
+   "applies_to": {
+    "box": [
+     302,
+     283,
+     306,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "Six round pillars stand in the big hall, in two rows at about x 216, 224 and 232, y 229 and 251. The cut takes them off near the floor, and only two have a traced line. The game map draws none.",
+   "applies_to": {
+    "box": [
+     214,
+     227,
+     234,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ad0f9fa3ec456a5b61b317d1abff5b3507b0d8d1",
+    "frame.json": "87025432ab443d4a74e51014b5805fadeb3478dd",
+    "walkable.geojson": "5f2ae3374124979ee232aa199affb467e9149556"
+   },
+   "outputs": {
+    "trim.json": "f80c59d6a850cc36784a0ba5eed4700f8c9f6231"
+   }
   }
  ]
 }
