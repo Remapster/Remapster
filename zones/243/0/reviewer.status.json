@@ -117,6 +117,86 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #434",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "be9e50e65cf7458776c717a771ed1742f3a4e942",
+      "drawing.svg": "74234a9b3ea2321f48ce07904a1097f0891ca005",
+      "labels.json": "b73b96ce22a68a4a5793dd9026bf80b7295c8d93",
+      "map.svg": "6810402757e8d4242e5e08a3c54e6200fadb0652"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "H-11/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The Upper Jeuno arrow touches the exit hall's south wall"
+      },
+      {
+       "id": "F015",
+       "role": "compose",
+       "cell": "G-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Three free wall ends are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+      "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+     },
+     "cartographer": {
+      "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+      "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+      "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+     },
+     "decorator": {
+      "drawing.svg": "74234a9b3ea2321f48ce07904a1097f0891ca005",
+      "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+      "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+      "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -139,6 +219,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 3 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 4 started: regeneration ticket #434; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

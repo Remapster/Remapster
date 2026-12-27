@@ -1,30 +1,23 @@
 # Ru'Lude Gardens, map 243/0, round r0
 
-There was no feedback and no open finding. The map is drawn new from the traced lines and both trims.
+This run is for the regeneration ticket on the pit fill (W-12). There was no feedback and no open finding. The last drawing stays, apart from the pits.
 
-## Earlier fixes, kept
+## Changed: seven pits, marked for compose to fill
 
-- F003: the oval round the hall has an unbroken outer edge, rim line and inner edge on both sides, with the walk filled.
-- F004: both west niches of the auction house are walled.
-- F005: the corridor from the Quadrangle to the palace has no line across it at y 1008.
-- F006: the sunk rooms show as outlines only, now dashed (F011).
-- F007: the walls north of room 431 are joined runs.
+- The two wells beside the big stair in the audience hall (wall-tab76d, wall-te738f). Seen in 3D they have a dry tiled bottom about 5 yalms under the hall floor, a railing round them and no walkable floor.
+- The five openings between the walks of the Quadrangle (wall-td8cb5, wall-t2fd3c, wall-tdad63, wall-t100de, wall-tb3fdd). Their walls go down and end in open air, with no floor below.
+- Four of these five had an outline made of pieces of several walls. Each is now one closed line on the same course. The pieces it took over were cut from wall-td8250, wall-td7e3b and wall-td693a. No line on the map moved, and no floor changed.
 
-## On purpose
+## Left as it was
 
-- Buildings the game map fills with gold have no outline and no door gap (R-06): the palace, rooms 438 and 439. `svgq doors` and `svgq reach` therefore name doors _6ra to _6re and those floors.
-- The oval ends at the hall instead of crossing the way, unlike the game map.
-- Left out: the thin arch over the lower court, two small platforms the game map does not have, and traced lines of furniture and of the sunk rooms on the plaza.
-- Three walls end free, as they do in the game: two at the auction house stairs, one beside the east stair.
+- The gap between the lower auction court and the west plaza (858-907, 1104-1139) and the one west of the lifts (1142-1162, 1206-1283) are open to the land outside, so they are no pits.
+- The ticket's hollow at D-5 is on map 166, not here.
+- F003 to F007, F011 and F012: their lines are untouched, apart from wall-td8250 and its neighbours named above.
+- Buildings the game map fills with gold have no outline and no door gap (R-06). `svgq doors` and `svgq reach` therefore still name doors _6ra to _6re and those floors.
+- The oval ends at the hall instead of crossing the way. Three walls end free, as in the game.
 
 ## Unsure
 
-- Whether the gold palace and rooms 438 and 439 should show their doors after all.
-- Whether the oval should cross the way, as on the game map.
-- On the east and west sides the oval's three lines are only about 6 px apart, because the walk is narrow there.
-
-## Round r1
-
-- F011: the outlines of rooms 431 to 436 and their back passages are dashed wherever the plaza lies over them. They moved from `interiors` to `walls-hidden`, the only way found to get them dashed. Two corners past the plaza's edge stay solid.
-- F012: the arc and the oval's outer edge and rim are curves now, with the same course and ends.
-- Unsure: `svgq room` no longer finds the outlines of the sunk rooms, as it looks for them on `interiors`.
+- Whether the editors want the five Quadrangle openings brown. W-12 fits them as written, but the game map gives them the tone of the land outside, and the same open air lies round the whole city. To undo it, take `data-pit` off those five lines.
+- Whether the pillar top in the north-east opening should show in the fill.
+- That nobody can get into the wells or openings comes from the data and the 3D view. It was not tried in the game.
