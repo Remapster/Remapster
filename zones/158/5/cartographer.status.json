@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "one-ring",
-   "text": "The ring is all nine turns of the spiral ramp, drawn once because they lie exactly over each other; the game map draws the same ring. It climbs clockwise from the foot in the east (-19 yalm) to a landing in the north-west (116 yalm). The ramp has steps on every turn. The foot's dead end in the north-east and the wall behind the top landing in the north-west are left out on purpose: a line there would cross the turns that run through.",
+   "text": "The ring is all nine turns of the spiral ramp, drawn once because they lie over each other; the game map draws the same ring. It climbs clockwise from the foot in the east (-19 yalm) to a landing in the north-west (116 yalm). Correction to the last round, which said that the ramp has steps: the heights along the middle of the ramp climb evenly, about 1 yalm in every 4 yalms of the way or less, with no step that stands out, so it is a ramp and stays plain floor (F-08). The foot's dead end in the north-east and the wall behind the top landing in the north-west are left out on purpose: a line there would cross the turns that run through.",
    "applies_to": {
     "box": [
      968,
@@ -42,9 +59,9 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shaft-closed",
+   "id": "shaft-hole",
    "meant": true,
-   "text": "The middle is floor at the foot (-19.4 yalm), seen down the shaft, not a hole: a low rock parapet runs along the ramp's inner edge. The ring is closed because the turns above have that parapet all the way round. At the foot alone the middle is open to the east and north-east, so people do walk in there. The surveyor names the two circles on the top floor as the lift; the data names no lift, so check before a label Elevator is set.",
+   "text": "The open shaft is a hole, as on 158/6 (F002). Its bottom is the foot of this map (-19.4 yalm). A low parapet runs along the ramp's inner edge. At the foot alone people walk into the middle from the east and north-east; one drawing cannot show that as well. The surveyor names the two circles on the top floor as the lift; the data names no lift, so check before a label Elevator is set.",
    "applies_to": {
     "box": [
      1003,
@@ -152,6 +169,21 @@
    },
    "outputs": {
     "drawing.svg": "9fb07634cb14a69a47c62a34bb78d029938947e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   },
+   "outputs": {
+    "drawing.svg": "fe6ac245b5257513217a00f1b415843e1294b736"
    }
   }
  ]
