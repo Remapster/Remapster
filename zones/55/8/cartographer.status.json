@@ -1,0 +1,346 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+    "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+    "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+    "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+    "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wreck-north-stairs",
+   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, left of the mast looking to the stern, at [1139, 641, 1152, 652].",
+   "applies_to": {
+    "box": [
+     1114,
+     659,
+     1133,
+     680
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-north-decks",
+   "text": "The deck is one plain floor, as on the game map. The rails and the raised fore and stern decks (about 3 yalms up, reached by stairs) have no line: at this size they would fill the hull with ink.",
+   "applies_to": {
+    "box": [
+     1085,
+     618,
+     1189,
+     703
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-east-stairs",
+   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, left of the mast looking to the stern, at [1202, 869, 1208, 880].",
+   "applies_to": {
+    "box": [
+     1189,
+     838,
+     1207,
+     849
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-east-decks",
+   "text": "The deck is one plain floor, as on the game map. The rails and the raised fore and stern decks (about 3 yalms up, reached by stairs) have no line: at this size they would fill the hull with ink.",
+   "applies_to": {
+    "box": [
+     1181,
+     809,
+     1215,
+     911
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-west-stairs",
+   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, left of the mast looking to the stern, at [855, 1119, 866, 1127].",
+   "applies_to": {
+    "box": [
+     884,
+     1102,
+     897,
+     1121
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-west-decks",
+   "text": "The deck is one plain floor, as on the game map. The rails and the raised fore and stern decks (about 3 yalms up, reached by stairs) have no line: at this size they would fill the hull with ink.",
+   "applies_to": {
+    "box": [
+     821,
+     1090,
+     927,
+     1138
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-south-stairs",
+   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, left of the mast looking to the stern, at [1081, 1200, 1093, 1212].",
+   "applies_to": {
+    "box": [
+     1058,
+     1221,
+     1079,
+     1242
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-south-decks",
+   "text": "The deck is one plain floor, as on the game map. The rails and the raised fore and stern decks (about 3 yalms up, reached by stairs) have no line: at this size they would fill the hull with ink.",
+   "applies_to": {
+    "box": [
+     1031,
+     1175,
+     1131,
+     1267
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-land",
+   "text": "The land of the east and south shores goes past the edge of this map's walkable data (x 1024 and y 960). It is drawn whole, floor and coast, from the texture map, because the game map outlines the whole land. It is reached only by dropping off the rock mounds. Between its two parts the rock comes down to the sea.",
+   "applies_to": {
+    "box": [
+     935,
+     876,
+     1152,
+     1086
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-shore",
+   "text": "Shore below the mound, reached only by dropping off it. It goes on south without data of this map and fades out, about where the game map lets its line run out.",
+   "applies_to": {
+    "box": [
+     1215,
+     808,
+     1301,
+     956
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-of-mound-shore",
+   "text": "Small shore under the high mound, reached only by dropping off it.",
+   "applies_to": {
+    "box": [
+     805,
+     1155,
+     857,
+     1204
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-shore",
+   "text": "Shore behind the rock arch. No way leads to it on this map, so its lines are at half strength. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     771,
+     1160,
+     820,
+     1249
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mound-ledges",
+   "text": "The rock mounds at the cave mouths stand 3 to 9 yalms over the shores beside them, so each has a ledge on both sides. The game map shows the same: the light way leaves the shore out.",
+   "applies_to": {
+    "box": [
+     897,
+     1036,
+     959,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulder-8-pools",
+   "text": "Two tidal pools of about 6 px lie against this boulder. They are inside its outline, as the game map draws one inlet there.",
+   "applies_to": {
+    "box": [
+     1194,
+     620,
+     1238,
+     662
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "planks-to-other-maps",
+   "text": "Three plank ways to maps 55/5 and 55/7 that the game map leaves out: here, at (732, 1007) and at (702, 1096). The way between the two northern boulders also leads to 55/7.",
+   "applies_to": {
+    "box": [
+     994,
+     718,
+     1006,
+     788
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-passages",
+   "text": "The brief's passages at height -0.9 lie on the sea bed or under a boulder, not on a way. The ones without floor are left so on purpose.",
+   "applies_to": {
+    "box": [
+     960,
+     760,
+     1012,
+     776
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+    "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+    "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+    "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+    "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+   },
+   "outputs": {
+    "drawing.svg": "5aa5c18eecd62f367f31ba6dcbaf20a663543fe4"
+   }
+  }
+ ]
+}
