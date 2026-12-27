@@ -1,0 +1,109 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177/8",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:10Z",
+   "reviewed": {
+    "decor.svg": "3014b1cd1b5eb0bcdc501dccd897173920087189",
+    "drawing.svg": "f82e8cffbca1d9f362a121ea9d2d4c41a2507d9f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "29b9efcc0e006feeeb16769ab504949656366d65"
+   },
+   "coverage": {
+    "G-6": "ramp outline follows the floor and the game map; the 3D view shows real steps, stair lines thin and across the climb",
+    "F-7": "only the west tip of the north-west hall, closed and joined",
+    "G-7": "north-west hall whole and closed, its south neck open; the short way to 177/1 is open and stops before the hall",
+    "H-6": "east bend of the ramp closed on both sides, stair lines right, flows into the corridor",
+    "H-7": "corridor, junction and both cells open at their doors; thick spots where walls meet mid-wall at (978,881), (1070,881), (1024,910)",
+    "I-7": "north-east hall whole and closed, neck to the side corridor open at its true width",
+    "J-7": "only the east tip of the north-east hall, closed and joined",
+    "I-8": "side corridor and both cells right, doors _4xr and _4xs open; thick spots at (1138,1024), (1166,1024)",
+    "G-8": "side corridor and both cells right, doors _4xw and _4xv open; thick spots at (882,1024), (910,1024)",
+    "F-9": "only the west tip of the south-west hall, closed and joined",
+    "G-9": "south-west hall whole and closed, neck to the side corridor open",
+    "H-8": "middle chamber at its place and closed, south neck open; its east and west walls stand about 2.5 yalm outside the floor",
+    "H-9": "neck, corridor and both cells right; door _4xx fills a neck that is open at its true width, so 'no line' is fine; thick spots at (978,1137), (1070,1137), (1024,1166)",
+    "I-9": "south-east hall whole and closed, necks open",
+    "J-9": "only the east tip of the south-east hall, closed and joined"
+   },
+   "summary": "A clear, simple map that matches the game map: four halls, the ring of corridors, eight cells, the middle chamber and the stepped way up to 177/1 are all there, closed where they should be and open at every door. Two blemishes only: the middle chamber is about 2.5 yalm too wide on its east and west side, and small dark spots show where two wall paths meet in a straight wall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b4",
+   "box": [
+    992,
+    1032,
+    1056,
+    1076
+   ],
+   "ids": [
+    "wall-11",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The middle chamber is too wide on its east and west side",
+   "text": "wall-11 runs at x 994 and x 1054, but the flat floor at -16 yalm ends at about x 1002 and x 1046: along y 1056 the height map jumps there from -16.0 to -11.9 yalm. The strips outside are the wall mouldings that the brief lists under 'Not floor'; walkable.geojson counts them, but the 3D view shows a wall there. Right: move only these two sides of wall-11, and the edge of floor-1 with them, to about x 1002 and x 1046, and let them join the slanted sides north and south. The north end and the neck stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    974,
+    877,
+    1074,
+    914
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Small dark spots where two wall paths meet in a straight wall",
+   "text": "At normal size a short darker, thicker spot shows in the middle of a straight wall wherever one path ends on the next: (978,881), (1070,881), (1024,910), (882,1024), (910,1024), (1138,1024), (1166,1024), (978,1137), (1070,1137), (1024,1166). Close up the line has its right width; the two ends are drawn over each other. Right: the same walls at the same places, but with each of these joints moved to the nearest corner of the wall, where it does not show. Also in: G-8, I-8, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
