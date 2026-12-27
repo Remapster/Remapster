@@ -1,0 +1,205 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "eafd8ade620bd3db02d3e76c87ab2a27f7b8c668",
+    "features.geojson": "fd4d21513d87a015e45ee8621ae50580a323d659",
+    "frame.json": "02f301aafbdb1d68e6efb38030d4b3d9a10a0505",
+    "trim.json": "b3c3311e453c4b72ad5e3b4fe32c79d4ba711724",
+    "walkable.geojson": "919ab5fa588f781dd6a03c3ce9db52095ce9e810"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs",
+   "text": "Five flights of stairs, drawn as plain floor. In the north and south halls up to the raised middle, climbing east: x 788 to 800, y 858 to 870 and y 1114 to 1126 (20 to 24 yalms). In the corridor to the east, each going down towards the east gate: x 1045 to 1070, y 916 to 940 (24 to 20); y 981 to 1006, x 1108 to 1132 (20 to 16); x 1173 to 1196, y 1044 to 1068 (16 to 12). The game map marks the last three with a line at top and bottom.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rooms-not-on-game-map",
+   "text": "The two square rooms with a narrow way from doors _4h5 and _4h0 are not on the game map. They are real floor behind a door, so they are drawn as rooms. The opening is 6 px wide, the true width of the way, not the 10 px of the door's box.",
+   "applies_to": {
+    "box": [
+     846,
+     868,
+     882,
+     1116
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "reach-hull-north",
+   "meant": true,
+   "text": "No floor is drawn here. svgq reach takes the hull of the room's outline as floor, and so reports a corner on each side of the narrow way as an island.",
+   "applies_to": {
+    "box": [
+     846,
+     868,
+     882,
+     914
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "reach-hull-south",
+   "meant": true,
+   "text": "As reach-hull-north, for the south room.",
+   "applies_to": {
+    "box": [
+     846,
+     1070,
+     882,
+     1116
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-gate-open",
+   "text": "The game map has a line across all three ways at the west gate. It is the top of the gate, not a wall, so all three are open here. A grille hangs across the middle way (24 yalms) in 3D; the walkable floor runs on past it and the brief lists a passage there, so it is drawn open. Not confirmed that players can pass it.",
+   "applies_to": {
+    "box": [
+     672,
+     964,
+     740,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-gate-towers",
+   "text": "The two boxes beside the tunnel are the gate's towers as the game map draws them. Nobody walks there and they have no floor. Their inner side is the tunnel's wall, where the game map has two lines close together.",
+   "applies_to": {
+    "box": [
+     1252,
+     1028,
+     1282,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-solid",
+   "text": "The tunnel to Xarcabard is roofed, but has solid sides, as on the game map. Its walkable floor runs on to x 1427; the drawing fades out at x 1384, before the exit's arrow.",
+   "applies_to": {
+    "box": [
+     1254,
+     1048,
+     1428,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-walls-free-ends",
+   "text": "The four free ends of the outer walls (y 716, 1290 and 1296) are meant: the game map lets the walls run out there. The bends to the gates are one straight line each, and the small towers on the walls are left out.",
+   "applies_to": {
+    "box": [
+     704,
+     700,
+     1280,
+     1310
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-fade-sliver",
+   "text": "A pale sliver under 1 px high, seen only zoomed in, lies along the south side of the middle west way where it fades. The drawing has nothing there: compose's fades of the three ways overlap, as they lie 6 px apart.",
+   "applies_to": {
+    "box": [
+     666,
+     990,
+     706,
+     1002
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "eafd8ade620bd3db02d3e76c87ab2a27f7b8c668",
+    "features.geojson": "fd4d21513d87a015e45ee8621ae50580a323d659",
+    "frame.json": "02f301aafbdb1d68e6efb38030d4b3d9a10a0505",
+    "trim.json": "b3c3311e453c4b72ad5e3b4fe32c79d4ba711724",
+    "walkable.geojson": "919ab5fa588f781dd6a03c3ce9db52095ce9e810"
+   },
+   "outputs": {
+    "drawing.svg": "097a6eecd14b79f3921a1af3f73bc004424e6e29"
+   }
+  }
+ ]
+}
