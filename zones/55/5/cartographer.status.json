@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "aa1fbb04baa4260de15430f0d48491e3f48d43fe",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "6b7eaf4aeb2619f8b9882519d15c81ec0910aa4c",
+    "trim.json": "e2c71d2e7efc62675066ddc4126422335f28ef92",
+    "walkable.geojson": "2055b9b2fa7c4c5d1afc0218b18a74fb867f138e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -158,12 +175,13 @@
   },
   {
    "id": "ship-stairs",
-   "text": "Ship: two flights side by side from the middle deck up to the west deck, about (1200,1050), climbing west over the full width. One flight up to the east deck, about (1224,1046), climbing east, south of the drawn ledge. Mast stumps at about (1195,1053) and (1222,1040).",
+   "text": "Ship: two flights side by side from the middle deck up to the west deck, about (1200,1050), climbing west over the full width. One flight up to the east deck, about (1224,1047), climbing east, in the opening between ledge-101 and ledge-102. Mast stumps at about (1195,1053) and (1222,1040). Outside the rails of the east deck a strip about 3 to 4 px wide lies at the height of the middle deck on each side; it is too narrow to draw, so both ledges run on to the ship's side.",
    "applies_to": {
     "sub_area": "ship"
    },
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -171,7 +189,7 @@
   },
   {
    "id": "debris-gates",
-   "text": "Doors _jj1 (1017,1190) and _jj2 (1087,932) are heaps of planks between rock and stack. The way is drawn open, with no line across. The data does not say when they open.",
+   "text": "Doors _jj1 (1017,1190) and _jj2 (1087,932) are heaps of planks between a boulder at the rock wall and a stack. Each way is about 8 px wide and drawn open, with no line across. The data does not say when they open.",
    "applies_to": {
     "box": [
      1008,
@@ -203,6 +221,21 @@
    },
    "outputs": {
     "drawing.svg": "0ced8cae89adea74d7bc79b371f9f6f769d8ff1d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "aa1fbb04baa4260de15430f0d48491e3f48d43fe",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "6b7eaf4aeb2619f8b9882519d15c81ec0910aa4c",
+    "trim.json": "e2c71d2e7efc62675066ddc4126422335f28ef92",
+    "walkable.geojson": "2055b9b2fa7c4c5d1afc0218b18a74fb867f138e"
+   },
+   "outputs": {
+    "drawing.svg": "70a9c0d1cce2cfd0f5da0204ca078e19a330dcbb"
    }
   }
  ]

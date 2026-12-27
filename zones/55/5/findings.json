@@ -115,6 +115,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The wall now goes out round both boulders and the floor stops there. I took the foot from the new height map: the south one reaches y 1188, the north one y 930. The ways to the stacks stay open, about 8 px wide at both.",
+     "changed": [
+      "wall-13",
+      "wall-29",
+      "floor-1",
+      "floor-21"
+     ]
     }
    ]
   },
@@ -145,6 +158,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-101 now runs to the north side of the flight at (1221,1043), and the new ledge-102 closes the south side from (1226,1051) to wall-55. The flight stays open between them. One simplification: a strip about 3 to 4 px wide outside the deck's rails is level with the middle deck, on both sides; it is too narrow to draw and lies behind the ledges.",
+     "changed": [
+      "ledge-101",
+      "ledge-102"
+     ]
     }
    ]
   }
