@@ -1,0 +1,133 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b383977c3c3d3de9aed41c9cc16248780c385b55",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, there are no exits to other zones, and passages to other maps of the zone carry no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-coast",
+   "text": "The pale outer coast (coast.west, coast.south-west, coast.north-east, coast.east, coast.south-east) is traced from the game map; the data of this map ends before it. Nobody walks there, so it has half opacity. The short coast lines horn, point, bay and stern close gaps between walls where rock stands.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-water-ends",
+   "text": "The sea in the north-west stops at about y 450 and is not drawn to the edge of the map as S-05 asks. Drawn that far, compose kept a dark full-colour block up to the top edge, under the title. The game map ends the water near y 704, and here it fades out a little north of that.",
+   "applies_to": {
+    "box": [
+     470,
+     450,
+     710,
+     720
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-inlets",
+   "text": "On the game map the inlets at (515,1520), (1360,1530) and (1562,1270) fade out open. They are drawn closed here, a few px past the game map's lines.",
+   "applies_to": {
+    "box": [
+     1340,
+     1250,
+     1570,
+     1575
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-drops",
+   "text": "Two red arrows mark drops from the high ledges by the footbridge (13 to 15 yalm) to the ground below. The height map and the 3D view show open edges with no rail; whether the game lets people jump there is not in the data here. Neither arrow is on the game map.",
+   "applies_to": {
+    "box": [
+     840,
+     1220,
+     950,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-wreck-rail",
+   "text": "The rail ledge-10 on the eastern wreck starts at (1193,1074), but the height map shows the rail about 4 px farther south-west, from about (1192,1078) to (1225,1096). The steps up to the raised deck lie between, so the line now runs through them.",
+   "applies_to": {
+    "feature": "ledge-10"
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b383977c3c3d3de9aed41c9cc16248780c385b55",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   },
+   "outputs": {
+    "decor.svg": "bbec993b97a7e64376f30414edbaee81bfd5396d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
