@@ -41,6 +41,34 @@
     "J-10": "treads turn round the ring from y 1216 to x 1216; the 3D view shows real steps there; clean"
    },
    "summary": "The map is clean and close to the game map: walls join, every way is open, the four channels, two warp platforms, the hole and the spiral stair are where the data has them. Nothing is asked of a role. Two small blemishes in the stair chamber are for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:28Z",
+   "reviewed": {
+    "decor.svg": "a30bf298f29ec5a604f7b6443cc674d866390dd2",
+    "drawing.svg": "7287b5661d83d49b0e9b607d46af5adf27bb717c",
+    "labels.json": "53cb3917c9a9f113e64c278f2476bb1c53dad103",
+    "map.svg": "0d900a362635f4daa7b8e4e65307a6e32b18cbb8"
+   },
+   "coverage": {
+    "H-3": "Third Floor stands at (1024, 416) as on the game map, clear of the tower outline and between the grid lines, clean",
+    "G-7": "unchanged scalloped wall and floor, clean",
+    "H-7": "unchanged, floor runs on to the square block, clean",
+    "G-8": "unchanged south-west wall, clean",
+    "H-8": "the block is now a plain square, closed, floor up to its line on all sides, as on the game map, clean",
+    "I-7": "unchanged, wall-3 joints clean",
+    "I-8": "unchanged east round, floor beside the square block is wide and open, clean",
+    "G-9": "unchanged channel and round chamber, clean",
+    "H-9": "unchanged, corridor south open, clean",
+    "H-10": "unchanged chamber, hole filled up to its line, clean",
+    "I-9": "unchanged channel and stair chamber; the shadow still lies on the upper floor (F001)",
+    "J-9": "unchanged, corridor opens into the stair chamber; east end of the same shadow (F001)",
+    "I-10": "ten new treads carry the flight to the curved ledge, even and faint; the free end of the ring is still square (F002)",
+    "J-10": "treads go on without a gap or a double line at x 1216, clean"
+   },
+   "summary": "The three findings of the zone review are fixed: the stair runs on to the curved ledge, the block in the hall is the square of the game map, and Third Floor has its label. The rest is unchanged and clean. Two low blemishes in the stair chamber stay open for compose."
   }
  ],
  "findings": [
@@ -71,6 +99,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The shadow still lies north of the ring and the curved edge, on the upper floor, and the lower side has none. For compose. By the data of 184/2 the lower side goes down to about 24 yalms at the ledge, so the drop there is larger than the finding says."
     }
    ]
   },
@@ -101,6 +136,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The end at (1209, 1234) is still square at full width. For compose."
     }
    ]
   },
@@ -139,6 +181,13 @@
       "stair-21",
       "stair-22"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "stair-13 to stair-22 run on in the same fan and spacing over floor-5, up to the curved ledge and clear of it. The 3D view of the zone shows steps there."
     }
    ],
    "role": "decorator",
@@ -156,7 +205,7 @@
    "category": "missing",
    "title": "the stairs down to 184/2 stop halfway",
    "text": "The stair lines cover only the south-east quarter and end at x 1216. The flight goes on down through the south-west quarter (floor-5), from 28 to about 24 yalms by the data of 184/2, but is drawn as plain floor and reads as a landing. 184/2 draws lines on its stairs down as far as the ledge that covers them, at (704, 832) and (704, 1216). Right: the lines go on over floor-5 to the ledge at (1180, 1220) (F-08, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -185,6 +234,13 @@
       "wall-tb970d",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tb970d is a closed square, 966 to 1082 both ways, as on the game map, and the floor ends on its line. The cut corners of the data are given up on purpose, for the same shape on all three maps."
     }
    ],
    "role": "cartographer",
@@ -202,7 +258,7 @@
    "category": "design",
    "title": "the central pillar has another shape than on 184/1 and 184/2",
    "text": "The same pillar is a plain square on 184/1 (wall-t66b3a) and 184/2 (wall-td7f87), 966 to 1082 both ways, and has cut corners here. The game map draws a square on all three. Right: the same square as on the other two (Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -230,6 +286,13 @@
      "changed": [
       "floor.third"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Third Floor stands at (1024, 416) as a place label, where the game map prints it, clear of the grid lines and 47 px from the tower outline."
     }
    ],
    "role": "decorator",
@@ -244,7 +307,7 @@
    "category": "missing",
    "title": "the name Third Floor is missing",
    "text": "The game map prints ~Third Floor~ under its title, near (1024, 416). 184/15 has its own, Basement, as a place label at (1024, 416); 184/1, 184/2 and 184/3 have none. Right: \"Third Floor\" in the same type at the same position as Basement on 184/15 (N-03, Z-01).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

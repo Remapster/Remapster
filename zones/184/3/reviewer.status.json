@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -76,7 +76,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a30bf298f29ec5a604f7b6443cc674d866390dd2",
+      "drawing.svg": "7287b5661d83d49b0e9b607d46af5adf27bb717c",
+      "labels.json": "53cb3917c9a9f113e64c278f2476bb1c53dad103",
+      "map.svg": "0d900a362635f4daa7b8e4e65307a6e32b18cbb8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "I-9/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The shadow in the stair chamber lies on the upper floor"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-10/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of the ring is cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -91,7 +122,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "432e5780beae10ad7daae7aba1a6b33ea4b5ce59",
+      "frame.json": "fedf4bc86fad6336fa1598a1f30613ea07cd5804",
+      "walkable.geojson": "1802f5f1a41f803622c1f095da288a0c81023cb8"
+     },
+     "cartographer": {
+      "edges.geojson": "81ee4757b4da6ae804087357ce598a97098fd139",
+      "features.geojson": "432e5780beae10ad7daae7aba1a6b33ea4b5ce59",
+      "frame.json": "fedf4bc86fad6336fa1598a1f30613ea07cd5804",
+      "trim.json": "b39a0b56d9926a58c54a6d093b85f7b5c3a0a65d",
+      "walkable.geojson": "1802f5f1a41f803622c1f095da288a0c81023cb8"
+     },
+     "decorator": {
+      "drawing.svg": "7287b5661d83d49b0e9b607d46af5adf27bb717c",
+      "edges.geojson": "81ee4757b4da6ae804087357ce598a97098fd139",
+      "features.geojson": "432e5780beae10ad7daae7aba1a6b33ea4b5ce59",
+      "frame.json": "fedf4bc86fad6336fa1598a1f30613ea07cd5804",
+      "trim.json": "b39a0b56d9926a58c54a6d093b85f7b5c3a0a65d",
+      "walkable.geojson": "1802f5f1a41f803622c1f095da288a0c81023cb8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -114,6 +173,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
