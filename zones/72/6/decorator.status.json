@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eb5c00a8504bf4ad839adb9506c6c620eb1168d6",
+    "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+    "features.geojson": "9b413812e5f2c7c4d0fe3b73f46805f95ce7204a",
+    "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+    "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+    "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-into-west-hall",
+   "text": "The red arrow shows the 4.5 yalm drop from the entrance hall into the west hall; the game map does not draw it. The stencil stands 15 px east of the ledge, not on it: the west hall is only about 55 px wide there, and with its anchor on the ledge the head would touch the west wall. That people can drop here comes from the heights and the walkable floor, which has no railing; it was not tried in the game.",
+   "applies_to": {
+    "box": [
+     915,
+     1040,
+     1020,
+     1075
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basins-not-on-game-map",
+   "text": "The two basins are in the data (blue water on a low stepped base) and not on the game map. The base is drawn plain and its four posts are left out, as they are only 2 to 5 px wide.",
+   "applies_to": {
+    "box": [
+     944,
+     970,
+     994,
+     1036
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-in-corridor",
+   "text": "The ribbed climb in the corridor is a real stairway, 4 yalms high, seen in the 3D view. It has more steps than lines, and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1076,
+     1012,
+     1100,
+     1036
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow-at-the-road",
+   "text": "The arrow to Bhaflau Thickets starts at the end of the drawn way (E-05). The game map prints it about 34 px farther south. It lies along the grid line at y 1088, because the way itself does.",
+   "applies_to": {
+    "box": [
+     1036,
+     1076,
+     1092,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "eb5c00a8504bf4ad839adb9506c6c620eb1168d6",
+    "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+    "features.geojson": "9b413812e5f2c7c4d0fe3b73f46805f95ce7204a",
+    "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+    "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+    "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+   },
+   "outputs": {
+    "decor.svg": "64d1b70b8b9c1a53566e6dc6a34b0c3518d32e88",
+    "labels.json": "630c439520421d87f3bb643f2bb3fc532e76aaf7"
+   }
+  }
+ ]
+}
