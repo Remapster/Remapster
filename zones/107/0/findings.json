@@ -65,6 +65,34 @@
     "F-13": "the south headland as on the game map; sea in full colour round it"
    },
    "summary": "South Gustaberg reads clearly: cliffs, road, the terraces of Vomp Hill, pits, coast, gates and exits fit the data and the game map, and every spot can be reached. What is wrong sits at Morhen Lighthouse: the tower runs into the coast and its chamber's wall, and the chamber is open twice as wide as its arch."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:10Z",
+   "reviewed": {
+    "decor.svg": "822932f8bf25e074de8fdf232918a801ed2b3430",
+    "drawing.svg": "3a05be1128d354b74a56f9901931b30f52418397",
+    "labels.json": "1a403db9e6921ff30579d43b2cfeef44d4c36bd7",
+    "map.svg": "262af3bca4d5175994c64367ae0637c46ccff121"
+   },
+   "coverage": {
+    "L-9": "unchanged: coast, sea rock and road right",
+    "L-10": "chamber wall closed on the west, open only at the arch, two faint steps in it; road and coast unchanged",
+    "M-10": "slim tower whole and clear of the coast, east wall of the chamber plain beside it; the short piece of wall-11 west of the tower meets it cleanly",
+    "I-7": "unchanged: cliff, road and the north foot of Vomp Hill right",
+    "J-7": "unchanged: gate to Bastok Markets open, steps and road right",
+    "I-8": "unchanged: ledges on their steps, no way closed",
+    "J-8": "the ledge end at the north-east ramp tapers now, both ramps free; rest unchanged, name clear",
+    "K-7": "unchanged: one cliff line, joined",
+    "K-8": "unchanged: cliff bulge, closed hill and road right",
+    "I-9": "unchanged: ledges joined, the south ramp onto the top free",
+    "J-9": "unchanged: the moved end of wall-ta21ee did not shift this side; road right",
+    "K-9": "unchanged: road fork and the south-east hill right",
+    "K-10": "unchanged: ramp of the hill free, inlet and coast joined",
+    "K-11": "unchanged: coast joined, sea in full colour"
+   },
+   "summary": "South Gustaberg reads clearly and is ready for the editors: ways, terraces, pits, coast and exits fit the data and the game map. The four findings of the last review are fixed: the lighthouse tower stands clear of the coast, its chamber is open only at the arch, with steps, and the ledge at Vomp Hill tapers."
   }
  ],
  "findings": [
@@ -85,7 +113,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lighthouse tower runs into the coast and into the wall of its chamber",
@@ -109,6 +137,13 @@
       "lighthouse-band",
       "lighthouse-gallery"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the gallery keeps clear floor to the coast, and the chamber's east wall is a line of its own with floor between it and the tower; they meet only at the foot, which reads well"
     }
    ]
   },
@@ -128,7 +163,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The opening of the lighthouse chamber is twice as wide as its arch",
@@ -152,6 +187,13 @@
       "floor-2",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the west wall runs up to (1585, 1262) and the opening is as wide as the arch in the texture, with the laid floor along that edge"
     }
    ]
   },
@@ -170,7 +212,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The steps at the arch of the lighthouse are not drawn",
@@ -193,6 +235,13 @@
       "stairs.lighthouse-1",
       "stairs.lighthouse-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "two thin, faint lines lie across the climb in the arch"
     }
    ]
   },
@@ -211,7 +260,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledge at the north-east ramp of Vomp Hill ends in a blunt stub",
@@ -233,6 +282,13 @@
      "changed": [
       "wall-ta21ee"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the end bends softly and runs out to a point, and the gap of the ramp is as wide as before"
     }
    ]
   }
