@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -119,7 +136,7 @@
   },
   {
    "id": "wrecks",
-   "text": "Three wrecks are walked over: laid floor with straight hulls, open only where planks lead on. The two lines on each stand at the sides of the raised aft deck. There are steps between the decks. The planks are floor without lines of their own on land; tell them apart with thin lines if it helps.",
+   "text": "Three wrecks are walked over: laid floor with straight hulls, open only where planks lead on. The lines on each are the edges of the raised decks, at the stern and at the bow, open at the stairs and planks. There are steps between the decks. The planks are floor without lines of their own on land; tell them apart with thin lines if it helps.",
    "applies_to": {
     "box": [
      884,
@@ -213,7 +230,7 @@
   },
   {
    "id": "southeast-reef",
-   "text": "The reef in the southeast is plain land on the game map. The data has walked floor there, reached from map 54/10 in the north.",
+   "text": "The reef in the southeast is plain land on the game map. The data has floor there, but nobody gets to it: the rock spur at 1240-1270, 1285-1325 closes it off here, and a rock on map 54/10 closes the other end. Its lines are pale on purpose, as on 54/10 (F008). The way north to 54/10 stays open.",
    "applies_to": {
     "box": [
      1222,
@@ -353,6 +370,21 @@
    },
    "outputs": {
     "drawing.svg": "22471673bf778afe6ee3be1d70281daecee69fb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "drawing.svg": "8129279e1345a5251c74a64b81243cd874753b57"
    }
   }
  ]

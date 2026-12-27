@@ -1,11 +1,11 @@
-# Cartographer, 54/11 Arrapago Reef, round r1
+# Cartographer, 54/11 Arrapago Reef, round r2
 
-No remarks were open. Five findings, all fixed: F001, F003, F004, F006, F007. The answers are in `replies.json`.
+No remarks were open. Three findings, all fixed: F008, F010, F011. The answers are in `replies.json`.
 
-- The way past the exit ends at x 728, so the marker at 723,736 lies just past it.
-- Five more rock columns are drawn.
-- The two ways to 54/10 fade out inland, so that the shore between them has no break.
-- These edits were made in the drawing itself (`scratch/r1.py`), not by a new build.
+- The southeast reef has pale lines, as on map 54/10: nobody gets to it.
+- The bow decks of the three wrecks have their edges.
+- The five tunnels to 54/7 and 54/8 have dashed sides.
+- These edits were made in the drawing itself (`scratch/r2.py`; round r1: `scratch/r1.py`), not by a new build.
 
 ## How it was drawn
 
@@ -25,6 +25,7 @@ The shrine chamber with its caves, the cave at 936,860, the tunnel under the rid
 
 ## Unsure
 
+- The ways past the five tunnel mouths are drawn straight. The tunnel at 1056,1293 really bends west after about 20 px, and the one at 832,1056 splits round a rock at about x 805.
 - North reef, x 1100 to 1147: the game map draws it as open floor. I found no way in and drew it with pale lines.
 - The island at 864,1250: whether anyone can get there.
 - East coast: true to a few px only.
