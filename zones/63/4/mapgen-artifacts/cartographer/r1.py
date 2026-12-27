@@ -1,0 +1,12 @@
+import json
+h=json.load(open('out/handoff.json'))
+for e in h:
+    if e['id']=='hall-pillars': e['text']="Two rock pillars stand in the lava at about (896, 1080) and (968, 1040); nobody reaches them. The game map does not draw them, and neither does the floorplan. F002 asks the decorator to leave them free in the lava, each with an outline, as on 63/2: that is right, nothing here speaks against it."
+    if e['id']=='open-ends': e['text']+=" The sides of all seven ways past are solid on purpose (data-covered=\"no\"), to match the other maps of the zone (F003)."
+json.dump(h,open('out/handoff.json','w'),indent=1)
+r=[{"id":"F001","reply":"partly","text":"All seven ways past now look alike, but solid, not dashed. F003, from the review of the whole zone, asks for the opposite of this finding: solid sides, as on the other side of the same doors. Both cannot hold, and dashes here would differ from 63/3, 63/5 and 63/9. floor-2 and floor-5 stay solid, now set with data-covered=\"no\". E-02 read by the letter would give dashes, as rock lies over the way; if the reviewer wants that, it should be for the whole zone.","changed":["floor-2","floor-5"]},
+{"id":"F003","reply":"fixed","text":"data-covered=\"no\" set on the five strips, and on floor-2 and floor-5 as well, so that all seven are solid whatever compose decides. Shapes unchanged. The other maps are not in this sandbox, so the match with them rests on the finding.","changed":["floor-3","floor-4","floor-6","floor-7","floor-8"]}]
+json.dump(r,open('out/replies.json','w'),indent=1)
+t=open('out/report.md').read().replace('cartographer, r0\n\nNo feedback and no findings yet.','cartographer, r1\n\n## Round r1\n\n- F003: the sides of the ways past all seven passages are solid now.\n- F001: asked for dashes on two of them, against F003. All seven are alike, but solid, as on the other maps of the zone.\n- Nothing else in the drawing changed. The handoff on the two pillars now agrees with F002, which is for the decorator.\n\n## The drawing').replace('The two pillars in it are left out, as on the game map.','The two pillars in it are not in the floorplan; F002 asks the decorator for them.')
+t=t.replace('## Unsure\n','## Unsure\n\n- E-02 by the letter asks for dashes where rock lies over the way. Solid sides follow the rest of the zone (F003).',1).replace('(F003).\n\n- The pits','(F003).\n- The pits')
+open('out/report.md','w').write(t)

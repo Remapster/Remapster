@@ -1,0 +1,41 @@
+trim: out/trim.json
+Floor no picture shows: 10 places of 20 m.u.² or more, 3663.9 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+10 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 928,1014 px (box [832, 960, 1024, 1152]): 1565.8 m.u.², height 17.1, under it nothing; the data says players reach it; marked as not floor
+  at 929,1061 px (box [868, 1003, 988, 1126]): 625.8 m.u.², height 17.1, under it nothing; the data says players reach it; marked as not floor
+  at 733,1248 px (box [704, 1216, 768, 1280]): 234.9 m.u.², height 37.1, under it nothing; the data says players reach it; marked as not floor
+  at 800,1315 px (box [768, 1280, 832, 1344]): 234.9 m.u.², height 27.1, under it nothing; the data says players reach it; marked as not floor
+  at 1056,867 px (box [1024, 832, 1088, 896]): 234.4 m.u.², height 27.1, under it nothing; the data says players reach it; marked as not floor
+  at 931,1312 px (box [896, 1280, 960, 1344]): 234 m.u.², height 27.1, under it nothing; the data says players reach it; marked as not floor
+  at 928,1181 px (box [896, 1152, 960, 1216]): 232 m.u.², height 27.1, under it nothing; the data says players reach it; marked as not floor
+  at 1248,861 px (box [1216, 832, 1280, 896]): 232 m.u.², height 27.1, under it nothing; the data says players reach it; marked as not floor
+  at 897,1081 px (box [880, 1064, 914, 1098]): 50 m.u.², height 17.1, under it nothing; the data says players reach it; marked as not floor
+  at 966,1039 px (box [956, 1027, 976, 1053]): 20.1 m.u.², height 17.1, under it nothing; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+cavern | 3006.4 | 6.3 | 0.9915 | 0.0085 | 0.0000 | 0.0000 | 2631.6
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 3000.1 m.u.² (bare 6.3 left out), visible in a layer 0.9915, in no trim's target 0.0000; by bake {'main': 0.9915}; unreached floor visible in a trim 0.7142
+
+cavern: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:284 mg2_h_hrm12 1.6 [230.2, 277.1, 234.9, 278.6] floor [18.1, 25.8] surface [29.5, 30.0]
+  0:280 mg2_h_ed1 1.4 [194.7, 229.4, 207.6, 235.2] floor [40.7, 44.5] surface [43.9, 47.8]
+  0:502 mag2_jink06 1.3 [275.2, 243.6, 287.6, 250.2] floor [31.8, 36.8] surface [34.1, 39.1]
+  0:282 mg2_h_ed1 1.2 [228.8, 178.4, 234.6, 191.5] floor [40.3, 44.5] surface [44.0, 48.5]
+  0:304 mg2_t_co3 1.2 [178.8, 307.4, 191.6, 319.4] floor [39.0, 43.4] surface [43.4, 45.9]
+  0:313 mg2_h_ed1 1.2 [272.4, 197.6, 285.6, 202.5] floor [30.3, 32.8] surface [34.0, 35.3]
+  0:302 mg2_t_co3 1.1 [195.4, 320.4, 207.4, 333.2] floor [29.0, 33.4] surface [33.2, 35.8]
+  0:311 mg2_t_co3 1.1 [259.4, 208.4, 271.4, 221.2] floor [29.0, 33.4] surface [33.2, 35.8]
+  0:298 mg2_t_co3 1.0 [224.7, 290.8, 236.6, 303.6] floor [29.0, 33.4] surface [33.3, 35.9]
+  0:300 mg2_t_co3 1.0 [224.4, 320.8, 237.2, 332.8] floor [29.0, 33.4] surface [33.2, 35.8]
+  0:314 mg2_t_co3 0.9 [304.6, 210.8, 316.6, 223.5] floor [29.0, 33.4] surface [33.3, 35.9]
+  0:307 mag2_jink05 0.7 [261.9, 246.9, 266.9, 255.6] floor [31.4, 32.3] surface [34.1, 34.8]
+  0:296 mag2_jink05 0.6 [197.8, 288.4, 202.9, 297.1] floor [31.5, 32.3] surface [34.1, 34.8]
+  0:275 mg2_t_sco2 0.5 [208.4, 197.8, 218.2, 207.5] floor [31.8, 41.8] surface [34.3, 45.1]
+  0:283 mg2_h_hrm10 0.5 [228.7, 249.8, 232.9, 253.1] floor [29.5, 35.2] surface [38.9, 39.7]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  cavern.ops[0] | names ["mag_camid"] | 3672.3 | lava sheets under the hall (17 yalm) and the six junction caves (27 and 37 yalm); the data counts them as floor
+  cavern.ops[2] | ids ["0:1231", "0:1232", "0:287", "0:288"] | 12.3 | faces of the two rock pillars in the lava and rock shelves on the hall side walls: nobody reaches them, the lava lies between
+passed (each layer and all floor at least 0.98): True
+cover run 5 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 5` brings it back); this text is in scratch/cover-history/005/cover.txt: read or grep it there rather than run cover again
