@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b73ccd072f461abe4394718128e9c7efa764a1db",
+    "edges.geojson": "c3fcab94a192b8e2d073413e2292d65bf391cf3b",
+    "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+    "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+    "trim.json": "2bbc7a2b8412fa62eb6267aa2c9a874c5d884913",
+    "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-into-hall",
+   "text": "The red arrow at the mouth of the tunnel to the Cloister of Tides is meant: the floor falls about 6 yalms into the great hall. Taken from the heights and a 3D view, not tried in the game.",
+   "applies_to": {
+    "box": [
+     1200,
+     1084,
+     1296,
+     1128
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stones-and-pillars",
+   "text": "The game map does not draw these. Added because people walk round them: a group of standing stones in the north hall and in the great hall, and in each round hut the lantern pillar with its ring of 8 pillars. Shapes and places are from the texture and height maps.",
+   "applies_to": {
+    "box": [
+     516,
+     580,
+     1276,
+     1724
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs are drawn on purpose: every slope (both ways to the Temple of Uggalepih, the ways to maps 2 and 3, the tunnel to the Cloister of Tides) is a ramp without treads in the texture.",
+   "applies_to": {
+    "box": [
+     672,
+     480,
+     1428,
+     1698
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "The game map prints no place names, so only the three exits have labels.",
+   "applies_to": {
+    "box": [
+     480,
+     480,
+     1460,
+     1740
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b73ccd072f461abe4394718128e9c7efa764a1db",
+    "edges.geojson": "c3fcab94a192b8e2d073413e2292d65bf391cf3b",
+    "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+    "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+    "trim.json": "2bbc7a2b8412fa62eb6267aa2c9a874c5d884913",
+    "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+   },
+   "outputs": {
+    "decor.svg": "520c7462fd6328994c06e39589abf177cd054724",
+    "labels.json": "37af18a8c0a2ed498ea763f11e545542e9c2d036"
+   }
+  }
+ ]
+}
