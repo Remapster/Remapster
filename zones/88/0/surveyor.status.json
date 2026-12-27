@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-26",
+   "what": "extract cover passed (land 0.998, gorge 1.000; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "gorge-unreached",
-   "text": "In this zone no path reaches the foot of the gorge: both banks, the low bridge, the cave behind the waterfall and the side tunnels at the west end. The ground is the same kind of place as in the original, so the trim gorge still shows it. By the style guide it is drawn, stepped back: data-unreached on its walls. The timber bridge at (180, 244), on the land above, is reached and shows in the trim land.",
    "applies_to": {
     "box": [
      102,
@@ -31,16 +39,17 @@
      269
     ]
    },
+   "id": "gorge-unreached",
+   "text": "No path reaches the foot of the gorge in this zone: both banks, the low bridge, the cave behind the waterfall and the side tunnels at the west end. Its former exit at C-8 is gone. Whether E-11 takes it out is not certain. No gate, wall or palisade stands between it and the reached land: it lies open below the cliffs people walk along, and the game map draws the creek. So I read it as F-03, drawn with paler lines (data-unreached), as it is now, and the trim gorge stays. If the reviewer or the editors read the lost exit as a closing, the banks, tunnels and cave go, and the creek stays. The timber bridge at (180, 244), on the land above, is reached and shows in the trim land.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
-   "id": "gorge-cover-tile",
-   "text": "The single square of ground in the trim gorge is not part of the gorge. The cover counts only reached floor and the gorge has none here, so one ground tile (0:562) is kept to give it something to measure. The pass of this trim (4 square map units) therefore says nothing about the gorge itself; that was judged by eye. Ignore the square and the wall lines around it; the real ground there is in the trim land.",
    "applies_to": {
     "box": [
      376,
@@ -49,6 +58,8 @@
      248
     ]
    },
+   "id": "gorge-cover-tile",
+   "text": "The single square of ground in the trim gorge is not part of the gorge. The cover counts only reached floor and the gorge has none here, so one ground tile (0:562) is kept to give it something to measure. The pass of this trim (4 square map units) therefore says nothing about the gorge itself; that was judged by eye. Ignore the square and the wall lines around it; the real ground there is in the trim land.",
    "for": [
     "cartographer",
     "reviewer"
@@ -57,8 +68,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "grauberg-gate",
-   "text": "New exit to Grauberg [S]: a stone and timber gate across the way, then a short way into a cave that bends east. The trim land removes the upper part of the gate and the rock over the cave, so the way shows from the gate to the end of the data near (199, 212). The two thin rounded outlines beside the door are what is left of the gate building at the height of the cut. The game map draws neither gate nor cave.",
    "applies_to": {
     "box": [
      187,
@@ -67,6 +76,8 @@
      222
     ]
    },
+   "id": "grauberg-gate",
+   "text": "New exit to Grauberg [S]: a stone and timber gate across the way, then a short way into a cave that bends east. The trim land removes the upper part of the gate and the rock over the cave, so the way shows from the gate to the end of the data near (199, 212). The two thin rounded outlines beside the door are what is left of the gate building at the height of the cut. The game map draws neither gate nor cave.",
    "for": [
     "cartographer",
     "decorator",
@@ -76,8 +87,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "bastok-gate",
-   "text": "New exit to Bastok Markets [S]: a stone gate arch with a tunnel behind it. The trim land removes the arch and the rock, so the tunnel shows to its end near (325, 304). Reached floor ends at about y 299.5.",
    "applies_to": {
     "box": [
      321,
@@ -86,6 +95,8 @@
      305
     ]
    },
+   "id": "bastok-gate",
+   "text": "New exit to Bastok Markets [S]: a stone gate arch with a tunnel behind it. The trim land removes the arch and the rock, so the tunnel shows to its end near (325, 304). Reached floor ends at about y 299.5.",
    "for": [
     "cartographer",
     "decorator",
@@ -95,8 +106,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "caves-no-exit",
-   "text": "The three cave mouths at K-3 and K-6 are still in the game and can be walked into, but they are no exits in this zone. Their roofs stay cut away, so the short caves show. They are floor that ends with the data; no exit label.",
    "applies_to": {
     "box": [
      337,
@@ -105,6 +114,8 @@
      192
     ]
    },
+   "id": "caves-no-exit",
+   "text": "The three cave mouths at K-3 and K-6 are still in the game and can be walked into, but they are no exits in this zone. Their roofs stay cut away, so the short caves show. They are floor that ends with the data; no exit label.",
    "for": [
     "cartographer",
     "decorator",
@@ -114,8 +125,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "south-gate-gone",
-   "text": "The gate and way at L-8 of the original are gone: closed rock face, no floor behind it. The original's cut there is removed. Close the wall.",
    "applies_to": {
     "box": [
      374,
@@ -124,17 +133,8 @@
      273
     ]
    },
-   "for": [
-    "cartographer",
-    "decorator",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-24"
-  },
-  {
-   "id": "closed-gates",
-   "text": "Former exits that are shut off here: a palisade at E-7 near (144, 211), closed gates at E-11 near (141, 364) and H-11 near (243, 337). Reached floor stops at them, while the ground goes on behind and shows in the trim land as floor nobody reaches. The game map draws the ways going on. At C-8 near (109, 265) there is a rock face.",
+   "id": "south-gate-gone",
+   "text": "The gate and way at L-8 of the original are gone: closed rock face, no floor behind it. The original's cut there is removed. Close the wall.",
    "for": [
     "cartographer",
     "decorator",
@@ -151,6 +151,63 @@
    ],
    "by": "surveyor",
    "at": "2026-12-24"
+  },
+  {
+   "id": "closed-e7",
+   "applies_to": {
+    "box": [
+     140,
+     184,
+     157,
+     211.4
+    ]
+   },
+   "text": "E-7: a palisade (saku_00, saku_01) spans the way from (142.8, 211.3) to (146.4, 211.2), without a gap. Reached floor stops at it, y about 211.4. By E-11 the map ends at this line with a closed wall: leave out all floor and pale walls behind it, and whatever stands there. The trim land still shows that ground, and the game map draws it; neither is a reason to draw it. The box is the land to leave out, not a line to cut along. A beastmen's hut stands behind it at (144, 202). The short pieces of palisade south of the line, y 212 to 216, stand on reached floor and people walk round them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "closed-e11",
+   "applies_to": {
+    "box": [
+     133,
+     363,
+     164,
+     392
+    ]
+   },
+   "text": "E-11: a shut stone gate (ts_gate00) spans the way. Reached floor stops at its north side, from about (142, 362.8) to (148.8, 363.1). By E-11 the map ends at this line with a closed wall: leave out all floor and pale walls behind it, and whatever stands there. The trim land still shows that ground, and the game map draws it; neither is a reason to draw it. The box is the land to leave out, not a line to cut along. That is the whole way on to the former exit at E-12.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "closed-h11",
+   "applies_to": {
+    "box": [
+     241,
+     333,
+     252,
+     360
+    ]
+   },
+   "text": "H-11: a shut stone gate (ts_gate00) spans the way. Reached floor stops at its west side, x about 241, from y 334 to 338. By E-11 the map ends at this line with a closed wall: leave out all floor and pale walls behind it, and whatever stands there. The trim land still shows that ground, and the game map draws it; neither is a reason to draw it. The box is the land to leave out, not a line to cut along.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
   }
  ],
  "pending": [
