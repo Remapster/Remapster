@@ -1,0 +1,8 @@
+s=open('scratch/build.py').read()
+s=s.replace("# the second bone\n","# the second bone\n") 
+s=s.replace("(528,776),(512,748)])]","(528,776),(512,748)]),\n      Polygon([(1255,1000),(1277,1000),(1277,1090),(1303,1099),(1301,1118),(1258,1116)])]")
+s=s.replace("[p.buffer(2) for p in piece]","[Polygon([(1550,497),(1556,517),(1580,511),(1604,493),(1613,472),(1613,452),(1591,452),(1593,475),(1582,486),(1564,498)])]")
+s=s.replace("box(1517,440,1660,535)","box(1517,462,1660,535)")
+s=s.replace("full.simplify(1.6)","full.simplify(2.1)")
+s=s.replace("not in ()","> 0 and not (533<q.bounds[0]<536 and q.bounds[1]>770)")
+open('scratch/build.py','w').write(s)
