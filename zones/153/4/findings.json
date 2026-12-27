@@ -1,0 +1,72 @@
+{
+ "format": "remapster-findings/2",
+ "map": "153/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:48Z",
+   "reviewed": {
+    "decor.svg": "1bd93d8fcf5525804272150c2d87363c6044e2c4",
+    "drawing.svg": "26a15c54be7665f7d216b293e16980f167f48368",
+    "labels.json": "6f2da22ee82f7873f04cad57d4c2ec63e52fc90e",
+    "map.svg": "40b659f20c8b0933c41119c7040759b49c4c731d"
+   },
+   "coverage": {
+    "G-5": "north chamber, west half: the wall is closed along the floor edge and matches the heights and the game map",
+    "H-5": "north chamber, east half: closed, matches the data",
+    "G-6": "the chamber opens into the west tunnel, both sides follow the data; the rock tip between is right",
+    "H-6": "the east tunnel leaves the chamber as in the data, though the game map leaves it out",
+    "I-5": "the way past the Dragons Aery zone line bends east as in the data and fades out open; the drops listed here are its own side walls, which compose draws",
+    "I-6": "tunnel to Dragons Aery, both walls follow the data, open all along",
+    "G-7": "west tunnel and its bend follow the data; the traced scrap wall-t6a26c is not drawn, rightly",
+    "H-7": "north ledge closes the whole way from wall to wall, the drop is real (-4.8 to -8.8), the arrow points from the upper to the lower side",
+    "G-8": "tunnel to the west chamber, lowest floor of the map; walls follow the data",
+    "H-8": "south ledge spans the way, arrow points down to the west side; its tail border pales the wall above it a little",
+    "I-7": "bend of the tunnel to Dragons Aery, open and as in the data",
+    "I-8": "upper way from the south crossing to the south-east chamber; follows the data and the game map, the traced ledge scrap wall-tfcc3c is left out rightly",
+    "G-9": "west chamber closed, two mouths open; its outline follows the walked floor in the data",
+    "H-9": "way down from the south crossing to the south-east chamber follows the data; the wall joint at c2 is clean at full zoom",
+    "G-10": "tunnel south of the west chamber, as in the data and on the game map",
+    "H-10": "bend towards the passage to 153/3, open and as in the data",
+    "I-9": "south-east chamber with its four arms matches the data; the narrow gully to the north is closed, as the handoffs say, and is on the game map too",
+    "I-10": "south tip is a closed dead end in the data and on the game map",
+    "H-11": "passage to 153/3: open, the walls run on and fade out, no label, as E-03 and E-04 ask"
+   },
+   "summary": "The cave is complete and easy to follow: every tunnel and chamber of the data is there, both one-way ledges close their way from wall to wall, and both ways out are open. One small blemish is left, at the tail of the south one-way arrow."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/d2",
+   "box": [
+    1050,
+    1004,
+    1076,
+    1022
+   ],
+   "ids": [
+    "one-way-south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tail of the south arrow pales the wall beside it",
+   "text": "The tail of one-way-south ends about 5 px below the wall wall-t538f2, so the arrow's light border lies over the wall and makes it paler between about x 1058 and x 1072. Right is a wall with its full ink there: move the arrow a few px south or turn it slightly, so that the tail lies in the middle of the way. It must still cross ledge-tc6bab from the upper east side to the lower west side, with its head clear of the walls.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
