@@ -1,0 +1,47 @@
+import json
+ops=[]
+def base(b,w): ops.append({"op":"cut","above":3,"box":b,"why":"rock ceiling and hanging roots over the tunnels, "+w})
+def cut(b,h,w): ops.append({"op":"cut","box":b,"h":h,"why":w})
+base([0,0,131,512],"west edge")
+base([131,128,157,409],"west, between the ways to Woh Gates and Dho Gates")
+base([131,409,134.5,452],"foot of the climb to Dho Gates")
+base([157,0,303,512],"middle")
+base([303,0,315,220],"middle, north of the way to Yorcia Weald")
+base([303,240,315,512],"middle, south of the way to Yorcia Weald")
+base([315,0,437,512],"east")
+base([437,137,512,512],"east edge, south of the way to Moh Gates")
+n="ceiling of the way to Woh Gates: this floor lies %s, over the general cut"
+cut([143,108.9,157,128],-15,n%"at -20, on top of the climb")
+cut([139,104,143,114.5],-14,n%"at -20 to -17")
+cut([131,108,139,114.5],-11.5,n%"at -17 to -14")
+cut([131,104,139,108],-8,n%"at -13 to -10")
+cut([131,93.5,137.5,104],-4.5,n%"at -10 to -6")
+cut([137.5,93.5,143,104],0.8,n%"at -6 to -1")
+cut([143,78,157,108.9],4,n%"at 0")
+s="ceiling of the way to Dho Gates: this floor lies %s, over the general cut"
+cut([134.5,409,157,425],-15,s%"at -20, on top of the climb")
+cut([134.5,425,157,431],-18,s%"at -20 to -25")
+cut([134.5,431,157,436],-22,s%"at -25 to -29")
+cut([134.5,436,157,441.5],-26,s%"at -30")
+cut([147,441.5,157,444.8],-29,s%"at -31 to -33")
+cut([147,444.8,157,452],-31.5,s%"at -33 to -37")
+cut([134.5,441.5,147,452],-35,s%"at -39")
+e="ceiling of the way to Moh Gates: this floor lies %s, over the general cut"
+cut([437,131.5,456,137],-14.5,e%"at -20 to -17")
+cut([437,122,444,131.5],-11.5,e%"at -16 to -14")
+cut([444,122,456,131.5],-6.5,e%"at -12 to -9")
+y="ceiling of the way to Yorcia Weald: this floor lies %s, over the general cut"
+cut([303,220,307.5,232],-5,y%"at -10 to -7")
+cut([307.5,220,315,228],-2,y%"at -7 to -4")
+cut([307.5,228,315,232],2,y%"at -4 to 0")
+cut([303,232,315,240],4,y%"at 0")
+cut([246,282,262.5,294],-13.5,"ceiling of the cave no path reaches, floor at -21, which the general cut leaves on")
+g="ceiling of the way down to Sih Gates: this floor lies %s, far under the general cut"
+cut([400,428,404.5,438],-39.8,g%"at -41 to -44")
+cut([404.5,428,425,438],-43,g%"at -44 to -48")
+cut([400,438,425,442.5],-46,g%"at -48 to -51")
+cut([400,442.5,411.5,455],-51.5,g%"at -51 to -57")
+cut([411.5,442.5,425,455],-55,g%"at -57 to -60")
+B=[(244.5,329.75,248.5,336),(308.5,297.75,312.5,304),(340.5,249.75,344.5,256),(309.5,288,313.5,294.25),(199,286.5,205.25,290.5),(391,254.5,397.25,258.5),(263,350.5,269.25,354.5),(208.75,270.5,215,274.5),(288.75,190.5,295,194.5)]
+for b in B: ops.append({"op":"notfloor","box":[b[0]-.5,b[1]-.5,b[2]+.5,b[3]+.5],"h":[-14.7,-13],"why":"the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"})
+json.dump({"format":"remapster-trim/2","trims":[{"name":"caves","why":"every tunnel and chamber of the caverns with its rock ceiling taken off; no floor lies over other floor","target":[{"source":"main","level":0}],"ops":ops}]},open('out/trim.json','w'),indent=1)
