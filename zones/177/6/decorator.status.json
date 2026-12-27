@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a76ff2722b12a3b18d115d7f24e2db5572b04736",
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ramp-is-stairs",
+   "text": "The U in the south is a flight of rough steps cut in the rock, not a smooth ramp as the notes one-storey and ramp say. The height map climbs in steps of about 0.25 yalm every 3 to 4 px, from (1022, 1218) round to the passage at (1152, 1217), and mg view shows the treads from wall to wall (at 1056,1280 yaw 90 and at 1152,1275 yaw 0). Drawn as stairs (F-08), with fewer lines than steps. The floorplan needs no change.",
+   "applies_to": {
+    "box": [
+     1000,
+     1212,
+     1178,
+     1306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name on this map but its title, the zone has no exit here, and a passage to another map gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     836,
+     748,
+     1212,
+     1306
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "The rock pillars in the three round halls, at (960, 832), (1088, 1088), (878, 1133), (915, 1133) and (896, 1164), are about 3 yalms wide and left out, as on the game map (W-08).",
+   "applies_to": {
+    "box": [
+     840,
+     776,
+     1144,
+     1207
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a76ff2722b12a3b18d115d7f24e2db5572b04736",
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   },
+   "outputs": {
+    "decor.svg": "a451317ee460558531220a959c739002bf019344",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
