@@ -1,4 +1,4 @@
-# Decorator, map 29/1 (Riverne - Site #B01), r0
+# Decorator, map 29/1 (Riverne - Site #B01), r0 and r1
 
 There were no remarks and no findings.
 
@@ -14,5 +14,7 @@ There were no remarks and no findings.
 
 ## Unsure
 - The knoll lies over the blind end of the west cave, so its outline crosses the dashes there.
-- The game map has an inner loop in the northeast bay and a double line round the central plateau. The data shows one edge for each, and I added nothing.
 - The zone markers at (655,1097) and (1764,1105) are in empty air and have no exit in the brief, so they have no label.
+
+## r1
+The cartographer added the cleft round the central plateau (F001) and closed the shelf in the northeast bay (F002). Both were on my list of unsure points, and I took that entry out of the handoff. Nothing of mine touches the changed lines, so the decor stays as it was.

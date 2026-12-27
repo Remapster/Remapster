@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0c3a0bdd7f5e8a48ff3c9f9c48925fbc6bf0527a",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
   }
  ],
  "handoff": [
@@ -54,25 +67,6 @@
    },
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "basin-loops-left-out",
-   "text": "The game map draws an inner loop in the northeast bay and a double line round the central plateau. In the data the bay holds one flat shelf about 15 yalms lower, and the plateau has one cliff, so I added no second line. If the reviewer wants the loops of the game map, they are ledges for the cartographer.",
-   "applies_to": {
-    "box": [
-     1062,
-     1003,
-     1462,
-     1178
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
