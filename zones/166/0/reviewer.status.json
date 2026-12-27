@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -124,7 +124,38 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #435",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "997c0ee07a9a81d2ac332aeb827a343c03cc6b71",
+      "drawing.svg": "de27c2998a554fbf04858c7a6264d4ffc5fffac4",
+      "labels.json": "4f6033091243b0afa911eccb94b76111563bd248",
+      "map.svg": "2833013c49d723348c060807b20ebc4b9cc459d5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-10/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The red arrow's light border washes out the walls and the ledge"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "L-4/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "High ground is no lighter than the main floor"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -137,7 +168,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+      "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+      "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+     },
+     "cartographer": {
+      "edges.geojson": "ce8d276b853ee34defc36a7aa2644efa21cbbd0b",
+      "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+      "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+      "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+      "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+     },
+     "decorator": {
+      "drawing.svg": "de27c2998a554fbf04858c7a6264d4ffc5fffac4",
+      "edges.geojson": "ce8d276b853ee34defc36a7aa2644efa21cbbd0b",
+      "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+      "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+      "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+      "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -165,6 +224,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 2 started: regeneration ticket #435; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
