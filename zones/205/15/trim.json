@@ -1,0 +1,271 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnel",
+   "why": "the lava tube with its two chambers and the rock bridge, from the passage to 205/3 to the passage to 205/16",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      242,
+      228,
+      303,
+      252
+     ],
+     "h": [
+      -30,
+      -22
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's roof over the whole tunnel"
+    },
+    {
+     "op": "cut",
+     "h": -24.5,
+     "box": [
+      242,
+      234.4,
+      257.4,
+      245.4
+     ],
+     "why": "the roof (-23.6) of the small cave west of the pit, of which a strip was left over its mouth"
+    },
+    {
+     "op": "cut",
+     "h": -24.5,
+     "box": [
+      287.4,
+      234.6,
+      303,
+      245.6
+     ],
+     "why": "the roof (-23.6) of the small cave east of the pit, of which a strip was left over its mouth"
+    },
+    {
+     "op": "cut",
+     "h": -24.5,
+     "box": [
+      242,
+      245.4,
+      254,
+      250.5
+     ],
+     "why": "the roof over the south end of the west cave"
+    },
+    {
+     "op": "cut",
+     "h": -24.5,
+     "box": [
+      291,
+      229.5,
+      303,
+      234.6
+     ],
+     "why": "the roof over the north end of the east cave"
+    }
+   ]
+  },
+  {
+   "name": "pit",
+   "why": "the pit under the rock bridge, with the small cave at each end: its floor lies about 9 yalms under the bridge",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      242,
+      228,
+      303,
+      252
+     ],
+     "h": [
+      -30,
+      -22
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      259,
+      231.5,
+      262,
+      234.2
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      262,
+      231.5,
+      274,
+      232.9
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      281.7,
+      231.5,
+      285.5,
+      233.4
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      283.2,
+      233.4,
+      285.5,
+      234.4
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      259,
+      245.4,
+      261,
+      248.5
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      261,
+      246.6,
+      262.4,
+      248.5
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      271,
+      246.8,
+      285.5,
+      248.5
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      281.5,
+      246.1,
+      285.5,
+      246.8
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      269.4,
+      236.2,
+      273,
+      237.9
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      271.2,
+      242.1,
+      274.8,
+      243.7
+     ],
+     "h": [
+      -24.1,
+      -23.8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -23.2,
+     "box": [
+      242,
+      208,
+      303,
+      272
+     ],
+     "why": "the rock bridge at -20, over the pit's floor at -29; the rock tips in the pit reach about -23.7 and stay"
+    },
+    {
+     "op": "cut",
+     "h": -24.5,
+     "box": [
+      242,
+      228,
+      258,
+      252
+     ],
+     "why": "the roof (-23.6) of the small cave west of the pit"
+    },
+    {
+     "op": "cut",
+     "h": -24.5,
+     "box": [
+      285.7,
+      228,
+      303,
+      252
+     ],
+     "why": "the roof (-23.6) of the small cave east of the pit"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's roof over the rest"
+    }
+   ]
+  }
+ ]
+}
