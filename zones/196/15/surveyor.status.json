@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (mine 0.989, underpass 0.992; all floor 0.992); marked not floor, in none of these shares: 67.5 m.u.² of reached floor: mine.ops[1] 67.5 (roofs of the small sheds and tops of the lookout stands, nobody walks there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "underpass",
+   "text": "In the middle hall a way at 34 yalms runs under the upper deck (40 yalms), from the west deck to the east deck. The mine trim shows the deck, the underpass trim the way under it. Draw the deck as a plain bar with solid edges and the way's two rock sides dashed under it. The preview has no lines for those sides: take them from the underpass picture, at about y 228 and y 231 (map units).",
+   "applies_to": {
+    "box": [
+     244,
+     225,
+     253,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-ledges",
+   "text": "Two plank ledges at 32 yalms stand on the west and east wall of the hall, 12 yalms over its floor. Behind each a short cave tapers to a point and is blocked by boulders: it has no walkable floor and the game map does not draw it, so leave both caves out. The hall floor goes on under the west ledge; the underpass trim shows it. The thin sliver left of the hall in that trim is a cut remnant of the west cave, not a shape.",
+   "applies_to": {
+    "box": [
+     226,
+     212,
+     271,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-deck",
+   "text": "The north part of the hall is a deck at 40 yalms, 20 over the hall floor. The three rail tracks of the hall floor run north under it to doors _5g3, _5g4 and _5g5; what lies past those doors belongs to map 196/16. No trim opens this deck.",
+   "applies_to": {
+    "box": [
+     233,
+     193,
+     263,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool",
+   "text": "The dark round patch at the east end of the south-east tunnel is the pool the game map draws as a filled shape. The black strip east of it is the water's own tunnel: no floor, and not on the game map.",
+   "applies_to": {
+    "box": [
+     307,
+     276,
+     321,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sheds-removed",
+   "text": "Small wooden sheds (koya01, koya02) and lookout stands (yagura1) are removed in both trims: they hid cavern floor. The game map draws none of them, and their roofs are marked as no floor.",
+   "applies_to": {
+    "box": [
+     182,
+     165,
+     316,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-tops",
+   "text": "The narrow level 1 strips at 43 to 46 yalms along the tunnels are tops of rock and timber at the tunnel sides, not ledges to walk on. Draw no floor for them. The white holes in the caverns are rock pillars.",
+   "applies_to": {
+    "box": [
+     166,
+     165,
+     330,
+     284
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   },
+   "outputs": {
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526"
+   }
+  }
+ ]
+}
