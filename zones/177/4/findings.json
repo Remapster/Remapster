@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "177/4",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -32,5 +32,45 @@
    "summary": "The small palace map is clear and true: hall, corridors, oval room, west chamber, four cells and the stepped ramp match the game map and the data, all five doors are open, and the way to 177/1 runs on and fades. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F008",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    843,
+    1165,
+    1077,
+    1211
+   ],
+   "ids": [
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "wall-17",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The small rooms of 177/4 are rounds, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (864, 1190), (928, 1190), (992, 1190) and (1056, 1190) are drawn as rounds. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "status": "open"
+  }
+ ]
 }
