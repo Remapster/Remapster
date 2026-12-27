@@ -1347,6 +1347,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
 | `maps[].frame` | where the map lies and how large it is, in place of the game's record: `{"scale": 32, "off_x": -254, "off_y": -291}` (below) | people |
 | `maps[].alternate_of` | nearly that map, and stored as its differences from it (section 46) | people |
+| `decks` | for the addon: which map the player is on, in a zone where the game says map 0 on every deck (below) | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
 
 A tool that needs Remapster's number as a place in a list takes it from here (`zonefile.py`). A mark stops nothing: `mg run 50/1` works, `50` only means the other one.
@@ -1358,6 +1359,10 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 - For a middle at world (x, n): `off_x = scale / 5 * x - 256`, `off_y = -scale / 5 * n - 256`. Scale 32 makes a cell of the grid 5 yalms, and all the ships fit at it.
 - The cells are those of our frame. They are not what the game's `<pos>` is worked out from.
 - Setup reads it. A map that is drawn already lies in its old frame: change it with `mg fresh`. An alternate needs the same `frame` as its original (`same_sheet`).
+- **A lower deck of its own.** The ferries (220, 46, 58) and the airship (223) have a map 101, "Lower Deck", in `geometry_patch.json`, in the frame of map 0. That is enough because the game keeps each room below as an object of its own; only the hull spans the decks, and it stays with map 0. On the ferries the box ends just under the middle of the upper stairs, so the stairs change maps at their landing. On the airship they belong to the lower deck up to the main deck's floor. The game says map 0 on every deck, so `decks` (below) tells them apart.
+- **Which deck the player is on.** `decks` of the zone is a list of boxes, `{"map": 101, "x": [-10, 10], "n": [-24, 21], "h": [0, 6.9]}`: x east, n north, h up, in yalms in the zone's coordinates, which on a ship are counted from the ship, at the character's feet. An end that is `null` is open. The first box that holds the place gives the map; in none it is map 0. A zone without the key goes by the game's number. A map with `same_as` is in a zone without a list: that of the original holds there. The boxes follow the seam of the cut, so a change of the patch may need a change here. Mapgen does not read them.
+- A zone with no door and no exit (1, 3, 223) needs a start point for the flood: `seeds` in the map's `settings.json`.
+- The zone's name is a route ("Ship bound for Selbina"). The neutral title, "Ferry", is `by_hand` in `title.json`, with an empty line on map 0: its name "Main Deck" is for the addon's list of maps.
 
 **What a drawing keeps.** The wobble of a line is seeded with Remapster's number as before (`draw.wobble_seed`), so the finished maps compose to the same lines.
 

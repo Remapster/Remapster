@@ -72,6 +72,17 @@ class OwnFrameTests(unittest.TestCase):
         self.client.file_table = lambda: {}
         self.assertEqual(zonefile.build(900, self.client, self.repo)['maps'][0]['frame'], self.OURS)
 
+    def test_mg_zones_keeps_the_decks(self):
+        decks = [{'map': 1, 'x': [-10, 10], 'n': [-24, 21], 'h': [0, None]}]
+        self.client.file_table = lambda: {}
+        self.zone()
+        self.assertNotIn('decks', zonefile.build(900, self.client, self.repo))
+        doc = {**zonefile.load(900, self.repo), 'decks': decks}
+        with open(zonefile.path(900, self.repo), 'w', encoding='utf-8') as fh:
+            fh.write(zonefile.text(doc))
+        self.assertEqual(zonefile.load(900, self.repo)['decks'], decks)
+        self.assertEqual(zonefile.build(900, self.client, self.repo)['decks'], decks)
+
     def test_no_game_map_is_left_to_compare_with(self):
         self.zone(frame=self.OURS)
         b = bundle.Bundle('900/0', self.repo)

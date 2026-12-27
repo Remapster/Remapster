@@ -138,8 +138,11 @@ class Atlas:
             if doc.get('type') not in zonefile.TYPES:
                 raise Stop(f'zone {zone}: zone.json has the type {doc.get("type")!r}')
         for m in self.maps.values():
-            if m.home and (m.entry.get('remapster') is not None or m.home not in self.maps or self.maps[m.home].home):
-                raise Stop(f'{m.key}: shows the drawing of {m.home}, but has an old floor of its own, or that is no drawn map')
+            if m.home and (m.home not in self.maps or self.maps[m.home].home):
+                raise Stop(f'{m.key}: shows the drawing of {m.home}, but that is no drawn map')
+            # A same_as map may have a place in the old addon, as the ships have. What lies on it there would be lost: _place stops for that.
+            if m.entry.get('part_of') and m.entry.get('remapster') is not None:
+                raise Stop(f'{m.key}: is a part of {m.home}, but has an old floor of its own')
 
         for zone, doc in self.zones.items():
             if 'decks' in doc and not (isinstance(doc['decks'], list) and doc['decks'] and all(self._is_deck(zone, d) for d in doc['decks'])):
