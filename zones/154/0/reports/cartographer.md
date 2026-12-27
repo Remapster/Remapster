@@ -1,21 +1,27 @@
 # Dragon's Aery, 154/0: cartographer, round r0
 
-There were no remarks and no findings.
+There were no remarks and no findings. The regeneration ticket asks for today's style guide. I checked the last drawing against it and against the pictures, and changed only what differed.
 
-## What I drew
-- The whole cave as natural floor with natural walls: the west tunnels with the crossing and its two side chambers, the round chamber, and the northeast tunnel.
-- The pond's south bank as a shore line, with no floor under the pond.
-- A short way past each exit, about 40 px.
+## Changed
+- **Exits (E-02, E-03):** the south way now goes on to y 1277, about as far as the game map draws it; it stopped at 1264. The walls of both ways go on solid and fade out. They were dashed before.
+- **Pond shore (M-02):** the same line with softer bends, moved by a few px at most. The floor's edge moved with it.
 
-## Moved or left out on purpose
-- The walls follow the traced lines, with small nooks and jogs smoothed out. Low rocks and strips beside the tunnels that nobody reaches are floor. Four raised nooks in the tunnel walls are left out, near (820, 1003), (1190, 615), (1130, 725) and (1242, 743).
-- The wall north of the pond is my own line, after the pictures and the game map. The traced line covers only a part of it.
-- The mouth between the round chamber and the northeast tunnel is open. I cut the traced line that ran across it.
-- The cave beyond the two short exit pieces is not drawn, though the data has it.
-- The two openings high in the wall of the round chamber are not drawn.
-- Each side of the cave is one wall from exit to exit, so that no step shows where pieces meet: wall-te0278 has taken in wall-td25a0 and part of wall-taba06, and wall-taba06 has taken in wall-t72966.
+## Checked and left as it was
+- **Walls (W-01, W-07):** all natural. They follow the traced lines, simplified.
+- **Floor (F-01):** all natural ground. compose adds the new colour and the darker edge.
+- **Holes and pits (W-11, W-12):** there are none. The dark basin in the north chamber is the pond.
+- **Labels:** they are the decorator's.
+
+## Left out on purpose
+- Four raised nooks in the tunnel walls, near (820, 1003), (1190, 615), (1130, 725) and (1242, 743). The wall runs along the foot of each.
+- The rest of the cave beyond the two exits, and the openings high in the wall of the round chamber.
+- `svgq.py finish` still says NOT OK for drops: 21 spots beside walked floor have no line. Most lie past the exits. The rest are rises of 1.1 to 1.5 yalm at low rocks along the walls.
 
 ## Unsure
-- The hook at the south chamber: the game map draws it, the data has no walkable floor there. I kept it.
-- The low rock along the east wall of the pond chamber rises 1.1 to 1.5 yalm. I drew no ledge there.
-- The tunnel mouth is flagged as water in the data. I took it as dry floor, from the pictures and the game map.
+- **Solid walls past the exits:** compose judged both ways covered, as rock lies over them. I set `data-covered="no"`, because that rock lies over the whole cave and the game map draws the south way openly. If the editors want dashes there, take the attribute off floor-2 and floor-5.
+- **South hook, near (916, 1078):** the game map draws it, the data has no walkable floor there. I kept it.
+- **Tunnel mouth, near (1268, 899):** the data flags it as water. I took it as dry floor, from the pictures and the game map.
+- **Low rock along the east wall of the pond chamber:** it rises 1.1 to 1.5 yalm, over the 1 yalm of W-05. I drew no ledge, as it lies against the wall and the game map has none.
+
+## A mistake to check
+I ran `mg compose 154/0` once without `--preview`. It reported writing `./zones/154/0/map.svg`. That file is not in the sandbox, so it is most likely in the repository mg runs from. It was made from the drawing before this round's changes. I did not look at it or undo it, as it is outside my sandbox: please check it, and restore it or compose again.
