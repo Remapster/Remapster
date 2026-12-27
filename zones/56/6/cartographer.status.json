@@ -1,0 +1,232 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "eb611f286c9b034934ccfc3f5a57df64d7f14e15",
+    "features.geojson": "c3a454fec374e4ca3bcd2ad7616147b739af0974",
+    "frame.json": "f3df8fa2c4c17be5ac87825bafd0f0738fb9b927",
+    "trim.json": "52ebad1f11eed7a84d867c98a25b03c4121fbf8b",
+    "walkable.geojson": "068fb0dca8ce9e44982e879105faaa176b304d91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lofts",
+   "text": "Each store chamber has two plank lofts on floor-L1, about 3 yalms over the ground, that the game map leaves out. A stair 7 px wide leads up from the middle of the chamber along the open slot of each loft: plain floor here, the flights are the decorator's.",
+   "applies_to": {
+    "box": [
+     708,
+     840,
+     764,
+     876
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loft-stairs",
+   "text": "Loft stairs, all climbing away from the middle of the chamber: [717,865,728,872], [745,865,755,872], [781,865,792,872], [717,984,728,991], [745,984,755,991], [1037,1176,1048,1183], [1064,1176,1075,1183], [1001,1240,1012,1247], [909,1304,920,1311], [937,1304,948,1311].",
+   "applies_to": {
+    "box": [
+     708,
+     840,
+     1084,
+     1336
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loft-no-stair-north",
+   "text": "The east loft of this chamber has no stair in the data, so its edge is closed on purpose.",
+   "applies_to": {
+    "box": [
+     806,
+     844,
+     828,
+     874
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loft-no-stair-south",
+   "text": "The west loft of this chamber has no stair in the data, so its edge is closed on purpose.",
+   "applies_to": {
+    "box": [
+     964,
+     1238,
+     986,
+     1268
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "The five closed openings in the cavern floor are the water pools, left out of the floor for the decorator's water: boxes [887,875,917,919], [875,947,917,980], [875,986,983,1045], [1005,1003,1044,1045] and the east one from u 1065 on, which runs past the map's edge. Two of them go on under the rope bridges. The game map tints only some of them. They are water, no pits.",
+   "applies_to": {
+    "box": [
+     874,
+     874,
+     1152,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks",
+   "text": "Closed outlines at [871,883,897,911], [914,1017,946,1043] and [1136,990,1157,1011] are rocks that stand on the cavern floor, not holes. The small closed outlines in the tunnels are rock pillars.",
+   "applies_to": {
+    "box": [
+     870,
+     882,
+     1158,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-at-east-edge",
+   "meant": true,
+   "text": "The way to 56/7 that the brief lists at 1152,997 lies under this rock. People walk past it to the north, where the floor is open.",
+   "applies_to": {
+    "box": [
+     1134,
+     988,
+     1160,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spiral-chambers",
+   "text": "In three round chambers the floor climbs round a rock from the low way to the high one. The line from the rock to the wall is the drop between the two; the game map leaves it out.  The others are at [792,1040,830,1056] and [862,1220,880,1256].",
+   "applies_to": {
+    "box": [
+     926,
+     792,
+     944,
+     828
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-passage",
+   "text": "The way north to 56/2 is open here from the data and the brief; the game map closes it.",
+   "applies_to": {
+    "box": [
+     856,
+     796,
+     873,
+     840
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-at-east-edge",
+   "meant": true,
+   "text": "The way to 56/7 that the brief lists at 1152,1020 is the bed of the pool, at -1 yalm. It is left open as water that runs on past the map's edge; people walk north and south of it.",
+   "applies_to": {
+    "box": [
+     1140,
+     1012,
+     1164,
+     1042
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "eb611f286c9b034934ccfc3f5a57df64d7f14e15",
+    "features.geojson": "c3a454fec374e4ca3bcd2ad7616147b739af0974",
+    "frame.json": "f3df8fa2c4c17be5ac87825bafd0f0738fb9b927",
+    "trim.json": "52ebad1f11eed7a84d867c98a25b03c4121fbf8b",
+    "walkable.geojson": "068fb0dca8ce9e44982e879105faaa176b304d91"
+   },
+   "outputs": {
+    "drawing.svg": "9d7282de2893eea81931b606d91d848052914143"
+   }
+  }
+ ]
+}
