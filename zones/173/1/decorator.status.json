@@ -38,12 +38,28 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d26d36d7deaaf03f738c5b1f4b384ee20deffc93",
+    "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+    "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+    "walkable.geojson": "5faa4e496fcee472af12e000e843f6e7fe690aa7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "spring-cave-decor",
-   "text": "The spring cave's three pools and the small shell for the giant clam at (722, 1298) are not on the game's map, which leaves the cave out. The pools come from water.webp and the 3D view. The shell is not a door.",
    "applies_to": {
     "box": [
      650,
@@ -52,6 +68,8 @@
      1330
     ]
    },
+   "id": "spring-cave-decor",
+   "text": "The spring cave's three pools and the small shell for the giant clam at (722, 1298) are not on the game's map, which leaves the cave out. The pools come from water.webp and the 3D view. The shell is not a door.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "west-pit-fill",
-   "text": "The dark fills in the two west pits are intended: the game's map draws both dark. They mark deep holes, not raised rock or water.",
    "applies_to": {
     "box": [
      165,
@@ -70,16 +86,16 @@
      1254
     ]
    },
+   "id": "west-pit-fill",
+   "text": "The decor has no fill, edge or red arrow at the two west pits any more (W-11, W-12, E-09): compose fills them from the closed lines ledge-2 and ledge-3. The game's map draws both dark. The group west-pits in decor.svg is empty on purpose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "tall-outcrops",
-   "text": "F004 and F008 disagree on rock-1: F004 keeps it, F008 takes it out. It is out with the other four low mounds. The two rocks left in the hall mark tall outcrops, about 5 yalms high in the height map, that one walks round. The game's map draws neither. Whether the other maps have and draw outcrops like these cannot be seen from this folder.",
    "applies_to": {
     "box": [
      517,
@@ -88,6 +104,8 @@
      1160
     ]
    },
+   "id": "tall-outcrops",
+   "text": "F004 and F008 disagree on rock-1: F004 keeps it, F008 takes it out. It is out with the other four low mounds. The two rocks left in the hall mark tall outcrops, about 5 yalms high in the height map, that one walks round. The game's map draws neither. Whether the other maps have and draw outcrops like these cannot be seen from this folder.",
    "for": [
     "reviewer"
    ],
@@ -128,6 +146,23 @@
    },
    "outputs": {
     "decor.svg": "bbe1e504842b518a7654221482937320aad13a5e",
+    "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d26d36d7deaaf03f738c5b1f4b384ee20deffc93",
+    "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+    "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+    "walkable.geojson": "5faa4e496fcee472af12e000e843f6e7fe690aa7"
+   },
+   "outputs": {
+    "decor.svg": "0b50efd1915c717369af8f5d01a585698dee832b",
     "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43"
    }
   }
