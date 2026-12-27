@@ -20,27 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "811ca8fdbde7875c7b6a523696f0e9f0798fc751",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "shore-stub-south-east",
-   "text": "wall-91 runs north from the coast at (1352,1425) to (1354,1354) and ends in open land. It is the straight end of the data, no shore: the game map lets the land run on to the east, and the decor continues the coast from (1352,1425). The part from (1352,1425) up to (1354,1354) could go.",
-   "applies_to": {
-    "box": [
-     1345,
-     1350,
-     1362,
-     1428
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "id": "river-ends",
    "text": "The data cuts the five river ends off square. The decor carries their banks on as the game map does and lets them run together to a point, because the rivers keep their full colour and a square end would show as a hard edge. Those stretches lie outside the data's water.",
@@ -129,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "a77723cd7ffbf470d6b8bb44c09f510ff8fbdf2b",
+    "labels.json": "1836f58c8534281c26869d8500830ef8678fd832"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "811ca8fdbde7875c7b6a523696f0e9f0798fc751",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   },
+   "outputs": {
+    "decor.svg": "b0533b4fe14141995b98b73623a41bd296bc42dd",
     "labels.json": "1836f58c8534281c26869d8500830ef8678fd832"
    }
   }
