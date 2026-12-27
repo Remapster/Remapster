@@ -1,4 +1,12 @@
-# Decorator, 205/3, round r0
+# Decorator, 205/3, round r1
+
+## Round r1
+
+The cartographer added 16 ledges at the shelf fronts of both big chambers (F001). They touch nothing of mine, and decor and labels stay empty. I looked at the new preview of the whole cave.
+
+I added no one-way arrows (E-09) at the ledges: by the cartographer's measurements most shelves can also be walked up, and no way leads to the two closed ones. I did not measure the slopes again. Unsure: whether map 5, which has the same kind of ledges, shows arrows there; I have not seen it.
+
+## Round r0
 
 No findings and no remarks to answer.
 

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "498e01a83b136cd558dc03e9b3e1ee105b1a7174",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
   }
  ],
  "handoff": [
@@ -68,6 +81,24 @@
      780,
      1140,
      1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-arrows-shelf-ledges",
+   "text": "The 16 shelf ledges drawn for F001 have no one-way arrow, on purpose. Going by the cartographer's slope measurements, 14 of the shelves are open to the chamber floor where the front eases into a slope, so people get up as well as down. The two closed ones (shelf-closed-ne, shelf-closed-sw) can only be dropped off, and no way leads up to them, so nobody comes from there. No route on this map depends on a drop, and an arrow of 112 px would cover shelves only about 10 to 20 px wide. If map 5 has arrows at its ledges, tell me and I will match it; I have not seen that map.",
+   "applies_to": {
+    "box": [
+     680,
+     680,
+     1240,
+     1366
     ]
    },
    "for": [
