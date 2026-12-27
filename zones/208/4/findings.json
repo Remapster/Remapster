@@ -261,6 +261,17 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-t3d805 is rm-s-wall now, still closed and with its hole mark. Its north and south sides moved 2 px in, to y 885 and 936, so that the uneven line does not poke out past the hall's walls; the lines still touch and no floor shows between them in the preview.",
+     "changed": [
+      "wall-t3d805",
+      "floor-5"
+     ]
     }
    ],
    "role": "cartographer",
@@ -296,6 +307,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The last 27 px of the hall, x 576 to 603, are floor-9 in context now, and both walls end at x 603: compose fades floor and walls. It is 27 px and not 32 because at x 608 the north wall ended 4 px from the tunnel's wall, and compose then did not carry it on.",
+     "changed": [
+      "floor-9",
+      "floor-5",
+      "wall-t0edea",
+      "wall-t1189a"
      ]
     }
    ],

@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,7 +97,7 @@
   },
   {
    "id": "pit-in-hall",
-   "text": "A hole broken through the hall floor, onto the end of the tunnel loop about 21 yalm below. It reaches from wall to wall: the rims the data has there are 1 to 3 px and are left out. The tunnel's end lies straight below it, a few px wider on the west side; no dashed line is drawn for that. It is a hole, so it gets no red arrow.",
+   "text": "A hole broken through the hall floor, onto the end of the tunnel loop about 21 yalm below, with a natural line (F005). It reaches from wall to wall: the rims the data has there are 1 to 3 px, and the hole's line lies against the walls. The tunnel's end lies straight below it, a few px wider on the west side; no dashed line is drawn for that. It is a hole, so it gets no red arrow.",
    "applies_to": {
     "box": [
      745,
@@ -99,7 +116,7 @@
   },
   {
    "id": "west-hall-end",
-   "text": "The hall stops at the data's edge, open, with no exit or passage, as the game map leaves it open too. The hole cuts this part off from the rest of the halls, so the check calls it an island. It keeps full lines because the game map draws it.",
+   "text": "The hall stops at the data's edge with no exit or passage. Its last 27 px, x 576 to 603, are in context, so that floor and walls fade out, as on the game map and on map 7 (F006). The hole cuts this part off from the rest of the halls, so the check calls it an island. It keeps full lines because the game map draws it. No label or arrow belongs here.",
    "applies_to": {
     "box": [
      572,
@@ -210,6 +227,21 @@
    },
    "outputs": {
     "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   },
+   "outputs": {
+    "drawing.svg": "95c019c197c1b2357f3c0815ba9ca13cbde267e7"
    }
   }
  ]

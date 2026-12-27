@@ -1,9 +1,12 @@
-# Quicksand Caves, map 208/4: cartographer, r1
+# Quicksand Caves, map 208/4: cartographer, r2
 
 ## This round
-- F001, fixed: the rock sill across the north tunnel has a ledge now, `ledge-1`. The face is 1.5 to 1.9 yalm high. The r0 report said about 1 yalm and walkable; that was wrong.
-- Checked the rest of the drawn floor for steep faces: no other one cuts a tunnel.
-- The new part of the brief only hands on the r0 notes and asks for no change.
+- F005, fixed: the hole in the west hall has a natural line. Its north and south sides moved 2 px in, off the hall's walls.
+- F006, fixed: the west end of the hall fades out over its last 27 px, which are in `context` now.
+- The new part of the brief only hands on the note on the sill and lists F001 as settled. Nothing else changed.
+
+## Earlier rounds
+- F001, fixed in r1: the ledge `ledge-1` at the rock sill across the north tunnel, 1.5 to 1.9 yalm high.
 
 ## Drawn
 - The halls as on the game map, with long straight walls on the traced lines. The five doorways have the width of their doors.
