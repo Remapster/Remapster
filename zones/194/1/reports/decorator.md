@@ -10,4 +10,7 @@ No remarks and no findings this round.
 Unsure of:
 
 - The magic devices and orb posts on the platforms are left out, as they are 1 to 3 px in size and the game map does not draw them.
-- "Amaryllis Tower" is printed only under the title in the banner. I left it to mapgen's title; the preview does not show one.
+
+## r1
+
+- **F002**, fixed: Amaryllis Tower is a place label under the central hall, at (1024, 912). In r0 I had left the name to the title.
