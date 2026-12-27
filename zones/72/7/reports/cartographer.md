@@ -1,6 +1,6 @@
-# Alzadaal Undersea Ruins, map 72/7, round r0
+# Alzadaal Undersea Ruins, map 72/7, round r1
 
-There were no remarks and no findings.
+There were no remarks. One finding, F003: fixed. The two thick columns in the low part of the hall are drawn, from their traced lines. Nothing else in the drawing changed.
 
 ## Drawn
 
@@ -15,7 +15,7 @@ All walls are built and all floor is laid floor.
 
 - The gallery outside the arcade, the rocks and the towers: nobody gets there and the game map has none of it.
 - The corner north behind the exit doorway.
-- Columns, piers, basins, low kerbs and the cornices the brief lists as level 1. No floor-L1 is drawn.
+- The thinner columns, the piers, the platforms with their discs, low kerbs and the cornices the brief lists as level 1. No floor-L1 is drawn.
 - The trap doors _20r and _20s: they lie where this map has no floor.
 
 ## Reports that stay open
@@ -28,4 +28,5 @@ All walls are built and all floor is laid floor.
 
 - How people get from the low part of the hall back up. The data has no stairs and no ramp.
 - Whether the ledge should be as strong as a wall, as the game map has no line there.
+- Whether the other maps of the zone also leave the floor out inside such columns: I see this map only.
 - Whether the editors want the exit as narrow as it is, or as wide as the corridor, as on the game map.
