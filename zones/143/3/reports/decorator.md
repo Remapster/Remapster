@@ -1,9 +1,9 @@
 # Decorator, map 143/3, round r0
 
-No remarks and no findings to answer.
+No remarks from the editors. Round r1 is at the end.
 
 - **Water**: the canal, one shape between the banks, under the bridges and the platform.
-- **Landmark**: the engine block on the canal platform. **Decorations**: the two tubs at its gates.
+- **Landmark**: the engine block on the canal platform. The two tubs at its gates were taken out in r1.
 - **Stairs**: the worn steps in the winding cave before the east way to Waughroon Shrine. The south way climbs without steps, so it stays plain.
 - **Labels**: Waughroon Shrine (both exits) and Elevator. The game map prints no name but the title.
 
@@ -14,4 +14,9 @@ Unsure:
 - Elevator stands on the canal and is closer than 3 px to the banks by its text box.
 - The canal is longer than on the game map.
 - Whether the rockfalls at (865, 951) and (1250, 952) block the way is not proven; nothing is drawn for them.
-- The round cave past the north passage is on the game map but not in the floorplan: handed to the cartographer (north-cave).
+
+## Round r1
+
+- **F003**: the leader of Elevator goes on over the shore and ends on the water above the letters. It still crosses two walls on its way.
+- **F004**: the two tubs are out.
+- **Floorplan changed**: the cave past the east exit is now whole and its way ends at x 1110, so the arrow and the name Waughroon Shrine moved 32 px east (E-05). The round cave past the north passage is drawn now; it needs nothing from the decorator.

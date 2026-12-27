@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb",
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "elevator-on-canal",
-   "text": "The name Elevator stands on the canal with a leader: beside the lift every spot lies on a wall or a grid line. Its text box comes within 1.4 px of the south bank and 2 px of the north bank, under the 3 px of N-06; in the preview the letters themselves are clear of both.",
+   "text": "The name Elevator stands on the canal with a leader: beside the lift every spot lies on a wall or a grid line. Its text box comes within 1.4 px of the south bank and 1.6 px of the north bank, under the 3 px of N-06; in the preview the letters themselves are clear of both. The leader crosses the hall's wall, the bank's rear wall and the shore line, which svgq.py leaders reports (F003).",
    "applies_to": {
     "box": [
      1108,
@@ -79,10 +97,10 @@
   },
   {
    "id": "canal-engine",
-   "text": "The engine block east of the canal platform and the two tubs at its gates are not on the game map. They are drawn from the texture and the 3D view, to explain the platform and its gaps. The engine's west edge lies on the platform's east wall on purpose, which decor-check reports.",
+   "text": "The engine block east of the canal platform is not on the game map. It is drawn from the texture and the 3D view, to explain the east side. Its west edge lies on the platform's east wall on purpose, which decor-check reports. The two tubs are left out (F004).",
    "applies_to": {
     "box": [
-     1036,
+     1060,
      1044,
      1074,
      1074
@@ -90,24 +108,6 @@
    },
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "north-cave",
-   "text": "The game map draws the way past the north passage as far as a round cave with a path to each side. The floorplan has only a straight strip there. E-02 asks for the way past as far as the game map draws it; the floor itself belongs to map 143/2.",
-   "applies_to": {
-    "box": [
-     1076,
-     760,
-     1160,
-     829
-    ]
-   },
-   "for": [
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -130,6 +130,23 @@
    "outputs": {
     "decor.svg": "57349959bd9d5e6175c99cefc50c2e6293b95f50",
     "labels.json": "88096a4ea65fbbd152ec147b5b5519bc3aaf7214"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb",
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "decor.svg": "85a1d57603a5b073e40514990bf2b21ce6378730",
+    "labels.json": "ec57a5652c9901fe87b1e5d4de9202332091beed"
    }
   }
  ]

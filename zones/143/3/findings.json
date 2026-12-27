@@ -159,6 +159,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader now crosses the shore line and ends on the water at (1162, 1044), just above the letters. It moved 14 px east, so that it comes down between the l and the t, and its dot 1 px south. The tool always ends a leader 5 px above the text box, which is still on the bank, so the last bend lies on the water and the line runs back over itself from there: the data shows an end at (1162, 1035), the picture one at (1162, 1044). svgq.py leaders counts two walls crossed, the hall's and the rear wall of the bank; the second cannot be avoided with the name on the canal.",
+     "changed": [
+      "elevator"
+     ]
     }
    ]
   },
@@ -190,6 +200,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both tubs are taken out; the arms and their gates are clear. canal.engine stays.",
+     "changed": [
+      "canal.tub-north",
+      "canal.tub-south"
+     ]
     }
    ]
   },
