@@ -1,0 +1,109 @@
+{
+ "format": "remapster-findings/2",
+ "map": "196/15",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:51Z",
+   "reviewed": {
+    "decor.svg": "2d8d4ea8a86f4c05e3a9b65eea9509ae118a435e",
+    "drawing.svg": "7fba6f1ffb1f2c492d3c3344d75a525252ed2c22",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8c58aedb1f483042162e187a6f8cbbfa647b508d"
+   },
+   "coverage": {
+    "E-5": "the loop of the west tunnel, as on the game map; clean",
+    "F-5": "north-west cavern and the mouth of its tunnel are open and joined; pillar wall-9 is fine",
+    "E-6": "the loop turns back east as on the game map; clean",
+    "F-6": "the passage to 196/17 fades out just before the cavern wall, as on the game map; pillars and the south way are clean",
+    "G-5": "north-east corner of the cavern; clean",
+    "G-6": "the tunnel joins the north deck without a wall across it; the deck's edge over door _5g5 is closed rightly, as the way runs under it",
+    "J-5": "only the faded end of the passage to 196/14; clean",
+    "I-6": "north-east cavern, west mouth open, pillars wall-3 and wall-4 fine; the hole at (1192, 741) is not drawn",
+    "J-6": "passage to 196/14 is open and fades out; the game map rounds it off, but the data goes on there",
+    "F-7": "the west way runs open from cavern to cavern; the south-west cavern's north wall follows the game map",
+    "G-7": "west side ledge has its line all round; the west deck lacks its ledge at x 947; the lever point _5gf stands in the open floor and needs no opening",
+    "H-6": "north deck with the three ways under it dashed, and its edge closed above doors _5g4 and _5g3 rightly; the mounds have their lines",
+    "H-7": "the four flights join the hall floor, the landings and the upper deck, none is closed; the way under the upper deck shows as dashes; the lever points _5ge and _5gd stand in the open floor and need no opening",
+    "I-7": "south wall of the north-east cavern and the top of the east cavern follow the data; clean",
+    "J-7": "the way from the north-east to the east cavern is open all along; clean",
+    "F-8": "south-west cavern with its pillars; clean",
+    "G-8": "both east tunnels of the south-west cavern are open and joined; clean",
+    "F-9": "south wall of the cavern follows the game map; pillar wall-8 fine",
+    "G-9": "the way to 196/1 (door _5g2) runs on past the edge and fades; clean",
+    "H-8": "the middle tunnel and the ways to the south-east are open and joined; clean",
+    "I-8": "both branches of the junction are open, as on the game map; clean",
+    "H-9": "the two ways to 196/1 (doors _5g1 and _5g0) run on and fade; clean",
+    "I-9": "the tunnel to the pool is open; clean",
+    "J-8": "east cavern, pillar wall-1 and the east wall; clean",
+    "J-9": "the pool fills the end of the tunnel up to the wall and has its thin edge, at the place of the game map; clean"
+   },
+   "summary": "The map follows the game map and the data closely: every cavern, tunnel, passage and the pool are there, and no wall crosses a way. Two things are missing: the hole in the north-east cavern, and the ledge along the west side of the west deck in the middle hall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-6/d2",
+   "box": [
+    1186,
+    735,
+    1199,
+    748
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The hole in the north-east cavern is not drawn",
+   "text": "At (1192, 741), between the rail track and the north wall, floor-1 is plain floor, but the cavern has an open round shaft there, about 5 px across. Texture and height map have a gap, walkable.geojson has a ring round it, and mg view --of zone from (1192, 741) shows a tunnel with rail tracks right below, at about 20 yalms, 20 under the cavern. So it is a hole people can drop through (W-11), not a pit (W-12) and not a rock pillar; W-08 wants it drawn however small. Right: one closed rm-s-wall round about x 1190-1195, y 739-744, with data-hole=\"1\", and the same shape taken out of floor-1. compose fills it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-7/d3",
+   "box": [
+    936,
+    904,
+    948,
+    928
+   ],
+   "ids": [
+    "floor-6",
+    "ledge-tf9cc5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No ledge along the west side of the west deck",
+   "text": "The plank deck (floor-6, 34 yalms) ends at x 947. West of it is a steep rock slope that falls to about 26 yalms at x 937 (y 915), and a railing runs along the deck's edge (mg view from (955, 916), yaw 270). The map has only a change of floor colour there, a straight seam from (947, 904) to (947, 928), so the slope looks like a part of the deck people can walk on. Right: a built ledge down x 947, from the bend of ledge-tf9cc5 at (947, 904) to the south wall at y 928 (W-05). The rock west of it may stay as natural ground, closed off by that ledge; the walls round it stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

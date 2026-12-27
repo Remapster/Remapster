@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "2d8d4ea8a86f4c05e3a9b65eea9509ae118a435e",
+      "drawing.svg": "7fba6f1ffb1f2c492d3c3344d75a525252ed2c22",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8c58aedb1f483042162e187a6f8cbbfa647b508d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-6/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The hole in the north-east cavern is not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-7/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No ledge along the west side of the west deck"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  }
+ ]
+}
