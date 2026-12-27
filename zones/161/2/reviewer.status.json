@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -92,7 +92,46 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d075a37f272c38eb40ab036599b5666bd49f5352",
+      "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7",
+      "labels.json": "dc088f01c88232880f88cbd137596db07b297818",
+      "map.svg": "e761d9457f858d78e2bb5223b9de9c68d149fd8d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-8/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The long climbs have no height tone"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-8/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Faint upright seam across both side ways east"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-8/d1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Pale strip and hard edge at the end of the north side way"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -105,7 +144,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+      "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+      "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+     },
+     "cartographer": {
+      "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+      "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+      "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+      "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+      "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+     },
+     "decorator": {
+      "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7",
+      "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+      "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+      "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+      "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+      "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -128,6 +195,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

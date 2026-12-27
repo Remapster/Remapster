@@ -31,6 +31,35 @@
     "H-10": "south way with treads runs on past the cut, open, and fades"
    },
    "summary": "The map shows the castle's ring, towers, middle room and all ways as the data and the game map have them: every way is open, every drop has its line, the one exit has its name and arrow. What is left is in the finish: the long climbs have no height tone, and there are small marks at the two side ways east and square ends on the castle wall."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:48Z",
+   "reviewed": {
+    "decor.svg": "d075a37f272c38eb40ab036599b5666bd49f5352",
+    "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7",
+    "labels.json": "dc088f01c88232880f88cbd137596db07b297818",
+    "map.svg": "e761d9457f858d78e2bb5223b9de9c68d149fd8d"
+   },
+   "coverage": {
+    "I-5": "the castle wall's north end narrows to a point at y 682, clean",
+    "I-6": "castle wall is 3 px now, clear of the tower's wall; tower unchanged",
+    "I-7": "castle wall and its bend are even in width; ring and underpass unchanged",
+    "I-8": "castle wall and both short pieces meet the ways' walls, all three ways open; seam and pale strip are still there (F002, F003)",
+    "I-9": "castle wall runs on south at 3 px; tower unchanged",
+    "H-6": "unchanged and still right; no tone down the north way (F001)",
+    "H-7": "unchanged and still right",
+    "H-8": "unchanged and still right",
+    "H-9": "unchanged and still right; no tone down the south way (F001)",
+    "H-10": "unchanged and still right; low end has the plain tone (F001)",
+    "G-6": "unchanged and still right",
+    "G-7": "unchanged and still right; west hall's climb has no tone (F001)",
+    "G-8": "unchanged and still right; west hall's climb has no tone (F001)",
+    "G-9": "unchanged and still right",
+    "F-8": "unchanged and still right; way to the Keep has one tone (F001)"
+   },
+   "summary": "The castle's outer wall in the east is now a 3 px ink line that narrows to a point at both ends, and it joins the ways cleanly. Every way is open and nothing else changed. Three findings stay open, all for compose: no height tone on the long climbs, a faint seam and a pale strip at the side ways east."
   }
  ],
  "findings": [
@@ -61,6 +90,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the west hall, the way to the Keep and the ways north and south still have the one plain tone from end to end."
     }
    ]
   },
@@ -93,6 +129,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The darker band at x 1151 still crosses both side ways."
     }
    ]
   },
@@ -123,6 +166,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The pale strip at x 1201 to 1206, y 977, and the sharp upper edge of the wall beside it are still there."
     }
    ]
   },
@@ -142,7 +192,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Open ends of the castle wall are cut off square",
@@ -154,6 +204,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The decorator drew the wall as a filled shape: both ends, at y 682 and y 1306, now narrow to a point over 30 px. compose has nothing left to do here."
     }
    ]
   },
@@ -186,6 +243,13 @@
       "castle-wall-mid-n",
       "castle-wall-mid-s"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wall is 3 px in the ink of a built wall, with pointed ends about as long as the 28 px compose uses, and the short pieces between the ways match. I judged it by the finding's words, as 161/1 is not in this folder."
     }
    ],
    "role": "decorator",
@@ -204,7 +268,7 @@
    "category": "design",
    "title": "The castle's outer wall is drawn otherwise than on 161/1",
    "text": "The long north-south wall at the passage is on both maps. On 161/1 (wall-2 and wall-3 there) it is a built wall, 3 px, and its far ends taper to a point. Here it is a landmark outline, 2.5 px, cut off square at y 682 and y 1306. The game map lets both ends fade out here as well. One thing has one drawing on all maps of a zone (Z-01), and a wall line that ends in the open tapers. Right would be the same line as on 161/1, with tapered ends; its length may stay, as each game map has its own.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
