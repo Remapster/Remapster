@@ -65,6 +65,46 @@
     "M-11": "only the tapering end of that coast, clean"
    },
    "summary": "A clear, hand-drawn looking map: all islands of the game map are there, the ways round the hills are open and the outlines follow the data. The main gap is the open cleft round the central plateau, which the data and the game map both have and the map does not show. Two lesser points: the shelf in the northeast bay has only one edge, and four western islands have no geometry to check against."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:49Z",
+   "reviewed": {
+    "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+    "drawing.svg": "0c3a0bdd7f5e8a48ff3c9f9c48925fbc6bf0527a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2773bda90b568110c988f154b449f5573dd8971b"
+   },
+   "coverage": {
+    "I-9": "the cleft now runs right round the plateau and its lower step, filled as a pit up to both lines; clean",
+    "J-9": "unchanged, peak and second line pale, knoll in place",
+    "I-10": "unchanged, gully and cave mouth open",
+    "J-10": "unchanged, blind end of the west cave as before",
+    "I-7": "unchanged, two small islands clean",
+    "J-7": "unchanged, square island clean",
+    "I-8": "cleft round the plateau's north arm drawn and filled, way between it and the north coast stays wide",
+    "J-8": "unchanged, foot of the heights and gully open",
+    "K-7": "unchanged, small island clean",
+    "L-7": "unchanged, two island edges clean",
+    "K-8": "the shelf in the bay is one closed pale outline, clear of the bay's edge, no floor in it; reads as land lying lower",
+    "L-8": "unchanged, east coast clean",
+    "G-9": "unchanged, west coast clean",
+    "H-9": "west end of the cleft drawn and filled; the way between it and the hill stays open, about 12 px wide",
+    "G-10": "unchanged, neck closed at the ledge, pale coast beyond",
+    "H-10": "unchanged, peak outline pale",
+    "H-7": "unchanged, north tip and small island clean",
+    "G-8": "unchanged, coast and hill foot clean",
+    "H-8": "unchanged; the cleft starts just past its south-east corner and does not reach in",
+    "K-9": "unchanged, hills and the ways between them open",
+    "L-9": "unchanged, narrow way between hill and coast open",
+    "D-6": "unchanged, island from the game map alone, still without geometry in the data",
+    "D-8": "unchanged, island from the game map alone, still without geometry in the data",
+    "C-9": "unchanged, island from the game map alone, still without geometry in the data",
+    "C-10": "unchanged, fount island from the game map alone",
+    "D-10": "unchanged, east end of the fount island"
+   },
+   "summary": "Both faults of the last review are put right: the cleft round the central plateau is drawn and filled, and the shelf in the northeast bay is one closed pale outline. The rest of the map is as it was: clear, open where people walk, and true to the data. Only the question of the four western islands without geometry is left, for the editors."
   }
  ],
  "findings": [
@@ -83,7 +123,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the open cleft round the central plateau is not drawn",
@@ -106,6 +146,13 @@
       "wall-9",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-9 now has a second closed line along the cleft's outer rim, round the plateau and its lower step, and the floor ends at it. The pit fill is right by W-12: the cleft drops to -15 and -34 yalms with no floor below. It is a few px wider than in the data, so that the two lines read apart, and the ways past it stay open."
     }
    ]
   },
@@ -124,7 +171,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the shelf in the northeast bay has only its north edge",
@@ -146,6 +193,13 @@
      "changed": [
       "wall-23"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-23 is one closed pale outline of the shelf, clear of the bay's edge all round and without floor, so it reads as land lying in the bay."
     }
    ]
   },
@@ -179,6 +233,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing has changed: this map's data still has no terrain at the four islands. The drawn shapes agree with the game map; the choice between mending the data and keeping them is the editors'."
     }
    ]
   }
