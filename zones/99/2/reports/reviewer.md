@@ -1,13 +1,12 @@
-# Review r0 of the second loop, map 99/2
+# Review r0, regeneration run, map 99/2
 
-F001 and F002 are fixed. One new finding, low, for compose: the light border of the one-way arrow fades the side walls of the north corridor (H-6).
+No new finding. F003 (low, for compose) is still there: the light border of the one-way arrow fades the side walls of the north corridor (H-6). The start message lists no open finding, but `findings.json` has F003 open, so I gave it a word.
 
-**A correction to my first review.** I wrote that the north corridor runs on south and that opening it was right. I had missed the wall about 6 yalm high at its end, although my 3D picture showed it. The way goes on above that wall, so the ledge and the arrow down into this map are right.
+The stairs and the two braziers that came from the original, 151/2, fit this map. The braziers show in the texture. The steps are hard to see from above; for them I rely on the decorator's look in 3D, and made no 3D view myself in this review.
 
 What I am unsure of:
 
-- **The north drop (H-6).** The 3D shape shows it; nobody has tested in the game that people can drop there. The brief names 99/0 as the map beyond, F002 names 99/4. No label on the map depends on it.
-- **The arrow's size (H-6).** It is drawn at half size, which L-06 does not provide for. At full size it would not fit the corridor, so I raise no finding. An editor may want to rule on it.
-- **The two platforms (H-8, G-9).** Still open: if people can jump down to 99/1 there, each needs a one-way arrow (E-09).
-- **Steps in the north corridor (H-6).** The decorator saw some in 3D at about y 750 to 768. The approved original draws none, so I raise no finding. If they are wanted, they belong on both maps.
-- **The original, 151/2.** It has the closed north end without a way beyond, and the old position of the idol's ledge. I did not check it against the data of zone 151.
+- **The north drop (H-6).** It is read from the 3D shape; nobody has tested in the game that people can drop there. The brief names 99/0 as the map beyond, F002 names 99/4. No label depends on it.
+- **The arrow's size (H-6).** Half size, which L-06 does not provide for; at full size it would not fit the corridor. Its head now lies over some stair lines. Both still read, so I raise no finding. An editor may want to rule on it.
+- **The two platforms (H-8, G-9).** If people can jump down to 99/1 there, each needs a one-way arrow (E-09).
+- **The original, 151/2.** It has the north end closed and the old position of the idol's ledge. I did not check it against the data of zone 151.
