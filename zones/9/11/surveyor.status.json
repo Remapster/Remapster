@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -33,12 +33,21 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tower-floor 1.000; all floor 1.000); marked not floor, in none of these shares: 69.4 m.u.² of reached floor: tower-floor.ops[1] 69.4 (cornices, mouldings and pilaster tops on the walls, 4 yalms and more over the only floor, with no way up; the hall ring at 18 to 20 is the moulding under its dome); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "062d3f3c06397a679abc95262ab747879267e0b5",
+    "frame.json": "75733feef0df149c86ba490a6bc225b6d16624d2",
+    "surveyor.feedback.json": "3882b2e557bc6d8a4ddcfb732e14e22651aebd86",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "north-rooms-scope",
-   "text": "Following note north-rooms-only, the picture and the wall lines hold only the two north rooms and their corridors up to the warps. This replaces the first run: anything drawn from it past the warps goes, with its label Beaucedine Glacier.",
    "applies_to": {
     "box": [
      241,
@@ -47,17 +56,17 @@
      239
     ]
    },
+   "id": "north-rooms-scope",
+   "text": "Following remark north-rooms-only, the picture and the wall lines hold only the two north rooms and their corridors up to the warps. The label Beaucedine Glacier stays off the map.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "trimmed-away",
-   "text": "Shapes the game's map draws that the trim removes, by note north-rooms-only: the round hall, its west, east and south arms, the south room, the passage south of the warp at (248, 232), and the far end of the north-east loop east of u 284. The game's map also draws a west wing, a south-east wing, a second south room and the passage to Beaucedine Glacier; this map's 3D data has nothing there, and the note leaves them out too.",
    "applies_to": {
     "box": [
      208,
@@ -66,16 +75,16 @@
      345
     ]
    },
+   "id": "trimmed-away",
+   "text": "Shapes the game's map draws that the trim removes, by remark north-rooms-only: the round hall, its west, east and south arms, the south room, the passage south of the warp at (248, 232), and the far end of the north-east loop east of u 284. The game's map also draws a west wing, a south-east wing, a second south room and the passage to Beaucedine Glacier; this map's 3D data has nothing there, and the remark leaves them out too.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "loop-end-cut",
-   "text": "The far end of the north-east loop, east of the warps at (284, 216) and (284, 232), is a reading of note north-rooms-only: the note says corridors up to the warps, but does not name this piece. A player coming from the rooms meets a warp first on both sides. In 3D the floor goes on and joins the two corridors. To bring it back, remove the scenery and the cut with box [284, 212, 300, 237] from the trim.",
    "applies_to": {
     "box": [
      284,
@@ -84,16 +93,16 @@
      237
     ]
    },
+   "id": "loop-end-cut",
+   "text": "The far end of the north-east loop, east of the warps at (284, 216) and (284, 232), is a reading of remark north-rooms-only: the remark says corridors up to the warps, but does not name this piece. A player coming from the rooms meets a warp first on both sides. In 3D the floor goes on and joins the two corridors. To bring it back, remove the scenery and the cut with box [284, 212, 300, 237] from the trim.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "corridor-ends-open",
-   "text": "Three corridors end at a warp and stay open there, with no wall across: south at (248, 232), east at (284, 216) and east at (284, 232). The straight end of the floor in the picture is the cut of the trim, not an edge in the place. The two east ends fall in the middle of a pair of pilasters, so half a pilaster shows there.",
    "applies_to": {
     "box": [
      244,
@@ -102,17 +111,17 @@
      236
     ]
    },
+   "id": "corridor-ends-open",
+   "text": "Three corridors end at a warp, a passage to another map of this zone, and are open there, with no wall across: south at (248, 232), east at (284, 216) and east at (284, 232). The straight end of the floor in the picture is the cut of the trim, not an edge in the place. The two east ends fall in the middle of a pair of pilasters, so half a pilaster shows there, and the traced lines bend inward at their ends: draw the sides straight on.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "one-floor",
-   "text": "The rooms and corridors are one floor at height 0. Anything higher is a cornice or moulding on the walls, marked as not floor. Draw no bridge or bar.",
    "applies_to": {
     "box": [
      241,
@@ -121,6 +130,8 @@
      239
     ]
    },
+   "id": "one-floor",
+   "text": "The rooms and corridors are one floor at height 0. Anything higher is a cornice or moulding on the walls, marked as not floor. Draw no bridge or bar.",
    "for": [
     "cartographer",
     "reviewer"
@@ -129,8 +140,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "narrow-doorways",
-   "text": "Three narrow doorways, about 2.5 map units wide, are real openings between a room and a corridor: at (248, 222.5), (271, 216) and (271, 232). The small half-round bites along the corridors are pilasters.",
    "applies_to": {
     "box": [
      242,
@@ -139,11 +148,67 @@
      239
     ]
    },
+   "id": "narrow-doorways",
+   "text": "Three narrow doorways, about 2.5 map units wide, are real openings between a room and a corridor: at (248, 222.5), (271, 216) and (271, 232). The small half-round bites along the corridors are pilasters.",
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
    "at": "2026-12-22"
+  },
+  {
+   "id": "way-past-the-warps",
+   "applies_to": {
+    "box": [
+     244.8,
+     212.8,
+     292,
+     240
+    ]
+   },
+   "text": "The style guide now lets the way run on a short, faint piece past a passage, at least 32 px (8 map units). The pictures hold no floor there, so here are the measured sides, in map units. South: u 244.8 to 251.2, from v 232 to 240. East, upper: v 212.8 to 219.2, from u 284 to 292. East, lower: v 228.8 to 235.2, from u 284 to 292. All three run straight that far; past it the hall and the bend of the loop begin, so go no further. Remark north-rooms-only says everything past the warp goes, and ranks first. I read it as the hall, arms and rooms it names, not this fading piece, but that is a reading: the cartographer decides, the reviewer checks.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-corridor-lines",
+   "applies_to": {
+    "box": [
+     244,
+     222,
+     252,
+     232
+    ]
+   },
+   "text": "The traced lines of the south corridor stop short: at v 230.5 on both sides, and the west side starts at v 223.2. The floor's sides are straight, u 244.8 and u 251.2, from v 223.1 to the warp at v 232.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "laid-floor-no-pits",
+   "applies_to": {
+    "box": [
+     241,
+     209,
+     285,
+     239
+    ]
+   },
+   "text": "All floor is laid stone at one height (-0.2 to 0.1 yalm). The data shows no hole, pit, drop, stairs or water on this part of the map, so there is no ledge or height tone to draw. The two north rooms are walked through on the way to the corridors.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
