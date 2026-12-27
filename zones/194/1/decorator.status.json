@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "30ee9fa4ccc871fbfeb728e1130b7bc4488bdf2e",
+    "edges.geojson": "7e6b51ed5aecc658edc92676341920d0221d8a2f",
+    "features.geojson": "60e5f1842a0853f95ab3338d9ea52d2b5fe8f81a",
+    "frame.json": "0da28ccafb75f97b12ce1e8bddbee978cf702bbc",
+    "trim.json": "720178477f159deb2d412e91d70cc574a793a6a9",
+    "walkable.geojson": "e59903ff68ccc27f7b9adf0bff51835caee61fc1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "title-amaryllis-tower",
+   "text": "The game map prints the title HORUTOTO RUINS with Amaryllis Tower under it in the banner. That is the title ornament, which mapgen adds, so it is not in labels.json. The preview shows no title.",
+   "applies_to": {
+    "box": [
+     560,
+     200,
+     1500,
+     410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-flights",
+   "text": "The two short stair lines at the outer side of each of the six platforms are the flights up to them, about 4 px wide and 6 px long in the data; there is room for two lines only. The game map does not draw the platforms. The magic devices and orb posts on them are left out: they are 1 to 3 px in size.",
+   "applies_to": {
+    "box": [
+     1002,
+     755,
+     1046,
+     845
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stairs-past-line",
+   "text": "The east stairway climbs from u 1030 to u 1080, past the zone line at u 1042. Its lines go on over the way past, because the game's stairs do.",
+   "applies_to": {
+    "box": [
+     1030,
+     602,
+     1080,
+     614
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "30ee9fa4ccc871fbfeb728e1130b7bc4488bdf2e",
+    "edges.geojson": "7e6b51ed5aecc658edc92676341920d0221d8a2f",
+    "features.geojson": "60e5f1842a0853f95ab3338d9ea52d2b5fe8f81a",
+    "frame.json": "0da28ccafb75f97b12ce1e8bddbee978cf702bbc",
+    "trim.json": "720178477f159deb2d412e91d70cc574a793a6a9",
+    "walkable.geojson": "e59903ff68ccc27f7b9adf0bff51835caee61fc1"
+   },
+   "outputs": {
+    "decor.svg": "bfcc05ef2d969b54ba32676a4a63e8f5790add41",
+    "labels.json": "5cce02fd70626e5cf959d9694207ade9178173c8"
+   }
+  }
+ ]
+}
