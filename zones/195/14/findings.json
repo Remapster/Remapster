@@ -1,0 +1,86 @@
+{
+ "format": "remapster-findings/2",
+ "map": "195/14",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:22Z",
+   "reviewed": {
+    "decor.svg": "eec514e91e3d913ceefba0fb3c671e42465a6bd1",
+    "drawing.svg": "42f0fed6098891c37979ab9c2e694b6ee607172d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d11f5a0f43a39e6d85685035fe3036a18e90a182"
+   },
+   "coverage": {
+    "K-13": "Chamber, neck, antechamber, door and tunnel fit the data; nothing closes the way. The doors check flags _nf4: it lies at the machine, in no wall, and needs no opening. The drops check flags the machine's foot (drawn as a decoration, seen in 3D as a tall stone thing nobody walks on) and two ledges of 2.2 yalm at the antechamber's side walls, small nooks that may go (W-07). Leaving out the ten pillars is fine, as the game map has a plain circle. The circle's wall shows short straight pieces when zoomed in.",
+    "L-13": "The tunnel is open to 195/16. The cave at its end is closed on the east in the 3D view of the zone too, though the game map lets that side fade out, so the faint line there is right. A small corner of light floor shows inside the bend of the south wall.",
+    "L-12": "Only the start of the branch north, open and fading out; it lies where the 3D view of the zone has it. The thin line of the game map to the west is another part of 195/16 and is rightly left out."
+   },
+   "summary": "A small, clear map: round chamber, antechamber and rock tunnel, with the way on to 195/16 fading out. Shapes, openings and floor colours agree with the data and the game map. Only two small blemishes are left, both from compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "K-13/a1",
+   "box": [
+    1344,
+    1600,
+    1408,
+    1664
+   ],
+   "ids": [
+    "wall-t0874f"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The round chamber's wall is made of short straight pieces",
+   "text": "drawing.svg has the wall as one true arc of 30 px radius. In map.svg the wall is a chain of straight pieces about 7 px long, with mitred corners, while the floor keeps the arc. Zoomed in, the circle reads as a polygon. Right: the wall keeps the arc, or gets enough points that no corner shows. Also in: K-13/a2, K-13/b1, K-13/b2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "L-13/a2",
+   "box": [
+    1483,
+    1636,
+    1489,
+    1643
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A light corner shows beside the rounded wall bend",
+   "text": "At about (1486, 1639) compose rounds the corner of the wall made from floor-3, but the darker ground beside it still ends at the old square corner (1487, 1638). A sliver about 1 px wide and 3 px high, light as bare paper, shows between wall and ground. Right: the ground and its darker edge follow the rounded wall line (W-01, F-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
