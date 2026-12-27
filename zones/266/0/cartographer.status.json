@@ -1,0 +1,278 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2714d0b7e1c04c6a47f069a2bac7f2a260024579",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "15397d4d30545fafa6d11ba8687d266c4520496e",
+    "trim.json": "98b45f6922fb9726ad03d2f443de2a94f41dd5b3",
+    "walkable.geojson": "7bc21693fab4430bc246d5849bf0a48a9e049f77"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "volcano",
+   "text": "The big closed crater rock on the north plateau has no wall line and lies on plain floor on purpose: the game map draws a mountain here and no outline. It needs a mountain as landmark to make sense.",
+   "applies_to": {
+    "box": [
+     1022,
+     730,
+     1225,
+     942
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plateaus-unreached",
+   "text": "The north plateau, the terraces east of it, the two mounds, the hill tops between the ways and the two terraces along the lower river cannot be reached. They are drawn because the game map draws them; lines with unreached land on both sides are pale (F-03).",
+   "applies_to": {
+    "box": [
+     990,
+     550,
+     1500,
+     1090
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollows",
+   "text": "The black shaft and three steep hollows with no way in or out are marked as pits (W-12). The shaft is dark on the game map; the hollows at 992,820, 639,995 and 1407,1187 are plain closed shapes there. If the brown reads too strong for the hollows, take data-pit off these three.",
+   "applies_to": {
+    "box": [
+     600,
+     740,
+     1450,
+     1230
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-banks",
+   "text": "Low banks of about 2 to 4 yalms run along the foot or top of many cliffs, 15 to 25 px from the cliff line. They are partly too steep to walk and broken by gaps. They have no line: the game map has none, and a second line along every cliff would hide the ways. The drops report lists them.",
+   "applies_to": {
+    "box": [
+     480,
+     640,
+     1770,
+     1620
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliff-line-place",
+   "text": "One line stands for each cliff, as on the game map, in the middle of the slope between two floors, and at the foot where rock closes the map. So it lies up to 10 px off the traced top or foot edge.",
+   "applies_to": {
+    "box": [
+     480,
+     640,
+     1770,
+     1620
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-ways",
+   "text": "Two caves are covered ways with dashed sides: the horseshoe behind the falls and the way from the ledge by the river in H-10 to J-10. Where the first runs under the river its paper floor is left out so that the water shows; only the dashes go over the water. Its outer dashes stop under the two footbridges.",
+   "applies_to": {
+    "box": [
+     916,
+     1080,
+     1260,
+     1304
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-tunnels",
+   "text": "Both ways out are tunnels: covered floor up to the zone line, and a short piece past it.",
+   "applies_to": {
+    "feature": "zone_line.z7e0"
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-caves",
+   "text": "The closed caves in G-7 and in F-11 to G-11 are left out: no path reaches them and the game map does not draw them. The marker zone_to_2 belongs to the southern one.",
+   "applies_to": {
+    "box": [
+     788,
+     1380,
+     960,
+     1488
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-building",
+   "text": "A stone building with steps stands against the cliff in I-10. Only its laid floor is drawn; the building is yours. Round tents and palisades in the camps of G-10 to K-10 are left out too.",
+   "applies_to": {
+    "box": [
+     1093,
+     1220,
+     1152,
+     1252
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "footbridges",
+   "text": "Three narrow footbridges cross the river, one in F-8 and two in G-8 and H-8. The banks run on under them hidden. The game map draws the two eastern ones.",
+   "applies_to": {
+    "box": [
+     784,
+     1020,
+     1064,
+     1110
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climbing-places",
+   "text": "At the climbing markers people climb the cliff; the wall line runs on there without a gap, as the drop is about 20 yalms.",
+   "applies_to": {
+    "box": [
+     530,
+     720,
+     1570,
+     1465
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plateau-tone",
+   "text": "In the preview the height tone on the north plateau has straight borders, light and dark, though its floor is level at about 20 yalms. The drawing has one floor piece there; compose seems to take the height from the nearest reached floor.",
+   "applies_to": {
+    "box": [
+     930,
+     650,
+     1310,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-terraces",
+   "text": "The two terraces on both sides of the west river are separate pieces in the data too: no walkable floor joins them to the rest. No opening is missing.",
+   "applies_to": {
+    "box": [
+     592,
+     650,
+     996,
+     1036
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2714d0b7e1c04c6a47f069a2bac7f2a260024579",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "15397d4d30545fafa6d11ba8687d266c4520496e",
+    "trim.json": "98b45f6922fb9726ad03d2f443de2a94f41dd5b3",
+    "walkable.geojson": "7bc21693fab4430bc246d5849bf0a48a9e049f77"
+   },
+   "outputs": {
+    "drawing.svg": "e90a446d695f4d575e4d66fba6fd9fc2e4de1d3d"
+   }
+  }
+ ]
+}
