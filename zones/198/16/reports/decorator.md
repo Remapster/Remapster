@@ -1,6 +1,6 @@
-# Decorator, map 198/16, r0
+# Decorator, map 198/16, r1
 
-There were no remarks and no findings.
+Round r1: there were no remarks and no findings for me. The walls were drawn again and six pits added (wall-2 to wall-7). I looked at the new preview: the arrow still crosses the ledge at the right place, and nothing else of mine is touched, so decor.svg and labels.json are unchanged. The pits get no arrow (E-09) and no label. F001, about the size of the arrow and its light border, is with compose; the arrow stays as it is until that is settled.
 
 - Drawn: one one-way arrow at the drop in the tunnel at (1006, 1122), pointing east.
 - Labels: none. The game map prints only the title, there is no exit to another zone, and passages get no label (E-04).
