@@ -1,0 +1,219 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (shore 0.981; all floor 0.981); marked not floor, in none of these shares: 263.3 m.u.² of reached floor: shore.ops[1] 38.4 (summit of the northern rock massif, sheer sides, nobody reaches it); shore.ops[2] 39.4 (summit of the big rock in the south-east, sheer sides, nobody reaches it); shore.ops[3] 5.6 (top of a rock pillar the game map draws as a small circle); shore.ops[4] 5.6 (top of a rock pillar the game map draws as a small shape); shore.ops[5] 52.3 (top of the rock stack and of the rock over the hollow behind it, steep sides, nobody reaches them); shore.ops[6] 54 (top of the rock stack and of the rock over the hollow behind it, steep sides, nobody reaches them); shore.ops[7] 7.3 (top of the rock stack on the south shore, steep sides, nobody reaches it); shore.ops[8] 16.4 (back of a boulder that runs on inside the solid hillside (its surface falls to -0.3 under ground at 8): no space there, no floor); shore.ops[13] 9.7 (ground inside the solid rock pillar the game map draws as a small circle); shore.ops[14] 8.8 (ground inside the solid rock pillar the game map draws beside the inlet); shore.ops[15] 13.3 (ground inside the solid rock stack on the south shore); shore.ops[16] 8.5 (ground inside the solid rock stack the game map draws as a circle); shore.ops[17] 4 (ground inside the solid rock stack the game map draws as a circle); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "d2a4b35c3fb7e34c2d61965862674b413ecf38c2",
+    "walkable.geojson": "88d9009e208ba48e3cfccb4d4afd9fe61acd9718"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-shore",
+   "text": "The map is an open rocky shore with islets, not a closed cave. All ground is natural; only the plank bridges and the ship are built. White holes in the picture are the insides of high rock walls that were cut away, so they are rock, not floor.",
+   "applies_to": {
+    "box": [
+     205,
+     192,
+     322,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-north",
+   "text": "A short natural tunnel runs north to south through the rock, floor at about 9 yalms. The 3D view shows daylight through it. The game map draws one unbroken rock here. It fits the rule for a covered way.",
+   "applies_to": {
+    "box": [
+     260,
+     219,
+     265,
+     231
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-west",
+   "text": "A second natural tunnel runs through the western rock, floor at about 7.6 yalms, rock at 18 over it. The 3D view shows daylight through it. The game map draws unbroken rock here.",
+   "applies_to": {
+    "box": [
+     235,
+     262,
+     245,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-cave",
+   "text": "A cave inside the western rock, floor at about 13 to 15 yalms, its roof removed. The game map draws it. It opens high over the western shore, and to the south at about (235, 287). I did not confirm how people get up to it.",
+   "applies_to": {
+    "box": [
+     211,
+     272,
+     239,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-stacks",
+   "text": "Solid rock stacks and pillars, kept whole, because the game map draws each as a closed shape: about (272, 237), (254, 302), (271, 306), (275, 280) and (274, 299). Nobody walks on them. The preview wall lines close only part of their outlines.",
+   "applies_to": {
+    "box": [
+     250,
+     234,
+     278,
+     311
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "summits-removed",
+   "text": "Removed: the summits of the rock at (256, 224) and (287, 288), and the rock over the hollows at (272, 228) and (254, 292). They are hilltops with steep sides. The rock shapes the game map draws stay as holes in the floor. The list 'Floor no picture shows' names three of them and says players reach them; I judged by eye that they do not.",
+   "applies_to": {
+    "box": [
+     249,
+     219,
+     294,
+     298
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inside-rock",
+   "text": "Six notfloor operations take out ground the data has inside solid rock, about 61 square map units: five under the stacks and pillars, one where a boulder runs on inside the hillside at (290, 282). The style guide does not list this case. Without them the cover is under 98 %. Their boxes also take a few small edges of visible ground at the foot of the rocks; that ground stays in the picture.",
+   "applies_to": {
+    "box": [
+     251,
+     234,
+     295,
+     308
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ship",
+   "text": "A wrecked ship, boarded over a plank at about (293, 268). The game map draws it as part of the way, so its deck counts as floor. Masts and sails are removed. Stairs lead to the raised decks at both ends. Under the stern deck a narrow strip of lower deck stays hidden. The short lines on the deck are rails, stairs and mast stumps.",
+   "applies_to": {
+    "box": [
+     290,
+     253,
+     317,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "driftwood",
+   "text": "Loose planks and wreck pieces in the water round the shore are scenery, though the data has floor on some. Real bridges: (248, 207), (303, 217), (257, 250), (272, 248), (235, 305), (210, 291) and the plank to the ship.",
+   "applies_to": {
+    "box": [
+     205,
+     192,
+     322,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "debris-gates",
+   "text": "Doors _jj1 and _jj2 are heaps of planks between a rock stack and the rock wall. I take them for gates that the event opens or closes, so the way is drawn open; the data does not say.",
+   "applies_to": {
+    "box": [
+     250,
+     230,
+     277,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "d2a4b35c3fb7e34c2d61965862674b413ecf38c2",
+    "walkable.geojson": "88d9009e208ba48e3cfccb4d4afd9fe61acd9718"
+   },
+   "outputs": {
+    "trim.json": "d1cfbac349f75ed8bcb35311ec78bb7e479aed34"
+   }
+  }
+ ]
+}
