@@ -23,6 +23,27 @@
     "G-9": "bare paper; the hall ends just above, nothing is missing here"
    },
    "summary": "A small, clear map: the hall, the corridor with its narrow doorways and the exit to Caedarva Mire stand where the data and the game map have them. Walls join, every doorway is open and the one label is clear. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:42Z",
+   "reviewed": {
+    "decor.svg": "70de0fc4e21a2e9fe4230686defd15b570c04a94",
+    "drawing.svg": "b37e8caf29c6621f87628c84bd00d54d8c649036",
+    "labels.json": "9f5bdfda7da146bd6421482264867fe2e70c5e46",
+    "map.svg": "97860e46dc9c3b62bfbb28c7aa43334851882844"
+   },
+   "coverage": {
+    "G-7": "bare paper, unchanged; the hall's tip only touches the lower edge",
+    "H-7": "exit label and its arrow as before, clear of walls",
+    "G-8": "the red arrow's head lies on the low court, clear of the arcade wall and the column; both columns are small closed outlines at their places. The island in reach is the low court, meant: the arrow now says so",
+    "I-7": "unchanged: the way past the exit fades out west, its doorway is open at its true width, so reach's exit z208 is fine",
+    "H-8": "the arrow's tail starts on the hall, just clear of the east wall; the south platform is a square and a ring without water. Door _205 is open (listed only as 'no line'); the unlined drops are the platform's posts and columns at the wall",
+    "I-8": "unchanged: corridor, doorways and stairs are open and clear",
+    "G-9": "bare paper, unchanged; the hall ends just above"
+   },
+   "summary": "The hall now shows its drop with a red arrow, the two columns beside the balcony, and its platforms without water. All three open findings are fixed; the corridor, the exit and the label are as before."
   }
  ],
  "findings": [
@@ -53,6 +74,13 @@
       "basin-terrace-water",
       "basin-south-water"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both platforms are a square step with a plain ring, no pond fill, in the same place and size"
     }
    ],
    "role": "decorator",
@@ -71,7 +99,7 @@
    "category": "wrong",
    "title": "The discs of the platforms are filled as ponds",
    "text": "The turquoise disc is the top of a low platform that people step on: the walkable floor runs across it, and the game map shows no water here (S-01). The same platforms are drawn without water on 72/1, 72/4, 72/5, 72/8, 72/9, 72/10, 72/11 and 72/12, so one thing reads as a pond here and as a platform there (Z-01). Right: these circles as plain rm-s-decoration rings without the pond fill, as on 72/1 (platform-west-disc). Keep their place and size.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -99,6 +127,13 @@
      "changed": [
       "drop-court"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the red arrow crosses the ledge north of the balcony, tail on the hall and head on the low court. The court is narrow, so it is a tight fit, but no part of the arrow lies on a wall, column or platform"
     }
    ],
    "role": "decorator",
@@ -116,7 +151,7 @@
    "category": "missing",
    "title": "No one-way arrow at the drop into the low court",
    "text": "At the west side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing left, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -146,6 +181,13 @@
       "wall-t61005",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both columns stand at (954, 996) and (954, 1052) as small closed built outlines, where the data has them, and block no way"
     }
    ],
    "role": "cartographer",
@@ -160,7 +202,7 @@
    "category": "missing",
    "title": "The columns in the low court are missing",
    "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (954, 996), (954, 1052).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
