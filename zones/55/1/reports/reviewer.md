@@ -1,16 +1,14 @@
-# Review r0, map 55/1 (Ilrusi Atoll)
+# Review r1, map 55/1 (Ilrusi Atoll)
 
-All 24 cells seen. Four findings, all for the cartographer: three medium, one low.
+All 20 cells seen. F001, F002 and F004 are fixed, F003 is accepted. No new findings, none open.
 
-## Unsure
+## Unsure, for the editors
 
-- **South-east passage (K-10/a3).** In 3D two boulders fill the whole way to 55/2, and the game map closes it. The brief lists a door, _1j2, at the same place. I could not tell whether the boulders are that door. If they are, the passage is right as drawn.
-- **Cave passages (H-5, I-5).** The game map closes both. In 3D the east one is open. My views of the north one were partly blocked, so I take it as open from the view from above, where the tunnel runs on, and from the brief.
-- **Rock ramps to the ship (I-8/d4, I-9/d3).** The faces are measured, 3 to 6 yalm. Where exactly each ledge ends on the side people climb is for the cartographer to judge.
+- **Ways that a rock closes at the start.** The passage to 55/2 (K-10) and the two cave ends (H-5, I-5) are drawn open; the game map closes all three. In 3D two boulders fill the way at K-10. They have no body in the collision data, unlike the fixed rocks, so they are most likely the door _1j2. Nothing here says whether it opens in a given mission. If such ways are to be drawn closed, all three need the change.
+- The cartographer reports rock plugs at both cave ends too. In my views in r0 the east tunnel looked open, and the north one I could not see well. I did not look again: the drawing is the same either way.
 
 ## Checked and fine
 
-- Doors: the check names four. _1jx, _1jy and _1jz are open between their boulders, their boxes only run into the rock. At _1j1 the line across is the hidden bank under the bridge.
-- Lint: wall-22, wall-27 and wall-t83b03 are coast lines that fade out. The loose ends of ledge-tf1f29 and wall-38 are a finding.
-- Drops: most of the 160 are planks and wreckage in the water, rails, or sides of the boulders. I did not look at each one.
-- No labels: the game map prints none, and the brief lists no exits.
+- Lint: the ends of ledges 103 to 106 are open on purpose, where people climb. wall-22, wall-27 and wall-t83b03 are coast lines that fade out.
+- Doors: the same four as in r0, for the same reasons: three boxes run into the gate rocks, and at _1j1 the line is the hidden bank under the bridge.
+- Drops: 149 spots are still listed beside walked floor. I looked closely at those round the ship and the islands, not at each of the others.
