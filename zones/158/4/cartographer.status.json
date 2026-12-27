@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "no-line-at-the-seam",
-   "text": "The 16 yalm drop the height maps show at u 1024, south of the shaft, is where one turn is cut from the next. People walk on across it, so it has no line. It is a ramp, not a flight: there are no stairs to draw.",
+   "text": "The 16 yalm drop the height maps show at u 1024, south of the shaft, is where one turn is cut from the next. People walk on across it, so it has no line.",
    "applies_to": {
     "box": [
      1004,
@@ -61,8 +78,27 @@
    "at": "2026-12-27"
   },
   {
+   "id": "low-steps-on-the-ramp",
+   "text": "This corrects my r0 handoff, which said the ramp has no steps. The top turn rises in steps of about 0.25 yalm, 3 to 4 px deep: measure.py profile 1006 985 1024 985 --trim turn4 shows flat stretches, and the step edges show in mg view 158/4 --at 1000,985 --yaw 90 --pitch -5 --height 103.7 --fov 70 --filter detail. F003 says there is not a single step, F001 says there are; the data agrees with F001. Whether to draw them is for the decorator and the reviewer. The outer wall has moved, so any lines kept must end on the new circles, 20 and 53 px from the centre.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
    "id": "shaft-is-a-pit",
-   "text": "The middle is an open shaft with a kerb a little over 1 yalm high. The view of the whole zone shows no floor under it, so it is marked as a pit (W-12). The game map leaves it in the paper colour. Its one line lies on the kerb, 20 px from the centre.",
+   "text": "The middle is an open shaft with a kerb a little over 1 yalm high. The view of the whole zone shows no floor under it, so it is marked as a pit (W-12). The game map leaves it in the paper colour. Its one line is a circle on the kerb, 20 px from the centre.",
    "applies_to": {
     "box": [
      1002,
@@ -100,7 +136,7 @@
   },
   {
    "id": "outer-wall-inside-the-circle",
-   "text": "The outer wall follows the foot of the rock face in the data, up to about 9 px inside the round line of the game map, and is squarer than it (M-03).",
+   "text": "The outer wall is a clean circle of 53 px round (1024, 1024), as F002 asks. The foot of the wall in the data is a little squarer and lies 50 to 56 px from the centre, so the circle strays from it by about 1 yalm at most. The round line of the game map is about 4 to 5 px further out; the size here is that of the data (M-03).",
    "applies_to": {
     "box": [
      964,
@@ -150,6 +186,21 @@
    },
    "outputs": {
     "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   },
+   "outputs": {
+    "drawing.svg": "645ac5258b9c756de83c1b6fe3e5fb673a2c8805"
    }
   }
  ]
