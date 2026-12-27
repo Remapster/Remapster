@@ -1,0 +1,56 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b77b199920c769ccf08589e8b0f758a2dc5a4ed6",
+      "drawing.svg": "1853c549f38901d7691e3af5f65625af75abaf7a",
+      "labels.json": "aa02dcbb3c1dcf757b54d9a35395c8edcd8a226b",
+      "map.svg": "9a3a08878288886d06e9ba9c2b9b18202ba7e8e9"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-9/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The mound wall-t6f5a0 seems to plug the mouth of the western way"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
