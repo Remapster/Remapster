@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "63/10",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -37,5 +37,59 @@
    "summary": "The cave reads at once: hall, tunnels and small caves stand as on the game map, with true shapes, and the three passages to map 63/8 are open. The lava pools match the texture and leave every way free. No finding."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    797,
+    798,
+    1191,
+    1251
+   ],
+   "ids": [
+    "lava-1",
+    "lava-2",
+    "lava-3",
+    "lava-4",
+    "lava-5",
+    "lava-6",
+    "lava-7",
+    "lava-8",
+    "lava-9",
+    "lava-10",
+    "lava-11",
+    "lava-12",
+    "lava-13",
+    "lava-14",
+    "lava-15",
+    "lava-16",
+    "lava-17",
+    "lava-18",
+    "lava-19"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Lava pools have a thin edge instead of a wall line",
+   "text": "lava-1 to lava-19 have the right ochre, but a thin edge (rm-s-water_edge) with the floor running on under them. On 63/2 and 63/4 the same pools have a wall line. The drop to the lava is 2 to 3 yalms, so it needs one (W-05). These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). The decorator's thin edges then go; the fill stays.",
+   "status": "open"
+  }
+ ]
 }
