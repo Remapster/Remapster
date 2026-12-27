@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "floor",
+   "why": "the ninth floor: the hall, its chambers, the corridors and the stairs down to the eighth",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "vaults and upper walls; 2 yalm and not 3, since the corridor walls bulge inward 2.4 yalm over the floor and hide its edges"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:230"
+     ],
+     "why": "a cap at 143.5 yalm, over the ceiling (143.0) of the southwest chamber, above the middle of its stairs: it hides them and belongs to nothing on this map"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:230"
+     ],
+     "why": "the same cap: over the ceiling, nobody can stand on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      170,
+      342,
+      342
+     ],
+     "h": [
+      131.9,
+      137
+     ],
+     "why": "tops of the door jambs and wall ribs, 132 to 137 yalm; the floor lies at 128, the warp pad at 130"
+    }
+   ]
+  }
+ ]
+}
