@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tower 0.991; all floor 0.988); marked not floor, in none of these shares: 52.4 m.u.² of reached floor: tower.ops[1] 37.2 (cornice, column tops and lamps on the walls, 4 to 6 yalms over the floor; nobody can get there. The stairs begin east of this box); tower.ops[2] 7.4 (top of the stone dome in the round hall); tower.ops[3] 6.1 (the same cornice, column tops and lamps in the upper corridor, floor at 10); tower.ops[4] 2 (the same cornice and a lamp at the head of the stairs, floor at 16); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "da238f0205899c1236155b5abea0921d438d42e7",
+    "frame.json": "d1c68dc034cadf628b911df363c5278a722dd7d3",
+    "walkable.geojson": "b2b38c6127c8efe84dc3f02f78dddb65ca7711da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, tower, shows the whole map: it is one storey under closed ceilings, climbing from 0 in the west to 17.7 yalms at the north-east end. The cut takes away ceilings only. The level 1 pieces in brief.md (P3, P6, P8, P9, P12, P260, P266 and the small ones), also those marked as crossing the floor, are no bridges and no upper floor: they are the cornice, column tops and lamps on the walls, and the top of the dome in the round hall. Draw no floor-L1 for them and no hidden walls under them.",
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-stairs-walls",
+   "text": "The corridor with stairs in the east has stone walls on both sides all the way, but the traced lines there are broken or missing. No height of the cut and no tracing setting tried brings them. The edge of the floor is right there: draw the walls along it. It has three flights, each round a corner: (1156,1120) to (1184,1092), 0 to 8 yalms; (1184,1088) to (1156,1056), 8 to 16; and (1156,992) to (1184,960), 10 to 17.7. Positions here are px.",
+   "applies_to": {
+    "box": [
+     287,
+     239,
+     299,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-in-small-room",
+   "text": "The stairs from the hall end 6 yalms over the floor of the small north-east room, in an open archway in its east wall: 16 yalms in the corridor, 10 in the room. The edge is at px x 1136, y 1050 to 1062. People can drop from the corridor into the room, and no stairs lead back up. So this is a drop with a ledge line across the archway, not a plain doorway, and one way from east to west. The game map does not show the drop.",
+   "applies_to": {
+    "box": [
+     282,
+     261,
+     286,
+     267
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-leg",
+   "text": "The game map ends the way to West Sarutabaruta at about px (1194,992), with the arrow going east. The data turns north there and runs on up to y 960, where it stops with nothing behind it. The zone line lies before that, at about (1163,992), so this last leg is the way past the exit. The trim shows it because the data counts it as reached floor.",
+   "applies_to": {
+    "box": [
+     289,
+     239,
+     299,
+     251
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-hall-dome",
+   "text": "In the middle of the round hall stands a stone dome on six feet, about 7 yalms high. The cut takes its top off, so the picture shows six stumps in a ring with floor inside. It is one solid thing people walk round. Around it the floor is 1 yalm lower than at the walls: a step, no drop. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     253,
+     252.5,
+     259,
+     259.5
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "The two small outlines in the big hall, at px (1024,1152) and (1088,1152), are thick square pillars up to the ceiling, cut off by the trim. They stand on low plinths. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     254,
+     286,
+     274,
+     290
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-passage-end",
+   "text": "The preview closes the corridor in the south at px x 1037 with a line. That is where the data was cut, at the passage to 192/2: leave it open. The two corridors in the north, to 192/4, are open in the preview already.",
+   "applies_to": {
+    "box": [
+     257,
+     325,
+     261,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-shapes",
+   "text": "The trim removes no shape the game map draws.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "da238f0205899c1236155b5abea0921d438d42e7",
+    "frame.json": "d1c68dc034cadf628b911df363c5278a722dd7d3",
+    "walkable.geojson": "b2b38c6127c8efe84dc3f02f78dddb65ca7711da"
+   },
+   "outputs": {
+    "trim.json": "c54fed1527f770b14439af5ae49898abbba9b215"
+   }
+  }
+ ]
+}
