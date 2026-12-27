@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/9",
- "next_id": 5,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -262,6 +262,159 @@
      "text": "wall-72, wall-73 and wall-74 stand where the data has the boulders, with room to walk round each"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8/a4",
+   "box": [
+    790,
+    1035,
+    890,
+    1130
+   ],
+   "ids": [
+    "drop.west-south-bank",
+    "drop.west-east-bank"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "Two banks of the west hall have no arrow",
+   "text": "The south and east banks have a red arrow. The banks at the north bridge, north-east at 870,1054 and west at 805,1116, lie at about 15 yalms too, over floor at about 6. Add rm-one-way across their ledges (E-09). At 805,1116 the slope is gentler in places: look whether people can walk back up, and leave that arrow out if they can.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8/c3",
+   "box": [
+    811,
+    875,
+    1240,
+    1175
+   ],
+   "ids": [
+    "wall-42",
+    "wall-43",
+    "wall-44",
+    "wall-45",
+    "wall-46",
+    "wall-47",
+    "wall-48",
+    "wall-t78abc.1",
+    "wall-50",
+    "wall-51",
+    "wall-52",
+    "wall-53",
+    "wall-54",
+    "wall-t82dbf.1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The basins have a pale edge here and a wall line on the other maps",
+   "text": "These lines are rm-s-water_edge. 56/3 to 56/8 and 56/10 draw the rim of the same basins as rm-s-wall. The rim is a drop of about 3 yalms to the water at -1, which takes a ledge line (W-05), so the others are right. Make these fourteen rm-s-wall (Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7/a3",
+   "box": [
+    730,
+    853,
+    1446,
+    998
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "All three passages have solid sides, on 56/7 and 56/10 dashed ones",
+   "text": "Each of these passages is a tunnel with a door and rock over it, and the map on the other side shows its sides dashed. Here they are solid, so one passage looks open on one map and covered on the other (E-02, Z-01). Put data-covered=\"yes\" on the floor of the way past: floor-2 and floor-3 (to 56/7) and floor-4 (to 56/10).",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F023",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-9/d3",
+   "box": [
+    750,
+    1108,
+    876,
+    1234
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk8 at 762,1120, _jk9 at 864,1222.",
+   "status": "open"
   }
  ]
 }
