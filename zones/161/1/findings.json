@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "161/1",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -111,6 +111,41 @@
      "text": "wall-t26cf2 closes the middle way at x 730 from ledge to ledge, floor-11 is gone, and the aisles with floor-10 and floor-12 are open"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-8/a2",
+   "box": [
+    694,
+    976,
+    740,
+    1008
+   ],
+   "ids": [
+    "wall-t26cf2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "wall-t26cf2 closes the middle passage that map 161/2 shows open",
+   "text": "The middle way between the two outer ones ends here at a solid wall (x 730, y 979 to 1005). On 161/2 the same way comes out open between two short wall pieces (floor to px 1174, which is 726 here) and fades out eastwards, so a player coming from there meets a wall. The walkable floor of this map runs on under the line to px 727, where that of 161/2 begins, both at 24 yalms, and passages.json has a floor passage 6 yalms wide at (726, 992). In 3D (mg view 161 1 --at 742,992 --yaw 270 --of zone) a barred gate stands there between two pillars; the traced line follows its bars. The game map draws the same thin line across all three ways, and the two outer ones are already open here. A gate is an opening like any other (R-07), and a passage is open on both maps (E-01). Right would be: the wall open between y 986 and 998, its pieces on both sides kept (979 to 986 and 998 to 1005), as on 161/2, and a short piece of the way's floor past it to the west in context, at least 32 px, which fades out like the outer two (E-03). If the data shows that this gate never opens, say so in the reply: then 161/2 is the map to change.",
+   "status": "open"
   }
  ]
 }
