@@ -76,7 +76,10 @@ def triangles(bundle, ways):
     try:
         sc = X.scene(bundle)
     except (Exception, SystemExit) as e:          # another computer, without the game or the cache
-        log.warning(f'compose: no models to tell what lies over the ways past the exits ({type(e).__name__}: {e})')
+        if isinstance(e, FileNotFoundError):
+            log.warning('compose: the game is not on this computer, so what lies over the ways past the exits stays as the map had it')
+        else:
+            log.warning(f'compose: no models to tell what lies over the ways past the exits ({type(e).__name__}: {e})')
         return None
     frame, out = bundle.frame(), [([], []) for _ in ways]
     r, k = frame['record'], frame['s']            # the ways' boxes in the world, so that few points have to be projected

@@ -749,7 +749,7 @@ def main(argv=None):
                     raise
                 print(f'{m}: {sandbox.took_line(Bundle(m), a.role, copied)}')
         return 0
-    client = Client(a.client)
+    client = Client(a.client) if a.stage != 'compose' else None      # compose reads nothing of the game's
     if a.stage == 'regress':
         return 0 if regress(a.maps or REGRESS, client) else 1
     if not a.maps:
