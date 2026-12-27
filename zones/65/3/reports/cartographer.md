@@ -1,6 +1,9 @@
-# Mamook 65/3, r1
+# Mamook 65/3, r2
 
 ## Findings of this round
+- F010 and F011, partly: both streams are cut out of floor-1. The decorator's outlines did not reach me, so I measured the beds from the heights and the texture. The holes may differ from the drawn water by a little.
+
+## Findings of r1
 - F004, fixed: the two north-west ways run straight, due west and due north. They meet at their faded ends near (704,800).
 - F007, fixed: the two round huts at _1tj and _1tk are rooms, each open at its door. In r0 I took them for cages. The openings are 1 to 2 px wider than the doors, as narrower ones closed up on the finished map.
 - F005, fixed: the sides of all four ways past the passages are dashed.
@@ -17,11 +20,12 @@
 - The step the surveyor saw across the tunnel at (1216,1160) has no line. In 3D the floor runs on; the step is where the roof was cut.
 - The curved ledge at (1344,1120) is real: a steep bank about 3 yalm high, from wall to wall.
 - The trunk bridges are part of the terrace edge. They are too narrow for two lines.
-- Stream beds, tree trunks on the ground, canopies and stalls have no line.
+- Tree trunks on the ground, canopies and stalls have no line.
 - Low banks of 1 to 2 yalm in the side chambers are left out. Two longer ones in the tunnels have a short line.
 
 ## Unsure
-- Whether the stream beds should be water. They are plain floor now.
+- How people get to the south-west ground of the west court. The stream and the bank wall-31 close it off in the drawing. The banks of the bed are gentle, so people may simply cross it, but the data has no walkable floor there.
+- Whether the holes for the streams fit the drawn water at every edge. I do not see the water here.
 - Whether people can climb the bank at (1344,1120). The slope says no; it was not tried in the game.
 - Whether anybody gets onto the north-west terrace of the west court. I found no way up.
 - The house fronts are drawn though the game map has only the bulge.

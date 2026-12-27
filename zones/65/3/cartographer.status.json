@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -48,25 +65,6 @@
      1108,
      1362,
      1136
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "streams",
-   "text": "The dark strips in both courts are drawn as plain floor, with no line: their banks are gentle, the 3D view shows dark, leafy mud, and the game map shows plain ground. If they are to be water, the cartographer must first cut them out of the floor.",
-   "applies_to": {
-    "box": [
-     768,
-     928,
-     1172,
-     1110
     ]
    },
    "for": [
@@ -513,6 +511,64 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "stream-west-cut",
+   "text": "The stream bed is cut out of floor-1. The outlines in streams-need-floor-cut did not reach the cartographer, so this one was measured from the heights: the bed under -18.4 yalm, which follows the dark ground in the texture. If the water stops short of it, paper shows at the edge: draw the water to this outline or a little past it. M772,1050 L777,1055 L789,1053 L794,1046 L794,1038 L787,1028 L790,1008 L793,1002 L806,998 L823,977 L832,972 L837,967 L842,953 L848,950 L862,945 L866,945 L886,953 L889,965 L895,972 L911,980 L916,979 L917,977 L914,972 L905,966 L903,957 L897,948 L875,940 L866,931 L855,931 L845,933 L826,950 L824,964 L813,970 L813,976 L803,984 L791,986 L773,1005 L770,1015 L771,1034 L773,1043 Z",
+   "applies_to": {
+    "box": [
+     769,
+     930,
+     918,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stream-east-cut",
+   "text": "The stream bed is cut out of floor-1. The outlines in streams-need-floor-cut did not reach the cartographer, so this one was measured from the heights: the bed under -18.4 yalm, which follows the dark ground in the texture. If the water stops short of it, paper shows at the edge: draw the water to this outline or a little past it. M1104,983 L1108,993 L1115,999 L1124,1000 L1129,1010 L1138,1012 L1144,1021 L1143,1028 L1133,1030 L1128,1035 L1128,1040 L1124,1047 L1124,1065 L1128,1072 L1128,1078 L1133,1082 L1143,1084 L1145,1094 L1151,1100 L1167,1108 L1172,1107 L1173,1104 L1171,1101 L1161,1094 L1159,1085 L1153,1078 L1146,1077 L1141,1074 L1131,1061 L1131,1053 L1138,1041 L1145,1035 L1153,1034 L1159,1027 L1158,1018 L1137,1001 L1132,992 L1126,986 L1114,983 L1109,975 L1104,971 L1101,972 L1100,977 Z",
+   "applies_to": {
+    "box": [
+     1099,
+     970,
+     1174,
+     1109
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-ground",
+   "meant": true,
+   "text": "With the stream cut out, the south-west ground of the west court is closed off in the drawing: by the bed on the west and north, and by the bank wall-31 beside the shelf at (835,982). The way round the east end of the stream leads to the ground north of that bank, not to this part. By the heights the banks of the bed are gentle, so people would cross the bed here, but the data has no walkable floor in it and it was not tried in the game. The bank is steep, about 2 yalm high.",
+   "applies_to": {
+    "box": [
+     785,
+     970,
+     858,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -544,6 +600,21 @@
    },
    "outputs": {
     "drawing.svg": "3fd79e439d7adabbf63fc6be8c30492691231b27"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62"
    }
   }
  ]
