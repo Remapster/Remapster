@@ -1,14 +1,13 @@
-# Zone review r0, zone 194 (Outer Horutoto Ruins)
+# Zone review r1, zone 194 (Outer Horutoto Ruins)
 
-Looked at all six maps whole beside the game map, at both passages from both sides, and at the repeated objects in 3D.
+Looked at the five changed maps, and compared the names, the platforms and the domes between the maps. The floorplans did not change, so the passages are as in r0: open and in line on both sides.
 
-**Fits:** both passages, the exit names and arrows, the floor (none on two maps beyond the strips), walls and stairs.
+**Fixed:** F001 to F007 and F009. **Open:** F008 (low). **New:** none.
 
-**Findings:** five medium (the tower's name is missing on 194/1, 2, 3, 4 and 5) and four low (platforms on 194/3 and 194/4, the dome on 194/5, two stair lines on 194/2).
+F008: the dome on 194/5 has the right two circles, but the inner one has the class rm-s-building where the other maps have rm-s-decoration. The decorator could not see 194/3 and asked for this comparison. It is one class on one shape.
 
 ## Unsure of
 
-- **Tower names.** The game map prints them as a line under the title, and that place now holds "Map #1" and so on, which mapgen writes. I ask for place labels because 194/14 has one. If the editors would rather have the name under the title on every map, the label on 194/14 goes too, and the five findings are for `compose`.
-- **Platforms.** Which drawing is right is a choice: orbs and device are both there in the game. I chose the plain one, as on 194/1 and 194/2, because the shapes are only 10 px wide. The steps also differ a little (two or three lines); I did not raise it.
-- **Dome.** Two circles leave out the six pedestals round it. I went with what three of the four maps have.
-- **Map number.** 194/14 is titled "Map #6". How maps are numbered is under discussion (E-04), so this is no finding.
+- **Tower names.** They are place labels beside the drawing. The game map prints them under the title, where mapgen now writes "Map #1" and so on. The editors may prefer them there.
+- **Dome size.** The outer circle has r 7 on 194/2 and r 8 on the other three. That cannot be seen at normal size, so I did not raise it.
+- **Map number.** 194/14 is titled "Map #6"; how maps are numbered is under discussion (E-04).
