@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ec709e8da9f68525a87f55520f7b90849d38e085",
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, the zone has no exit from this map, and the passages lead only to other maps of Periqia, which get no label.",
+   "applies_to": {
+    "box": [
+     640,
+     768,
+     1440,
+     1424
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-floor-under-bridge",
+   "meant": true,
+   "text": "The low cave floor north-west of the two ledges looks cut off, but it runs on under the rope bridge, between the two small pools.",
+   "applies_to": {
+    "box": [
+     774,
+     1186,
+     822,
+     1244
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drops-without-arrow",
+   "text": "Both ledges of the west cave stand 7 to 10 yalm over the cave floor. svgq.py reach takes their edges as drops people can only go down; no source here confirms that the game lets them. They have no one-way arrow: the stencil is 112 px long, as long as most of the cave. Tried across the edge at (833, 1248), it covered the bridge head and ended in the tunnel mouth at (893, 1251), where it read as the way through that tunnel. The ledge lines show the drops.",
+   "applies_to": {
+    "box": [
+     772,
+     1150,
+     880,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-kinds",
+   "text": "The ravine has the river colour, as it runs on to map 56/6; the four closed pools have the pond colour. The game map gives the ravine and the larger pools one tone. The banks are the cartographer's wall lines, so the water has no edge of its own.",
+   "applies_to": {
+    "box": [
+     722,
+     1129,
+     1166,
+     1302
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dry-spots-in-water",
+   "text": "The narrow south arm of the ravine at (811, 1180) is part of its bed, and water.webp shows water there. On the texture, squares of dark water lie in the middle of the ravine and the large pools only; the lighter bed round them is under water too, so the water is drawn to the banks.",
+   "applies_to": {
+    "box": [
+     760,
+     1129,
+     846,
+     1191
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loft-stairs",
+   "text": "The wooden stairs up to the south loft have three lines for more treads, 4 px apart, as the flight is only 8 px long. The other slopes, in the ramp chambers, show no treads in the texture and are ramps.",
+   "applies_to": {
+    "box": [
+     1112,
+     936,
+     1121,
+     949
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ravine-to-56-6",
+   "meant": true,
+   "text": "The way to map 56/6 at (760, 1148) is the ravine itself: water, with no floor over it. The banks beside it carry the ways on foot.",
+   "applies_to": {
+    "box": [
+     722,
+     1129,
+     776,
+     1174
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ec709e8da9f68525a87f55520f7b90849d38e085",
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   },
+   "outputs": {
+    "decor.svg": "0b3823361981545a2b5c49b85cf00ea62ffb5f99",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
