@@ -54,6 +54,19 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The three lava pools are now pits: one closed rm-s-wall with data-pit=\"1\" each, their floor taken out of floor-1. The north and east ones keep the lobe behind the cave wall, and wall-t6195e meets them on both sides. The south one is the traced line wall-t900d2, brought back. One reason given does not hold: walkable.geojson has no gap at the pools. It has level 0 floor in all three (the brief gives about -60.5 for them), but not in the two lobes, and its reach search was off, so it does not tell whether players get there. I drew them as pits to match 269/1 and the red of the game map. If people do walk on the lava, W-12 would not fit, on 269/1 either.",
+     "changed": [
+      "floor-1",
+      "wall-tfdfd6",
+      "wall-t931ca",
+      "wall-t900d2"
+     ]
     }
    ],
    "role": "cartographer",
