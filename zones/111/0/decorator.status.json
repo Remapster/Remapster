@@ -20,30 +20,47 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cf0b4cfdbedd6320719ca850c03c78b2d0dcd9ad",
+    "drawing.svg": "eb62d653e0541578534fa2e937fd401af1cd1ce2",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "psoxja-arrows",
-   "text": "The six towers stand among terraces with little free ground, so the arrows to Pso'Xja are short and start at the stairway, and the labels stand on bare paper. The middle, southwest and east towers have a leader without a head. All three leaders cross two drawn lines (for the east tower one is the side of its own covered way); no free place is nearer. The arrow of the middle tower lies over its covered way, because the cliff is only 14 px north of it. Six labels are kept, as no two of these exits are within 160 px of each other.",
    "applies_to": {
     "box": [
-     600,
-     770,
-     1370,
-     1360
+     520,
+     720,
+     1380,
+     1430
     ]
    },
+   "id": "psoxja-arrows",
+   "text": "Feedback psoxja-one-arrow: each of the six Pso'Xja exits has one straight arrow from its tower to its label and no leader. The arrows cross walls and terraces on purpose, and this goes before E-05, N-11 and the earlier finding F001. No head lies on a line. The tails start 18 px from the tower's middle, at the north, middle and south towers 21 px, to stay off the dashed covered way and the buttress. The east tower's label stands in the south-east: the nearer free ground north-east of the tower is too narrow to keep 3 px from the walls.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "pits-as-ponds",
-   "text": "The three pits are filled with the pond colour because the game map fills them grey-green like its water, and the data flags water in them. The texture shows a dark dry bottom.",
    "applies_to": {
     "box": [
      930,
@@ -52,16 +69,16 @@
      1342
     ]
    },
+   "id": "pits-as-ponds",
+   "text": "The three pits are filled with the pond colour because the game map fills them grey-green like its water, and the data flags water in them. The texture shows a dark dry bottom. The regeneration ticket says to leave them as ponds until #350 is answered.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "sea-ends",
-   "text": "The game map ends its sea at y 518 and y 1460. Here it runs on to the edge of the map, as the style guide asks. North of y 522 and south of y 1456 no source shows a shore, so the edge of the colour there is chosen freely and has no line.",
    "applies_to": {
     "box": [
      1440,
@@ -70,6 +87,8 @@
      2048
     ]
    },
+   "id": "sea-ends",
+   "text": "The game map ends its sea at y 518 and y 1460. Here it runs on to the edge of the map, as the style guide asks. North of y 522 and south of y 1456 no source shows a shore, so the edge of the colour there is chosen freely and has no line.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "trees-left-out",
-   "text": "The texture shows small trees and bones on the terraces. The game map draws none, so they are left out.",
    "applies_to": {
     "box": [
      704,
@@ -88,6 +105,8 @@
      1360
     ]
    },
+   "id": "trees-left-out",
+   "text": "The texture shows small trees and bones on the terraces. The game map draws none, so they are left out.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tower-stairs-width",
-   "text": "The stairs in the towers are 3 px wide in the data. Their lines are drawn 6 px wide, to meet the covered way the drawing has there.",
    "applies_to": {
     "box": [
      740,
@@ -106,12 +123,32 @@
      1328
     ]
    },
+   "id": "tower-stairs-width",
+   "text": "The stairs in the towers are 3 px wide in the data. Their lines are drawn 6 px wide, to meet the covered way the drawing has there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "sea-name-place",
+   "applies_to": {
+    "box": [
+     1383,
+     911,
+     1907,
+     1078
+    ]
+   },
+   "text": "The name Sea of Shumeyo stands at (1645, 992), as the regeneration ticket gives it. water-names.json suggests (1662, 1006); there the grid line at y 960 would run through the first line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -130,6 +167,24 @@
    "outputs": {
     "decor.svg": "2dc236901f67213947834af1fa53e3e8d5e352a6",
     "labels.json": "7eef4e5882d1aac50b5e7d66efbdb640b48d75f5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cf0b4cfdbedd6320719ca850c03c78b2d0dcd9ad",
+    "drawing.svg": "eb62d653e0541578534fa2e937fd401af1cd1ce2",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   },
+   "outputs": {
+    "decor.svg": "2dc236901f67213947834af1fa53e3e8d5e352a6",
+    "labels.json": "526ee7149813cfc542d16aa7148bd76862cc3e97"
    }
   }
  ]
