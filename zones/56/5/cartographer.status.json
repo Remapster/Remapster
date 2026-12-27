@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits-water",
+   "text": "The two large and the two small pits hold water at -1 to 0 yalm. The floor has a hole there and the rim is drawn as a wall line, as strong as on the game map. The rim has no pit mark on purpose: the decorator's water fills it. Rims end on the bank's ledge or on the bridge's side, so they are not closed lines of their own; the water goes right up to those lines.",
+   "applies_to": {
+    "box": [
+     1000,
+     936,
+     1048,
+     1110
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridge",
+   "text": "The rope bridge (13 yalm) is a plain bar on floor-L1 between the two banks. The low ground runs on under it, so the west and east halves of the arena are joined below. No wall runs under it, so there is no dashed line.",
+   "applies_to": {
+    "box": [
+     1018,
+     1002,
+     1030,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bank-ledges",
+   "text": "The two high banks (about 15 yalm) are walked from the west cave and from the east tunnel. Their ledges follow the height picture; the traced lines have only pieces of them.",
+   "applies_to": {
+    "box": [
+     972,
+     960,
+     1078,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "solid-rocks",
+   "text": "The two closed outlines at (1002, 1039) and (1026, 1120) are solid rock, not holes, and so are the three closed outlines in each of the six pillar caves. The game map draws none of these.",
+   "applies_to": {
+    "box": [
+     992,
+     1028,
+     1040,
+     1130
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-ledges",
+   "text": "In each round cave a ledge with a rock at its end parts the high half from the low half. It ends open on purpose: on its far side the ground slopes from 16 to 12 yalm over about 18 yalm, measured in all four caves, so people should be able to walk round it both ways. It should get no one-way arrow. The other three caves are the same shape, turned.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storage-decks",
+   "text": "Seven timber decks (19.2 yalm) stand in four corner caves, on floor-L1. They lie along the cave's wall and do not run from wall to wall, whatever the brief's table says, so the cave's wall behind them stays solid. Each has one flight of steps, drawn as plain floor between two lines, open at its foot. Steps, in px: x 847-856 y 864-872; x 872-882 y 864-872; x 1166-1176 y 864-872; x 847-857 y 1176-1184; x 872-882 y 1176-1184; x 1176-1184 y 1167-1176; x 1176-1184 y 1192-1201. The barred stores under the decks are not drawn.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-doors",
+   "text": "The passages to 56/2, 56/3, 56/6 and 56/7 are open, with a short way beyond, since the data has a way there. The game map draws no opening at any of them, and rock shuts them in the 3D view. The straight 34 px beyond each is only a stub; its true course was not measured.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   },
+   "outputs": {
+    "drawing.svg": "b7cdc8bac7cc41ef8462f10368670195185b0278"
+   }
+  }
+ ]
+}
