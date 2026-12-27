@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+      "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+      "labels.json": "f6977c9b1a65e9d46264359c1bee3534bb2ec8b5",
+      "map.svg": "ccc8bc0f037de4ac9700336226d9bf19265dbabf"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "ledge-tec311 closes the passage to 178/1 at the top of the ramp"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-7/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The arrow to The Celestial Nexus starts above the wall, not at the way's open end"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}

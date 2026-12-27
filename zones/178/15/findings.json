@@ -1,0 +1,142 @@
+{
+ "format": "remapster-findings/2",
+ "map": "178/15",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:36Z",
+   "reviewed": {
+    "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+    "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+    "labels.json": "f6977c9b1a65e9d46264359c1bee3534bb2ec8b5",
+    "map.svg": "ccc8bc0f037de4ac9700336226d9bf19265dbabf"
+   },
+   "coverage": {
+    "E-7": "Head of the north-west alcove, filled as water in a closed outline. The game map gives it a fill of its own too; clean.",
+    "F-7": "The alcove meets the hall's north bay, its rim closed; the walls join on both sides. The 3 yalm drop flagged at (676, 882) lies on the alcove's outline.",
+    "E-8": "Scalloped north-west wall of the west hall: long smooth arcs as on the game map, pillar nooks left out rightly; clean.",
+    "F-8": "Open floor of the west hall, one even tone. The small rings in the floor, about 3 yalms wide and up to 1.5 high at spots, are post-sized and not on the game map, so rightly not drawn (W-08). Clean.",
+    "G-7": "Outer corner of the low way, simple and closed; the gap in the wall data at the inner corner is drawn shut, as it should be. Clean.",
+    "H-7": "The low way ends open at the zone line, just before the round room's wall. The floor and walls stop there with a seam, and the arrow starts above the wall instead of at the open end: two low findings. The platform is as on the game map.",
+    "G-8": "East bay of the west hall and the low way's west wall, both plain strokes on the data; clean.",
+    "H-8": "The low way opens into the spiral room without a line across. The upright part of ledge-tec311 closes the passage to 178/1 at the top of the ramp: a finding. The faint line at the ramp's foot is lighter than a wall and on the game map, so it is fine.",
+    "I-8": "Only the west bay of the east hall reaches in; its arc is smooth and joined. Clean.",
+    "I-9": "The mirrored bay of the east hall, on the data and as on the game map; clean.",
+    "H-9": "South half of the spiral room: the inner ledge runs smoothly round the middle and ends on the faint line at the foot of the ramp, where its height runs out; that is the free end lint names, and it is fine. The strokes in the data that cross the ramp are rightly not drawn.",
+    "I-7": "East half of the north round room with its platform and arm, drawn as on the game map with paper inside; the corridor joins it without a line across. The drops of about 2 yalms flagged here are the platform's rim, which its outline covers.",
+    "J-7": "Corridor into the east hall is open and its corners join; the alcove's rim is closed against the hall. Clean.",
+    "J-8": "Open floor of the east hall, even tone. The small rings in the floor, up to 1.5 yalms high at spots, are post-sized and not on the game map, so rightly not drawn (W-08). Clean.",
+    "K-7": "Head of the north-east alcove, filled as water like the game map's own fill; outline closed. Clean.",
+    "K-8": "Scalloped north-east wall of the east hall, simple arcs that join; clean.",
+    "E-9": "South-west wall of the west hall, simple arcs whose corners meet; clean.",
+    "F-9": "Open floor of the west hall, one tone, nothing across it; clean.",
+    "E-10": "Head of the south-west alcove, closed outline with water up to it; clean.",
+    "F-10": "The alcove's rim closes against the hall, and the corridor to the south round room leaves the hall open at full width. Clean.",
+    "G-9": "Only the west hall's south-east bay reaches in, smooth and joined; clean.",
+    "G-10": "Corridor opens into the south round room without a line; the platform's arm points west as on the game map. Clean.",
+    "H-10": "South round room with its platform, circle and arm with paper inside as on the game map; its outline covers the drops of about 2 yalms flagged there. Clean.",
+    "J-9": "Open floor of the east hall, one tone; the wall corners at both sides meet. Clean.",
+    "K-9": "South-east wall of the east hall, simple arcs on the data; clean.",
+    "J-10": "South bay of the east hall, closed as on the game map; the alcove's rim meets the wall on both sides. Clean.",
+    "K-10": "Head of the south-east alcove, closed outline with water up to it; the stray line in the data outside it is rightly not drawn. Clean."
+   },
+   "summary": "The halls, round rooms, alcoves and corridors are simple, closed and true to the data and the game map. One thing misleads: the top of the spiral ramp is walled off, though people walk on there to 178/1. The end of the way to The Celestial Nexus has two small blemishes."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/c3",
+   "box": [
+    988,
+    1028,
+    1030,
+    1072
+   ],
+   "ids": [
+    "ledge-tec311",
+    "floor-7"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-tec311 closes the passage to 178/1 at the top of the ramp",
+   "text": "The upright part of ledge-tec311, from (1024, 1031) to (1024, 1069), runs across the whole passage to 178/1, so the ramp ends at a wall and nothing shows that people walk on there. The brief has the passage at (1024, 1051), 11.5 yalms (37 px) wide, at height -36. In the 3D view of the whole zone, from (1040, 1050) looking west, the ramp's floor runs on west at that spot with no edge. The drop to the low floor is there only because this map's data is cut at x 1024. E-01 asks for an open wall at every passage, and E-02 for a short piece of the way past it, at least 32 px where the game map draws none. Right would be: no line across the ramp's top, and a short piece of its floor going on west in context, over the low floor, fading out. It should leave the mouth of the low way at (971 to 984, 1047 to 1067) clear. The round part of ledge-tec311, from (1024, 1069) on, is a true drop and stays. The game map does draw this line, and your handoff passage-178-1 gives the reason for it. If the piece over the low floor reads worse than the line, say so with a picture of it, and the editors can decide.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/c3",
+   "box": [
+    1020,
+    878,
+    1036,
+    914
+   ],
+   "ids": [
+    "floor-6",
+    "wall-te4075"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way to The Celestial Nexus stops with a seam instead of fading",
+   "text": "At x 1024 the low way's darker tone ends in a hard upright edge, and the piece past it, floor-6, is so pale that it looks like paper. The two walls are cut off square there and do not go on along floor-6. E-02 asks for a floor that goes on without a seam and sides that go on and fade. Only about 10 px are free before the wall of the north round room. Right would be the low tone and both walls fading out over those 10 px, with nothing drawn over the round room.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-7/b2",
+   "box": [
+    990,
+    824,
+    1036,
+    882
+   ],
+   "ids": [
+    "exit.zone_line:z4ye"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow to The Celestial Nexus starts above the wall, not at the way's open end",
+   "text": "The arrow's tail is at about (1013, 871), above the upper wall of the low way and west of its open end at x 1024. It looks as if the way out went north through the wall. E-05 has the arrow start where the drawn road ends. Pointing up instead of east is right, as your handoff nexus-arrow says, because the round room lies to the east. Right would be a tail just past the open end, at about (1028, 874), with the arrow going up from there between the wall's end and the round room. An angle of about -80 and a gap of about 22 should do it. The label can stay where it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
