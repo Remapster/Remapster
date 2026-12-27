@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "105/0",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -98,6 +98,78 @@
     "D-15": "open sea fading to paper, nothing to draw"
    },
    "summary": "The map follows the game map and the data well: valley edges, coast, ledges, roads, ruins and hills are in place and every way on the downs is open. Two things mislead: the burrows are drawn without the passage people enter by, and the gatehouses lie closed across both bridges. Two Necropolis exits have no arrow, and the Aged Arbor does not read as a tree; the rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:31Z",
+   "reviewed": {
+    "decor.svg": "c1cb5534cb49ac3579095edbb71b148a5a1ceae6",
+    "drawing.svg": "39bb955001a404c8a487e179d195f5c972fb76c5",
+    "labels.json": "bbb27ed03c8e1e6401af2221ee8851f8a7b0a619",
+    "map.svg": "f1ec47cd661a140bf9560a800daff43639fdc8bb"
+   },
+   "coverage": {
+    "E-4": "tunnel and arrow to Beaucedine Glacier unchanged and right",
+    "F-4": "leader of z2x8 now leaves its name from below, away from the tunnel",
+    "G-4": "name moved up a little, clear of the rock edge",
+    "H-4": "unchanged, rock edge right",
+    "D-5": "the Aged Arbor now reads as a bare tree, inside the rock edge",
+    "E-5": "tip of the rock wall free of the tree",
+    "D-6": "arch shortened clear of the arrow, burrow and arrow join",
+    "E-6": "exit arrow clear, floor empty where the tree stood",
+    "F-5": "burrow runs out to the foot of the mound with an open mouth; the leader passes east of the arch",
+    "G-5": "unchanged, ledge and tree right",
+    "F-6": "tree.3 stands free above ledge-t40f9c, where the game map has it",
+    "G-6": "burrow passage and shortened arch clear of each other",
+    "H-5": "unchanged, rock with hills closed",
+    "I-5": "unchanged, rock edge and ruin right",
+    "H-6": "burrow now goes out to the south-east, sides apart",
+    "I-6": "both burrow mouths open at the foot of their mounds, clear of the ruins",
+    "J-5": "unchanged, coast right",
+    "J-6": "coast right, leader crosses it once",
+    "K-6": "unchanged, exit name on open water",
+    "D-7": "burrow opens south-east at the foot of its mound",
+    "E-7": "unchanged, rock edges right",
+    "E-8": "burrow passage opens south-west, both sides read apart",
+    "F-7": "burrow opens to the south-west, ledges and trees unchanged",
+    "G-7": "arrow of z2xa stands at the open end of its burrow, clear of the ruins",
+    "F-8": "unchanged, road, ruin and name clear",
+    "G-8": "burrow of z2xg open at both ends, leader ends in it; the two arrowheads keep apart",
+    "H-7": "burrow opens north-east, its arch stops short of it",
+    "I-7": "leader of z2xc ends in the chamber and crosses the side once",
+    "H-8": "arrow of z2xe at the open end of its burrow; the other two burrows open to the ground",
+    "I-8": "unchanged, hill rock closed",
+    "J-7": "road, trees and leader right",
+    "K-7": "unchanged, coast and cave right",
+    "J-8": "burrow opens north-east clear of its arch, road and rock unchanged",
+    "K-8": "ruin walls and road end right, the gaps stay open",
+    "L-7": "unchanged, open sea and a corner of the coast",
+    "L-8": "rock edge and coast join in one line, pier of the gate stands free of the coast",
+    "E-9": "unchanged, arrow to Jugner Forest right",
+    "F-9": "unchanged, the way stays open at its end",
+    "F-10": "unchanged, coast right",
+    "G-9": "leader a little further west, name in its place",
+    "H-9": "unchanged, rock edge right",
+    "G-10": "unchanged, coast right",
+    "H-10": "unchanged, coast joins the data's shore",
+    "I-9": "burrow opens south-east under its arch, rock edges right",
+    "J-9": "unchanged, hill rock closed",
+    "I-10": "burrow open at both ends, leader ends inside it; arrowhead of z2xi nearly touches the chalk wall",
+    "J-10": "burrow mouth opens at the foot of the mound, chalk wall and its gap unchanged",
+    "K-9": "ways between the ruin walls open, rock edges right",
+    "L-9": "two piers with the way open between them, floor out to the coast in one clean line, straight bridge",
+    "K-10": "gate open to the Lord Bolieevre Bridge, coast joins at the pier",
+    "L-10": "east pier stands against the rock at the bridge head, way open",
+    "M-9": "bridge sides straight, the end fades out open, name clear",
+    "M-10": "arrow in line with the bridge, on open water",
+    "I-11": "leader of z2xi crosses the shore once, island and names right",
+    "J-11": "island, its cave and arrow unchanged, shore of the main land joined",
+    "K-11": "bridge straight and even, coast unchanged",
+    "L-11": "bridge name clear of the bridge's side",
+    "K-12": "bridge fades out open with straight sides, arrow in line"
+   },
+   "summary": "All nine findings of the last review are fixed: the burrows show where people go in, both gates are open to their bridges, every way to The Eldieme Necropolis has its arrow, and the Aged Arbor reads as a tree. One blemish is new: the arrowhead of z2xi at I-10 nearly touches the chalk wall. The map can be used as it is."
   }
  ],
  "findings": [
@@ -117,7 +189,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The Aged Arbor does not read as a dead tree",
@@ -140,6 +212,13 @@
       "arbor.trunk",
       "arbor.branches"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a slim trunk that runs out into roots, with forked bare branches; it reads as a dead tree and crosses no wall"
     }
    ]
   },
@@ -158,7 +237,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "tree.3 stands against the tip of the rock wall",
@@ -180,6 +259,13 @@
      "changed": [
       "tree.3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree.3 stands at (729, 746), the game map's place, clear of the walls, the ledge and the arrow"
     }
    ]
   },
@@ -200,7 +286,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The burrows are drawn without their way in",
@@ -258,6 +344,13 @@
       "wall-t20143",
       "wall-t866c1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all fifteen burrows go on through their passage to the foot of the mound with an open mouth, and the two dashed sides stay apart"
     }
    ]
   },
@@ -276,7 +369,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The leader of z2x8 crosses three lines",
@@ -298,6 +391,13 @@
      "changed": [
       "exit.zone_line:z2x8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader goes round the arch and crosses only the rock wall and the burrow's own side, which N-11 allows"
     }
    ]
   },
@@ -316,7 +416,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The leader of z2xc runs along the burrow's side",
@@ -339,6 +439,13 @@
       "exit.zone_line:z2xc",
       "exit.zone_line:z2xi"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader ends at (1138, 845) inside the chamber and crosses its side once"
     }
    ]
   },
@@ -357,7 +464,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Exits z2xa and z2xe have no arrow",
@@ -383,6 +490,13 @@
       "arrow.z2xe.head",
       "exit.zone_line:z2xa"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both burrows have an arrow at their open far end, like the one at z2xg, pointing the right way and clear of the ruins"
     }
    ]
   },
@@ -402,7 +516,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gatehouses close the ways to both bridges",
@@ -427,6 +541,13 @@
       "gatehouse.bolieevre.west",
       "gatehouse.bolieevre.east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "each gate is two piers with open floor between them onto the bridge, no line crosses the way, and reach reports nothing closed there"
     }
    ]
   },
@@ -448,7 +569,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Pale strip and double line on the coast beside the Artisan Bridge",
@@ -477,6 +598,13 @@
       "wall-75",
       "wall-76"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the floor meets the coast line without a pale strip, and the rock edge ends on the coast in one join"
     }
    ]
   },
@@ -496,7 +624,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sides of both bridges are wavy like rock",
@@ -521,6 +649,43 @@
       "floor-26",
       "floor-27"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both bridges are laid floor of their own with straight, even sides from the gate to the open end"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "decorator",
+   "cell": "I-10/c1",
+   "box": [
+    1160,
+    1222,
+    1188,
+    1250
+   ],
+   "ids": [
+    "exit.zone_line:z2xi"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The arrowhead of z2xi nearly touches the chalk wall",
+   "text": "The tip of the arrow stands at (1163, 1226), less than 1 px below the lower line of the chalk wall, and one wing of its head lies on the end of the mound's arch ledge-11 at (1172, 1245). E-05 wants the head on no line. Before this round the arrow had more room. Right would be a shorter arrow from the same start at the burrow's open end, about 6 px less, so that the tip keeps clear of the wall and the head lies between wall and arch. The leader and the name are fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
