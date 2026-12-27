@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "91/0",
- "next_id": 14,
+ "next_id": 15,
  "rounds": [
   {
    "loop": 1,
@@ -389,6 +389,54 @@
     "K-15": "the sea goes on to the south edge and fades softly"
    },
    "summary": "The sea runs under the name Bastore Sea and on to the edge of the map, as the ticket asks, and the three open findings are fixed. All six exits can be reached; coast, gates, ponds, bridges and names are right. One fault sends the map back: five gaps in the ledges of the inner fields look like ways up, but the rock runs on there without a break."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-27T09:36Z",
+   "reviewed": {
+    "decor.svg": "6fef83876e8809fc867c1079cab4eb38cc73987a",
+    "drawing.svg": "4f0fb9a1987acd7b45b639f1a6c3e6f87f17670f",
+    "labels.json": "2d029d8efb46ba3832bdbf21d39323d15a96d43d",
+    "map.svg": "5ee5443714213ed69ee5c433a44a94b5ab516879"
+   },
+   "coverage": {
+    "F-6": "unchanged: the covered Vunkerl exit is open and dashed",
+    "G-6": "unchanged: rock island and cliff clean",
+    "F-7": "wall-tbe288 has its full length now; cliff and the other walls clean",
+    "G-7": "unchanged: trees and walls beside the road are clean",
+    "E-8": "unchanged: cliff clean",
+    "F-8": "wall-t290f6 and wall-t59286 have their full length and keep clear of tree.15 and ledge-1",
+    "E-9": "unchanged: ponds and ledge-3 clean",
+    "F-9": "unchanged: ledge-2 and the cliff clean",
+    "G-8": "unchanged: tree.16 stands off the road, wall-61 clean",
+    "H-8": "unchanged: mountains clear of the cliff",
+    "G-9": "road and field walls clean; wall-taae10 is short of its real length",
+    "H-9": "ledge-7 and the start of ledge-9 clean",
+    "I-8": "unchanged: mountains and cliff clean",
+    "J-8": "unchanged: the bay is clean",
+    "I-9": "ledge-9 and ledge-12 run on without a gap now, along the rock of the texture map",
+    "J-9": "unchanged: cliff, hills and ledge-15 clean",
+    "G-10": "unchanged: side road and cliff clean",
+    "H-10": "unchanged: road, trees and field walls clear of each other",
+    "G-11": "ledges 18 and 22 clean; wall-t31c7b is short of its real length",
+    "H-11": "unchanged: ledge-16 and its platforms clean",
+    "I-10": "ledge-9 runs on without a gap; the real way between ledges 7 and 8 stays open",
+    "J-10": "unchanged: pond, ledge-15 and cliff clean",
+    "I-11": "ledge-9 tapers at its south end, the way past it is open",
+    "J-11": "unchanged: the name stands clear of the cliff",
+    "F-11": "unchanged: ledges 17 and 20 and the cliffs clean",
+    "F-12": "unchanged: the name keeps clear of the cliff",
+    "G-12": "ledge-18 runs on without a gap now, along the rock; ledges 20 to 22 clean",
+    "I-12": "unchanged: ledge-23, platform and road clean",
+    "J-12": "unchanged: the cliff's corner is clean",
+    "F-13": "unchanged: the covered exit is open and dashed",
+    "G-13": "unchanged: cliff clean",
+    "H-12": "ledge-18 ends in the open beside its platform as before; wall-t57462 is short of its real length",
+    "H-13": "unchanged: cliff and tree.34 clean",
+    "I-13": "unchanged: the road's end and ledge-24 clean"
+   },
+   "summary": "The map is done but for a blemish. The ledges of the inner fields run on where the rock does and stay open at the real ways up, and the three field walls have their full length. The sea lies under Bastore Sea and goes on to the edge of the map, as the ticket asks. All six exits can be reached."
   }
  ],
  "findings": [
@@ -1025,7 +1073,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Five gaps in the ledges look like ways up where the rock runs on",
@@ -1054,6 +1102,13 @@
       "ledge-18",
       "ledge-19"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five gaps are closed: ledge-9, ledge-12 and ledge-18 each run on in one line along the rock of the texture map. Their outer ends and the way between ledge-7 and ledge-8 are open. It is no duplicate of F009, which was about missing field walls; only the boxes overlap."
     }
    ]
   },
@@ -1074,7 +1129,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Two field walls are drawn at less than half their length",
@@ -1098,6 +1153,45 @@
       "wall-t290f6",
       "wall-t59286"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tbe288, wall-t290f6 and wall-t59286 match the texture map in place and length, and no tree stands on them."
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "role": "cartographer",
+   "cell": "G-9/d3",
+   "box": [
+    874,
+    1164,
+    1010,
+    1550
+   ],
+   "ids": [
+    "wall-taae10",
+    "wall-t57462",
+    "wall-t31c7b"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "Three field walls are still 4 to 6 px short",
+   "text": "The texture map shows wall-taae10 from (950, 1165) to (963, 1178), drawn from (955, 1169) to (962, 1177); wall-t57462 from (998, 1548) to (1008, 1534), drawn only up to (1005, 1538); wall-t31c7b from (875, 1367) to (886, 1381), drawn only down to (883, 1376). Also in: H-12, G-11. The cartographer names these three in the reply to F013. They stand at the right places and mislead nobody, but look stubby beside their neighbours. Right looks like the three lines at their full length; no tree stands on the missing ends.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
