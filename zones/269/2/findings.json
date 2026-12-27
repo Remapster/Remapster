@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "269/2",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -37,5 +37,84 @@
    "summary": "The map shows the whole cave as the data and the game map have it: every hall, tunnel and closed end chamber is there, the walls join and all ways are open. The three lava pools are in place in ochre. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-6/a3",
+   "box": [
+    1228,
+    742,
+    1338,
+    980
+   ],
+   "ids": [
+    "floor-1",
+    "wall-tfdfd6",
+    "wall-t931ca",
+    "wall-t6195e"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The three lava openings are not drawn as pits, as they are on 269/1",
+   "text": "The game map fills the lava with the same red on both maps, and the texture has the same openings in the floor. 269/1 draws its nine as pits (closed wall line with data-pit=\"1\", dark brown fill). Here the three are pale patches over floor-1 that read as floor of another height, so a player coming from the other map does not know them again (Z-01). Nobody can walk on them: the walkable floor has a gap at each, and in 3D the south one is a red opening sunk in the floor. That is a pit (W-12). Right: one closed rm-s-wall with data-pit=\"1\" round each, and its floor taken out of floor-1. The north one (J-6) and the east one (J-6, J-7) keep their whole shape with the lobe behind the cave wall, as the game map draws it; wall-tfdfd6 and wall-t931ca already are the outline of the lobes and become part of the closed lines. The cave wall wall-t6195e still meets them on both sides. The south one is the small opening at (1247, 965) in J-8. Goes with the decorator's finding on lava.north, lava.east and lava.south.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-6/a3",
+   "box": [
+    1228,
+    742,
+    1338,
+    980
+   ],
+   "ids": [
+    "lava.north",
+    "lava.north.edge",
+    "lava.east",
+    "lava.east.edge",
+    "lava.south",
+    "lava.south.edge"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Lava is drawn by hand in the canopy colour, unlike the pits on 269/1",
+   "text": "These six shapes fill the lava with rm-f-canopy and edge it with rm-s-water_edge. 269/1 shows the same lava as dark pits with a wall line, which compose fills (W-12), so one kind of thing has two drawings in the zone (Z-01). Once the cartographer has drawn the three as pits, take out these six shapes and nothing else, so that no pale fill or thin edge lies over the pits. Also in: J-7, J-8.",
+   "status": "open"
+  }
+ ]
 }
