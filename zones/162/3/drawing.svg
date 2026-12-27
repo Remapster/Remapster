@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="main-hall" data-name="Main hall">
+<polygon id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" points="918,982 1066,982 1066,1130 918,1130"/>
+<polyline id="wall-1" class="rm-s-wall_built" data-layer="walls" points="918,986 918,982 1050,982"/>
+<polyline id="wall-2" class="rm-s-wall_built" data-layer="walls" points="1062,982 1066,982 1066,1050"/>
+<polyline id="wall-3" class="rm-s-wall_built" data-layer="walls" points="1066,1062 1066,1114"/>
+<polyline id="wall-4" class="rm-s-wall_built" data-layer="walls" points="1066,1126 1066,1130 934,1130"/>
+<polyline id="wall-5" class="rm-s-wall_built" data-layer="walls" points="922,1130 918,1130 918,998"/>
+<polyline id="ledge-1" class="rm-s-wall_built" data-layer="walls" points="918,1044 980,1044 980,982"/>
+<polyline id="ledge-2" class="rm-s-wall_built" data-layer="walls" points="1004,982 1004,1044 1066,1044"/>
+<polyline id="ledge-3" class="rm-s-wall_built" data-layer="walls" points="1066,1068 1004,1068 1004,1130"/>
+<polyline id="ledge-4" class="rm-s-wall_built" data-layer="walls" points="980,1130 980,1068 918,1068"/>
+</g>
+<g id="east-passage" data-name="East corridor to map 2">
+<polygon id="floor-2" class="rm-f-floor_built" data-layer="floor-L0" points="1066,1050 1088,1050 1088,1062 1066,1062"/>
+<polygon id="floor-3" class="rm-f-floor_built" data-layer="context" points="1088,1050 1120,1050 1120,1062 1088,1062"/>
+<polyline id="wall-6" class="rm-s-wall_built" data-layer="walls" points="1066,1050 1088,1050"/>
+<polyline id="wall-7" class="rm-s-wall_built" data-layer="walls" points="1066,1062 1088,1062"/>
+</g>
+<g id="north-east-hall" data-name="North-east hall">
+<polygon id="floor-4" class="rm-f-floor_built" data-layer="floor-L0" points="1046,854 1130,854 1130,938 1062,938 1062,982 1050,982 1050,938 1046,938"/>
+<polyline id="wall-8" class="rm-s-wall_built" data-layer="walls" points="1050,982 1050,938 1046,938 1046,854 1130,854 1130,938 1062,938 1062,982"/>
+</g>
+<g id="south-east-hall" data-name="South-east hall">
+<polygon id="floor-5" class="rm-f-floor_built" data-layer="floor-L0" points="1066,1114 1110,1114 1110,1110 1194,1110 1194,1194 1110,1194 1110,1126 1066,1126"/>
+<polyline id="wall-9" class="rm-s-wall_built" data-layer="walls" points="1066,1114 1110,1114 1110,1110 1194,1110 1194,1194 1110,1194 1110,1126 1066,1126"/>
+</g>
+<g id="south-west-hall" data-name="South-west hall">
+<polygon id="floor-6" class="rm-f-floor_built" data-layer="floor-L0" points="934,1130 934,1174 938,1174 938,1258 854,1258 854,1174 922,1174 922,1130"/>
+<polyline id="wall-10" class="rm-s-wall_built" data-layer="walls" points="934,1130 934,1174 938,1174 938,1258 854,1258 854,1174 922,1174 922,1130"/>
+</g>
+<g id="west-stairs" data-name="West stairs to map 4">
+<polygon id="floor-7" class="rm-f-floor_built" data-layer="floor-L0" points="832,922 870,922 870,986 918,986 918,998 858,998 858,934 832,934"/>
+<polygon id="floor-8" class="rm-f-floor_built" data-layer="context" points="800,922 832,922 832,934 800,934"/>
+<polyline id="wall-11" class="rm-s-wall_built" data-layer="walls" points="832,922 870,922 870,986 918,986"/>
+<polyline id="wall-12" class="rm-s-wall_built" data-layer="walls" points="918,998 858,998 858,934 832,934"/>
+</g>
+</svg>
