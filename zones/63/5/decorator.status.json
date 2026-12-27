@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ff90ed97f9546d98299d0606c07f84b3a872ea0d",
+    "edges.geojson": "bbb8cd52d99ae4e3ba3314378de5a1a973c2c7d1",
+    "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+    "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+    "trim.json": "80766b8b2c52839038a75c33daf2f4ff0750aa55",
+    "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave walls, with no water, landmark or name but the title; the brief lists no exit to another zone, and the passages to 63/4 and 63/9 get no label (E-04).",
+   "applies_to": {
+    "box": [
+     704,
+     596,
+     1344,
+     1452
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools-left-out",
+   "text": "The lava pools in four round chambers and in the hall are not drawn: the game map shows none and the data lets people cross them. If they are wanted, they would be small outlined shapes in ochre (M-04).",
+   "applies_to": {
+    "box": [
+     716,
+     768,
+     1208,
+     1368
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slopes-are-ramps",
+   "text": "The ways that climb have no lines across them in the texture, so they are ramps without stairs (F-08): the path over the cleft at about (1080, 858), the way to 63/4 at (935, 1040) and the way to 63/9 at (935, 1425).",
+   "applies_to": {
+    "box": [
+     910,
+     830,
+     1110,
+     1455
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ff90ed97f9546d98299d0606c07f84b3a872ea0d",
+    "edges.geojson": "bbb8cd52d99ae4e3ba3314378de5a1a973c2c7d1",
+    "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+    "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+    "trim.json": "80766b8b2c52839038a75c33daf2f4ff0750aa55",
+    "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+   },
+   "outputs": {
+    "decor.svg": "962520ec0ac6d69553cc3748435a00c87a61e73d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
