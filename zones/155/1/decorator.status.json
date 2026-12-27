@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0fc217d8d87a9d83216767a4679d4fbb83b1a41a",
+    "edges.geojson": "09de1629701dac7c0687c710456706c2f7a3fe3b",
+    "features.geojson": "728e4e9cc463763070a626d8abdd884525adcc95",
+    "frame.json": "297766782a5cdbc9f40e13c8eb520f8914c09441",
+    "trim.json": "4053bde6111fe67ba7dbbefae0d50bd791c49a67",
+    "walkable.geojson": "53d0b061760fc7b85fedb681318f09b191b4c2e5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-at-open-end",
+   "text": "The label and arrow of the exit to Castle Zvahl Baileys [S] start at the open end of the corridor, (1280, 992), not at the data's point (1192, 1056) in the middle of it. The arrow starts where the drawn corridor has faded out (E-05). The name is on one line, because two lines there would cross a grid line.",
+   "applies_to": {
+    "box": [
+     1184,
+     960,
+     1824,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "new-objects-not-drawn",
+   "text": "Places 1 to 4 of the brief's table stay as in the original. By the surveyor's and cartographer's notes the new cages hang 6 to 11 yalms over the floor and the crates and jars are small clutter. The game map shows none of them.",
+   "applies_to": {
+    "box": [
+     896,
+     832,
+     1088,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-not-drawn",
+   "text": "Place 5: the barred gate (door _mbu) is seen in 3D across the corridor. It stays an opening with no symbol or label (R-03, R-07); the game map shows and names none. The stairs, name and arrow behind it stay, because the corridor is the only way to the exit. The data does not say whether the gate opens; if it is shut for good, E-11 would apply.",
+   "applies_to": {
+    "box": [
+     1076,
+     1048,
+     1088,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-steps",
+   "text": "The corridor's north-going flight is steps, seen in 3D. The heights fall in the same way on the flights before and after it, which I did not view in 3D. The original's stair lines fit the heights and stay unchanged.",
+   "applies_to": {
+    "box": [
+     1216,
+     980,
+     1280,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0fc217d8d87a9d83216767a4679d4fbb83b1a41a",
+    "edges.geojson": "09de1629701dac7c0687c710456706c2f7a3fe3b",
+    "features.geojson": "728e4e9cc463763070a626d8abdd884525adcc95",
+    "frame.json": "297766782a5cdbc9f40e13c8eb520f8914c09441",
+    "trim.json": "4053bde6111fe67ba7dbbefae0d50bd791c49a67",
+    "walkable.geojson": "53d0b061760fc7b85fedb681318f09b191b4c2e5"
+   },
+   "outputs": {
+    "decor.svg": "ed71aec2dd73020574aa2a40c28d807cc3be2101",
+    "labels.json": "9b92775f4b7e0eb401d134410f151da95757057d"
+   }
+  }
+ ]
+}

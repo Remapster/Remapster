@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "82639b9a4bdb39df06e76d24e2bde0b87f6b2227",
+    "edges.geojson": "dd42b9f3f14798d9bc450c5441d507400fee2fed",
+    "features.geojson": "f84c9938d8326e5c3172a7be5bcc4898eb13aa6c",
+    "frame.json": "d17180d6d71e709229fa5d40bb4a1766eae86629",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "45eec83d0fc3f2ea3535a9afb2c361a5d6a065b5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "new-stairs",
+   "text": "Six flights drawn in the three new corridors (places 1 to 3 of the brief's table), five lines each, 5 px apart as on the west stairs. The height map shows even treads there, in the same pattern as on the approved west stairs. The game map shows none of these corridors.",
+   "applies_to": {
+    "box": [
+     1086,
+     794,
+     1126,
+     832
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cages-hang",
+   "text": "zva_cage01 (place 4 of the brief's table): the cages in the north-east hall hang from the ceiling and people walk under them, so nothing is drawn.",
+   "applies_to": {
+    "box": [
+     1076,
+     884,
+     1100,
+     908
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "new-rooms-empty",
+   "text": "The three new rooms are left plain: a low rim, under 1 yalm, round a slightly sunken floor, and small things along the walls. No file here gives them a name, so they have none. The map has no labels, as the original.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "82639b9a4bdb39df06e76d24e2bde0b87f6b2227",
+    "edges.geojson": "dd42b9f3f14798d9bc450c5441d507400fee2fed",
+    "features.geojson": "f84c9938d8326e5c3172a7be5bcc4898eb13aa6c",
+    "frame.json": "d17180d6d71e709229fa5d40bb4a1766eae86629",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "45eec83d0fc3f2ea3535a9afb2c361a5d6a065b5"
+   },
+   "outputs": {
+    "decor.svg": "409b992548aecb965ed65c5c0bab581d838aea62",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

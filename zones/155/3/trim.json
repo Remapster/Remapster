@@ -1,0 +1,106 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "keep",
+   "why": "the halls, corridors and stairs of the keep, all one storey with no floor over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and vaults over the halls, corridors and stairs"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      208,
+      304,
+      320
+     ],
+     "h": [
+      54.4,
+      63
+     ],
+     "why": "ledges on the walls, arch tops and a rock heap in the halls and corridors: the floor there is at 48 to 52"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208,
+      292,
+      224,
+      320
+     ],
+     "h": [
+      54.4,
+      63
+     ],
+     "why": "ledges on the walls and arch tops of the south-west hall: its floor is at 52"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208,
+      230,
+      214.5,
+      234
+     ],
+     "h": [
+      68.5,
+      78
+     ],
+     "why": "arch tops over the upper west stairs, which end at 68"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      233.6,
+      218,
+      240
+     ],
+     "h": [
+      64.5,
+      78
+     ],
+     "why": "arch tops and wall ledges over the middle west stairs, which are below 64.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      242,
+      218,
+      250
+     ],
+     "h": [
+      59.4,
+      70
+     ],
+     "why": "arch tops and wall ledges over the west landing at 56"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      218,
+      245,
+      224,
+      250
+     ],
+     "h": [
+      58,
+      68
+     ],
+     "why": "arch tops and wall ledges over the lower west stairs, 52 to 56"
+    }
+   ]
+  }
+ ]
+}

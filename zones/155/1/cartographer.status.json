@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "09de1629701dac7c0687c710456706c2f7a3fe3b",
+    "features.geojson": "728e4e9cc463763070a626d8abdd884525adcc95",
+    "frame.json": "297766782a5cdbc9f40e13c8eb520f8914c09441",
+    "trim.json": "4053bde6111fe67ba7dbbefae0d50bd791c49a67",
+    "walkable.geojson": "53d0b061760fc7b85fedb681318f09b191b4c2e5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cages-and-crates",
+   "text": "Places 1 to 4 of the brief's table stay as in the original, on purpose. The new cages hang 6 to 11 yalms over the floor, and the new crates and jars are small clutter on the room floors. None of it is wall or floor, and the game map shows none of it. The level 1 and 2 pieces of the brief there are their tops. The drops that svgq finish still lists in these rooms are the crates.",
+   "applies_to": {
+    "box": [
+     896,
+     832,
+     1088,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-gate",
+   "text": "Place 5: a barred gate (door _mbu) fills the corridor here. It is drawn as an opening, like every door, so there is no line across although one is traced. The corridor behind it is the only way to the exit. The data does not say whether or how the gate opens in play. The game map shows no gate.",
+   "applies_to": {
+    "box": [
+     1076,
+     1048,
+     1088,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-walls",
+   "text": "The corridor east of the gate has no traced lines on this map. Its walls are the original's; they follow the floor's edge in the keep picture and in walkable.geojson.",
+   "applies_to": {
+    "box": [
+     1084,
+     980,
+     1312,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-end",
+   "text": "The data puts the exit to Castle Zvahl Baileys [S] at (1192, 1056), in the middle of the corridor, but the corridor goes on round two bends and fades out east of (1280, 992), as on the game map. In the preview the exit's arrow and name start from the first point, so they stand south-east of the open end, beside the wall. Please look whether they belong at the open end.",
+   "applies_to": {
+    "box": [
+     1184,
+     980,
+     1312,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "The heights show the corridor going down from about x 1216: about 4 yalms to the first bend, about 8 more going north, and on down to -16 at the east end. I did not check in 3D whether these are steps or ramps. The brief lists stairs to map 155/2 at the two loops north and south of the rooms and at the hall's pillars. All of it is plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     1216,
+     980,
+     1280,
+     1064
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "09de1629701dac7c0687c710456706c2f7a3fe3b",
+    "features.geojson": "728e4e9cc463763070a626d8abdd884525adcc95",
+    "frame.json": "297766782a5cdbc9f40e13c8eb520f8914c09441",
+    "trim.json": "4053bde6111fe67ba7dbbefae0d50bd791c49a67",
+    "walkable.geojson": "53d0b061760fc7b85fedb681318f09b191b4c2e5"
+   },
+   "outputs": {
+    "drawing.svg": "0fc217d8d87a9d83216767a4679d4fbb83b1a41a"
+   }
+  }
+ ]
+}

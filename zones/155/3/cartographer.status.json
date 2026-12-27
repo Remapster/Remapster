@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dd42b9f3f14798d9bc450c5441d507400fee2fed",
+    "features.geojson": "f84c9938d8326e5c3172a7be5bcc4898eb13aa6c",
+    "frame.json": "d17180d6d71e709229fa5d40bb4a1766eae86629",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "45eec83d0fc3f2ea3535a9afb2c361a5d6a065b5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "new-rooms",
+   "text": "New against the original: a corridor and a small room behind each of the doors _mbq (north), _mbs (east) and _mbr (south). The game map shows none of them; they come from the game's data. The three corridor ends were pale and shut on the original and are now drawn at full strength.",
+   "applies_to": {
+    "box": [
+     1032,
+     776,
+     1128,
+     856
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "new-room-east",
+   "text": "The east one of the three new rooms, see new-rooms.",
+   "applies_to": {
+    "box": [
+     1192,
+     1096,
+     1272,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "new-room-south",
+   "text": "The south one of the three new rooms, see new-rooms.",
+   "applies_to": {
+    "box": [
+     856,
+     1256,
+     952,
+     1336
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-panels",
+   "text": "The hall walls are open at the three doors, 6 px, as the brief asks. In the 3D views a wall panel fills each doorway, just as at the six corridors that stay shut, so the pictures alone do not prove that the doors open; the opening rests on the door list. Please check it.",
+   "applies_to": {
+    "box": [
+     1112,
+     848,
+     1128,
+     860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "still-sealed",
+   "text": "The other six short corridor ends off the three halls have no door and no new ground. They stay pale, as on the approved original.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "new-steps",
+   "text": "The three new corridors have stairs, two flights each, down from the hall at 52 to the room at about 43 yalm, one on each side of the corner. North: about x 1086 to 1112 at y 800, and y 808 to 832 at x 1120. East: about x 1218 to 1240 at y 1184, and y 1150 to 1176 at x 1248. South: about y 1280 to 1304 at x 864, and x 872 to 898 at y 1312. Seen in the 3D view in the north; the heights of the other two match it. The floor is left plain for them.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-things",
+   "text": "Not drawn on purpose: the raised rim of about 0.7 yalm in each new room, its two thin posts, the things along its walls, the arch in each new corridor (it narrows the way by less than 1.5 yalm a side), and zva_cage01 in the north-east hall: the cage changes no walkable floor and shows no outline in the height map. The hall there stays as on the original.",
+   "applies_to": {
+    "box": [
+     1034,
+     778,
+     1100,
+     908
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-width",
+   "text": "The drawing narrows each of the three doorways to 6 px, the door's own width (R-06 of the dungeon page), with a 3 px piece of wall on each side. compose takes these short pieces for lines that are too long and cuts them, so on the finished map the doorways look as wide as the corridors. The drawing cannot mend that.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dd42b9f3f14798d9bc450c5441d507400fee2fed",
+    "features.geojson": "f84c9938d8326e5c3172a7be5bcc4898eb13aa6c",
+    "frame.json": "d17180d6d71e709229fa5d40bb4a1766eae86629",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "45eec83d0fc3f2ea3535a9afb2c361a5d6a065b5"
+   },
+   "outputs": {
+    "drawing.svg": "82639b9a4bdb39df06e76d24e2bde0b87f6b2227"
+   }
+  }
+ ]
+}
