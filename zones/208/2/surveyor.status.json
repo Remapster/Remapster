@@ -1,0 +1,214 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (upper 0.980, tunnels 0.983; all floor 0.981); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys",
+   "text": "Trim upper: galleries, three sand caves, the tunnel to the north-east. Trim tunnels: the lower storey in the south, which starts under the pit of the cave at E-11 (floor -6 yalm, the cave 8 to 14) and runs to the west exit and the cave at F-14. The cave covers only the start of the tunnel, about y 345 to 362; there the tunnel's walls are covered, further south they are open.",
+   "applies_to": {
+    "box": [
+     120,
+     340,
+     176,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-not-on-game-map",
+   "text": "The game map does not draw the tunnels south of the cave at E-11, the cave at F-14 or the exit to Western Altepa Desert. The data has them as floor players reach, so they belong on the map.",
+   "applies_to": {
+    "box": [
+     56,
+     362,
+     235,
+     462
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-e11",
+   "text": "A round pit, shut by the trap floor _5so (height 9.2 to 10). The 3D geometry has no lid, so the trim shows the hole and the tunnel floor below, and the cover lists it as floor no picture shows. A trap floor is plain floor (R-07). It leads down to the tunnels trim. The small inner ring in the wall lines is only the edge of the shaft's foot.",
+   "applies_to": {
+    "box": [
+     152,
+     344,
+     163,
+     355
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-m9",
+   "text": "The same kind of pit, with the trap floor _5sp. The picture is empty there: the tunnel below, at -5.8 yalm, is on map 208/1. So this is a way down to 208/1 that the brief does not list under its passages. Draw plain floor (R-07), no void.",
+   "applies_to": {
+    "box": [
+     408,
+     285,
+     419,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillar",
+   "text": "A massive square stone pillar stands in the middle of the hall, from the floor to the vault. The cut takes it off low, so the trim shows only its outline, with floor texture inside, and the wall lines miss it. Nobody walks inside it: draw its four walls. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     267,
+     299,
+     277,
+     309
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-corridor",
+   "text": "The zone line to Eastern Altepa Desert is at y 244. The corridor beyond it, north and then east to x 336, is the way past the exit and ends open where the data ends. The preview has no line along its north wall (y 220, x 316 to 336). The game map draws the way only to about y 245.",
+   "applies_to": {
+    "box": [
+     315,
+     219,
+     337,
+     247
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-exit",
+   "text": "The zone line to Western Altepa Desert is at y 402.5, across the tunnel at x 96. The tunnel beyond it runs on west and south to the data's edge at y 432, x 59 to 69, and is open there.",
+   "applies_to": {
+    "box": [
+     58,
+     398,
+     102,
+     433
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-stray-stub",
+   "text": "In the upper trim a stub of the tunnel's roof sticks out south of the cave at E-11, with a line across at y 366. It is no floor of the upper storey: leave it and its line out, and take the tunnel from the tunnels trim.",
+   "applies_to": {
+    "box": [
+     153,
+     360,
+     166,
+     368
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-bridges",
+   "text": "Level 1 of the data has no bridge. Its pieces are the sand mound round the pit at E-11, the tops of loose rocks in the caves and tunnels, and the mouldings along the gallery walls and over the gallery openings (height 22, and 30 in the exit corridor). The brief marks some as crossing the floor: draw no bars there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chasm-f14",
+   "text": "East of the cave at F-14 the ground drops from about -18 to a dark basin at -23, with rock columns and hanging roots. The data flags water there. Nobody reaches the basin or the scraps of floor on its far side. Draw the drop at the cave's edge. The game map draws nothing here, so it cannot say whether it is water.",
+   "applies_to": {
+    "box": [
+     214,
+     437,
+     232,
+     457
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+   },
+   "outputs": {
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04"
+   }
+  }
+ ]
+}

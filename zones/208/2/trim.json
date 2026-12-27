@@ -1,0 +1,126 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "upper",
+   "why": "the upper storey: the galleries, the three sand caves and the tunnel to the north-east. The cave at E-11 lies over the start of the tunnels",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      50,
+      378,
+      240,
+      470
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      148,
+      340,
+      176,
+      378
+     ],
+     "h": [
+      -8,
+      5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings and gallery vaults over the floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      50,
+      366,
+      240,
+      470
+     ],
+     "h": [
+      -30,
+      40
+     ],
+     "why": "the tunnels in the south and the cave at F-14: the tunnels trim shows them"
+    }
+   ]
+  },
+  {
+   "name": "tunnels",
+   "why": "the lower storey: the tunnels in the south, from under the pit of the cave at E-11 to the west exit and the cave at F-14",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      50,
+      378,
+      240,
+      470
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      148,
+      340,
+      176,
+      378
+     ],
+     "h": [
+      -8,
+      5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel and cave ceilings over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:112",
+      "0:125"
+     ],
+     "box": [
+      120,
+      300,
+      185,
+      380
+     ],
+     "h": [
+      -10,
+      40
+     ],
+     "why": "the cave at E-11 and the sand round its pit, a storey above the start of the tunnel"
+    },
+    {
+     "op": "drop",
+     "box": [
+      270,
+      170,
+      335,
+      240
+     ],
+     "h": [
+      -30,
+      40
+     ],
+     "why": "the tunnel in the north-east, left under the cut because it lies as deep: the upper trim shows it"
+    }
+   ]
+  }
+ ]
+}
