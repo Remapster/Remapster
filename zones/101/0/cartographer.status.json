@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "land-south-of-ruined-wall",
+   "meant": true,
+   "text": "The land south of the long ruined wall lies past the zone line to King Ranperre's Tomb at the arch (960, 1428), so nobody walks there. The game map draws it, so it is drawn with paler lines (data-unreached). The arch opens on a small yard closed by ruined walls: that is no mistake. The land ends at the chain of rocks, as on the game map; the data has more ground down to y 1568.",
+   "applies_to": {
+    "box": [
+     840,
+     1424,
+     1080,
+     1530
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-whole",
+   "text": "The river is cut out of the floor along its whole course, with a line on each bank. The data counts short pieces of it as floor, near (939, 848), (1007, 907), (1104, 966), (1092, 977), (1104, 1000), (1104, 1064) and near (1168, 1256), but the texture and the game map show the same dark water there. Draw the water through them.",
+   "applies_to": {
+    "box": [
+     840,
+     808,
+     1210,
+     1396
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-slabs",
+   "text": "Trails cross the river on four flat slabs, at (976, 656), (1136, 880), (1008, 944) and (1136, 1168). They are floor and the banks are open there. They are drawn 6 px wide, a little wider than in the data, so that they read.",
+   "applies_to": {
+    "box": [
+     968,
+     650,
+     1148,
+     1174
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "watchtowers",
+   "text": "Two watchtowers with an inside room, at (1200, 624) and (1328, 1424). The north one has its door on the south side, the south one on the west side, as mg view shows. The data lists no room for them, so their outlines are on walls. The game map draws each as a dark square.",
+   "applies_to": {
+    "box": [
+     1190,
+     614,
+     1209,
+     634
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "city-wall-far-side",
+   "text": "The second line of the city wall, and the short end of the mountain west of it, border no floor. They are there because the game map shows the wall of San d'Oria as two lines. Their free ends are meant.",
+   "applies_to": {
+    "box": [
+     690,
+     630,
+     905,
+     912
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ruins-in-the-wood",
+   "text": "The short straight walls in the south and beside the east cliff are ruined stone walls, 4 to 8 yalms high. The game map draws only the long one and one corner; the others are drawn because people walk round them. Their free ends are meant.",
+   "applies_to": {
+    "box": [
+     860,
+     1105,
+     1310,
+     1492
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-hills",
+   "text": "The large empty shape in the middle is the group of mountains the game map draws; it needs mountain signs. The two small ones east of it are the two small mountains of the game map.",
+   "applies_to": {
+    "box": [
+     1030,
+     648,
+     1292,
+     858
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   },
+   "outputs": {
+    "drawing.svg": "be3bbc58c631578d3f4d64eed653ccdbd1cf751e"
+   }
+  }
+ ]
+}
