@@ -44,7 +44,7 @@ fn real_maps_look_as_librsvg_draws_them() {
                 let middle = 1 << (level - 1);
                 let mut tile = |x, y| {
                     let key = TileKey { map: MapId { zone: *zone, map: *map }, level, x, y, look: 1 };
-                    let looks = Arc::new(vec![(1, MapLook::ours(index.tone(*zone)).with_sheet(None))]);
+                    let looks = Arc::new(vec![(1, MapLook::ours(index.tone(*zone)).without_sheet())]);
                     let wanted = Wanted { tiles: vec![key], looks, received: u64::MAX, ..Default::default() };
                     match worker.step(&wanted, &mut Vec::new) {
                         Some(Done::Tile { pixels, .. }) => pixels,
@@ -126,7 +126,7 @@ fn what_the_paper_costs() {
         for (level, x, y) in (0..4u8).flat_map(|level| [(level, 0, 0), (level, (1 << level) / 2, (1 << level) / 2)]) {
             for (round, paper) in [false, true, false, true].into_iter().enumerate() {
                 let ours = MapLook::ours(index.tone(map.zone));
-                let looks = Arc::new(vec![(0, ours.with_sheet(None)), (1, ours.clone())]);
+                let looks = Arc::new(vec![(0, ours.without_sheet()), (1, ours.clone())]);
                 let key = TileKey { map, level, x, y, look: paper.into() };
                 let wanted = Wanted { tiles: vec![key], looks, received, ..Default::default() };
                 let mut memory = vec![0; (TILE * TILE * 4) as usize];

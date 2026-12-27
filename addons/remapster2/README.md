@@ -94,7 +94,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `in`, `out` | zooms the map that you see |
 | `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you face, or `camera` for where the camera looks. Alone it goes to the next one |
 | `cone`, `cone you` | shows the view cone on both maps or not; `cone camera` and `cone you` say where it starts |
-| `paper` | the maps lie on old paper, or on a flat colour |
+| `paper` | a picture lies over the maps, which is old paper in our theme, or they have a flat colour |
 | `compass`, `minimap` | shows it or not |
 | `hidecompass` | hides the game's own compass with its clock and position, or gives it back |
 | `lock` | the minimap lets clicks through to the game, or keeps them |
@@ -219,13 +219,14 @@ Each zone has a tone, such as that of the [S] zones or of Dynamis ([SPEC 47](../
 - **A theme with a `map.toml` and no file for a tone** looks the same in that tone. One without any has all of ours. Trees, rocks and mountains can go; nothing can hide a wall, water, stairs or an arrow, and none of these colours can be see-through.
 - **Each tile knows its look** by a number (`TileKey::look`). Two widgets with the same look have the same tiles. With different ones the tiles of the other look are drawn when its map comes up: the thread has one map and one paper in memory at a time, and the number of textures stays the same, so different looks cost time and no memory.
 - **The old paper** is in the pack, one picture for each tone. The tile thread lays it over each tile once (`raster/src/paper.rs`), as shares of the look's `paper`: so its stains go along with every colour. It turns and zooms with the map and costs the game's thread nothing. It lies over all that is drawn into the tile. Names, markers and dots lie on top of it and stay as clear as before.
+- **A theme can have a picture in its place**, or none: `[background]` in `map.toml`, a JPEG of 1024 by 1024 pixels and 2 MB at most in its folder `pictures`. Its size is looked at before it is unpacked, and it is read when the theme is, so a broken one is heard of in chat and leaves a flat colour. Where it is lighter than its middle colour it brightens towards white, so that a dark picture with stars keeps them. The file stays in memory, unpacked only as the paper is.
 - **Beyond the map**, and until a tile is there, the same sheet is drawn from four tiles without a map, mirrored at each edge so that the edges fit (`core/src/paper.rs`). A zone without a map shows this sheet alone.
 - **What lies beside the maps** has its colours in the same file: the names, the strips with letters, the light rims around names and the view cone. Header, panels, markers and dots are the theme's everywhere.
 - **Memory:** only the paper of the tone that shows, 5 MB on the tile thread and four textures of a tile's size, 4 MB together. They go to the graphics card one in a frame, as tiles do.
 - **Without it:** when a paper is missing or damaged, its maps lie on the flat colour, and `error.log` has one line about it. A pack that is older than the DLL is not used at all, and chat says so.
 - **Hard to read** is for the author to judge. `rmap theme zip` has a line for walls, names and dots whose contrast is below 3 (`raster/src/readable.rs`), and makes the zip all the same.
 
-"Old paper" in the settings and `rmap paper` turn it off. The colours stay.
+"Background picture" in the settings and `rmap paper` turn both off. The colours stay.
 
 ## Pins
 

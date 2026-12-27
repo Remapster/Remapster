@@ -176,6 +176,27 @@ Some zones look different in the theme of the addon: Dynamis is brown and the pa
 
 With one of these files and no `map.toml`, only those zones change. What the file leaves out is then as in the file of the addon with the same name.
 
+### What lies over the maps
+
+Our maps lie on old paper with stains and creases. It is one picture, which makes their colours lighter and darker, so in `moss` they go along with your green. You can have a picture of your own instead, or none:
+
+1. Make the folder `moss/moss/pictures`, and put a JPEG of exactly 1024 by 1024 pixels into it, such as `bark.jpg`. It can have up to 2 MB.
+2. Put this at the end of `moss/moss/map.toml`:
+
+   ```toml
+   [background]
+   picture = "bark.jpg"
+   ```
+
+The picture covers a whole map and goes on beside it, where it is mirrored. It turns and zooms with the map.
+
+- `picture = false` is a plain colour, and `picture = true` the old paper again.
+- The map gives your picture the colour `paper`. To see it with its own colours, `paper` has to be its middle colour. `//rmap theme zip` in section 7 says which one that is.
+- It lies over floors and walls too, more faintly than you may expect: only what is lighter or darker than its middle colour shows. Take a calm one. With strong light and dark in it, the walls are hard to see.
+- `map-dynamis.toml` and the others can have their own `[background]`. Without one they have that of your `map.toml`.
+- The player can turn it off with "Background picture" in the settings.
+- A theme goes to others with every picture in it. Take one that you made yourself or may share, and nothing out of the game.
+
 ## 3. Draw a picture
 
 1. In the folder of the pack, make a folder `icons`.

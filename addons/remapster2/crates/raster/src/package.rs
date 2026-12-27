@@ -36,6 +36,8 @@ pub enum Kind {
     Map,
     Svg,
     Png,
+    /// A picture that lies over the maps.
+    Picture,
     Font,
 }
 
@@ -52,6 +54,7 @@ pub fn kind(key: &str) -> Option<Kind> {
         [name] if has_maps && (name == "map.toml" || name.starts_with("map-") && ending == "toml") => Some(Kind::Map),
         ["icons", _] if ending == "svg" => Some(Kind::Svg),
         ["icons", _] if ending == "png" => Some(Kind::Png),
+        ["pictures", _] if has_maps && ["jpg", "jpeg"].contains(&ending) => Some(Kind::Picture),
         ["fonts", _] if ["ttf", "otf", "ttc"].contains(&ending) => Some(Kind::Font),
         _ => None,
     }
@@ -188,7 +191,9 @@ impl Open {
 /// Whether a file is one of those that a package can have.
 fn counts(name: &str) -> bool {
     let ending = name.rsplit('/').next().and_then(|file| file.rsplit_once('.')).map_or("", |(_, ending)| ending);
-    let known = ["toml", "txt", "md", "svg", "png", "ttf", "otf", "ttc"].iter().any(|e| ending.eq_ignore_ascii_case(e));
+    let known = ["toml", "txt", "md", "svg", "png", "jpg", "jpeg", "ttf", "otf", "ttc"]
+        .iter()
+        .any(|e| ending.eq_ignore_ascii_case(e));
     known && !name.split('/').any(is_hidden)
 }
 

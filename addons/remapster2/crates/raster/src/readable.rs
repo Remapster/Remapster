@@ -1,7 +1,8 @@
 //! Which colours of a theme are hard to tell apart on a map. Whoever makes a zip hears of it, and the zip is made all the same: whether it
 //! matters is for them to say.
+use crate::paper;
 use rm_core::{
-    map_look::{MapLook, MapTint, Tone},
+    map_look::{MapLook, MapTint, Sheet, Tone},
     read::Colour,
     theme::{Theme, Tint},
     widget::Widget,
@@ -15,16 +16,32 @@ const LINES: usize = 5;
 
 /// What is hard to see on what, with the lowest contrast and where that is.
 #[derive(Default)]
-pub struct Notes(BTreeMap<(String, &'static str, &'static str), (f32, Widget, Tone)>);
+pub struct Notes {
+    hard: BTreeMap<(String, &'static str, &'static str), (f32, Widget, Tone)>,
+    /// The middle colours of the pictures over the maps, and whether the paper of a look is another colour.
+    pictures: BTreeMap<String, (Colour, bool)>,
+}
+
+/// From so many steps of 255 on, a colour is another one.
+const OTHER: u8 = 16;
 
 impl Notes {
     pub fn look(&mut self, pack: &str, widget: Widget, theme: &Theme, looks: &[MapLook]) {
         for ((_, tone), look) in Tone::ALL.into_iter().zip(looks) {
+            if let Some(Sheet::Own(picture)) = &look.sheet {
+                let (known, paper) = (self.pictures.contains_key(&picture.name), look.colour(MapTint::Paper));
+                if !known && let Ok(middle) = paper::check(&picture.data) {
+                    self.pictures.insert(picture.name.clone(), (middle, false));
+                }
+                if let Some((middle, is_other)) = self.pictures.get_mut(&picture.name) {
+                    *is_other |= middle.0.iter().zip(paper.0).any(|(a, b)| a.abs_diff(b) >= OTHER);
+                }
+            }
             let grounds = [("floor", MapTint::Floor), ("ground", MapTint::Ground), ("paper", MapTint::Paper)];
             for (on, ground) in grounds.map(|(name, tint)| (name, look.colour(tint))) {
                 let mut hard = |what, contrast: f32| {
                     let now = (contrast, widget, tone);
-                    let worst = self.0.entry((pack.into(), what, on)).or_insert(now);
+                    let worst = self.hard.entry((pack.into(), what, on)).or_insert(now);
                     if contrast < worst.0 {
                         *worst = now;
                     }
@@ -48,7 +65,7 @@ impl Notes {
 
     /// One line for each, the worst first.
     pub fn lines(self) -> Vec<String> {
-        let mut all: Vec<_> = self.0.into_iter().filter(|(_, (contrast, ..))| *contrast < ENOUGH).collect();
+        let mut all: Vec<_> = self.hard.into_iter().filter(|(_, (contrast, ..))| *contrast < ENOUGH).collect();
         all.sort_by(|a, b| a.1.0.total_cmp(&b.1.0));
         let more = all.len().saturating_sub(LINES);
         let mut lines: Vec<_> = all
@@ -66,6 +83,11 @@ impl Notes {
         if more > 0 {
             lines.push(format!("There are {more} more like these."));
         }
+        lines.extend(self.pictures.into_iter().filter(|(_, (_, is_other))| *is_other).map(|(name, (middle, _))| {
+            format!(
+                "The map gives the picture {name} the colour of the paper. To see it as it is, write paper = \"{middle}\" into the same map.toml."
+            )
+        }));
         lines
     }
 }

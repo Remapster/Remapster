@@ -6,7 +6,7 @@ use crate::{Folders, guarded, pack, paper::Paper, svg};
 use resvg::usvg::{FontdbResolver, Tree};
 use rm_core::{
     draw::Pixels,
-    map_look::{MapLook, MapTint, Tone},
+    map_look::{MapLook, MapTint, Sheet, Tone},
     read::Colour,
     work::{TILE, TILE_MAP, TileKey},
 };
@@ -17,8 +17,8 @@ pub struct Maps {
     fonts: FontdbResolver,
     /// The map that is being drawn: its file, and the look without its paper, which is not in the tree.
     map: Option<(String, MapLook, Tree)>,
-    /// The old paper that was needed last. `None` when it cannot be read: then its tiles are flat.
-    paper: Option<(Tone, Option<Paper>)>,
+    /// The background that was needed last. `None` when it cannot be read: then its tiles are flat.
+    paper: Option<(Sheet, Option<Paper>)>,
 }
 
 impl Maps {
@@ -28,7 +28,7 @@ impl Maps {
 
     /// Makes a map the current one, in this look. `tone`: the colours that the pack has it in.
     pub fn load(&mut self, folders: &Folders, file: &str, tone: Tone, look: &MapLook) -> Result<(), String> {
-        let look = look.with_sheet(None);
+        let look = look.without_sheet();
         if self.map.as_ref().is_some_and(|(of, has, _)| (&**of, has) == (file, &look)) {
             return Ok(());
         }
@@ -50,25 +50,24 @@ impl Maps {
         self.map = None;
     }
 
-    /// Reads an old paper if it is not the last one.
-    pub fn read_paper(&mut self, folders: &Folders, sheet: Tone) -> Result<(), String> {
-        if self.paper.as_ref().is_some_and(|(of, _)| *of == sheet) {
+    /// Reads a background if it is not the last one.
+    pub fn read_paper(&mut self, folders: &Folders, sheet: &Sheet) -> Result<(), String> {
+        if self.paper.as_ref().is_some_and(|(of, _)| of == sheet) {
             return Ok(());
         }
         // First, so that two are never in memory together.
         self.paper = None;
-        let [r, g, b, _] = MapLook::ours(sheet).colour(MapTint::Paper).0;
-        let read = guarded(|| Paper::read(folders, sheet.name(), [r, g, b]));
+        let read = guarded(|| Paper::read(folders, sheet));
         let (paper, why) = match read {
             Ok(paper) => (Some(paper), Ok(())),
             Err(why) => (None, Err(why)),
         };
-        self.paper = Some((sheet, paper));
+        self.paper = Some((sheet.clone(), paper));
         why
     }
 
     fn paper(&self, look: &MapLook) -> Option<&Paper> {
-        self.paper.as_ref().filter(|(of, _)| Some(*of) == look.sheet)?.1.as_ref()
+        self.paper.as_ref().filter(|(of, _)| Some(of) == look.sheet.as_ref())?.1.as_ref()
     }
 
     /// For where there is no tile. `None`: it is flat there.

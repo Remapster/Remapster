@@ -8,6 +8,7 @@ use crate::{
     look::{self, Composed, Content, Contents, Look, Of, compose, replaces, stem},
     marker,
     package::{Kind, Open, Pack, Package, TEXT, Wrong, kind},
+    paper,
     readable::Notes,
     ship::{self, Others},
     zip,
@@ -745,7 +746,7 @@ impl Themes {
             }
             contents.insert(key.clone(), content);
         }
-        let (mut borders, mut notes) = (BTreeSet::new(), Notes::default());
+        let (mut borders, mut used, mut notes) = (BTreeSet::new(), BTreeSet::new(), Notes::default());
         for pack in &about.packs {
             for widget in Widget::ALL.into_iter().filter(|widget| pack.has[*widget]) {
                 let of = Of { files: &contents, pack: &pack.key, base: pack.base.as_deref() };
@@ -754,6 +755,9 @@ impl Themes {
                     return Err(first(wrong));
                 }
                 if Widget::MAPS.contains(&widget) {
+                    used.extend(
+                        looks.iter().filter_map(|look| look.sheet.as_ref()).map(|sheet| sheet.name().to_string()),
+                    );
                     notes.look(&pack.key, widget, &theme, &looks);
                 }
                 borders.insert(theme.border.picture.to_lowercase());
@@ -761,10 +765,11 @@ impl Themes {
         }
         let is_unused = |key: &&String| match kind(key) {
             Some(Kind::Svg | Kind::Png) => !replaces(key) && !borders.contains(stem(key)),
+            Some(Kind::Picture) => !key.rsplit('/').next().is_some_and(|name| used.contains(name)),
             Some(_) => false,
             None => {
                 let ending = |ends: &[&str]| ends.iter().any(|end| key.ends_with(end));
-                key.contains('/') && ending(&[".toml", ".toml.txt", ".svg", ".ttf", ".otf", ".ttc"])
+                key.contains('/') && ending(&[".toml", ".toml.txt", ".svg", ".jpg", ".jpeg", ".ttf", ".otf", ".ttc"])
             }
         };
         let unused = open.files.keys().filter(is_unused).map(|key| self.shown(&open.shown(key))).collect();
@@ -826,6 +831,7 @@ fn read(open: &Open, key: &str, before: Option<&Content>) -> (Content, bool) {
     let most = match kind(key) {
         Some(Kind::Theme | Kind::Map) => TEXT,
         Some(Kind::Png) => marker::LIMIT,
+        Some(Kind::Picture) => paper::LIMIT,
         _ => zip::FILE,
     };
     let read = guarded(|| Ok(open.read(key, most))).unwrap_or_else(|_| Err(BROKEN.to_string().into()));
