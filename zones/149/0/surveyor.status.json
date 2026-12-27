@@ -1,0 +1,143 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (fort 0.991, under 0.999; all floor 0.993); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "under-trim",
+   "text": "The trim 'under' matters in three places only: the cave mouth below the abbey hill (the passage z45a to Monastic Cavern), the ground under the gangway and rock south of Devil's Finger, and the foot of the lift. Take the rest of the map from 'fort'. Its short stray lines along the river and the ways elsewhere are no walls of their own.",
+   "applies_to": {
+    "box": [
+     248,
+     259,
+     319,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "abbey-roof",
+   "text": "The roofs and tower top of Bellenorque Abbey are removed so that its floor (about 9.9 yalm) shows. The game map draws the abbey as a gold shape: its outline is that of the walls left standing.",
+   "applies_to": {
+    "box": [
+     256.5,
+     259,
+     267,
+     272.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift",
+   "text": "The wooden thing at the west edge of the abbey hill is, by its mesh name (rift) and its two landings, a lift: foot at about 2 yalm, upper landing at about 9. 'fort' shows the upper landing, 'under' the foot.",
+   "applies_to": {
+    "box": [
+     248,
+     264,
+     256,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-tunnels",
+   "text": "The rock over four short tunnels to Monastic Cavern is cut away: z456 at (231,240), z458 at (263,351), z454 at (311,303), z452 at (352,215). In the game they are covered.",
+   "applies_to": {
+    "box": [
+     229,
+     213,
+     356,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "huts-trees",
+   "text": "All large trees and the orc huts on stilts (_davoi_house4) are removed: ground people walk on lies beneath. The game map draws none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-overhang",
+   "text": "Narrow strips of the river bank stay hidden under overhanging cliffs (ro_davoi_ri3), about 6 square map units at each bend. The bank runs on under the rock.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water",
+   "text": "The river and the pond at Devil's Finger are the dark beds in the pictures; the game map draws them green. The brief gives them as water, but 'extract water' finds no water from above.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   },
+   "outputs": {
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355"
+   }
+  }
+ ]
+}
