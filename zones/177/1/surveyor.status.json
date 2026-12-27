@@ -1,0 +1,22 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (halls 0.928, stairs 0.918)",
+   "failed": {
+    "id": "surveyor-failure-1",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim halls shows 0.928 of its floor (goal 0.98)",
+     "cover: trim stairs shows 0.918 of its floor (goal 0.98)",
+     "cover: all trims show 0.872 of the floor (goal 0.98)"
+    ],
+    "outputs": "d444faa98886fc73"
+   }
+  }
+ ]
+}
