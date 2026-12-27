@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1dc0330fe91151e44631847b3c4a09c67a11ff8a",
+    "edges.geojson": "1e889f8c9b365f7e38adbc53f6916b8c35713f07",
+    "features.geojson": "0d043335c880b160f35ffae95eccced14a82e588",
+    "frame.json": "a4069437503c63ce8861b17b24b48a8c5477d7f8",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "cc780761cbf1a5f625b1d809037c59c4d5a7ed96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cage-not-drawn",
+   "text": "Difference 1 (zva_cage01): the cages hang from the ceiling, over open floor. They change nothing people walk on and the game map does not show them, so nothing is drawn.",
+   "applies_to": {
+    "box": [
+     756,
+     1208,
+     780,
+     1228
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crates-h8-not-drawn",
+   "text": "Difference 2 (zva_box03): a stack of crates about 12 px wide on open floor. Too small to draw, not on the game map; people walk round it. Nothing is drawn.",
+   "applies_to": {
+    "box": [
+     952,
+     1016,
+     968,
+     1026
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crates-f6-not-drawn",
+   "text": "Difference 3 (zva_box03, zva_tubo01, zva_box02): a stack of crates and jars about 12 px wide in the middle of the north-west hall. Too small to draw, not on the game map. Nothing is drawn.",
+   "applies_to": {
+    "box": [
+     764,
+     764,
+     776,
+     776
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crates-j6-not-drawn",
+   "text": "Differences 4 and 5 (zva_box03, zva_box02): small crate stacks in the north-east hall, one of them along its north wall. Too small to draw, not on the game map. Nothing is drawn.",
+   "applies_to": {
+    "box": [
+     1212,
+     726,
+     1230,
+     783
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crates-j10-not-drawn",
+   "text": "Difference 6 (zva_box03, zva_box02): a stack of crates about 12 px wide in the middle of the south-east hall. Too small to draw, not on the game map. Nothing is drawn.",
+   "applies_to": {
+    "box": [
+     1212,
+     1212,
+     1224,
+     1225
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1dc0330fe91151e44631847b3c4a09c67a11ff8a",
+    "edges.geojson": "1e889f8c9b365f7e38adbc53f6916b8c35713f07",
+    "features.geojson": "0d043335c880b160f35ffae95eccced14a82e588",
+    "frame.json": "a4069437503c63ce8861b17b24b48a8c5477d7f8",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "cc780761cbf1a5f625b1d809037c59c4d5a7ed96"
+   },
+   "outputs": {
+    "decor.svg": "f230c0e1151172dc1c57bc921f07f60576c36fa6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
