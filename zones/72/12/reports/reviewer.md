@@ -1,9 +1,9 @@
-# Review r0 of map 72/12, Alzadaal Undersea Ruins
+# Review r0 of map 72/12, Alzadaal Undersea Ruins, after the zone review
 
-The map is sound. One finding, low: the doorways at the two exits are drawn as wide as the corridor.
+All four open findings (F001 to F004) are fixed, and I found nothing new.
 
 What I am unsure of:
 
-- **The lower floors.** The ledge is a sheer face of 4.5 yalms in 3D, and I found no stairs. Yet `walkable.geojson` counts each lower floor as one piece with its hall. If people can drop from the ledge, it wants a red arrow (E-09). If nobody can get there, its walls want paler lines (F-03). The data does not say which, so I raised neither. Somebody who knows the place in the game could settle it.
-- **The large pillars on the lower floors**, two in each hall, are left out. By the cartographer's measure they are about 12 square yalms, a little over the limit of 9 in W-08. The game map has none of them, and I let it stand.
-- **The platforms** have the paper colour inside, though the data counts their tops as walkable. They read well as things in the hall, so I raised nothing.
+- **The red arrows are large for these halls.** In the stencil's own size each is nearly as long as the hall is deep. The head keeps only about 5 px from the curved wall in the north-west, and the arrow's light border pales the ledge, the edge of one column and a short piece of the walls round it. E-09 asks for the border and gives no smaller size, so I raised nothing. An editor may want to look.
+- **The drop itself.** That people can drop there rests on the data and on the zone review's word for 72/6, 72/9 and 72/10. I see only this map.
+- **The platforms** have the paper colour inside, though the data counts their tops as walkable. They read well, so I raised nothing.
