@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "1c11693817b61e210dacaf596bbc548c5ff0f8e6",
+      "drawing.svg": "575484268d36fee8a686a564508c38432ca09cf7",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e3c568f34b1724be392e45a0bf69761a6bd7c371"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "A pointed spur where the slanted wall of a small room meets the corridor wall"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-4/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The sides of the ramps end square in the open"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+      "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+      "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+     },
+     "cartographer": {
+      "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+      "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+      "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+      "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+      "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+     },
+     "decorator": {
+      "drawing.svg": "575484268d36fee8a686a564508c38432ca09cf7",
+      "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+      "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+      "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+      "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+      "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

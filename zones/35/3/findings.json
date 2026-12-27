@@ -1,0 +1,149 @@
+{
+ "format": "remapster-findings/2",
+ "map": "35/3",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:20Z",
+   "reviewed": {
+    "decor.svg": "1c11693817b61e210dacaf596bbc548c5ff0f8e6",
+    "drawing.svg": "575484268d36fee8a686a564508c38432ca09cf7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e3c568f34b1724be392e45a0bf69761a6bd7c371"
+   },
+   "coverage": {
+    "G-4": "Hexagon tip whole, corridor and corner rooms as on the game map, doorways open; the small room's slanted corner runs past the corridor wall as a spur.",
+    "G-5": "Mirror of G-4: rooms, doorways and corridor right; the same spur at the small room's corner.",
+    "H-4": "Hall, balcony with its rim line, ring room, small rooms and shaft agree with heights and game map; every doorway open. The ramp sides end square in the open.",
+    "H-5": "Mirror of H-4: balcony, ring room, shaft and small rooms right; the ramp sides end square here too.",
+    "I-4": "Corner room, small room, corridor and hexagon tip right, ways open; spur at the small room's corner.",
+    "I-5": "Mirror of I-4, right; the same spur.",
+    "D-6": "North tip of the west wing: hexagon closed, corridor open to the south, ring in the middle.",
+    "D-7": "Same building turned by 90 degrees: corridor, small rooms, ramp and ring room right and open; spurs at the two small rooms, ramp sides end square.",
+    "E-7": "Corner room and east hall with the balcony rim right, corridor between them open.",
+    "H-6": "Only the north end of the corridor: floor and both walls stop at v 800 where the data stops, end open.",
+    "H-7": "Corridor, doorway and long hall right; the ten columns drawn here stand in the 3D view at these places; side niches as on the game map.",
+    "L-6": "North tip of the east wing: hexagon closed, corridor open to the south, ring in the middle.",
+    "L-7": "As D-7: rooms, ramp and ring room right, ways open; spurs at the two small rooms, ramp sides end square.",
+    "M-7": "Corner room and east hall right, corridor open, balcony rim closed.",
+    "C-7": "Corner room and west hall with the balcony over it right, corridor between them open.",
+    "C-8": "South half of the west hall and the corner room right, corridor open.",
+    "K-7": "Corner room and west hall of the east wing right, balcony rim closed, corridor open.",
+    "K-8": "South half of that hall and the corner room right, corridor open.",
+    "D-8": "South half of the west wing: ring room, small rooms, ramp and corridor right and open; spurs at the two lower small rooms, ramp sides end square.",
+    "E-8": "End of the east hall and the corner room right, corridor open.",
+    "D-9": "South tip: hexagon closed, ring in the middle, nothing else.",
+    "H-8": "Hall end, middle room and ring room right, both doorways open. No floor from the south rim to the ring is right: the 3D view has only two rails there. The four round blocks in the middle room are 0.93 yalm high and walkable, so they need no line.",
+    "H-9": "South half of the ring room closed as on the game map, shaft filled to its line.",
+    "L-8": "As D-8: rooms, ramp and corridor right and open; spurs at the two lower small rooms, ramp sides end square.",
+    "M-8": "End of the east hall and the corner room right, corridor open.",
+    "L-9": "South tip: hexagon closed, ring in the middle.",
+    "E-11": "Only the top of the north-west corner room, outline closed.",
+    "E-12": "West tip of the south-west wing, corridor and small rooms as in the north wing, ways open; spurs at the two small rooms.",
+    "F-11": "North hall with the balcony over it, closed rim and shadow at its foot right; corridors to both sides open.",
+    "F-12": "Ring room, shaft, six small rooms and both ramps as in the north wing, all doorways open; ramp sides end square.",
+    "G-11": "Only the top of the north-east corner room, right.",
+    "G-12": "East tip, corridor and small rooms right, ways open; spurs at the two small rooms.",
+    "I-11": "Only the top of the south-east wing's north-west corner room, outline closed.",
+    "E-13": "Only the bottom of the south-west corner room, outline closed.",
+    "F-13": "South hall and its balcony right: rim closed, shadow at its foot, corridors on both sides open.",
+    "G-13": "Only the bottom of the south-east corner room, outline closed.",
+    "I-13": "Only the bottom of the south-west corner room, outline closed.",
+    "J-11": "North hall with the balcony over it, closed rim and shadow right; corridors to both sides open.",
+    "J-12": "Ring room, shaft, small rooms and both ramps as in the other wings, all doorways open; ramp sides end square.",
+    "K-11": "Only the top of the north-east corner room, right.",
+    "K-12": "East tip, corridor and small rooms right, ways open; spurs at the two small rooms.",
+    "I-12": "West tip of the south-east wing, corridor and small rooms right, ways open; spurs at the two small rooms.",
+    "J-13": "South hall and its balcony right: rim closed, shadow at its foot, corridors on both sides open.",
+    "K-13": "Only the bottom of the south-east corner room, outline closed."
+   },
+   "summary": "The five wings and the middle building stand where the game map has them, with their true shapes, and every doorway is open. The raised floors read by the balcony rims and the ramp sides. Only two blemishes in how lines end are left, both in the finished map's line ends and repeated in all five wings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-4/d4",
+   "box": [
+    930,
+    564,
+    942,
+    588
+   ],
+   "ids": [
+    "wall-7",
+    "wall-te2a8d",
+    "wall-8",
+    "wall-t168fb"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A pointed spur where the slanted wall of a small room meets the corridor wall",
+   "text": "wall-te2a8d ends at (935, 569), the point it shares with wall-2 and wall-7, but its thick end is drawn on past the corridor wall and shows as a small dark triangle, up to about 1.5 px beyond the end of wall-7, in the doorway. wall-t168fb does the same at (935, 583). In drawing.svg the lines share their end point, so the fault is in how the end is drawn. W-04: a line that meets another ends inside it, and nothing pokes out. Right would be the slant ending inside the corridor wall and the doorway side cut square. The same at the other small rooms beside each corridor to a wing tip, four in every wing. Also in: G-5, I-4, I-5, D-7, D-8, L-7, L-8, E-12, G-12, I-12, K-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-4/a4",
+   "box": [
+    962,
+    564,
+    992,
+    588
+   ],
+   "ids": [
+    "ledge-23",
+    "ledge-24",
+    "ledge-93",
+    "ledge-94",
+    "ledge-144",
+    "ledge-145",
+    "ledge-214",
+    "ledge-215",
+    "ledge-265",
+    "ledge-266",
+    "ledge-336",
+    "ledge-337",
+    "ledge-387",
+    "ledge-388",
+    "ledge-458",
+    "ledge-459",
+    "ledge-509",
+    "ledge-510",
+    "ledge-579",
+    "ledge-580"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sides of the ramps end square in the open",
+   "text": "ledge-23 and ledge-24 are the two sides of the ramp up to the ring room. Their lower ends, at x 966, stand free on the floor where the ramp has come down to the hall, and are cut off square at full width. No door is there. W-10: a line that ends in the open tapers to a point. Right would be a taper at the free end, the other end staying full where it joins the wall. The line's place and length are right. The same at both ramps of every wing. Also in: H-5, D-7, D-8, L-7, L-8, F-12, J-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
