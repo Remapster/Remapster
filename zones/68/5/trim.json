@@ -1,0 +1,203 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the two caverns, the tunnels in the east and the ways to the other maps",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roofs, tree crowns, pillars and rock over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      188,
+      231,
+      225.5,
+      282
+     ],
+     "h": [
+      -31,
+      12
+     ],
+     "why": "west cavern: broken pillar tops (-21 to -17), hanging trunks and crowns, top of the ruin's wall, ledges of the cave wall; the ground is at -37 to -35 and nothing leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225.5,
+      234,
+      229,
+      257
+     ],
+     "h": [
+      -31,
+      12
+     ],
+     "why": "east alcove of the west cavern: a hanging trunk at -25 and ledges of the cave wall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270.5,
+      244,
+      305.5,
+      280.5
+     ],
+     "h": [
+      -31,
+      12
+     ],
+     "why": "east cavern: broken pillar tops (-21 to -17), hanging trunks and ledges of the cave wall; the ground is at -37 to -35 and nothing leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      223,
+      210,
+      231
+     ],
+     "h": [
+      -20.5,
+      12
+     ],
+     "why": "rock over the ramp up to map 68/2 in the north: the outside of the cave; the ramp itself ends at -21"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      229.5,
+      210,
+      231
+     ],
+     "h": [
+      -27.5,
+      12
+     ],
+     "why": "rock over the mouth of the ramp, over its floor (-31 and lower)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225.5,
+      261,
+      232.5,
+      267
+     ],
+     "h": [
+      -20.5,
+      12
+     ],
+     "why": "rock over the ramp up to map 68/2 in the east: the outside of the cave; the ramp itself ends at -21"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225.5,
+      261,
+      226.5,
+      267
+     ],
+     "h": [
+      -27.5,
+      12
+     ],
+     "why": "rock over the mouth of the ramp, over its floor (-31 and lower)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.5,
+      261,
+      270.5,
+      267
+     ],
+     "h": [
+      -20.5,
+      12
+     ],
+     "why": "rock over the ramp up to map 68/2 in the west: the outside of the cave; the ramp itself ends at -21"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      269.5,
+      261,
+      270.5,
+      267
+     ],
+     "h": [
+      -27.5,
+      12
+     ],
+     "why": "rock over the mouth of the ramp, over its floor (-31 and lower)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285,
+      280.5,
+      291,
+      288.5
+     ],
+     "h": [
+      -20.5,
+      12
+     ],
+     "why": "rock over the ramp up to map 68/4 in the south: the outside of the cave; the ramp itself ends at -21"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285,
+      280.5,
+      291,
+      282
+     ],
+     "h": [
+      -27.5,
+      12
+     ],
+     "why": "rock over the mouth of the ramp, over its floor (-31 and lower)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      183,
+      259,
+      191.5,
+      267
+     ],
+     "h": [
+      -33,
+      12
+     ],
+     "why": "rock over the tunnel to map 68/3: its floor is at -37 to -35"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      305.5,
+      244,
+      325,
+      292
+     ],
+     "h": [
+      -33,
+      12
+     ],
+     "why": "rock and roots over the east tunnels, and a trunk in the cavern's alcove: the floor there is at -37 to -35"
+    }
+   ]
+  }
+ ]
+}
