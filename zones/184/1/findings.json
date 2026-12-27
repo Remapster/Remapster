@@ -97,6 +97,21 @@
     "H-11": "the sides past the exit now go on solid and fade, as at the other two passages; treads faint"
    },
    "summary": "Both findings are fixed and nothing new came up. The two spiral stairs now have one way in each, the open foot on the east side, and the south exit fades out like the other ways. The map is clean in every cell looked at."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:26Z",
+   "reviewed": {
+    "decor.svg": "b83159eb9220d13eab1a3fc1971a54d4dd4d04ab",
+    "drawing.svg": "0c5f6898976074a6f364ca5f1b435d655bb5fc15",
+    "labels.json": "0f4e1343b34880c174535813026fd4e962d95f7b",
+    "map.svg": "460e6c85fd7ec9f9d8636d672c01f83bc3758f8b"
+   },
+   "coverage": {
+    "H-3": "First Floor stands under the title where the game map prints it, clear of the outside line and the grid lines"
+   },
+   "summary": "The name First Floor is there now, at the place the game map prints it. Nothing else on the map changed, and nothing is open."
   }
  ],
  "findings": [
@@ -222,6 +237,13 @@
      "changed": [
       "place.first-floor"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "First Floor is a place label centred at 1024,416, the type and position the finding gives for Basement on 184/15. It lies between two grid lines and 48 px clear of the outside line. The game map's tildes are left off, which is fine: they are ornament."
     }
    ],
    "role": "decorator",
@@ -236,7 +258,7 @@
    "category": "missing",
    "title": "the name First Floor is missing",
    "text": "The game map prints ~First Floor~ under its title, near (1020, 416). 184/15 has its own, Basement, as a place label at (1024, 416); 184/1, 184/2 and 184/3 have none. Right: \"First Floor\" in the same type at the same position as Basement on 184/15 (N-03, Z-01).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
