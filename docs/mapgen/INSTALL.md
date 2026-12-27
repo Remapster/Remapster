@@ -15,9 +15,9 @@ On Windows that is so far:
   - `bake.exe`, built by `mg install` with `-mcpu=baseline` and `-ffp-contract=off`, bakes the same bytes as on Linux on four made-up terrains, up to 950,000 spans. No real map was tried, because no game files may be on that VM.
   - rsvg-convert draws 48/0, 231/0 and 246/0 at 2048 px into the same PNG files as on Linux, with `PANGOCAIRO_BACKEND=fc`.
   - The doctor's checks of Git Bash beside `git.exe`, of a `claude.exe` in `.local\bin` but not on `PATH`, of the `claude.cmd` of npm, of the memory, and of a work root longer than 60 characters, on a network share, or on a drive that is not there.
+- tried on GitHub's Windows runner (2026-12-27), and works: the clone with the sparse checkout (step 0), and `compose` and `picture` without the game, claude or Recast. The `renders/map.webp` of 16 maps of all kinds have the same bytes as on Linux. In five of the `map.svg` some corners of the shading lie up to 0.15 map units elsewhere, and in a sixth one path begins at another corner. The picture does not show it.
 - **not tried**:
   - a user without administrator rights;
-  - the clone from GitHub with the sparse checkout (step 0);
   - the skill `remapster-install`, with NEW-COMPUTER.md;
   - a work root in a temporary folder.
 
@@ -101,7 +101,7 @@ git sparse-checkout set --no-cone '/*' '!/img/maps/' '!/addons/remapster/img/map
 git checkout master
 ```
 
-Every later command runs from this folder, the repository root. On Windows this clone is **not tried**.
+Every later command runs from this folder, the repository root.
 
 ## 1. uv and Python
 
