@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ac4a274ca39b8fa4e3fe14b9ab4fb0644714b7a8",
+    "edges.geojson": "6c99352386cf9333d52ae26a000258905f063594",
+    "features.geojson": "6b62054175b2438170224c5ff544937ce7a52327",
+    "frame.json": "f67825a3fafab21b87bede509a4f1b3017c6fd5d",
+    "trim.json": "700f24272deca8211859d9f023d06a9c237ede99",
+    "walkable.geojson": "8d6af3e68e684bac695c2d9b6187a4270f39d8dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "warp-platforms-off-centre",
-   "text": "ledge-1 and ledge-2 stand about 3 px too far out from the middle of the map. In the texture and height maps the west platform runs from about x 947 to 979, centre about (963, 832); ledge-1 is centred on 960 and ends at 976. The east one mirrors it: centre about (1085, 832), ledge-2 is on 1088. The game map agrees with the data. A small matter; if the ledges move, the decorator moves the two ramp lines of each with them.",
+   "text": "ledge-1 and ledge-2 stand about 3 px too far out from the middle of the map. In the texture and height maps the west platform runs from about x 947 to 979, centre about (963, 832); ledge-1 is centred on 960 and ends at 976. The east one mirrors it: centre about (1085, 832), ledge-2 is on 1088. The game map agrees with the data. A small matter; no decor hangs on it.",
    "applies_to": {
     "box": [
      930,
@@ -36,24 +54,6 @@
    },
    "for": [
     "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "ramp-lines",
-   "text": "The lines across the foot and the top of each warp platform's ramp are the game map's. They are thin and brown because people walk over them: no wall, and no stairs (the ramp is smooth).",
-   "applies_to": {
-    "box": [
-     930,
-     808,
-     1118,
-     858
-    ]
-   },
-   "for": [
-    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -94,6 +94,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-open",
+   "text": "Known difference from the game map: it draws a line across the foot and the top of each warp platform's ramp. They are left out because of F002.",
+   "applies_to": {
+    "box": [
+     930,
+     808,
+     1118,
+     858
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "be37fafbd7c2c4049d0b7b8d749a70613f46a489",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ac4a274ca39b8fa4e3fe14b9ab4fb0644714b7a8",
+    "edges.geojson": "6c99352386cf9333d52ae26a000258905f063594",
+    "features.geojson": "6b62054175b2438170224c5ff544937ce7a52327",
+    "frame.json": "f67825a3fafab21b87bede509a4f1b3017c6fd5d",
+    "trim.json": "700f24272deca8211859d9f023d06a9c237ede99",
+    "walkable.geojson": "8d6af3e68e684bac695c2d9b6187a4270f39d8dc"
+   },
+   "outputs": {
+    "decor.svg": "64ddc47174078f46f1868ac7e98b94e7ba1949b0",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
