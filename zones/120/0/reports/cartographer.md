@@ -1,6 +1,12 @@
-# Sauromugue Champaign, 120/0, round r0
+# Sauromugue Champaign, 120/0, rounds r0 and r1
 
-There were no remarks and no findings.
+## Round r1
+- F001: the way between the rock in L-7 and the cliff is open to the eye again.
+- F002: the ledge goes all round the hollow in J-10.
+- F003: six terrace ledges run on to the end of their drop, and two more with the same fault, in F-6 and L-8.
+- F004: the south coast runs on to (1346,1625) and stops above the exit name.
+
+There were no remarks. The rest of the drawing is as in r0.
 
 ## What is drawn
 - The field's edge follows the walkable floor, smoothed, with the three rock masses inside it.
@@ -11,7 +17,7 @@ There were no remarks and no findings.
 
 ## Moved or left out on purpose
 - The cliff top between the two bridges, though the data counts it as floor.
-- Ledges under 14 px, fallen logs, small wall stubs and the upper walks inside the forts.
+- Single ledges under 14 px, fallen logs, small wall stubs and the upper walks inside the forts.
 - The two bridge arms nobody reaches, and the distant rock bands.
 - The Garlaige tunnels are drawn 20 px longer than the data, to reach a readable length.
 - Fort gates are drawn about 1 px narrower than they are, because compose thins the walls beside wider ones.

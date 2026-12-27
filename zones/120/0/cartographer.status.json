@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "coast-from-game-map",
-   "text": "The coast is traced by eye from the game map, as the data has no ground there. It joins the data's shore between (1237,662) and (1390,661), and the west edge of the two beaches. The south coast fades out at (1328,1600), the east one at (1955,540), as on the game map. The sea lies outside these lines.",
+   "text": "The coast is traced by eye from the game map, as the data has no ground there. It joins the data's shore between (1237,662) and (1390,661), and the west edge of the two beaches. The south coast fades out at (1346,1625), above the name Meriphataud Mountains; the game map draws it fainter to about y 1712, behind its own exit name. The east coast fades out at (1955,540), as on the game map. The sea lies outside these lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -73,7 +90,7 @@
   },
   {
    "id": "terrace-ledges",
-   "text": "The short curved lines in the field are terrace steps people cannot walk up. Between them the slope can be walked, so the gaps are meant. The game map does not draw them. Lines under 14 px are left out.",
+   "text": "The short curved lines in the field are terrace steps people cannot walk up. Between them the slope can be walked, so the gaps are meant. The game map does not draw them. Single breaks under 14 px are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -186,6 +203,21 @@
    },
    "outputs": {
     "drawing.svg": "c391d3db9aaf2a54bd86b179e29c9e1945cb7162"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "drawing.svg": "67a4eb57b3a9548138e20ca5afcb589ce359b5dc"
    }
   }
  ]
