@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -57,6 +57,34 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "997da4020c67efaaafb32deafce75df138b42cde",
+      "drawing.svg": "47e88311576d8e659c9d8d805d6c67b18bf1cf24",
+      "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+      "map.svg": "0078419d4e9b2d489cbc6ec640b587b12e0f86fd"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-8/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The sunken floors of the round halls are floor with ways in, not pits"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -71,6 +99,11 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 2 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }

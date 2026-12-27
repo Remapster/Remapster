@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "169/2",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -45,6 +45,37 @@
     "J-10": "basin with fixture and narrow mouth matches; clean"
    },
    "summary": "The map is true to the data and reads well: ways, stairs, bridges and doors are open and in place, and nothing on the game map is missing. Two things send it back: the way past the exit turns away from its arrow, and the sunken floors of the two round halls are not drawn as pits. One small covered wall is missing under the stairs."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:34Z",
+   "reviewed": {
+    "decor.svg": "997da4020c67efaaafb32deafce75df138b42cde",
+    "drawing.svg": "47e88311576d8e659c9d8d805d6c67b18bf1cf24",
+    "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+    "map.svg": "0078419d4e9b2d489cbc6ec640b587b12e0f86fd"
+   },
+   "coverage": {
+    "G-6": "unchanged, clean",
+    "H-6": "the way past the exit runs straight north and fades out below the arrow's tail; map floor and way join without a seam",
+    "F-7": "unchanged, clean",
+    "G-7": "unchanged, clean",
+    "H-7": "unchanged, clean",
+    "I-7": "unchanged, clean",
+    "F-8": "unchanged, clean",
+    "G-8": "the four sunken floors are filled as pits, but they are floor with ways in: new finding",
+    "H-8": "the round room's south wall is there as a short faint line; the stair lines beside it are evenly spaced",
+    "I-8": "unchanged, clean",
+    "F-9": "unchanged, clean",
+    "G-9": "unchanged, clean",
+    "H-9": "the four sunken floors as in G-8: the same new finding",
+    "I-9": "unchanged, clean",
+    "G-10": "unchanged, clean",
+    "H-10": "unchanged, clean",
+    "I-10": "unchanged, clean"
+   },
+   "summary": "The way past the exit and the covered wall under the stairs are right now. The pits in the two round halls came from my own finding F002, and that finding was wrong: the sunken floors are built floor with ramps down to them. One new finding sets that right; the rest of the map is clean."
   }
  ],
  "findings": [
@@ -63,7 +94,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way past the exit turns east, away from its arrow",
@@ -88,6 +119,13 @@
       "wall-67",
       "wall-68"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the way goes straight north, its solid sides fade out and the arrow starts just above its end"
     }
    ]
   },
@@ -115,7 +153,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The sunken floors of the two round halls are not drawn as pits",
@@ -146,6 +184,13 @@
       "ledge-t9421b",
       "floor-28"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong: the sunken floors have built gaps with ramps from the walked corner and join under the walkways, so they are floor and no pits. The new finding on G-8 and H-9 says what is right"
     }
    ]
   },
@@ -165,7 +210,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The round room has no south wall under the stairs",
@@ -187,6 +232,52 @@
      "changed": [
       "wall-113"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-113 closes the round room's outline under the stairs, short and faint as F-07 has it"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    854,
+    982,
+    938,
+    1066
+   ],
+   "ids": [
+    "ledge-t180d3",
+    "ledge-t892c8",
+    "ledge-42",
+    "ledge-43",
+    "floor-27",
+    "ledge-49",
+    "ledge-50",
+    "ledge-td8376",
+    "ledge-t9421b",
+    "floor-28"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The sunken floors of the round halls are floor with ways in, not pits",
+   "text": "I asked for these pits in F002, and that was wrong; the doubt in your reply is right. The kerb has two built gaps, each about 3 px (2 yalms) wide. Through them the ground goes from the walked corner with the roots (-21.5) down to the sunken floor (-22.4), and on by short ramps to -23.5, with no step over 1 yalm. In 3D the sunken floors also join under the walkways: from (918, 1015) one looks under the north-east walkway to the floor at (896, 1000). The brief agrees: it measures the north and east floors as one piece, and the west and south floors as another. The walkable data stops at the gaps, where a root lies across, so whether a player gets past the root is not proven. Either way the brief has these floors as floor, and the brown fill tells a player there is only a drop. Right: take data-pit off the eight outlines and let floor-27 and floor-28 run through again. Open ledge-42 at (915, 1034) to (918, 1034) and ledge-43 at (906, 1043) to (906, 1046). In the south-east hall open ledge-49 at (1001, 1142) to (1004, 1142) and ledge-50 at (1014, 1130) to (1014, 1133). Draw the ways under the walkways as short covered lines on walls-hidden, as in the two big halls: under the north-east and south-west walkways of the first hall, and in the south-east hall where the same two lie, turned by 180 degrees. Take their sides from the 3D view. ledge-t180d3, ledge-t892c8, ledge-td8376 and ledge-t9421b stay closed lines. Check on the finished map that compose leaves the four openings open. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

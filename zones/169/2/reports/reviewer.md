@@ -1,19 +1,16 @@
-# Review r0, map 169/2 (Toraimarai Canal)
+# Review r1, map 169/2 (Toraimarai Canal)
 
-Three findings, all for the cartographer: two medium, one low. No open findings or remarks came with this review.
+F001 and F003 are fixed. F002 is withdrawn: I asked for pits in the two round halls, and that was my mistake. The cartographer did what I asked and raised the right doubt. One new medium finding asks to turn the pits back into floor, with openings at the gaps in the kerb.
 
-- H-6: the way past the exit to Windurst Walls turns east, while its arrow points north and the game map draws it straight north (medium).
-- G-8 and H-9: the sunken floors of the two round halls are drawn as plain floor, not as pits (medium).
-- H-8: the south wall of the lower round room is missing where the stairs cover it (low).
+## Why they are no pits
+
+- The kerb has four built gaps, two in each hall, about 2 yalms wide, with ramps of less than 1 yalm a step.
+- In both halls the 3D view shows sunken floors joining under a walkway. The brief measures them as two pieces in each hall, not four.
+- I saw the gaps in the texture in the first review, and did not measure them.
 
 ## Unsure
 
-- **Way past the exit.** The data has it turning east at y 742; only the game map draws it straight. I went by E-02 and E-05. An editor may prefer the data's shape (M-03).
-- **Pits.** The brief lists these floors under "Floor nobody walks", to be drawn as floor. W-12 fits them better: they are open, sunken, and the data finds no path to them. If a player can drop in, they are holes (W-11).
-- **Lower corridor.** It runs on under the stairs from the middle hall wall on wall, so no dashes can show there and it looks like a dead end at (997, 1050). I raised no finding for that.
-- **Channels of the big halls.** People can drop in but not climb back, and there is no red arrow (E-09). The stencil is about 112 px long and the channel 16 px wide, so I accept the decorator's reason.
-- **Western tunnels.** Pale, because the data finds no path. In 3D the channel looks open, so a player may get there by a drop.
-
-## Checks
-
-Reach, doors, labels, leaders and decor-check are clean. The 30 loose ends are the open feet of stairs. The drops I followed up are kerbs and terrace steps, the furniture and fixtures, and roots in the middle hall.
+- **The roots.** A root lies across each gap, and the walkable data stops there. I cannot prove that a player gets past. Somebody who can try it in the game could settle it. If not, the floors are still floor, only out of reach (F-03).
+- **South-east hall.** The 3D view from (998, 1165) shows the way under its south-west walkway. I took the one under the north-east walkway from the brief's pieces.
+- **Tone.** In r0 the sunken floors had the same tone as the walkways, with no shadow at the foot of the drop (H-06). If that is still so once they are floor again, it is a matter for compose.
+- The other doubts of r0 still hold: the lower corridor under the stairs, the channels of the big halls without a red arrow, and the pale western tunnels.
