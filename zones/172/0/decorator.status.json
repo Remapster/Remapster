@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0de67cb62bb880f7842f0cd62d0e7d798d619851",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "water-work-parapet",
+   "meant": true,
+   "text": "The closed strip along the south of the water work is a raised brick parapet, up to 2 yalm above the platform. No player reaches it, so the island that reach reports there is no mistake.",
+   "applies_to": {
+    "box": [
+     978,
+     806,
+     1008,
+     817
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-work-wheels-left-out",
+   "text": "The two wheels in the slots of the water work and the two long beams north of it are left out: the game map draws neither, and a wheel is only 6 px wide between 3 px lines.",
+   "applies_to": {
+    "box": [
+     976,
+     512,
+     1010,
+     797
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southwest-pool-green",
+   "text": "The hollow at the west end of the southwest tunnel is drawn as a pond. The game map fills it green; the water data is unsure there.",
+   "applies_to": {
+    "box": [
+     985,
+     1428,
+     1011,
+     1452
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs on this map: the tunnels climb on bare rock with no lines across the texture, so all slopes are ramps.",
+   "applies_to": {
+    "box": [
+     714,
+     846,
+     1068,
+     980
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0de67cb62bb880f7842f0cd62d0e7d798d619851",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   },
+   "outputs": {
+    "decor.svg": "16dcf98dfc9ca4e8a4dfe28d908719dcc21105fb",
+    "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db"
+   }
+  }
+ ]
+}
