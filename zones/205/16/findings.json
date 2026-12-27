@@ -64,6 +64,47 @@
     "H-14": "passage to 205/4 open and fading south"
    },
    "summary": "The map is clear and close to the data: all ways and passages are open, the ring, the crater with its hole, the pits and the bridge read well, and the walls join. One blemish is left: the small south tip of the cave at I-10, which the game map draws, is missing."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:37Z",
+   "reviewed": {
+    "decor.svg": "1122e72088995b01e25ebc97bcf1bd1cba369a3e",
+    "drawing.svg": "bfd121de8016bdaee4739c0ed0dd67137d501063",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1258fd0b3f2c7805b064c1ae834ab64607150518"
+   },
+   "coverage": {
+    "G-8": "unchanged and clean, ring open",
+    "H-8": "hole line gone, crater floor runs on, lava is one gold shape with a landmark outline on the drop; door _5p4 hangs in mid-air and needs no opening",
+    "G-9": "unchanged, ring open, arrow head clear of the lava",
+    "H-9": "unchanged, rim whole and way south open; the flagged 6.4 yalm step is rock of the crater wall",
+    "H-10": "unchanged, clean",
+    "I-10": "tip added with paler lines, both ends meet wall-t0efa9, which stays closed; pit has the pit fill up to its line",
+    "H-11": "unchanged, clean",
+    "I-11": "unchanged, way open; the tip above it ends clear of the wall",
+    "I-4": "unchanged, way open",
+    "J-4": "both small pits now have the darker pit fill up to their lines, way past them open",
+    "I-5": "unchanged, clean",
+    "J-5": "unchanged, clean",
+    "K-4": "large pit has the darker pit fill up to its line, room to pass on all sides",
+    "K-5": "unchanged, clean",
+    "I-8": "unchanged, ring open, arrow head on the crater floor",
+    "J-8": "unchanged, passage to 205/15 open",
+    "I-9": "unchanged, ways east and south open",
+    "J-9": "pit has the darker pit fill up to its line, way round it open",
+    "G-7": "unchanged, ring and passage north open",
+    "H-7": "unchanged, way open east of the rock spur; terrace, dashes and arrow as before, head clear of the lava",
+    "I-7": "unchanged, ring whole",
+    "J-7": "nothing drawn here, rightly bare paper",
+    "I-3": "unchanged, clean",
+    "J-3": "unchanged, clean",
+    "K-3": "unchanged, clean",
+    "J-10": "unchanged, clean",
+    "J-11": "unchanged, clean"
+   },
+   "summary": "All four open findings are fixed: the lava is a gold landmark on whole crater floor, the five small pits have the pit fill, and the cave tip at I-10 is drawn as a part nobody can reach. Nothing else in the drawing changed, and I found no new fault."
   }
  ],
  "findings": [
@@ -82,7 +123,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south tip of the cave at I-10 is missing",
@@ -105,6 +146,13 @@
       "floor-10",
       "wall-t789c4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-10 fills the tip down to (1163,1344); wall-t789c4 goes round it in paler lines and meets wall-t0efa9 at both ends, which stays closed."
     }
    ]
   },
@@ -135,6 +183,13 @@
       "ledge-tb6741",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tb6741 is gone from the drawing, floor-1 runs on under the lava without a gap, and no hole fill is left. The drop there is marked by the outline of the lava."
     }
    ],
    "role": "cartographer",
@@ -152,7 +207,7 @@
    "category": "wrong",
    "title": "The lava in the crater is drawn as a hole here, as gold on maps 2 and 18",
    "text": "The middle of the crater is one landmark on three maps. All three game maps draw it as the same gold shape, and maps 2 and 18 follow it. Here it has data-hole and the brown of a hole, as if people could drop through to another map. In the texture and in mg view it is the glowing lava at the bottom of the crater, and no other map lies below it. Right: take this hole line out and let the crater floor run on under it; the decorator draws the lava (Z-01, L-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -180,6 +235,13 @@
      "changed": [
       "lava-pool"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lava-pool is one gold shape with a landmark's outline. Its edge follows the drop in the height map and has the shape of the game map; the three arrows stay clear of it. Maps 2 and 18 are not in my folder, so I did not compare it with theirs."
     }
    ],
    "role": "decorator",
@@ -194,7 +256,7 @@
    "category": "missing",
    "title": "The gold lava in the middle of the crater is missing",
    "text": "Maps 2 (shaft-glow) and 18 (lava-pool) draw the lava in the middle of the crater in gold, as their game maps do. The game map of this one has the same gold shape at (1026,1024), and the finished map has none. Right: the same landmark here, one gold shape with a thin outline, once the cartographer has taken the hole out (Z-01, L-01). The three red arrows stay clear of it.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -226,6 +288,13 @@
       "ledge-t4ee0b",
       "ledge-tc9056"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five (ledge-t0eec2, ledge-t901f7, ledge-905, ledge-t4ee0b, ledge-tc9056) have data-pit and show the darker fill up to their lines. The two at E-10 and F-10 were left as holes."
     }
    ],
    "role": "cartographer",
@@ -247,7 +316,7 @@
    "category": "design",
    "title": "Five small pits are marked as holes",
    "text": "These five are closed pockets about 4 yalms deep with no floor that leads on and no map below, the same as the pits of maps 3, 5 and 17, but they have the lighter fill of a hole. Right: data-pit=\"1\" in place of data-hole (W-12). The two large ones at (672,1283) and (737,1278) stay holes: people walk on from their bottom into the side caves. Also in: J-4, K-4, J-9, I-10.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
