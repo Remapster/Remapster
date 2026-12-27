@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,24 @@
     "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
     "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b02fdd49c5e7afa04fde9d2f36176fbe94e474cd",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -110,18 +128,17 @@
   },
   {
    "id": "drops-without-arrow",
-   "text": "No one-way arrow stands at the 10 yalm drop beside the ways to map 176/2, nor along the raised walkway of the south chamber (about 8 yalm). The files here do not show whether people can jump down. If somebody confirms it in the game, the arrows are to be added.",
+   "text": "The raised walkway of the south chamber stands about 8 yalm above the floor on both sides and has no one-way arrow. The drop beside the ways to map 176/2 has one now (F003). The files here do not show whether people can jump down from the walkway. If it counts as the same kind of drop, it needs arrows too: please decide.",
    "applies_to": {
     "box": [
-     1636,
-     1280,
-     1690,
-     1350
+     1220,
+     1448,
+     1340,
+     1690
     ]
    },
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -163,6 +180,19 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "sixth-mound",
+   "text": "mound-6 in the west caves is not in F004. The texture shows the same mossy mound there, in the same size, so it is drawn like the other five.",
+   "applies_to": {
+    "feature": "mound-6"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -180,6 +210,23 @@
    },
    "outputs": {
     "decor.svg": "46d1190baa89c457e6702372541afe168afdce02",
+    "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b02fdd49c5e7afa04fde9d2f36176fbe94e474cd",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   },
+   "outputs": {
+    "decor.svg": "ae873afd1e250dc984c6ec812f49ab1991a3d94f",
     "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298"
    }
   }

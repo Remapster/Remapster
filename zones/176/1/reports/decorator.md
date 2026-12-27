@@ -1,6 +1,12 @@
-# Decorator report, map 176/1, rounds r0 and r1
+# Decorator report, map 176/1, rounds r0 to r2
 
-There were no remarks and no findings to answer.
+There were no remarks. Round r2 brought two findings.
+
+## Round r2
+
+- **F003, fixed**: a red one-way arrow at the drop beside the ways to map 176/2. It points west along the ring, as there is no room for its head straight across.
+- **F004, fixed**: the five mossy mounds, drawn as on map 176/4. I added a sixth of the same size in the west caves, at (755, 799).
+- The floorplan gained the ledge along the planks' east edge. The plank steps end at it and stay as they are.
 
 ## Round r1
 
@@ -16,12 +22,12 @@ The floorplan gained the edge of the raised stage in the plank chamber, with a g
 ## Left out
 
 - The other water of the brief: the game map shows plain ground there, and the pictures show dark gravel.
-- Hanging roots, fences, skulls and broken boards: small scenery that the game map does not draw.
+- Hanging roots, fences, skulls, broken boards and the smaller mossy discs: small scenery that the game map does not draw.
 - The low rock shelves in the corners of the large chambers, for the same reason.
 
 ## Unsure
 
 - **Ponds**: the game's 3D shapes show no water surface in the three hollows, only rock bottoms. The green of the game map decided it.
-- **Drops**: whether people can jump down at the ledge near (1662, 1315) or from the walkway of the south chamber. I found no evidence either way, so there are no red arrows.
+- **Drops**: whether the raised walkway of the south chamber needs one-way arrows too. It stands about 8 yalm above the floor, but nothing here shows whether people can jump down.
 - **Rock steps**: I drew the four real steps in each tunnel. compose adds a fifth line between the two closest ones.
 - **Rope ramp**: the pictures show a frame of crossed ropes in the gap of the stage's edge. It could also be a barrier; I kept to the cartographer's reading.
