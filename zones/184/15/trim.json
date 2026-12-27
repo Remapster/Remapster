@@ -1,0 +1,313 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "basement",
+   "why": "the whole basement: corridors, halls, cells, and the spiral stairs with their foot",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "ceilings, and the walls that lean in over the edge of the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176.5,
+      209,
+      276,
+      232.5
+     ],
+     "h": [
+      -14.7,
+      0
+     ],
+     "why": "west corridor (floor -19 to -16): humps of the rock wall, 3 yalms or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272.5,
+      214,
+      421,
+      304
+     ],
+     "h": [
+      -14.7,
+      0
+     ],
+     "why": "hall, cells and their corridors (floor -16 to -16.6, lower on the slopes): humps of the rock wall, 2 yalms or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      283,
+      180,
+      400,
+      199.5
+     ],
+     "h": [
+      -20.2,
+      -10
+     ],
+     "why": "north corridor (floor -24 to -22): humps of the rock wall, 2 yalms or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      304,
+      306,
+      326
+     ],
+     "h": [
+      -20.2,
+      -10
+     ],
+     "why": "south corridor (floor -24): humps of the rock wall, 3 yalms or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209,
+      282,
+      240,
+      294
+     ],
+     "h": [
+      -9,
+      0
+     ],
+     "why": "round hall (floor -16): the heads of its two doorways, 7 yalms up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      276,
+      215,
+      289,
+      230
+     ],
+     "h": [
+      -16,
+      -8
+     ],
+     "why": "bend at I-7, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282.5,
+      208.5,
+      293.5,
+      212.5
+     ],
+     "h": [
+      -20,
+      -8
+     ],
+     "why": "bend at I-7, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      311,
+      308,
+      326,
+      320
+     ],
+     "h": [
+      -16,
+      -8
+     ],
+     "why": "bend at J-10, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304,
+      314.5,
+      308.5,
+      325.5
+     ],
+     "h": [
+      -20,
+      -8
+     ],
+     "why": "bend at J-10, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244,
+      282,
+      256,
+      296.5
+     ],
+     "h": [
+      -16,
+      -8
+     ],
+     "why": "bend at H-9, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250.5,
+      299.5,
+      261.5,
+      303.2
+     ],
+     "h": [
+      -20,
+      -8
+     ],
+     "why": "bend at H-9, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      186.5,
+      276.5,
+      200.2,
+      288
+     ],
+     "h": [
+      -8,
+      0
+     ],
+     "why": "bend at F-9, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      203.8,
+      282.5,
+      207.3,
+      293.5
+     ],
+     "h": [
+      -12,
+      0
+     ],
+     "why": "bend at F-9, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      186.5,
+      235.5,
+      200.2
+     ],
+     "h": [
+      -8,
+      0
+     ],
+     "why": "bend at G-6, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      218.5,
+      203.8,
+      229.5,
+      207.2
+     ],
+     "h": [
+      -12,
+      0
+     ],
+     "why": "bend at G-6, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247.5,
+      180.5,
+      261.5,
+      192
+     ],
+     "h": [
+      0,
+      8
+     ],
+     "why": "bend at H-6, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240.5,
+      186.5,
+      244.2,
+      197.2
+     ],
+     "h": [
+      -4,
+      8
+     ],
+     "why": "bend at H-6, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up"
+    }
+   ],
+   "tracing": {
+    "city_shortest_line_yalm": 7
+   }
+  },
+  {
+   "name": "stairs-top",
+   "why": "the same basement with the top turn of the spiral stairs at H-8 in place, which lies over their foot",
+   "target": [
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      251,
+      244.5,
+      269.5,
+      258
+     ],
+     "h": [
+      -7.8,
+      -2.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "ceilings, walls that lean in over the floor, and what stands over the top turn"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      251,
+      244.5,
+      270.5,
+      258
+     ],
+     "h": [
+      -19.5,
+      -15
+     ]
+    }
+   ],
+   "tracing": {
+    "city_shortest_line_yalm": 7
+   }
+  }
+ ]
+}
