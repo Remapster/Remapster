@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/4",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -194,6 +194,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "M-4",
+   "box": [
+    1640,
+    520,
+    1712,
+    580
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The passage to map 1 has dashed sides, all other passages solid ones",
+   "text": "The way out to map 1 at (1663, 576) fades out with dashed sides. Its other side on 176/1, at (1151, 1760), is solid, and so is every other passage of the zone, all of them cave tunnels under the same rock. Dashes mean that something lies over the way (L-05), so this one reads as a different kind of passage. Set data-covered=\"no\" on floor-2, as 176/1 does on its floor-10.",
+   "status": "open"
   }
  ]
 }
