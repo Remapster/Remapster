@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crossing-ledges",
+   "text": "The seven crossings have a ledge across the whole way, a drop of about 10 yalm; the game map shows them open. High side: south-east at the three northern ones, north-east at the three southern ones and at the one at (640,1288). Going down is one way by the data (it shows only that nobody walks up), so each may want the red arrow. The lower cave is cut off by these ledges on purpose: people drop in and drop out.",
+   "applies_to": {
+    "box": [
+     610,
+     995,
+     1070,
+     1320
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-ledge",
+   "text": "The way to 176/5 ends in a ledge at its north end, about 10 yalm down to the big chamber. The game map has neither the way nor the ledge; the floor data has both. The wet bed and its banks are drawn as one way.",
+   "applies_to": {
+    "box": [
+     1495,
+     985,
+     1560,
+     1135
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-room",
+   "text": "The tunnel and hall east of door _4w8 are a room, open at the door. The cave west of the door is floor with walls, as people cross it. The game map leaves out all of this. The hall ground is wet pebble without a water surface; its low mounds with jars and chests have no wall lines. The islands svgq reach reports here come from the hull it lays round the open room outline.",
+   "applies_to": {
+    "box": [
+     830,
+     1345,
+     1085,
+     1450
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-pit",
+   "text": "The trench in the south-west chamber lies about 5 yalm under the floor and runs into a dark burrow that ends blind. No walkable floor in it, so it is drawn as a pit, in the place where the game map has its darker shape. The narrow rock rim along its east side is left out.",
+   "applies_to": {
+    "box": [
+     615,
+     1412,
+     695,
+     1498
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burrows-closed",
+   "text": "The two short fenced burrows of the big chamber, at (1548,920) and (1432,1032), are left out; the wall runs on across them. They have no walkable floor and the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     1415,
+     900,
+     1562,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   },
+   "outputs": {
+    "drawing.svg": "afe96939bda2acfbc423642c9fb1fa82292d3962"
+   }
+  }
+ ]
+}
