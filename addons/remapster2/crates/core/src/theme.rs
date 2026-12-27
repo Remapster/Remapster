@@ -372,8 +372,9 @@ numbers! {
     MarkerSizes {
         /// Of all of them, by the size that they have without it.
         scale "scale" 0.5 2.0,
-        /// How large the plate is, by the longer side of the picture on it.
-        plate "plate-size" 1.0 2.0,
+        /// How large the plate is, by the longer side of the picture on it.  With more, those of all kinds had no room
+        /// together on the largest sheet of a screen 4320 high.
+        plate "plate-size" 1.0 1.5,
     }
 }
 

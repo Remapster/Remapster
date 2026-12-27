@@ -256,7 +256,7 @@ A `theme.toml` can change all markers together. Write `[markers]` on a line of i
 
 - `scale = 1.4` makes all of them larger, the ways out too. It goes from 0.5 to 2. With another number than 1 a PNG is no longer drawn pixel for pixel and looks a little softer.
 - `plate = "coin"` puts your picture `coin.svg` from the folder `icons` under each of them, which helps on a dark or a busy map. The plain arrows of the ways out get none.
-- `plate-size = 1.3` is how large that is, by the longer side of the marker on it. It goes from 1 to 2.
+- `plate-size = 1.3` is how large that is, by the longer side of the marker on it. It goes from 1 to 1.5.
 
 Large markers cover the names beside them, so look at a town on the full map before you share it.
 
