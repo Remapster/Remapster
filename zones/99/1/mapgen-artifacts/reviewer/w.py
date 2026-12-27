@@ -1,33 +1,31 @@
 import json
 d={"format":"remapster-review-delta/1",
-"summary":"The map follows its original and shows what this zone has otherwise: the gate in the west corridor, the hall without its gone pillars, and the pit and tunnel under the trap room. Every way is open and every spot can be reached. Two low findings: the passages run on in two styles, and two statues of the original are not in this zone's data.",
+"summary":"The map follows its changed original and keeps what this zone has otherwise: the gate in the west corridor, the hall without its gone pillars, and the pit and tunnel under the trap room. The stairs on the way east came in cleanly. Nothing new is wrong; the statue question and the faint seam at the south passage are still there, both low.",
 "remarks":{},
 "coverage":{
-"S1":"The gate at x 824 is drawn as two jambs with a 12 px opening for door _2r4. The exit way runs on dashed and fades. The new torches, banners and ropes of places 6 to 9 are too small to draw; the corridors there are as in the data.",
-"S2":"The passage at G-7 is open, runs on 32 px and fades, dashed. The new floor is the way past a passage (E-03), a good reason for a change off the list.",
-"S3":"The four gone pillars and the two bumps on the west wall are plain floor in the halls picture, so taking them out is right. The two standing rocks are kept; reach lists them as meant, rightly. Place 4 is a roof part and changes no floor. The drops listed here are braziers and rock feet, no ledges. The statues are F: see the finding for data. Door _2ry is a small object on the floor, no opening.",
-"S4":"The trap room is solid, the pit's west wall and the tunnel's north end are dashed under it (F-07), the tunnel is solid and darker beyond. The narrow door _2r0 is open. Doors _2ra and _2rd are lids in the floor, _2rb and _2rc small levers: no opening needed (R-07). The three flights are faint, with landings between.",
-"S5":"The passage at J-8 is open, runs on 32 px and fades; its sides are solid though the way is roofed: see the finding on the passages.",
-"S6":"The tunnel is open at its south end, runs on dashed and fades. The passage beside it stops 4 px short of the tunnel, so the two do not look joined. Its sides are solid: see the finding on the passages. The listed changes off the places are these two ways past a passage.",
-"whole":"Compared with the original, the game map and the halls texture: no way, wall, road, water or building differs that no spot covers. The exit's arrow points west along the way out and its name is the nearest to the tip. The label is clear of all lines."},
-"new":[
-{"role":"cartographer","cell":"J-8/c2","box":[1280,986,1312,998],"ids":["floor-4","floor-5"],"severity":"low","category":"design",
-"title":"Two of the four passages run on with solid sides, though all are roofed",
-"text":"The ways past the passages at G-7 (floor-3) and I-11 (floor-6) have dashed sides, those at J-8 (floor-4) and I-10 (floor-5) solid ones. The 3D view of the whole zone shows the same stone ceiling over all four. E-02 asks for dashed sides where rock or a building lies over the way. Right: data-covered=\"yes\" on floor-4 and on floor-5, which has \"no\" now; leave the shapes as they are. If floor-5 has \"no\" for a reason, say it in the reply. Also in: I-10."},
-{"role":"data","cell":"G-8/d4","box":[924,1050,936,1062],"ids":["statue-hall-plinth","statue-hall","statue-room-plinth","statue-room-figure"],"severity":"low","category":"wrong",
-"title":"Two statues of the original are not in this zone's data",
-"text":"The map keeps the original's statue symbols at (930, 1056) and (1056, 1124). The 3D view of this zone shows bare floor at the first, between two braziers, and only a brazier, at (1056, 1120), in the small round room. The game map draws neither. The brief lists no statue as gone, but the game may place such figures itself, outside this geometry, so the data cannot settle it. An editor who knows the zone in play should say whether they stand in this time. If not, the decorator takes out these four shapes. Also in: H-9."}],
-"changes":[]}
-d["coverage"]["S3"]=d["coverage"]["S3"].replace("The statues are F: see the finding for data.","The two statues are in the finding for data.")
+"S1":"The gate wall stands on both sides of the corridor with an opening as wide as door _2r4, as the height map shows it. The exit way is open and fades out. The new braziers and small wall pieces of places 5 to 8 are too small to draw.",
+"S2":"North-west corridors: walls join, all ways into the hall are open, same as the original.",
+"S3":"North corridor and its passage: walls join, the way runs on dashed and fades out, no seam.",
+"S4":"The four gone pillars are out and the height map shows flat floor there. The flagged drops at (946, 1070), (948, 1038), (952, 1045) and (951, 1067) are thin posts of the new objects, far under 9 square yalms, so they need no line. The two rocks still stand. Door _2ry is a small object in the round room, no opening. The statues of F002 are unchanged.",
+"S5":"The stairs on the way east lie between the walls, evenly spaced. The trap room is solid, the pit and the tunnel's end under it are dashed. Lid _2rd lies in the pit's floor and needs no opening. The tunnel's flights match the climb in the height map, with the landings left free.",
+"S6":"South-west corridors: walls join, ways into the hall are open, same as the original.",
+"S7":"South corridor and small chamber: straight walls, no gaps, ways open.",
+"S8":"The tunnel runs on as a covered way and fades out past the passage. The south passage stops short of it, so the two do not look joined. The darker band of F005 is still on floor-5.",
+"whole":"Beside the original, the game map and the texture: no way, wall, road, water or building differs that no spot covers. The sides past three passages are dashed here and solid in the original, which F001 settled. The arrow points west out of the exit road, and its name is the nearest one to the tip."},
+"new":[],
+"changes":[
+{"id":"F002","status":"open","why":"The four statue shapes are still drawn at (930, 1056) and (1056, 1124), and the texture and height map show no statue at either. Only an editor who knows the zone in play can settle it."},
+{"id":"F005","status":"open","why":"Looked at again at zoom 8: the darker band still starts with a straight edge at x 1140 and runs along the middle of floor-5 to the fade."}]}
 json.dump(d,open('out/review-delta.json','w'),indent=1)
-open('out/report.md','w').write("""# Review r0 of map 99/1, Castle Oztroja [S]
+open('out/report.md','w').write("""# Review of map 99/1 (loop 3, r0), Castle Oztroja [S]
 
-The map is good: all ways are open, and the changes against the original have their reasons. Two low findings, none that sends the map back.
+No new findings. F002 and F005 stay open, both low, for the editors. Nothing sends the map back.
 
 What I am unsure of:
 
-- **The two statues** at (930, 1056) and (1056, 1124): this zone's data has none there, but the game may place them itself. Only a look in play settles it.
-- **The tunnel's style**: it is drawn as floor of a lower level, with solid walls. E-08 could be read to ask for a covered way (paper colour, thin dashed sides), as the game map does not show it. I raised nothing: it is a part of the dungeon with its own stairs and leads to map 99/5, while a covered way stays on its map.
-- **The fall from the trap room to the pit and the tunnel** is read from the trap door and the lid, not seen in play. The map has no sign for it, as R-07 asks.
-- **The seven stairs to 99/2 inside the hall**, listed in the brief: the halls picture shows plain floor there, so I agree that none are drawn. Not confirmed in play.
+- **The two statues** (F002): this zone's data shows none at (930, 1056) and (1056, 1124), but the game may place them itself. Only a look in play settles it.
+- **The darker band at the south passage** (F005): faint, still there. Why compose makes it is not known.
+- **The sides past the passages** at G-7, J-8 and I-10 are dashed here, as F001 settled, and solid in the changed original. The two maps now differ in style there; an editor may want one style for both.
+- **The fall from the trap room to the pit and the tunnel** is read from the trap door and the lid, not seen in play.
+- **The seven stairs to 99/2 inside the hall**, listed in the brief, are not drawn, as the pictures show plain floor. Not confirmed in play.
 """)
