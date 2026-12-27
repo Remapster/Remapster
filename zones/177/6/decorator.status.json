@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8dd9c7a811d9ecd3639e462b40f01ded90cfe81d",
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "ramp-is-stairs",
-   "text": "The U in the south is a flight of rough steps cut in the rock, not a smooth ramp as the notes one-storey and ramp say. The height map climbs in steps of about 0.25 yalm every 3 to 4 px, from (1022, 1218) round to the passage at (1152, 1217), and mg view shows the treads from wall to wall (at 1056,1280 yaw 90 and at 1152,1275 yaw 0). Drawn as stairs (F-08), with fewer lines than steps. The floorplan needs no change.",
+   "text": "The U in the south is a flight of real steps, about 0.25 yalm high and 1 yalm deep; the cartographer's r1 entry ramp now says so too. It is drawn with fewer lines than steps (F-08). The lines are fanned over the whole U, so those on the straight sides slant a little: with parallel lines there, the lines at the inner corners stand closer than 4 px, or compose adds lines between them.",
    "applies_to": {
     "box": [
      1000,
@@ -35,7 +53,6 @@
     ]
    },
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -94,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "a451317ee460558531220a959c739002bf019344",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8dd9c7a811d9ecd3639e462b40f01ded90cfe81d",
+    "edges.geojson": "9265d359c941c42ad6063ddac6f8435b21cd2e58",
+    "features.geojson": "9fa62d7fd2f88cef4d6c3dec208d6a2e9b4837ff",
+    "frame.json": "7e3fb30c9f278c51e864f141ea09e0f6b00a6721",
+    "trim.json": "22681d7ced5a236205cdbffdab4753c89673f28d",
+    "walkable.geojson": "4a1c716df45c02ee396e4af08bd78352c7ddc545"
+   },
+   "outputs": {
+    "decor.svg": "b8d5e13259b3a5f51cafe151c78179ac80b45239",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

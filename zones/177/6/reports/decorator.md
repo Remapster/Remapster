@@ -1,15 +1,16 @@
-# Decorator, map 177/6, round r0
+# Decorator, map 177/6, round r1
 
-No feedback and no findings were open.
+## Findings
+- **F001, stair lines crowd at the inner bends: fixed.** 38 lines, drawn anew on the walls the cartographer moved. At the inner wall they are 3.8 to 4.7 px apart, in the middle of the flight 4.0 to 6.4 px. compose adds a line half way where the middle gap passes about 6.5 px, so the fan is spread over the whole U instead of the corners only.
 
-## Drawn
-- **Stairs in the south** (H-10, I-10): the U that climbs from -16 to about 0 yalm at the passage. 40 lines, about 5 px apart along the middle and fanned at both bends. The real flight has more steps, about 0.25 yalm high and 1 yalm deep each.
+## The new floorplan
+- The map is now drawn as built (F003, the cartographer's). Only the stairs touch what changed, and all of them end on the new walls.
 
 ## Not drawn, and why
 - Water, landmarks, gold buildings, woods: the game map shows none here.
 - Labels: the game map prints only its title. There is no exit, and a passage gets no name (E-04). `labels.json` is empty.
-- Rock pillars in the three round halls, roots and loose stones: small, and not on the game map (W-08, L-09).
+- Pillars in the three round halls, roots and loose stones: small, and not on the game map (W-08, L-09).
 
 ## Unsure
-- The surveyor and the cartographer both call the U a smooth ramp. The height map and the 3D view show steps, so I drew stairs (handoff `ramp-is-stairs`). They are rough and hard to see in the texture from above.
+- The lines on the straight sides of the U slant a little, though the real treads there run straight across. That is the price for the even gaps.
 - The pillars in the middle of the halls could help a player tell the halls apart. I followed the game map and left them out.
