@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "274/2",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -198,6 +198,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1005,
+    1005,
+    1100,
+    1040
+   ],
+   "ids": [
+    "lift.elevator"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "title": "One faint Elevator label in the shaft, where 274/1 names each platform",
+   "text": "The lift shaft is the same on both maps, with four platforms. 274/1 has an \"Elevator\" label on the paper beside each platform's way. 274/2 has a single one in the middle of the dark shaft, where it is hard to read and seems to name the shaft, not the platforms (E-10, Z-01). Right is as on 274/1: four labels of the type door on the paper, one beside each way. There is room centred at about (1109, 941), (1178, 1020), (1109, 1150) and (926, 1020), clear of the grid lines at y 960 and 1088.",
+   "status": "open"
   }
  ]
 }
