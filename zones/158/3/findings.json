@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/3",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -233,6 +233,41 @@
    "title": "The raised platform is drawn otherwise than on 158/1",
    "text": "The south-west chamber here and the north-west hall of 158/1 hold the same raised platform with a short slope between two low side walls; in 3D they look alike. 158/1 draws it as a round platform open towards the slope (its ledge-t2dda8), which is its true shape. Here it is two closed circles, so the way up looks shut. Right: one drawing on both (Z-01), the one of 158/1, turned so that it opens to the north-east, without step lines.",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F018",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-10",
+   "box": [
+    816,
+    1210,
+    838,
+    1232
+   ],
+   "ids": [
+    "warp-platform"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The short flight up to the platform has no step lines",
+   "text": "The same platform on 158/1 has four step lines between its two side walls (stair-warp-1 to -4); here the way up is plain. I had asked to leave them out, which was wrong: the flight has real steps, as the reply to F016 says too. Right (F-08, Z-01): four short rm-s-stair lines across the way between the two side walls, as on 158/1, turned to this way up.",
+   "status": "open"
   }
  ]
 }
