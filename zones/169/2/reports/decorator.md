@@ -1,16 +1,15 @@
-# Decorator, map 169/2, round r2
+# Decorator, map 169/2, round r3
 
-There were no remarks, and no findings for the decorator.
+There were no remarks, and one finding, F007.
 
-## Changed in r2
+## Changed in r3
 
-- The last tread of each curved flight round the middle platforms of the two round halls is gone (four in all): it ran into the new covered lines there.
-- The ways through the kerbs down to the sunken floors have no stair lines: in 3D they are smooth ramps.
+- F007, fixed: the pillars in the three round rooms on the west and in the one east of the west hall have full strength, as the walls of their rooms now have.
 
 ## Drawn
 
 - **Stairs**: every flight found in the height map and checked by kind in 3D: the way from Windurst Walls, the ways between the halls, both flights from the middle hall, the canals, the two big halls and the two round halls, and the few low steps in the canal beds.
-- **Landmarks**: the warp pad in the north round room, and the thick pillar in the middle of each of the seven round basins (paler in the four that no path reaches). The game map has no landmarks of its own.
+- **Landmarks**: the warp pad in the north round room, and the thick pillar in the middle of each of the seven round basins. The game map has no landmarks of its own.
 - **Label**: Windurst Walls, the only name on the game map, with its arrow where the game map has them.
 
 ## Left out
