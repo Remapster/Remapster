@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "94/2",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -187,6 +187,73 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    776,
+    762,
+    1530,
+    1306
+   ],
+   "ids": [
+    "water.pond"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The lake has the pond colour, those on 94/1 the lake colour",
+   "text": "water.pond is rm-f-pond, a clear green. On 94/1 the west lake and the north-east lake are rm-f-water. In the texture all three are the same dark water between grass banks, and in 3D this one and the west lake look alike; this one is about 235 yalms wide, as large as the others: a lake, not a pond. S-03 gives lakes and rivers one colour, and Z-01 asks for one style for one kind of thing. Set water.pond to rm-f-water, as Blacktea River on this map has it already. Its shape is fine.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    808,
+    976,
+    862,
+    1042
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The two gates have no towers, the same gates on 94/1 have them",
+   "text": "The gate over the road west and the one over the road south are each a plain line with a gap. The game has the same gate on 94/1 over the road east: an arch in a wall between two eight-sided towers, and there both towers are drawn (east-gate-north, east-gate-south, rm-f-paper rm-s-building, 18 px wide). Z-01 asks for one style for one kind of thing. Draw the towers here in the same way, at about (819, 987) and (852, 1032) for the west gate and (1003, 1090) and (1059, 1090) for the south gate. Keep the openings in the walls as they are. Where a tower would cover floor people walk on, draw only the part that lies outside the road. Also in: H-9.",
+   "status": "open"
   }
  ]
 }
