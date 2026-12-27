@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -139,7 +156,7 @@
   },
   {
    "id": "sw-way",
-   "text": "The stairs go on past the cut at y 1216 to 158/1, round to the south below the curved ledge. Their floor past the cut stops short of the ledge, so that it fades out before it. The ledge is the edge of the chamber floor at 160.",
+   "text": "The stairs go on past the cut at y 1216 to 158/1, round to the south and up to the foot of the curved ledge. Their floor lies on the ledge line and fades out before its lower end. A strip about 2 px wide along the lower ledge stays unfaded: compose keeps the way solid that close to the map's own floor; other floor edges gave gaps or stray wall stubs there. The ledge is the edge of the chamber floor at 160.",
    "applies_to": {
     "box": [
      772,
@@ -192,6 +209,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "rock",
+   "text": "All ground here is rock, so floors are natural ground and all walls and ledges natural lines (F001). No place with laid stone was found.",
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     1276,
+     1276
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -208,6 +244,21 @@
    },
    "outputs": {
     "drawing.svg": "1a7e30174ec78b14ea144e0af5d6c8b723fba427"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   },
+   "outputs": {
+    "drawing.svg": "3d3f868c459c5c9de116d4c50d55f109cafab900"
    }
   }
  ]

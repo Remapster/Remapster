@@ -1,10 +1,13 @@
-# Report, 158/2, round r0
+# Report, 158/2, round r1
 
-No remarks and no findings were open.
+- F001: fixed. The ground is rock everywhere, so floors, walls and ledges are natural now. The shapes are the same.
+- F003: partly. The floor of the way to 158/1 reaches the ledge and no paper shows. A faint strip about 2 px wide along the lower ledge is left, which compose's fade makes.
+
+The rest is the report of r0, brought up to date.
 
 ## Drawn
 
-- The hall with its eight bays, three corridors and four round chambers, as built walls in clean curves, like the game map, with position and size from the data.
+- The hall with its eight bays, three corridors and four round chambers, as natural walls on simple curves, like the game map, with position and size from the data.
 - The corridors have their true width, about 29 px. The game map draws them narrower.
 - The north-east stairs over their chamber, with the inner rim and the drop at their upper end.
 - The south-west stairs, open where they go on to 158/1, with the curved ledge and the open well.
