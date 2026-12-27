@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "154bc5632b9fb70cc8fd6d40b1bfdacdcb765ad5",
+      "drawing.svg": "e7bbd304ef302487dab85ae9efce9a0b15fb21ea",
+      "labels.json": "b7ec14c0838b2ebed5df3ad8446b9493d87cc910",
+      "map.svg": "0b7b28b77b84b4eb4f263c360221c4aab1fe3f7c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-7/d4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The drop on the north walk at y 959 has no ledge"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-7/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two one-way arrows start off the floor people come from"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-8/d1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrow is too long for narrow decks, and its light border fades walls and ledges"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "F-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Small jogs where a built wall goes over into a natural one"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "D-11/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Doubled line between walkway and lower platform"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "L-9/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "South arm of the cross hall follows the clutter"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  }
+ ]
+}
