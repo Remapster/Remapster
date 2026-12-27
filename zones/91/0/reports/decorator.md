@@ -1,4 +1,9 @@
-# Decorator, map 91/0, round r0
+# Decorator, map 91/0, round r1
+
+## Round r1
+No open findings. The floorplan changed: five ledge gaps are closed and three field walls are longer (`lines-longer`). No tree, label or road touches them; every tree keeps the room it had. `decor.svg` and `labels.json` are as in r0.
+
+# Round r0
 
 No feedback from the editors. The work of the last run stays, except for the changes below.
 
