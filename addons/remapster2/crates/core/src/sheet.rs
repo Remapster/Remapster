@@ -715,6 +715,9 @@ impl Pictures<'_> {
     /// The pattern of the game's windows, again and again from the left upper corner, with a colour that changes from top to bottom.
     fn game_ground(&mut self, to: Rect, [top, bottom]: [Colour; 2], color: Argb) {
         let p = self.sheet.places[Icon::GamePattern as usize];
+        if p.w.min(p.h) < 16 {
+            return; // none is so small, and it would take far too many
+        }
         let before = self.list.vertices.len();
         self.repeat(p, [0.0; 2], [p.w as f32, p.h as f32], to, color);
         for corner in &mut self.list.vertices[before..] {
