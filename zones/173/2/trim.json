@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "tunnel",
-   "why": "the whole cave: one floor, nowhere over itself",
+   "why": "the whole cave with the hall floor under the rock bridge; the bridge itself is in the trim bridge",
    "target": [
     {
      "source": "main",
@@ -43,6 +43,53 @@
       5
      ],
      "why": "ledge and rock over the mouth of the stream tunnel in the north wall, cut off from the hall floor"
+    }
+   ]
+  },
+  {
+   "name": "bridge",
+   "why": "the same cave with the rock bridge over the main hall; the hall floor under it is in the trim tunnel",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      268,
+      263,
+      276,
+      281
+     ],
+     "h": [
+      4,
+      5.5
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      268,
+      263,
+      276,
+      281
+     ],
+     "h": [
+      -2.5,
+      2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the tunnels, the halls and the rock bridge"
     }
    ]
   }
