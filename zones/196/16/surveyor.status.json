@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (mines 0.998; all floor 0.996); marked not floor, in none of these shares: 135.7 m.u.² of reached floor: mines.ops[1] 78.5 (ledges high on the tunnel wall, behind the timbers, 3 yalms and more over the floor; nobody gets up there); mines.ops[2] 10.3 (ledges high on the tunnel wall, behind the timbers, 3 yalms and more over the floor; nobody gets up there); mines.ops[3] 2.4 (ledges high on the tunnel wall, behind the timbers, 3 yalms and more over the floor; nobody gets up there); mines.ops[4] 16.3 (ledges high on the tunnel wall, behind the timbers, 3 yalms and more over the floor; nobody gets up there); mines.ops[5] 0.9 (ledges high on the tunnel wall, behind the timbers, 3 yalms and more over the floor; nobody gets up there); mines.ops[6] 2.5 (ledges high on the tunnel wall, behind the timbers, 3 yalms and more over the floor; nobody gets up there); mines.ops[7] 29 (roofs of the open sheds (koya) and lookout towers (yagura) in the chambers); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "97dd33041a9f9632b5f3440c1a773c7f5a1574db",
+    "frame.json": "acd6af5b39b194dceb9ed02023509bb71e129949",
+    "walkable.geojson": "1676a5844f6baf75874c57fc4e933b4cbf6ec904"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-walls",
+   "text": "Every tunnel and chamber is cut from rock, with natural ground and a timbered cart track along it. The preview gives all its lines the built class; by the ground beside them they are natural.",
+   "applies_to": {
+    "box": [
+     178,
+     199,
+     305,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-shafts",
+   "text": "The dark rectangle north of each pond (y 192 to 199) is the water bed running on behind the rock wall. Nobody sees or walks it and the game map does not draw it: the pond ends at the chamber's north wall. Leave out the straight lines there. The dark oval inside the chamber is the pond the game map fills. It holds for all three ponds, also the middle one, which the brief calls unsure.",
+   "applies_to": {
+    "box": [
+     199,
+     192,
+     297,
+     208
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-back-ledge",
+   "text": "The thin strips of floor behind each pond (y 199 to 201) are the foot of the rock wall, across the water and apart from the rest of the floor. The game map draws water up to the wall there.",
+   "applies_to": {
+    "box": [
+     199,
+     199,
+     297,
+     202
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-pit",
+   "text": "The hole in the floor of the western end chamber is a real pit, about 3 map units wide, not missing data. The drop_h marker lies at its south rim. The game map shows plain floor there. Where it lands was not checked.",
+   "applies_to": {
+    "box": [
+     181,
+     245,
+     187,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rubble-heap",
+   "text": "The dark patch in the eastern pond chamber is a heap of rubble up to about 4 yalms high on the chamber floor, over the cart track. It is kept in the trim. The floor goes on round it; the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     283.9,
+     207.3,
+     291,
+     214.1
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sheds-removed",
+   "text": "Four open sheds and three lookout towers in the chambers are removed (ids 0:732, 0:738, 0:745, 0:806, 0:1745, 0:1752, 0:1759): chamber floor lies under them. The game map draws none of them; no shape it draws is removed by the trim.",
+   "applies_to": {
+    "box": [
+     210,
+     227,
+     300,
+     301
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "level-1-is-no-floor",
+   "text": "The map has one level. The level 1 pieces in the brief are ledges high on the tunnel walls behind the timbers, and shed and tower roofs. None is a bridge or a way, so nothing belongs on floor-L1 or walls-hidden.",
+   "applies_to": {
+    "box": [
+     178,
+     199,
+     305,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-mouths",
+   "text": "The three tunnels at the south end at the cut to map 196/15. The preview closes them with short lines across; that is the data's edge, and the brief lists passages there.",
+   "applies_to": {
+    "box": [
+     236,
+     308,
+     261,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "preview-gaps",
+   "text": "The wall runs on without an opening at three gaps in the preview lines: about px (806, 886), (746, 971) and (1063, 1037).",
+   "applies_to": {
+    "box": [
+     185,
+     217,
+     268,
+     262
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "97dd33041a9f9632b5f3440c1a773c7f5a1574db",
+    "frame.json": "acd6af5b39b194dceb9ed02023509bb71e129949",
+    "walkable.geojson": "1676a5844f6baf75874c57fc4e933b4cbf6ec904"
+   },
+   "outputs": {
+    "trim.json": "cc3dcc34cd45373f372231384dcfd83934222d6e"
+   }
+  }
+ ]
+}
