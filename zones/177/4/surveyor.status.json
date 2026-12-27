@@ -46,6 +46,21 @@
     ],
     "outputs": "5cb85a28ff7ede56"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (palace 0.920); marked not floor, in none of these shares: 327.1 m.u.² of reached floor: palace.ops[1] 312.7 (tops of gates and door frames, pipes and ledges on the walls, 2.5 yalms and more over the flat floor at -16: nobody walks there); palace.ops[2] 3.6 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[3] 3.7 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[4] 0.8 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[5] 0.8 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[6] 0.7 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[7] 0.6 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[8] 0.7 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[9] 0.7 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[10] 0.6 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[11] 0.6 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[12] 0.6 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[13] 0.6 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[14] 0.2 (narrow ledge on the wall beside the ramp, over its floor); palace.ops[15] 0.2 (narrow ledge on the wall beside the ramp, over its floor)",
+   "failed": {
+    "id": "surveyor-failure-4",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim palace shows 0.920 of its floor (goal 0.98)",
+     "cover: all trims show 0.916 of the floor (goal 0.98)"
+    ],
+    "outputs": "5cb85a28ff7ede56"
+   }
   }
  ]
 }
