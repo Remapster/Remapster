@@ -21,3 +21,6 @@ There was no feedback and there were no findings.
 - Whether the shelves in the round caves are worth their lines: the game map has none.
 - The one-way drops come from the measured heights and were not tried in the game.
 - What the small framed squares near the cave dead ends are.
+
+# Round r1
+- F005: the sides of the way past all six exits are solid and fade out now, as on the other maps of the zone (`data-covered="no"`). Nothing else changed.
