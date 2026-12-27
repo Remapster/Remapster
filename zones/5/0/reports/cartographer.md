@@ -1,6 +1,15 @@
-# Uleguerand Range, map 5/0, round r0
+# Uleguerand Range, map 5/0, round r1
 
-There were no remarks and no findings.
+## This round
+
+- F001: the ledge closes round the two blind ends of the low ways, at 879,720 and 1328,1360. The tunnels go on behind it.
+- F002: the sides of the tunnel to the east field run through at 1328 to 1345,720.
+- F006: the way past exit z05a has its own dashed sides, and the upper tunnel over it has no gap.
+- F004: three spikes are gone from the field edges at 1502,964, 1313,1379 and 833,1411.
+
+- Not in a finding: the floor of the west field (floor-5) was missing from the r0 drawing. I had removed it by mistake at the end of r0, taking it for a sliver. It is back as it was before that.
+
+Nothing else changed. There were no remarks.
 
 ## What I drew
 

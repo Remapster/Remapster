@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8de84b65b16c3060e8c622d3fe01e13768f442aa",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4f6507ebec2131e8f18a8619c11c4aa6ecbeb1fc",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "fb10a0b4154b98761666564c9786b66efbfdb398"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -209,6 +226,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "west-field-floor",
+   "text": "The floor of the west field (floor-5) was missing in r0: the cartographer removed it by mistake. It is back in r1, so the field has its ground colour, tone and shadows again.",
+   "applies_to": {
+    "box": [
+     500,
+     1005,
+     690,
+     1166
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -225,6 +261,21 @@
    },
    "outputs": {
     "drawing.svg": "f50c115b388cf3bc4297cd2449c46283e94ad1d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8de84b65b16c3060e8c622d3fe01e13768f442aa",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4f6507ebec2131e8f18a8619c11c4aa6ecbeb1fc",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "fb10a0b4154b98761666564c9786b66efbfdb398"
+   },
+   "outputs": {
+    "drawing.svg": "54771d98428b8b2a836368221b4180311efb293e"
    }
   }
  ]
