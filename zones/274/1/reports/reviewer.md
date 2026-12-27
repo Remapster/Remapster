@@ -1,17 +1,14 @@
-# Review r0, map 274/1 (Outer Ra'Kaznar)
+# Review r0 after the zone review, map 274/1 (Outer Ra'Kaznar)
 
-All 122 cells looked at. No fault for the surveyor, the cartographer or the decorator. Two low findings for compose, one medium for the data.
+All 46 cells of this review looked at. F004 is fixed, F005 and F006 are accepted with the cartographer's reasons. F001 and F002 (compose) and F003 (data) stay open. No new finding.
 
 ## Unsure
 
-- **East gate (N-7).** Marker `zone` lies behind it, but no file lists an exit and the gate stands closed in 3D. I take it for the way out, as the roles did. An editor should confirm it and give the name.
-- **Elevator labels.** The game map prints no name at the shaft. That the four platforms are lifts comes from their mesh name and the markers; I did not find proof in the game's data that they move.
-- **One-way arrows in the corner halls.** The step is 3.3 yalm at the foot of the slope in all four halls, by the height map. I take it that nobody can climb it.
-- **Holes.** The six holes are filled as holes people drop through, going by the markers `drop_a` to `drop_f`. The floor below is on another map, which I cannot see here.
+- **East gate (F003).** My last report said no file lists an exit there. That was incomplete: the hand-set marker `zone` in `features.geojson` leads to zone 267. The name of that zone is in no file here, so the exit data must bring it.
+- **Holes (F005).** That people drop through rests on the hand-set markers. They name this zone, but not the landing place. An editor who knows the game can settle it.
+- **Corridor width (F006).** 274/1 is drawn as its walls stand. I cannot see 274/2, so I do not know whether its walls stand further apart or whether it was drawn along the slab. The two maps may still differ.
+- **Elevator labels and one-way arrows.** As before: the lifts rest on the mesh name and the markers, the arrows on a step of 3.3 yalm that I take nobody can climb.
 
-## Tool reports I judged as no fault
+## Tool reports
 
-- 15 doors with "no line": each doorway is as wide as its corridor, with no wall across it. `_pmg` is narrower than the game's box because its way is.
-- Drops with no line: I looked into the tallest groups only. The three of about 12.9 yalm are 1.6 yalm long, at chamber doors; those of 5.9 yalm lie behind the slanting walls of the long halls; those of 3.0 yalm in the corner halls are small notches along the slope above the drawn ledge. I did not check the rest of the list one by one.
-- 8 loose ends: they are the ledges of the long halls, which rightly begin in the open (see the finding on their shape).
-- Reach: one island, as no exit is listed.
+Lint, reach and doors say the same as in the last review; the words on them there still hold. The list of drops with no line is shorter by some; I did not go through it one by one.

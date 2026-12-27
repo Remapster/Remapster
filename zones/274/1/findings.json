@@ -138,6 +138,66 @@
     "C-14": "the game map has only its compass rose here; ours stands bottom right (N-12), so nothing is missing"
    },
    "summary": "The map follows the data and the game map throughout: all halls, chambers and corridors are there, every way is open, and the holes, the pit, the four lift platforms and the drops in the corner halls are right. What is left are two blemishes that compose makes, and a way out in the east that has no name because the data lists no exit."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:41Z",
+   "reviewed": {
+    "decor.svg": "fc74a59214759258d3dc2f4afd8ea1eca06819d8",
+    "drawing.svg": "0b8097cda6b12df401dff6cfea3496a0c4e29510",
+    "labels.json": "c69582b77610a37b0b5bc665dccacd469ca30060",
+    "map.svg": "e6f43cb40fa5f26b81243e9d69b9ffd67c846e0a"
+   },
+   "coverage": {
+    "G-3": "hole wall-116 stays a hole (F005); walls stand where the heights show them (F006); clean",
+    "H-3": "nothing changed, joins closed; clean",
+    "G-4": "corridor corner on the measured walls (F006); clean",
+    "H-4": "ledge-18 and ledge-19 still end square (F002); the rest clean",
+    "I-3": "corridors unchanged and open; clean",
+    "J-3": "hole wall-138 stays a hole (F005); tone patch at d3 still there (F001)",
+    "I-4": "square hall's new notches north and west join, openings kept (F004); clean",
+    "J-4": "notches north and east join, way east open (F004); tone patch at d3 still there (F001)",
+    "K-3": "walls clean; tone patch at d3 still there (F001)",
+    "K-4": "low octagon unchanged; clean",
+    "E-4": "tone patch at c3/d3 still there (F001); walls clean",
+    "E-5": "tone patch at c3/d4 still there (F001); walls clean",
+    "F-5": "tone patch in the bend at d3 still there (F001); walls clean",
+    "H-5": "tone patches at b3 and d3 still there (F001); walls clean",
+    "G-6": "three new notches join, both ways east open (F004); tone patches at c1/c2 and c3/c4 still there (F001)",
+    "H-6": "low octagon and pit corner unchanged; clean",
+    "I-5": "notches west and south join, south-west way open (F004); tone patch at c3/d4 still there (F001)",
+    "J-5": "notches east and south join, south way open (F004); tone patch at a3/b4 still there (F001)",
+    "I-6": "platform, pit and label unchanged; clean",
+    "J-6": "tone patches at c1/d2 and c4/d3 still there (F001); walls clean",
+    "E-6": "corridor to the square hall unchanged; clean",
+    "F-6": "notches north, west and south join, both ways open (F004); clean",
+    "E-7": "unchanged; clean",
+    "F-7": "ledge-90 still ends square (F002); the rest clean",
+    "K-6": "ledge-42 and ledge-43 still end square (F002); the rest clean",
+    "L-6": "long hall's east part unchanged; clean",
+    "K-7": "notches north, west and east join, both ways open (F004); clean",
+    "L-7": "corridors unchanged; clean",
+    "G-7": "tone patch at c3/d4 still there (F001); walls clean",
+    "H-7": "platform, pit and label unchanged; clean",
+    "G-8": "tone patch at c1/c2 still there (F001); walls clean",
+    "H-8": "tone patches at a3/b4 and c4 still there (F001); walls clean",
+    "J-7": "tone patch at c3/d4 still there (F001); walls and label clean",
+    "I-8": "tone patch at c3/d4 still there (F001); label clean",
+    "J-8": "tone patches at c1/d2 and a3/b4 still there (F001); walls clean",
+    "N-7": "way out east still has no name (F003); its marker leads to zone 267, so it is an exit; walls clean",
+    "K-8": "notches west, east and south join, openings kept (F004); tone patch at c3/d4 still there (F001)",
+    "L-8": "hole wall-160 stays a hole (F005); tone patch at c3/d4 still there (F001)",
+    "L-9": "tone patch at c3/d4 still there (F001); walls clean",
+    "G-9": "tone patch at c3/d4 still there (F001); walls clean",
+    "H-9": "all four notches join, all openings kept (F004); clean",
+    "G-10": "tone patch at c3/d4 still there (F001); walls clean",
+    "H-10": "straight corridor unchanged; clean",
+    "I-9": "ledge-66 still ends square (F002); the rest clean",
+    "J-9": "ledge-65 still ends square (F002); the rest clean",
+    "I-10": "corridor into the long hall unchanged; clean"
+   },
+   "summary": "The four square halls now have their notches, in floor and wall, and every way is still open. Nothing is left for the cartographer or the decorator. Open are two blemishes that compose makes and the missing name of the way out in the east, which the data has to supply."
   }
  ],
  "findings": [
@@ -168,6 +228,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The patches are still there: compose shades as before. Seen again in E-4 and in the other cells of the finding that changed or lie next to a change."
     }
    ]
   },
@@ -199,6 +266,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "All eight ledges still end at full width in map.svg (H-4, K-6, F-7, F-8, I-9, J-9). F-8 was not among this review's cells, but no cell outside the list changed."
     }
    ]
   },
@@ -229,6 +303,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "There is still no label or arrow, and exits.json is still empty. One question is answered: the hand-set marker 'zone' in features.geojson leads to zone 267, so this is an exit and the wall stays open. What is missing is the exit in the data, with the name of zone 267."
     }
    ]
   },
@@ -277,6 +358,13 @@
       "wall-93",
       "wall-94"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four square halls (F-6, I-4, K-7, H-9) have a notch in the middle of each side, in floor and wall. In I-4 they follow the heights and the texture, in all four the traced wall. They join their walls, and every opening is as it was. I cannot see 274/2 here, so the likeness to it is for the zone review."
     }
    ],
    "role": "cartographer",
@@ -313,7 +401,7 @@
    "category": "correctness",
    "title": "The four square halls are plain squares, but notched on 274/2",
    "text": "The square halls of 274/1 have the same shape in the data as the square halls in the corners of 274/2 (such as 274/2 D-4, x 520-624, y 520-624): in the middle of each side the wall comes in, and the walkable floor stops there. 274/2 draws these four notches, 274/1 draws a plain square, so one kind of hall looks like two (Z-01), and floor shows where nobody can walk. In this hall the walkable floor comes in to about y 537 in the north, y 615 in the south, x 1177 in the west and x 1256 in the east, 10 to 12 px or 6 to 7 yalms, far more than a nook that may go (W-07). Right is a notch in the middle of each side, in floor and wall, drawn as on 274/2: about 26 px wide at the wall and 13 px at its tip, about 9 px deep. The openings stay. Also in: F-6 (floor-4), K-7 (floor-12), H-9 (floor-16).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -338,6 +426,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "The data says these openings lead somewhere. In features.geojson the hand-set markers drop_a to drop_f lie at the six openings, one each, 2 to 10 px from their middles, and each carries zone 274, this zone, as its destination. The marker 'zone' at the east gate has the same field with 267, the zone outside, so the field names where a marker leads. W-11 asks for floor people walk on this map or another of the zone. That the other map is not straight below in the data does not speak against it, if the game moves people there. A pit (W-12) would tell players there is no way on. What I do not know: which floor each one lands on; that is not in my data. If the reviewer or the surveyor can show that the markers are wrong, data-pit in place of data-hole is the only change needed."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The cartographer's reason holds. In features.geojson a hand-set marker, drop_a to drop_f, lies at each of the six openings and leads to zone 274, this zone, so people do go on from there. W-11 then asks for a hole; a pit would say there is no way on. Where each one lands is not in this data."
     }
    ],
    "role": "cartographer",
@@ -360,7 +455,7 @@
    "category": "wrong",
    "title": "Six broken floors are marked as holes, but no floor lies below on either map",
    "text": "The six small openings have data-hole, which tells a player that they can drop in and walk on below (W-11). The walkable floor has nothing under any of them on this map, and 274/2 lies more than 1000 yalms to the east, so it is not below either. In 3D this one shows roots and black. That makes them pits (W-12): right is data-pit=\"1\" in place of data-hole, with the same outlines, filled like the lift shaft. If you know of a floor they lead to, say which. Also in: J-3 (wall-138), L-8 (wall-160), K-10 (wall-161), E-8 (wall-184), F-10 (wall-185).",
-   "status": "open"
+   "status": "accepted"
   },
   {
    "id": "F006",
@@ -385,6 +480,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "The walls stand where 274/1 draws them; the 18 px are the floor slab, which sticks out behind the walls. Heights across the corridor at x 700, y 210 to 238: slab from y 215 to 232.5, but the walls stand at y 217 and 230.5, 3 yalm up to where the trim cuts them, so 13.5 px apart. The same at (608, 400), (608, 460), (1120, 440) and (864, 288). Chambers: at y 404 the walls stand at x 906 and 950, the slab runs from 903.5 to 952. In 3D from outside (mg view at 700,200 yaw 180 pitch -35 height 192, and at 588,440 yaw 90 pitch -50 height 186) the strip of slab lies outside the wall, open to the void. The surveyor says the same (strips-behind-walls). At 18 px the map would show floor nobody can stand on, against M-03. The doors are 12.3 px in a corridor of about 13 px, so a doorway hardly narrower than its corridor is right (R-06). I agree that both maps should match (Z-01): if 274/2 uses the same pieces, its corridors and chambers are the ones to bring in, to 14 px and about 46 px."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "I measured it again: at x 700 the slab runs from y 215 to 232.5, but the walls stand at y 217 and 230.5, and at y 440 at x 1113 and 1127. That is about 13.5 px between them, as drawn. In the chamber at (928, 404) they stand at x 906 and 950. What lies outside is slab behind the walls, where nobody walks (M-03). If the two maps are to match (Z-01), 274/2 is the one to look at."
     }
    ],
    "role": "cartographer",
@@ -405,7 +507,7 @@
    "category": "correctness",
    "title": "Corridors and octagonal chambers are narrower than the same ones on 274/2",
    "text": "Both maps are at 1.6 px to the yalm and use the same corridor and chamber pieces, but 274/1 draws corridors 14 px wide and chambers about 48 px across, 274/2 18 px and 54 px. 274/2 follows the edge of the floor in the texture, 274/1 the walkable floor inside it. So the doorways, 12 px wide in the data, show as narrower gaps on 274/2 and hardly at all on 274/1 (R-06 of the dungeon page, Z-01). Right is the width of 274/2: corridors 18 px on the same middle line, chambers out to the texture's edge, and each doorway of doors.md 12 px wide. The walls to move are those round floor-17 to floor-20. The halls keep their outlines, apart from the width of their doorways.",
-   "status": "open"
+   "status": "accepted"
   }
  ]
 }
