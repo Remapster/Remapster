@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ae76da3af1b5bc06f3065ba81f49d7ac76bbed2b",
+      "drawing.svg": "ab6377c01a99d86d092d23ac669bfe6d3062caaf",
+      "labels.json": "1d62ed46aba1db56b93b0e754c1dc582b506ce76",
+      "map.svg": "fb646f310bfe79c860c7bb7054459194b3b2b359"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-6/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "ledge and door jambs make a double line at the rope ladder"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "J-10/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "short walls that end in the open are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+      "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+      "walkable.geojson": "d74e67c1ce78c699c4888fdb9eb38e985dd69c19"
+     },
+     "cartographer": {
+      "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+      "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+      "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+      "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+      "walkable.geojson": "d74e67c1ce78c699c4888fdb9eb38e985dd69c19"
+     },
+     "decorator": {
+      "drawing.svg": "ab6377c01a99d86d092d23ac669bfe6d3062caaf",
+      "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+      "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+      "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+      "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+      "walkable.geojson": "d74e67c1ce78c699c4888fdb9eb38e985dd69c19"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
