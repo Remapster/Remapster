@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "126/0",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -242,6 +242,78 @@
     "I-8": "the way to the south cave is open, conduit and ledge unchanged"
    },
    "summary": "Both findings are fixed: the pit in H-7 shows its water as on the game map, and the label Lower Delkfutt's Tower is clear of the grid line. The changes broke nothing near them. No finding is open; the ways, walls, landmarks and exits are sound."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T08:04Z",
+   "reviewed": {
+    "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
+    "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56",
+    "labels.json": "ca329925b96e9bb37ada0ac63f8dae397a5afb72",
+    "map.svg": "e25eef18eb9b5504d63b4d8ef32ca00a7871c4fb"
+   },
+   "coverage": {
+    "B-2": "Nothing missing: the game map has only its title banner here. The sea goes on to the top edge with a soft fade, no hard end.",
+    "C-2": "Nothing missing: only the game map's title banner. Bare paper of the land.",
+    "B-3": "The coast ends open and tapers at (296, 346), as on the game map; the sea is full at the shore and fades to the north without an edge.",
+    "E-2": "The coast's tip fades out at (586, 304); the sea goes on to the top edge, softly thinned, as S-05 wants.",
+    "F-2": "Nothing missing: the game map has only its title banner here. Open sea, fading softly.",
+    "E-3": "Coast tapered at its open north end and full below, on the game map's shore; water right up to the line.",
+    "B-4": "Coast as on the game map, unbroken, water full along it.",
+    "C-4": "Behemoth's Dominion clear of the coast and of both grid lines, the words whole.",
+    "B-5": "The headland at (287, 698) as on the game map; its corner is closed and the water meets the line.",
+    "C-5": "The exit arrow lies on free land with room round its head; nothing between it and its label.",
+    "E-4": "Delkfutt's Tower in two lines on free land, clear of the coast and the grid lines.",
+    "D-5": "The cave's way out to Behemoth's Dominion is open; its sides are dashed under the rock and fade out where the arrow starts.",
+    "E-5": "The cave corridor is open all along, its walls joined at each bend. The tower's leader passes it at its right edge and stays readable.",
+    "F-4": "Coast unbroken, on the game map's shore; the label's end keeps clear of it.",
+    "G-4": "Open sea in one even wash, only the coast's bend in the corner.",
+    "F-5": "The cave chamber and its northern arm, a dead end the data also ends, closed cleanly. The two small rocks are left out on purpose. The great wall's north end stands clear of the way.",
+    "G-5": "The cave's mouth opens onto the field, about 8 px or more wide and clear; coast and plateau meet at (919, 692) without a gap.",
+    "O-4": "Sea to the map's east edge, fading softly there; no hard end past the coast's open tip.",
+    "N-5": "Coast as on the game map, water full right up to it.",
+    "O-5": "The coast tapers out at (1962, 576), where the game map's line ends too.",
+    "C-6": "Coast unbroken, on the game map's shore, sea full along it.",
+    "D-6": "Only the coast's bend and bare land, as on the game map.",
+    "D-7": "Coast with the level step at y 846, which the game map has as well; the D of Delkfutt's keeps well clear of it.",
+    "E-6": "The cave's south arm runs in under the tower, closed there as the data ends. The conduit lies over the cave's edge, as in the texture. Lower stands above the grid line, clear of tower and arrow.",
+    "F-6": "Tower round at its true place, great wall in two halves with the doorway open and dashed on to the tower. ledge-5 and ledge-6 stop just short of the tower with blunt ends (new finding).",
+    "E-7": "Delkfutt's / Tower on free land, clear of grid lines and coast; ledge-2 tapers out as on the game map.",
+    "F-7": "The plateau's ledge as on the game map, joined to the wall at (825, 870); the great wall's foot meets the plateau.",
+    "G-6": "The snow field open and even; buttress tips and conduit as in the data and on the game map.",
+    "H-6": "Both plateaus joined to the coast, the way between them at y 812 open and about 7 px or more wide.",
+    "G-7": "Way between the two plateaus open all along; the plateau's inner ledge at half strength, as on the game map.",
+    "H-7": "The pit is water up to its ring, no strip of floor inside, as the game map and the data have it; so no pit fill (W-12). The ways on all sides of it are open.",
+    "I-6": "Coast unbroken; the upper ledge tapers out at its open end, as on the game map.",
+    "J-6": "Coast on the game map's shore, water full along it, bare land below.",
+    "I-7": "The field's east edge joined all along; the ledge above it at half strength, as on the game map.",
+    "K-6": "Coast rises to the north-east as on the game map, one unbroken line.",
+    "L-6": "The bend at (1486, 706) as on the game map; water full along the shore.",
+    "M-6": "Coast on the game map's shore, unbroken; bare land south of it.",
+    "N-6": "Only the coast's bend at the top; bare land, as on the game map.",
+    "N-7": "The south-east coast as on the game map, water up to the line.",
+    "O-6": "The coast tapers out at (1972, 806), where the game map's line ends; the water beyond it thins without a hard edge.",
+    "O-7": "Coast unbroken; the sea fades toward the map's east edge, as S-05 has it.",
+    "D-8": "Sea, full at the coast's corner and thinning to the south-west; no edge in the wash.",
+    "E-8": "Coast as on the game map, unbroken; the sea even below it.",
+    "F-8": "The narrow strip round the bay is drawn as in the data and closed where the floor ends; both stacks at their places, cut out of the water.",
+    "G-8": "The way between the plateaus at y 1025 open from end to end; coast and plateau joined at (872, 1048).",
+    "F-9": "The two sea stacks at their places, closed outlines with paper inside.",
+    "G-9": "The plateau's shore as in the data and on the game map; two sea stacks closed and clear.",
+    "H-8": "The ways round the plateaus all open, also the bend at (977, 1028); the shore below joined to the plateau.",
+    "I-8": "The way into the south cave at y 1038 open all along to the east; conduit-east ends at the plateau as in the data; ledge-3 meets the wall.",
+    "H-9": "Shore of the south field unbroken; six sea stacks at the places the data and the game map give them.",
+    "I-9": "The south cave open from its corridor to the chamber; the conduits over coast and cave as in the texture, the way beside them stays wide.",
+    "J-8": "The cave's turn open and evenly wide; conduit-corner sits at the coast's corner as in the data, and the coast meets the cave wall under it.",
+    "K-8": "Coast on the game map's shore, a little simpler, which is fine; water full along it.",
+    "L-8": "Coast unbroken with the notch at (1586, 1012), as on the game map; sea thins evenly southward.",
+    "M-8": "Coast on the game map's shore, water up to the line.",
+    "N-8": "The headland at (1739, 1034) as on the game map, closed at its tip; sea fades toward the edge.",
+    "I-10": "The south cave open through both bends, about 8 px of floor at the narrowest; conduit-cave-south leaves a wide way to its west.",
+    "I-11": "The way to Port Jeuno runs open to the south and fades out; the arrow starts just below it. Water keeps off the floor."
+   },
+   "summary": "The map is sound: ways, walls, landmarks, names and all three exits are as the data and the game map have them. The ticket's two points are met: the hole in H-7 is water, so it rightly has no pit fill, and the sea goes on under Sea of Shumeyo toward the map's edge with soft fades. One blemish is new: two faint ledges stop just short of Delkfutt's Tower."
   }
  ],
  "findings": [
@@ -555,6 +627,37 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "At zoom 8 Lower ends at about y 825 and Delkfutt's begins at about 840, so the grid line y 832 runs through the empty gap. The word keeps about 5 px from the tower's ring and lies clear of the arrow."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "F-6/b1",
+   "box": [
+    748,
+    722,
+    772,
+    814
+   ],
+   "ids": [
+    "ledge-5",
+    "ledge-6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Two ledges stop just short of the tower",
+   "text": "ledge-5 ends at (756, 727) and ledge-6 at (756, 809), each about 5 px outside the tower's outer circle (centre (731, 768), radius 43). At zoom 8 a small gap of paper shows between each line and the tower, and the ends are blunt, so they look cut off. W-04 wants a line that meets another to end on it, W-10 a point where it ends in the open. Right: both lines end on the tower's circle, for example with their last point at (754, 732) and (754, 804). Also in: F-6/b4.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
