@@ -317,10 +317,16 @@ fn name(from: &[u8; 28]) -> Name {
 }
 
 /// For `rmap who`: at most ten of those on the player's map, from the one with this number on, counted from 1. About the others
-/// it says nothing, as the map itself.
-pub fn report(crowd: &Crowd, now: &Snapshot, from: usize) -> impl Iterator<Item = String> {
+/// it says nothing, as the map itself. `on`: the map of somebody, from the game's number and their place.
+pub fn report(
+    crowd: &Crowd,
+    now: &Snapshot,
+    from: usize,
+    on: impl Fn(Option<u8>, World) -> Option<u8> + Copy,
+) -> impl Iterator<Item = String> {
     const ROWS: usize = 10;
-    let here = move |s: &&Someone| s.map.is_some() && s.map == now.map;
+    let home = on(now.map, now.at);
+    let here = move |s: &&Someone| home.is_some() && on(s.map, s.at) == home;
     let count = crowd.who.iter().filter(here).count();
     let skip = from.saturating_sub(1).min(count);
     let last = (skip + ROWS).min(count);
@@ -328,7 +334,7 @@ pub fn report(crowd: &Crowd, now: &Snapshot, from: usize) -> impl Iterator<Item 
     let head = format!("Dots {} to {last} of {count}, zone {}, target {target}:", from.min(last), crowd.zone);
     let rows = crowd.who.iter().filter(here).skip(skip).take(ROWS).map(move |s| {
         let far = (s.at.east - now.at.east).hypot(s.at.north - now.at.north);
-        let map = s.map.map_or("-".into(), |m| m.to_string());
+        let map = home.map_or("-".into(), |m| m.to_string());
         let kind = match s.kind {
             Kind::Player => "player",
             Kind::Npc => "npc",
@@ -689,14 +695,22 @@ mod tests {
         crowd.who.insert(3, Someone { map: Some(3), ..one });
         crowd.who.insert(3, Someone { map: None, ..one });
         let now = Snapshot { target: Some(376), map: Some(4), ..Default::default() };
-        let lines = |from| report(&crowd, &now, from).collect::<Vec<_>>();
+        let lines = |from| report(&crowd, &now, from, |map, _| map).collect::<Vec<_>>();
         assert_eq!((lines(1).len(), lines(11).len(), lines(0).len(), lines(99).len()), (11, 4, 11, 1));
         assert_eq!(
             lines(11)[..2],
             ["Dots 11 to 13 of 13, zone 100, target 376:", "376 monster none 5.0 map 4 \"Goblin Bounty Hunter\"",]
         );
+        // On a ship the place says it: all are up there, and the player is below.
+        let deck = |_, at: World| Some(if at.height > 50.0 { 0 } else { 101 });
+        assert_eq!(report(&crowd, &now, 1, deck).count(), 1);
+        let up = Snapshot { at: one.at, ..now };
         assert_eq!(
-            report(&Crowd::default(), &Snapshot::default(), 1).collect::<Vec<_>>(),
+            report(&crowd, &up, 11, deck).nth(1).unwrap(),
+            "376 monster none 0.0 map 0 \"Goblin Bounty Hunter\""
+        );
+        assert_eq!(
+            report(&Crowd::default(), &Snapshot::default(), 1, |map, _| map).collect::<Vec<_>>(),
             ["Dots 0 to 0 of 0, zone 0, target none:"]
         );
     }

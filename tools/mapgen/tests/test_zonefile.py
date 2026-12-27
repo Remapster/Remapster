@@ -74,6 +74,7 @@ class Writing(unittest.TestCase):
             doc['maps'][0]['name'] = 'the yard'
             doc['maps'][1]['part_of'] = '900/0'
             doc['maps'].append({'id': 101, 'name': 'the boat'})
+            doc['decks'] = [{'map': 101, 'x': [-10, 10], 'n': [-24, 21], 'h': [0, None]}]
             with open(Z.path(900, d), 'w', encoding='utf-8') as fh:
                 fh.write(Z.text(doc))
             self.assertEqual(Z.write(client, [900], d), [])

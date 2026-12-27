@@ -52,11 +52,21 @@ const NAMES: &str = r##"{ "format": 4, "labels": [
 
 /// The same maps in Dynamis, on an old paper of four flat fields.
 const TONE: &str = r##""tones": { "1": "dynamis" }, "zones": { "1": {"##;
+/// The same as a ship with two decks: what is different in its index. The preview stands on the lower one, at the height 0.
+const DECKS: [(&str, &str); 2] = [
+    (
+        r#""0": { "file": "1-0", "name": "Harbour","#,
+        r#""101": { "file": "1-0", "name": "Lower Deck", "scale": 0.5, "off_x": -256, "off_y": -256 },
+            "0": { "file": "1-0", "name": "Main Deck","#,
+    ),
+    ("} } } },", r#"} }, "decks": [{ "map": 101, "x": [null, null], "n": [-99, 99], "h": [-1, 4] }] } },"#),
+];
 const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
 /// begins with "named" the map with the names of its colours.
-const LOOKS: [(&str, &str); 18] = [
+const LOOKS: [(&str, &str); 19] = [
+    ("decks", "--full"),
     ("old-full", "--full --crowd 9 --eye 6,43"),
     ("paper", "--crowd 9 --mouse 100,100 --eye 6,43 --camera 300"),
     (
@@ -112,7 +122,10 @@ fn the_looks_are_as_they_were() {
     let old = INDEX.replace(r#""zones": { "1": {"#, TONE);
     // As the maps of Dynamis are in the pack: on the ground of their paper.
     let brown = MAP.replacen("#edd08e", "#b99e80", 1);
-    for (pack, index, map) in [("pack", INDEX, MAP), ("old", &old, &brown), ("named", INDEX, NAMED)] {
+    let ship = DECKS.into_iter().fold(INDEX.to_string(), |index, (from, to)| index.replace(from, to));
+    for (pack, index, map) in
+        [("pack", INDEX, MAP), ("old", &old, &brown), ("named", INDEX, NAMED), ("decks", &ship, MAP)]
+    {
         fs::create_dir_all(folder.join(pack)).unwrap();
         for (name, text) in [("index.json", index), ("1-0.svg", map), ("1-0.json", NAMES)] {
             fs::write(folder.join(pack).join(format!("{name}.zst")), compress_to_vec(text.as_bytes(), Fastest))
@@ -130,7 +143,7 @@ fn the_looks_are_as_they_were() {
                 let new = folder.join(format!("{name}.png"));
                 let mut tool = Command::new(env!("CARGO_BIN_EXE_rm-preview"));
                 tool.current_dir(folder); // where it leaves its own theme
-                let pack = ["old", "named"].into_iter().find(|pack| name.starts_with(pack)).unwrap_or("pack");
+                let pack = ["old", "named", "decks"].into_iter().find(|pack| name.starts_with(pack)).unwrap_or("pack");
                 tool.arg(folder.join(pack)).args("1-0 -10 10 20 0 960x540".split(' ')).arg(&new);
                 if options.contains("--theme ") || name.starts_with("test") {
                     tool.arg("--themes").arg(folder.join("themes"));

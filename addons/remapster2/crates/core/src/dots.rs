@@ -8,7 +8,7 @@ use crate::{
     pack,
     settings::WATCHED,
     sheet::{Icon, Pictures},
-    state::{Crowd, Group, Kind, Layer, Layers, Name, Snapshot, World},
+    state::{Crowd, Group, Kind, Layer, Layers, Name, Snapshot, Someone, World},
     view::View,
     work::MapId,
 };
@@ -89,8 +89,8 @@ impl Default for Dots {
 }
 
 impl Dots {
-    /// `has`: whether there is such a map, `None` when nobody knows.
-    pub fn take(&mut self, crowd: &Crowd, has: impl Fn(MapId) -> Option<bool>) {
+    /// `map`: the one that somebody is on. `has`: whether there is such a map, `None` when nobody knows.
+    pub fn take(&mut self, crowd: &Crowd, map: impl Fn(&Someone) -> Option<u8>, has: impl Fn(MapId) -> Option<bool>) {
         if self.number == Some(crowd.number) {
             return;
         }
@@ -120,7 +120,7 @@ impl Dots {
             };
             let walked = before.filter(near);
             // The game also says 0 when no floor is within reach, as during a jump. Without a map 0 it says nothing new.
-            let (on, in_air) = match s.map.map(|map| MapId { zone: crowd.zone, map }) {
+            let (on, in_air) = match map(s).map(|map| MapId { zone: crowd.zone, map }) {
                 Some(id) if id.map == 0 && has(id) == Some(false) => {
                     let old = old.filter(|d| walked.is_some() && d.in_air < IN_AIR);
                     old.map_or((None, IN_AIR), |d| (d.on, d.in_air + 1))
@@ -314,14 +314,13 @@ pub fn between(from: World, to: World, t: f32) -> World {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::state::Someone;
 
     #[test]
     fn a_jump_keeps_the_map_for_a_second_where_no_map_0_is() {
         let mut dots = Dots::default();
         let on = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 7].into_iter().zip(1..).map(|(map, number)| {
             let who = vec![Someone { map: Some(map), ..Default::default() }];
-            dots.take(&Crowd { number, zone: 20, who }, |id| Some(id.map != 0));
+            dots.take(&Crowd { number, zone: 20, who }, |s| s.map, |id| Some(id.map != 0));
             dots.all[0].on.map(|id| id.map)
         });
         let [one, none] = [Some(1), None];
@@ -335,7 +334,7 @@ mod tests {
         let mut on = |map| {
             number += 1;
             let who = vec![Someone { map: Some(map), ..Default::default() }];
-            dots.take(&Crowd { number, zone: 100, who }, |_| None);
+            dots.take(&Crowd { number, zone: 100, who }, |s| s.map, |_| None);
             dots.all[0].on.map(|id| id.map)
         };
         assert_eq!([on(0), on(1)], [Some(0), Some(1)]);

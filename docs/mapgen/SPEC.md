@@ -1348,6 +1348,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].frame` | where the map lies and how large it is, in place of the game's record: `{"scale": 32, "off_x": -254, "off_y": -291}` (below) | people |
 | `maps[].alternate_of` | nearly that map, and stored as its differences from it (section 46) | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
+| `decks` (zone) | of a ship: which place is on which map (below) | people |
 
 A tool that needs Remapster's number as a place in a list takes it from here (`zonefile.py`). A mark stops nothing: `mg run 50/1` works, `50` only means the other one.
 
@@ -1358,6 +1359,18 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 - For a middle at world (x, n): `off_x = scale / 5 * x - 256`, `off_y = -scale / 5 * n - 256`. Scale 32 makes a cell of the grid 5 yalms, and all the ships fit at it.
 - The cells are those of our frame. They are not what the game's `<pos>` is worked out from.
 - Setup reads it. A map that is drawn already lies in its old frame: change it with `mg fresh`. An alternate needs the same `frame` as its original (`same_sheet`).
+
+**The decks of a ship** (`decks`, added 2026-12-27). The game says map 0 on every deck, so the addon has to choose by the place. The list has boxes in order, and the first one that holds a place has its map. A place in none of them is on map 0. A zone without the key goes by the game's number.
+
+```
+"decks": [
+ {"map": 0, "x": [-2, 4], "n": [-18.2, -10], "h": [4.0, null]},
+ {"map": 101, "x": [-10, 10], "n": [-24, 21], "h": [0, 6.9]}
+]
+```
+
+- `x` is east, `n` north and `h` up, in yalms, at the feet of a character. The game's own height grows downwards, so `h` is its negative. The lower end comes first, and `null` is an open end.
+- A zone whose maps are `same_as` those of a ship carries no list: the map pack gives it the ship's, with the names of the ship's maps ([tools/addon](../../tools/addon/README.md)). mapgen itself does not read the key.
 
 **What a drawing keeps.** The wobble of a line is seeded with Remapster's number as before (`draw.wobble_seed`), so the finished maps compose to the same lines.
 

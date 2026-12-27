@@ -29,6 +29,7 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 
 **Maps**
 - A `same_as` map (zones 133 and 189, which look like 275) and a `part_of` map (50/1) show the file and the frame of the other. Their world is the same one.
+- `decks` in the `zone.json` of a ship says which place is on which map, as the game says the same number on every deck ([SPEC 32](../../docs/mapgen/SPEC.md)). The index takes it over as it is. A zone whose maps are the `same_as` of a ship's gets the list and the names of that ship, and carries neither. The build stops for a map that the zone does not have, for ends in the wrong order, and for anything that is no number.
 - A map without a `map.svg` or without composed files is not in the index. An exit can still lead to it.
 - `box` is the part of the sheet that has the floor, the exits and the names. The full map opens on it.
 - The name is `null` unless a map has one of its own.

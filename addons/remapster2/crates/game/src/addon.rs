@@ -811,7 +811,10 @@ impl Session {
         stats::crowd(start.elapsed());
         match WHO.swap(0, Relaxed) {
             0 => {}
-            from => people::report(&self.crowd, &self.snapshot, from).for_each(|line| Line::Drawing.say(line)),
+            from => {
+                let on = |map, at| self.core.map_at(self.crowd.zone, map, at);
+                people::report(&self.crowd, &self.snapshot, from, on).for_each(|line| Line::Drawing.say(line));
+            }
         }
     }
 
