@@ -1,0 +1,793 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63",
+ "next_id": 24,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:31Z",
+   "reviewed": {
+    "63/1": "d0273653b29a55a0eaf21b6a971cd53aa056aec7",
+    "63/10": "5de51d2ba02332113ab6245bedfdd626582a3ce8",
+    "63/2": "e07878c7264f61ba05da0b510ab2c392fc34ac78",
+    "63/3": "931e386dd690592d147eee211bef6e6703c34e37",
+    "63/4": "7b37d90a5a44253d4b784b9da480fca550bba985",
+    "63/5": "285877f53bb80af3180ace792035e3fc36a6c4c4",
+    "63/6": "2ff8912aa867de6b8d1b87365d55b7a054e0a7eb",
+    "63/7": "f6069696affead50fd9fad4447c97fbe99fbf437",
+    "63/8": "3e625fc1feb59a73726e5e7d3aa41e2b063b6a36",
+    "63/9": "e4ec0b4c2b1a7b3a909527b8c39bbcef4b2be926"
+   },
+   "summary": "The ten maps fit together: all 23 passages lie where the other map has them and are open on both sides, no floor is on two maps but the strips at the doors, and there are no names to compare. What does not fit is the lava: the same pools are ochre with a wall line, ochre with a thin edge, empty, brown like the gorges, or missing. Some passage sides are dashed on one map and solid on the other.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "63/3",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    729,
+    729,
+    1193,
+    1186
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "4 lava pools in the floor are not drawn",
+   "text": "The map shows plain floor where the texture and the height map have a lava pool. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Draw each pool as one closed rm-s-wall along its rim, simple, and take the floor out inside; no data-pit and no data-hole. A way past each pool must stay open. Places: H-6 [1053, 729, 1072, 747]; I-7 [1178, 862, 1193, 881]; F-9 [729, 1112, 747, 1129]; H-9 [985, 1167, 1003, 1186]. The positions are read off the texture; take the exact rims from it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "63/3",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    729,
+    729,
+    1193,
+    1186
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "4 lava pools have no lava",
+   "text": "Goes with the cartographer's finding on the same pools. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy on the water layer, up to its wall line, as lava-pit-1 to lava-pit-6 on 63/4; a rock in the middle of a ring stays free, as in lava-pit-4 on 63/2. Places: H-6 [1053, 729, 1072, 747]; I-7 [1178, 862, 1193, 881]; F-9 [729, 1112, 747, 1129]; H-9 [985, 1167, 1003, 1186].",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "63/5",
+   "role": "cartographer",
+   "cell": "F-6",
+   "box": [
+    724,
+    782,
+    1185,
+    1367
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "7 lava pools in the floor are not drawn",
+   "text": "The map shows plain floor where the texture and the height map have a lava pool. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Draw each pool as one closed rm-s-wall along its rim, simple, and take the floor out inside; no data-pit and no data-hole. A way past each pool must stay open. Places: F-6 [724, 782, 742, 802]; I-8 [1167, 981, 1185, 998]; I-8 [1112, 1053, 1130, 1072]; H-10 [1039, 1237, 1058, 1254]; H-10 [972, 1314, 988, 1326]; H-10 [995, 1317, 1008, 1330]; H-11 [993, 1347, 1014, 1367]. The last one is a ring with a rock in the middle, the two before it flank the way into the chamber. The positions are read off the texture; take the exact rims from it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "63/5",
+   "role": "decorator",
+   "cell": "F-6",
+   "box": [
+    724,
+    782,
+    1185,
+    1367
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "7 lava pools have no lava",
+   "text": "Goes with the cartographer's finding on the same pools. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy on the water layer, up to its wall line, as lava-pit-1 to lava-pit-6 on 63/4; a rock in the middle of a ring stays free, as in lava-pit-4 on 63/2. Places: F-6 [724, 782, 742, 802]; I-8 [1167, 981, 1185, 998]; I-8 [1112, 1053, 1130, 1072]; H-10 [1039, 1237, 1058, 1254]; H-10 [972, 1314, 988, 1326]; H-10 [995, 1317, 1008, 1330]; H-11 [993, 1347, 1014, 1367].",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "63/6",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    842,
+    729,
+    1304,
+    1246
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "7 lava pools in the floor are not drawn",
+   "text": "The map shows plain floor where the texture and the height map have a lava pool. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Draw each pool as one closed rm-s-wall along its rim, simple, and take the floor out inside; no data-pit and no data-hole. A way past each pool must stay open. Places: H-6 [1053, 729, 1072, 747]; H-8 [977, 1044, 996, 1062]; G-9 [842, 1193, 862, 1213]; G-10 [898, 1225, 918, 1246]; J-9 [1284, 1162, 1304, 1182]; J-9 [1256, 1168, 1266, 1180]; J-9 [1251, 1187, 1262, 1201]. The third to fifth are rings with a rock in the middle; the last two flank the way into the chamber. The positions are read off the texture; take the exact rims from it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "63/6",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    842,
+    729,
+    1304,
+    1246
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "7 lava pools have no lava",
+   "text": "Goes with the cartographer's finding on the same pools. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy on the water layer, up to its wall line, as lava-pit-1 to lava-pit-6 on 63/4; a rock in the middle of a ring stays free, as in lava-pit-4 on 63/2. Places: H-6 [1053, 729, 1072, 747]; H-8 [977, 1044, 996, 1062]; G-9 [842, 1193, 862, 1213]; G-10 [898, 1225, 918, 1246]; J-9 [1284, 1162, 1304, 1182]; J-9 [1256, 1168, 1266, 1180]; J-9 [1251, 1187, 1262, 1201].",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "63/9",
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    656,
+    719,
+    1252,
+    1255
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "5 lava pools in the floor are not drawn",
+   "text": "The map shows plain floor where the texture and the height map have a lava pool. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Draw each pool as one closed rm-s-wall along its rim, simple, and take the floor out inside; no data-pit and no data-hole. A way past each pool must stay open. Places: G-6 [917, 719, 935, 739]; E-7 [669, 920, 688, 939]; E-8 [656, 1045, 675, 1062]; G-10 [913, 1237, 932, 1255]; J-7 [1234, 858, 1252, 874]. The positions are read off the texture; take the exact rims from it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "63/9",
+   "role": "decorator",
+   "cell": "G-6",
+   "box": [
+    656,
+    719,
+    1252,
+    1255
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "5 lava pools have no lava",
+   "text": "Goes with the cartographer's finding on the same pools. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy on the water layer, up to its wall line, as lava-pit-1 to lava-pit-6 on 63/4; a rock in the middle of a ring stays free, as in lava-pit-4 on 63/2. Places: G-6 [917, 719, 935, 739]; E-7 [669, 920, 688, 939]; E-8 [656, 1045, 675, 1062]; G-10 [913, 1237, 932, 1255]; J-7 [1234, 858, 1252, 874].",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "63/6",
+   "role": "cartographer",
+   "cell": "E-6",
+   "box": [
+    657,
+    740,
+    1308,
+    1258
+   ],
+   "ids": [
+    "wall-19",
+    "wall-20",
+    "wall-21",
+    "wall-22",
+    "wall-23",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-33"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools are filled brown like the deep gorge",
+   "text": "wall-19, wall-20, wall-21, wall-22, wall-23, wall-24, wall-25, wall-26, wall-33 carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "63/6",
+   "role": "decorator",
+   "cell": "E-6",
+   "box": [
+    657,
+    740,
+    1308,
+    1258
+   ],
+   "ids": [
+    "wall-19",
+    "wall-20",
+    "wall-21",
+    "wall-22",
+    "wall-23",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-33"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools need the ochre lava fill",
+   "text": "Goes with the cartographer's finding on wall-19, wall-20, wall-21, wall-22, wall-23, wall-24, wall-25, wall-26, wall-33: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "63/7",
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    986,
+    917,
+    1123,
+    1379
+   ],
+   "ids": [
+    "wall-t93e1e",
+    "wall-t3f3cf"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools are filled brown like the deep gorge",
+   "text": "wall-t93e1e, wall-t3f3cf carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "63/7",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    986,
+    917,
+    1123,
+    1379
+   ],
+   "ids": [
+    "wall-t93e1e",
+    "wall-t3f3cf"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools need the ochre lava fill",
+   "text": "Goes with the cartographer's finding on wall-t93e1e, wall-t3f3cf: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "63/8",
+   "role": "cartographer",
+   "cell": "J-10",
+   "box": [
+    816,
+    1306,
+    1296,
+    1446
+   ],
+   "ids": [
+    "wall-tc3e3a",
+    "wall-t4ef87"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools are filled brown like the deep gorge",
+   "text": "wall-tc3e3a, wall-t4ef87 carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "63/8",
+   "role": "decorator",
+   "cell": "J-10",
+   "box": [
+    816,
+    1306,
+    1296,
+    1446
+   ],
+   "ids": [
+    "wall-tc3e3a",
+    "wall-t4ef87"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools need the ochre lava fill",
+   "text": "Goes with the cartographer's finding on wall-tc3e3a, wall-t4ef87: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "63/9",
+   "role": "cartographer",
+   "cell": "J-11",
+   "box": [
+    1296,
+    1381,
+    1328,
+    1436
+   ],
+   "ids": [
+    "wall-7",
+    "wall-8"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools are filled brown like the deep gorge",
+   "text": "wall-7, wall-8 carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "63/9",
+   "role": "decorator",
+   "cell": "J-11",
+   "box": [
+    1296,
+    1381,
+    1328,
+    1436
+   ],
+   "ids": [
+    "wall-7",
+    "wall-8"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools need the ochre lava fill",
+   "text": "Goes with the cartographer's finding on wall-7, wall-8: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "63/1",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    797,
+    976,
+    1142,
+    1382
+   ],
+   "ids": [
+    "ledge-431",
+    "ledge-432",
+    "ledge-433",
+    "ledge-t39db3",
+    "ledge-t4f631",
+    "pool.west",
+    "pool.hall-1",
+    "pool.hall-2",
+    "pool.hall-3",
+    "pool.hall-4",
+    "pool.south"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools are outlines with no lava in them",
+   "text": "The pools read as rocks or marks on the floor: ledge-431, ledge-432, ledge-433, ledge-t39db3 and ledge-t4f631 are empty outlines, and pool.west, pool.hall-1 to pool.hall-4 and pool.south thin empty ones. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy up to its line. Inside ledge-t39db3 and ledge-t4f631 the rocks rock.pool-s and rock.pool-e stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "map": "63/1",
+   "role": "cartographer",
+   "cell": "F-8",
+   "box": [
+    797,
+    976,
+    1135,
+    1382
+   ],
+   "ids": [
+    "pool.west",
+    "pool.hall-1",
+    "pool.hall-2",
+    "pool.hall-3",
+    "pool.hall-4",
+    "pool.south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Six small lava pools have a thin edge instead of a wall line",
+   "text": "pool.west, pool.hall-1 to pool.hall-4 and pool.south are only the decorator's thin edge, while the five larger pools here and the same small ones on 63/2 and 63/4 have a wall line. The drop to the lava is about 3 yalms, so it needs a line (W-05). These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). The thin edges then go.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "map": "63/10",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    797,
+    798,
+    1191,
+    1251
+   ],
+   "ids": [
+    "lava-1",
+    "lava-2",
+    "lava-3",
+    "lava-4",
+    "lava-5",
+    "lava-6",
+    "lava-7",
+    "lava-8",
+    "lava-9",
+    "lava-10",
+    "lava-11",
+    "lava-12",
+    "lava-13",
+    "lava-14",
+    "lava-15",
+    "lava-16",
+    "lava-17",
+    "lava-18",
+    "lava-19"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava pools have a thin edge instead of a wall line",
+   "text": "lava-1 to lava-19 have the right ochre, but a thin edge (rm-s-water_edge) with the floor running on under them. On 63/2 and 63/4 the same pools have a wall line. The drop to the lava is 2 to 3 yalms, so it needs one (W-05). These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). The decorator's thin edges then go; the fill stays.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "map": "63/4",
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    878,
+    1026,
+    980,
+    1100
+   ],
+   "ids": [
+    "lava-west",
+    "lava-east"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two rock pillars in the lava hall are not drawn",
+   "text": "The texture has a rock pillar in each half of the lava, near (897, 1080) and (966, 1038). In the same kind of hall on 63/2 the four rocks are drawn (wall-15 to wall-18 there), so the two halls look drawn by different hands. Leave the two rocks free in lava-west and lava-east, each with an outline.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F021",
+   "map": "63/1",
+   "role": "cartographer",
+   "cell": "G-10",
+   "box": [
+    855,
+    983,
+    1408,
+    1385
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Passage sides are dashed here and solid on the other map",
+   "text": "The strips floor-2, floor-3, floor-4, floor-5 have dashed sides, while the other side of the same doors on 63/2 and 63/3 has solid ones. Every passage in the zone is the same tunnel through rock, and most are solid. They have data-covered=\"yes\"; set it to \"no\".",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F022",
+   "map": "63/4",
+   "role": "cartographer",
+   "cell": "F-6",
+   "box": [
+    798,
+    792,
+    1270,
+    1384
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4",
+    "floor-6",
+    "floor-7",
+    "floor-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Passage sides are dashed here and solid on the other map",
+   "text": "The strips floor-3, floor-4, floor-6, floor-7, floor-8 have dashed sides, while the other side of the same doors on 63/3, 63/5 and 63/9 has solid ones. Every passage in the zone is the same tunnel through rock, and most are solid. Set data-covered=\"no\" on them, as compose now decides by itself; floor-2 and floor-5 are already solid.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F023",
+   "map": "63/9",
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    860,
+    855,
+    1216,
+    1257
+   ],
+   "ids": [
+    "floor-6",
+    "floor-7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Passage sides are dashed here and solid on the other map",
+   "text": "The strips floor-6, floor-7 have dashed sides, while the other side of the same doors on 63/5 and 63/8 has solid ones. Every passage in the zone is the same tunnel through rock, and most are solid. Set data-covered=\"no\" on them, as compose now decides by itself; the other four passages here are already solid.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "63/1",
+  "63/2",
+  "63/3",
+  "63/4",
+  "63/5",
+  "63/6",
+  "63/7",
+  "63/8",
+  "63/9",
+  "63/10"
+ ]
+}
