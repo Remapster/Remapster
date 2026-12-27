@@ -1,0 +1,84 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "02829e69933671f2b631c047d0cf5716201d8eff",
+    "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+    "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes on purpose. The game map shows no landmark, water or stairs on this map. The climbs, such as the corridor corner at J-9, have no lines across them in the texture, so they are ramps and stay plain floor (F-08).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basin-dry",
+   "text": "The data flags water in the basin at G-14. The 3D view shows a dry earth floor, and the game map draws nothing there. No water is drawn; it stays the cartographer's pit.",
+   "applies_to": {
+    "box": [
+     856,
+     1748,
+     928,
+     1828
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-rocks-left-out",
+   "text": "The loose rocks in the four caves are left out: the game map draws none, and people walk round them easily. If they are wanted, they can be added as small plain outlines, for example near (993,960), (573,1318), (1578,1212) and (791,1804).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "02829e69933671f2b631c047d0cf5716201d8eff",
+    "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+    "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+   },
+   "outputs": {
+    "decor.svg": "e9760217eef8e381f35791da9e8f1d1ac94de459",
+    "labels.json": "efb141e941aa99676e1303d1e4fafbe212d6e769"
+   }
+  }
+ ]
+}
