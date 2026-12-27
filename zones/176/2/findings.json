@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/2",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -75,6 +75,131 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-5",
+   "box": [
+    866,
+    600,
+    930,
+    676
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-8",
+    "ledge-9"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "Three one-way drops have no red arrow, unlike those on maps 3, 4 and 5",
+   "text": "On maps 3, 4 and 5 the drops across a way have a red arrow (E-09), for example drop.west on 176/3 and drop-nw on 176/4. Map 2 has three drops of the same kind, each about 10 yalms by the heightmap, with only the line. A player who comes from the other maps reads them as a wall or as a way open both ways. Each needs a rm-one-way across its line, tail on the high floor and head on the low floor: ledge-1 near (898, 636), from the south-east (-20) down to the north-west (-30); ledge-8 near (1022, 1026), from the south-west (-10) down to the north-east (-20); ledge-9 near (1150, 1404), from the north-east (-10) down to the south-west (-20). Also in: H-8, I-11.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-3",
+   "box": [
+    984,
+    360,
+    1086,
+    490
+   ],
+   "ids": [
+    "wall-t40067",
+    "wall-ta5844",
+    "wall-tb1a45",
+    "wall-t453f6",
+    "wall-t95680",
+    "wall-t2dfc8",
+    "wall-td56ec",
+    "wall-t93759"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The mounds of the north chamber have wall outlines; map 4 draws the same mounds as circles",
+   "text": "The chamber behind the door on map 2 and the hall behind the door on 176/4 (G-11, H-11) hold the same mossy mounds with jars and chests on top, as the texture and the 3D view show. Map 4 draws each as one light brown circle with paper inside; map 2 draws heavy wall outlines, some round two mounds at once. One thing has one drawing in a zone (Z-01). Map 4's way is the simpler one: take out these eight outlines and leave plain floor there; the decorator draws the circles (a finding of its own). Keep the chamber's outer wall, wall-t73c4f, whole.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    984,
+    360,
+    1086,
+    490
+   ],
+   "ids": [
+    "jar-1",
+    "jar-2",
+    "jar-3",
+    "jar-4",
+    "jar-5",
+    "jar-6",
+    "jar-7",
+    "jar-8",
+    "jar-9",
+    "jar-10",
+    "jar-11",
+    "jar-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Draw the mounds of the north chamber as on map 4",
+   "text": "The twelve jar circles are 4 px wide and stand inside wall outlines, while 176/4 draws the same mounds as one circle each, mound-1 to mound-11: rm-f-paper with rm-s-decoration, radius 6 to 7. In place of each jar circle, draw one such circle at the mound's own size, at the same spot. The cartographer is asked to take out the wall outlines round them.",
+   "status": "open"
   }
  ]
 }
