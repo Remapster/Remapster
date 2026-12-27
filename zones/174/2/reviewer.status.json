@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "201f24a53678bf2e5a5f9509fd8d58f4d7a71aae",
+      "drawing.svg": "a0ea3bdaf8e90f27220144e7442aaf4ae5a00af2",
+      "labels.json": "a2a450796ca2667e1117f2ea7824d79616f8796d",
+      "map.svg": "cbc47bda12fdf41632dcd90534d25c8b5235dde7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-9/c3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The doorway of _4u0 is drawn as wide as the whole passage"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-5/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Three shoulders of rock at the wall are drawn as floor"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "201f24a53678bf2e5a5f9509fd8d58f4d7a71aae",
+      "drawing.svg": "434ad052a27da5fe01788585ba5a011ccfe24a64",
+      "labels.json": "a2a450796ca2667e1117f2ea7824d79616f8796d",
+      "map.svg": "bf0c19117b93a984cc8709910117599a6cc99c0b"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+      "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+      "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+     },
+     "cartographer": {
+      "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+      "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+      "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+      "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+      "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+     },
+     "decorator": {
+      "drawing.svg": "434ad052a27da5fe01788585ba5a011ccfe24a64",
+      "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+      "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+      "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+      "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+      "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnel",
+   "why": "the whole tunnel, its ceiling open; no way crosses over another",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the tunnel"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:6",
+      "0:12",
+      "0:15",
+      "0:16",
+      "0:20",
+      "0:21",
+      "0:22",
+      "0:23",
+      "0:24",
+      "0:26",
+      "0:27",
+      "0:28",
+      "0:42",
+      "0:43",
+      "0:45",
+      "0:46",
+      "0:47",
+      "0:48",
+      "0:49"
+     ],
+     "h": [
+      5.3,
+      15
+     ],
+     "why": "small holes high in the walls of the sand chambers, 5 to 13 yalm up where the sand lies at -1 to 4: nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:60"
+     ],
+     "h": [
+      15,
+      20
+     ],
+     "why": "two holes high in the end wall of the east cave, over sand at 9 to 12"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:95"
+     ],
+     "h": [
+      -5,
+      0
+     ],
+     "why": "two holes high in the north wall of the low cave, over sand at -11 to -8"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "co2_iwa1"
+     ],
+     "why": "tops of the seven large boulders on the sand; the boulders stay in the picture"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "co2_iwa1"
+     ],
+     "why": "the seven large boulders: whole, where the ceiling cut would slice them open"
+    }
+   ]
+  }
+ ]
+}

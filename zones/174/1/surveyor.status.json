@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.988, under-terrace 1.000; all floor 0.988); marked not floor, in none of these shares: 62.2 m.u.² of reached floor: tunnel.ops[2] 54.8 (tops of the boulders in the north hall); tunnel.ops[3] 3.7 (top of a rock bulge in the wall, over the floor at its foot); tunnel.ops[4] 3.7 (top of a rock bulge in the wall, over the floor at its foot); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d9c0cf91d119abb179f32a7c7a99a1af5100dd68",
+    "frame.json": "eb138f63571a08d00ea54940f7c296e45d13de74",
+    "walkable.geojson": "7ffb6cc080f33291af04cb3daf1794157bfc4c2a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "terrace-over-lower-way",
+   "text": "The upper terrace (about 20 to 23 yalm) ends in a lip over the lower way (about 9 to 11 yalm). tunnel shows the terrace whole: its edge is the arc the game map draws. under-terrace has the lip taken away: the rock at the foot, where the lower way ends, lies up to about 8 map units south of the arc at the east end. The lower floor and its walls there run on under the terrace.",
+   "applies_to": {
+    "box": [
+     247,
+     238,
+     266,
+     249
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-levels-one-loop",
+   "text": "The lower way does not end in the east: a sloping way climbs from it south and west to the terrace. The game map leaves out this loop, and the way north-east to map 174/2. Both are walkable floor.",
+   "applies_to": {
+    "box": [
+     264,
+     192,
+     325,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-trim-ends",
+   "text": "under-terrace is only for the lower floor. Where its picture stops on the climbing way, south of v 256, the cut ends the picture, not a wall. Take that part from tunnel.",
+   "applies_to": {
+    "box": [
+     278,
+     254,
+     294,
+     276
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "Three large boulders with smaller ones between them lie across the north hall. Both trims keep them whole. Their tops are marked as not floor; the sand under them, 1.2 % of the floor, stays hidden. The wall lines trace them as one line from side to side, but the hall is one floor that goes on north to map 174/2: do not close it with a wall. The game map draws no boulders.",
+   "applies_to": {
+    "box": [
+     246,
+     200,
+     266,
+     215
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fence",
+   "text": "The thin dark line on the terrace's edge is a low fence of posts and rope, no wall. It stands along the drop.",
+   "applies_to": {
+    "box": [
+     248,
+     239,
+     264,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-before-floor-ends",
+   "text": "The zone line to Western Altepa Desert is at (256, 292), but the floor runs on south to (272, 336), where the data stops at a straight edge. The game map draws the tunnel to about v 331 and its arrow below that. The straight edge at u 272 is no wall.",
+   "applies_to": {
+    "box": [
+     248,
+     290,
+     273,
+     341
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove the cave ceiling and the overhang of the walls, none of which the game map draws. under-terrace also removes the terrace, which tunnel shows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d9c0cf91d119abb179f32a7c7a99a1af5100dd68",
+    "frame.json": "eb138f63571a08d00ea54940f7c296e45d13de74",
+    "walkable.geojson": "7ffb6cc080f33291af04cb3daf1794157bfc4c2a"
+   },
+   "outputs": {
+    "trim.json": "4e7c120ca338f6098673517d0ab4649745840693"
+   }
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "boulders-left-out",
+   "text": "Six large boulders stand free on the sand and have no outline: the floor runs on under them, as the brief lists their tops as not floor and the game map does not draw them. The seventh, at (884, 1160), is joined to the west wall beside door _4u0, so the wall line goes round it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-passage",
+   "text": "The passage to 174/15, with door _4u0, is not on the game map. The doorway is narrow on purpose, about 19 px between the rock on the west wall and the rock on the east corner; south of it the passage has its full width. The small rock in the doorway, at (903, 1170), stands where the brief has the door and is not drawn (F001).",
+   "applies_to": {
+    "box": [
+     856,
+     1130,
+     924,
+     1258
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-passage",
+   "text": "The west passage to 174/16 is not on the game map, but its floor is real, so it is drawn open.",
+   "applies_to": {
+    "box": [
+     660,
+     874,
+     800,
+     918
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-cave-passage",
+   "text": "The passage to 174/16 at the south-west end of the low cave is drawn open. The game map closes the cave with a round end there.",
+   "applies_to": {
+    "box": [
+     1300,
+     1090,
+     1400,
+     1175
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-holes-cut",
+   "text": "The dark spikes round the sand chambers, the east cave and the low cave are holes high in the rock. The wall line runs past their mouths on purpose, also where the low cave nearly touches the winding tunnel: no way leads through there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-rock-steps",
+   "text": "The drops report lists many steps of 1 to 2 yalm, most of them short, at the rocky mouths of the tunnels, where the floor climbs from the sand. They are left out as rubble on a slope that people walk; the game map has no line there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-cape-teriggan",
+   "text": "The map's floor ends at the zone line to Cape Teriggan. About 50 px of the tunnel past it are on context; the rest of the tunnel in the picture is left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     872,
+     192,
+     1048,
+     322
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-shoulders",
+   "text": "Three shoulders of rock stand out from the walls, and the wall line goes round them on purpose: near (1130, 664), (872, 1127) and (1046, 1511). Their flat tops are no floor (F002).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   },
+   "outputs": {
+    "drawing.svg": "a0ea3bdaf8e90f27220144e7442aaf4ae5a00af2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   },
+   "outputs": {
+    "drawing.svg": "434ad052a27da5fe01788585ba5a011ccfe24a64"
+   }
+  }
+ ]
+}

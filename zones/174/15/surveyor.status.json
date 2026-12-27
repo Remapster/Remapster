@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.993; all floor 0.993); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-burrows-west",
+   "text": "The two narrow spokes at the west end of this chamber are round holes in the rock wall, not ways. Their mouths are 4 to 9 yalm over the chamber floor, they end blind after some 5 map units, and the game map draws a closed wall there. The northern one has a steep tongue of sand up to its mouth. Suggest: run the wall straight across both mouths.",
+   "applies_to": {
+    "box": [
+     226,
+     231,
+     235,
+     246
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-burrows-east",
+   "text": "The same as wall-burrows-west, mirrored: two blind holes high in the east wall, the southern one with the tongue of sand. The game map draws a closed wall there.",
+   "applies_to": {
+    "box": [
+     312,
+     265,
+     319,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-burrows-south-chamber",
+   "text": "The six spokes round the lowest chamber are blind holes in its wall, about 7 yalm over its floor (floor -30, holes -20 to -24). The game map draws none. Suggest: a closed round wall without them. Some of the floor in them stays hidden in the trim; nothing is lost by it.",
+   "applies_to": {
+    "box": [
+     189,
+     300,
+     227,
+     339
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "level-1-is-rock",
+   "text": "The five pieces of level 1 (P8 to P12 in the brief, 10 square yalm each) are the tops of rock bulges against the wall, at about -13.5 with the tunnel's floor near -20. They are no bridges and cross nothing; the hidden level 0 floor of 1.5 yalm under each lies inside the rock. Suggest: no floor-L1 and no walls-hidden for them. Boxes in map units: 241.6 247.4 246.4 250; 273.6 215.4 278.4 218; 310 193.6 312.6 198.4; 241.6 262 246.4 264.6; 278 249.6 280.6 254.4.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-pillar",
+   "text": "A tall rock buttress stands against the south wall here. The small separate piece of level 0 (at -13.5) is a face on it, not an island of floor. The wall runs round or behind it, as the game map has it.",
+   "applies_to": {
+    "box": [
+     291,
+     275,
+     297,
+     282
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slope-to-south-chamber",
+   "text": "The way goes down from about -21 to -29 here over sand with low rough ribs of rock across it. The data's name for the object has 'stairs' in it, but it is a natural slope, not a built flight, and the game map draws no stairs. Lines the tracer puts inside the way here are these ribs.",
+   "applies_to": {
+    "box": [
+     213,
+     288,
+     234,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-north-west",
+   "text": "The straight edge at y 160 is where the data is cut, not a wall: the passage to map 174/2, at floor height 10. The way climbs to it from about -18 at (250, 190). Leave it open.",
+   "applies_to": {
+    "box": [
+     186,
+     158,
+     198,
+     166
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-wall-ends",
+   "text": "The wall lines have gaps at the ends of the west and east chambers and round the lowest chamber, beside the holes. The cave is closed there all the way round: only the passage in the north-west is open.",
+   "applies_to": {
+    "box": [
+     189,
+     231,
+     319,
+     339
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-drawn-removed",
+   "text": "The trim removes only the cave's roof and the upper walls. No shape the game map draws is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   },
+   "outputs": {
+    "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da"
+   }
+  }
+ ]
+}

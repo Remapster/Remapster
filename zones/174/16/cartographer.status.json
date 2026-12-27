@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+    "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-ne",
+   "text": "The dark shaft in the rock is drawn as a pit (data-pit), closed against the cave wall, about where the game map has its small ring. The sand bowl round it is walked floor or slopes gently, so it stays plain floor without a line. The water the brief lists here does not show in the pictures or in 3D: draw none.",
+   "applies_to": {
+    "box": [
+     1136,
+     760,
+     1196,
+     820
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-shelves",
+   "text": "Low rock shelves lie along the sides of the ramps into the north hall. Their edges are short broken steps of 1.0 to 1.6 yalm that run out into the slope, and the game map draws no line for them. They are left out on purpose; svgq finish lists them as drops.",
+   "applies_to": {
+    "box": [
+     1000,
+     745,
+     1240,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-holes",
+   "text": "The four narrow slots at the north and south ends of the west chamber are closed by the wall on purpose: they end after a few yalm and the game map has none of them.",
+   "applies_to": {
+    "box": [
+     756,
+     900,
+     844,
+     1275
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages",
+   "text": "Both open ends lead to map 174/2. The west one runs straight on east for 32 px, the east one bends to the north-east as on the game map.",
+   "applies_to": {
+    "box": [
+     1370,
+     1110,
+     1440,
+     1175
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-west",
+   "text": "The west passage to map 174/2 ends in the open here, close to the west chamber below it; the two do not join.",
+   "applies_to": {
+    "box": [
+     730,
+     870,
+     772,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+    "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
+   },
+   "outputs": {
+    "drawing.svg": "019ff47cfc8cdab026883bdcbd8718931ce27eb5"
+   }
+  }
+ ]
+}

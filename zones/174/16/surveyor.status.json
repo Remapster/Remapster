@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.996; all floor 0.996); marked not floor, in none of these shares: 12.3 m.u.² of reached floor: tunnel.ops[1] 3.7 (flat top of a bulge of the rock wall, 7 yalm over the floor, nobody gets up there); tunnel.ops[2] 4.3 (flat top of a rock cone at the wall, 7 yalm over the floor, nobody gets up there); tunnel.ops[3] 4.3 (flat top of a rock cone at the wall, 7 yalm over the floor, nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-ne",
+   "applies_to": {
+    "box": [
+     284,
+     190,
+     299,
+     205
+    ]
+   },
+   "text": "A pit: the sand sinks in a shallow bowl to a dark shaft in the rock, whose walls run down to about -39 yalm, 9 under the hall's floor at -30, and end there without a bottom. The game map draws it as a small closed ring at about (293, 194). The data does not reach the bowl by walking, though its rim joins the hall without a wall. Where the shaft leads the data does not say, and none of the passages in the brief is here. The traced line round the bowl is broken: take the shaft's rim from the picture. The water in the brief lies here, but the 3D views show no water.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-tops",
+   "applies_to": {
+    "box": [
+     189,
+     241,
+     227,
+     295
+    ]
+   },
+   "text": "Three flat tops of rock at the wall, about 7 yalm over the floor, at (191, 244), (225, 250) and (193, 293), are marked as no floor: nobody gets up there. Piece P3 in the brief is the first of them, so this map needs no upper level. The rocks stay in the pictures.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-holes",
+   "applies_to": {
+    "box": [
+     190,
+     226,
+     210,
+     318
+    ]
+   },
+   "text": "The two narrow slots at the north end of the west chamber (197 and 205, 228) and the two at the south end (196 and 203, 315) are small holes in the rock wall that end after a few yalm. The game map draws none of them. At (196, 312) a narrow striped strip, perhaps a trickle of sand or water (mesh wrsd), lies in the mouth of one: it is too small to draw. They are no ways and no passages: the chamber's wall can run across them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceiling",
+   "text": "The trim removes only the rock ceiling, everything more than 3 yalm over the floor. The game map draws nothing of it, and no shape of the game map is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "data-ends",
+   "text": "The straight ends of the floor at (184, 224) and (344, 288) are the two passages to map 174/2, where the data was cut. They are open, not walls. The traced wall line on the outer side of the west one stops short, at about (170, 227): the wall goes on along the rock to the cut at (184, 219).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
+   },
+   "outputs": {
+    "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6"
+   }
+  }
+ ]
+}

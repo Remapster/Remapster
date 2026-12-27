@@ -1,0 +1,68 @@
+{
+ "format": "remapster-findings/2",
+ "map": "174/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:27Z",
+   "reviewed": {
+    "decor.svg": "e36b932cf5a01a25c671588b639dd2177ed1f64f",
+    "drawing.svg": "2597fc44e8b05acf7f45bf951800549d218d75dc",
+    "labels.json": "1a1e5a22d5f5eb554e8224bb646d09edced51469",
+    "map.svg": "f89a218d84901625ab9a4bad55eab04d68d83f0f"
+   },
+   "coverage": {
+    "H-6": "hall runs on north past the cut and fades, both walls continue; west and middle boulder leave the hall open",
+    "I-6": "only the north wall of the way to the north-east clips the corner, on the edge of the data's floor",
+    "H-7": "walls follow the rock, east boulder clear of the wall; the drop arrow's head lies on the lower way with room around it; the 1.2 yalm drop listed at (1026, 836) is the side of a boulder",
+    "J-6": "the way to 174/2 has its true width, open at the cut, runs on and fades; the low rock in b4 is rightly left out",
+    "J-7": "south wall of the bend lies on the edge of the data's floor, corner round and closed",
+    "I-7": "lower chamber as in the data; the drops listed at (1122, 906) and (1126, 900) are the foot of a rock bulge at the wall, no ledge needed",
+    "H-8": "ledge meets both walls, dashed foot of the rock matches the lower floor's edge in the data; the ledge's shadow is missing in the west (finding). Arrow crosses the edge from the terrace down; drops listed near (1050, 1028), (1054, 1038) and (1074, 1074) are rock at the wall's foot",
+    "I-8": "the climbing way is open from the lower way round to the terrace, both walls on the data's edge; the inner rock rightly has no hole mark",
+    "H-9": "side bay and narrow tunnel as in the data and on the game map; no wall at the zone line",
+    "I-9": "only the bottom of the climbing way's bend, its wall whole",
+    "H-10": "tunnel follows the data round the bend to the east, past where the game map stops; both walls whole",
+    "I-10": "the way runs on past the cut at u 1088 and fades, open at its end",
+    "H-11": "south wall of the bend on the data's edge, nothing else here",
+    "I-11": "exit arrow starts just past the end of the drawn way and points to the name; tip and name clear of lines"
+   },
+   "summary": "The map is clean and complete: the hall, the loop, the terrace and the south tunnel follow the data, and all three ways out are open. Nothing keeps a player from finding the way. One blemish: the shadow under the terrace ledge is there only at its east end."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/b1",
+   "box": [
+    990,
+    936,
+    1040,
+    972
+   ],
+   "ids": [
+    "drops",
+    "ledge-tc8159"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The terrace ledge has no shadow along its western half",
+   "text": "H-06 asks for a soft shadow along the foot of every drop. Under ledge-tc8159 it shows only at the east end, from about x 1030 to 1056. From the west wall at (992, 970) to about x 1027 the floor below the line keeps the plain colour, and the mask rm-drops is 0 there. The drop is just as high in the west: 21.7 yalm above and 9.8 below at x 1000, 21.3 and 9.1 at x 1010, 21.5 and 8.8 at x 1018. Right would be the same shadow on the lower ground, north of the line, from wall to wall. Also in: H-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

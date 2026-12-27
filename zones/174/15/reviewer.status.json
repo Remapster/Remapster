@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d7f65c0d5c8bdedec3f7599e6a0768cec73a68f1",
+      "drawing.svg": "3b3809630d35bcfb290922604be025fff4606930",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a941615e94b399b5a52a295f33bdf9810e04d842"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-5/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The climb to the north-west passage has no height tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+      "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+      "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+     },
+     "cartographer": {
+      "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+      "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+      "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+      "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+      "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+     },
+     "decorator": {
+      "drawing.svg": "3b3809630d35bcfb290922604be025fff4606930",
+      "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+      "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+      "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+      "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+      "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
