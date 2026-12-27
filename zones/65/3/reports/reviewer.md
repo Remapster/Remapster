@@ -1,9 +1,9 @@
-# Review r0 of map 65/3 (Mamook), after the second zone review
+# Review r0 of map 65/3 (Mamook), after the third zone review
 
-F008, F010 and F011 are fixed. F006 stays open for one point, the colour of the streams (`rm-f-pond`, as on 65/1). F001, the arrow, waits for the editors. One new low finding: the old front walls double the fronts of the houses.
+F006 is fixed: both streams have the pond colour. F001, the arrow, waits for the editors. F012, the doubled fronts of the four houses, is low and still open, as the cartographer has not run.
 
 What I am unsure of:
 
-- **The south-east side of the west stream (F-8).** With the water drawn, about 900 square yalms of the court look out of reach: the stream lies on one side, the 2 yalm bank wall-31 and the terrace on the others. In my last review I wrote that the court stays in one piece; that was wrong. By the heights the banks of the bed are gentle, so people may well wade across, but the data has no walked floor in the bed. Somebody should try it in the game.
+- **The ground south-east of the west stream (F-8).** The drawing closes it off with the stream, the bank wall-31 and the terrace. People may well wade across the stream, but the data has no walked floor in the bed. Somebody should try it in the game.
 - **Whether the streams should be water at all.** The game map shows none. I follow the zone review.
-- **Likeness to 65/1.** My sandbox holds 65/3 only, so I checked the houses against the description in F008, not against the other map.
+- **Likeness to 65/1.** My sandbox holds 65/3 only, so I checked the class of the fill, not the look of the two maps side by side.

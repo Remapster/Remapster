@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -264,7 +264,38 @@
    "at": "2026-12-27",
    "why": "zone review r2",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "0105bbf7280f1f3f7e0ce218a932054ba4a48af0",
+      "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "aa8196cf0173883a5ee36dc4641fb316e7ab0335"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-9/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrow is too big for the chamber and bleaches the lines under it"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "G-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The old front walls double the new fronts of the four houses"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -277,7 +308,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     },
+     "cartographer": {
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     },
+     "decorator": {
+      "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62",
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -330,6 +389,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 4 started: zone review r2; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

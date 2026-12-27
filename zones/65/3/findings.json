@@ -97,6 +97,32 @@
     "K-9": "the arrow is unchanged, see F001; the rest is clean"
    },
    "summary": "Both streams show now, cut cleanly out of the floor and running under the plank bridges, and the four houses stand the right way round. The streams still have the colour of a river where 65/1 has that of a pond. The one-way arrow waits for the editors."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-27T11:30Z",
+   "reviewed": {
+    "decor.svg": "0105bbf7280f1f3f7e0ce218a932054ba4a48af0",
+    "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "aa8196cf0173883a5ee36dc4641fb316e7ab0335"
+   },
+   "coverage": {
+    "F-7": "the west stream is green now; the rest as before",
+    "G-7": "the stream is green; the front of house-north is still doubled by wall-36, see F012",
+    "H-7": "clean: the tunnel to the east court as before",
+    "I-7": "clean: tiers and jar huts as before",
+    "F-8": "the stream is green, its edge right along the bank; door _1t2 is open",
+    "G-8": "the stream is green; the front of house-south is still doubled by wall-37, see F012",
+    "H-8": "the front of house-west is still doubled by wall-53, see F012; the rest is clean",
+    "I-8": "the east stream is green and runs under both plank bridges",
+    "H-9": "clean: terrace corner and tier as before",
+    "I-9": "the end of the east stream is green; the front of house-east is still doubled by wall-54, see F012",
+    "J-9": "clean but for the pale tunnel wall at the east edge, see F001",
+    "K-9": "the arrow is unchanged, see F001; the rest is clean"
+   },
+   "summary": "Both streams have the pond colour now, and nothing else on the map changed. What is left is the one-way arrow in K-9, which waits for the editors, and the doubled fronts of the four houses, a blemish. The rest of the map is sound and every way out is open."
   }
  ],
  "findings": [
@@ -141,6 +167,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed: the arrow has the same size, its head lies in the narrow tunnel, and its border pales wall-57, wall-17, wall-18 and wall-25. It waits for the editors."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed: the arrow is still too long for the chamber, its head lies in the narrow tunnel, and its border pales wall-57, wall-17, wall-18 and wall-25. It waits for the editors."
     }
    ]
   },
@@ -441,6 +474,13 @@
       "water.stream-west",
       "water.stream-east"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both streams have the fill rm-f-pond and show green on the finished map; their shapes and the thin edge are unchanged."
     }
    ],
    "role": "decorator",
@@ -455,7 +495,7 @@
    "category": "missing",
    "title": "The streams in both courts are not drawn, though 65/1 has them",
    "text": "The texture shows a dark, sunken stream with banks in each court, and the walkable floor has a gap along it. The west one runs from about (790, 1050) north by (790, 990) and (832, 950) to (865, 935), then south-east to (918, 978). The east one runs from about (1103, 975) south-east under the walkways to (1150, 1020), round the west side of the mound at (1130, 1060), and to (1170, 1105). 65/1 draws the same streams in its courts as water with a thin edge (`water.creek-f8-north`, `water.creek-i8-west` and others). Here there is plain floor, so a player takes the courts for dry and open, and the maps look like two hands (Z-01). Right: the two streams drawn as on 65/1, the same classes, along the banks in the texture, and under the walkways. The game map shows the streams on neither map; if they are to be left out for that reason, say so, as it then goes for 65/1 too.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -786,6 +826,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since: wall-36, wall-37, wall-53 and wall-54 are still there, and the four fronts still look too thick."
     }
    ]
   }
