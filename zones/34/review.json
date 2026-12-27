@@ -18,6 +18,18 @@
     "34/15": 2,
     "34/16": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:45Z",
+   "reviewed": {
+    "34/1": "920f985b1ab9413cafc7d0e47fc373550a4d8f5a",
+    "34/15": "54f10af2f73504f2441e91de78f5896d33b7089c",
+    "34/16": "ba51821cf12664f5c4ed983895b043e6ac66f7cb"
+   },
+   "summary": "Both findings are fixed, and nothing new turned up on the changed maps. 34/15 and 34/16 now show the shaft in the tower centres and the ring in the hexagon rooms the same way.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -41,7 +53,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The open corners of the shaft in the five tower centres are drawn as floor",
@@ -53,6 +65,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five tower centres on 34/16 have four closed pit outlines (wall-116 to wall-135) over the open corners of the texture; platform, middle square and the four bridges stay floor. The outer edge lies 18 px from the centre, on 34/15 17 px: 1 px apart, which nobody sees."
     }
    ]
   },
@@ -69,7 +88,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ring in the five hexagon rooms is on map 34/16 only",
@@ -81,6 +100,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five hexagon rooms on 34/15 have the ring, with the px, size and classes of 34/16, and it lies on the ring in the texture."
     }
    ]
   }
