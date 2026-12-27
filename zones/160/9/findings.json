@@ -1,0 +1,73 @@
+{
+ "format": "remapster-findings/2",
+ "map": "160/9",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:59Z",
+   "reviewed": {
+    "decor.svg": "6166267269ef5b93af618ebc9cceeb121b512bd6",
+    "drawing.svg": "3ae559b9a73db5e9a5b1be427f6009ceec3d8c43",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c3e358f05dbbff0ecdec8d29b58647b0c5f43ed2"
+   },
+   "coverage": {
+    "I-5": "north end of the round chamber: one clean uneven line, nothing else here",
+    "H-6": "north-west bend and west tunnel of the ring: walls join, the way is open",
+    "I-6": "chamber and east tunnel of the ring: walls closed, rock core whole, the way is open",
+    "E-7": "only the north wall of the pool chamber touches the cell: clean",
+    "D-8": "west end of the pool, the hollow: water as on the game map, wall closed round it",
+    "E-8": "pool and shore lie as on the game map; the drops listed inside are its bed and banks, under the water, so they need no line",
+    "F-7": "dead end in the west: closed and smooth, as on the game map",
+    "G-7": "tunnel and turn to the south open, walls join; the rock at (868, 852) is a small bend in the wall, which is enough for its drop",
+    "F-8": "tunnel to the pool: open from end to end, two clean walls",
+    "G-8": "west crossing: all four ways open, both rock cores closed",
+    "H-7": "north crossing open to all sides; its stone lantern is rightly left out, the game map has none",
+    "I-7": "south-east bend of the ring: walls closed, way open",
+    "H-8": "north-south tunnel and its west branch open; the rock at (1036, 964) shows as a small bend, enough for it",
+    "I-8": "climbing tunnel: both walls clean, way open, rightly no stairs; no change of tone along the climb, see the finding",
+    "J-7": "passage to map 160/7 open, no line across; floor and walls run on without a seam and fade out",
+    "J-8": "bend of the climbing tunnel: both walls clean, way open",
+    "G-9": "south-west bend: walls closed, way open",
+    "H-9": "south crossing open to all sides; its stone lantern is rightly left out, the game map has none",
+    "H-10": "end of the short tunnel south: closed and round, as on the game map",
+    "I-9": "foot of the climbing tunnel: walls join, way open; the climb begins here with no change of tone, see the finding in I-8"
+   },
+   "summary": "The map is right and complete: the tunnels, the three rock cores, the pool and the passage to map 160/7 lie as in the data and on the game map, every way is open and every wall joins. The one fault is for compose: the east tunnel climbs about 30 yalm and shows no change of tone."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-8/c3",
+   "box": [
+    1100,
+    928,
+    1300,
+    1138
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The long climb in the east tunnel has one flat tone",
+   "text": "The east tunnel rises from about -15 yalm at (1100, 1119) to about 14 at the passage to map 160/7 (1280, 928), by the height map. On the finished map the floor has the same colour at its foot, in the middle and at the top: #eac883, the colour of the main floor. H-02 asks that a long ramp goes from shade to shade along its length. Right would be the plain tone at the foot and lighter shades up to the passage, with the fading piece past it in the last shade. The cartographer reports (handoff ramp-tone) that a highest point of 16 and a split floor changed nothing, so it is not for the drawing. Also in: I-9, J-8, J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
