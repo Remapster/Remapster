@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,6 +38,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0ef711a79c5f565a666bff601337d5e338418dd2",
+    "edges.geojson": "cc8e33600f80fdcd8de60da0a8ee95042bd07260",
+    "features.geojson": "a32610766c953ed5208aaec4ea36bea9c09e069d",
+    "frame.json": "5d277f450c67d85683d3e75c57947ab0599ef368",
+    "trim.json": "43ac1680bedd6761847f83f5348c8c4e98b3cb00",
+    "walkable.geojson": "300c102407ef94cfa9932a50a06fc44fc9d72167"
+   }
   }
  ],
  "handoff": [
@@ -61,7 +74,7 @@
   },
   {
    "id": "dais-stairs-na",
-   "text": "What dais-ramps calls a ramp is a short flight of about eight steps in 3D and in the texture. It is drawn as four stair lines, 4 px apart. The game map draws a small square there. The same holds at (849, 1024), (977, 1280) and (1199, 1152). F001 calls it a smooth ramp; the 3D view from (1070, 897), yaw 10, pitch -35, height 2.6 shows the treads and risers.",
+   "text": "What dais-ramps calls a ramp is a short flight of about eight steps in 3D and in the texture. It is drawn as four stair lines, 4 px apart. The game map draws a small square there. The same holds at (849, 1024), (977, 1280) and (1199, 1152). See F001, accepted.",
    "applies_to": {
     "box": [
      1058,

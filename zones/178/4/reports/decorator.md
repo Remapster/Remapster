@@ -1,7 +1,9 @@
-# Decorator, map 178/4, round r1
+# Decorator, map 178/4, round r2
 
-- **F001, refused**: the way up to each dais is a flight of about eight steps, not a smooth ramp. The 3D view shows treads and risers, and the height map climbs in small jumps. The sixteen stair lines stay (F-08).
-- **F002, fixed**: the two standing stones are left out.
+No open findings. The floorplan changed: the 24 small side rooms now have eight sides (F003). None of the decor touches them, so nothing of mine changed.
+
+- **F001**: refused in r1, and the reviewer agreed. The stair lines stay.
+- **F002**: fixed in r1. The standing stones stay out.
 
 ## The map
 
@@ -13,4 +15,4 @@
 
 ## Unsure
 
-- How the platforms should look on the whole zone (Z-01). I see only this map. The same stair lines on the other maps would agree with the data, if the model is the same there.
+- Nothing on this map. If the platforms on the other maps of the zone are the same model, they need the same stair lines (Z-01).
