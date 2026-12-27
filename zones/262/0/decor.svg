@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="south-west" data-name="South-West">
+<path id="bank.west.w" data-layer="decorations" class="rm-s-decoration" d="M458 1032 L454 1008 L442 986 L426 964 L414 938 L408 908"/>
+<path id="coast.west" data-layer="decorations" class="rm-s-decoration" d="M524 1288 L508 1272 L500 1256 L482 1244 L460 1240 L444 1224 L422 1216 L396 1206"/>
+<path id="wood.south-west" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M455 1112 L485 1128 L530 1140 L560 1128 L590 1135 L596 1158 L580 1182 L558 1192 L570 1215 L562 1242 L535 1258 L508 1234 L490 1202 L455 1168 L424 1145 Z"/>
+<path id="wood.south-centre-west" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M670 1198 L692 1215 L702 1245 L726 1258 L712 1290 L704 1322 L665 1346 L654 1320 L680 1290 L670 1255 L648 1215 Z"/>
+<path id="wood.south-tip" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M655 1396 L666 1425 L652 1455 L622 1475 L590 1486 L562 1470 L585 1435 L610 1420 L635 1418 Z"/>
+<path id="wood.sand-island" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M768 1380 L800 1375 L860 1400 L872 1440 L850 1500 L800 1505 L756 1476 L745 1430 Z"/>
+<use id="palm.south-west" data-layer="decorations" href="#rm-palm" x="584.2" y="1273.5" width="45.6" height="49.4"/>
+</g>
+<g id="north-east" data-name="North-East">
+<path id="bank.north-east.e" data-layer="decorations" class="rm-s-decoration" d="M1116 693 L1148 686 L1178 680 L1198 666 L1208 642 L1218 620 L1236 602 L1246 576 L1240 534"/>
+<path id="bank.east.e" data-layer="decorations" class="rm-s-decoration" d="M1486 1184 L1490 1204 L1502 1222 L1514 1242 L1522 1270"/>
+<path id="wood.north-east" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M1330 480 L1355 495 L1355 530 L1386 545 L1376 590 L1370 640 L1350 672 L1310 700 L1280 716 L1230 702 L1225 660 L1245 633 L1265 640 L1265 605 L1300 580 L1285 550 L1300 505 Z"/>
+<path id="wood.east" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M1370 688 L1392 715 L1392 735 L1425 750 L1452 790 L1440 830 L1445 852 L1470 868 L1500 858 L1465 825 L1475 800 L1530 794 L1570 805 L1580 775 L1600 750 L1624 780 L1622 805 L1654 820 L1642 880 L1628 930 L1592 962 L1560 986 L1510 986 L1490 956 L1505 930 L1470 902 L1445 952 L1420 946 L1400 906 L1350 898 L1310 890 L1284 865 L1315 835 L1312 800 L1240 786 L1235 745 L1280 733 L1325 744 L1335 705 Z"/>
+</g>
+<g id="south-centre" data-name="South Centre">
+<path id="water.sea-and-rivers" data-layer="water" class="rm-f-water" fill-rule="evenodd" d="M800 1266 L798 1267 L791 1266 L789 1265 L779 1261 L769 1266 L768 1266 L761 1267 L749 1268 L745 1296 L717 1300 L713 1328 L687 1331 L684 1333 L682 1356 L684 1371 L682 1392 L683 1401 L682 1416 L684 1428 L698 1430 L715 1429 L717 1426 L718 1415 L717 1388 L719 1370 L723 1366 L748 1364 L750 1340 L752 1335 L772 1333 L783 1334 L825 1334 L833 1334 L835 1335 L843 1339 L847 1339 L848 1338 L855 1334 L864 1335 L872 1335 L874 1338 L876 1357 L874 1368 L874 1393 L876 1403 L874 1424 L875 1433 L874 1443 L877 1465 L873 1488 L860 1492 L859 1500 L860 1500 L848 1514 L828 1523 L798 1519 L768 1500 L738 1484 L702 1490 L668 1485 L634 1496 L601 1487 L572 1493 L545 1481 L528 1462 L524 1440 L525 1440 L524 1422 L527 1400 L550 1396 L557 1397 L560 1396 L561 1396 L563 1393 L563 1335 L563 1334 L561 1333 L560 1333 L557 1333 L551 1333 L528 1329 L524 1306 L524 1288 L508 1272 L500 1256 L482 1244 L460 1240 L444 1224 L422 1216 L396 1206 L300 1216 L160 1250 L0 1300 L0 2048 L2048 2048 L2048 1460 L1800 1476 L1640 1458 L1500 1470 L1414 1450 L1398 1436 L1378 1428 L1352 1425 L1337 1426 L1328 1424 L1324 1402 L1324 1395 L1324 1393 L1324 1391 L1322 1389 L1321 1389 L1261 1389 L1258 1391 L1257 1392 L1249 1394 L1240 1394 L1233 1391 L1230 1383 L1230 1353 L1229 1333 L1212 1330 L1202 1328 L1198 1319 L1198 1316 L1199 1307 L1198 1305 L1195 1302 L1198 1288 L1197 1275 L1197 1273 L1198 1265 L1199 1262 L1198 1253 L1198 1250 L1198 1249 L1197 1245 L1198 1226 L1197 1206 L1193 1203 L1168 1201 L1166 1197 L1166 1185 L1168 1176 L1178 1174 L1208 1175 L1209 1174 L1217 1174 L1222 1177 L1224 1178 L1230 1179 L1237 1175 L1239 1174 L1248 1174 L1252 1173 L1273 1175 L1286 1175 L1287 1175 L1296 1173 L1319 1173 L1322 1173 L1331 1175 L1343 1174 L1355 1173 L1357 1170 L1358 1148 L1360 1144 L1388 1140 L1390 1116 L1392 1112 L1406 1110 L1417 1112 L1418 1120 L1432 1132 L1438 1152 L1434 1176 L1438 1200 L1452 1220 L1476 1236 L1500 1250 L1522 1270 L1514 1242 L1502 1222 L1490 1204 L1486 1184 L1485 1164 L1486 1143 L1485 1132 L1486 1111 L1485 1100 L1486 1079 L1485 1046 L1481 1043 L1459 1042 L1456 1040 L1452 1012 L1427 1010 L1424 1008 L1420 980 L1408 978 L1389 980 L1387 983 L1384 1009 L1356 1012 L1354 1036 L1356 1051 L1353 1071 L1350 1074 L1324 1076 L1322 1101 L1320 1105 L1311 1105 L1286 1107 L1251 1106 L1247 1106 L1241 1106 L1235 1108 L1225 1106 L1202 1106 L1198 1101 L1196 1045 L1193 1043 L1170 1042 L1166 1037 L1166 994 L1164 981 L1136 977 L1134 973 L1133 950 L1131 948 L1119 947 L1111 946 L1109 945 L1101 941 L1090 945 L1087 946 L1080 945 L1072 945 L1070 941 L1069 925 L1071 903 L1071 892 L1071 891 L1070 890 L1068 886 L1070 872 L1070 868 L1069 857 L1069 855 L1071 846 L1071 841 L1070 834 L1071 833 L1071 824 L1076 822 L1098 821 L1101 818 L1103 807 L1102 806 L1103 799 L1103 795 L1103 793 L1101 783 L1101 760 L1101 758 L1103 750 L1103 748 L1102 738 L1103 737 L1101 733 L1102 700 L1104 695 L1116 693 L1148 686 L1178 680 L1198 666 L1208 642 L1218 620 L1236 602 L1246 576 L1240 534 L1222 570 L1204 592 L1186 608 L1180 628 L1166 642 L1136 646 L1112 658 L1071 659 L1067 662 L1066 688 L1067 697 L1068 719 L1066 727 L1066 752 L1068 763 L1065 784 L1061 786 L1039 787 L1035 791 L1034 816 L1036 827 L1035 834 L1034 843 L1034 845 L1035 848 L1037 855 L1035 863 L1034 866 L1035 875 L1035 878 L1034 887 L1034 900 L1034 903 L1034 912 L1036 923 L1033 943 L1030 946 L1004 948 L1002 972 L1004 987 L1001 1007 L998 1010 L972 1012 L970 1037 L968 1041 L943 1042 L933 1044 L914 1042 L911 1040 L911 1031 L910 1023 L914 1017 L914 1016 L915 1010 L913 1006 L910 1001 L911 992 L911 987 L910 979 L909 976 L909 953 L910 947 L911 942 L911 941 L910 930 L909 925 L910 906 L909 886 L905 883 L883 882 L879 880 L878 870 L878 828 L880 823 L906 821 L909 819 L910 798 L909 780 L911 775 L910 774 L910 773 L911 763 L910 761 L907 758 L910 744 L909 731 L909 729 L910 721 L911 718 L910 709 L910 706 L911 705 L909 701 L910 667 L912 664 L915 662 L938 661 L940 659 L942 613 L944 613 L958 624 L982 624 L1002 610 L1020 594 L1030 568 L1050 548 L1068 526 L1076 498 L1072 466 L1054 502 L1042 522 L1022 538 L1008 560 L1000 582 L984 594 L910 595 L907 599 L904 625 L879 627 L876 629 L874 652 L876 667 L874 688 L876 699 L875 706 L874 716 L874 717 L875 720 L877 727 L875 734 L874 737 L874 744 L874 774 L874 782 L870 786 L844 788 L842 812 L844 827 L841 847 L838 850 L812 852 L810 878 L806 882 L787 884 L776 882 L768 881 L762 882 L760 881 L747 877 L739 881 L738 882 L729 882 L721 881 L718 877 L717 710 L716 709 L717 690 L710 664 L705 636 L700 610 L686 588 L662 572 L618 556 L634 582 L652 608 L668 636 L680 664 L685 690 L682 712 L684 729 L682 748 L684 761 L682 780 L684 795 L682 816 L684 827 L682 848 L684 859 L682 880 L684 891 L682 912 L683 921 L684 943 L682 951 L682 976 L684 987 L681 1008 L677 1010 L652 1012 L650 1038 L646 1042 L639 1042 L626 1042 L623 1043 L617 1045 L611 1043 L607 1042 L588 1042 L585 1042 L579 1042 L569 1043 L561 1044 L548 1042 L525 1044 L523 1047 L521 1072 L517 1074 L504 1074 L496 1072 L494 1064 L484 1044 L482 1018 L478 994 L464 972 L444 954 L428 934 L408 908 L414 938 L426 964 L442 986 L454 1008 L458 1032 L458 1096 L459 1106 L462 1109 L522 1110 L555 1109 L557 1106 L558 1083 L560 1080 L564 1078 L569 1079 L582 1079 L584 1078 L592 1076 L596 1077 L600 1078 L606 1078 L615 1077 L619 1078 L627 1079 L638 1078 L644 1077 L662 1078 L683 1077 L685 1074 L686 1052 L688 1048 L714 1045 L717 1042 L718 1022 L717 972 L718 951 L717 940 L720 920 L731 918 L778 918 L789 917 L810 918 L821 917 L837 918 L841 920 L841 928 L842 935 L841 938 L837 949 L841 956 L842 958 L843 967 L844 979 L846 981 L869 982 L874 987 L874 1008 L876 1019 L873 1039 L870 1042 L844 1044 L842 1068 L844 1081 L843 1103 L842 1112 L843 1169 L846 1173 L869 1174 L874 1178 L874 1185 L874 1196 L874 1197 L874 1198 L877 1207 L875 1214 L874 1217 L875 1224 L875 1230 L873 1255 L873 1263 L871 1265 L864 1266 L848 1266 L837 1268 L816 1266 L805 1268 Z M1005 1427 L1004 1424 L1004 1423 L1001 1421 L943 1421 L942 1421 L941 1423 L941 1424 L941 1427 L941 1434 L937 1456 L921 1458 L912 1456 L910 1453 L910 1431 L909 1424 L910 1406 L909 1356 L910 1335 L909 1324 L910 1303 L909 1272 L911 1255 L911 1245 L911 1243 L910 1241 L907 1238 L910 1224 L909 1211 L909 1209 L910 1204 L911 1198 L911 1196 L910 1186 L911 1185 L909 1181 L910 1162 L909 1142 L905 1139 L883 1138 L879 1136 L878 1126 L877 1098 L880 1080 L890 1078 L901 1078 L906 1082 L907 1105 L909 1109 L921 1110 L929 1110 L931 1111 L939 1115 L943 1115 L945 1114 L951 1110 L960 1110 L971 1109 L973 1106 L974 1083 L976 1079 L987 1078 L1023 1078 L1036 1076 L1038 1054 L1037 1036 L1039 1016 L1043 1014 L1051 1014 L1065 1016 L1066 1025 L1066 1040 L1067 1049 L1068 1075 L1070 1077 L1093 1078 L1098 1082 L1100 1139 L1102 1141 L1125 1142 L1130 1146 L1132 1199 L1130 1212 L1132 1235 L1134 1237 L1157 1238 L1162 1242 L1162 1250 L1162 1260 L1162 1261 L1162 1262 L1165 1271 L1163 1276 L1162 1281 L1162 1300 L1162 1303 L1163 1337 L1162 1350 L1162 1360 L1162 1361 L1163 1369 L1162 1384 L1159 1391 L1152 1394 L1143 1394 L1135 1392 L1134 1391 L1131 1389 L1070 1389 L1070 1391 L1069 1395 L1064 1425 L1055 1426 L1046 1433 L1036 1446 L1034 1447 L1034 1453 L1033 1456 L1030 1458 L1016 1458 L1007 1456 L1004 1434 Z"/>
+<use id="palm.south-centre" data-layer="decorations" href="#rm-palm" x="1008" y="1394" width="48" height="52" transform="translate(2064 0) scale(-1 1)"/>
+</g>
+<g id="north-centre" data-name="North Centre">
+<path id="bank.north.e" data-layer="decorations" class="rm-s-decoration" d="M944 613 L958 624 L982 624 L1002 610 L1020 594 L1030 568 L1050 548 L1068 526 L1076 498 L1072 466"/>
+<path id="bank.north-east.w" data-layer="decorations" class="rm-s-decoration" d="M1112 658 L1136 646 L1166 642 L1180 628 L1186 608 L1204 592 L1222 570 L1240 534"/>
+<path id="wood.north-centre" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M1188 430 L1226 440 L1226 465 L1200 505 L1195 525 L1168 560 L1125 590 L1094 640 L1045 652 L1014 625 L1040 606 L1064 598 L1060 565 L1085 540 L1110 520 L1108 480 L1150 465 L1160 445 Z"/>
+<use id="palm.north-centre" data-layer="decorations" href="#rm-palm" x="970" y="624" width="48" height="52" transform="translate(1988 0) scale(-1 1)"/>
+</g>
+<g id="north" data-name="North">
+<path id="bank.north-west.e" data-layer="decorations" class="rm-s-decoration" d="M716 709 L717 690 L710 664 L705 636 L700 610 L686 588 L662 572 L618 556"/>
+<path id="bank.north.w" data-layer="decorations" class="rm-s-decoration" d="M984 594 L1000 582 L1008 560 L1022 538 L1042 522 L1054 502 L1072 466"/>
+<path id="wood.north" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M750 446 L772 465 L772 490 L795 498 L840 508 L880 505 L896 480 L915 455 L950 468 L1000 464 L1014 485 L985 500 L955 515 L925 550 L890 578 L850 590 L800 576 L745 596 L690 560 L688 510 L720 475 Z"/>
+<use id="palm.north" data-layer="decorations" href="#rm-palm" x="936" y="518" width="48" height="52"/>
+</g>
+<g id="south-east" data-name="South-East">
+<path id="bank.east.w" data-layer="decorations" class="rm-s-decoration" d="M1418 1120 L1432 1132 L1438 1152 L1434 1176 L1438 1200 L1452 1220 L1476 1236 L1500 1250 L1522 1270"/>
+<path id="coast.south-east" data-layer="decorations" class="rm-s-decoration" d="M1352 1425 L1378 1428 L1398 1436 L1414 1450"/>
+<path id="wood.south-east" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M1415 1240 L1432 1260 L1470 1254 L1484 1285 L1506 1305 L1522 1360 L1495 1386 L1460 1366 L1420 1350 L1392 1362 L1370 1312 L1370 1284 L1400 1270 Z"/>
+<use id="palm.south-east" data-layer="decorations" href="#rm-palm" x="1352" y="1348" width="48" height="52"/>
+</g>
+<g id="west" data-name="West">
+<path id="bank.north-west.w" data-layer="decorations" class="rm-s-decoration" d="M682 712 L685 690 L680 664 L668 636 L652 608 L634 582 L618 556"/>
+<path id="bank.west.e" data-layer="decorations" class="rm-s-decoration" d="M494 1064 L484 1044 L482 1018 L478 994 L464 972 L444 954 L428 934 L408 908"/>
+<path id="wood.north-west" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M605 574 L632 590 L638 625 L636 655 L655 675 L660 720 L665 760 L662 800 L640 825 L610 845 L575 880 L540 915 L505 908 L465 902 L440 865 L445 835 L490 840 L520 838 L512 790 L515 735 L495 712 L480 765 L436 765 L430 700 L455 665 L490 655 L485 620 L520 604 L560 605 L585 590 Z"/>
+<path id="wood.west" data-layer="decorations" class="rm-s-wood" data-tree="canopy" d="M505 922 L530 935 L538 965 L546 995 L525 1018 L500 1004 L484 960 Z"/>
+</g>
+</svg>
