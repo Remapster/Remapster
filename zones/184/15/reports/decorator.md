@@ -16,3 +16,7 @@ Unsure of:
 ## Round r1
 
 The cartographer closed the end of the spiral stairs' top turn with a ledge at y 1024 (F001). The treads stop short of it and keep clear, so the decor and the label are unchanged. Only the note on the treads in `handoff.json` now says ledge in place of open edge.
+
+## Round r2
+
+The cartographer drew the whole map anew with built walls (F002). All treads are fitted to the new walls, at the same places; the flight K-6 to K-7 is a little shorter, as the hall now begins higher up. The ends of the tower outline meet the new walls. The label is unchanged. Nothing was open for the decorator.

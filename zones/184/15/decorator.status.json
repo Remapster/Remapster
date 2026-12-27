@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,30 @@
     "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
     "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4e7ce4b30d08f605b6e11564a97b9fb51a1956ba",
+    "edges.geojson": "3ad8c1594483b1f7ab903d515ca10fc9370e105f",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "tower-outline",
-   "text": "The pale outline of the tower is on the game map only; the data has no shape for it. It is traced from the game map, at half opacity, and stops at the walls of the ways and the cell it meets, as there. It is no wall and nobody walks to it.",
+   "text": "The pale outline of the tower is on the game map only; the data has no shape for it. It is traced from the game map, at half opacity, and stops at the walls of the ways and the cells it meets, as there. It is no wall and nobody walks to it.",
    "applies_to": {
     "box": [
      490,
@@ -124,6 +142,23 @@
    },
    "outputs": {
     "decor.svg": "215beeca9a67382d6fc0db63fbc74860e3011f53",
+    "labels.json": "81a0b789069b444df20bf801149eb4c521f98349"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4e7ce4b30d08f605b6e11564a97b9fb51a1956ba",
+    "edges.geojson": "3ad8c1594483b1f7ab903d515ca10fc9370e105f",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+   },
+   "outputs": {
+    "decor.svg": "051a88e5cf903ae7af2f63af0c6c1e310d87e194",
     "labels.json": "81a0b789069b444df20bf801149eb4c521f98349"
    }
   }
