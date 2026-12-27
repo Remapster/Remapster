@@ -38,6 +38,23 @@
     "F-12": "The fork is there, closed on the east, both mouths open, no seam at x 704. The south arm's blind end fades like an open one: new finding for compose."
    },
    "summary": "The fork past the passage is now drawn as on the game map, with both arms, and it joins the tunnel without a seam. The chamber, anteroom and tunnel are unchanged and right. What is left is a blemish for compose: the blind south arm fades out as if it led on."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T10:24Z",
+   "reviewed": {
+    "decor.svg": "0f9f03eee91799e58112f6dfa4069509babc9ff3",
+    "drawing.svg": "00e858078b96214902a3353cf768345379d0df46",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b5e6037737c00a28ba65ec1a356c4530cb7037b2"
+   },
+   "coverage": {
+    "F-11": "The north arm is as before: it turns east and fades out open towards the large cave of 193/15, which is right.",
+    "E-12": "Unchanged: chamber, neck, door _5d0 and tunnel are open and clean; _5d1 lies inside the monument and needs no opening.",
+    "F-12": "Fork and mouths are right. wall-4 closes the south arm in the drawing but cannot be seen on the finished map, where the arm still looks open: F002. The two loose ends lint names on wall-4 are fine, they meet the walls compose draws."
+   },
+   "summary": "The map is right up to the passage and the fork past it is drawn as on the game map. One fault is still to be seen: the blind south arm fades out as if it led on. The drawing now closes it with wall-4, but compose fades that wall away, so only compose can mend it (F002)."
   }
  ],
  "findings": [
@@ -115,6 +132,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so on the finished map: the south arm fades out at x 780 to 806, and wall-4, which now closes it in the drawing at x 805, fades with it. F003 of the zone review is the same fault, rated medium there, and its points count here: the game map closes the arm with a round end at about (806, 1568), the walkable floor of 193/15 ends there, and 193/15 draws it closed at (804, 1567), so the two maps disagree. Right: the end by (796, 1560), (806, 1568) and (782, 1579) keeps its wall in full, and the north arm stays open and fading at (802, 1440). compose needs a mark for a closed end in context, or must not fade a wall drawn across one."
     }
    ]
   },
@@ -144,6 +168,13 @@
      "changed": [
       "wall-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "Duplicate of F002, not mended: the arm still looks open on the finished map. The cartographer has done their part with wall-4 and tried four ways, and compose faded each. The way left, the arm on floor-L0, is rightly not taken: it would make floor of 193/15 floor of this map (Z-02). The points of this finding are carried into F002, which is open for compose. Keep wall-4 for that mend."
     }
    ],
    "role": "cartographer",
@@ -161,7 +192,7 @@
    "category": "wrong",
    "title": "The dead end in the south looks like a way on",
    "text": "Past the passage at (704, 1504) the way forks. Both arms of floor-4 fade out at their east end, so both look as if they lead on. Only the north arm does, to the west hall of 193/15. The south arm is a dead end: the game map of 193/14 closes it with a round end at about (806, 1568), the walkable floor of 193/15 ends there, and 193/15 draws it closed at (804, 1567). Right: the south arm ends in a closed wall at about (806, 1568), as on the game map, and does not fade out to nothing there; for example a wall round its end, from about (796, 1560) by (806, 1568) to (782, 1579). The north arm stays open and fading at (802, 1440).",
-   "status": "open"
+   "status": "withdrawn"
   }
  ]
 }

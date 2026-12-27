@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -100,7 +100,30 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "0f9f03eee91799e58112f6dfa4069509babc9ff3",
+      "drawing.svg": "00e858078b96214902a3353cf768345379d0df46",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b5e6037737c00a28ba65ec1a356c4530cb7037b2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-12/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The blind south arm past the passage fades out as if it led on"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -115,7 +138,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+      "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+      "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+     },
+     "cartographer": {
+      "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+      "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+      "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+      "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+      "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+     },
+     "decorator": {
+      "drawing.svg": "00e858078b96214902a3353cf768345379d0df46",
+      "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+      "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+      "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+      "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+      "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -143,6 +194,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
