@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (canal 0.984, channels 0.999; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "canal is the map: walkways at -16 yalm, side tunnels, the hall, and the open canal beds at -20 to -22. channels cuts everything over -18.5 and is only there for the beds where they run under walkways, landings and small bridges: take the hidden walls from it, not a second set of the lines canal has already. Where it cuts off a ramp, a stairway or a tunnel, that is the cut, not a wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beds-under-walkways",
+   "text": "The canal bed (-20 to -22) runs on under the -16 walkway at the canals' ends, through a low arch: at (296,193), (248,239), (232,257), (278,248), (212,280), (271,296), (331,232), and under the hall's west and east landings at (180,280) and (204,280). channels shows it bare. In canal the walkway hides it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-bridges",
+   "text": "Three small arched bridges cross the canal between its walkways, near (248,200), (280,232) and (296,264). The bed passes under each through an arch narrower than the canal. The walkable floor has holes in the bed on both sides of each bridge; brief.md lists water of the same size at three of these spots, while the picture shows plain bed. They are not pits and not things standing there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways-cross",
+   "text": "In F-5 two ways past the exits cross at (184,168). The upper one, floor -8, is the way past z4p0 to Inner Horutoto Ruins: down from the north, then west to (176,168). The lower one is the way past z4p6 to Full Moon Fountain: a landing at -12 from (194.6,168) west, then steps down west and south under the upper one, to (184,176) at about -20. canal shows both, except the lower one under the crossing. Nobody walks on either past the zone line.",
+   "applies_to": {
+    "box": [
+     175,
+     150,
+     202,
+     177
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fountain-drop",
+   "text": "At (194.6,168) the landing past exit z4p6 stands 4 yalms over the walkway east of it (-12 over -16), a sheer wall seen from the walkway and no stairs. By its shape people drop down here when they come from Full Moon Fountain and cannot go back up: a one-way drop, from west to east. I judge this from the shapes only.",
+   "applies_to": {
+    "box": [
+     189,
+     165,
+     199,
+     171
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-heights",
+   "text": "The big hall in F-9: the walkway along its walls is at -12, the two cross walkways (y 272 and 288) at -14, the landings in the west and east at -16 with stairs up to both sides. The north and south basins are at -16.5, the middle basin at -19, with the canal at about -22 running through it from west to east between low walls. The north-south walkway goes down by stairs from -14 to -18 in the middle, where it bridges the canal at (192,280); the bed passes under it, and a small piece there shows in neither trim. The fan shapes beside this walkway are stairs into the north and south basins. The small dark stubs outside the slanted walls are shafts in the wall, no ways.",
+   "applies_to": {
+    "box": [
+     177,
+     261,
+     207,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-to-bed",
+   "text": "Stairs lead from the walkway down to the canal bed near (296.5,204), (247,229), (233,267), (264,298) and (312,278), and in the hall four stairs lead from the north-south walkway into the north and south basins. Over the lower steps of all nine lies a see-through sheet, a mesh named gel01: neither water nor a wall.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-chambers",
+   "text": "The two round chambers at (264,264) and (168,280) and the narrow canals between (232,248) and (278,248) lie at canal bed level (-22) and are reached along the bed. The game map draws none of them. The shape in the middle of each chamber is a massive pillar that my cut goes through; the hole in the floor there is the pillar.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-canal-north",
+   "text": "The curved canal from (296,192) north to (288,184) has a bed in the pictures but no floor in the data, and the game map does not draw it. It is scenery behind the arch at (296,193): no floor. The small dark stubs along the canals' north walls are shafts too.",
+   "applies_to": {
+    "box": [
+     287,
+     181,
+     299,
+     192
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove vaults, ceilings, columns and, in channels only, walkways that canal shows. No shape that the game map draws is missing from canal.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   },
+   "outputs": {
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b"
+   }
+  }
+ ]
+}

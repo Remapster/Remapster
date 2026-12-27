@@ -1,0 +1,90 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "canal",
+   "why": "the walkways, tunnels, side chambers and the big hall, with the canal beds where they lie open; the beds go under walkways and landings in about ten places, which the channels trim shows",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults and ceilings over the canal ways, tunnels and halls"
+    },
+    {
+     "op": "keep",
+     "box": [
+      189.0,
+      163,
+      195,
+      173
+     ],
+     "h": [
+      -20,
+      -9.5
+     ],
+     "why": "floor and wall feet of the landing at -12 past exit z4p6: the cut sits on the walkway at -16 beside it and would take it"
+    },
+    {
+     "op": "cut",
+     "box": [
+      185.7,
+      163,
+      189.8,
+      173
+     ],
+     "h": -10,
+     "why": "vault over the stairway past exit z4p6, east of the upper tunnel"
+    },
+    {
+     "op": "cut",
+     "box": [
+      180,
+      169.7,
+      188,
+      176
+     ],
+     "h": -14,
+     "why": "vault over the stairway past exit z4p6, south of the upper tunnel"
+    },
+    {
+     "op": "cut",
+     "box": [
+      205,
+      226,
+      214.6,
+      238
+     ],
+     "h": -20,
+     "why": "vault over the way past exit z4p4 to Full Moon Fountain"
+    }
+   ]
+  },
+  {
+   "name": "channels",
+   "why": "the canal beds where they run under walkways, landings and little bridges of the canal trim",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      -22.5,
+      -19
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -18.5,
+     "why": "walkways at -16, landings and vaults over the canal beds at -20 to -22"
+    }
+   ]
+  }
+ ]
+}
