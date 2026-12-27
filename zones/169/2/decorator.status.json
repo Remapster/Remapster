@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f9d8d869ce1f63619f06b394dcc15def0efc59fc",
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-water",
+   "text": "No water is drawn. The game map shows none, and in the data and the 3D view the canal beds are bare dark stone: there is no water.webp.",
+   "applies_to": {
+    "box": [
+     461,
+     717,
+     1322,
+     1395
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-is-stairs",
+   "text": "What the brief calls the ramp is a flight of real steps in 3D, and so are the sloping parts of the other ways. All have stair lines; the flat landings between the flights have none.",
+   "applies_to": {
+    "box": [
+     986,
+     1046,
+     1066,
+     1116
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-landings",
+   "text": "compose adds treads of its own where two parallel flights lie up to about 16 px apart. So that the landings stay clear, some flights beside one are a tread shorter than in the data.",
+   "applies_to": {
+    "box": [
+     986,
+     770,
+     1062,
+     830
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-drop-no-arrow",
+   "text": "No red one-way arrow (E-09) at the gaps in the kerbs of the channel in the two big halls. The stencil is 112 px long and the channel 16 px wide, so its head would lie on the terrace across the channel and its tail over the walkways. The same holds in the west hall.",
+   "applies_to": {
+    "box": [
+     1240,
+     1047,
+     1256,
+     1129
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-warp-pad",
+   "text": "The warp pad of the north round room is drawn. Its twin at about (1060, 1056) lies under the stairs from the middle hall, with only some 4 px in sight, so it is left out.",
+   "applies_to": {
+    "box": [
+     1053,
+     1049,
+     1067,
+     1063
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-room-corner",
+   "meant": true,
+   "text": "The small corner is part of the round room under the stairs from the middle hall, which cover the floor between.",
+   "applies_to": {
+    "box": [
+     1036,
+     1061,
+     1052,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-road-bend",
+   "text": "The way past the exit turns east, as in the data. The game map draws it straight on to the north, to about y 722. The label and arrow stand where the game map has them, so the arrow starts above the bend. If the way is to follow the game map, it needs a change in the floorplan.",
+   "applies_to": {
+    "box": [
+     984,
+     728,
+     1026,
+     744
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f9d8d869ce1f63619f06b394dcc15def0efc59fc",
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+   },
+   "outputs": {
+    "decor.svg": "a5a9aa0665c38d3621fb5f6e647ec23872cdfa1e",
+    "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b"
+   }
+  }
+ ]
+}
