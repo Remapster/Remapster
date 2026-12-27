@@ -1,0 +1,202 @@
+{
+ "format": "remapster-findings/2",
+ "map": "262/0",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:51Z",
+   "reviewed": {
+    "decor.svg": "a77723cd7ffbf470d6b8bb44c09f510ff8fbdf2b",
+    "drawing.svg": "9c8cb0f287fd8f687433697b1cccaa22b5eff670",
+    "labels.json": "1836f58c8534281c26869d8500830ef8678fd832",
+    "map.svg": "7af8fb14164625bbbd2fc2a3906eb54338bf5b34"
+   },
+   "coverage": {
+    "F-5": "round clearing and its path south match the ground, clean",
+    "G-5": "river bend, one bank line each side as on the game map, clean",
+    "F-6": "path loop closed all round, dead end in b1 as in the texture",
+    "G-6": "both landings of the crossing are shut by a full dark shore line, raised for compose; paths right",
+    "H-5": "palm and wood as on the game map, river bank clean",
+    "I-5": "river runs to its point, bank lines join; tunnel sides start at the corner",
+    "H-6": "clearing and paths match the texture, clean",
+    "I-6": "landing at wall-35 has the same dark shore line; mouth of exit z7a0 is open, paths clean",
+    "J-5": "exit z7a0: tunnel fades, arrow starts where it ends and points at its name, clean",
+    "J-6": "wood as on the game map, path at the foot clean",
+    "E-6": "tunnel of z7a4 fades out where the arrow starts, wood right",
+    "E-7": "mouth of z7a4 open, ring path has its two sides, clean",
+    "F-7": "path comes down to the landing at wall-78, which has the dark shore line; banks clean",
+    "D-7": "wood and the ring path's west side clean",
+    "D-8": "river arm carried on to a point, banks join, clean",
+    "E-8": "crossing at doors _7a0, _7a1: both landings shut by a dark shore line, else clean",
+    "G-7": "rock wall-27 in the river as on the game map; path ends clean",
+    "G-8": "landing at wall-63 has the dark shore line; the islet of land wall-70 stands between the two path arms, clean",
+    "F-8": "path junction and its island of land clean",
+    "H-7": "crossing at doors _7a4, _7a5: both landings shut by a dark shore line, else clean",
+    "I-7": "landing at wall-30 has the dark shore line; the two dead ends and the junction match the texture",
+    "H-8": "arrow of z7a2 stands on the river and points past the spit, not quite at its name; accepted, as no land there is wide enough",
+    "I-8": "name of z7a2 reads well on the wide river, its letters clear walls 43 and 60",
+    "J-7": "clearing at door _7am (no wall wanted) and the ring path clean",
+    "K-7": "wood as on the game map, east clearing clean",
+    "J-8": "path south and its bends match the texture, clean",
+    "K-8": "north bay of the wide river, one line, clean",
+    "L-8": "wood and river bank clean",
+    "K-9": "river narrows to its outflow, banks join; the leader's dot has clear water round it",
+    "L-9": "leader of Zoldeff River crosses the bank once, as the game map draws it; fine",
+    "D-9": "river's south bank and the wood clean",
+    "E-9": "path junctions closed along both sides, clean",
+    "D-10": "tunnel of z7a6 fades at the coast, arrow goes on over the sea to its name; coast one line, clean",
+    "E-10": "mouth of z7a6 open; the palm's leaves touch wall-12 but the path stays readable",
+    "F-9": "paths round the land piece wall-15 match the texture, clean",
+    "G-9": "crossing at door _7a6: both landings shut by a dark shore line, else clean",
+    "F-10": "landing at wall-4 has the dark shore line, else clean",
+    "G-10": "crossing at door _7a7 as in G-9; banks and paths join, clean",
+    "H-9": "tunnel of z7a2 bends as in the data and brushes wall-51, where the data has them side by side; its mouth is open, clean",
+    "I-9": "banks and the dead end clean",
+    "H-10": "junctions match the texture, no wall across a way",
+    "I-10": "crossing at doors _7a8, _7a9: both landings shut by a dark shore line; the strip south along the river is real, as on the game map",
+    "J-9": "three landings on the river (wall-32, wall-84, wall-86) have the dark shore line; paths clean",
+    "J-10": "path junctions and the dead end in d3 match the texture, clean",
+    "K-10": "dead end of the path and the wood clean",
+    "H-11": "beaches and the palm on the spit as on the game map, coast clean",
+    "I-11": "beach and the strip round to the river join up, coast one line, clean",
+    "J-11": "beach, strip and coast clean",
+    "K-11": "wall-91 runs up into open land as a stub that is no edge; the coast fades out east as on the game map",
+    "D-11": "beach and coast match, clean",
+    "E-11": "wood on the south tip and the river's end clean; the channel south is judged at F-12",
+    "D-12": "coast drawn freely, as the data ends there; sea fades, clean",
+    "E-12": "coast one line, sea full at the shore, clean",
+    "F-11": "sand clearing and its path match the texture; trees keep off the floor",
+    "G-11": "river mouth and both coasts clean",
+    "F-12": "south end of the sand clearing: the opening that drops to -7.6 yalms is drawn as floor; coast flat where the game map has an inlet",
+    "G-12": "coast of the sand clearing's land clean"
+   },
+   "summary": "The paths, clearings, rivers and coasts follow the ground, and the whole reads like the game map. Three things for the cartographer: a stub of wall in open land in the south-east, the opening at the end of the sand clearing that is drawn as plain floor, and a flat coast where the game map has a deep inlet. For the editors: compose draws the shore at the landings as dark as a wall, so the five river crossings look shut."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "K-11/a2",
+   "box": [
+    1348,
+    1350,
+    1360,
+    1428
+   ],
+   "ids": [
+    "wall-91"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-91 runs up into open land and ends there",
+   "text": "After the coast corner at (1352,1425) wall-91 turns north and ends free at (1354,1354). It looks like the edge of the land, but the land goes on behind it: the game map has open ground there with the palm on it, and the texture and height maps only stop there with a straight end of the data. The decorator's coast.south-east already carries the coast on from (1352,1425). Right: end wall-91 at (1352,1425), where that coast begins, and take off only its last points from (1356,1403) to (1354,1354). Its west and south side, (1324,1395) to (1352,1425), stays.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-12/d1",
+   "box": [
+    821,
+    1478,
+    835,
+    1492
+   ],
+   "ids": [
+    "floor-2",
+    "wall-17"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the opening at the south end of the sand clearing is drawn as plain floor",
+   "text": "At (828,1486) the ground falls away from 0.4 yalm at y 1476 to -5.2 at y 1487 and -7.6 at y 1490. The texture shows a dark round shaft, about 12 px wide, and the walkable floor leaves it out, from about (822,1479) to (834,1491). The map has floor-2 over it, with no line, so a player sees flat ground where nobody can walk. There is no known floor below, so by W-12 it is a pit. Right: one closed outline round the opening with data-pit=\"1\", its north edge a bow at about y 1479, its south side on or along wall-17, and floor-2 cut out there. wall-17 may need to reach about 2 px farther south to hold it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-12/b1",
+   "box": [
+    664,
+    1444,
+    752,
+    1500
+   ],
+   "ids": [
+    "wall-26"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the coast runs flat where the game map has a deep inlet",
+   "text": "The game map parts the south-west land from the land of the sand clearing: the river at (700,1428) runs on to the sea between them. The data closes the river with a bank at y 1430 to 1444, so the closed end is right. But south of y 1444 the data has nothing, and there wall-26 is drawn freely and nearly flat at y 1484 to 1490, so the two tips of the game map are lost. Right: let wall-26 bend north into an inlet between about x 680 and 730, up to about y 1450, just behind the bank, so that the land bridge stays narrow and the two tips show.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "G-6/b2",
+   "box": [
+    870,
+    704,
+    914,
+    776
+   ],
+   "ids": [
+    "wall-76",
+    "wall-67"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the shore at the landings comes out as dark as a wall, so the crossings look shut",
+   "text": "The cartographer drew the shore at every landing as rm-s-water_edge, 2 px at 60 %, so that people see they can step into the water there. In map.svg these lines are as dark and as wide as the walls beside them: at the crossing of doors _7a2 and _7a3 no difference can be seen between wall-76 and wall-81. The game map leaves the paths open to the river there. A player cannot tell the five crossings, the only ways between the lands on foot, from a bank that is closed. S-04 calls the shore beside the floor a wall, so the editors may want to decide: right would be that compose keeps the lighter line of rm-s-water_edge where a path meets the water. The other crossings: wall-65 and wall-37 (H-7), wall-95 and wall-10 (E-8), wall-6 and wall-54 (G-9, G-10), wall-88 and wall-49 (I-10). Landings with the same line are also in: F-7, F-10, G-7, G-8, I-6, I-7, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
