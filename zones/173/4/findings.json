@@ -34,6 +34,38 @@
     "G-9": "chamber closed and open to the north; pools 10, 12 and 14 stop short of the wall; the drops listed here are corals and plants on the floor; no wall drawn for the burrows, rightly"
    },
    "summary": "The cave reads well: walls are closed and follow the rock, every chamber, passage and the rock bridge is open, and the shape agrees with the game's map. Only small blemishes are left: the fill of the two pits, the pools at the south end that stop short of the wall, and nicks where two wall pieces meet."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:20Z",
+   "reviewed": {
+    "decor.svg": "5b4c05da2f4ec288f2cd1c59e413f457d9aba530",
+    "drawing.svg": "6c5a29aa4fbda71a40e20dbd26d9b4a3f005679f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "76bf0a52bc8f18793bd531152c3d23f808a115eb"
+   },
+   "coverage": {
+    "I-6": "the passage to 173/1 runs on past the cut and fades out, open, as the game map draws it",
+    "H-7": "north pit wall-1 filled brown up to its line all round, floor past it to the north as in the heights; chamber wall follows the rock",
+    "I-7": "tunnel bend and chamber end follow the texture; pool 15 filled with a thin edge; the burrow at (1144,908) is rightly left out",
+    "E-7": "the passage to 173/2 is open and fades out past the cut",
+    "F-7": "chamber corner follows the rock; pool 8 filled, thin edge",
+    "E-8": "the tunnel keeps its width and both walls join on",
+    "F-8": "pools 5, 6 and 7 leave the way open; the sharp bend at (756,1053) is inked in one stroke now",
+    "G-7": "chamber wall follows the texture; pools 9 and 13 filled; the burrows in the north wall are left out",
+    "G-8": "the way to the south chamber is open at its true width; pool 11 filled",
+    "H-8": "south pit wall-2 filled brown up to its line; the rock bridge between the pits is open",
+    "I-8": "the chamber opens into the south-east tunnel at its true width; walls join",
+    "J-7": "the side tunnel is open to the north tunnel; pools 17, 18 and 20 leave the way free",
+    "J-8": "the side tunnel is open to the south tunnel; pools 16, 19 and 21 leave the way free",
+    "K-7": "the loop is open all round, 22 and 24 filled; the joint at (1418,903) is smooth",
+    "K-8": "the loop closes to the south tunnel; pools 23 and 25 filled; the joint at (1406,1026) looks smooth",
+    "E-9": "west chamber follows the rock; pool 3 filled, no burrow drawn",
+    "F-9": "chamber wall closed; pool 4 filled; the tops of flowers at (704,1129) are rightly no bridge",
+    "G-9": "the three south pools reach the chamber wall, with no strip of floor behind them; burrows left out; the drops listed here are corals, flowers and the shelf in pool 12"
+   },
+   "summary": "The cave is in the looks of today: uneven walls that join, natural ground with its darker edge, two brown pits filled up to their line, ponds in the greener colour, and both passages open and fading out. Every way is open and the shape agrees with the data and the game map. Nothing new is raised, and the three older findings are fixed."
   }
  ],
  "findings": [
@@ -53,7 +85,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the pits' fill does not meet their outline",
@@ -76,6 +108,13 @@
       "chasm-north",
       "chasm-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 the brown fill meets the line all round both pits, with no pale gap and no lighter patch on the line. It comes from the pit mark; the decor has no fill there."
     }
    ]
   },
@@ -96,7 +135,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the south pools stop short of the chamber wall",
@@ -122,6 +161,13 @@
       "wall-t5ef84",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-10, wall-12 and wall-14 end on the chamber wall and the water fills the bays up to it; no strip of floor is left behind them. Covering the narrow rock bank at pools 10 and 14 is fine, as it is no way."
     }
    ]
   },
@@ -141,7 +187,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "nicks where two wall pieces meet",
@@ -153,6 +199,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at all eight joints at zoom 8 to 10: the line runs through each one without a nick."
     }
    ]
   }
