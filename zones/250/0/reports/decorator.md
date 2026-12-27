@@ -17,3 +17,11 @@ No remarks and no findings were open.
 - **Ryuhkowa's leader** crosses the south-east tunnel, as on the game map. I found no way round.
 - **Trees:** the village stands in jungle, but the game map draws no trees, so there are none.
 - **Rock island** in the north of the straits: in the data, not on the game map, left out.
+
+# Round r1
+
+- **F002, fixed:** the two gates on the quay are posts with an open way between them.
+- **F004, fixed:** Mihgo's leader and dot moved 4 px east, clear of the chimney.
+- **New lines in the floorplan** (wall-23 south of the auction, wall-24 at the Village Gate): nothing of mine had to move. The lookout covers the end of wall-24, as it stands on that gate post in 3D.
+
+Unsure: at normal size the gate posts are small (5 px). Larger ones would touch the agency house and the quay's edge.
