@@ -52,6 +52,27 @@
     "J-10": "stepped bend with treads, walls whole"
    },
    "summary": "The basement is all there: every way is open, the walls join, the treads and the pale tower outline follow the data and the game map. One spot misleads: at the spiral stairs the top turn runs without an edge into the floor about 15 yalms below it."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:20Z",
+   "reviewed": {
+    "decor.svg": "215beeca9a67382d6fc0db63fbc74860e3011f53",
+    "drawing.svg": "62d64e16d2606858078fdaf856406a967a6e7054",
+    "labels.json": "81a0b789069b444df20bf801149eb4c521f98349",
+    "map.svg": "5b3e4eaa0d7f1f7d8f6a89326a64c73bf053c115"
+   },
+   "coverage": {
+    "H-8": "ledge-18 now closes the end of the top turn and joins wall-tb78a3 and wall-16; the way in below it is open, with a soft shadow along the drop",
+    "H-7": "unchanged, plain corridor",
+    "I-7": "unchanged, stepped bend",
+    "I-8": "unchanged, short flight runs on into the open way under the ledge",
+    "G-7": "unchanged, branch mouth open",
+    "G-9": "unchanged, round hall open at both doorways",
+    "H-9": "unchanged, stepped bend, walls whole"
+   },
+   "summary": "The basement is complete and reads well: every way is open, the walls join, and a ledge now sets the top turn of the spiral stairs apart from the way in below it. Nothing is open."
   }
  ],
  "findings": [
@@ -72,7 +93,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the top turn of the spiral stairs has no edge above the way in",
@@ -94,6 +115,13 @@
      "changed": [
       "ledge-18"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-18 runs along the end of floor-2 from (1043, 1024) to (1077, 1024) and meets wall-tb78a3 and wall-16 without a gap; the way in at y 1024 to 1037 stays open, and the two floors now read apart"
     }
    ]
   }
