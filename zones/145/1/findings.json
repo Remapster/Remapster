@@ -364,6 +364,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The paper fill of both huts is gone and each outline is open at its two doorways, so the floor runs through. The rest of the outline is where it was. I checked the doorways against the height map and the walkable floor and drew them on the outline, about 10 to 12 px wide on the camp side and 8 px on the south side. svgq.py reach no longer reports a closed way there.",
+     "changed": [
+      "gate-hut-west",
+      "gate-hut-east",
+      "gate-hut-west-fill",
+      "gate-hut-east-fill"
+     ]
     }
    ]
   },
@@ -394,6 +407,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The north end of the edge moved 1 px west, to (688,1491), and now ends inside the wall line. In the preview nothing shows outside the wall.",
+     "changed": [
+      "pond-den-west-edge"
+     ]
     }
    ]
   }

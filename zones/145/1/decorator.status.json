@@ -56,11 +56,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "gate-huts-closed",
+   "id": "gate-huts-open",
    "applies_to": {
     "box": [
      900,
@@ -69,31 +87,13 @@
      1514
     ]
    },
-   "text": "The two domed huts at the ways south are drawn closed, as the game map draws them, with paper inside (L-01). People walk through both by arched doorways: the lines are landmark lines, not walls, and the floor under them is open.",
+   "text": "The two domed huts at the ways south, here and at (1190,1494), are landmark lines, open at their two doorways, with no fill: the way runs through. The game map draws them closed; the doorways are from the height map and the 3D view (F004).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
-  },
-  {
-   "id": "gate-hut-east-closed",
-   "applies_to": {
-    "box": [
-     1165,
-     1476,
-     1213,
-     1512
-    ]
-   },
-   "text": "The east one of the two huts of gate-huts-closed: the same holds.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
   },
   {
    "id": "den-pool-west-not-on-game-map",
@@ -235,6 +235,23 @@
    },
    "outputs": {
     "decor.svg": "e46614a0a1eed7dd29ef6dd11b896c81bae5fe36",
+    "labels.json": "6a364f22c094b866951d9586029c57d016c8fd2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   },
+   "outputs": {
+    "decor.svg": "a5be7f46e3cfe7faaf3864dac61acb6728dffeed",
     "labels.json": "6a364f22c094b866951d9586029c57d016c8fd2d"
    }
   }
