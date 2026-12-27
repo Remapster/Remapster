@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -191,6 +191,25 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r2",
+   "new_remarks": [],
+   "rounds": [],
+   "reviews": 1,
+   "zone": [
+    1,
+    2
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -223,6 +242,11 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 started: zone review r2; first the cartographer"
   }
  ]
 }

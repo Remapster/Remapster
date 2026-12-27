@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/2",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -422,6 +422,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 2,
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      2
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-6/c2",
+   "box": [
+    1112,
+    724,
+    1156,
+    748
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way out at the west side has solid sides, all others in the zone are dashed",
+   "text": "floor-2 goes on past the edge with solid sides. The way is a cave tunnel like the others, and on 65/1 and 65/3 the sides of every way past the edge are now dashed, those at (864, 736) and (928, 736) on 65/1 too. E-02 has them dashed where rock lies over the way, and Z-01 wants one style. Right: `data-covered=\"yes\"` on floor-2, as on 65/1 and 65/3.",
+   "status": "open"
   }
  ]
 }
