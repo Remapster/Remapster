@@ -1,11 +1,9 @@
-# Report, review r0 of map 72/8
+# Report, second review r0 of map 72/8 (after the zone review)
 
-No findings. All four cells were looked at.
+F001 is fixed; there are no new findings.
 
 What I am unsure of:
 
-- **The lower east part (I-8).** The data does not settle whether players can get down there. If they cannot, its lines should have half their opacity (F-03); if they can drop down, a red arrow is missing at the drop (E-09). It is drawn with neither, which I left as it is. Somebody who can look in the game could settle it.
-- **The two basins (H-8, I-8).** The game map does not draw them. They are at their true places and drawn lightly, so I left them. Their discs are blue in the texture, but have the paper colour here because the game map shows no water.
-- **The exit's name (G-8).** It stands in one line above the grid line, where the game map has two lines, so its arrow slants a little. It reads clearly.
-
-The doors _20r and _20s lie in the floor far outside the drawn map, near its top edge; nothing is drawn for them.
+- **The drop in the hall (I-8).** The arrow says that people can drop down there. The surveyor found something in the collision data, probably a barrier, along most of that edge, with a gap from about y 990 to 994 px, north of the balcony; the arrow stands south of it. Whether people can drop down, and where, only a look in the game settles. F001 says that maps 72/6, 72/9 and 72/10 have the same arrow; I cannot see those maps from here.
+- **The arrow's size.** In its own size it takes up most of the hall's width, and its soft border pales the ledge, the south pillar and the walls next to its head a little. All of them still read clearly.
+- **The two basins (H-8, I-8).** The game map does not draw them. They are at their true places and drawn lightly.
