@@ -1,0 +1,28 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+sixth-floor | 7849.1 | 7.0 | 0.9815 | 0.0184 | 0.0000 | 0.0000 | 280.8
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 7842.2 m.u.² (bare 7.0 left out), visible in a layer 0.9815, in no trim's target 0.0000; by bake {'main': 0.9815}; unreached floor visible in a trim 0.7200
+
+sixth-floor: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:34 ii_tua_st1 20.3 [187.9, 210.1, 196.1, 237.9] floor [80.0, 80.6] surface [82.4, 83.2]
+  0:35 ii_tua_st1 20.2 [210.1, 187.9, 237.9, 196.1] floor [80.0, 80.6] surface [82.4, 83.2]
+  0:36 ii_tua_co1 18.0 [187.9, 187.9, 205.9, 205.9] floor [80.0, 80.7] surface [82.4, 83.3]
+  0:38 zil_robtua_coi3 16.5 [187.9, 274.1, 196.7, 298.7] floor [80.0, 80.6] surface [82.4, 83.2]
+  0:41 zil_robtua_coi3 16.0 [315.3, 274.1, 324.1, 298.7] floor [80.0, 80.6] surface [82.4, 83.2]
+  0:324 zil_warp 11.4 [306.5, 201.3, 310.7, 205.5] floor [79.6, 79.8] surface [81.9, 81.9]
+  0:325 zil_warp 11.4 [306.5, 306.5, 310.7, 310.7] floor [79.6, 79.8] surface [81.9, 81.9]
+  0:326 zil_warp 11.4 [201.3, 306.5, 205.5, 310.7] floor [79.6, 79.8] surface [81.9, 81.9]
+  0:31 ii_robtua_st1 6.4 [251.9, 210.1, 260.1, 216.9] floor [80.0, 80.5] surface [82.4, 83.0]
+  0:30 ii_robtua_st1 6.0 [295.3, 251.9, 301.9, 259.9] floor [80.0, 80.5] surface [82.4, 83.0]
+  0:71 zil_robtua_sst1 2.9 [250.9, 296.3, 261.3, 303.9] floor [77.7, 79.6] surface [80.3, 82.9]
+  0:324 zil_warp 1.2 [307.3, 196.5, 315.5, 204.7] floor [80.1, 80.1] surface [84.3, 87.4]
+  0:325 zil_warp 1.2 [307.3, 307.3, 315.5, 315.5] floor [80.1, 80.1] surface [84.3, 87.4]
+  0:326 zil_warp 1.2 [196.5, 307.3, 204.7, 315.5] floor [80.1, 80.1] surface [84.3, 87.4]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  sixth-floor.ops[2] | box [170, 170, 342, 326] h [82.6, 100] | 390.1 | ledges on the walls, tops of the door arches and tips of the warp crystals; the floor people reach lies at 76 to 82 yalms
+passed (each layer and all floor at least 0.98): True
+cover run 8 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 8` brings it back); this text is in scratch/cover-history/008/cover.txt: read or grep it there rather than run cover again
