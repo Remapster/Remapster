@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ee40fb69dd22c0d62840125e46ac310306c57683",
+    "edges.geojson": "1c396fdf0bfd6974fef88c6ced7ef1dd7aaeb94b",
+    "features.geojson": "ca23a88983131334d8b495b2cf618a99babb6fc3",
+    "frame.json": "942664b6b8ca7171d79e732ff76fe30969ab24ea",
+    "trim.json": "fda305e6e5c9c3e0b675e419f17ab019ac109370",
+    "walkable.geojson": "e7e93c127a675a4cb7b4bb44888a910f0c2f779a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sea-north-edge",
+   "text": "North of the two open coast ends the land of 55/8 goes on, and neither this map's drawing nor its game map gives a shore there. The sea's edge beyond the ends is therefore a guess: it spreads outward without a line, and compose fades it. The whole sea does not reach the top edge of the map between x 200 and x 1360.",
+   "applies_to": {
+    "box": [
+     200,
+     0,
+     1360,
+     750
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief has no exits, and no other file here names a place or the sea.",
+   "applies_to": {
+    "box": [
+     700,
+     740,
+     1410,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ship-stairs",
+   "text": "Each ship has one flight up to the stern deck, at the gap in the cartographer's line, and two side by side up to the bow deck. The flights are only about 8 to 10 px long, so they have two or three lines each. The short step further aft on the stern deck, about 3 px, is left out.",
+   "applies_to": {
+    "box": [
+     762,
+     814,
+     1124,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledges-no-arrow",
+   "text": "The ledges between the high ground and the beaches (wall-27, wall-28, wall-29, wall-30) have no one-way arrow. The 3D view shows steep rock there, but I cannot tell from the data whether players can drop down.",
+   "applies_to": {
+    "box": [
+     1036,
+     836,
+     1204,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ee40fb69dd22c0d62840125e46ac310306c57683",
+    "edges.geojson": "1c396fdf0bfd6974fef88c6ced7ef1dd7aaeb94b",
+    "features.geojson": "ca23a88983131334d8b495b2cf618a99babb6fc3",
+    "frame.json": "942664b6b8ca7171d79e732ff76fe30969ab24ea",
+    "trim.json": "fda305e6e5c9c3e0b675e419f17ab019ac109370",
+    "walkable.geojson": "e7e93c127a675a4cb7b4bb44888a910f0c2f779a"
+   },
+   "outputs": {
+    "decor.svg": "8c4243644193882630ff61a06f55680c1596cadb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
