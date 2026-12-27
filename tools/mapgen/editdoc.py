@@ -65,12 +65,17 @@ def stamp():
 # ---- files as they were ---------------------------------------------------------------------------------------------------
 
 def data_of(path):
-    """A file's bytes, None when it is not there."""
-    try:
-        with open(path, 'rb') as fh:
-            return fh.read()
-    except FileNotFoundError:
-        return None
+    """A file's bytes, None when it is not there. Windows refuses to open a file in the moment in which it is replaced: then again."""
+    for left in reversed(range(20)):
+        try:
+            with open(path, 'rb') as fh:
+                return fh.read()
+        except FileNotFoundError:
+            return None
+        except PermissionError:
+            if not left:
+                raise
+            time.sleep(.05)
 
 
 def sha(data):

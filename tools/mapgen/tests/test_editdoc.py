@@ -352,6 +352,14 @@ class Drafts(Repo):
         old = sorted(glob.glob(E.folder(self.repo, 'drafts', 'old', '*')))
         self.assertEqual((E.draft(self.b), len(old), json.loads(text_of(old[-1]))['state']), (None, E.OLD, {'n': E.OLD + 2}))
 
+    def test_a_file_that_is_just_being_replaced_is_read_again(self):
+        real, refused = open, [PermissionError(13, 'in use')] * 3
+        busy = lambda *a, **kw: (_ for _ in ()).throw(refused.pop()) if refused else real(*a, **kw)
+        with mock.patch('builtins.open', busy):
+            self.assertIn(b'labels', E.data_of(os.path.join(self.b.zone, 'labels.json')))
+        with mock.patch('builtins.open', side_effect=PermissionError(13, 'not yours')), mock.patch.object(E.time, 'sleep'):
+            self.assertRaises(PermissionError, E.data_of, 'x')
+
     def test_a_draft_that_cannot_be_read_is_set_aside_not_lost(self):
         os.makedirs(E.folder(self.repo, 'drafts'))
         with open(E._draft(self.b), 'w') as fh:
