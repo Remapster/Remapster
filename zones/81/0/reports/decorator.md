@@ -14,3 +14,9 @@ No remarks and no findings were open.
 - The small square in the north is only on the game map; the data has a fence there.
 - The roads are drawn 8 px wide, a little wider than in the game, so that the soft edge leaves something to see.
 - The heading "The Kingdom of San d'Oria" and the crest are left out: P-01 is not built yet.
+
+## r1
+
+- F002: tree-32 moved off the road crossing, to the ground south of wall-18.
+- F003: hill-13 moved 9 px east and 8 px north, clear of the rock's line.
+- The floorplan changed only in the hidden basin (a second rock); nothing of the decor lies there.
