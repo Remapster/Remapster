@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "keep",
+   "why": "the halls, corridors and the climbing stairway of the keep, on one storey",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceilings and arches over the halls, corridors and stairway; 2 and not 3, since the walls lean in: more floor shows along them and more hall walls get their line"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223,
+      242,
+      265,
+      286
+     ],
+     "h": [
+      9.2,
+      12.6
+     ],
+     "why": "collision-only plate at 10.2 (10.2 to 12.1 at its sides) inside the slab of the gallery: nothing is drawn on it, it runs on past the walls of the great hall, and the hall floor people walk on is at 0 and belongs to map 162/1"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      231.9,
+      247.9,
+      264.1,
+      280.1
+     ],
+     "h": [
+      19.5,
+      43
+     ],
+     "why": "beams between the pillars of the great hall (kaza, kazari) and the moulding along its wall at 30 (ou02c, ou04c): 9 yalms and more over the gallery, nobody gets up there"
+    }
+   ]
+  }
+ ]
+}
