@@ -91,6 +91,51 @@
     "F-12": "way to Tahrongi Canyon open and fading, arrow just past its end, name below it, clean"
    },
    "summary": "The map follows the data and the game map closely: outline, rock islands, exits, road, names and both bones are there and at their places, and every exit can be reached. What disturbs is Drogaroga's Spine: two ledges run doubled along its upper edge, a shadow lies on the high side of it, and one short road bank pokes out from under it."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:03Z",
+   "reviewed": {
+    "decor.svg": "75cdf488d003870b8f92349e140416e6bb1f24b2",
+    "drawing.svg": "88c0ea3f713cc734b6d10ae23096514247684e98",
+    "labels.json": "87eba91a3ce0191f90ca0493e21d96fb07f93ecc",
+    "map.svg": "de435313297b43ec09c1194c01bc297908ed0ac3"
+   },
+   "coverage": {
+    "D-6": "second bone, island and wall unchanged, clean",
+    "E-6": "road and bank ledge-12 unchanged, clean",
+    "D-7": "way south of the island open, unchanged, clean",
+    "E-7": "ledge-tea00a now lies under the bone, the Spine's outline is one clean line; the closed way reach names is the bone's inside",
+    "F-6": "road with its two banks and the wall unchanged, clean",
+    "G-6": "headland, road and ledge-3 unchanged, clean",
+    "F-7": "the Spine has one clean line on each side, ledge-6 is gone, the road runs under the bone",
+    "G-7": "road fork, ledge-4 and ledge-5 right, clean",
+    "H-7": "island foot and road unchanged, clean",
+    "I-7": "road with ledge-2, open ground, clean",
+    "H-8": "Spine, road and canyon steps right, clean",
+    "I-8": "ledge-t27b09 lies under the bone, ledge-t4c735 comes out from under it; the shadow falls to the south only",
+    "J-7": "island, road and ledge-te8a91 unchanged, clean",
+    "K-7": "way east of the island open, unchanged, clean",
+    "J-8": "ledge-t27b09 leaves the bone southward without a gap, its shadow on the low west side; headland right",
+    "K-8": "east tip of the Spine and both walls unchanged, clean",
+    "D-8": "corner bay, island and road unchanged, clean",
+    "E-8": "the part of ledge-tea00a south of the Spine kept with its shadow; road and banks unchanged, clean",
+    "D-9": "road with ledge-16 and west wall unchanged, clean",
+    "E-9": "island and ledge-t89144 unchanged, clean",
+    "F-8": "the stub of ledge-6 is gone, the road comes out from under the bone cleanly; island unchanged",
+    "G-8": "Spine, canyon step and Galesmouth unchanged, clean",
+    "F-9": "canyon steps unchanged and joined, clean",
+    "G-9": "canyon steps and island unchanged, clean",
+    "H-9": "ends of the canyon steps unchanged, ways round them open, clean",
+    "I-9": "rock island unchanged, open all round, clean",
+    "I-10": "ledge-ta4f26 and island unchanged, clean",
+    "J-9": "end of ledge-t27b09 and ledge-ta4f26 right, way between island and wall open, clean",
+    "K-9": "walls and way south unchanged, clean",
+    "J-10": "corner of ledge-ta4f26 and south wall unchanged, clean",
+    "K-10": "way into the round bay open, unchanged, clean"
+   },
+   "summary": "All three findings are fixed: Drogaroga's Spine has one clean outline, no shadow lies on the high ground north of it, and the road runs under it with nothing poking out. The rest of the map is as it was: it follows the data and the game map, and every exit can be reached. Nothing is open."
   }
  ],
  "findings": [
@@ -110,7 +155,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two ledges run doubled along the upper edge of Drogaroga's Spine",
@@ -134,6 +179,13 @@
       "ledge-t27b09",
       "ledge-t4c735"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both ledges run between the bone's outlines and are covered; the Spine has one clean line on each side, the ledges leave it to the south as before, and ledge-t4c735 still starts at the bone"
     }
    ]
   },
@@ -152,7 +204,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shadow of ledge-t27b09 lies on the high ground north of it",
@@ -164,6 +216,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the dark patch north of the Spine is gone; since the ledge moved, the shadow falls to the south, on the low ground"
     }
    ]
   },
@@ -182,7 +241,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two short ends of ledge-6 poke out from under the Spine",
@@ -204,6 +263,13 @@
      "changed": [
       "ledge-6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-6 is gone; the road runs under the bone with nothing poking out"
     }
    ]
   }
