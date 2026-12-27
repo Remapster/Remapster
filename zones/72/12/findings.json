@@ -1,0 +1,64 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/12",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:24Z",
+   "reviewed": {
+    "decor.svg": "469cdb50ac08d09fda31f56da22d883cb3b8e596",
+    "drawing.svg": "472b58fa99c865f82e653db10731bfb146d632a2",
+    "labels.json": "4b31d7538100a4e8a3247d04006bb48e732de4b2",
+    "map.svg": "64b5aca12a4ed75324cbfdcf2e44481a1c605f2b"
+   },
+   "coverage": {
+    "G-5": "exit way open to the west, walls taper and fade, corner closed; the narrow doorway at the zone line is not drawn",
+    "G-6": "corridor walls join; both inner doorways open (_204 at the lower one has its gap in wall-106 and wall-107); stairs faint, across the climb",
+    "F-7": "empty but for the tip of the hall corner at its east edge; clean",
+    "G-7": "outline joins all round; ledge and balcony are a sheer face in 3D, no stairs; the drops listed here are the low posts of the platforms, which need no line",
+    "H-7": "empty but for the tip of the hall corner at its west edge; clean",
+    "I-8": "empty but for the tip of the hall corner at its south edge; clean",
+    "I-9": "as G-7, turned: outline and ledge join, platforms sit on the texture's; the drops listed are their low posts",
+    "J-9": "corridor walls join; both inner doorways open (_203 has its gap in wall-206 and wall-207); stairs faint; the doorway at the exit is not drawn",
+    "I-10": "empty but for the tip of the hall corner at its north edge; clean",
+    "K-9": "corridor corner closed, exit way open to the north, walls taper and fade"
+   },
+   "summary": "Both halls, their corridors, exits and names are there and agree with the data and the game map; walls join, every way is open and the labels are clear. The ledge, the balcony and the stairs add what the game map leaves out. One blemish is left: the two doorways at the exits are drawn as wide as the corridor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-5/b4",
+   "box": [
+    858,
+    690,
+    870,
+    718
+   ],
+   "ids": [
+    "wall-t114d2",
+    "wall-tf6eab"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The doorways at both exits are drawn as wide as the corridor",
+   "text": "At the zone line at (864, 704) the corridor narrows to a doorway about 6 px wide; the texture, the height map and the 3D view from (880, 704) looking west all show its frame. The map leaves it out, and the handoff exit-frames gives the game map as the reason. R-06 on the dungeon page asks for a doorway's true width also where the game map draws it as wide as the corridor, and the four doorways further in have it. Right looks like wall-104 and wall-105: a short wall from each side at u 864, ending on wall-t114d2 and wall-tf6eab, with the middle open, so that the exit stays open. Also in: J-9 and K-9, the doorway at (1344, 1120), between wall-t75481 and wall-tcae56.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
