@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0330a5f6a690f810a18cdfacf0b7646056bfb4ce",
+    "edges.geojson": "dd037c9583a1bdd4744f9dce7a0a8a6330c63ed7",
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "trim.json": "0553313bb735055596cc740c7b359b1220391810",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "harbour-coast",
+   "meant": true,
+   "text": "The coast beyond the harbour walls comes from the height map at water level: the cliffs in the west, the rock in the east and the islets. Four pieces are joined up by the decorator, as the data has no ground there: x 683 to 768 and x 1203 to 1365 beside the harbour walls, x 0 to 257 in the west and x 1710 to 2048 in the east. The game map only shows a patch of water before the harbour.",
+   "applies_to": {
+    "box": [
+     0,
+     1216,
+     2048,
+     1850
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shops-without-names",
+   "text": "The game map prints no name for a shop, square or water here, only three shop icons, and no file in the sandbox has their names. So only the exits have labels.",
+   "applies_to": {
+    "box": [
+     930,
+     780,
+     1015,
+     1172
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrows-at-the-bend",
+   "text": "The ways past the exits turn a corner. The arrows start at the bend and point the way the game map's arrows do, not along the short piece after the corner.",
+   "applies_to": {
+    "box": [
+     785,
+     657,
+     1135,
+     1048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "quay-ramp-and-pier",
+   "text": "The way down to the low quay and the slope of the pier have no lines across them in the texture. They are ramps and stay plain floor.",
+   "applies_to": {
+    "box": [
+     896,
+     1126,
+     1007,
+     1254
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-towers",
+   "text": "The six small blocks beside the three exits are the gate towers the game map draws. Each shares one side with the wall of the way on purpose.",
+   "applies_to": {
+    "box": [
+     847,
+     719,
+     1073,
+     1059
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0330a5f6a690f810a18cdfacf0b7646056bfb4ce",
+    "edges.geojson": "dd037c9583a1bdd4744f9dce7a0a8a6330c63ed7",
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "trim.json": "0553313bb735055596cc740c7b359b1220391810",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   },
+   "outputs": {
+    "decor.svg": "2afcf4462f45193b354bf31eb09a778d816e6e9d",
+    "labels.json": "0accbe78cf45b2836c1e736a653b36d5d4c5f431"
+   }
+  }
+ ]
+}
