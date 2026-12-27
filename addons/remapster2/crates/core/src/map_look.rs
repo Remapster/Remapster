@@ -70,10 +70,10 @@ const OURS: [&str; Tone::ALL.len()] = [
 
 static LOOKS: LazyLock<Looks> = LazyLock::new(|| {
     Tone::ALL.map(|(_, tone)| {
-        let mut look = MapLook { sheet: Some(tone), ..MapLook::default() };
+        let mut look = MapLook::default();
         look.read(OURS[0]);
         look.read(OURS[tone as usize]);
-        look
+        MapLook { sheet: Some(Sheet::Old(tone)), ..look }
     })
 });
 
@@ -88,6 +88,34 @@ pub struct Show {
     pub mountains: bool,
 }
 
+/// What lies over the maps and beside them.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Sheet {
+    /// The old paper of these zones, which is in the map pack.
+    Old(Tone),
+    /// A picture of a theme.
+    Own(Picture),
+}
+
+/// A JPEG from the folder `pictures` of a theme.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Picture {
+    /// The name of its file, in small letters.
+    pub name: String,
+    /// The file. It is empty until somebody has looked for it.
+    pub data: Arc<Vec<u8>>,
+}
+
+impl Sheet {
+    /// For the log.
+    pub fn name(&self) -> &str {
+        match self {
+            Self::Old(tone) => tone.name(),
+            Self::Own(picture) => &picture.name,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct MapLook {
     /// In the order of `MapTint`.
@@ -95,8 +123,8 @@ pub struct MapLook {
     pub show: Show,
     /// How much there is of light and shade, from 0 to 1.
     pub shading: f32,
-    /// Whose old paper lies over the maps and beside them. `None`: none does, and their paper is a plain colour.
-    pub sheet: Option<Tone>,
+    /// `None`: the paper is a plain colour.
+    pub sheet: Option<Sheet>,
 }
 
 impl MapLook {
@@ -110,12 +138,11 @@ impl MapLook {
         &LOOKS
     }
 
-    /// The same with another old paper, or none.
-    pub fn with_sheet(&self, sheet: Option<Tone>) -> Self {
-        Self { sheet, ..self.clone() }
+    pub fn without_sheet(&self) -> Self {
+        Self { sheet: None, ..self.clone() }
     }
 
-    /// Takes over what is right, and gives the mistakes.
+    /// Takes over what is right, and gives the mistakes. The caller has to say which old paper it is, and to find a picture.
     pub fn read(&mut self, text: &str) -> Vec<Mistake> {
         self.colours.resize(MapTint::ALL.len(), Colour::default());
         let mut r = Reader::new(text);
@@ -134,6 +161,15 @@ impl MapLook {
             s.flag("mountains", &mut self.show.mountains);
         });
         r.section("shading", |s| s.number("strength", 0.0..=1.0, &mut self.shading));
+        r.section("background", |s| {
+            s.value("picture", &mut self.sheet, |value| match (value.as_bool(), value.as_str()) {
+                (Some(old), _) => Ok(old.then_some(Sheet::Old(Tone::Normal))),
+                (_, Some(name)) if name.len() <= 100 && [".jpg", ".jpeg"].iter().any(|end| name.to_lowercase().ends_with(end)) => {
+                    Ok(Some(Sheet::Own(Picture { name: name.to_lowercase(), data: Arc::default() })))
+                }
+                _ => Err("true for the old paper, false for a plain colour, or in quotes the name of a JPEG in the folder pictures, such as \"stars.jpg\"".into()),
+            });
+        });
         r.end().0
     }
 
@@ -149,14 +185,14 @@ impl MapLook {
         self.colours.get(tint?).copied()
     }
 
-    /// Whether a map has the same colours and shapes in both, apart from its old paper.
+    /// Whether a map has the same colours and shapes in both, apart from what lies over it.
     pub fn is_drawn_as(&self, other: &Self) -> bool {
         let drawn = |look: &Self| (look.show, look.shading);
         let colours = MapTint::ALL.iter().take(MapTint::Grid as usize + 1);
         drawn(self) == drawn(other) && colours.into_iter().all(|(_, tint)| self.colour(*tint) == other.colour(*tint))
     }
 
-    /// Only what a tile shows of it, so that two looks with the same one have the same tiles. `paper`: with the old paper.
+    /// Only what a tile shows of it, so that two looks with the same one have the same tiles. `paper`: with what lies over it.
     fn on_tiles(&self, paper: bool) -> Self {
         let mut look = self.clone();
         look.colours.truncate(MapTint::Grid as usize + 1);
@@ -208,7 +244,10 @@ mod tests {
             assert_eq!((look.shading, look.show.rocks), if n == 0 { (1.0, true) } else { (0.0, false) });
         }
         for (n, (name, tone)) in Tone::ALL.into_iter().enumerate() {
-            assert_eq!((tone as usize, tone.name(), MapLook::ours(tone).sheet), (n, name, Some(tone)));
+            assert_eq!(
+                (tone as usize, tone.name(), MapLook::ours(tone).sheet.clone()),
+                (n, name, Some(Sheet::Old(tone)))
+            );
         }
     }
 
@@ -222,6 +261,19 @@ mod tests {
         assert_eq!(look.colour(MapTint::Ruler), Colour([1, 2, 3, 4]));
         assert_eq!(look.named("ground_edge"), Some(look.colour(MapTint::GroundEdge)));
         assert_eq!((look.named("ground-edge").is_some(), look.named("white")), (true, None));
+    }
+
+    #[test]
+    fn a_background_is_the_old_paper_or_nothing_or_a_jpeg() {
+        let mut look = MapLook::ours(Tone::Dynamis).clone();
+        assert_eq!((look.read("[background]\npicture = false"), look.sheet.clone()), (vec![], None));
+        assert_eq!(look.read("[background]\npicture = \"Stars.JPG\""), []);
+        assert!(matches!(&look.sheet, Some(Sheet::Own(own)) if own.name == "stars.jpg" && own.data.is_empty()));
+        for wrong in ["1", "\"stars.png\"", "\"\"", "[]"] {
+            assert_eq!(look.read(&format!("[background]\npicture = {wrong}"))[0].line, 2, "{wrong}");
+            assert_eq!(look.sheet.as_ref().map(Sheet::name), Some("stars.jpg"));
+        }
+        assert_eq!((look.read("[background]\npicture = true"), look.sheet), (vec![], Some(Sheet::Old(Tone::Normal))));
     }
 
     #[test]

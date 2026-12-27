@@ -1,7 +1,7 @@
 //! Theme packages as they lie in the folder `themes`, zipped and not: which there are, what a widget wears, and what chat hears.
 use rm_core::{
     draw::Pixels,
-    map_look::{Looks, MapLook, MapTint, Tone},
+    map_look::{Looks, MapLook, MapTint, Sheet, Tone},
     settings::{Choice, Settings},
     state::Name,
     theme::{Theme, Tint},
@@ -314,14 +314,14 @@ fn the_look_of_the_maps_comes_from_the_nearest_place() {
         for tone in [Tone::Normal, Tone::Dynamis] {
             assert_eq!((walls(&run, MINI, tone), walls(&run, FULL, tone)), (n, of_both), "{place}");
         }
-        assert_eq!(run.looks(MINI)[Tone::Dynamis as usize].sheet, Some(Tone::Normal));
+        assert_eq!(run.looks(MINI)[Tone::Dynamis as usize].sheet, Some(Sheet::Old(Tone::Normal)));
     }
     // The file of a tone goes over all that is for every zone, wherever it lies.
     here.write("a/below/map-dynamis.toml", wall(99));
     run.says(&[]);
     assert_eq!([Tone::Normal, Tone::Dynamis, Tone::Woe].map(|tone| walls(&run, MINI, tone)), [40, 99, 40]);
     let looks = run.looks(FULL);
-    assert_eq!(looks[Tone::Dynamis as usize].sheet, Some(Tone::Dynamis));
+    assert_eq!(looks[Tone::Dynamis as usize].sheet, Some(Sheet::Old(Tone::Dynamis)));
     assert_eq!(
         looks[Tone::Dynamis as usize].colour(MapTint::Water),
         MapLook::ours(Tone::Normal).colour(MapTint::Water)
@@ -381,6 +381,183 @@ fn chat_says_what_is_wrong_with_the_look_of_the_maps() {
     run.says(&["right again"]);
     here.write("a/moon/map-dynamics.toml", "");
     run.says(&["knows no zones for this file. Its name can be one of these: map.toml, map-shadowreign.toml"]);
+}
+
+const STARS: &[u8] = include_bytes!("../../../tests/themes/looks/night/pictures/stars.jpg");
+const MIST: &[u8] = include_bytes!("../../../tests/themes/looks/night/pictures/mist.jpg");
+
+/// The name of what lies over the maps, and how large its file is.
+fn sheet(run: &Run, widget: Widget, tone: Tone) -> (String, usize) {
+    match &run.looks(widget)[tone as usize].sheet {
+        None => (String::new(), 0),
+        Some(Sheet::Old(tone)) => (tone.name().into(), 0),
+        Some(Sheet::Own(own)) => (own.name.clone(), own.data.len()),
+    }
+}
+
+#[test]
+fn a_picture_lies_over_the_maps_or_nothing_or_the_old_paper() {
+    let here = Here::new("background");
+    here.package(
+        "a",
+        &[
+            ("below/minimap/theme.toml", ""),
+            ("below/fullmap/theme.toml", ""),
+            ("below/map.toml", "[background]\npicture = \"Stars.jpg\"\n"),
+            ("below/map-dynamis.toml", "[background]\npicture = false\n"),
+            ("below/map-escha.toml", "[background]\npicture = true\n"),
+            ("below/map-woe.toml", "[show]\ntrees = false\n"),
+            ("above/theme.toml", "base = \"below\"\n"),
+        ],
+    );
+    here.write("a/below/pictures/stars.JPG", STARS);
+    let mut run = here.wearing("a/above", "a/below");
+    run.says(&[]);
+    let stars = ("stars.jpg".to_string(), STARS.len());
+    for widget in Widget::MAPS {
+        let all = Tone::ALL.map(|(_, tone)| sheet(&run, widget, tone));
+        let none = (String::new(), 0);
+        assert_eq!(all, [stars.clone(), stars.clone(), stars.clone(), none, ("escha".into(), 0), stars.clone()]);
+    }
+    // It is in memory once.
+    let data = |run: &Run, widget| match &run.looks(widget)[0].sheet {
+        Some(Sheet::Own(own)) => own.data.clone(),
+        _ => panic!(),
+    };
+    assert!(Arc::ptr_eq(&data(&run, MINI), &data(&run, FULL)));
+    // One of the same name that is nearer goes before it.
+    here.write("a/above/minimap/pictures/stars.jpg", MIST);
+    run.says(&[]);
+    assert_eq!((sheet(&run, MINI, Tone::Normal).1, sheet(&run, FULL, Tone::Normal).1), (MIST.len(), STARS.len()));
+    run.wanted.zip = (1, Name::new("a"));
+    let (_, said) = run.go();
+    assert!(said[0].contains("a-1.0.zip is there now. Nothing is wrong with it, and you can share it."), "{said:?}");
+    assert!(said.iter().any(|line| line.contains("stars.jpg") && line.contains("paper = \"#")), "{said:?}");
+}
+
+/// The compass sees the file of all, but not the pictures of the two maps, and it has no use for them.
+#[test]
+fn a_picture_can_be_in_the_folders_of_the_two_maps() {
+    let here = Here::new("background-of-each");
+    let map = "[background]\npicture = \"stars.jpg\"\n";
+    here.package("a", &[("moon/theme.toml", ""), ("moon/compass/theme.toml", ""), ("moon/map.toml", map)]);
+    for (folder, file) in [("minimap", STARS), ("fullmap", MIST)] {
+        here.write(&format!("a/moon/{folder}/theme.toml"), "");
+        here.write(&format!("a/moon/{folder}/pictures/stars.jpg"), file);
+    }
+    here.write("a/moon/map-escha.toml", "[colours]\npaper = \"#ffffff\"\n");
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.choose_all(["a/moon"; 3]);
+    run.says(&[]);
+    assert_eq!([MINI, FULL].map(|w| sheet(&run, w, Tone::Normal).1), [STARS.len(), MIST.len()]);
+    run.wanted.zip = (1, Name::new("a"));
+    let (_, said) = run.go();
+    assert!(said[0].contains("Nothing is wrong with it"), "{said:?}");
+    // One line for each picture, as they have different middle colours.
+    assert_eq!(said.iter().filter(|line| line.contains("The maps of \"moon\" give the picture stars.jpg")).count(), 2);
+}
+
+/// The picture that shows and the red of the walls.
+fn look_of_minimap(run: &Run) -> (usize, u8) {
+    (sheet(run, MINI, Tone::Normal).1, run.looks(MINI)[0].colour(MapTint::Wall).0[0])
+}
+
+/// The compass has no use for the picture, so it finds no mistake. The file is not good for the maps because of that.
+#[test]
+fn a_mistake_in_the_maps_stays_one_when_the_compass_has_the_pack_too() {
+    for compass in [false, true] {
+        let here = Here::new(&format!("background-compass-{compass}"));
+        let map =
+            |wall: &str, name: &str| format!("[colours]\nwall = \"#{wall}0000\"\n[background]\npicture = \"{name}\"\n");
+        here.package("a", &[("moon/theme.toml", ""), ("moon/map.toml", &map("11", "stars.jpg"))]);
+        for widget in ["minimap", "fullmap", "compass"] {
+            here.write(&format!("a/moon/{widget}/theme.toml"), "");
+        }
+        here.write("a/moon/pictures/stars.jpg", STARS);
+        let mut run = here.wearing("a/moon", "a/moon");
+        if compass {
+            run.choose_all(["a/moon"; 3]);
+        }
+        run.says(&[]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11));
+        here.write("a/moon/map.toml", map("22", "sters.jpg"));
+        run.says(&["map.toml, line 4: There is no picture \"sters.jpg\""]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11));
+        // Any other file of the theme: all is put together again.
+        here.write("a/moon/icons/gear.svg", square("#320000"));
+        run.says(&[]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11), "compass: {compass}");
+        here.write("a/moon/map.toml", map("33", "stars.jpg"));
+        run.says(&["map.toml is right again"]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x33));
+        // One that is gone is gone.
+        here.remove("a/moon/pictures/stars.jpg");
+        run.says(&["There is no picture \"stars.jpg\""]);
+        assert_eq!(look_of_minimap(&run).0, 0);
+    }
+}
+
+/// And not for one map because the other one has the picture.
+#[test]
+fn a_mistake_in_one_map_stays_one_when_the_other_has_the_picture() {
+    let here = Here::new("background-of-one");
+    let map =
+        |wall: &str, name: &str| format!("[colours]\nwall = \"#{wall}0000\"\n[background]\npicture = \"{name}\"\n");
+    let files = [("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", "")];
+    here.package("a", &[&files[..], &[("moon/map.toml", &map("11", "stars.jpg"))]].concat());
+    here.write("a/moon/pictures/stars.jpg", STARS);
+    here.write("a/moon/fullmap/pictures/mist.jpg", MIST);
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&[]);
+    here.write("a/moon/map.toml", map("22", "mist.jpg"));
+    run.says(&["map.toml, line 4: There is no picture \"mist.jpg\""]);
+    here.write("a/moon/icons/gear.svg", square("#320000"));
+    run.says(&[]);
+    assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11));
+    assert_eq!(sheet(&run, FULL, Tone::Normal), ("mist.jpg".into(), MIST.len()));
+}
+
+#[test]
+fn chat_says_what_is_wrong_with_a_background() {
+    let here = Here::new("background-wrong");
+    let map = "[background]\npicture = \"stars.jpg\"\n";
+    here.package("a", &[("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", ""), ("moon/map.toml", map)]);
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&["map.toml, line 2: There is no picture \"stars.jpg\" in the folder pictures"]);
+    assert_eq!(sheet(&run, MINI, Tone::Normal), (String::new(), 0));
+    // Another size, which the head of the file says: nothing is unpacked.
+    let mut small = STARS.to_vec();
+    let at = small.windows(2).position(|two| two[0] == 0xFF && (0xC0..0xC3).contains(&two[1])).unwrap() + 5;
+    small[at] = 0x40;
+    let long = [STARS, &vec![0; 3 << 20]].concat();
+    for (file, says) in [
+        (
+            &small[..],
+            "moon/pictures/stars.jpg: The map needs a JPEG of exactly 1024 by 1024 pixels here, and cannot use this file: it has 1024 by 16384",
+        ),
+        (&STARS[..200], "stars.jpg: The map needs a JPEG"),
+        (b"\x89PNG", "it is no JPEG, or damaged"),
+        (&long, "more than 2048 KB"),
+    ] {
+        here.write("a/moon/pictures/stars.jpg", file);
+        let (_, said) = run.go();
+        assert!(said.iter().any(|line| line.contains(says)), "{said:?}");
+        assert_eq!(sheet(&run, MINI, Tone::Normal), (String::new(), 0));
+    }
+    here.write("a/moon/pictures/stars.jpg", STARS);
+    run.says(&["right again"]);
+    assert_eq!(sheet(&run, FULL, Tone::Dynamis), ("stars.jpg".into(), STARS.len()));
+    // What was right stays, as with every other file.
+    here.write("a/moon/pictures/stars.jpg", &small);
+    run.says(&["1024 by 16384"]);
+    assert_eq!(sheet(&run, MINI, Tone::Normal).1, STARS.len());
+    here.write("a/moon/pictures/stars.jpg", STARS);
+    run.says(&["right again"]);
+    here.write("a/moon/pictures/moon.jpg", MIST);
+    run.says(&[]);
+    run.wanted.zip = (1, Name::new("a"));
+    let (_, said) = run.go();
+    assert!(said[0].contains("But the map uses no") && said[0].contains("pictures/moon.jpg"), "{said:?}");
 }
 
 /// A zip is made also of what nobody can read, and whoever made it hears of that.
@@ -840,6 +1017,9 @@ fn packs_that_cannot_be_chosen() {
     let long = "x".repeat(17 << 10);
     let many: Vec<_> = (0..17).map(|n| (format!("p{n}/minimap/theme.toml"), String::new())).collect();
     let many: Vec<_> = many.iter().map(|(file, text)| (file.as_str(), text.as_str())).collect();
+    let pictures: Vec<_> = (0..25).map(|n| format!("moon/pictures/{n}.jpg")).collect();
+    let mut pictures: Vec<_> = pictures.iter().map(|file| (file.as_str(), "")).collect();
+    pictures.push(("moon/minimap/theme.toml", ""));
     let cases: &[(&[(&str, &str)], &str)] = &[
         (
             &[("moon/theme.toml", "base = \"sun\""), ("moon/minimap/theme.toml", "")],
@@ -858,6 +1038,7 @@ fn packs_that_cannot_be_chosen() {
         (&[("moon/theme.toml", &long), ("moon/minimap/theme.toml", "")], "more than 16 KB"),
         (&[], "There is no theme pack in it"),
         (&many, "more than 16 theme packs"),
+        (&pictures, "more than 24 files in its folders pictures"),
     ];
     std::thread::scope(|s| {
         for (n, (files, says)) in cases.iter().enumerate() {
@@ -1071,9 +1252,13 @@ fn the_guide_says_what_is_there() {
         }
     }
     let count = |end: &str| files.iter().filter(|(name, _)| name.ends_with(end)).count();
-    assert_eq!((files.len(), count("package.toml"), count(".svg")), (14, 1, 1));
+    assert_eq!((files.len(), count("package.toml"), count(".svg")), (15, 1, 1));
+    here.write("moss/moss/pictures/bark.jpg", STARS);
     for (n, (name, text)) in files.iter().enumerate() {
-        here.write(name, text);
+        // This one goes to the end of the file.
+        let is_more = text.starts_with("[background]");
+        let before = is_more.then(|| fs::read_to_string(here.0.join("themes").join(name)).unwrap());
+        here.write(name, before.unwrap_or_default() + text);
         let is_green = |run: &Run, widget| run.theme(widget).colour(Tint::Arrow).0[..3] == [0x2f, 0x9e, 0x5b];
         // The smallest theme.
         if n == 1 {
@@ -1090,6 +1275,9 @@ fn the_guide_says_what_is_there() {
             assert!(is_green(&run, MINI));
             run.says(&[]);
             assert_eq!(run.worn(), ["moss/moss"; 2], "{name}");
+        }
+        if is_more {
+            assert_eq!(sheet(&run, FULL, Tone::Dynamis), ("bark.jpg".into(), STARS.len()));
         }
         if text.contains("[cone]") {
             let [cone, ours] = [run.theme(FULL).cone, run.theme(MINI).cone];
@@ -1124,7 +1312,11 @@ fn the_guide_says_what_is_there() {
     run.says(&["right again"]);
 
     run.wanted.zip = (1, Name::new("moss"));
-    run.says(&["themes/moss-1.0.zip is there now"]);
+    // The guide's paper is for a picture of bark, and here it is one of stars.
+    run.says(&[
+        "themes/moss-1.0.zip is there now",
+        "The maps of \"moss\" give the picture bark.jpg the colour of their paper",
+    ]);
 }
 
 /// As Notepad and PowerShell write them.

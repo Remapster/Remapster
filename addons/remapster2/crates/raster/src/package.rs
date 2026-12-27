@@ -22,6 +22,8 @@ use std::{
 
 /// The packs of a package.
 const PACKS: usize = 16;
+/// The pictures over the maps in all of them. Each is unpacked once before a theme is worn, which can take a moment.
+const PICTURES: usize = 24;
 const ABOUT: usize = 4 << 10;
 /// Any other text. Our longest one has 6 KB. In a text made to do harm two bytes can take 600 in memory, and it is read for each widget.
 pub const TEXT: usize = 16 << 10;
@@ -36,6 +38,8 @@ pub enum Kind {
     Map,
     Svg,
     Png,
+    /// A picture that lies over the maps.
+    Picture,
     Font,
 }
 
@@ -52,6 +56,7 @@ pub fn kind(key: &str) -> Option<Kind> {
         [name] if has_maps && (name == "map.toml" || name.starts_with("map-") && ending == "toml") => Some(Kind::Map),
         ["icons", _] if ending == "svg" => Some(Kind::Svg),
         ["icons", _] if ending == "png" => Some(Kind::Png),
+        ["pictures", _] if has_maps && ["jpg", "jpeg"].contains(&ending) => Some(Kind::Picture),
         ["fonts", _] if ["ttf", "otf", "ttc"].contains(&ending) => Some(Kind::Font),
         _ => None,
     }
@@ -188,7 +193,9 @@ impl Open {
 /// Whether a file is one of those that a package can have.
 fn counts(name: &str) -> bool {
     let ending = name.rsplit('/').next().and_then(|file| file.rsplit_once('.')).map_or("", |(_, ending)| ending);
-    let known = ["toml", "txt", "md", "svg", "png", "ttf", "otf", "ttc"].iter().any(|e| ending.eq_ignore_ascii_case(e));
+    let known = ["toml", "txt", "md", "svg", "png", "jpg", "jpeg", "ttf", "otf", "ttc"]
+        .iter()
+        .any(|e| ending.eq_ignore_ascii_case(e));
     known && !name.split('/').any(is_hidden)
 }
 
@@ -260,6 +267,9 @@ impl Package {
         let (mut wrong, mut broken) = (Vec::new(), Vec::new());
         if folders.len() > PACKS {
             return Err(at("", format!("There are more than {PACKS} theme packs in it.")));
+        }
+        if open.files.keys().filter(|key| kind(key) == Some(Kind::Picture)).count() > PICTURES {
+            return Err(at("", format!("There are more than {PICTURES} files in its folders pictures.")));
         }
         if open.files.contains_key("theme.toml") {
             wrong.extend(at(

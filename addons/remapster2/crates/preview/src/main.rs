@@ -84,7 +84,7 @@ fn run() -> Result<(), String> {
     let (mut themes, mut player, mut time, mut weather) = (PathBuf::new(), PathBuf::new(), None, None);
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let (mut camera, mut sees, mut menu_open) = (None, None, false);
-    let (mut pins, mut chooses, mut types) = (0, false, None::<String>);
+    let (mut pins, mut has_pins, mut chooses, mut types) = (0, false, false, None::<String>);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
@@ -199,10 +199,12 @@ fn run() -> Result<(), String> {
     // One action after the other, each when the last one shows. In the end until the zoom has settled and nothing is left to do;
     // the frames are 1/30 s apart.
     let (mut quiet, mut then, mut clock) = (0, then.into_iter(), 0.0);
+    // A scan shows its age, and news from a file makes more frames, so the time stops when the last one is to be there.
+    let mut end = f64::INFINITY;
     while quiet < 60 {
         now.number += 1;
         core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone() });
-        core.frame(now.number as f64 / 30.0 + clock, screen, &now, &mut list);
+        core.frame((now.number as f64 / 30.0 + clock).min(end), screen, &now, &mut list);
         painter.paint(&list, &mut nothing)?;
         list.uploads.clear();
         core.chat().into_iter().for_each(|line| eprintln!("{line}"));
@@ -210,9 +212,12 @@ fn run() -> Result<(), String> {
         quiet += 1;
         if let Some(done) = worker.step(&wanted, &mut Vec::new) {
             match done {
+                // Those of the file come again when it changes, also when another preview wrote it.
                 Done::Pins { .. } if pins > 0 => {
-                    let pins = (0..std::mem::take(&mut pins)).map(|n| pin(n, &now)).collect();
-                    core.done(Done::Pins { pins, applied: Vec::new(), good: true });
+                    if !std::mem::replace(&mut has_pins, true) {
+                        let pins = (0..pins).map(|n| pin(n, &now)).collect();
+                        core.done(Done::Pins { pins, applied: Vec::new(), good: true });
+                    }
                 }
                 Done::More => {}
                 // Nobody plays here who could be new.
@@ -252,6 +257,7 @@ fn run() -> Result<(), String> {
                 Some(Name::new(["Goblin Digger", "Leaping Lizzy", "Orcish Fodder"][usize::from(index % 3)]))
             });
             clock = age;
+            end = now.number as f64 / 30.0 + age + 2.0;
             (now.at.east, now.at.north) = (now.at.east + moved[0], now.at.north + moved[1]);
             quiet = 0;
         }

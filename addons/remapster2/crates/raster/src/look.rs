@@ -3,14 +3,14 @@ use crate::{
     files::Stamp,
     font, guarded, marker,
     package::{Kind, Open, Wrong, kind},
-    svg, zip,
+    paper, svg, zip,
 };
 use resvg::usvg::{
     FontdbResolver,
     fontdb::{Database, Source},
 };
 use rm_core::{
-    map_look::{Looks, MapLook, Tone},
+    map_look::{Looks, MapLook, Sheet, Tone},
     read::Mistake,
     theme::{MORE_COLOURS, Theme, Tint},
     widget::Widget,
@@ -178,6 +178,7 @@ fn check(key: &str, bytes: &Bytes) -> Result<usize, Mistake> {
             }
             Some(Kind::Png) => marker::read(bytes.as_ref()).map(|_| 0).or_else(whole),
             Some(Kind::Font) => font::mistake(bytes.as_ref()).map_or(Ok(0), whole),
+            Some(Kind::Picture) => paper::check(bytes.as_ref()).map(|_| 0).or_else(whole),
             _ => Ok(0),
         })
     });
@@ -291,7 +292,7 @@ fn over<T>(
 
 /// How the maps look in a theme. `folders`: from the nearest. A theme that has a normal look of its own has that in all zones for
 /// which it has no other one; ours would not go with it.
-fn looks(files: &Contents, folders: &[String], to: (&mut Vec<Wrong>, &mut Vec<String>)) -> Looks {
+fn looks(widget: Widget, files: &Contents, folders: &[String], to: (&mut Vec<Wrong>, &mut Vec<String>)) -> Looks {
     let (wrong, good) = to;
     let has = |tone: Tone| folders.iter().any(|folder| files.contains_key(&format!("{folder}/{}", map_file(tone))));
     let mut of = |tone: Tone, below: &MapLook| {
@@ -299,20 +300,41 @@ fn looks(files: &Contents, folders: &[String], to: (&mut Vec<Wrong>, &mut Vec<St
         for folder in folders.iter().rev() {
             let read = |text: &str| {
                 let mut next = look.clone();
-                let mistakes = next.read(text);
+                let mut mistakes = next.read(text);
+                // The compass has the colours alone.
+                if widget == Widget::Compass {
+                    next.sheet = None;
+                }
+                if let Some(Sheet::Own(own)) = &mut next.sheet
+                    && own.data.is_empty()
+                {
+                    let all =
+                        || folders.iter().filter_map(|folder| files.get(&format!("{folder}/pictures/{}", own.name)));
+                    if all().next().is_none() {
+                        let says =
+                            format!("There is no picture \"{}\" in the folder pictures of this theme.", own.name);
+                        mistakes.push(Mistake { line: line_of(text, "background", "picture"), says });
+                    }
+                    // A damaged one has a mistake of its own. Without any the paper is a plain colour.
+                    match all().next().and_then(|content| content.good.clone()) {
+                        Some(Bytes::Read(data)) => own.data = data,
+                        _ => next.sheet = None,
+                    }
+                }
                 (next, mistakes)
             };
             look = over(files, format!("{folder}/{}", map_file(tone)), read, (&mut *wrong, &mut *good)).unwrap_or(look);
+        }
+        // The old paper of these zones goes with a look that is made for them or is ours, and that of all others with the rest.
+        if let Some(Sheet::Old(old)) = &mut look.sheet {
+            *old = if has(tone) || !has(Tone::Normal) { tone } else { Tone::Normal };
         }
         look
     };
     let normal = of(Tone::Normal, MapLook::ours(Tone::Normal));
     Tone::ALL.map(|(_, tone)| match tone {
         Tone::Normal => normal.clone(),
-        _ if has(Tone::Normal) => {
-            let sheet = if has(tone) { tone } else { Tone::Normal };
-            of(tone, &normal.with_sheet(Some(sheet)))
-        }
+        _ if has(Tone::Normal) => of(tone, &normal),
         _ => of(tone, MapLook::ours(tone)),
     })
 }
@@ -399,7 +421,11 @@ pub fn compose(widget: Widget, of: Option<Of>) -> Composed {
         let strange = content.mistake.clone().filter(|_| strange_zones(key).is_some());
         wrong.extend(strange.map(|mistake| (content.shown.clone(), mistake)));
     }
-    let looks = looks(files, &folders, (&mut wrong, &mut good));
+    let pictures: &[Kind] = if widget == Widget::Compass { &[] } else { &[Kind::Picture] };
+    for (_, content) in folders.iter().flat_map(|folder| inside(folder, pictures)) {
+        wrong.extend(content.mistake.clone().map(|mistake| (content.shown.clone(), mistake)));
+    }
+    let looks = looks(widget, files, &folders, (&mut wrong, &mut good));
     let theme = theme.on(&looks[0]);
 
     let (css, fonts) = (theme.css(), svg::fonts(fonts));

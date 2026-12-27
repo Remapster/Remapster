@@ -8,6 +8,7 @@ use crate::{
     look::{self, Composed, Content, Contents, Look, Of, compose, replaces, stem},
     marker,
     package::{Kind, Open, Pack, Package, TEXT, Wrong, kind},
+    paper,
     readable::Notes,
     ship::{self, Others},
     zip,
@@ -606,20 +607,15 @@ impl Themes {
             stamps.retain(|(key, _)| open.files.contains_key(key));
             true
         });
-        let (mut wrong, mut new) = (Vec::new(), Vec::new());
+        let (mut wrong, mut new, mut good) = (Vec::new(), Vec::new(), Vec::new());
         for (widget, of) in loading.uses.iter() {
             let files = of.as_ref().and_then(|of| self.contents.get(&of.package));
             let from =
                 of.as_ref().zip(files).map(|(of, (_, files))| Of { files, pack: &of.pack, base: of.base.as_deref() });
             let composed = compose(widget, from);
             wrong.extend(composed.wrong);
-            // A text is good only for those that it was read for.
-            if let Some((_, files)) = of.as_ref().and_then(|of| self.contents.get_mut(&of.package)) {
-                for key in composed.good {
-                    if let Some(content) = files.get_mut(&key) {
-                        content.good = content.now.clone();
-                    }
-                }
+            if let Some(of) = of.as_ref() {
+                good.extend(composed.good.into_iter().map(|key| (of.package.clone(), key)));
             }
             new.push((
                 widget,
@@ -628,6 +624,14 @@ impl Themes {
                 composed.looks,
                 composed.look,
             ));
+        }
+        // A text is good only when no widget found a mistake in it.
+        for (package, key) in good {
+            if let Some(content) = self.contents.get_mut(&package).and_then(|(_, files)| files.get_mut(&key))
+                && !wrong.iter().any(|(shown, _)| *shown == content.shown)
+            {
+                content.good = content.now.clone();
+            }
         }
         for (widget, of, theme, looks, look) in new {
             // The same number for the same pictures, also when the other widget has them, so that nothing is drawn again.
@@ -746,7 +750,7 @@ impl Themes {
             }
             contents.insert(key.clone(), content);
         }
-        let (mut borders, mut notes) = (BTreeSet::new(), Notes::default());
+        let (mut borders, mut used, mut notes) = (BTreeSet::new(), BTreeSet::new(), Notes::default());
         for pack in &about.packs {
             for widget in Widget::ALL.into_iter().filter(|widget| pack.has[*widget]) {
                 let of = Of { files: &contents, pack: &pack.key, base: pack.base.as_deref() };
@@ -755,6 +759,9 @@ impl Themes {
                     return Err(first(wrong));
                 }
                 if Widget::MAPS.contains(&widget) {
+                    used.extend(
+                        looks.iter().filter_map(|look| look.sheet.as_ref()).map(|sheet| sheet.name().to_string()),
+                    );
                     notes.look(&pack.key, widget, &theme, &looks);
                 }
                 borders.insert(theme.border.picture.to_lowercase());
@@ -762,10 +769,11 @@ impl Themes {
         }
         let is_unused = |key: &&String| match kind(key) {
             Some(Kind::Svg | Kind::Png) => !replaces(key) && !borders.contains(stem(key)),
+            Some(Kind::Picture) => !key.rsplit('/').next().is_some_and(|name| used.contains(name)),
             Some(_) => false,
             None => {
                 let ending = |ends: &[&str]| ends.iter().any(|end| key.ends_with(end));
-                key.contains('/') && ending(&[".toml", ".toml.txt", ".svg", ".ttf", ".otf", ".ttc"])
+                key.contains('/') && ending(&[".toml", ".toml.txt", ".svg", ".jpg", ".jpeg", ".ttf", ".otf", ".ttc"])
             }
         };
         let unused = open.files.keys().filter(is_unused).map(|key| self.shown(&open.shown(key))).collect();
@@ -827,6 +835,7 @@ fn read(open: &Open, key: &str, contents: &Contents) -> (Content, bool) {
     let most = match kind(key) {
         Some(Kind::Theme | Kind::Map) => TEXT,
         Some(Kind::Png) => marker::LIMIT,
+        Some(Kind::Picture) => paper::LIMIT,
         _ => zip::FILE,
     };
     let read = guarded(|| Ok(open.read(key, most))).unwrap_or_else(|_| Err(BROKEN.to_string().into()));

@@ -212,6 +212,8 @@ fn good() -> Vec<(String, Vec<u8>)> {
         ("moon/map.toml".into(), ours("map.toml")),
         ("moon/map-dynamis.toml".into(), ours("map-dynamis.toml")),
         ("half/fullmap/map.toml".into(), b"[show]\ntrees = false\n[shading]\nstrength = 0.5\n".to_vec()),
+        ("moon/minimap/map.toml".into(), b"[background]\npicture = \"a.jpg\"\n".to_vec()),
+        ("moon/pictures/a.jpg".into(), include_bytes!("../../../tests/themes/looks/night/pictures/mist.jpg").to_vec()),
         ("moon/icons/shop.png".into(), ours("icons/armorshop.png")),
         ("moon/fonts/f.ttf".into(), ours("fonts/UncialAntiqua-Regular.ttf")),
         ("half/theme.toml".into(), b"base = \"moon\"\n".to_vec()),

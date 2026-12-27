@@ -112,7 +112,7 @@ fn wanted(tiles: &[TileKey], received: u64) -> Wanted {
 /// Our look as it is, flat, and in the colours of Dynamis.
 fn looks() -> Arc<Vec<(u32, MapLook)>> {
     let [ours, dynamis] = [Tone::Normal, Tone::Dynamis].map(MapLook::ours);
-    Arc::new(vec![(1, ours.clone()), (2, ours.with_sheet(None)), (3, dynamis.clone())])
+    Arc::new(vec![(1, ours.clone()), (2, ours.without_sheet()), (3, dynamis.clone())])
 }
 
 fn tile(done: Option<Done>) -> (TileKey, Pixels) {

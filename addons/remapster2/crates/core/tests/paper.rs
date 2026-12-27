@@ -3,7 +3,7 @@ mod helpers;
 use helpers::*;
 use rm_core::{
     draw::*,
-    map_look::{MapLook, MapTint, Tone},
+    map_look::{MapLook, MapTint, Sheet, Tone},
     pins::{Look, Pin},
     read::Colour,
     state::*,
@@ -47,7 +47,10 @@ fn tiles(g: &mut Game, now: &Snapshot) -> Vec<TileKey> {
 
 /// Whose old paper is asked for beside the map.
 fn sheet(g: &Game) -> Option<Tone> {
-    look(g, g.wanted.paper.look?).sheet
+    match look(g, g.wanted.paper.look?).sheet {
+        Some(Sheet::Old(tone)) => Some(tone),
+        _ => None,
+    }
 }
 
 fn look(g: &Game, number: u32) -> &MapLook {

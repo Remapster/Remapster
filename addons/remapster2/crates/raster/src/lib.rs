@@ -248,9 +248,9 @@ impl Worker {
         None
     }
 
-    /// The old paper of a look. When that does not go, the log says so, once.
+    /// The background of a look. When that does not go, the log says so, once.
     fn read_paper(&mut self, look: &MapLook) {
-        if let Some(sheet) = look.sheet
+        if let Some(sheet) = &look.sheet
             && let Err(why) = self.maps.read_paper(&self.folders, sheet)
             && self.missing.insert(format!("paper of {}", sheet.name()))
         {
