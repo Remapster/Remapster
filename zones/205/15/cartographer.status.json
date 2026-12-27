@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f4e7f3a6bba9f42f4ccb84cc62b1587efd37a231",
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "pit-two-storeys",
-   "text": "The chamber has two storeys. The game map draws the pit as two dark patches beside the rock bridge. It is drawn here as lower floor people walk on (about -28.5, the chamber is at -20), with ledges round it, the bridge as a bar on floor-L1 and the pit's walls dashed under it. It has no data-hole on purpose: the pit's floor belongs to this map, and a hole's closed line would shut the mouths of the two caves.",
+   "text": "The two openings beside the rock bridge are holes (data-hole, F001): the pit's floor lies about 9 yalms below the chamber, on this map. The pit's walls are no longer dashed under the bridge, as nothing of the pit's floor is drawn beside it now and the dashes would look like bars across the bridge.",
    "applies_to": {
     "box": [
      1030,
@@ -42,13 +59,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "side-caves",
-   "text": "The two dashed shapes are small caves at the pit's level, closed at their far ends, under rock. The game map leaves them out. They are drawn as covered ways. Their mouths are open to the pit: the chamber's wall stands over them, so no wall is drawn across.",
+   "id": "west-cave",
+   "meant": true,
+   "text": "The dashed shape west of the pit is a small cave at the pit's level, closed at its far end, under rock. The game map leaves it out. People get in from the pit's floor: the line at its mouth is the chamber's wall, which stands over the mouth. svgq reach lists it as an island; that is meant.",
    "applies_to": {
     "box": [
      974,
-     922,
-     1202,
+     938,
+     1034,
      997
     ]
    },
@@ -61,8 +79,28 @@
    "at": "2026-12-27"
   },
   {
+   "id": "east-cave",
+   "meant": true,
+   "text": "The dashed shape east of the pit is a small cave of the same kind as west-cave: entered from the pit's floor, under the chamber's wall. svgq reach lists it as an island; that is meant.",
+   "applies_to": {
+    "box": [
+     1138,
+     922,
+     1202,
+     988
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
    "id": "pit-rocks",
-   "text": "Left out on purpose: two pillars that stand under the bridge, and small rock tips in the pit, each under 9 square yalms at the top. The flat floor at -23.9 in the walkable data is not drawn: nothing in the geometry shows it.",
+   "text": "Left out on purpose: two pillars that stand under the bridge, and small rock tips in the pit. The flat floor at -23.9 in the walkable data is not drawn: nothing in the geometry shows it.",
    "applies_to": {
     "box": [
      1030,
@@ -91,25 +129,6 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
-  },
-  {
-   "id": "tone-lowest",
-   "text": "The lowest point of the height tone is set to -50, the nearest that mapgen allows, so that the pit reads a little darker than the chamber, as on the game map.",
-   "applies_to": {
-    "box": [
-     1030,
-     926,
-     1152,
-     994
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -126,6 +145,21 @@
    },
    "outputs": {
     "drawing.svg": "6d907b78ada874399d654162964edbf799e05741"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f4e7f3a6bba9f42f4ccb84cc62b1587efd37a231",
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   },
+   "outputs": {
+    "drawing.svg": "9c9f195f4a24740e63d50045337ab814c58507bc"
    }
   }
  ]
