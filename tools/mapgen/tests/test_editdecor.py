@@ -40,6 +40,11 @@ POND = {'id': 'pond.1', 'area': None, 'layer': 'water', 'tag': 'path', 'inside':
         'attrs': {'class': 'rm-f-pond', 'd': 'M1450.123,1100 L1550,1100 L1500,1200 Z'}}
 
 
+def files(name):
+    """The files of this name of all maps, as git names them and in the same order on every system."""
+    return sorted(p.replace(os.sep, '/') for p in glob.glob(f'zones/*/*/{name}'))
+
+
 class DecorTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -81,8 +86,8 @@ class DecorTests(unittest.TestCase):
 
     def test_unchanged_is_the_same_bytes_on_every_map(self):
         n = 0
-        for path in glob.glob('zones/*/*/decor.svg'):
-            b = Bundle('/'.join(path.replace(os.sep, '/').split('/')[1:3]))
+        for path in files('decor.svg'):
+            b = Bundle('/'.join(path.split('/')[1:3]))
             data = {'decor.svg': editdoc.data_of(path)}
             state = json.loads(json.dumps(E.load(b, data)))
             self.assertEqual(E.save(b, data, state), {}, path)
@@ -92,8 +97,8 @@ class DecorTests(unittest.TestCase):
 
     def test_one_change_is_one_line_on_real_maps(self):
         rng = random.Random(5)
-        for path in rng.sample(sorted(glob.glob('zones/*/*/decor.svg')), 12):
-            b = Bundle('/'.join(path.replace(os.sep, '/').split('/')[1:3]))
+        for path in rng.sample(files('decor.svg'), 12):
+            b = Bundle('/'.join(path.split('/')[1:3]))
             data = {'decor.svg': editdoc.data_of(path)}
             state = E.load(b, data)
             one = rng.choice([i for i in state['decor']['items'] if i['tag'] != 'g'] or [None])
@@ -105,19 +110,20 @@ class DecorTests(unittest.TestCase):
             self.assertEqual([one['id'] in y for x, y in zip(old, new) if x != y], [True], path)
 
     def test_a_save_loses_nothing_on_any_map(self):
-        """One item changed, one removed, one put last and one added: all else in the file is as it was, comments and defs too. And no
-        element's line moves when it is written anew."""
+        """One item changed, one removed, one put last and one added: all else in the file is as it was, defs too, and every comment is
+        there (one goes along with the item that it stands before). And no element's line moves when it is written anew."""
         rng = random.Random(3)
 
         def rest(data, ours):
             root = etree.fromstring(data)
-            return [dict(root.attrib)] + [etree.tostring(e, with_tail=False) for g in root for e in (g if LY.local(g) == 'g' else [g])
-                                          if not (isinstance(e.tag, str) and e.get('id') in ours)]
+            there = [e for g in root for e in (g if LY.local(g) == 'g' else [g]) if not (isinstance(e.tag, str) and e.get('id') in ours)]
+            told = lambda comments: [etree.tostring(e, with_tail=False) for e in there if (e.tag is etree.Comment) == comments]
+            return dict(root.attrib), told(False), sorted(told(True))
 
         def points(e):
             return [tuple(p) for s in e.iter() if LY.local(s) in LY.SHAPES for ring, _ in SR.element_rings(s) for p in ring]
-        for path in sorted(glob.glob('zones/*/*/decor.svg')):
-            b = Bundle('/'.join(path.replace(os.sep, '/').split('/')[1:3]))
+        for path in files('decor.svg'):
+            b = Bundle('/'.join(path.split('/')[1:3]))
             data = {'decor.svg': editdoc.data_of(path)}
             decor = json.loads(json.dumps(E.load(b, data)))['decor']
             items, there = decor['items'], {e.get('id'): e for e in etree.fromstring(data['decor.svg']).iter() if isinstance(e.tag, str)}
@@ -234,8 +240,8 @@ class DecorTests(unittest.TestCase):
 
     def test_an_alternate_s_marks_and_patch(self):
         """Its file is not in git: what was committed comes from its patch. All undone gives the same bytes, so the same patch."""
-        path = sorted(glob.glob('zones/*/*/alternate.patch'))[0]
-        b = Bundle('/'.join(path.replace(os.sep, '/').split('/')[1:3]))
+        path = files('alternate.patch')[0]
+        b = Bundle('/'.join(path.split('/')[1:3]))
         first = alternate._build(b, alternate.parse(subprocess.run(['git', 'show', f'HEAD:{path}'], check=True, capture_output=True).stdout), 'decor.svg')
 
         def save(text, change):
