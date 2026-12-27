@@ -65,6 +65,13 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "refused",
+     "text": "The flight has steps; it is not a smooth ramp. mg view 178 4 --at 1070,897 --yaw 10 --pitch -35 --height 2.6 --filter detail shows separate treads with upright risers between the side walls. The height map climbs from -0.4 to 1.7 yalm in small jumps with level bits between them (at y 896: x 1066-1067, 1069-1070, 1072-1073); each step is only 2 to 3 px wide, so from above it looks like an even slope. F-08 asks for stair lines on stairs. If the platform is one model on all maps, Z-01 is met by the same four lines on the other maps' platforms. I have not seen those maps. If you still want the plain form for the whole zone, I will take the sixteen lines out."
     }
    ],
    "role": "decorator",
@@ -114,6 +121,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both standing stones are left out, with their rocks.",
+     "changed": [
+      "stone.north-rock",
+      "stone.north",
+      "stone.south-rock",
+      "stone.south"
      ]
     }
    ],
