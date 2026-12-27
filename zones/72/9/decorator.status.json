@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "861ccc431d06aedc6789914cdf8a9be75ff05c4e",
+    "edges.geojson": "36269f22d40c33c06cebd8acebf15594ae86f9ee",
+    "features.geojson": "2510b3646173187d167e146b1bf13304e519b145",
+    "frame.json": "bd826f03867669897bac05d934ffacf0d328cfe5",
+    "trim.json": "8b9790fc81b65b5fe004b6b313bd86730cab629d",
+    "walkable.geojson": "8d264b4e31e3394d22ead11f1b01364c0495e0a8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-arrow",
+   "text": "The red arrow shows the drop from the north of the hall to the south (4.4 to 4.7 yalm, no way back up in the data). The lower hall is only about 52 px deep here, less than the 60 px the arrow stencil needs past its anchor. So its anchor lies about 13 px north of the ledge, to keep the head off the south wall; the shaft still crosses the ledge.",
+   "applies_to": {
+    "box": [
+     980,
+     1030,
+     1012,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools-as-landmarks",
+   "text": "The game map does not draw the three pools. They are added in a light form, a square base with a round basin, because people find their way in the hall by them. They have the paper colour and no water, as the game map shows no water here (S-01).",
+   "applies_to": {
+    "box": [
+     972,
+     1056,
+     1076,
+     1102
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the two free-standing pillars at (996, 1094) and (1052, 1094), about 6 px across, one of them under the arrow; the floor grilles; the terrace, rocks and palace outside the arcade.",
+   "applies_to": {
+    "box": [
+     960,
+     1027,
+     1088,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "861ccc431d06aedc6789914cdf8a9be75ff05c4e",
+    "edges.geojson": "36269f22d40c33c06cebd8acebf15594ae86f9ee",
+    "features.geojson": "2510b3646173187d167e146b1bf13304e519b145",
+    "frame.json": "bd826f03867669897bac05d934ffacf0d328cfe5",
+    "trim.json": "8b9790fc81b65b5fe004b6b313bd86730cab629d",
+    "walkable.geojson": "8d264b4e31e3394d22ead11f1b01364c0495e0a8"
+   },
+   "outputs": {
+    "decor.svg": "7391612da078900b1a734cec9d6d003a3245751b",
+    "labels.json": "3c06239d092a781629027b7044c08380f6d62b94"
+   }
+  }
+ ]
+}
