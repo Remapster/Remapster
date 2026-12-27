@@ -1,6 +1,6 @@
-# Review r0 of 40/0, Dynamis - Buburimu (third loop)
+# Review r1 of 40/0, Dynamis - Buburimu (third loop)
 
-One new finding, medium, for the cartographer: the way at D-7 is drawn some 110 px past the new rocks that close it. My last review let this stand; that was wrong. The rest stands.
+F002 is fixed: the way at D-7 now ends with a wall at the new rocks, about (559,853), and nothing is drawn behind it. The game map still draws the way to about x 460; that difference is meant. No new finding, and nothing is open.
 
 ## What I am unsure of
 

@@ -156,6 +156,23 @@
     "whole": "beside its original only the exits, their labels and arrows and the ends of their ways differ; roads, water, hills, buildings and the five names are the same. The game map and the texture show no other change. No exit labels, as there are no exits"
    },
    "summary": "The map reads well and follows its original as it is now. One way is drawn too far: at D-7 new rocks stand across it at about x 558, but the map runs on behind them to x 447. The tunnel at F-6, the cave at K-6, the gone cave at F-10 and the closed way at I-9 stand as drawn."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-27T08:02Z",
+   "reviewed": {
+    "decor.svg": "d7852d86bee452e93aecd388c8c1a9ef5352f854",
+    "drawing.svg": "1b0781bd074cb4b9d2ab7729288cdbe643c8766a",
+    "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+    "map.svg": "b7557045fb104e05dab17ac06a63748fd33c2d68"
+   },
+   "coverage": {
+    "D-7": "the way ends at the rocks at about (559,853); both walls meet there without a gap, and nothing is left west of it",
+    "E-7": "wall-td1b43 runs on into wall-t825ef; road, outpost and its leader as in the original",
+    "E-8": "south walls and the leader as in the original; nothing changed here"
+   },
+   "summary": "The map reads well and follows its original. The way at D-7 now ends with a wall at the new rocks, with nothing drawn behind it. No new finding."
   }
  ],
  "findings": [
@@ -225,7 +242,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The way at D-7 runs on behind the rocks that close it",
@@ -249,6 +266,13 @@
       "wall-tccfd0",
       "wall-td1b43"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tccfd0 and wall-td1b43 meet at (559,853), where the walkable floor ends at the new rocks. The floor and walls west of it are gone, with nothing paler in their place."
     }
    ]
   }
