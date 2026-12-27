@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "spine-floor",
-   "text": "Drogaroga's Spine is not drawn here: the floor and the ledge run on under it, so it can lie over them as one landmark from about (576, 936) to (1440, 1008). It needs the landmark to make sense: at both ends the bone lies on the ground and people walk round it, though the plain floor looks open there. compose lays some shadow north of the ledge at x 1120 to 1260; the height of the bone seems to cause it, the ground is really lower to the south.",
+   "text": "Drogaroga's Spine is not drawn here: the floor runs on under it, so it can lie over it as one landmark from about (576, 936) to (1440, 1008). Under the bone two ledges run along its middle on purpose, x 626 to 765 and x 1092 to 1262, 4 to 8 px south of the real upper edge of the cliff, so that the bone covers them (F001). At both ends the bone lies on the ground and people walk round it.",
    "applies_to": {
     "box": [
      576,
@@ -62,7 +79,7 @@
   },
   {
    "id": "road-banks",
-   "text": "The short ledges in the group road-banks are the steep outer banks of the sunken road, 4 to 9 yalms high, only where the walkable floor breaks off for 24 px or more. Elsewhere people walk up the bank, so there is no line. The game map shows the road as a light band without banks. With the road drawn, the ledges lie along its edge.",
+   "text": "The short ledges in the group road-banks are the steep outer banks of the sunken road, 4 to 9 yalms high, only where the walkable floor breaks off for 24 px or more. Elsewhere people walk up the bank, so there is no line. The game map shows the road as a light band without banks. With the road drawn, the ledges lie along its edge. The bank at (819, 967), which the Spine crosses, is left out (F003).",
    "applies_to": {
     "box": [
      520,
@@ -192,6 +209,21 @@
    },
    "outputs": {
     "drawing.svg": "e4e8dcba1c0ad760f6d1be2e6ed745a5e2f67648"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   },
+   "outputs": {
+    "drawing.svg": "88c0ea3f713cc734b6d10ae23096514247684e98"
    }
   }
  ]
