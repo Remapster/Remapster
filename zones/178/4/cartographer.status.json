@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cc8e33600f80fdcd8de60da0a8ee95042bd07260",
+    "features.geojson": "a32610766c953ed5208aaec4ea36bea9c09e069d",
+    "frame.json": "5d277f450c67d85683d3e75c57947ab0599ef368",
+    "trim.json": "43ac1680bedd6761847f83f5348c8c4e98b3cb00",
+    "walkable.geojson": "300c102407ef94cfa9932a50a06fc44fc9d72167"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -119,7 +136,7 @@
   },
   {
    "id": "standing-stone-north",
-   "text": "A tall standing stone with a carved door sign on a low rock stands on the floor here. It is no wall, so it is not drawn. It may need a landmark; the game map shows nothing here.",
+   "text": "A tall standing stone on a low rock stands on the floor here. It is left out on purpose, as on the other maps of the zone (F002).",
    "applies_to": {
     "box": [
      1222,
@@ -129,7 +146,8 @@
     ]
    },
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -174,7 +192,7 @@
   },
   {
    "id": "simplified-walls",
-   "text": "Left out on purpose, as on the game map: the shallow zigzag bays along the corridors, the ribs round the round halls (about 2.5 yalms deep, 3 wide) and the blind niches on the short ends of the oval halls. The blind niches on their long sides are drawn, as the game map draws them. The side chambers keep their true cross shape, where the game map has circles.",
+   "text": "Left out on purpose, as on the game map: the shallow zigzag bays along the corridors, the ribs round the round halls (about 2.5 yalms deep, 3 wide) and the blind niches on the short ends of the oval halls. The blind niches on their long sides are drawn, as the game map draws them. The side chambers have eight sides, as on 178/1 (F003): the game map has circles, the data a cross with rounded corners.",
    "applies_to": {
     "box": [
      770,
@@ -205,6 +223,21 @@
    },
    "outputs": {
     "drawing.svg": "dcd86381f3e377eb4558faaf825a59ab4ed37c03"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cc8e33600f80fdcd8de60da0a8ee95042bd07260",
+    "features.geojson": "a32610766c953ed5208aaec4ea36bea9c09e069d",
+    "frame.json": "5d277f450c67d85683d3e75c57947ab0599ef368",
+    "trim.json": "43ac1680bedd6761847f83f5348c8c4e98b3cb00",
+    "walkable.geojson": "300c102407ef94cfa9932a50a06fc44fc9d72167"
+   },
+   "outputs": {
+    "drawing.svg": "0ef711a79c5f565a666bff601337d5e338418dd2"
    }
   }
  ]

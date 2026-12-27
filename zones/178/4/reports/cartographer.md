@@ -1,6 +1,8 @@
-# Cartographer, map 178/4, round r0
+# Cartographer, map 178/4, round r1
 
-No findings or feedback were open.
+## Findings
+
+- F003, fixed: the 24 side chambers have eight sides now, not a cross with twelve corners. The openings are as they were. Nothing else in the drawing changed.
 
 ## Drawn
 
@@ -18,5 +20,6 @@ No findings or feedback were open.
 
 ## Unsure
 
+- Whether the side chambers match those of 178/1 exactly: I cannot see that map, so I took the proportions from the floor here.
 - The ribs are larger than the size W-07 lets go without question. I followed the game map.
 - Whether the basins under the oval halls should show in some way. The data says players reach them; I found nothing that says how.
