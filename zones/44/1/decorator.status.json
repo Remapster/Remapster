@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3a0d74abf8003acdd168a90f6cd000dfed74ed3d",
+    "edges.geojson": "bb21a84c083a47419ac146246c9f51ae560f3309",
+    "features.geojson": "f1925a850380204ed9d3da2401799c584065ef73",
+    "frame.json": "b2dcd840c51324aff7b00e214dd00f61a1247309",
+    "trim.json": "c43dc6efd8213ae801b3ea5eb7da3817d895302e",
+    "walkable.geojson": "c0af542a5f0ba54ff1a967bbd328e0825c7c04dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose: the game map prints no name but the title, and there is no exit.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-mouths",
+   "text": "The water runs a short way past the open coast in the north and west and fades out there, as on the game map. The basins beyond are in the data only and are left out.",
+   "applies_to": {
+    "box": [
+     620,
+     720,
+     1100,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "palms-moved",
+   "text": "The palms follow the groups on the game map. Each stands up to about 48 px from its printed place, so that it covers no wall, water or floor. Some of the crowded ones are left out: the symbols are larger than the game map's palms and do not all fit on the strips of land.",
+   "applies_to": {
+    "box": [
+     760,
+     900,
+     1300,
+     1380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boats-left-out",
+   "text": "The two small boats on the north beach are about 5 px long and not on the game map; they are left out.",
+   "applies_to": {
+    "box": [
+     1006,
+     938,
+     1016,
+     948
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3a0d74abf8003acdd168a90f6cd000dfed74ed3d",
+    "edges.geojson": "bb21a84c083a47419ac146246c9f51ae560f3309",
+    "features.geojson": "f1925a850380204ed9d3da2401799c584065ef73",
+    "frame.json": "b2dcd840c51324aff7b00e214dd00f61a1247309",
+    "trim.json": "c43dc6efd8213ae801b3ea5eb7da3817d895302e",
+    "walkable.geojson": "c0af542a5f0ba54ff1a967bbd328e0825c7c04dd"
+   },
+   "outputs": {
+    "decor.svg": "d6f756b2bb146feb99df0119cf29cb4010760be2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
