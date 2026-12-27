@@ -1,20 +1,17 @@
-# Zone review r0, 72 Alzadaal Undersea Ruins
+# Zone review r1, 72 Alzadaal Undersea Ruins
 
-The twelve maps do not touch. `passages.json` is empty and the zone picture shows no two of them meeting, so there was no passage to follow and no floor drawn twice. I saw no walkable floor missing from the maps. Exit names are spelled alike and match the game map.
+All 37 findings of r0 are fixed. The halls now look alike on all twelve maps. Three low findings are new, so no new round starts.
 
-What does not fit is the same hall drawn in different ways: 37 findings, 15 of them medium.
-
-- Medium: the names Zhayolm Remnants (72/1) and Silver Sea Remnants (72/4) are missing; platforms filled as ponds on 72/2, 72/3, 72/6 and 72/7; no one-way arrow at the drop on 72/1, 72/2, 72/3, 72/4, 72/5, 72/7, 72/8, 72/11 and 72/12.
-- Low: outline and fill of the platforms, columns in the low court, stair lines, doorways, the size of one arrow, dots in column bases.
+- 72/4 and 72/11: the rings inside the platforms are gone. That comes from my own wording in r0, which said "plain square" and did not name the ring.
+- 72/4: the stair lines became shorter in this round, and no longer go from wall to wall as on the other maps.
 
 ## What I am unsure of
 
-- **The one-way arrows.** The data shows a drop of about 4.5 yalms, a low kerb and no way back up. It does not show whether the game stops people at the kerb, or whether something in the court takes them out. If people cannot jump down, the arrows on 72/6, 72/9 and 72/10 are the ones to go, and the nine findings turn round. Someone who can try it in the game should settle this before the fixes.
-- **The discs.** I take them for platforms: walkable floor runs over them and the game map shows no water. Their texture does look like water. If the editors want them green, the other eight maps need it, not these four.
-- **The columns in the low court.** At 11.7 square yalms they are just over the limit of 9, so I asked nine maps to add them. Leaving them out on 72/8, 72/10 and 72/11 would match too, and is less work.
+- **The one-way arrows.** Whether the game lets people jump down into the low court is still not confirmed. The data shows a drop of about 4.5 yalms, a low kerb and no way back up. If the game stops people at the kerb, the arrows must go on all twelve maps. Someone should try it in the game before the pull request is merged.
+- **How the arrows look.** In their own size they are large for these small halls, and they point in different directions from map to map, because each had to fit between platforms and columns. I raised nothing: size and place follow the style guide.
+- **The discs.** I take them for platforms, not water: walkable floor runs over them and the game map shows no water. The editors may see it otherwise.
 
 ## Not raised
 
-- The stairs on 72/1 to 72/5 and the short east corridors on 72/2 and 72/3 end at a closed wall, though the texture shows a doorway there. The game map closes them and the data has no exit there.
-- The outer curve of the low court is smooth on some maps and slightly angular on others, such as 72/4, 72/11 and 72/12. It shows only close up.
-- Exit arrows differ in length on 72/6 and 72/7, where there is little room.
+- The outer curve of the low court is slightly angular on 72/4, 72/11 and 72/12, and smooth on others. It shows only close up.
+- The exits, their names and the walkable floor are as in r0; the maps still touch nowhere.

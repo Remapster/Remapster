@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72",
- "next_id": 38,
+ "next_id": 41,
  "rounds": [
   {
    "loop": 1,
@@ -37,6 +37,27 @@
     "72/11": 2,
     "72/12": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:44Z",
+   "reviewed": {
+    "72/1": "86a60d8a57f588282e1c34e10a71afb0e5fd836c",
+    "72/10": "02aa40b0f5387ee7491e6fea0d413946fd22fd2a",
+    "72/11": "98b38c86af97b6d4aced10ec44bc4d53b2c1e8cc",
+    "72/12": "bcbadcc8dcf0f62eda653651e5d5fd65d8de88ad",
+    "72/2": "7636e4597541a30268850b7bb1f4194e0cdd25be",
+    "72/3": "abe37ce5e273c19b036423a3224bd2de261ffb1e",
+    "72/4": "17d18832cc3c3ca21ef6831e9ff0b61ddddbb2be",
+    "72/5": "edc4786ee8e50cf93943fe3e01430609afa7c565",
+    "72/6": "8f85c33ea53a54804fd9a1106e91955b8259c60c",
+    "72/7": "97860e46dc9c3b62bfbb28c7aa43334851882844",
+    "72/8": "70a42eb6a54792ffffae0f8d51bf3d227fad5a60",
+    "72/9": "870c6248caca3afe7a27b48db2ff71db5e1a8afe"
+   },
+   "summary": "All 37 findings are fixed. The halls now look alike on all twelve maps: every drop has its arrow, no platform reads as a pond, and the four Remnants and Nyzul Isle have their names. Three blemishes came with the fixes: the rings inside the platforms are gone on 72/4 and 72/11, and the stair lines on 72/4 became shorter.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -53,7 +74,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The name Zhayolm Remnants is missing",
@@ -65,6 +86,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The label Zhayolm Remnants stands at (1024, 384), like the names on 72/2, 72/3 and 72/5."
     }
    ]
   },
@@ -81,7 +109,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The name Silver Sea Remnants is missing",
@@ -93,6 +121,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The label Silver Sea Remnants stands at (1024, 384), like the names on 72/2, 72/3 and 72/5."
     }
    ]
   },
@@ -114,7 +149,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The discs of the platforms are filled as ponds",
@@ -126,6 +161,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The discs are plain brown rings without the pond fill, as on the other maps."
     }
    ]
   },
@@ -147,7 +189,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The discs of the platforms are filled as ponds",
@@ -159,6 +201,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The discs are plain brown rings without the pond fill, as on the other maps."
     }
    ]
   },
@@ -179,7 +228,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The discs of the platforms are filled as ponds",
@@ -191,6 +240,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The discs are plain brown rings without the pond fill, as on the other maps."
     }
    ]
   },
@@ -211,7 +267,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The discs of the platforms are filled as ponds",
@@ -223,6 +279,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The discs are plain brown rings without the pond fill, as on the other maps."
     }
    ]
   },
@@ -242,7 +305,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the drop into the low court",
@@ -254,6 +317,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One arrow in its own size leads from the hall over the ledge to the low court, pointing south-east, and touches no platform, column or wall."
     }
    ]
   },
@@ -273,7 +343,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the drop into the low court",
@@ -285,6 +355,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One arrow in its own size leads from the hall over the ledge to the low court, pointing north-west, and touches no platform, column or wall."
     }
    ]
   },
@@ -301,7 +378,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the drop into the low court",
@@ -313,6 +390,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One arrow in its own size leads from the hall over the ledge to the low court, pointing south-west, and touches no platform, column or wall."
     }
    ]
   },
@@ -332,7 +416,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the drop into the low court",
@@ -344,6 +428,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One arrow in its own size leads from the hall over the ledge to the low court, pointing north, a little to the west, and touches no platform, column or wall."
     }
    ]
   },
@@ -365,7 +456,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the drop into the low court",
@@ -377,6 +468,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each of the three halls has one arrow in its own size, from the hall over the ledge to its low court."
     }
    ]
   },
@@ -396,7 +494,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the drop into the low court",
@@ -408,6 +506,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One arrow in its own size leads from the hall over the ledge to the low court, pointing west, and touches no platform, column or wall."
     }
    ]
   },
@@ -427,7 +532,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the drop into the low court",
@@ -439,6 +544,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One arrow in its own size leads from the hall over the ledge to the low court, pointing east, and touches no platform, column or wall."
     }
    ]
   },
@@ -458,7 +570,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the drop into the low court",
@@ -470,6 +582,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One arrow in its own size leads from the hall over the ledge to the low court, pointing north, and touches no platform, column or wall."
     }
    ]
   },
@@ -490,7 +609,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the drop into the low court",
@@ -502,6 +621,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both halls have an arrow in its own size, from the hall over the ledge to the low court."
     }
    ]
   },
@@ -521,7 +647,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way arrow is half as large as on the other maps",
@@ -533,6 +659,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The arrow is 112 by 40 px now, the same size as on 72/6 and 72/9, and leads over the ledge to the low court."
     }
    ]
   },
@@ -554,7 +687,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The platforms are drawn otherwise than on the other maps",
@@ -566,6 +699,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The squares have the thin brown outline and the paper fill, as on 72/1."
     }
    ]
   },
@@ -587,7 +727,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The platforms are drawn otherwise than on the other maps",
@@ -599,6 +739,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The squares have the thin brown outline and the paper fill, as on 72/1."
     }
    ]
   },
@@ -620,7 +767,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The platforms are drawn otherwise than on the other maps",
@@ -632,6 +779,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline is the thin brown one now. The rings inside went with it, because my text said only \"plain square\"; that is a new finding."
     }
    ]
   },
@@ -656,7 +810,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The platforms are drawn otherwise than on the other maps",
@@ -668,6 +822,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six squares have the paper fill and keep their ring."
     }
    ]
   },
@@ -688,7 +849,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The platforms are drawn otherwise than on the other maps",
@@ -700,6 +861,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both are square, with paper fill and ring, as on 72/7."
     }
    ]
   },
@@ -720,7 +888,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The platforms are drawn otherwise than on the other maps",
@@ -732,6 +900,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Square corners and paper fill are there. The rings inside went with it, because my text said only \"plain square\"; that is a new finding."
     }
    ]
   },
@@ -762,7 +937,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Dots in the column bases that the other maps do not have",
@@ -774,6 +949,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The dots are gone; the four bases look like those on 72/3."
     }
    ]
   },
@@ -798,7 +980,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stair lines stop short of the walls",
@@ -810,6 +992,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines go from x 1014 to 1034, from wall to wall."
     }
    ]
   },
@@ -833,7 +1022,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stair lines stop short of the walls",
@@ -845,6 +1034,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines go from x 1014 to 1034, from wall to wall."
     }
    ]
   },
@@ -868,7 +1064,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stair lines stop short of the walls",
@@ -880,6 +1076,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines go from x 1014 to 1034, from wall to wall."
     }
    ]
   },
@@ -896,7 +1099,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the low court are missing",
@@ -908,6 +1111,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The columns stand beside the balcony as small closed outlines, as on 72/10."
     }
    ]
   },
@@ -924,7 +1134,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the low court are missing",
@@ -936,6 +1146,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The columns stand beside the balcony as small closed outlines, as on 72/10."
     }
    ]
   },
@@ -952,7 +1169,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the low court are missing",
@@ -964,6 +1181,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The columns stand beside the balcony as small closed outlines, as on 72/10."
     }
    ]
   },
@@ -980,7 +1204,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the low court are missing",
@@ -992,6 +1216,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The columns stand beside the balcony as small closed outlines, as on 72/10."
     }
    ]
   },
@@ -1008,7 +1239,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the low court are missing",
@@ -1020,6 +1251,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six columns stand beside the three balconies as small closed outlines, as on 72/10."
     }
    ]
   },
@@ -1036,7 +1274,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the low court are missing",
@@ -1048,6 +1286,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The columns stand beside the balcony as small closed outlines, as on 72/10."
     }
    ]
   },
@@ -1064,7 +1309,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the low court are missing",
@@ -1076,6 +1321,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The columns stand beside the balcony as small closed outlines, as on 72/10."
     }
    ]
   },
@@ -1092,7 +1344,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the low court are missing",
@@ -1104,6 +1356,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The columns stand beside the balcony as small closed outlines, as on 72/10."
     }
    ]
   },
@@ -1120,7 +1379,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the low court are missing",
@@ -1132,6 +1391,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four columns stand beside the two balconies as small closed outlines, as on 72/10."
     }
    ]
   },
@@ -1157,7 +1423,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The doorways are drawn as necks, on the other maps as a gap in one wall",
@@ -1169,6 +1435,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Every doorway is one wall line with a gap, as on 72/3."
     }
    ]
   },
@@ -1189,7 +1462,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The doorways at both exits are missing",
@@ -1198,6 +1471,113 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both exits have their two jambs, and the way through is open."
+    }
+   ]
+  },
+  {
+   "id": "F038",
+   "map": "72/4",
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    970,
+    911,
+    1078,
+    962
+   ],
+   "ids": [
+    "teleporter-west",
+    "teleporter-east",
+    "teleporter-middle"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The rings inside the platforms are gone",
+   "text": "The three platforms are empty squares now. On the other maps, but for 72/11, the same platform is a square with a ring inside, for its round disc (Z-01). The earlier finding on these platforms said only \"plain square\"; it did not mean the ring to go. Right: in each square a circle of radius 6, rm-s-decoration, no fill, at (982, 950), (1066, 950) and (1024, 923), as teleporter-west-top, teleporter-east-top and teleporter-middle-top were. The squares stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F039",
+   "map": "72/11",
+   "role": "decorator",
+   "cell": "H-8/b1",
+   "box": [
+    970,
+    943,
+    1036,
+    994
+   ],
+   "ids": [
+    "platform-teleporter",
+    "platform-balcony"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The rings inside the platforms are gone",
+   "text": "Both platforms are empty squares now. On the other maps, but for 72/4, the same platform is a square with a ring inside, for its round disc (Z-01). The earlier finding on these platforms said only \"plain square\"; it did not mean the ring to go. Right: in each square a circle of radius 6, rm-s-decoration, no fill, at (982, 982) and (1024, 955), as platform-teleporter-disc and platform-balcony-disc were. The squares stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F040",
+   "map": "72/4",
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    1012,
+    1108,
+    1036,
+    1132
+   ],
+   "ids": [
+    "stair-1110",
+    "stair-1115",
+    "stair-1120",
+    "stair-1125",
+    "stair-1130"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The stair lines stop short of the walls now",
+   "text": "The five lines go from x 1018 to 1030 in a corridor 24 px wide; before this round they went from 1014 to 1034. On all the other maps the same flight goes from side to side (F-08, Z-01), and the height map climbs across the whole width. Right: each line from x 1014 to 1034 again.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
