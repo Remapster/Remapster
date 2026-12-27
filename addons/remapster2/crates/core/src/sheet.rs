@@ -457,8 +457,7 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
         let is_there = theme.game.window > 0.0 || (*one as usize) < Icon::GamePattern as usize;
         let side = match one {
             Icon::Dot => 4,
-            // Its bands and the pieces of a frame begin at whole pixels.
-            Icon::GamePattern => px(size(theme) / BANDS) * BANDS as u32,
+            // The pieces of a frame begin at whole pixels.
             Icon::GameFrame => px(size(theme) / 10.0) * 10,
             _ => px(size(theme)),
         };
@@ -565,9 +564,6 @@ impl Sheet {
 pub fn faint(color: Argb, share: f32) -> Argb {
     Argb::from_be_bytes(color.to_be_bytes().map(|c| (f32::from(c) * share.clamp(0.0, 1.0)).round() as u8))
 }
-
-/// The pattern of the game's windows gets its colour in so many bands.
-const BANDS: f32 = 16.0;
 
 /// One colour through another.
 fn times(a: Argb, b: Argb) -> Argb {
@@ -719,14 +715,12 @@ impl Pictures<'_> {
     /// The pattern of the game's windows, again and again from the left upper corner, with a colour that changes from top to bottom.
     fn game_ground(&mut self, to: Rect, [top, bottom]: [Colour; 2], color: Argb) {
         let p = self.sheet.places[Icon::GamePattern as usize];
-        let high = p.h as f32 / BANDS;
-        let seen = to.and(self.clip);
-        for n in pieces([to.y, high], [seen.y, seen.h]) {
-            let band = Rect { y: to.y + n * high, h: high.min(to.h - n * high), ..to };
-            let down = ((n + 0.5) * high / to.h).min(1.0);
+        let before = self.list.vertices.len();
+        self.repeat(p, [0.0; 2], [p.w as f32, p.h as f32], to, color);
+        for corner in &mut self.list.vertices[before..] {
+            let down = ((corner.y - to.y) / to.h).clamp(0.0, 1.0);
             let of = |n: usize| (f32::from(top.0[n]) * (1.0 - down) + f32::from(bottom.0[n]) * down) as u8;
-            let tint = Colour([0, 1, 2, 3].map(of)).premultiplied();
-            self.repeat(p, [0.0, n % BANDS * high], [p.w as f32, high], band, times(tint, color));
+            corner.color = times(Colour([0, 1, 2, 3].map(of)).premultiplied(), color);
         }
     }
 
