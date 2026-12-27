@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c77402112238d84b87fde8472a6d2ce9848abf59",
+    "edges.geojson": "8b726d17c77fea334f1ea42581c1ce36839b304d",
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "trim.json": "d02b77181b3a00a96c5d82103e5d604a110c3a2c",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -71,7 +89,7 @@
      790
     ]
    },
-   "text": "No stair lines on the 8 teleporter platforms: the way up is a smooth slope in the 3D view, with no lines across it in the texture, so it is a ramp (F-08). The surveyor calls it a ramp too, the cartographer steps. The thin inner circle is the edge of the pale teleporter pad.",
+   "text": "No stair lines on the 8 teleporter platforms: the way up is a smooth slope in the 3D view, with no lines across it in the texture, so it is a ramp (F-08). The surveyor calls it a ramp too, the cartographer steps.",
    "for": [
     "reviewer",
     "cartographer"
@@ -114,6 +132,23 @@
    },
    "outputs": {
     "decor.svg": "c68f6cf60c7f909e75d85528a84bdaef5ab3c729",
+    "labels.json": "453e6d98ba955ca9a2f8f84cb98d8581bd978014"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c77402112238d84b87fde8472a6d2ce9848abf59",
+    "edges.geojson": "8b726d17c77fea334f1ea42581c1ce36839b304d",
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "trim.json": "d02b77181b3a00a96c5d82103e5d604a110c3a2c",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   },
+   "outputs": {
+    "decor.svg": "00dd0590577aea3de4dd931a735be39e08c651f1",
     "labels.json": "453e6d98ba955ca9a2f8f84cb98d8581bd978014"
    }
   }
