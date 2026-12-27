@@ -1,0 +1,14 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "street", "why": "the streets, bridges, ponds, banks and ground floors, under the tree crowns and roofs",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "tree crowns, roofs and the Rhinostery's terraces over the streets"},
+           {"op": "cut", "h": 4.5, "box": [211, 223, 256.5, 246], "why": "the eaves of the shops on the pond, which hide the plank walkways round them at 2 yalm"},
+           {"op": "drop", "names": ["_win_k04l"], "why": "bushes on the banks, 2 to 4 yalm high"},
+           {"op": "keep", "ids": ["0:1", "0:2", "0:4"], "why": "the ground itself, where steep slopes rise more than 3 yalm over the floor beside them"},
+           {"op": "notfloor", "box": [316, 242, 338, 258.5], "h": [15, 33], "why": "the tent canopy on the north Rhinostery house and the wall ledge right under it: a roof without stairs"},
+           {"op": "notfloor", "box": [323, 271.5, 332, 282], "h": [10.5, 18.5], "why": "tops of the small tents and of the crates on the south terrace"},
+           {"op": "notfloor", "box": [211, 223, 256.5, 246], "h": [5.5, 13.5], "why": "the cone roofs of the shops on the pond"}]},
+  {"name": "terraces", "why": "the Rhinostery's two roof terraces, the footbridge between them and the stairs up from the south",
+   "target": [{"source": "main", "box": [304, 241, 338, 288], "h": [5.9, 12.5]}],
+   "ops": [{"op": "cut", "h": 12.5, "why": "tree crowns and the big tent roof over the terraces, whose walls end at 12"},
+           {"op": "drop", "ids": ["0:1343", "0:1344", "0:1547", "0:1551", "0:1552", "0:1553", "0:1554"], "why": "the small tents standing on the south terrace"}]}]}
