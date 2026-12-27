@@ -115,4 +115,4 @@ From below: `below` (all under the labels), the glow, leaders and texts (one inl
 
 ## Files outside git
 
-`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `pics/<zone>-<id>/<stamp>/`, `server.json` (`{"url", "pid"}`; a second `mg edit` opens the page of the server that is there).
+`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `pics/<zone>-<id>/<stamp>/`, `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
