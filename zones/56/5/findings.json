@@ -1,0 +1,103 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56/5",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:55Z",
+   "reviewed": {
+    "decor.svg": "4266f7976b956b730e05c623081cb463c3ae817f",
+    "drawing.svg": "b7cdc8bac7cc41ef8462f10368670195185b0278",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f422603552570f6b178895b8f5e57c284c6e633e"
+   },
+   "coverage": {
+    "G-6": "only the dashed way past the passage to 56/2; it is open and fades as it should",
+    "G-7": "both decks and their flights match the heights; the free ends of ledge-9, ledge-10 and ledge-11 are the open foot of the steps; pillar caves clean; door _1kd has its opening",
+    "H-7": "the rock at the end of ledge-7 is open on one side (finding); the ledge, the tunnel and the north rim of the arena are right",
+    "I-7": "the north-east deck has a flight that is not there, at ledge-13 and ledge-14 (finding); the rock of ledge-12 is open (same finding as H-7); the rest is clean",
+    "J-7": "the way to 56/3 is open and fades; the short dead end is closed as in the data and on the game map",
+    "F-9": "the way to 56/6 is open and fades; door _1ki has its opening",
+    "G-8": "square cave, dead end and bent tunnel follow the data; the low rocks in the cave are rightly left out",
+    "G-9": "the south-west cave's eastern deck has a flight that is not there, at ledge-23 and ledge-24 (same finding as I-7); its western deck is right; the rock of ledge-20 is open (same finding as H-7)",
+    "H-8": "banks, bridge, pits and boulder match heights and game map; the drops listed there are thin rocks, bridge posts and timber in the water, which need no line; _jkg lies in the bridge's floor and needs no opening; no arrow at the banks is right, as nothing shows that people can jump",
+    "I-8": "tunnels, pillar cave and square cave are open and clean",
+    "H-9": "south rim, pit, rock heap and tunnel are right; the rock of ledge-15 is open (same finding as H-7)",
+    "I-9": "both decks and their flights match the heights; the way to 56/7 is open and fades, door _1kj has its opening"
+   },
+   "summary": "The map follows the data and the game map well: every way is open, the arena with its banks, bridge and pits reads clearly, and all four passages run on and fade. Two storage decks are drawn with a flight of steps that is not there, and the rock on the ledge of each round cave has an open outline."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-7/c2",
+   "box": [
+    1158,
+    844,
+    1178,
+    874
+   ],
+   "ids": [
+    "floor-7",
+    "ledge-13",
+    "ledge-14",
+    "floor-13",
+    "ledge-23",
+    "ledge-24"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two storage decks have a flight of steps that is not there",
+   "text": "In the north-east cave, floor-7 draws a strip of deck at x 1166-1176, y 864-872, open to the cave floor, as if steps led up. The height map has no steps there: the deck is at 19.3 yalm up to about x 1165, and from x 1166 on it is cave floor at 15.2, with some goods on it. So the strip is wrong floor, and the drop of 4 yalm at the deck's edge has no line (W-05). Right: end floor-7 at about x 1165 between y 864 and 872, let ledge-13 turn there and run down x 1165 to y 872, and end ledge-14 on it. The deck is then closed. Also in: G-9, the eastern deck of the south-west cave: at x 872-882, y 1176-1184 the floor is at 15.2 to 15.5 and the deck begins at about x 883. End floor-13 there, close it with ledge-23 along x 883 from y 1184 to 1176, and end ledge-24 on it. The decorator's handoffs deck-without-steps-ne and deck-without-steps-sw say the same. The other five decks have real flights, with even rises in the height map; leave those as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-7/a2",
+   "box": [
+    976,
+    856,
+    994,
+    872
+   ],
+   "ids": [
+    "ledge-7",
+    "ledge-12",
+    "ledge-15",
+    "ledge-20"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock at the end of each cave ledge is open on one side",
+   "text": "ledge-7 goes round the rock on three sides and stops at 978,866, so the rock reads as a small pocket one can walk into. The height map has a solid rock there, at 18 to 19 yalm against 16 beside it, with a step over 1 yalm on its south-west side too, down to about y 870. Right: carry the line on from 978,866 round the south-west corner, near 979,870, and back to the ledge at about 985,870, so that the rock is closed. The way round the rock on its far side stays open, as the handoff cave-ledges says. Also in: I-7 (ledge-12, free end at 1117,925), H-9 (ledge-15, free end at 1070,1182) and G-9 (ledge-20, free end at 931,1123): the same rock, turned.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
