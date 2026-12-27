@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "55f45e211bc80af2fe1cb7529e4612155ddb5818",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -79,13 +97,13 @@
   },
   {
    "id": "one-way-moved",
-   "text": "Three arrows are moved back along their way, so that the ledge does not lie at the stencil's anchor: H-8 (1024, 949), I-8 (1151, 985) and K-9 (1412, 1120). At the anchor their heads would leave the tunnel or lie on the rocks of the mounds. Each still crosses its ledge, and its tail stands on the higher level. The one at H-8 is mirrored, so that its bow follows the tunnel.",
+   "text": "Four arrows are moved along their way, so that the ledge does not lie at the stencil's anchor: H-8 (1024, 949), I-8 (1151, 985), K-9 (1412, 1120) and J-11 (1218, 1376). At the anchor the heads of the first three would leave the tunnel or lie on the rocks of the mounds, and the tail of the one at J-11 would cover the doorway of _1t4, so that one is moved on. Each still crosses its ledge, and its tail stands on the higher level. The one at H-8 is mirrored, so that its bow follows the tunnel.",
    "applies_to": {
     "box": [
      1012,
      916,
      1476,
-     1132
+     1450
     ]
    },
    "for": [
@@ -182,6 +200,23 @@
    },
    "outputs": {
     "decor.svg": "0d2a39bff7e6f0ba2b66838846f2355cbe68a5c0",
+    "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "55f45e211bc80af2fe1cb7529e4612155ddb5818",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   },
+   "outputs": {
+    "decor.svg": "8cf904cb3f4d81777671ecf4ea02dc3220bebcb8",
     "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad"
    }
   }

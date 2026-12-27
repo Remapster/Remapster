@@ -1,11 +1,10 @@
-# Mamook, map 65/1: decorator, r1
+# Mamook, map 65/1: decorator, r2
 
 ## This round
 
-- **F007**, fixed: the arrow at H-8 starts on the terrace strip, not on the court floor. The other ten arrows also go from high to low, by the heights measured before and past their ledges.
-- **F005**, fixed: the creek's tip at K-8 ends inside the wall.
-- The floorplan's new ledges along the creeks fit the water; nothing else had to change.
-- The two tunnels now open at G-6 have no label: nothing here says where they lead, and passages carry none (E-04).
+- No findings and no remarks to answer.
+- The floorplan now shows the four big doors as narrower openings. The one-way arrow at J-11 had its tail on the door at (1216, 1344); it is moved about 8 px south, so that the doorway shows. It still crosses its ledge, from high to low.
+- Everything else is as in r1.
 
 ## Drawn
 
@@ -21,7 +20,7 @@ There are no trees, though large ones stand in the courts. The game map draws no
 
 - Creeks: the game map leaves them plain. An editor should say whether they stay.
 - The one-way arrows are much wider than the tunnels, and their heads cover the walls. A smaller arrow would suit this map, but the style guide allows only the one size.
-- Three of the arrows (H-8, I-8, K-9) are moved back along their way, to stay off a wall or a rock.
+- Four of the arrows (H-8, I-8, K-9, J-11) are moved along their way, to stay off a wall, a rock or a doorway.
 - The game map has one "Wajaom Woodlands" for both east exits. They lie over 160 px apart, so each has its own name here (E-05).
 - The exit to Bhaflau Thickets in the northwest is not on the game map; its name comes from the data.
 - The pairs of prison cells, which the cartographer drew, look like an 8 at normal size.
