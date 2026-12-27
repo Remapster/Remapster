@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/5",
- "next_id": 3,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -28,6 +28,32 @@
     "I-9": "both decks and their flights match the heights; the way to 56/7 is open and fades, door _1kj has its opening"
    },
    "summary": "The map follows the data and the game map well: every way is open, the arena with its banks, bridge and pits reads clearly, and all four passages run on and fade. Two storage decks are drawn with a flight of steps that is not there, and the rock on the ledge of each round cave has an open outline."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:01Z",
+   "reviewed": {
+    "decor.svg": "4266f7976b956b730e05c623081cb463c3ae817f",
+    "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0bc0549f562a38cf3fcb76a3791b0d072420fc6c"
+   },
+   "coverage": {
+    "G-6": "unchanged: the way past the passage to 56/2 is open and fades",
+    "G-7": "unchanged and clean; decks with their flights, pillar caves and tunnels as before",
+    "H-7": "ledge-7 now closes the rock, right by the height map; floor colour inside the rock and the lost shadow at the ledge's foot are new findings",
+    "I-7": "the deck is closed at x 1165 with its line, F001 is right here; ledge-12 closes its rock, but the rock's shape does not match the heights (new finding)",
+    "J-7": "unchanged: the way to 56/3 fades, the dead end is closed",
+    "F-9": "unchanged: the way to 56/6 is open and fades",
+    "G-8": "unchanged and clean",
+    "G-9": "the eastern deck is closed at x 883 with its line, F001 is right here too; ledge-20 closes its rock, but the shape does not match the heights (same new finding as I-7)",
+    "H-8": "unchanged: banks, bridge, pits and boulder are right; the free-standing drops listed there are thin rocks, posts and timber in the water; _jkg lies in the bridge's floor",
+    "I-8": "unchanged and clean",
+    "H-9": "ledge-15 closes the rock, right by the height map; floor colour inside it and the lost shadow at the ledge's foot, as in H-7",
+    "I-9": "unchanged: both decks have real flights, the way to 56/7 is open and fades"
+   },
+   "summary": "The two decks without steps are closed now, and the rock in each round cave has a closed outline, so both open findings are fixed. All ways are open and nothing else changed. What is left is small and all at the four cave rocks: the shape of two, the floor colour inside them, and the shadow at the foot of their ledges."
   }
  ],
  "findings": [
@@ -51,7 +77,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two storage decks have a flight of steps that is not there",
@@ -78,6 +104,13 @@
       "ledge-23",
       "ledge-24"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both decks end where the height map has their edge, at x 1165 and x 883, with a line all the way round; the five decks with real flights are unchanged."
     }
    ]
   },
@@ -99,7 +132,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock at the end of each cave ledge is open on one side",
@@ -124,6 +157,107 @@
       "ledge-15",
       "ledge-20"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outline is closed in all four round caves and the way round the rock is still open. That two of the rocks have the wrong shape is a finding of its own."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "I-7/b4",
+   "box": [
+    1110,
+    922,
+    1128,
+    943
+   ],
+   "ids": [
+    "ledge-12",
+    "ledge-20"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The rock in two round caves has its notch on the wrong side",
+   "text": "I missed this in r0. In the north-east cave the height map has the rock (16 to 19 yalm) at x 1114-1126, y 935-941, and north of that only at x 1119-1126, up to y 929. Its notch is at the north-west: at x 1113-1118, y 926-932 the ground is low, 10 to 12 yalm. ledge-12 has the notch at the south-west, so it takes that low ground into the rock and leaves the rock's south-west part outside. Right, to about 1 px: the ledge comes in from the west to 1118,934; the rock goes on to 1119,929, 1125,929, 1126,941, 1114,941, 1114,935 and back to the ledge. Also in: G-9, ledge-20, the same turned by half round the map's middle: the ledge comes in from the east to 930,1114; the rock goes on to 929,1119, 923,1119, 922,1107, 934,1107, 934,1113 and back to the ledge. ledge-7 and ledge-15 match the heights; leave those as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "H-7/a2",
+   "box": [
+    978,
+    857,
+    993,
+    871
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The rocks in the round caves are filled with floor",
+   "text": "Inside the closed outline of ledge-7 the floor colour of floor-1 goes on, so the solid rock reads as a small walled piece of floor. The boulder in the arena (wall-7), the heap (wall-8) and the rocks in the pillar caves are cut out of the floor and show bare paper, and nobody needs to reach the top of these four either, as your own handoffs say. One kind of thing has one style (Z-01). Right: cut the inside of these four outlines out of floor-1, as at wall-7, with no hole or pit mark. Also in: I-7 (ledge-12), G-9 (ledge-20) and H-9 (ledge-15); in I-7 and G-9 along the corrected outline.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "H-7/b2",
+   "box": [
+    985,
+    868,
+    1004,
+    890
+   ],
+   "ids": [
+    "ledge-7",
+    "ledge-12",
+    "ledge-15",
+    "ledge-20"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "No shadow at the foot of the ledges in the round caves",
+   "text": "At ledge-7 the ground falls from about 14 to 10 yalm between y 870 and 880, so the low side should have a soft shadow along the line (H-06). In r0 it was there: the ground at 991,878 was #ddb774. Since the line goes on round the rock and back to itself, it is gone: #e5c17d now, though the ledge itself did not move. The same happened at ledge-15 in H-9. At ledge-12 (I-7) and ledge-20 (G-9), with drops of about 5 yalm, there was none in r0 and there is none now. Perhaps the line is taken for a rock's closed outline as a whole; I did not look into how compose decides it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

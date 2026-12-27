@@ -1,10 +1,10 @@
-# Review r0 of 56/5 (Periqia)
+# Review r1 of 56/5 (Periqia)
 
-Two findings, both for the cartographer: two storage decks with a flight of steps that is not there (medium), and the open outline of the rock in each round cave (low).
+F001 (decks) and F002 (open rocks) are fixed. Three new findings, all low, all at the four rocks in the round caves: two for the cartographer, one for compose.
 
 ## Unsure
 
-- **Rocks in the round caves.** The cartographer left the ledge's end open on purpose, so that people can walk round it. The height map agrees with the way round, but the rock itself is solid on all sides. I ask only for the rock to be closed.
-- **Passages.** The game map draws no opening at the four passages, and the surveyor saw rock across them in the 3D view. They are drawn open because the data has a way there. I left that as it is and did not check it in 3D.
-- **Pits.** The game map shows them as closed, slightly darker shapes. The data has water in all four, so I accept the pond colour.
-- **Banks and cave ledges.** Whether people can jump down is not known. No red arrow is drawn, and I ask for none.
+- **Shape of two rocks.** The outlines of ledge-12 and ledge-20 were already off in r0. I missed it then and wrote that they were the same rock, turned. The points I give are read from the height map, to about 1 px.
+- **Shadow at the cave ledges.** I measured that it went away at ledge-7 and ledge-15 when the outlines were closed, and that ledge-12 and ledge-20 never had one. Why is a guess.
+- **Decks without steps.** Nothing in the data leads up to these two, so they are closed all round.
+- **Passages.** They are drawn open because the data has a way there, though the game map draws no opening and the surveyor saw rock in the 3D view. I did not check this in 3D.

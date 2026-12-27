@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,74 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "4266f7976b956b730e05c623081cb463c3ae817f",
+      "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0bc0549f562a38cf3fcb76a3791b0d072420fc6c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-7/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The rock in two round caves has its notch on the wrong side"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The rocks in the round caves are filled with floor"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the ledges in the round caves"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+      "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+      "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+     },
+     "cartographer": {
+      "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+      "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+      "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+      "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+      "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+     },
+     "decorator": {
+      "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+      "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+      "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+      "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+      "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+      "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +129,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
