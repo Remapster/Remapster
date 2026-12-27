@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/4",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -260,6 +260,70 @@
      "text": "the sides of floor-5 are dashed like those of the other three passages"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/d2",
+   "box": [
+    1035,
+    955,
+    1130,
+    1070
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: north-east at 1113,970 and south-west at 1051,1047. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F020",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9/d1",
+   "box": [
+    1044,
+    1082,
+    1068,
+    1106
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk2 at 1056,1094.",
+   "status": "open"
   }
  ]
 }
