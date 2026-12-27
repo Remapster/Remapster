@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shared-doorways",
+   "text": "Chambers and corridors meet in short necks, about 6.5 px wide and 4 to 6 px long. Each neck is drawn as one wall with an opening of its true width; the game map draws them as wide as the corridor. svgq doors says 'no line' at these doors: it looks for a wall within a yalm beside the door, and the openings are a little wider than that. Nothing is shut. _20r and _20s are the two platforms in the east hall, not doorways.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-ledges",
+   "text": "The line across each great hall, with a round bay in the middle, is a sheer drop of about 4.5 yalms to the end by the window. The game map does not draw it. It has no stairs, so svgq reach reports the window ends as islands: that is meant.",
+   "applies_to": {
+    "box": [
+     892,
+     700,
+     1028,
+     780
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-ledge-south",
+   "text": "As hall-ledges, in the south hall.",
+   "applies_to": {
+    "box": [
+     892,
+     1396,
+     1028,
+     1476
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-ledge-east",
+   "text": "As hall-ledges, in the east hall. Two platforms, probably lifts, stand on its upper side at (1322, 1066) and (1322, 1110); no opening is drawn for them.",
+   "applies_to": {
+    "box": [
+     1336,
+     1020,
+     1410,
+     1156
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-map",
+   "text": "The map has no exits and the brief lists no passage: the outline is closed all round on purpose, and svgq reach has no exit to start from. People arrive by teleporter.",
+   "applies_to": {
+    "box": [
+     670,
+     860,
+     1345,
+     1315
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-stair",
+   "text": "The corridor west of the east hall runs to x 1122 and ends with a wall at a closed door; the game map stops at about x 1176. Its door _20m is listed 16 yalms wide, but the doorway people pass is about 6.5 px, so the opening is that wide.",
+   "applies_to": {
+    "box": [
+     1118,
+     1072,
+     1224,
+     1104
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs of 4 yalms, left as plain floor, in the straight corridors at (896, 896), (896, 1280), (960, 1024), (960, 1152), (1152, 960), (1152, 1216) and (1152, 1088). The west end is the higher one. The corridors at (704, 1088) and (1024, 1088) are flat.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platforms",
+   "text": "Low platforms with teal discs, 0.5 to 1 yalm high, at (832, 1088), (896, 1024), (896, 1152), (1024, 1024), (1024, 1152) and (1348, 1088), and the pillars in the halls and corridors, have no line. svgq drops lists their feet.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "drawing.svg": "bc707e25a4297eb696c26d4dde9d3ba9520a9b03"
+   }
+  }
+ ]
+}
