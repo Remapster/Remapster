@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -140,7 +140,60 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #414",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "84e1dff86720d2d9fabafcc16b3f592bd3d74a18",
+      "drawing.svg": "bd22ec99e2ddceb3ff9198706fff413292a5a34b",
+      "labels.json": "0272c734552d6e4508cbf51ef79adb9fa91a2cca",
+      "map.svg": "9f81a54c8b119ab82590c46d0fdc6021a7bac188"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "J-8/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the game map draws Devil's Finger as a tongue of land, this one as a pillar"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "I-8/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "the hollow and the rock bank east of the abbey have no line"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "D-8/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "three thin bank lines poke out past the shore wall"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "D-7/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "the river is cut off straight in the west and north, but fades in the south"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -181,6 +234,11 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 2 started: regeneration ticket #414; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
