@@ -19,3 +19,8 @@ The game map prints no other names and draws no landmarks.
 # Round r1
 - F002, fixed: the arrows of exit.zone_line:z1wc and exit.zone_line:z1wi start at the open ends of their roads, the second at the new end of floor-5. The first is steep, to keep clear of the round hall.
 - The bent road touches none of the other decor.
+
+# Round r2
+- No findings for the decorator. The decor and labels are unchanged.
+- The new drawing was checked in the preview: the pond meets its thin edge, and the shrine, stairs and labels keep clear of the two new ledges. Those ledges get no red arrow, as people can walk up at one end of each.
+- F003 (the light border of the red arrows, for compose) is still open. The arrows stay in their own size, as L-06 asks.
