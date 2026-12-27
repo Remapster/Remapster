@@ -1,0 +1,227 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9edef328cde4b1390601daed2a733657e26acea3",
+    "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+    "frame.json": "809a226e9b8b5701e3de454f8058fb1742a31b2c",
+    "trim.json": "2037fd2816ea44f2209ffeba81e16c21e544389a",
+    "walkable.geojson": "e1c5a46b7420a4830dde81f6c34f5c769827e38b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "river",
+   "text": "The closed outline across the tunnel is the underground river, about 9 yalms below its banks. The floor is left out inside it; the decorator fills it with water. Its walls cross the way on purpose: people get over by the watercraft marker at (1182, 901), and the way goes on east to Yorcia Weald. The strands over the river are roots, no bridge.",
+   "applies_to": {
+    "box": [
+     1145,
+     848,
+     1215,
+     945
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "yorcia-east-bank",
+   "meant": true,
+   "text": "The floor east of the river is cut off from the rest by the water. That is so in the game too.",
+   "applies_to": {
+    "box": [
+     1184,
+     876,
+     1258,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climb-woh",
+   "meant": true,
+   "text": "The line across the tunnel is a cliff: -30 south of it, -20 north of it. The data has a climbing marker here, so people climb it. It is no closed wall.",
+   "applies_to": {
+    "box": [
+     525,
+     405,
+     625,
+     520
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climb-dho",
+   "meant": true,
+   "text": "The line across the tunnel is a cliff with a climbing marker: -30 west of it, -20 east of it.",
+   "applies_to": {
+    "box": [
+     536,
+     1640,
+     625,
+     1765
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climb-dead-end",
+   "meant": true,
+   "text": "A cliff with a climbing marker: -20 west of it, -10 east of it. The dead end behind it is normal floor and has no paler lines, as the surveyor asks.",
+   "applies_to": {
+    "box": [
+     980,
+     1130,
+     1056,
+     1174
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climbs-middle",
+   "text": "Two more cliffs across tunnels, each with a climbing marker: at x 988 (-20 west, -10 east) and at y 1217 (-10 north, -20 south).",
+   "applies_to": {
+    "box": [
+     980,
+     940,
+     1140,
+     1224
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-end-tone",
+   "text": "In the preview the dead end west of the cliff is paler than the other floor, and the shadow of the cliff lies on its east side. Both are wrong: the height map has the dead end at -20, below the -10 floor east of it. The drawing has no height in it. No path reaches this floor in walkable.geojson, so compose may be taking its height from elsewhere; I could not confirm that.",
+   "applies_to": {
+    "box": [
+     980,
+     1130,
+     1100,
+     1174
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-loop",
+   "text": "The southern loop reaches y 1993 in the data, past the map's frame at y 1984, where its south wall was cut off. Everything below y 1950 is pressed together by a third, so the wall lies up to 14 px north of its true place.",
+   "applies_to": {
+    "box": [
+     895,
+     1945,
+     1000,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways-open",
+   "text": "The ways past the five exits are set to data-covered no. compose dashed four of the five, but the whole map lies under rock and the game map draws these ways openly, so all five look alike.",
+   "applies_to": {
+    "box": [
+     525,
+     320,
+     625,
+     415
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-on-game-map",
+   "text": "Four parts are missing on the game map but are floor people reach in the data: the chamber and loop in the north-west, the cave in the far west, the ring of four caves in the south-east, and the chamber and loop in the south.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9edef328cde4b1390601daed2a733657e26acea3",
+    "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+    "frame.json": "809a226e9b8b5701e3de454f8058fb1742a31b2c",
+    "trim.json": "2037fd2816ea44f2209ffeba81e16c21e544389a",
+    "walkable.geojson": "e1c5a46b7420a4830dde81f6c34f5c769827e38b"
+   },
+   "outputs": {
+    "drawing.svg": "482625c2c41152ee2b2e4084c077bea98e1c14c2"
+   }
+  }
+ ]
+}
