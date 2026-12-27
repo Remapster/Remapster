@@ -1,0 +1,31 @@
+ 
+ Floor and height 
+ Style guide 
+ Floor and height 
+ Floor 
+ The floor colour follows the ground: one for laid floor, one for natural ground. One map can have both. (Spalose, 2026-12-23) 
+ Laid: rm-f-floor_built: #f1daa4 . Natural: rm-f-floor_field: #eac883 .
+ Natural ground is darker than the bare paper: darkest along its inner edge, #e3bd73 at the wall, fading softly over about 90 px. The land outside stays bare paper. The darker edge follows every bend of the wall line, and the land on the other side does too: no straight shape shows beside or under an uneven line. It is to look like a shallow bowl in the paper, as on the hand-drawn map of Rolanberry Fields. In caves the edge is the same, but narrower. (Spalose, 2026-12-23) 
+ Use the class as it is and add no edge by hand: compose darkens the ground along natural walls. In a narrow way, a cave's tunnel for instance, the edge takes at most a quarter of the width. There is none across open mouths and exits, on laid floor or on covered ways.
+ Small floor nobody walks on is floor, as under a fountain or behind a counter. (Akaden, 2026-12-15) So is the floor under a planter. A fountain is drawn on top of it, as a landmark ( L-01 ). Every floor people can walk on shows.
+ A whole part of a map that players cannot reach is drawn too, but steps back: its lines have half their opacity, its floor stays as it is. (Spalose, 2026-12-23) A remark can leave it out. On an alternate this does not hold for what people can no longer reach behind a closing: it is left out ( E-11 ).
+ Draw it with the usual classes and put data-unreached="1" on each of its walls and rooms. compose lightens the lines.
+ Where the game's data has no floor, none is drawn, except the short way past an exit or passage. Where floor begins that the game gives no map, the map ends, and that is no gap. (Spalose, 2026-12-23) 
+ Not floor: carts, crates, canopy tops, roof ornaments, hilltops nobody can reach, and the decks and cabins of ships and airships that lie at a quay. Such a ship is a landmark with the paper colour inside ( L-10 ). Where the ship itself is the map, its deck is floor. (Spalose, 2026-12-23; ships at a quay: Akaden, 2026-12-16 and 2026-12-20) 
+ What the game map draws stays, such as fountains, towers, bridges and stairways that leave the zone, as long as it hides no floor people walk on. That holds for a bridge nobody reaches as well.
+ A bridge is plain floor on the upper level, with solid edges. What lies below runs on under it, its walls dashed there and solid beside it. A whole level above another is drawn the same way. (Spalose, 2026-12-23) 
+ Under a narrow bridge, such as a footbridge of one or two planks, there is no room for two dashes. There the wall of a walkway is one short, faint line, and the bank of a river or canal is left out. (Spalose, 2026-12-25) 
+ Draw the covered line on walls-hidden as always. Under 13 px, compose makes it 2 px, 50 % , or leaves it out where water lies along it.
+ Stairs are drawn: thin lines across the climb, at a quarter of the opacity of the walls, so that they read as stairs and not as walls. The height tone runs on under them. (Spalose, 2026-12-23) No flight is drawn that lies wholly inside a room or building; one that leads in or out is. (Spalose, 2026-12-23) A ramp, a slope without steps, is plain floor.
+ The decorator draws them, the cartographer leaves plain floor.
+ Where a zone has its own colours ( N-13 ), mapgen keeps the floor as clear as on other maps. Look again at the floor and the gold buildings on the first maps of Escha, Abyssea and Dynamis. (Akaden, 2026-12-24) 
+ Height 
+ compose shades; the cartographer may set its three heights: the lowest, the main floor and the highest.
+ The floor's tone shows its height: the main floor is plain, higher floor lighter, lower floor darker. The main floor is the height with half of the walkable area above it and half below; mapgen works it out. A map with little height hardly changes colour. (Akaden, 2026-12-16 and 2026-12-21) Ground in the open, however low, never gets as dark as water. (Spalose, 2026-12-23) So low ground there keeps the plain colour. (proposed, 2026-12-23) On flat floor the tone is even.
+ If a map looks off in review, its feedback can set another main floor, such as the height with the most walkable area. (Spalose, 2026-12-23) 
+ In a city or dungeon, a beastmen fort in the open too, each area between walls has one flat tone, one of five shades from dark (low) to light (high). A long ramp goes from shade to shade along its length. Slopes are not lit from one side. (Spalose, 2026-12-23) 
+ No light and shadow on slopes, on any map. Slopes steep enough to matter are drawn as lines; for gradual ones see World . The height tone stays. (Spalose, 2026-12-23) 
+ A raise under about 1 yalm has no tone of its own. (Akaden, 2026-12-17) Nor has a patch under 40 square yalms. (Spalose, 2026-12-23) 
+ Floor is never darker than water.
+ Every drop has a soft shadow on the lower ground, along its foot. Its strength follows the height: half up to about a player's height, about 70 % at a storey, full at a high cliff, which makes the ground about 15 % darker. It fades out softly and is gone about 32 px from the line, so that narrow ways stay light. Furniture, clutter and buildings have none. It is the same in cities, dungeons and caves as in the open. (Spalose, 2026-12-23) 
+ Duller than the inner edge of natural ground ( F-01 ); it multiplies, and comes in addition to the height tone. compose draws it wherever a wall line stands on a drop, so a drop without its line has none ( W-05 ). Add none by hand.

@@ -1,0 +1,31 @@
+ 
+ Water and landmarks 
+ Style guide 
+ Water and landmarks 
+ Water 
+ Water lies under the floor and stops at it. (Akaden, 2026-12-16) It is drawn where the game map shows it, inside the water of the data, up to or under its shore line.
+ Islets that only the game map has are drawn, though the data shows open water there. (Akaden, 2026-12-21) Their lines have half their opacity, as those of every part nobody can reach. (Spalose, 2026-12-23) 
+ data-unreached="1" on an islet's line does it.
+ Sea, lakes and rivers have one colour, in a city too. Ponds and springs have a greener one. There is no third. (Spalose, 2026-12-23) A plain wash, an even see-through colour, with no ripples.
+ Sea, lakes, rivers: rm-f-water: #8f8c62, 50 % . Ponds, springs: rm-f-pond: #879a52, 50 % .
+ Ponds and basins inside the floor have a thin edge, the decorator's. (Spalose, 2026-12-23) The cartographer draws the shore. The outline of the land away from the floor is yours too, coast or cliff: rm-s-decoration , which compose makes a wall, quays straight; none where the sea just ends.
+ Edge: rm-s-water_edge: #432206, 60 %, 2 px 
+ The whole sea is coloured, out to the square edge of the map. (Spalose, 2026-12-23) It has its full colour along the coast and fades out away from it, until only paper is left in the open sea. (Spalose, 2026-12-25) How far out it goes differs from place to place, so its outer edge does not follow the coast like a glow. (Spalose, 2026-12-26) Coast is every shore, also one nobody walks on, and islets have it too. A name on the open sea has water of its own: it reaches under the name and past it, in one soft shape with the water of the coast. A bay with coast nearly all round keeps its full colour, such as the harbour of Port Windurst. (Spalose, 2026-12-26) Off Buburimu Peninsula the water goes out under GUGRU BLUE, and a little farther on there is only paper. Near the edge of the map it fades softly as well. Lakes, rivers and a narrow strait keep their colour, a river also where it reaches the edge of the map, and a lake that a river joins to that edge.
+ Is the water strongest right at the land, and is there no hard edge where it ends? Does every name on the sea stand on coloured water?
+ Draw it out to the edge of the map; compose adds the fades, the uneven edge and the water round the names: full up to 40 px from the coast, gone at about 380 px; round a name full for 30 px, gone at about 260 px. Water that is nowhere 300 px from land is a river to it, and stays full, and so does a bay from which nowhere more than a third of the horizon is open. No paper-coloured shape lies over it.
+ Landmarks, decorations and roads 
+ A landmark is a thing people find their way by, such as a fountain. A decoration explains or enlivens a place, such as a tree. A stencil is a ready-made symbol.
+ Every landmark of the game map is there, drawn as the game map draws it: outline and inner shapes, and gold only where it fills. (Akaden, 2026-12-20) Where it is not gold, or that is unclear, it has the paper colour inside, so that it does not read as floor. (Spalose, 2026-12-23) Only a gold building hides floor ( R-06 ).
+ Outline: rm-s-building: #432206, 2.5 px . Gold: rm-f-building: #e8c058 . Paper: rm-f-paper: #edd08e .
+ Stairs are thin lines across the climb, at a quarter of the opacity of the walls. The decorator finds them in the texture and the height map and draws them. A slope without lines across it in the texture is a ramp, and stays plain floor. No stairs are drawn wholly inside a room or building. (Spalose, 2026-12-23) 
+ One rm-s-stair: #432206, 25 %, 1.5 px per line, on stairs , 4 to 6 px apart, so a long flight has fewer than steps.
+ A landmark's shape stays whole. If a label does not fit, the label moves. (Akaden, 2026-12-20) On an older hand-drawn map a label can lie over a landmark on purpose; there the version that reads better goes. (Spalose, 2026-12-23) 
+ Decorations explain the place: trees, planters, plinths, why floor is not walked on.
+ Landmarks and decorations are plain solid lines and flat fills. No shading. (Akaden, 2026-12-17) No hatching, which is shading with many fine lines side by side. (Spalose, 2026-12-23) 
+ Dashes mean one thing: something else covers the line: a bridge or upper floor ( F-07 ), an upper room ( R-04 ), or land ( E-08 ). (Spalose, 2026-12-23) Nothing else is dashed. (Akaden, 2026-12-17) A covered edge with no class of its own is rm-s-trail . compose fits the dashes, so that a short line shows two. (Spalose, 2026-12-23) One too short for two is not dashed ( F-07 ).
+ A road in the open is a soft, solid, light band, the lightest shade of the map, without outline or dashes. Its edges are a little soft, about 5 px. It gets lighter with the ground and is as wide as in the game. (Spalose, 2026-12-23) 
+ Road: a filled shape on decorations , rm-f-road: #f5e1b1 ; compose makes its edge soft and lightens it with the ground. Roads that the community asks for come later; a map without them is complete.
+ A stencil stands upright, in its own size. It may be mirrored left to right, and in a group be 5 to 10 % larger or smaller ( L-07 ). Spalose is to replace the stencils with their own drawings, some in variants. (Spalose, 2026-12-23) 
+ Round every symbol the paper shows through, softly: a halo takes away up to half of natural ground, farmland, water and every other fill, but no line. (Spalose, 2026-12-23) 
+ compose does it; add nothing by hand.
+ transform="translate(400 0) scale(-1 1)" mirrors a stencil that stands at X = 200: the first number is twice X.
