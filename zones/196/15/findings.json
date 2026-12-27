@@ -41,6 +41,34 @@
     "J-9": "the pool fills the end of the tunnel up to the wall and has its thin edge, at the place of the game map; clean"
    },
    "summary": "The map follows the game map and the data closely: every cavern, tunnel, passage and the pool are there, and no wall crosses a way. Two things are missing: the hole in the north-east cavern, and the ledge along the west side of the west deck in the middle hall."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T06:55Z",
+   "reviewed": {
+    "decor.svg": "2d8d4ea8a86f4c05e3a9b65eea9509ae118a435e",
+    "drawing.svg": "e136d2fe94f114da0462332e660d9d0dd0844828",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5f35e1c031e744a926aecd0cbe425a079391e698"
+   },
+   "coverage": {
+    "J-5": "unchanged: only the faded end of the passage to 196/14; clean",
+    "I-6": "the hole wall-17 is now drawn and filled up to its line; the cavern round it is as before",
+    "J-6": "unchanged: the passage to 196/14 is open and fades out; clean",
+    "F-6": "unchanged: the passage to 196/17 fades out before the cavern wall; clean",
+    "G-6": "unchanged: tunnel and north deck join; the deck's edge over door _5g5 is closed rightly, as the way runs under it",
+    "F-7": "unchanged: the west way is open from cavern to cavern; clean",
+    "G-7": "ledge-4 now closes the west side of the west deck, from the bend of ledge-tf9cc5 to the south wall; the lever point _5gf needs no opening",
+    "H-6": "unchanged: north deck and the dashed ways under it; the edge over doors _5g4 and _5g3 is closed rightly",
+    "H-7": "unchanged: flights, landings and decks join; the lever points _5ge and _5gd need no opening",
+    "I-7": "unchanged: south wall of the north-east cavern; clean",
+    "J-7": "unchanged: the way to the east cavern is open all along; clean",
+    "F-8": "unchanged: south-west cavern with its pillars; clean",
+    "G-8": "unchanged: both east tunnels of the south-west cavern are open; clean",
+    "H-8": "unchanged: the middle tunnel and the ways to the south-east are open; clean"
+   },
+   "summary": "Both faults of the last review are put right: the hole in the north-east cavern is drawn and filled, and a ledge closes the west side of the west deck. Nothing else changed, and nothing new is wrong. The map follows the game map and the data closely."
   }
  ],
  "findings": [
@@ -59,7 +87,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hole in the north-east cavern is not drawn",
@@ -82,6 +110,13 @@
       "wall-17",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-17 is a closed round line at x 1190-1195, y 739-744, filled dark right up to the line, with no strip of floor between"
     }
    ]
   },
@@ -101,7 +136,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No ledge along the west side of the west deck",
@@ -123,6 +158,13 @@
      "changed": [
       "ledge-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-4 runs down x 947 and meets both the bend of ledge-tf9cc5 and the south wall; the way from the deck to the south-west tunnel stays open"
     }
    ]
   }
