@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2f7dad2a61c8d076fcf244693c7f4b06c04cff70",
+    "features.geojson": "8ea223b0580c677636cc9f55dd00ea9d40e671fb",
+    "frame.json": "fb1584dc9052517720e193f1df0718c5c42f3ab0",
+    "trim.json": "b3b032623970eb6ed373d1d229d089e9c5744ae0",
+    "walkable.geojson": "044d127bce3809291b5f4798718d32e5841920d2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basins",
+   "text": "The five green pools have no floor: Hoaxmarsh, Rotmarsh, Luremarsh, Hexmarsh and the one south of the outpost. On the bank side the wall is their edge, so let the water run up to the wall line; a rim of 1 to 3 px between the measured water and the wall is bank, not floor. Only the side toward the open marsh needs a pond edge of its own.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stubs",
+   "text": "Past each zone line the way is a straight piece of 34 px in the arrow's direction, as the game map draws it. In the data the ways bend on for another 60 to 170 px behind the zone line; that part is left out on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mounds",
+   "text": "The 29 small closed outlines in the mud are steep grassy mounds about 3 yalms high, which people walk round (W-05, W-08). The game map does not draw them. They are no holes and get no mark. Mounds under 30 square px (about 47 square yalms) are left out, as their outlines would be blots.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outpost-hut",
+   "text": "The outpost is one wooden house, drawn as a closed outline: it has a door on its northwest side, but the data has no floor inside and no room there, so nobody enters it (R-02). A wooden watchtower stands just northwest of it, near (1391, 724), with a short fence and crates; none of them is drawn.",
+   "applies_to": {
+    "box": [
+     1384,
+     712,
+     1418,
+     740
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "banks",
+   "text": "The walls stand on the banks round the low marsh, at a height of -23.3 yalms. The grass behind them counts as walkable in the data but is left out, as on the game map (the surveyor's bank-tops). So `measure.py drops` still lists many drops: the long ones, 9 yalms and more, are tree crowns, the stones of tile-gap-stones, bank tops and the ways past the zone lines; the shorter ones were not looked at one by one.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-spur",
+   "text": "The short way west ends blind in the data too, and on the game map.",
+   "applies_to": {
+    "box": [
+     772,
+     804,
+     828,
+     856
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2f7dad2a61c8d076fcf244693c7f4b06c04cff70",
+    "features.geojson": "8ea223b0580c677636cc9f55dd00ea9d40e671fb",
+    "frame.json": "fb1584dc9052517720e193f1df0718c5c42f3ab0",
+    "trim.json": "b3b032623970eb6ed373d1d229d089e9c5744ae0",
+    "walkable.geojson": "044d127bce3809291b5f4798718d32e5841920d2"
+   },
+   "outputs": {
+    "drawing.svg": "1853c549f38901d7691e3af5f65625af75abaf7a"
+   }
+  }
+ ]
+}
