@@ -12,4 +12,7 @@ Left out: rubble, cracks, roots, and the row of low plinths in the west hall, wh
 ## Unsure
 
 - Whether the four circles should stay (handoff floor-discs).
-- Whether the rock sill south of the northern exit can be climbed from the south (handoff sill-in-north-tunnel).
+
+## Round r1
+
+There were no findings for me. The cartographer drew the ledge across the north tunnel (F001), so I added the red arrow over it, pointing south (one-way-1). It is mirrored, so that its bow follows the tunnel and it keeps off the walls. The labels, the circles and everything else are as they were.

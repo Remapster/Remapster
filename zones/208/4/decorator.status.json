@@ -20,22 +20,40 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341",
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "sill-in-north-tunnel",
-   "text": "A rock sill crosses the tunnel from wall to wall just south of exit z5su. South of it the ground is about 1.5 to 2 yalm lower, down a steep rock face (height map: -17.4 to -18.9 within 2 px). The data runs the walkable floor across it without a break, so I drew nothing. If people can only go down there, it needs a ledge, and then a red arrow from me.",
+   "text": "The cartographer drew ledge-1 across the north tunnel (F001). The red arrow one-way-1 now crosses it from north to south: people drop down there and cannot get back up.",
    "applies_to": {
     "box": [
      738,
-     492,
-     776,
-     510
+     456,
+     790,
+     568
     ]
    },
    "for": [
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "a2249930b6d54e2605a7b306fcd8f783c2503d1c",
+    "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341",
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   },
+   "outputs": {
+    "decor.svg": "dba17e6fa85220f50c311ebeab3e74394b368d24",
     "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8"
    }
   }
