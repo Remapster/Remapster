@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178",
- "next_id": 12,
+ "next_id": 15,
  "rounds": [
   {
    "loop": 1,
@@ -23,6 +23,20 @@
     "178/5": 2,
     "178/15": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:54Z",
+   "reviewed": {
+    "178/15": "0a5ad56e217dc24de093dbacd941045a5d33ba69",
+    "178/2": "459b4c61055f9ba9fba359657ec614597f5bd929",
+    "178/3": "0d3c95508442cf1940f1dc29519208ac9447cb1e",
+    "178/4": "a53bbb44450ef41bc68ea42d6a1a58a9a49c91a8",
+    "178/5": "d80ac0ddb2af8bd14f25c62342b3912f0df67840"
+   },
+   "summary": "The basins now have one colour and a narrow neck on every map, and every warp platform is the same open ledge. My r0 findings against the stair lines on 178/3 and 178/4 were wrong: the platforms have steps. What is left is low: 178/2, 178/5 and 178/15 lack the stair lines that 178/3 and 178/4 have.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -45,7 +59,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The basins have the river colour here and the pond colour on 178/2 and 178/5",
@@ -57,6 +71,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four basins have the pond colour, the same as on the other maps."
     }
    ]
   },
@@ -79,7 +100,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The basins have the river colour here and the pond colour on 178/2 and 178/5",
@@ -91,6 +112,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four basins have the pond colour, the same as on the other maps."
     }
    ]
   },
@@ -121,7 +149,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The basins are plain wedges here and have a narrow neck on the other maps",
@@ -133,6 +161,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All twelve outlines have a round end in the hall, a narrow neck and a wider outer end; side by side with 178/3, 178/5 and 178/15 they read as the same basin."
     }
    ]
   },
@@ -163,7 +198,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The water of the basins is a plain wedge here and has a narrow neck on the other maps",
@@ -175,6 +210,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The water fills the new outlines on all twelve basins, with no gap to the line."
     }
    ]
   },
@@ -197,7 +239,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two warp platforms are closed shapes in the paper colour, on the other maps open floor",
@@ -209,6 +251,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four closed shapes are gone and the floor shows on both platforms."
     }
    ]
   },
@@ -225,7 +274,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two warp platforms have no ledge, on the other maps they do",
@@ -237,6 +286,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both platforms have the ring open at the way up with its two sides, and the shadow at the foot; it matches 178/5."
     }
    ]
   },
@@ -263,7 +319,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The warp platforms have an inner ring that the other maps do not draw",
@@ -275,6 +331,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The eight inner rings are gone."
     }
    ]
   },
@@ -297,7 +360,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Stair lines on the ramps of the warp platforms",
@@ -309,6 +372,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "My finding was wrong. Seen from close by in 3D, the way up has separate treads and risers, so F-08 asks for the stair lines and they stay. The maps that lack them have findings of their own now."
     }
    ]
   },
@@ -343,7 +413,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Stair lines on the ramps of the warp platforms",
@@ -355,6 +425,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "My finding was wrong. Seen from close by in 3D, the way up has separate treads and risers, so F-08 asks for the stair lines and they stay. The maps that lack them have findings of their own now."
     }
    ]
   },
@@ -377,7 +454,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two lines close the ramp of each warp platform",
@@ -389,6 +466,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four lines are gone and the way up is open. The stair lines that belong there are a new finding."
     }
    ]
   },
@@ -411,7 +495,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The standing stones are drawn on this map only",
@@ -420,6 +504,115 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both stones are gone; no map of the zone draws them now."
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "178/2",
+   "role": "decorator",
+   "cell": "E-6",
+   "box": [
+    564,
+    738,
+    588,
+    760
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The steps up to the warp platforms are not drawn, on 178/3 and 178/4 they are",
+   "text": "The way up to each warp platform is a flight of steps between two side walls: low, close 3D views show treads and risers on this map as on 178/3 and 178/4. My findings of r0 called it a smooth ramp and asked for it plain on all maps; that was wrong. F-08 asks for stair lines, and one model has one drawing (Z-01). Right: four rm-s-stair lines across each flight, about 4 px apart, between the two sides of the ledge, as stairs.dais-na-1 to -4 on 178/4. The ledges stay, and no line closes the foot. Also in: L-6, E-8, L-8, F-5, J-5, F-10, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "178/5",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    934,
+    820,
+    950,
+    844
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The steps up to the warp platforms are not drawn, on 178/3 and 178/4 they are",
+   "text": "The way up to each warp platform is a flight of steps between two side walls: low, close 3D views show treads and risers on this map as on 178/3 and 178/4. My findings of r0 called it a smooth ramp and asked for it plain on all maps; that was wrong. F-08 asks for stair lines, and one model has one drawing (Z-01). Right: four rm-s-stair lines across each flight, about 4 px apart, between the two sides of the ledge, as stairs.dais-na-1 to -4 on 178/4. The ledges stay, and no line closes the foot. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "178/15",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1096,
+    884,
+    1118,
+    908
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The steps up to the warp platforms are not drawn, on 178/3 and 178/4 they are",
+   "text": "The way up to each warp platform is a flight of steps between two side walls: low, close 3D views show treads and risers on this map as on 178/3 and 178/4. My findings of r0 called it a smooth ramp and asked for it plain on all maps; that was wrong. F-08 asks for stair lines, and one model has one drawing (Z-01). Right: four rm-s-stair lines across each flight, about 4 px apart, between the two sides of the ledge, as stairs.dais-na-1 to -4 on 178/4. The ledges stay, and no line closes the foot. Also in: G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
