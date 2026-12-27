@@ -1,0 +1,230 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "98d36a2c05a7e9a555d379b4eed4a1a9ebcb490d",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "high-ground-left-out",
+   "text": "The data counts the wooded high ground round both valleys as floor. It is left out on purpose: the walkable data has a closed barrier along most of the valley edge, and it follows the game map. Between (1064, 1212) and (1114, 1230) the data has no barrier, and the wall there follows the game map only.",
+   "applies_to": {
+    "box": [
+     928,
+     1056,
+     1216,
+     1408
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-source",
+   "text": "The coast has no geometry in the data; it follows the ink line of the game map. The sea lies west and north of wall-4, south of wall-5 and round wall-1, wall-2 and wall-3. The open coast ends at (1856, 301), (1932, 1485), (860, 1945) and (1062, 1962) are where the game map lets the line fade out.",
+   "applies_to": {
+    "box": [
+     160,
+     290,
+     1940,
+     1965
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-coast-moved",
+   "text": "Known difference from the game map: the east coast of Tandjana Islet is moved out by up to about 60 px beside the Alzadaal exit and about 25 px beside the Mamook exit. On the game map line both tunnels would run out over the sea before or just past their exits.",
+   "applies_to": {
+    "box": [
+     836,
+     660,
+     935,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-ledge",
+   "text": "ledge-t1ce37 is a drop of about 2 yalms, the east side higher; the game map does not draw it. The walkable data does not join the two sides. People can perhaps jump down from east to west, but this is not proved: check before placing a red arrow (E-09).",
+   "applies_to": {
+    "box": [
+     784,
+     755,
+     802,
+     792
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-apart",
+   "text": "Islet and mainland are not joined on this map, and the ledge parts the Halvung side of the islet from its east side. So svgq reach names exits z1ga, z1ge and z1gi; that is no mistake.",
+   "applies_to": {
+    "box": [
+     676,
+     615,
+     936,
+     840
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-pool",
+   "text": "The bare spot in the floor is a hollow with steep rock on its south side. The data has water there at about 11 yalms over a bed at about 5; the game map draws an outlined shape with no clear water colour. The floor is cut out for a pool; its north shore has no line yet and is yours.",
+   "applies_to": {
+    "box": [
+     740,
+     767,
+     768,
+     795
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-west-edge",
+   "text": "The south-west edge of the islet floor follows the game map. The data has flat ground going on past it to the west and south, but no path reaches it, so nothing shows where people are stopped.",
+   "applies_to": {
+    "box": [
+     680,
+     684,
+     724,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "camp-tents",
+   "text": "Two round tents with steps stand on the floor here, at (1015, 1325) and (1008, 1334). They are left as plain floor; a landmark would help. The wall runs a little outside the game map line so that they stand inside.",
+   "applies_to": {
+    "box": [
+     998,
+     1317,
+     1022,
+     1342
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-tunnel-end",
+   "text": "This covered way has a door (_1g2) but no exit in the data, and the game map does not draw it. It is drawn to where its floor ends; where it leads is not known.",
+   "applies_to": {
+    "box": [
+     1034,
+     1368,
+     1058,
+     1429
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors-narrow",
+   "text": "svgq doors names _1g4 and _1g2: the ways there are as wide as the tunnel floor, about 6 px, though the door boxes are 12 px. _1g1 lies across the open way south, which has no line across.",
+   "applies_to": {
+    "box": [
+     810,
+     700,
+     1050,
+     1376
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "98d36a2c05a7e9a555d379b4eed4a1a9ebcb490d",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+   },
+   "outputs": {
+    "drawing.svg": "f811e07f53dee9c6a4b5eb6f674d0aad44ff0206"
+   }
+  }
+ ]
+}
