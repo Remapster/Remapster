@@ -1,0 +1,106 @@
+{
+ "format": "remapster-findings/2",
+ "map": "223/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T22:56Z",
+   "reviewed": {
+    "decor.svg": "e491cf2f51723146c9f35593c38936399048b305",
+    "drawing.svg": "5879ca84dfb3be414165982cbd336abc62546ac6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ff6d6eddf1cfbe2d91c1f792ed242a61c9f8653f"
+   },
+   "coverage": {
+    "G-3": "west side of the bow: pale line of an unreached part, follows the sill under the windows; clean",
+    "H-3": "bow tip and the front of the steering stand, pale and joined; clean",
+    "G-4": "bow side meets the rail and the bridge's wall at one corner; the desk stands against the wall as in the texture",
+    "H-4": "steering stand ends on the rail line; the rail line stands for the rope barrier too, floor behind it is not reached; clean",
+    "I-3": "east side of the bow, pale line, mirrors the west; clean",
+    "I-4": "bow side, rail and bridge wall meet at one corner; desk against the wall as in the texture; clean",
+    "F-5": "paper, and the corner of the bridge's back part; joined",
+    "G-5": "bridge wall and desk edge straight and joined, desk's place as in the texture; clean",
+    "F-6": "outer wall runs on straight past the bridge's back wall; clean",
+    "G-6": "pipes and gauges in paper colour, drop from the side room to the bridge has its line and shadow; stairs faint; clean",
+    "H-5": "open floor of the bridge, stairs mouth open between two full-width wall ends; the low step at the platform needs no line; clean",
+    "I-5": "desk and wall mirror the west side; clean",
+    "H-6": "stairs from the landing down to the bridge, open at both ends, treads faint; shadow on the low side; clean",
+    "I-6": "drop line, shadow and the pipes and gauges as in the data; clean",
+    "J-5": "corner of the bridge's back part, joined; the rest is paper",
+    "J-6": "outer wall straight, the bridge's back wall ends on it; clean",
+    "I-7": "short stairs, solid block and the door's two sides (lint's stub wall-4 and wall-6's end are the door frame, opening as wide as the door in the data); clean",
+    "J-7": "outer wall straight, door stub joined to it; clean",
+    "F-7": "outer wall straight, door stub wall-3 joined to it; clean",
+    "G-7": "short stairs, solid block and door opening as wide as in the data; the ends of wall-3 and wall-5 are the door frame; clean",
+    "F-8": "west arm, walls joined at every corner; clean",
+    "G-8": "open corridor floor, shadow only beside the deck stairs; clean",
+    "H-8": "deck stairs, treads faint, open at the foot, walls full width at both sides; clean",
+    "I-8": "open corridor floor, shadow only beside the deck stairs; clean",
+    "H-7": "top of the deck stairs is open onto the landing though a solid wall and about 5 yalm lie between: raised for the editors; lint's gaps of wall-9 and wall-10 there are the stairs' sides over the landing; dashes and treads follow the rules",
+    "E-8": "end wall of the west arm, closed double door in the data, no passage in the brief; clean",
+    "E-9": "corner of the west arm, the rest is paper; clean",
+    "F-9": "arm and corridor walls straight and joined; clean",
+    "J-8": "east arm, walls joined at every corner; clean",
+    "K-8": "end wall of the east arm, closed double door in the data, no passage in the brief; clean",
+    "J-9": "arm and corridor walls straight and joined; clean",
+    "K-9": "corner of the east arm, the rest is paper; clean",
+    "G-9": "corridor's south wall one straight line; clean",
+    "H-9": "short way to the saloon opens from the corridor, both corners joined; clean",
+    "G-10": "saloon's corner, two lines joined; clean",
+    "H-10": "door before the saloon: stubs wall-11 and wall-12 are its frame, the way is open; the way drawn one width, up to 9 px off, fine by W-07; clean",
+    "I-9": "corridor's south wall straight, mirrors the west; clean",
+    "I-10": "saloon's corner joined, wall straight; clean",
+    "H-11": "open saloon floor, one even tone; clean",
+    "I-11": "saloon wall and the narrow end of the east counter, shape and place as in the texture; clean",
+    "G-11": "west counter's wide end as in the texture, paper inside; small posts beside it rightly left out; clean",
+    "G-12": "west counter's narrow end, saloon wall straight; clean",
+    "H-12": "open saloon floor; clean",
+    "G-13": "saloon's south-west corner joined; clean",
+    "H-13": "saloon's south wall straight; clean",
+    "I-12": "wide end of the east counter as in the texture; clean",
+    "I-13": "saloon's south-east corner joined; clean"
+   },
+   "remarks": {
+    "decorator:no-sea": "followed"
+   },
+   "summary": "A clean, simple plan of the lower deck: walls straight and joined, every way open, stairs faint, furniture in its place, no water round the ship. One point for the editors: the open top of the deck stairs looks like a way onto the landing, which it is not. Nothing for a role to change."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-7/c2",
+   "box": [
+    973,
+    797,
+    1075,
+    944
+   ],
+   "ids": [
+    "wall-9",
+    "wall-10",
+    "floor-5",
+    "wall-t15504"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The open top of the deck stairs reads as a way onto the landing",
+   "text": "For the editors to decide. The stairs from the corridor climb north to the Main Deck (223/0); their top step (3.1 yalm) lies over the south edge of the landing (-2.0). In 3D the landing ends there at a solid wall, and nobody gets from it to these stairs. On the map wall-9 and wall-10 end open at y 869 on floor of the same tone, and the landing's wall (wall-t15504, y 891) shows only as dashes, so it looks as if one walks straight from the landing down to the corridor. The real way is through the side rooms. The drawing follows the rules (E-01: open at a passage; F-07: dashed below), so no role can close it by itself. What would read right: a solid line across the stairs at the landing's edge, x 973 to 1075, as an exception to E-01 on this map, or another sign that the flight leaves the map there. Until that is decided nothing is to be changed.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
