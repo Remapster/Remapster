@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8c4243644193882630ff61a06f55680c1596cadb",
+      "drawing.svg": "ee40fb69dd22c0d62840125e46ac310306c57683",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "92a4d2adbe8667c5a2729e6abc0fe4b283b20400"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-10/d3",
+       "severity": "high",
+       "category": "missing",
+       "title": "wall-69 closes the gangplank from the south ship to map 55/3 at door _1j6"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-8/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The west tunnel is drawn as open ground, not as a covered way"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, sent back from the cartographer"
+  }
+ ]
+}

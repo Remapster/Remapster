@@ -1,0 +1,111 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/4",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:45Z",
+   "reviewed": {
+    "decor.svg": "8c4243644193882630ff61a06f55680c1596cadb",
+    "drawing.svg": "ee40fb69dd22c0d62840125e46ac310306c57683",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "92a4d2adbe8667c5a2729e6abc0fe4b283b20400"
+   },
+   "coverage": {
+    "G-6": "coast wall-31 fades out north as on the game map; the beach is closed at the spur, clean",
+    "H-6": "passage to 55/8 open and fading; coast wall-32 and the unreached beach have paler lines, clean",
+    "G-7": "beach and cliff lines follow the data; at the south end the west tunnel is drawn as open ground, see the finding",
+    "H-7": "tunnel, cave and ledges wall-27 and wall-28 join; the beach below is unreached with paler lines, fine",
+    "I-6": "unreached beach with paler lines; its floor stops straight at x 1216 with the data (F-04), fine",
+    "J-6": "coast wall-13 only, no floor in the data, as on the game map",
+    "I-7": "north ship open at both ends, ledges wall-29 and wall-30 meet the walls; door _1jw is open",
+    "J-7": "cave loop round the rock wall-19 is open all the way; the coast outside is an outline, clean",
+    "F-7": "coast and west boulder follow the data, clean",
+    "F-8": "islets and plank bridges join, gate _jj4 is open between wall-22 and wall-20; the planks to the west ship lead through an open stern",
+    "G-8": "walls join and ways are open; the west tunnel at the top is drawn as open ground, see the finding",
+    "K-7": "coast wall-13 only, paler, as on the game map",
+    "J-8": "coast wall-13 meets the south-east beach at wall-18, no floor in the data north of it, clean",
+    "K-8": "coast wall-13 only, paler, clean",
+    "F-9": "west ship: stern line wall-67 and wall-68 with its gap at the stairs, both ends open, clean",
+    "G-9": "gate _jj6 open between wall-23 and wall-21, the small rock wall-44 joins the shore, bridge to the west islet open",
+    "H-8": "chamber, ridge and hall walls join, the way south of wall-21 is open, small inlet has its water",
+    "I-8": "rock wall-18 between the halls and the south pocket follow the data, ways open",
+    "H-9": "gate _jj7 open between wall-24 and wall-21, shore wall-5 meets the boulder, clean",
+    "I-9": "two ways either side of the east ridge open, gate _jj9 open between wall-26 and wall-18",
+    "G-10": "tip of the beach leads to the south ship, clean",
+    "H-10": "south ship: both drawn gangplanks open, stern line has its gap; the third gangplank, at door _1j6, is closed by wall-69, see the finding",
+    "I-10": "gate _jj8 open between wall-25 and wall-18, gangplank and east bridge open, clean",
+    "J-9": "three islets joined by bridges, all open, clean",
+    "J-10": "south-east islet and its bridge open, coast follows the data, clean"
+   },
+   "summary": "The map follows the data and the game map closely: ways, gates, bridges and shores are clean and join well. The gangplank from the south ship to map 55/3 is missing, so that passage is shut, and the west tunnel is drawn as open ground though it runs under rock."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-10/d3",
+   "box": [
+    1064,
+    1274,
+    1082,
+    1298
+   ],
+   "ids": [
+    "wall-69",
+    "floor-18"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-69 closes the gangplank from the south ship to map 55/3 at door _1j6",
+   "text": "The bow of the south ship has a second gangplank, at door _1j6 (1073,1286). It leads south to an island of map 55/3, but wall-69 runs across it and nothing is drawn beyond. This map's data stops there, so its own pictures do not show it. mg view with --of zone does: from (1062,1272) at yaw 140 the rail is open with planks behind it, and from (1073,1290) straight down the plank runs from about (1070,1277) to (1076,1294), about 5 px wide. The brief's passage to 55/3 at (1050,1284) is floating wreckage; this is the real way. The game map draws the hull closed, but a passage is open (E-01) and has a short way past it (E-02). Right would be: wall-69 open at the plank, about as wide as the drawn gangplank at (1086,1264), and a short floor in context going on south from there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-8/b1",
+   "box": [
+    854,
+    942,
+    880,
+    978
+   ],
+   "ids": [
+    "wall-2",
+    "wall-20",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The west tunnel is drawn as open ground, not as a covered way",
+   "text": "The way between wall-20 and wall-2, about (866,944) to (866,976), is a tunnel with rock over it: mg view from (866,936) at yaw 180 shows the rock closing overhead, and from (866,960) at pitch 60 there is rock above. The game map shows solid land there. A tunnel the game map does not show openly is a covered way (E-08): the colour of the land, two thin dashed sides and open mouths. Drawn as now, it looks like an open beach beside the gate. Right would be: only this short piece as a covered way, with the east side of wall-20 and the part of wall-2 opposite it as its dashed sides, and the walls outside the tunnel as they are. Also in: G-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
