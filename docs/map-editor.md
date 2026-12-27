@@ -10,6 +10,8 @@ You need a GitHub account that can see this repository, and about 2 GB of free d
 - [Remarks](#remarks), for what you cannot change by hand
 - [When something goes wrong](#when-something-goes-wrong)
 
+**Until the editor is in `master`:** it is in the branch `map-editor`. Type `git switch map-editor` after step 3 of the setup, and in place of `git switch master` everywhere below. Save as many maps as you like, but wait with step 4 of [Work on maps](#work-on-maps) until Akaden says that the editor is in `master`. Then type `git switch master` and `git pull`, and send your maps.
+
 ## Set up on Windows
 
 Open **PowerShell** from the Start menu. Type or paste one line at a time, and press Enter after each. When a line prints nothing, it worked.
@@ -110,11 +112,11 @@ If other things on the map look a little different afterwards, such as the colou
 
 ```
 git switch -c labels-jeuno
-git add zones ':!*.feedback.json'
+git add zones
 git status
 ```
 
-`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `decor.svg` for shapes, or `alternate.patch` for the shapes of an [S] map. All of it lies in `zones/`. Files that end in `.feedback.json` stay in red: they are your [remarks](#remarks), and go into a pull request of their own. A map you did not touch? See below, before you go on.
+`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `decor.svg` for shapes, or `alternate.patch` for the shapes of an [S] map. All of it lies in `zones/`. A file that ends in `.feedback.json` holds your [remarks](#remarks). A map you did not touch? See below, before you go on.
 
 ```
 git commit -m "Labels of Port Jeuno and Lower Jeuno moved by hand"
@@ -124,7 +126,7 @@ gh pr create --fill --label mapgen-pr
 
 The last line prints the address of the pull request. Open it and look at your maps under `Files changed`.
 
-**The label `mapgen-pr` matters.** Without it, GitHub opens a ticket for each of your maps when the pull request is merged, and an agent then goes over them again. Forgotten? Before the merge: `gh pr edit --add-label mapgen-pr`.
+**The label `mapgen-pr` matters.** Without it, GitHub opens a ticket for each of your maps when the pull request is merged, and an agent then goes over them again. With it, only a map with a new remark gets one. Forgotten? Before the merge: `gh pr edit --add-label mapgen-pr`.
 
 **5. Afterwards.** `git switch master`, and begin again at 1. To add something to a pull request that is not merged yet:
 
@@ -132,7 +134,7 @@ The last line prints the address of the pull request. Open it and look at your m
 git switch labels-jeuno
 ```
 
-Edit, save and compose, then `git add zones ':!*.feedback.json'`, `git commit -m "More labels"` and `git push`.
+Edit, save and compose, then `git add zones`, `git commit -m "More labels"` and `git push`.
 
 ## Remarks
 
@@ -144,16 +146,7 @@ Walls and floors cannot be changed in the editor. A remark tells the agent that 
 
 **3. Save.** Remarks need no composing.
 
-**4. Send them in a pull request of their own, without the label.** When it is merged, GitHub opens a ticket for each map with a new remark, and an agent takes it from there. With the label `mapgen-pr`, or together with new labels of the same map, a remark can be passed over. Send your labels first, as above, then:
-
-```
-git switch master
-git switch -c remarks-jeuno
-git add '*.feedback.json'
-git commit -m "Remarks on Port Jeuno"
-git push -u origin remarks-jeuno
-gh pr create --fill
-```
+**4. Send them** together with your labels, in the same pull request and with the label `mapgen-pr`, as above. When it is merged, GitHub opens a ticket for each map with a new remark, and an agent takes it from there. The labels you placed stay where they are.
 
 ## When something goes wrong
 

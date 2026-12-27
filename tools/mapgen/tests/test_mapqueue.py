@@ -187,14 +187,14 @@ class Pushes(Queue):
         p = 'zones/900/0/decorator.feedback.json'
         self.git('checkout', '-q', '-b', 'work')
         self.commit('feedback for this run', {p: said('one')})
-        self.commit('run', {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new'})
+        self.commit('run', {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new', f'zones/900/0/{RD.RUN}': '1'})
         self.git('checkout', '-q', 'master')
         self.git('merge', '-q', '--no-ff', '-m', 'a', 'work')
         a = self.git('rev-parse', 'HEAD')
         self.gh.pr(12, a, ['mapgen-pr'])
         self.assertEqual(self.push(self.at, a), {})
         self.git('checkout', '-q', '-b', 'work2')
-        self.commit('run', {'zones/900/0/map.svg': MAP, f'zones/900/0/{RD.PICTURE}': 'newer'})
+        self.commit('run', {'zones/900/0/map.svg': MAP, f'zones/900/0/{RD.PICTURE}': 'newer', f'zones/900/0/{RD.RUN}': '2'})
         self.commit('for next time', {p: said('one', 'two')})
         self.git('checkout', '-q', 'master')
         self.git('merge', '-q', '--no-ff', '-m', 'b', 'work2')
@@ -203,6 +203,20 @@ class Pushes(Queue):
         self.assertEqual(self.push(a, b), {'900/0': 'opened'})
         [x] = self.gh.issues.values()
         self.assertEqual(Q.told_changes(x['body']), [[13, b, [[p, None]]]])
+
+    def test_remarks_and_names_from_the_map_editor_in_one_commit(self):
+        """No run of the map has seen the remark: a ticket for it alone, with the label too. A remark that is gone asks for nothing."""
+        said = lambda **r: json.dumps({'remarks': [{'id': i, 'text': t} for i, t in r.items()]})
+        p, at = 'zones/900/0/decorator.feedback.json', self.at
+        for n, (now, asks) in enumerate(((said(one='x'), True), (said(one='x'), False), (said(one='y'), True), (said(), False))):
+            c = self.commit(f'by hand {n}', {p: now, 'zones/900/0/labels.json': json.dumps({'n': n}), f'zones/900/0/{RD.PICTURE}': f'hand {n}'})
+            self.gh.pr(20 + n, c, ['mapgen-pr'])
+            got = self.push(at, c)
+            self.assertEqual(set(got), {'900/0'} if asks else set(), now)
+            if n == 0:
+                [x] = self.gh.issues.values()
+                self.assertEqual(Q.told_changes(x['body']), [[20, c, [[p, None]]]])
+            at = c
 
     def test_the_original_changed_while_its_alternate_was_at_work(self):
         """The alternate's pull request closes its ticket, and does not have the change: a new ticket."""
