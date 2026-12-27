@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -42,24 +60,6 @@
      766,
      1082,
      826
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "one-elevator-label",
-   "text": "One label Elevator stands in the shaft for all four lift platforms, instead of four labels in so small a square.",
-   "applies_to": {
-    "box": [
-     976,
-     976,
-     1128,
-     1128
     ]
    },
    "for": [
@@ -104,6 +104,23 @@
    "outputs": {
     "decor.svg": "0a2ac3200227a51b4c48d0db069d355e41114a11",
     "labels.json": "1eed1c8a51b151a9508868b8ad7657154dde8312"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   },
+   "outputs": {
+    "decor.svg": "0a2ac3200227a51b4c48d0db069d355e41114a11",
+    "labels.json": "8c79359d416020245c17a800441a55c558a0d123"
    }
   }
  ]
