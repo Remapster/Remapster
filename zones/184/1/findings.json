@@ -61,6 +61,42 @@
     "K-10": "outer wall of the south-east chamber closed; outside line as on the game map"
    },
    "summary": "The map is close to done: halls, corridors, pits, doors, exit and outside line agree with the data and the game map, and all joins are clean. One thing misleads: the top end of both spiral stairs looks like a second way in from the hall, though it stands 12 yalms above it."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:19Z",
+   "reviewed": {
+    "decor.svg": "b83159eb9220d13eab1a3fc1971a54d4dd4d04ab",
+    "drawing.svg": "0c5f6898976074a6f364ca5f1b435d655bb5fc15",
+    "labels.json": "9b66c39f1bc03e449a672273c897d16c81b7c784",
+    "map.svg": "0627f0ae66f45f1cf0c8eca053b839c417f5e034"
+   },
+   "coverage": {
+    "F-5": "unchanged: hall wall and outside line whole",
+    "E-6": "ring and treads unchanged; the well keeps its soft shadow",
+    "F-6": "foot of the north-west spiral still open to the hall",
+    "E-7": "top end of the spiral now closed by a line from the core to the ring, both joins clean",
+    "F-7": "the line at u 704 has the shadow of a drop on the hall side, so the only way in is the foot; hall floor beside it stays free",
+    "G-6": "unchanged: east lobes of the hall whole",
+    "G-7": "unchanged: pit closed and joined to the hall wall",
+    "E-8": "unchanged: corridor, door and mouth of the basement stairs right",
+    "F-8": "unchanged: basement stairs whole",
+    "E-9": "top end of the south-west spiral closed from core to ring; the dashed line of the way below stays, so the way out of the corridor is still told",
+    "F-9": "line at u 704 meets the ring cleanly, shadow on the hall side; passage to map 15 unchanged",
+    "G-8": "unchanged: west lobe of the central hall whole",
+    "G-9": "unchanged: both hall walls closed",
+    "E-10": "ring, treads and dashed line below unchanged; the well keeps its soft shadow",
+    "F-10": "foot of the south-west spiral still open to the hall at v 1216",
+    "G-10": "unchanged: hall opens into the corridor east",
+    "F-11": "unchanged: outer wall of the hall whole",
+    "G-11": "unchanged: pit closed and joined to the hall wall",
+    "H-10": "unchanged: crossing open on all sides",
+    "I-10": "unchanged: corridor opens into the south chamber",
+    "I-11": "unchanged: chamber wall whole",
+    "H-11": "the sides past the exit now go on solid and fade, as at the other two passages; treads faint"
+   },
+   "summary": "Both findings are fixed and nothing new came up. The two spiral stairs now have one way in each, the open foot on the east side, and the south exit fades out like the other ways. The map is clean in every cell looked at."
   }
  ],
  "findings": [
@@ -80,7 +116,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The top end of both spiral stairs has no line and looks like a way in",
@@ -103,6 +139,13 @@
       "wall-t02a5f",
       "wall-tf0988"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both top ends have a line from the core to the ring that joins cleanly at each end, with the shadow of a drop on the hall side. The feet at v 832 and v 1216 are open, no ring runs round the hall floor beside them, and the dashed wall-908 is still there. reach lists no way as shut."
     }
    ]
   },
@@ -121,7 +164,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sides of the way past the south exit are dashed",
@@ -143,6 +186,13 @@
      "changed": [
       "floor-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides of floor-4 are solid and fade out, as at the north passage and the basement stairs and as on the game map."
     }
    ]
   }
