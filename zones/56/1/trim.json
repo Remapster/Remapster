@@ -1,0 +1,179 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the tunnels, the five halls and the cells in the storage pens under the wooden decks",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the tunnels and halls"
+    },
+    {
+     "op": "cut",
+     "h": 18.6,
+     "box": [
+      249.4,
+      193.4,
+      262.6,
+      202.5
+     ],
+     "why": "the wooden deck over the cells of the north hall, at 19.2; cells below at 16.3"
+    },
+    {
+     "op": "cut",
+     "h": 18.6,
+     "box": [
+      249.4,
+      261.6,
+      262.6,
+      270.3
+     ],
+     "why": "the wooden deck over the cells of the middle hall, at 19.2; cells below at 16.3"
+    },
+    {
+     "op": "cut",
+     "h": 18.6,
+     "box": [
+      185.5,
+      241.4,
+      194.4,
+      254.6
+     ],
+     "why": "the wooden deck over the cells of the west hall, at 19.2; cells below at 16.3"
+    },
+    {
+     "op": "cut",
+     "h": 18.6,
+     "box": [
+      317.6,
+      241.4,
+      326.5,
+      254.6
+     ],
+     "why": "the wooden deck over the cells of the east hall, at 19.2; cells below at 16.3"
+    },
+    {
+     "op": "cut",
+     "h": 18.6,
+     "box": [
+      257.3,
+      309.5,
+      262.7,
+      318.4
+     ],
+     "why": "the wooden deck over the cells of the south hall, at 19.2; cells below at 16.3"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "ra_kaidan01"
+     ],
+     "why": "the stairs up to the decks: they start on this floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "pai_k_mon00",
+      "_pai_k_nuno"
+     ],
+     "why": "the tops of the five gate arches and the banners on them, nobody walks there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      193,
+      327,
+      319
+     ],
+     "h": [
+      22.4,
+      30
+     ],
+     "why": "the hoist beams over the storage pens, a hand wide; the highest deck is at 19.3"
+    }
+   ]
+  },
+  {
+   "name": "decks",
+   "why": "the wooden decks on the storage pens with their stairs, and the tunnels round them; the cells under the decks are in ground",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the tunnels and halls"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      249.4,
+      193.4,
+      262.6,
+      202.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      249.4,
+      261.6,
+      262.6,
+      270.3
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      185.5,
+      241.4,
+      194.4,
+      254.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      317.6,
+      241.4,
+      326.5,
+      254.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      257.3,
+      309.5,
+      262.7,
+      318.4
+     ]
+    }
+   ]
+  }
+ ]
+}
