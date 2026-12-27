@@ -60,6 +60,42 @@
     "I-11": "dead end south closes, four trees of the game map stand beside it; clean"
    },
    "summary": "The ways, clearings, beaches and coast follow the ground and the game map; every exit is open, and nothing crosses a way. Two things need the decorator: the trees on the two mounds hide the narrow ways round them, and the sea's name has the lettering of a lake."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:08Z",
+   "reviewed": {
+    "decor.svg": "2848b9ea3a6e29d0ad220e8ac54b2df60617ab08",
+    "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+    "labels.json": "5d37c2504e29bd25dad57df0c194c12bebdfc526",
+    "map.svg": "f254835ba31e883d9c2ec6c4b5c8484a31c81bc0"
+   },
+   "coverage": {
+    "E-8": "unchanged: ring way and west wood, clear of each other",
+    "F-8": "unchanged: narrow way south and the crossing above the small wood, all open",
+    "E-9": "unchanged: dead end and the way down to the ring; open",
+    "F-9": "the tree is gone, both ways round the mound show from side to side with their walls",
+    "G-8": "unchanged: wood and the ways round the island wall-14, open",
+    "G-9": "unchanged: clearing and its four ways, open and joined",
+    "H-9": "unchanged: ways round the middle wood, clean",
+    "J-8": "unchanged: palm islands and the ways to the bays, clean",
+    "K-8": "unchanged: headland and full water; the new sea name stays clear below it",
+    "J-9": "unchanged: middle bay with its shore line, joined",
+    "K-9": "the S of the sea's name begins on open water, clear of wall-25",
+    "L-9": "SENROH / SEA in wide capitals, two centred lines on open water between the grid lines",
+    "E-10": "unchanged: cave to Sih Gates dashed and open at both ends",
+    "F-10": "the foot of wall-22 is clear now and the ring joins the way south",
+    "E-11": "unchanged: foot of the clearing and the wood, clean",
+    "F-11": "unchanged: wood and the tip of the dead end",
+    "G-10": "the tree is gone; the way along the north of the mound and both its walls show in full",
+    "H-10": "unchanged: way south and the wood beside it, clean",
+    "G-11": "unchanged: dead end and mouth of the cave, open",
+    "H-11": "unchanged: cave and wood clear of each other",
+    "J-10": "unchanged: south bay with its beach and shore line; wall-26 leaves it pale (F003)",
+    "K-10": "south coast is still pale from its start at the beach on (F003); no other change"
+   },
+   "summary": "Both faults for the decorator are put right: the ways round the two mounds show in full, and the sea has its name in wide capitals on open water. The floorplan has not changed and is sound. Only the pale south coast is left, a low finding for compose."
   }
  ],
  "findings": [
@@ -79,7 +115,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The trees on the two mounds hide the ways round them",
@@ -102,6 +138,13 @@
       "mound-tree-west",
       "mound-tree-south"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both trees are gone; the whole ring of floor and both of its walls show round wall-22 and wall-17, and reach lists no covered way any more."
     }
    ]
   },
@@ -120,7 +163,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Senroh Sea is lettered like a lake, not like a sea",
@@ -142,6 +185,13 @@
      "changed": [
       "water.senroh-sea"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "SENROH and SEA stand in wide capitals on two centred lines. The name lies on full water, 19 px clear of wall-25, and no horizontal grid line runs through a word. The move of 16 px right and 36 px down is no more than that needs."
     }
    ]
   },
@@ -172,6 +222,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: wall-26 is still pale from the beach at about (1325, 1260) on, not only near its open end. It is for compose."
     }
    ]
   }
