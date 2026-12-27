@@ -1090,7 +1090,7 @@ function paintOver() {
   out.push(overRemarks(), overShapes());
   if (hover && !gesture && !tab.sel.includes(hover) && exists(tab, hover)) frame(hover, 1, '#d6e8ff');
   for (const key of tab.sel) if (!(typed && 'label:' + typed.id === key) && exists(tab, key)) frame(key);
-  if (tab.sel.length === 1 && !typed && exists(tab, tab.sel[0])) {
+  if (tab.sel.length === 1 && !typed && gesture?.type !== 'tool' && exists(tab, tab.sel[0])) {      // not while one draws: they would cover the line
     const [k, id] = kindOf(tab.sel[0]), e = k === KINDS.label && entry(tab, id), hs = k.handles(tab, id);
     if (e?.leader && hs.length) { const l = leaderOf(e, shownOf(tab, e)); out.push(two('M' + [...l.pts, ...l.rest].map(pt).join('L'), 1)); }
     for (const x of hs) {
@@ -1342,7 +1342,7 @@ function savedAs(r, sent, base) {                        // the remark of the fi
 }
 const savedRemarks = (remarks, sent, base) => remarks.map(r => {               // `remarks` after a save of `sent`, with what was changed since
   const was = remarksOf(sent).find(x => idOf(x) === idOf(r)), now = was && savedAs(was, sent, base);
-  return !now ? r : same(was, r) ? now : { ...r, id: now.id };
+  return !now ? r : same(was, r) ? now : { ...r, id: now.id, at: r.at ?? now.at, _more: now._more };
 });
 function idAfterSave(k, sent, base) {
   const r = remarksOf(sent).find(r => k === 'remark:' + idOf(r)), now = r && savedAs(r, sent, base);
@@ -1456,7 +1456,7 @@ KINDS.remark = {
   },
   drag: (state, t, id, hd, from, to) => setRemark(state, id, r => setDrawing(r, t.node, d => {
     const p = onMap(add(hd.p, sub(to, from)));
-    if (d.shape === 'circle') return { ...d, r: r2(Math.max(dist(d.at, p), 4)) };
+    if (d.shape === 'circle') return { ...d, r: r2(clamp(dist(d.at, p), 4, SIDE)) };
     if (d.shape === 'arrow') return { ...d, [hd.i ? 'to' : 'from']: p };
     if (d.shape === 'line') return { ...d, points: d.points.map((q, i) => i === hd.i ? p : q) };
     const b = [...d.box];
@@ -1471,6 +1471,7 @@ KINDS.remark = {
     if (here && !remark(t, idOf(r), state)) return [withRemark(t, state, r), 'remark:' + idOf(r)];
     const w = here ? r : withBox({ ...r, _more: r._more?.why ? { why: r._more.why } : {} }), go = within([...(w.pin ? [w.pin] : []), ...w.drawings.flatMap(pointsOf)], by);
     const copy = { ...without(w, 'at'), id: newRemarkId(state), pin: w.pin && add(w.pin, go).map(r2), drawings: w.drawings.map(d => movedDrawing(d, go)) };
+    if (!here && BOX_COUNTS.includes(r._more?.kind)) note('The tools go by the box of this remark on its own map. Here it is an ordinary remark, with a rectangle.');
     delete t.homes[copy.id];
     return [withRemark(t, state, copy), 'remark:' + idOf(copy)];
   },
@@ -1544,7 +1545,7 @@ TOOLS.draw = {
       move(g) {
         const a = p.map(Math.round), to = onMap(g.to), b = to.map(Math.round);
         if (shape === 'line') { if (dist(points.at(-1), to) * t.view.z >= 2) points.push(to); put({ shape, points: [...points] }); }
-        else if (dist(a, b) >= 2) put(shape === 'circle' ? { shape, at: a, r: r2(dist(a, b)) } : shape === 'arrow' ? { shape, from: a, to: b } : { shape, box: [...a, ...b] });
+        else if (dist(a, b) >= 2) put(shape === 'circle' ? { shape, at: a, r: r2(Math.min(dist(a, b), SIDE)) } : shape === 'arrow' ? { shape, from: a, to: b } : { shape, box: [...a, ...b] });
       },
       end() {
         if (shape === 'line' && points.length > 1) put({ shape, points: thin(points, Math.min(1 / t.view.z, 1)).map(p => p.map(r2)) });
@@ -2307,7 +2308,8 @@ function paintPanel() {
   const sign = !t?.state ? 'none' : [t.map, t.mode, t.compare, tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one ? kindOf(one)[0].sign?.(t, splitKey(one)[1]) ?? one : remarksSign(t) + (shaping(t) ? t.state.decor.removed : t.state.removed || []).map(x => x.id).join() + ONES.map(k => t.state[k] && drawn.get(t.state[k]) === null), !t.sel.length && [t.result?.id, JSON.stringify([START.drafts, START.changed])]].join('|');
   if (sign !== panelSign) {
     panelSign = sign; syncs = [];
-    const top = $('panel').scrollTop;
+    const top = $('panel').scrollTop, field = document.activeElement, typing = inField(field) && $('panel').contains(field) && field.getAttribute('aria-label');
+    const at = typing && 'selectionStart' in field ? [field.selectionStart, field.selectionEnd, field.selectionDirection, field.scrollTop] : [null];
     let parts;
     if (!t?.state) parts = [];
     else if (t.compare) parts = resultPanel(t);
@@ -2317,6 +2319,12 @@ function paintPanel() {
     else if (t.sel.length) parts = manyPanel(t);
     else parts = shaping(t) ? shapesPanel(t) : mapPanel(t);
     $('panel').replaceChildren(...parts.flat().filter(Boolean)); $('panel').scrollTop = top;
+    const again = typing && [...$('panel').querySelectorAll('input, textarea, select')].find(e => e.getAttribute('aria-label') === typing);
+    if (again) {                                         // a new remark has got its id under somebody who types: they go on where they were
+      for (const f of syncs) f();
+      again.focus({ preventScroll: true });
+      if (at[0] !== null) { again.setSelectionRange(...at.slice(0, 3)); again.scrollTop = at[3]; }
+    }
   }
   for (const f of syncs) f();
 }

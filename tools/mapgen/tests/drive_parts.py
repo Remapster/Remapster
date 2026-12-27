@@ -30,6 +30,7 @@ class Parts(Drive):
         self.remarks_there()
         self.older_draft()
         self.bad_file()
+        self.over_a_save()
         self.left()
         self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
         self.shown()
@@ -105,7 +106,12 @@ class Parts(Drive):
         b.mouse('Pressed', p, buttons=1)
         for i in range(1, 60):
             b.mouse('Moved', [p[0] + i * 2, p[1] + 30 * (i / 12 % 2 - 1) ** 2], buttons=1)
+        self.quiet_frame()
+        self.ok('no handles cover the line that one draws', not js("$('over').innerHTML.includes('rotate(45')"))
+        self.shot('freehand')
         b.mouse('Released', [p[0] + 118, p[1]])
+        self.quiet()
+        self.ok('they are there when it is done', js("$('over').innerHTML.includes('rotate(45')"))
         d = js('oneRemark(tab).drawings')
         self.ok(f'four drawings, the one by hand with {len(d[3]["points"])} points', [x['shape'] for x in d] == ['circle', 'arrow', 'rectangle', 'line'] and 5 < len(d[3]['points']) < 40)
         self.ok('the circle', abs(d[0]['r'] - 60) < 4 and abs(d[0]['at'][0] - 700) < 3)
@@ -263,6 +269,50 @@ class Parts(Drive):
             os.remove(path)
         else:
             open(path, 'wb').write(old)
+
+    def quiet_frame(self):
+        self.wait('!asked', 'it is painted')
+
+    def over_a_save(self):
+        """Typing goes on while a new remark is saved and gets its id; a circle over the whole map; a remark whose box the tools use, elsewhere."""
+        b, js = self.b, self.js
+        self.open('230', '230/0')
+        b.key('Escape')
+        b.key('0')
+        b.key('r')
+        b.click(self.at('[1200, 1700]'))
+        self.wait("document.activeElement.classList.contains('remark')", 'a new remark')
+        self.keys('Widen it')
+        js("window.real = fetch; window.fetch = async (u, o) => { const r = await real(u, o); if (/api.save/.test(u)) await wait(1200); return r; }")
+        js("save(tab); 0")
+        self.wait('!!tab.saving', 'saving')
+        js("(e => { e.focus(); e.setSelectionRange(5, 5); })($('panel').querySelector('textarea.remark'))")
+        n = 0
+        while js('!!tab.saving'):
+            b.key('abc'[n % 3])
+            n += 1
+            time.sleep(.08)
+        self.quiet_frame()
+        self.keys('hr')
+        want = 'Widen' + ''.join('abc'[i % 3] for i in range(n)) + 'hr it'
+        self.ok(f'the field keeps the focus and the cursor while a save gives the remark its id: {js("oneRemark(tab)?.text")}', n > 3 and js('oneRemark(tab).text') == want and js('oneRemark(tab).id') == 'widen-it' and js('pins') and js('tool') == 'select')
+        js('window.fetch = real')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        got = next(r for r in self.file('230/0', 'decorator.feedback.json')['remarks'] if r['id'] == 'widen-it')
+        self.ok('and its place is in the file', got['text'] == want and got['units'] == 'px' and got['applies_to'] == {'box': [1184, 1684, 1216, 1716], 'cell': 'I-13'})
+        js("showRemark(tab, 'decorator:widen-it')")
+        b.key('0')
+        self.draw('Circle', '[100, 100]', '[2000, 2000]')
+        self.ok('a circle is no wider than a save takes', js('oneRemark(tab).drawings[0].r') == 2048)
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        js("clip = {map: '245/0', times: 0, things: [['remark', {id: 'beam', role: 'surveyor', by: 'Akaden', text: 'Take the beam out', pin: null, drawings: [], box: [500, 500, 700, 600], _more: {kind: 'exclude', why: 'w', applies_to: {box: [125, 125, 175, 150]}}}]]}")
+        b.key('v', CTRL)
+        self.ok('a remark that the tools go by says that it is an ordinary one elsewhere', js("$('notes').textContent.includes('ordinary remark, with a rectangle')") and js('oneRemark(tab).drawings[0].shape') == 'rectangle' and not js('oneRemark(tab)._more.kind'))
+        self.shot('pasted')
+        b.key('z', CTRL)
+        js("document.querySelectorAll('.note').forEach(e => e.remove())")
 
     def left(self):
         """The page is closed while a new remark is being saved, and the save arrives: it is there once, also when it was changed after that."""

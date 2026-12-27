@@ -130,7 +130,9 @@ def _entry(r, was):
     """The remark as its file has it. `was`: the same one before, None for a new one."""
     more = dict(r.get('_more') or {})
     pin, drawings = _tidy(r.get('pin')), [_drawing(d) for d in r.get('drawings') or []]
-    if (pin, drawings) != ((was or {}).get('pin'), (was or {}).get('drawings', [])):
+    old = was or {}
+    had = (old.get('pin') or old.get('drawings')) and more.get('applies_to') == (old.get('_more') or {}).get('applies_to')      # a box worked out from them
+    if pin or drawings or had:
         _place(more, pin, drawings)
     out = {'id': r['id'], 'by': r['by'], 'at': r.get('at') or N.today(), 'kind': more.pop('kind', KIND), 'text': r['text'].strip(),
            'why': more.pop('why', WHY), **more}

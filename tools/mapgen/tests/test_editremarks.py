@@ -95,6 +95,30 @@ class RemarksTests(unittest.TestCase):
         self.assertEqual((got['units'], got['applies_to'], got['pin']), ('map', {'box': [1, 2, 3, 4], 'h': [5, 7]}, [8, 12]))
         self.assertEqual(LY.px_entry(got, person=True)['drawings'], got['drawings'])
 
+    def test_the_place_is_always_that_of_the_pin_and_the_drawings(self):
+        self.add()
+        state = self.state()
+        old = copy.deepcopy(state['remarks'][-1])
+        state['remarks'][-1].update(text='Another word.', _more={})
+        new = self.save(state)['cartographer.feedback.json'][-1]
+        self.assertEqual((new['units'], new['applies_to']), ('px', {'box': [900, 860, 1080, 940], 'cell': 'H-7'}))
+        state = self.state()
+        state['remarks'][-1].update(pin=[100, 100], drawings=[])
+        self.save(state)
+        state = self.state()
+        state['remarks'][-1] = {**old, '_more': state['remarks'][-1]['_more']}           # an undo, beside a box of later
+        self.assertEqual(self.save(state)['cartographer.feedback.json'][-1]['applies_to']['box'], [900, 860, 1080, 940])
+        state = self.state()
+        state['remarks'][0].update(pin=[500, 500])
+        was = self.state()['remarks'][0]
+        self.save(state)
+        state = self.state()
+        state['remarks'][0] = was                                                         # an undo of the pin: the box of before is there again
+        self.assertEqual(self.save(state)['cartographer.feedback.json'][0]['applies_to'], OLD['applies_to'])
+        state = self.state()
+        state['remarks'][-1].update(pin=None, drawings=[])
+        self.assertNotIn('applies_to', self.save(state)['cartographer.feedback.json'][-1])
+
     def test_ids_are_unique_over_the_roles_and_a_remark_can_change_its_role(self):
         self.add()
         self.assertEqual(self.add(role='decorator')['decorator.feedback.json'][0]['id'], 'gap-in-the-wall-close-2')
