@@ -1,0 +1,25 @@
+# Periqia, map 56/9, round r0
+
+There were no remarks and no findings.
+
+## What is drawn
+- The caves as one natural floor, with their outline from the walkable floor. The ways to 56/7 (two) and 56/10 are open and run on 36 px.
+- The high banks of both halls, from the height map at 12.5 yalms.
+- The two rope bridges and the two storehouse decks, on the upper level.
+- The rock pillars of the tunnel junctions, and five standing rocks in the halls.
+- The drop beside the ramp in six chambers.
+
+## Left out or moved on purpose
+- Thin spikes and small nooks of the rims, crates, wrecks in the pools, gate bars and gate frames. The ways through the gates are open.
+- The traced lines round the rocks in the ramp chambers, except on the side of the drop.
+- The pool banks under the rope bridges.
+- The rims follow the data where the game map draws the halls larger.
+
+## Unsure
+- Whether the pools can be waded. If not, three pieces of low ground can only be reached by dropping off the banks; the reach report names them, and the handoff marks them as meant.
+- The pool rims drop 2 to 4 yalms, some of it steep. They are drawn as thin water edges, not as ledges, so that the banks stand out.
+- The game map leaves out the ramp drops and the five standing rocks. They are drawn because they change the way people walk.
+- Whether the drops off the banks should have red arrows; that is for the decorator and the reviewer.
+
+## Heights
+The floor tones run from -15 over 15 (main floor) to 105 yalms, set with `mg tone`, so that the low ground of the halls is one tone darker than the banks and tunnels. With the default points both had nearly the same tone.
