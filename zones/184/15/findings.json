@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "184/15",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -73,6 +73,56 @@
     "H-9": "unchanged, stepped bend, walls whole"
    },
    "summary": "The basement is complete and reads well: every way is open, the walls join, and a ledge now sets the top turn of the spiral stairs apart from the way in below it. Nothing is open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:30Z",
+   "reviewed": {
+    "decor.svg": "051a88e5cf903ae7af2f63af0c6c1e310d87e194",
+    "drawing.svg": "4e7ce4b30d08f605b6e11564a97b9fb51a1956ba",
+    "labels.json": "81a0b789069b444df20bf801149eb4c521f98349",
+    "map.svg": "cf33fae12fa5149670d4b69c631b690970e2ec0f"
+   },
+   "coverage": {
+    "H-5": "built way past the passage to 184/1, straight sides in line with the map's, fades out",
+    "H-6": "built stepped bend with clean 45-degree corners, treads reach between the walls",
+    "I-6": "built bend, straight and open over its whole width; gate _543 stands in the wall on both sides",
+    "L-5": "round chamber as an arc, built, wall whole",
+    "M-5": "round chamber as an arc, built, wall whole",
+    "L-6": "straight corridor opens into the round chamber, both corners join",
+    "M-6": "south-east of the round chamber, arc whole",
+    "G-6": "built stepped bend, clean corners, treads across the climb",
+    "F-7": "short flight in the straight corridor, walls whole",
+    "G-7": "branch meets the corridor with square corners, mouth open",
+    "J-6": "straight corridor, both walls whole",
+    "K-6": "bulge of the corridor drawn with three straight runs, as on the game map; stepped way south open, corners join; tower outline ends at the walls",
+    "J-7": "north-west arc of the hall, whole",
+    "K-7": "stepped way opens into the hall between two arcs, corners join",
+    "D-7": "only the pale tower outline, as on the game map",
+    "E-7": "straight corridor open at the data's west edge; both walls end square there instead of in a point: raised",
+    "H-7": "straight corridor, both walls whole",
+    "I-7": "built stepped bend, clean corners, treads across the climb",
+    "H-8": "round stairs as arcs, ledge-18 meets both walls, way in open; the inner wall's free end at the foot is square, in the finding on E-7",
+    "I-8": "corridor ruled straight past the short flight, as the game map draws it; walls join the stairs' round wall",
+    "L-7": "hall mouth and straight corridor to the north cell, corners join; tower outline stops at both walls",
+    "M-7": "cell with clean corners, opening as wide as door _540",
+    "L-8": "mouth and straight corridor to the middle cell, corners join",
+    "M-8": "cell with clean corners, opening as wide as door _541",
+    "F-8": "built way past the passage to 184/1, in line with the walls below, follows the game map's bend and fades out",
+    "F-9": "built stepped bend, clean corners, joined to the round hall",
+    "G-9": "round hall as two arcs, both doorways open at their true width, corners join",
+    "J-8": "corridor opens into the hall between two arcs, corners join",
+    "J-9": "south way out of the hall, open, corners clean",
+    "K-9": "way to the south cell, open, corners join",
+    "H-9": "built stepped bend, clean corners, treads across the climb",
+    "H-10": "built bend, straight and clean",
+    "I-10": "straight corridor, both walls whole",
+    "L-9": "cell with clean corners, opening as wide as door _542; tower outline stops at its wall on both sides",
+    "K-8": "hall floor; the south-east edge is one straight line where the data and the game map have an inward corner: raised",
+    "J-10": "built stepped bend, clean corners, treads across the climb"
+   },
+   "summary": "The basement now reads as one tower with the floors above it: laid floor, straight walls, round halls as arcs. Every way, door and passage is still open. Two blemishes stay: the free wall ends are cut square, and the great hall's south-east edge is simpler than the data and the game map."
   }
  ],
  "findings": [
@@ -191,6 +241,13 @@
       "wall-tf47f0",
       "wall-tfc5f7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "every floor and wall is in the built classes; the corridors are straight with clean corners, the round halls and the spiral stairs are arcs, and the doors, the passages at (1024, 704) and (768, 1088), the west end and the way in to the stairs are open as before. Seen on this map only: 184/1 to 184/3 are not in this folder"
     }
    ],
    "role": "cartographer",
@@ -248,7 +305,70 @@
    "category": "design",
    "title": "the basement is drawn as a cave, the floors above it as built",
    "text": "On 184/15 all floor is rm-f-floor_field and all walls are rm-s-wall: uneven lines, dark ground with a darker edge. On 184/1, 184/2 and 184/3 the same tower has rm-f-floor_built and straight rm-s-wall_built. The texture shows the same laid stone on all four, with the same inset tiles along the corridors (184/15 at (590..700, 896), 184/1 at (640, 930..1090)) and the same round tiled floor in the round halls (184/15 at (896, 1152), 184/2 at (640, 1024)). At the passages to 184/1, (1024, 704) and (768, 1088), one corridor changes from built to cave. Right: the floor and wall ids named here in the built classes, with straight corridors, clean corners and round halls as arcs, as on 184/1 (F-01, W-01, Z-01). The openings, doors and passages stay where they are.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "E-7/a2",
+   "box": [
+    570,
+    874,
+    606,
+    918
+   ],
+   "ids": [
+    "wall-tf47f0",
+    "wall-t3a0f3",
+    "wall-tb78a3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "free ends of built walls are cut square",
+   "text": "At the open west end of the corridor, (576, 881) and (576, 911), wall-tf47f0 and wall-t3a0f3 end square and stand 1.5 px out past the floor. The free end of wall-tb78a3 at the foot of the spiral stairs, (1040, 1034), is square too. W-10: a wall line that ends in the open tapers to a point. In the last drawing, in the natural class, the same three ends tapered. Right: the last 28 px of each taper, as before. If the editors count these as openings in a built wall, full width is right and this can go. Also in: H-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "K-8/c4",
+   "box": [
+    1398,
+    1014,
+    1466,
+    1084
+   ],
+   "ids": [
+    "wall-5",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "the great hall's south-east edge loses its inward corner",
+   "text": "wall-5 runs straight from (1464, 1016) to (1400, 1080). In the texture the floor's edge bends in between, to a corner near (1428, 1044), and the game map draws that corner at about (1426, 1040). The straight line takes in a wedge about 1.8 yalms deep and 7 yalms wide that is no floor, over the size W-07 lets go. Right: two runs that meet near (1428, 1044), without the pillars; the ends at (1464, 1016) and (1400, 1080) stay.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

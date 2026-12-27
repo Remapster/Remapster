@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -91,7 +91,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "051a88e5cf903ae7af2f63af0c6c1e310d87e194",
+      "drawing.svg": "4e7ce4b30d08f605b6e11564a97b9fb51a1956ba",
+      "labels.json": "81a0b789069b444df20bf801149eb4c521f98349",
+      "map.svg": "cf33fae12fa5149670d4b69c631b690970e2ec0f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "free ends of built walls are cut square"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-8/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the great hall's south-east edge loses its inward corner"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -106,7 +137,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+      "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+      "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+     },
+     "cartographer": {
+      "edges.geojson": "3ad8c1594483b1f7ab903d515ca10fc9370e105f",
+      "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+      "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+      "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+      "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+     },
+     "decorator": {
+      "drawing.svg": "4e7ce4b30d08f605b6e11564a97b9fb51a1956ba",
+      "edges.geojson": "3ad8c1594483b1f7ab903d515ca10fc9370e105f",
+      "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+      "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+      "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+      "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -134,6 +193,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
