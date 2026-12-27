@@ -1,6 +1,10 @@
-# Lebros Cavern, map 63/8, r0
+# Lebros Cavern, map 63/8, r2
 
-First drawing. There were no remarks and no findings.
+## This round
+- r2 only corrects a role name in the handoff that agent-out refused. The drawing is that of r1, and the answers below still hold.
+- F001, partly: the floor shows its height, with main floor 39 and highest 71, and the chasm's ways moved to floor-L0. On the climb one shade is skipped, and the ledge at (860, 948) stays plain.
+- F002, fixed: all eight passages have solid sides.
+- No wall was changed. There were no remarks.
 
 ## Drawn
 - All tunnels as natural walls and natural floor, from the traced lines, straightened and checked against the texture picture.
@@ -11,7 +15,7 @@ First drawing. There were no remarks and no findings.
 - Traced lines that cross open tunnels at the edge of a lava sheet, at (1312, 1312) and (800, 1440), and those across the passages.
 - Short traced spurs inside the tunnels: they are the foot of the rock wall.
 - Ledges on the chasm walls that are 2 to 4 yalm wide or that no way reaches. Two of them join the ways in the data.
-- The round chambers are on floor-L0 with their tunnels. The data has them on level 1, over a lava sheet nobody sees.
+- The round chambers and the chasm's ways are on floor-L0 with the tunnels. The data has them on level 1, only because of the lava sheets below.
 - No line at the steps of about 1.1 yalm along the foot of the tunnel walls: the walkable floor runs on over them.
 
 ## Unsure

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -118,13 +135,13 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chamber-level",
-   "text": "The data puts the round chambers on level 1 only because an unseen lava sheet lies under them. They are drawn on floor-L0 with their tunnels, as one floor without a seam.",
+   "id": "one-level",
+   "text": "The brief has the chasm's ways and the round chambers on level 1, only because lava sheets lie under them. They are drawn on floor-L0 with the tunnels, as one floor. On floor-L1 the chasm's ways got no height tone and a hard edge at y 960.",
    "applies_to": {
     "box": [
      800,
-     1408,
-     856,
+     896,
+     1312,
      1460
     ]
    },
@@ -189,6 +206,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "tone-on-climb",
+   "text": "Main floor 39 and highest 71 are set on purpose, so that floor at 50 yalm is a shade lighter. Two small flaws are left that the points cannot mend: on the climb over the chasm the tone goes from plain to two shades lighter at about (946, 924), without the shade between, perhaps because that patch is too small (H-04); and the ledge at (860, 948), 56 yalm high, stays plain beside lighter floor.",
+   "applies_to": {
+    "box": [
+     846,
+     918,
+     962,
+     960
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -205,6 +241,21 @@
    },
    "outputs": {
     "drawing.svg": "36e2f4dbea56d9b8ebd2e5007fcc1114c4bf258b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   },
+   "outputs": {
+    "drawing.svg": "728bf02b97eeed45ab9db379afefeafdb79b8616"
    }
   }
  ]
