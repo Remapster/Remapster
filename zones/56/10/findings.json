@@ -175,6 +175,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The sea now runs on under the whole beach there, so the cove is filled up to wall-14.",
+     "changed": [
+      "water.sea"
+     ]
     }
    ]
   },
@@ -264,6 +274,18 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The pools beside the north bridge (water.pools) are rm-f-pond, and so are the west basin and the two pools beside the south bridge, now a path of their own, water.pools-south. The sea and water.inlet-north stay rm-f-water.",
+     "changed": [
+      "water.pools",
+      "water.pools-south",
+      "water.sea"
+     ]
     }
    ],
    "role": "decorator",
@@ -299,6 +321,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All four banks have a red arrow, tail on the bank and head on the lower floor, clear of water. For 978,1243 I looked in the height map for the gentlest way up from the lower floor: its steepest part is about 49 degrees, against 49 to 52 at the other three banks. The slope to the south-west is no easier, so that arrow is in too; it crosses the east ledge, where there is most room.",
+     "changed": [
+      "drop.bank-north",
+      "drop.bank-east",
+      "drop.bank-south-west",
+      "drop.bank-south"
      ]
     }
    ],
@@ -433,6 +468,17 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "Both rocks are drawn at the places you give, paper-filled and at half opacity. I cannot see the drawing of 56/8 from here, so their shapes are traced from the zone's geometry seen from above, and may differ from 56/8 by a few px. The south one is kept 2 px narrower on its west side, to stay clear of the shore. If they must be the same to the px, please send me the two paths of 56/8.",
+     "changed": [
+      "rock.inlet-north",
+      "rock.inlet-south"
      ]
     }
    ],
