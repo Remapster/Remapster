@@ -1,0 +1,13 @@
+import json
+c,r="cartographer","reviewer"
+def e(i,f,t,b): return {"id":i,"for":f,"text":t,"applies_to":{"box":b}}
+H=[
+e("draw-from-island",[c,r],"Draw from the trim island only. The trim buried exists for the cover: it shows ground inside solid rock and closed hollows in the wrecks. Its wall lines and its picture (decks and rocks cut open, also outside its six spots) are not to be drawn.",[157,157,336,336]),
+e("boulders-at-the-wrecks",[c,r],"Three boulders (pai_a_join00) carry the way from the islets up to the wrecks, by planks at the top, about 10 yalms high. In the views they are closed down to the ground. The data has a second floor under them, at 0 to 7 yalms: it is the ground mesh running on inside the rock, no way under a bridge. Draw no walls-hidden there. The other two boxes: (225,202)-(233,208) and (204,227)-(210,234).",[273,164,281,170]),
+e("north-stack",[c,r],"A solid rock stack (pai_a_iwa10) at the north tip, with a lower foot at its south side. The game map draws the stack as an outline of its own. The floor the data has under it is inside the rock. Not checked: whether people can climb to the floor the data has on its slopes and foot (10 to 17 yalms).",[235,156,246,175]),
+e("wrecks",[c,r],"The two wrecks are ways between islets, so their decks are floor. Main deck 7 yalms, bow and stern decks about 10, joined by stairs. The door under the stern deck looks painted on the wall: behind it is a hollow with no floor in the middle and only ledges at the sides. Draw no room there. Crates and hatches on deck give stray lines. The second wreck is at (204,205)-(226,226).",[257,165,273,190]),
+e("islet-rocks",[c,r],"Both large islets have a rock in the middle which the game map outlines. The trim cuts them about 3 yalms up; the thin white gaps are that cut, not holes in the floor. The other rock is at (172,260)-(181,278).",[202,235,220,245]),
+e("cut-pillars",[c,r],"The ring in the water beside the east wreck is a rock pillar cut open, with no floor; the game map does not draw it. The white hole at (314,169) is also rock cut open, not a pit.",[265,182,272,189]),
+e("removed-scenery",[r],"The trim island removes the cliffs above the floor, the palms on them, masts and sails, and the cave ceilings. The game map draws none of these as shapes, only the wall line at the foot of the cliffs.",[157,157,336,336]),
+e("straight-edge-north-east",[c,r],"The floor ends in a straight line at y 176, x 307 to 320, where the data stops. The brief lists no passage there, and I did not look at what lies beyond: do not take the straight edge for a wall.",[306,170,320,177])]
+json.dump(H,open("out/handoff.json","w"),indent=1)

@@ -1,0 +1,318 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arch-way",
+   "text": "Covered way through the natural arch, north to south: paper colour, two dashed sides, open mouths. The game map draws one rock with a narrow neck and no way through; here it is two rocks with the way between them.",
+   "applies_to": {
+    "box": [
+     848,
+     1140,
+     868,
+     1166
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-planks",
+   "text": "Plain floor, no treads drawn. The two passages are plank ways: north from the north-west islet to map 55/2, and up to a ship on map 55/4 from the mound at K-8.",
+   "applies_to": {
+    "box": [
+     1380,
+     996,
+     1400,
+     1040
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-stairs",
+   "text": "The wrecks have one hull shape, so the south outline is the north one turned. On board there is one line, the front of the raised stern deck, from the hull to the flight of stairs. The sides of that deck, a drop of about 3 yalm to a gallery 3 to 5 px wide, have no line on purpose (F002: one drawing for this ship on all maps of the zone). The line crosses the mouth of the gallery on its closed side, so that no gap reads as a second way up (F001). The flight is at 967,922 on the north wreck and at 998,1197 on the south one, on the other side of the ship. Two flights lead up to the fore deck of the north wreck at about 990,897 and 992,908, and two on the south wreck at the turned places; I drew plain floor at all of them.",
+   "applies_to": {
+    "box": [
+     928,
+     880,
+     1028,
+     941
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-stumps",
+   "text": "Small closed loops on the islets are rock stumps 4 to 5 yalm high that people walk round. The game map leaves them out. They are rock, no holes. Six of them: near 799,924; 740,1117; 989,1116; 1058,996; 1122,988; 1182,1052.",
+   "applies_to": {
+    "box": [
+     733,
+     911,
+     1188,
+     1124
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore-rocks",
+   "text": "Two rocks stand at the shore, here and at 1336 1094 1366 1120. Their loop is closed by the shore line and has no floor inside, as on the game map.",
+   "applies_to": {
+    "box": [
+     683,
+     1022,
+     707,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mound-ledges",
+   "text": "The three mounds up to the ships (here, 1019 1127 1057 1155 and 1383 1032 1415 1062) have a ledge along the steep side of the top. It ends in the open on purpose: people walk up round its end.",
+   "applies_to": {
+    "box": [
+     1028,
+     890,
+     1061,
+     916
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-way-d7",
+   "text": "The data reports a passage to 55/2 here: driftwood and sea bed cut at the edge of the data. No way for people, so no floor.",
+   "applies_to": {
+    "box": [
+     565,
+     900,
+     582,
+     918
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-way-e7",
+   "text": "The data reports a passage to 55/2 here: sea bed cut at the edge of the data. The real way is the plank way at 606,834.",
+   "applies_to": {
+    "box": [
+     616,
+     822,
+     636,
+     842
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-way-k8",
+   "text": "The data reports stairs to 55/4 here. The real way is the plank stairs at 1394,1033; the shore here is closed.",
+   "applies_to": {
+    "box": [
+     1360,
+     1018,
+     1380,
+     1036
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "skerries",
+   "text": "Low rocks and driftwood in the water, the largest at 756,914 and 1174,1100, are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     748,
+     906,
+     764,
+     934
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-1j5",
+   "text": "Door _1j5 is a gate across the plank way here. The way is open at its full width.",
+   "applies_to": {
+    "box": [
+     952,
+     1116,
+     980,
+     1134
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   },
+   "outputs": {
+    "drawing.svg": "9ee2f7304cb95034ea24339502e746d6b46cc8a0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   },
+   "outputs": {
+    "drawing.svg": "1dd1f4a5ad7a3522a5d95d6f90cd026731c23134"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   },
+   "outputs": {
+    "drawing.svg": "cdf9ba66907ead72fd23dbf47c727933d9fe5b65"
+   }
+  }
+ ]
+}

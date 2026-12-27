@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (island 0.988, buried 0.986; all floor 0.988); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+    "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+    "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "draw-from-island",
+   "text": "Draw from the trim island only. The trim buried exists for the cover: it shows ground inside solid rock and closed hollows in the wrecks. Its wall lines and its picture (decks and rocks cut open, also outside its six spots) are not to be drawn.",
+   "applies_to": {
+    "box": [
+     157,
+     157,
+     336,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders-at-the-wrecks",
+   "text": "Three boulders (pai_a_join00) carry the way from the islets up to the wrecks, by planks at the top, about 10 yalms high. In the views they are closed down to the ground. The data has a second floor under them, at 0 to 7 yalms: it is the ground mesh running on inside the rock, no way under a bridge. Draw no walls-hidden there. The other two boxes: (225,202)-(233,208) and (204,227)-(210,234).",
+   "applies_to": {
+    "box": [
+     273,
+     164,
+     281,
+     170
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-stack",
+   "text": "A solid rock stack (pai_a_iwa10) at the north tip, with a lower foot at its south side. The game map draws the stack as an outline of its own. The floor the data has under it is inside the rock. Not checked: whether people can climb to the floor the data has on its slopes and foot (10 to 17 yalms).",
+   "applies_to": {
+    "box": [
+     235,
+     156,
+     246,
+     175
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wrecks",
+   "text": "The two wrecks are ways between islets, so their decks are floor. Main deck 7 yalms, bow and stern decks about 10, joined by stairs. The door under the stern deck looks painted on the wall: behind it is a hollow with no floor in the middle and only ledges at the sides. Draw no room there. Crates and hatches on deck give stray lines. The second wreck is at (204,205)-(226,226).",
+   "applies_to": {
+    "box": [
+     257,
+     165,
+     273,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-rocks",
+   "text": "Both large islets have a rock in the middle which the game map outlines. The trim cuts them about 3 yalms up; the thin white gaps are that cut, not holes in the floor. The other rock is at (172,260)-(181,278).",
+   "applies_to": {
+    "box": [
+     202,
+     235,
+     220,
+     245
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-pillars",
+   "text": "The ring in the water beside the east wreck is a rock pillar cut open, with no floor; the game map does not draw it. The white hole at (314,169) is also rock cut open, not a pit.",
+   "applies_to": {
+    "box": [
+     265,
+     182,
+     272,
+     189
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-scenery",
+   "text": "The trim island removes the cliffs above the floor, the palms on them, masts and sails, and the cave ceilings. The game map draws none of these as shapes, only the wall line at the foot of the cliffs.",
+   "applies_to": {
+    "box": [
+     157,
+     157,
+     336,
+     336
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "straight-edge-north-east",
+   "text": "The floor ends in a straight line at y 176, x 307 to 320. It is the end of the zone's own shapes: in the whole zone there is nothing beyond, and the brief lists no passage. The straight edge is no wall and no exit. This strip lies behind high rocks and the game map does not draw it; not checked whether people can get round the rocks to it.",
+   "applies_to": {
+    "box": [
+     306,
+     170,
+     320,
+     177
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+    "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+    "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+   },
+   "outputs": {
+    "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc"
+   }
+  }
+ ]
+}

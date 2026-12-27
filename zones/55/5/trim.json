@@ -1,0 +1,362 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "shore",
+   "why": "the open shore, islets, bridges and ship deck, with the rock over them removed",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "rock walls, summits, masts and sails over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249,
+      219,
+      264,
+      230
+     ],
+     "h": [
+      19,
+      30
+     ],
+     "why": "summit of the northern rock massif, sheer sides, nobody reaches it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      277,
+      282,
+      294,
+      293
+     ],
+     "h": [
+      17,
+      30
+     ],
+     "why": "summit of the big rock in the south-east, sheer sides, nobody reaches it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      276,
+      278,
+      285
+     ],
+     "h": [
+      10,
+      30
+     ],
+     "why": "top of a rock pillar the game map draws as a small circle"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270,
+      295,
+      278,
+      302
+     ],
+     "h": [
+      10,
+      30
+     ],
+     "why": "top of a rock pillar the game map draws as a small shape"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267,
+      222,
+      278,
+      241
+     ],
+     "h": [
+      9.5,
+      22
+     ],
+     "why": "top of the rock stack and of the boulder at the foot of the rock wall behind it, steep sides, nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      287,
+      260,
+      306
+     ],
+     "h": [
+      9.5,
+      25
+     ],
+     "why": "top of the rock stack and of the boulder at the foot of the rock wall behind it, steep sides, nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      266,
+      302,
+      277,
+      312
+     ],
+     "h": [
+      9.5,
+      20
+     ],
+     "why": "top of the rock stack on the south shore, steep sides, nobody reaches it"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1215"
+     ],
+     "box": [
+      284.9,
+      279.8,
+      294.4,
+      284
+     ],
+     "h": [
+      -1.1,
+      4.9
+     ],
+     "why": "back of a boulder that runs on inside the solid hillside (its surface falls to -0.3 under ground at 8): no space there, no floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5838",
+      "0:5843",
+      "0:6684"
+     ],
+     "box": [
+      267,
+      234,
+      278,
+      242
+     ],
+     "why": "rock stack the game map draws as a circle: solid, not cut open"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5838",
+      "0:5843",
+      "0:6684"
+     ],
+     "box": [
+      250,
+      298,
+      260,
+      307
+     ],
+     "why": "rock stack the game map draws as a circle: solid, not cut open"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:6684"
+     ],
+     "why": "rock stack the game map draws on the south shore: solid, not cut open"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:1761",
+      "0:1758",
+      "0:1760"
+     ],
+     "why": "two rock pillars the game map draws: solid, not cut open"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273.4,
+      279.4,
+      277.8,
+      283
+     ],
+     "h": [
+      -1.1,
+      5
+     ],
+     "why": "ground inside the solid rock pillar the game map draws as a small circle"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271.4,
+      296.8,
+      276.2,
+      301.4
+     ],
+     "h": [
+      -1.1,
+      5
+     ],
+     "why": "ground inside the solid rock pillar the game map draws beside the inlet"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.4,
+      304,
+      275.6,
+      307.2
+     ],
+     "h": [
+      -1.1,
+      6.5
+     ],
+     "why": "ground inside the solid rock stack on the south shore"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.4,
+      234.6,
+      276.1,
+      238.3
+     ],
+     "h": [
+      -1.1,
+      4.2
+     ],
+     "why": "ground inside the solid rock stack the game map draws as a circle"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251,
+      299,
+      256.5,
+      303
+     ],
+     "h": [
+      -1.1,
+      3.9
+     ],
+     "why": "ground inside the solid rock stack the game map draws as a circle"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5838"
+     ],
+     "box": [
+      250,
+      286,
+      260,
+      298
+     ],
+     "why": "boulder at the foot of the rock wall, closed down to the ground, the game map draws its bulge"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5843"
+     ],
+     "box": [
+      267,
+      222,
+      278,
+      234
+     ],
+     "why": "boulder at the foot of the rock wall, closed down to the ground, the game map draws its bulge"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251,
+      290,
+      258.5,
+      294
+     ],
+     "h": [
+      2,
+      9.6
+     ],
+     "why": "ground inside the solid boulder at the foot of the southern rock wall, closed down to the ground (F001)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252.4,
+      294,
+      258,
+      296
+     ],
+     "h": [
+      2,
+      9.6
+     ],
+     "why": "ground inside the solid boulder at the foot of the southern rock wall, closed down to the ground (F001)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252.9,
+      296,
+      255.3,
+      297.1
+     ],
+     "h": [
+      2,
+      9.6
+     ],
+     "why": "ground inside the solid boulder at the foot of the southern rock wall, closed down to the ground (F001)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.8,
+      225,
+      275.5,
+      228.9
+     ],
+     "h": [
+      2,
+      9.6
+     ],
+     "why": "ground inside the solid boulder at the foot of the northern rock wall, closed down to the ground (F001)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      269.9,
+      228.9,
+      275.5,
+      231.2
+     ],
+     "h": [
+      2,
+      9.6
+     ],
+     "why": "ground inside the solid boulder at the foot of the northern rock wall, closed down to the ground (F001)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270.4,
+      231.2,
+      273,
+      232.4
+     ],
+     "h": [
+      2,
+      9.6
+     ],
+     "why": "ground inside the solid boulder at the foot of the northern rock wall, closed down to the ground (F001)"
+    }
+   ]
+  }
+ ]
+}
