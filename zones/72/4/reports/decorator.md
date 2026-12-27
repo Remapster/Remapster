@@ -1,15 +1,17 @@
-# Decorator, map 72/4, round r0
+# Decorator, map 72/4, round r1
 
-There were no remarks and no findings.
+There are no remarks. Five findings, all fixed.
 
-## Drawn
-- Three teleporter platforms in the great hall: a square base with its round top.
-- Four three-cornered bases, each with its three columns.
-- The stairs behind the south door: five treads, y 1110 to 1130.
-- No water: the data has none. The blue-green round tops are platforms.
-- No labels: the map has no exits, and the game map prints no name on the plan.
+- **F005**: The label "Silver Sea Remnants" is there, type place, centred at (1024, 384), without the flourishes. F004 asks compose for the same name in the line under the title: if both are done, it stands there twice.
+- **F006**: The stencil is there in its own size, tail on the hall between the two north column bases, head on the west side of the low court. It is turned a little to the left of straight up (rotate -102), because pointing straight up it touches a column base wherever its tail starts on the hall. It crosses the ledge once, at the west shoulder of the half-round balcony, and its red shape touches no platform, base, pillar or outer wall; the nearest is under 2 px away. So that it fits, the stencil's anchor lies about 6 px on the hall side of the ledge.
+- **F002**: The five lines now run from x 1018 to 1030, at the same heights on the map.
+- **F007**: The outline of all three is rm-s-decoration. As the finding describes the platform of the other maps as a plain square, the circles inside (teleporter-west-top, teleporter-east-top, teleporter-middle-top) are gone too.
+- **F008**: The twelve dots are gone; the four bases are as they were.
+
+## As before
+Platforms, column bases and the south stairs come from the texture and height maps. There is no water and no exit.
+The cartographer's two new pillars in the low court touch nothing of the decor.
 
 ## Unsure
-- The drop from the hall to the low court has no one-way arrow. At its fixed size it covers a platform and a column base and ends on the outer wall. Whether people can jump down there is not known from the files.
-- "Silver Sea Remnants" stands under the title on the game map. It is left to the title; the preview does not show whether it appears there.
-- Platforms and column bases are not on the game map. If the editors want it as bare as the game's, they can go.
+- The name may come twice, once as this label and once from the title (F004).
+- The arrow has little room: under 2 px to the nearest shape, and its light border lies softly over the lines beside it. Whether people can jump down there is not known from the files.

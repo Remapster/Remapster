@@ -102,6 +102,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The five lines now run from x 1018 to 1030, at the same heights on the map.",
+     "changed": [
+      "stair-1110",
+      "stair-1115",
+      "stair-1120",
+      "stair-1125",
+      "stair-1130"
+     ]
     }
    ]
   },
@@ -181,6 +195,16 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label \"Silver Sea Remnants\" is there, type place, centred at (1024, 384), without the flourishes. F004 asks compose for the same name in the line under the title: if both are done, it stands there twice.",
+     "changed": [
+      "map.name"
+     ]
     }
    ],
    "role": "decorator",
@@ -212,6 +236,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The stencil is there in its own size, tail on the hall between the two north column bases, head on the west side of the low court. It is turned a little to the left of straight up (rotate -102), because pointing straight up it touches a column base wherever its tail starts on the hall. It crosses the ledge once, at the west shoulder of the half-round balcony, and its red shape touches no platform, base, pillar or outer wall; the nearest is under 2 px away. So that it fits, the stencil's anchor lies about 6 px on the hall side of the ledge.",
+     "changed": [
+      "drop-1"
      ]
     }
    ],
@@ -247,6 +281,21 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The outline of all three is rm-s-decoration. As the finding describes the platform of the other maps as a plain square, the circles inside (teleporter-west-top, teleporter-east-top, teleporter-middle-top) are gone too.",
+     "changed": [
+      "teleporter-west",
+      "teleporter-east",
+      "teleporter-middle",
+      "teleporter-west-top",
+      "teleporter-east-top",
+      "teleporter-middle-top"
      ]
     }
    ],
@@ -284,6 +333,27 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The twelve dots are gone; the four bases are as they were.",
+     "changed": [
+      "column-1",
+      "column-2",
+      "column-3",
+      "column-4",
+      "column-5",
+      "column-6",
+      "column-7",
+      "column-8",
+      "column-9",
+      "column-10",
+      "column-11",
+      "column-12"
      ]
     }
    ],
