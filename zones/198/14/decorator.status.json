@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7474f184b078c088a63554d16d42805aeca54ee2",
+    "edges.geojson": "8e9d51e0c2b6cd9c0d3e4b07675c78b1946c2f66",
+    "features.geojson": "089e678dae9e9c441c15eaba5df2e3ece5d1d673",
+    "frame.json": "7a82889a553fde23f75404ec3adbb6e97f77f668",
+    "trim.json": "94dc332efd9015d1fc57640ea20730dbb9f768c9",
+    "walkable.geojson": "28ce25d911e24bd000e86f3b03d4da02c8137c8d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine-drawn",
+   "text": "The machine in the middle of the chamber is drawn as a landmark, with the paper colour inside, because people walk round it (L-01, L-03). The game map does not draw it and the texture map has it removed; its footprint was measured from mg view pictures taken from four sides. It has no label: neither the game map nor the brief gives it a name.",
+   "applies_to": {
+    "box": [
+     1558,
+     1299,
+     1582,
+     1325
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the map has no exit, and the passage to 198/16 gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     1420,
+     1280,
+     1602,
+     1344
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7474f184b078c088a63554d16d42805aeca54ee2",
+    "edges.geojson": "8e9d51e0c2b6cd9c0d3e4b07675c78b1946c2f66",
+    "features.geojson": "089e678dae9e9c441c15eaba5df2e3ece5d1d673",
+    "frame.json": "7a82889a553fde23f75404ec3adbb6e97f77f668",
+    "trim.json": "94dc332efd9015d1fc57640ea20730dbb9f768c9",
+    "walkable.geojson": "28ce25d911e24bd000e86f3b03d4da02c8137c8d"
+   },
+   "outputs": {
+    "decor.svg": "4ab19727f72af934242198d34fd760533dfa7c78",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
