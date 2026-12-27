@@ -217,6 +217,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow points straight up (angle 270) from the end of the road. It is 50 px long with the smaller head, as the hall lies right above. The name stays where it was.",
+     "changed": [
+      "exit.zone_line:z1q8"
+     ]
     }
    ]
   },
@@ -247,6 +257,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The name stands one row lower, between the grid lines y=576 and y=704, above the road and the arrow. It is on one line now: two lines do not fit there with 3 px to the road and inside the frame.",
+     "changed": [
+      "exit.zone_line:z1q4"
+     ]
     }
    ]
   },
@@ -394,6 +414,21 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The six gold shapes are out of decor.svg. The cartographer's pits show there now, brown as compose fills them.",
+     "changed": [
+      "lava-north-a",
+      "lava-north-b",
+      "lava-east-a",
+      "lava-east-b",
+      "lava-bridge-a",
+      "lava-bridge-b"
+     ]
     }
    ],
    "role": "decorator",
@@ -433,6 +468,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The cauldron is drawn at (478, 1103): two circles with the paper colour inside, radius 8 and 4 px, measured from the texture here. The drawing of 62/2 is not in this sandbox, so its radii could not be compared. The outer ring touches the wall south of it, as the cauldron stands against the rock.",
+     "changed": [
+      "cauldron"
      ]
     }
    ],

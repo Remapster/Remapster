@@ -1,16 +1,18 @@
-# Decorator, map 62/1 Halvung, round r0
+# Decorator, map 62/1 Halvung, round r1
 
-No feedback and no findings were open.
+## Findings
 
-## Done
+- F007, fixed: the six gold lava shapes are out. The lava is the cartographer's pits now.
+- F004, fixed: the arrow of z1qa points straight up from the end of its road.
+- F005, fixed: Bhaflau Thickets stands right above its road and arrow, on one line.
+- F008, fixed: the cauldron is drawn at (478, 1103).
 
-- Lava: the four parts in the two lava halls and the two in the bridge chamber are gold, as the game map fills them. Their edges lie on the drawn walls.
-- Exits: all seven labels stand clear of walls and grid lines, each arrow at the end of its drawn way. The two exits at J-7 and I-7 share one name, as on the game map; the second arrow is a shape in decor.svg.
-- Looked for and not found: water, trees, stairs. The textures show bare rock with no treads, so the climbs are ramps. The passage at (992, 736) is a gate, also without treads. No one-way arrow: no drop here is known to be used one way.
+## Unchanged
+
+- The other exit labels. The two exits z1q8 and z1qa share one name; the second arrow is a shape in decor.svg.
+- No water, trees, stairs or one-way arrows: none were found.
 
 ## Unsure
 
-- The colour of the lava. M-04 says lava stays ochre, the game map fills it with a pale gold. The gold of L-01 was used.
-- The 21 small pools have only a rim. A gold fill would explain them better, but the game map leaves them out.
-- The game map has one Mount Zhayolm for four exits in the middle. z1qe and z1qc are more than 160 px from the others, so each has its own name here, and three stand close together.
-- Bhaflau Thickets stands where the game map prints it, about 100 px above its arrow.
+- The cauldron has the size of the texture here, 8 and 4 px. The drawing of 62/2 is not in this sandbox, so the two may differ a little. Its ring touches the wall south of it.
+- Three Mount Zhayolm labels stand close together in the middle, where the game map prints one for four exits.
