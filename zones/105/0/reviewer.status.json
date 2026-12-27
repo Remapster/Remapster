@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "550db6269ff7e9a2c5f36cc23240de21f064676e",
+      "drawing.svg": "a2c5ea1e10c96e37954051998353f41df82bfbdf",
+      "labels.json": "c75184ed599d4054eb14c9230a58755c6b0f606d",
+      "map.svg": "1a11e3d6f957ebe25335b7b71d29da140ebb125e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "E-5/a4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The Aged Arbor does not read as a dead tree"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "E-5/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "tree.3 stands against the tip of the rock wall"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-5/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The burrows are drawn without their way in"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "F-5/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader of z2x8 crosses three lines"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "I-7/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader of z2xc runs along the burrow's side"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "H-8/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Exits z2xa and z2xe have no arrow"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "L-9/c1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The gatehouses close the ways to both bridges"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "L-9/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Pale strip and double line on the coast beside the Artisan Bridge"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "M-9/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The sides of both bridges are wavy like rock"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 4 medium, 5 low, sent back from the cartographer"
+  }
+ ]
+}
