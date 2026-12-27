@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "95af45e1f7efa7d73a3877050fde4c79555a0134",
+    "edges.geojson": "6a507609bf5d95a0852922f5fc08f7597ebbdef6",
+    "features.geojson": "2c1475e0f8fa40b9606e97bfa20bb345cd1325ff",
+    "frame.json": "723f44083a3e4e7bbdc38da08ba36d36588aacbb",
+    "trim.json": "32ad1179a6be546c8006ec8220d0cc18ea20e491",
+    "walkable.geojson": "fe2d40e8cbbc9648eb158a8bbfc4fc9f80f40386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-not-ramps",
+   "text": "The four climbs from the sunken ways are stairs, not smooth ramps: mg view shows about eight stone steps in each (seen from 998,955 north; 1030,998 east; 986,1030 south; 955,986 west). The height map smooths them. They have stair lines, four each at 4 px apart (F-08), in the decor. The floorplan needs no change.",
+   "applies_to": {
+    "box": [
+     916,
+     916,
+     1068,
+     1068
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pads-drawn",
+   "text": "The four circles are the teleporter pads, which the game map does not draw. They are the only way between the four parts, so they are landmarks. They stand on the middles in the height map, up to about 4 px off the brief's markers. Their claws are left out as too small. They have no label: no source here gives a name to print.",
+   "applies_to": {
+    "box": [
+     916,
+     916,
+     1068,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief lists no exit, passage or room.",
+   "applies_to": {
+    "box": [
+     916,
+     916,
+     1068,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "95af45e1f7efa7d73a3877050fde4c79555a0134",
+    "edges.geojson": "6a507609bf5d95a0852922f5fc08f7597ebbdef6",
+    "features.geojson": "2c1475e0f8fa40b9606e97bfa20bb345cd1325ff",
+    "frame.json": "723f44083a3e4e7bbdc38da08ba36d36588aacbb",
+    "trim.json": "32ad1179a6be546c8006ec8220d0cc18ea20e491",
+    "walkable.geojson": "fe2d40e8cbbc9648eb158a8bbfc4fc9f80f40386"
+   },
+   "outputs": {
+    "decor.svg": "775860b2fadb06cb3bb9fc14f8359a980ed167f0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
