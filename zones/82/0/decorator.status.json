@@ -38,13 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "59370061393fa8c2c5f8fd37016e3d25c1b0790a",
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "outpost-gone",
-   "meant": true,
-   "text": "The Outpost label and guard house of the original are gone on purpose (place 3): the guard house does not stand in this time and this game map does not print the name. The orc tower (wall-2) has an inner ring as a landmark, without a name.",
    "applies_to": {
     "box": [
      1090,
@@ -53,6 +68,9 @@
      1055
     ]
    },
+   "id": "outpost-gone",
+   "meant": true,
+   "text": "The Outpost label and guard house of the original are gone on purpose (place 3): the guard house does not stand in this time and this game map does not print the name. The orc tower (wall-2) has an inner ring as a landmark, without a name.",
    "for": [
     "reviewer"
    ],
@@ -61,9 +79,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "crystals-mushrooms-gone",
-   "meant": true,
-   "text": "The four crystals (places 4, 6, 8) and the mushrooms of Spore Hollow (place 10) of the original are left out on purpose: the game no longer has them, and the views show bare ground or rock there. The name Spore Hollow stays, as the game map prints it.",
    "applies_to": {
     "box": [
      1260,
@@ -72,16 +87,17 @@
      1300
     ]
    },
+   "id": "crystals-mushrooms-gone",
+   "meant": true,
+   "text": "The four crystals (places 4, 6, 8) and the mushrooms of Spore Hollow (place 10) of the original are left out on purpose: the game no longer has them, and the views show bare ground or rock there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
-   "id": "posts-g12-gone",
-   "text": "A change the table of the brief lacks: the 12 posts on the way south to La Vaule [S], drawn on the original, do not show in views of this map's geometry. They are removed.",
    "applies_to": {
     "box": [
      850,
@@ -90,6 +106,8 @@
      1560
     ]
    },
+   "id": "posts-g12-gone",
+   "text": "A change the table of the brief lacks: the 12 posts on the way south to La Vaule [S], drawn on the original, do not show in views of this map's geometry. They are removed.",
    "for": [
     "reviewer"
    ],
@@ -98,26 +116,24 @@
    "at": "2026-12-24"
   },
   {
-   "id": "road-at-palisades",
-   "text": "The road runs up to and past the palisades wall-58 and wall-61, as the game map and the texture show it. svgq decor-check names both; they are no mistake.",
    "applies_to": {
     "box": [
      1255,
-     900,
-     1410,
+     955,
+     1275,
      985
     ]
    },
+   "id": "road-at-palisades",
+   "text": "The road runs past the end of the palisade wall-61 (J-8), as the game map and the texture show it. svgq decor-check names it; it is no mistake. At wall-58 (K-7) the road now ends at the palisade, by E-11.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
-   "id": "small-orc-works",
-   "text": "Places with new or gone ground, and the small orc works, that stay as they were: the watch platforms (about 10 px), short fences and barricades are too small to draw and the game map shows none. The larger gates and palisades are in the floorplan. The new ground at J-12, K-9 and L-6 is the ways to the exits, which the floorplan draws; at I-8 the river crossing stays as a bar, as stone slabs still cross there.",
    "applies_to": {
     "box": [
      552,
@@ -126,12 +142,52 @@
      1504
     ]
    },
+   "id": "small-orc-works",
+   "text": "Places with new or gone ground, and the small orc works, that stay as they were: the watch platforms (about 10 px), short fences and barricades are too small to draw and the game map shows none. The larger gates and palisades are in the floorplan. The new ground at J-12, K-9 and L-6 is the ways to the exits, which the floorplan draws; at I-8 the river crossing stays as a bar, as stone slabs still cross there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "spore-hollow-name-gone",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1352,
+     785,
+     1548,
+     972
+    ]
+   },
+   "text": "The name Spore Hollow is left out on purpose (E-11), though this game map prints it. The brief's place 10 has the mushrooms of the original (kino_a01) at (1360, 784) to (1440, 856), on the land the palisade wall-58 closes, so the name is taken to belong to that land and not to the open valley of L-6. This is a judgement: no file says it outright. The road, a tree and two hills behind wall-58 are gone too.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "pond-j9-gone",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1217,
+     1104,
+     1360,
+     1232
+    ]
+   },
+   "text": "The pond at (1297, 1168) is left out on purpose: it lies behind the palisade wall-59 (E-11). The hills round it stay: they stand on the rock that borders the open valleys, not on the closed land.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
   }
  ],
  "pending": [
@@ -167,6 +223,23 @@
    "outputs": {
     "decor.svg": "5ef16ccb2c2b4419568c44e3268f21ed8661e7cf",
     "labels.json": "5971c7a22251fdfdf80fee903c7a09e69e19b31c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "59370061393fa8c2c5f8fd37016e3d25c1b0790a",
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   },
+   "outputs": {
+    "decor.svg": "459c307d097011bbd0e429e3d61fd58ba1679af4",
+    "labels.json": "2917bd3279a13f9bdfb167f4dbebd15f236bc279"
    }
   }
  ]

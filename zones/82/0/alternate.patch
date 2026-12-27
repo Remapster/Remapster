@@ -1,6 +1,6 @@
 alternate 82/0 of 104/0, layout 1
 drawing.svg   from c1249aab6b991ce51f2b510ba63294e9989b14ae gives 59370061393fa8c2c5f8fd37016e3d25c1b0790a
-decor.svg     from 36a7b7553b172be1592b039a3d21cefc25993995 gives 5ef16ccb2c2b4419568c44e3268f21ed8661e7cf
+decor.svg     from 36a7b7553b172be1592b039a3d21cefc25993995 gives 459c307d097011bbd0e429e3d61fd58ba1679af4
 labels.json   from 98d5e645bd5222481cfaa5333a5d49579d1d1bba
 --- 104/0/drawing.svg
 +++ 82/0/drawing.svg
@@ -769,7 +769,37 @@ labels.json   from 98d5e645bd5222481cfaa5333a5d49579d1d1bba
  </svg>
 --- 104/0/decor.svg
 +++ 82/0/decor.svg
-@@ -323,30 +323,6 @@ <path id="trail-2" data-layer="decorations" class="rm-f-road" d="
+@@ -79,19 +79,7 @@ <style id="rm-tokens">
+ </defs>
+ <g id="forest" data-name="Jugner Forest">
+ <path id="trail-1" data-layer="decorations" class="rm-f-road" d="
+-M1352,946
+-L1363,936
+-L1367,920
+-L1377,916
+-L1403,915
+-L1405,913
+-L1405,910
+-L1402,909
+-L1376,909
+-L1362,915
+-L1361,917
+-L1357,932
+-L1349,940
++M1344,940
+ L1300,940
+ L1299,890
+ L1292,879
+@@ -203,7 +191,7 @@ <path id="trail-1" data-layer="decorations" class="rm-f-road" d="
+ L1288,977
+ L1299,963
+ L1300,948
+-L1350,947
++L1344,947
+ Z
+ "/>
+ <path id="trail-2" data-layer="decorations" class="rm-f-road" d="
+@@ -323,30 +311,6 @@ <path id="trail-2" data-layer="decorations" class="rm-f-road" d="
  L1195,1005
  Z
  "/>
@@ -800,7 +830,16 @@ labels.json   from 98d5e645bd5222481cfaa5333a5d49579d1d1bba
  <path id="knoll-1" data-layer="decorations" class="rm-s-decoration" d="
  M1147,1060
  L1152,1051
-@@ -384,10 +360,6 @@ <use id="hill-s-6" data-layer="decorations" height="30.6" href="#rm-hill" width=
+@@ -374,8 +338,6 @@ <use id="hill-e-1" data-layer="decorations" height="30.6" href="#rm-hill" width=
+ <use id="hill-e-1" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1351.8" y="689.2"/>
+ <use id="hill-e-2" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1331.8" y="715.2"/>
+ <use id="hill-e-3" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1301.8" y="813.2"/>
+-<use id="hill-e-4" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1457.8" y="837.2"/>
+-<use id="hill-e-5" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1457.8" y="799.2"/>
+ <use id="hill-s-1" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1209.8" y="1136.2" transform="translate(2452,0) scale(-1,1)"/>
+ <use id="hill-s-2" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1240.8" y="1172.2" transform="translate(2514,0) scale(-1,1)"/>
+ <use id="hill-s-3" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1241.8" y="1202.2"/>
+@@ -384,10 +346,6 @@ <use id="hill-s-6" data-layer="decorations" height="30.6" href="#rm-hill" width=
  <use id="hill-s-6" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1382.8" y="1169.2"/>
  <use id="hill-s-7" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1377.8" y="1199.2"/>
  <use id="hill-s-8" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1357.8" y="1229.2" transform="translate(2748,0) scale(-1,1)"/>
@@ -811,7 +850,11 @@ labels.json   from 98d5e645bd5222481cfaa5333a5d49579d1d1bba
  <use id="tree-1" data-layer="decorations" height="58.8" href="#rm-conifer" width="33.6" x="897.2" y="622.3" transform="translate(1828,0) scale(-1,1)"/>
  <use id="tree-2" data-layer="decorations" height="56" href="#rm-conifer" width="32" x="916" y="713"/>
  <use id="tree-3" data-layer="decorations" height="53.2" href="#rm-conifer" width="30.4" x="944.8" y="733.7"/>
-@@ -407,7 +379,7 @@ <use id="tree-17" data-layer="decorations" height="53.2" href="#rm-conifer" widt
+@@ -403,11 +361,10 @@ <use id="tree-13" data-layer="decorations" height="50.4" href="#rm-conifer" widt
+ <use id="tree-13" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1258.6" y="659.4"/>
+ <use id="tree-14" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1292.6" y="629.4"/>
+ <use id="tree-15" data-layer="decorations" height="53.2" href="#rm-conifer" width="30.4" x="1266.8" y="574.7"/>
+-<use id="tree-16" data-layer="decorations" height="53.2" href="#rm-conifer" width="30.4" x="1410.8" y="849.7" transform="translate(2852,0) scale(-1,1)"/>
  <use id="tree-17" data-layer="decorations" height="53.2" href="#rm-conifer" width="30.4" x="1303.8" y="872.7"/>
  <use id="tree-18" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1180.6" y="908.4" transform="translate(2390,0) scale(-1,1)"/>
  <use id="tree-19" data-layer="decorations" height="58.8" href="#rm-conifer" width="33.6" x="1128.2" y="888.3" transform="translate(2290,0) scale(-1,1)"/>
@@ -820,7 +863,7 @@ labels.json   from 98d5e645bd5222481cfaa5333a5d49579d1d1bba
  <use id="tree-21" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="796.6" y="1109.4"/>
  <use id="tree-22" data-layer="decorations" height="58.8" href="#rm-conifer" width="33.6" x="837.2" y="1111.3" transform="translate(1708,0) scale(-1,1)"/>
  <use id="tree-23" data-layer="decorations" height="58.8" href="#rm-conifer" width="33.6" x="887.2" y="1099.3"/>
-@@ -448,23 +420,9 @@ <use id="tree-58" data-layer="decorations" height="50.4" href="#rm-conifer" widt
+@@ -448,23 +405,9 @@ <use id="tree-58" data-layer="decorations" height="50.4" href="#rm-conifer" widt
  <use id="tree-58" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1350.6" y="1301.4"/>
  </g>
  <g id="exits" data-name="Ways out">
@@ -845,7 +888,36 @@ labels.json   from 98d5e645bd5222481cfaa5333a5d49579d1d1bba
  </g>
  <g id="lakes" data-name="Lake Mechieume and rivers">
  <path id="water.lake" data-layer="water" class="rm-f-water" d="
-@@ -1002,7 +960,6 @@ <use id="tree-island" data-layer="decorations" height="56" href="#rm-conifer" wi
+@@ -871,28 +814,6 @@ <path id="water.river-6" data-layer="water" class="rm-f-water" d="
+ L1260,1478
+ Z
+ "/>
+-<path id="water.pond-east" data-layer="water" class="rm-f-pond" d="
+-M1287,1171
+-L1287,1165
+-L1292,1159
+-L1303,1162
+-L1307,1168
+-L1307,1174
+-L1300,1178
+-L1294,1177
+-Z
+-"/>
+-<path id="edge.pond-east" data-layer="water" class="rm-s-water_edge" d="
+-M1287,1171
+-L1287,1165
+-L1292,1159
+-L1303,1162
+-L1307,1168
+-L1307,1174
+-L1300,1178
+-L1294,1177
+-Z
+-"/>
+ <path id="water.maidens-spring" data-layer="water" class="rm-f-pond" d="
+ M647,787
+ L647,781
+@@ -1002,7 +923,6 @@ <use id="tree-island" data-layer="decorations" height="56" href="#rm-conifer" wi
  <use id="tree-island" data-layer="decorations" height="56" href="#rm-conifer" width="32" x="1039" y="630"/>
  <use id="rock-1" data-layer="decorations" height="18" href="#rm-rock" width="25.2" x="914.4" y="605.8"/>
  <use id="rock-2" data-layer="decorations" height="18" href="#rm-rock" width="25.2" x="926.4" y="614.8"/>
