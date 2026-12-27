@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b56f57aadea3f283ccd66dd0415c0154dbc7ba45",
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+    "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+    "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,7 +79,7 @@
   },
   {
    "id": "south-islet-floor",
-   "text": "The brief calls this floor a room behind door _1p7. It is open ground on the game map and in the texture, so it is drawn as natural floor with a wall round it and no opening.",
+   "text": "The brief calls this floor a room behind door _1p7. It is open ground on the game map and in the texture, so it is natural floor. No path in the data reaches it, so its lines are the paler ones for land players cannot reach. One hint against that: a small stone object stands here (_1p7, 1150, 1489), and its like stands at the south tip of the main island (_1p6, 1152, 1327), facing it across the water. If the two are a way over, the lines go back to full strength.",
    "applies_to": {
     "box": [
      1120,
@@ -139,7 +156,7 @@
   },
   {
    "id": "bent-exit-ways",
-   "text": "The ways past z1p4, z1p8 and z1pc run straight on in the data, under a canyon or out to sea. Here they bend aside in the rock, so that their dashes do not cross a canyon wall, open floor or the coast.",
+   "text": "The ways past z1p4, z1p8, z1pc and z1pe run straight on in the data, under a canyon or out to sea. Here they bend aside in the rock, so that their dashes do not cross a canyon wall, open floor or the coast. At z1pe the bend starts about 34 px before the exit line, at (564, 1167); the arrow belongs at the new end, about (562, 1195).",
    "applies_to": {
     "box": [
      556,
@@ -149,6 +166,7 @@
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -262,6 +280,21 @@
    },
    "outputs": {
     "drawing.svg": "1ce330c3560c1ca0bf3e64c69226ef241571c9f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b56f57aadea3f283ccd66dd0415c0154dbc7ba45",
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+    "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+    "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+   },
+   "outputs": {
+    "drawing.svg": "3b324153c1e8e48d3b98c51d929237cec3824868"
    }
   }
  ]
