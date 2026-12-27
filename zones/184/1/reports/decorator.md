@@ -1,4 +1,4 @@
-# Decorator, map 184/1, round r0
+# Decorator, map 184/1, round r1
 
 No remarks and no findings to answer.
 
@@ -12,6 +12,9 @@ Left plain: the closed block in the central hall (paper, as on the game map) and
 
 ## Unsure
 - The outer outline has no source but the game map.
-- The top end of each spiral looks open to the hall, though it is 12 yalms up (handoff `stair-tops-look-open`).
-- The sides of the south exit are dashed by compose, plain on the game map (handoff `south-exit-sides`).
 - "~First Floor~" under the game map's title is left to the title (handoff `first-floor-line`).
+
+## Round r1
+No findings for the decorator. The floorplan changed in two places I had asked about:
+- The top end of each spiral now has a line (F001). My last tread of each lay under it, so both are taken out.
+- The sides of the south exit are plain now (F002). Nothing of mine had to change.

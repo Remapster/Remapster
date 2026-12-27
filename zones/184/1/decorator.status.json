@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0c5f6898976074a6f364ca5f1b435d655bb5fc15",
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "spirals-differ",
-   "text": "The game map closes the ring of both spirals and draws a line at the east side. In the data the stairs fill three quarters only: the south-east quarter in the north-west and the north-east quarter in the south-west are level hall floor. The treads follow the data. They end at u 704, the passage to map 2 at 12 yalms, where the cartographer left the line out.",
+   "text": "The game map closes the ring of both spirals and draws a line at the east side. In the data the stairs fill three quarters only: the south-east quarter in the north-west and the north-east quarter in the south-west are level hall floor. The treads follow the data. They end at the cartographer's line at u 704, the edge of the stairs 12 yalms up; the way in from the hall is the open foot on the east side.",
    "applies_to": {
     "box": [
      644,
@@ -71,44 +89,6 @@
     ]
    },
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "stair-tops-look-open",
-   "text": "To judge: with the treads drawn, the top end of each spiral at u 704 still looks as if people could step from the hall onto the stairs, though the stairs are 12 yalms up there. A line at that edge would show the drop but would also close the passage to map 2. Nothing is drawn over it.",
-   "applies_to": {
-    "box": [
-     696,
-     848,
-     722,
-     1200
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "south-exit-sides",
-   "text": "compose dashes the sides of the way past the south exit (floor-4). The game map draws them as plain lines that fade out. data-covered=\"no\" on floor-4 would give that, if the way is to follow the game map.",
-   "applies_to": {
-    "box": [
-     1004,
-     1428,
-     1044,
-     1474
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -149,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "00a6653b0ca0f6cf3cc533c03730c7e9cf98357c",
+    "labels.json": "9b66c39f1bc03e449a672273c897d16c81b7c784"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0c5f6898976074a6f364ca5f1b435d655bb5fc15",
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   },
+   "outputs": {
+    "decor.svg": "b83159eb9220d13eab1a3fc1971a54d4dd4d04ab",
     "labels.json": "9b66c39f1bc03e449a672273c897d16c81b7c784"
    }
   }
