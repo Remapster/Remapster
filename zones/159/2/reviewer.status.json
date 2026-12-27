@@ -1,0 +1,115 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "5b6d7a0f1db6d3d2b5618d4c3418cf1e7cb90c9f",
+      "drawing.svg": "0472dacbf34236e85f0ae9f9d84b787b53dc065b",
+      "labels.json": "9ca4700e197917cea791755e04923dabc407da7b",
+      "map.svg": "9a03df6420d653a9ef4b8590ba151bbd774df068"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-7/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The western of the two eastern cave exits has no arrow"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-7/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The light border of the one-way arrows washes out the drop lines"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "E-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A pale strip along the inner cave walls"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-7/c3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A faint dark patch on the flat floor of the long hall"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-8/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Garden: outer wall and shore a little off"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+      "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+      "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+     },
+     "cartographer": {
+      "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+      "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+      "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+      "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+      "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+     },
+     "decorator": {
+      "drawing.svg": "0472dacbf34236e85f0ae9f9d84b787b53dc065b",
+      "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+      "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+      "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+      "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+      "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
