@@ -1,0 +1,124 @@
+finish: NOT OK, 2 of 4 checks to look at
+  lint: OK: nothing found
+  reach: OK: nothing but 2 places a handoff says are meant
+  doors: NOT OK, 1 door to look at: _4pb no line at F-8/d2
+  drops: NOT OK, 24 beside walked floor with no drawn line, the tallest 2.1 yalm (0 more with a line just off, 21 elsewhere)
+
+== lint ==
+drawing.svg: nothing found
+
+== reach ==
+reach: OK: nothing but 2 places a handoff says are meant
+  meant: island 14.9 yalm² at G-6/c2 (meant: sump-west)
+  meant: island 14.9 yalm² at I-9/a2 (meant: sump-south)
+  to look at, no problem by itself: the ink closes 4 gaps of 4 px or less, the only way to the floor behind: I-9/d1 (1201,1110), 539 px² of floor; G-9/c1 (911,1111), 5835 px² of floor; I-9/c1 (1167,1111), 539 px² of floor; H-9/a4 (986,1190), 5835 px² of floor
+drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 169/2: drawn  at 1088,1184 I-9/a4
+  way to 169/2: drawn  at 1248,1152 J-9/b3
+  way to 169/2: drawn  at 1280,1120 J-9/c2
+  way to 169/2: drawn  at 1344,928 K-7/a4
+  island 14.9 yalm² at G-6/c2, box 920 732 924.5 740.5, cells G-6; walls round it: ledge-1, ledge-t6523f; ledge-t6523f shuts it (people can only drop into it there, 4.4 yalm, not get back); ledge-1 shuts it (people can only drop out of it there, 4.6 yalm, not get in)
+  island 14.9 yalm² at I-9/a2, box 1112 1116 1116.5 1124.5, cells I-9; walls round it: ledge-2, ledge-tf2e59; ledge-tf2e59 shuts it (people can only drop into it there, 4.4 yalm, not get back); ledge-2 shuts it (people can only drop out of it there, 4.6 yalm, not get in)
+  exit z4p0 to zone 192: reachable  at 736,647.9 F-5/a3
+  exit z4p4 to zone 170: reachable  at 864,950.7 G-7/b4
+  exit z4p6 to zone 170: reachable  at 761.6,672 F-5/b4
+  ink: judged by map.svg; 3 gaps no wider than a line closed too (--json lists them)
+  the ink also closes gaps under 4 px wide and floor of under 400 px², often a strip between two lines, now and then part of a way: I-7/d1 (1201,854); J-7/b1 (1254,858); I-7/a2 (1103,873); H-7/b2 (1002,883); J-7/b4 (1259,944); I-8/a2 (1114,998); J-8/b2 (1254,998); I-8/c2 (1166,1002); I-8/d2 (1201,1002); G-9/d1 (945,1110); H-9/b1 (998,1114)
+  not a split: wall-12, the edge of an upper floor drawn over lower floor
+  not a split: wall-13, the edge of an upper floor drawn over lower floor
+  not a split: ledge-t0c4c7, the edge of an upper floor drawn over lower floor
+  not a split: ledge-ta54cb, the edge of an upper floor drawn over lower floor
+  not a split: ledge-td19b1, the edge of an upper floor drawn over lower floor
+  not a split: ledge-t97b28, the edge of an upper floor drawn over lower floor
+  not a split: ledge-t801d3, the edge of an upper floor drawn over lower floor
+  not a split: ledge-21, the edge of an upper floor drawn over lower floor
+  not a split: ledge-td76b4, the edge of an upper floor drawn over lower floor
+  not a split: ledge-tb1296, the edge of an upper floor drawn over lower floor
+  not a split: ledge-te239d, the edge of an upper floor drawn over lower floor
+  not a split: ledge-18, the edge of an upper floor drawn over lower floor
+  not a split: ledge-taacc8, the edge of an upper floor drawn over lower floor
+  not a split: ledge-26, the edge of an upper floor drawn over lower floor
+  not a split: ledge-t731fc, the edge of an upper floor drawn over lower floor
+  not a split: ledge-t2aad4, the edge of an upper floor drawn over lower floor
+  not a split: ledge-tf4fd3, the edge of an upper floor drawn over lower floor
+  not a split: ledge-td108a, the edge of an upper floor drawn over lower floor
+  not a split: ledge-t693b5, the edge of an upper floor drawn over lower floor
+  not a split: ledge-tbec3c, the edge of an upper floor drawn over lower floor
+  not a split: ledge-49, the edge of an upper floor drawn over lower floor
+  not a split: ledge-50, the edge of an upper floor drawn over lower floor
+  not a split: ledge-51, the edge of an upper floor drawn over lower floor
+  not a split: ledge-52, the edge of an upper floor drawn over lower floor
+  not a split: ledge-53, the edge of an upper floor drawn over lower floor
+  not a split: ledge-54, the edge of an upper floor drawn over lower floor
+  not a split: ledge-55, the edge of an upper floor drawn over lower floor
+  not a split: ledge-56, the edge of an upper floor drawn over lower floor
+  3 exits, 0 not reachable; 2 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 28 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 1 door to look at: _4pb no line at F-8/d2
+door _4pb at 822.4,992 F-8/d2: no line, opening 11.0 of 7.8 px; -
+door _4pf at 940.8,750.4 G-6/d2: open, opening 6.0 of 6.1 px; wall-3 (walls, along), wall-4 (walls, along)
+door _4p1 at 1188.5,813.3 I-6/d4: open, opening 9.2 of 6.0 px; ledge-t92901 (walls, across), ledge-t25677 (walls, across)
+door _4p9 at 1065.6,849.6 H-7/d1: open, opening 6.0 of 6.1 px; wall-5 (walls, along), wall-6 (walls, along)
+door _4p0 at 987.5,913.3 H-7/a3: open, opening 9.1 of 5.9 px; ledge-tc46a0 (walls, across), ledge-tf620c (walls, across)
+door _4p2 at 932.5,1070.7 G-8/d4: open, opening 9.2 of 6.0 px; ledge-tf51ec (walls, across), ledge-t8efbe (walls, across)
+door _4p5 at 761.9,1072 F-8/b4: open, opening 10.2 of 7.0 px; ledge-t60161 (walls, across), ledge-t1caa3 (walls, across)
+door _4p6 at 774,1072 F-8/c4: open, opening 10.2 of 7.0 px; ledge-t5d7ad (walls, across), ledge-t0985a (walls, across)
+door _4p4 at 1248,1105.8 J-9/b1: open, opening 13.0 of 9.8 px; ledge-t46626 (walls, across), ledge-tb5b05 (walls, across)
+door _4pa at 1132.8,1134.4 I-9/b2: open, opening 6.0 of 6.1 px; wall-7 (walls, along), wall-8 (walls, along)
+door _4p7 at 762,1168 F-9/b3: open, opening 10.2 of 7.0 px; ledge-td9d19 (walls, across), ledge-tfdf05 (walls, across)
+door _4p8 at 773.9,1168 F-9/c3: open, opening 10.2 of 7.0 px; ledge-t152ab (walls, across), ledge-t9e23d (walls, across)
+door _4p3 at 1056,1198.2 H-9/d4: open, opening 13.0 of 9.8 px; ledge-tf51ec (walls, across), ledge-t8efbe (walls, across)
+drawing.svg: 13 doors: 1 no line, 12 open
+
+== drops ==
+layers canal, channels, box 0 0 2048 2048: 45 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in drawing.svg; beside walked floor 24, 0 of them with a line just off, the tallest other 2.1 yalm
+beside walked floor, tallest first:
+    2.1 yalm down (-16.9 to -19.0), 8.1 long  (743, 1104) -> (755, 1104)  canal
+    2.1 yalm down (-16.9 to -19.0), 8.1 long  (781, 1104) -> (793, 1104)  canal
+    2.1 yalm down (-16.9 to -19.0), 8.1 long  (743, 1134) -> (755, 1134)  canal
+    2.1 yalm down (-16.9 to -19.0), 8.1 long  (781, 1134) -> (793, 1134)  canal
+    2.1 yalm down (-16.9 to -19.0), 2.5 long  (736, 1104) -> (739, 1106)  canal
+    2.1 yalm down (-16.9 to -19.0), 2.5 long  (759, 1106) -> (762, 1104)  canal
+    2.1 yalm down (-16.9 to -19.0), 2.5 long  (774, 1104) -> (777, 1106)  canal
+    2.1 yalm down (-16.9 to -19.0), 2.5 long  (797, 1106) -> (800, 1104)  canal
+    2.1 yalm down (-16.9 to -19.0), 2.5 long  (739, 1134) -> (736, 1136)  canal
+    2.1 yalm down (-16.9 to -19.0), 2.5 long  (759, 1134) -> (762, 1136)  canal
+    2.1 yalm down (-16.9 to -19.0), 2.5 long  (777, 1134) -> (774, 1136)  canal
+    2.1 yalm down (-16.9 to -19.0), 2.5 long  (797, 1134) -> (800, 1136)  canal
+    1.6 yalm down (-20.9 to -22.5), 6.5 long  (1051, 1054) -> (1058, 1061)  canal
+    1.6 yalm down (-20.9 to -22.5), 6.5 long  (667, 1118) -> (674, 1125)  canal
+    1.6 yalm down (-20.9 to -22.5), 3.1 long  (1054, 1051) -> (1058, 1051)  canal
+    1.6 yalm down (-20.9 to -22.5), 3.1 long  (1061, 1054) -> (1061, 1058)  canal  traced here, not drawn: wall-t09938
+    1.6 yalm down (-20.9 to -22.5), 3.1 long  (670, 1115) -> (674, 1115)  canal
+    1.6 yalm down (-20.9 to -22.5), 3.1 long  (677, 1118) -> (677, 1122)  canal  traced here, not drawn: wall-t7aa8c
+    1.4 yalm down (-21.1 to -22.5), 1.2 long  (1053, 1052) -> (1052, 1053)  canal
+    1.4 yalm down (-21.1 to -22.5), 1.2 long  (1059, 1052) -> (1060, 1053)  canal
+    1.4 yalm down (-21.1 to -22.5), 1.2 long  (1060, 1059) -> (1059, 1060)  canal
+    1.4 yalm down (-21.1 to -22.5), 1.2 long  (669, 1116) -> (668, 1117)  canal
+    1.4 yalm down (-21.1 to -22.5), 1.2 long  (675, 1116) -> (676, 1117)  canal
+    1.4 yalm down (-21.1 to -22.5), 1.2 long  (676, 1123) -> (675, 1124)  canal
+elsewhere, tallest first:
+    5.9 yalm down (-14.0 to -19.9), 4.8 long  (731, 697) -> (734, 704)  canal
+    5.9 yalm down (-14.0 to -19.9), 4.8 long  (741, 697) -> (738, 704)  canal
+    4.7 yalm down (-14.3 to -19.0), 4.1 long  (730, 689) -> (731, 695)  canal
+    4.7 yalm down (-14.3 to -19.0), 4.1 long  (742, 689) -> (741, 695)  canal
+    3.9 yalm down (-20.1 to -23.9), 4.7 long  (858, 941) -> (858, 948)  canal  traced here, not drawn: wall-t2c979 (its id is on a line elsewhere)
+    2.4 yalm down (-20.1 to -22.5), 4.6 long  (1055, 1053) -> (1057, 1059)  canal
+    2.4 yalm down (-20.1 to -22.5), 4.6 long  (671, 1117) -> (673, 1123)  canal
+    1.3 yalm down (-19.8 to -21.1), 12.2 long  (1152, 741) -> (1171, 741)  canal
+    1.3 yalm down (-19.8 to -21.1), 12.2 long  (1189, 748) -> (1189, 767)  canal
+    1.3 yalm down (-19.8 to -21.1), 4.1 long  (1179, 749) -> (1179, 755)  canal
+    1.3 yalm down (-21.2 to -22.5), 1.6 long  (1055, 1054) -> (1054, 1055)  canal
+    1.3 yalm down (-21.2 to -22.5), 1.6 long  (1057, 1054) -> (1058, 1055)  canal
+    1.3 yalm down (-21.2 to -22.5), 1.6 long  (1058, 1057) -> (1057, 1058)  canal  traced here, not drawn: wall-t09938
+    1.3 yalm down (-21.2 to -22.5), 1.6 long  (671, 1118) -> (670, 1119)  canal
+    1.3 yalm down (-21.2 to -22.5), 1.6 long  (673, 1118) -> (674, 1119)  canal
+    1.3 yalm down (-21.2 to -22.5), 1.6 long  (674, 1121) -> (673, 1122)  canal  traced here, not drawn: wall-t7aa8c
+    1.3 yalm down (-19.8 to -21.1), 1.3 long  (1189, 745) -> (1189, 747)  canal
+    1.3 yalm down (-19.8 to -21.1), 1.2 long  (1173, 731) -> (1175, 731)  canal
+    1.1 yalm down (-19.9 to -21.1), 12.8 long  (1152, 731) -> (1172, 731)  canal
+    1.1 yalm down (-19.9 to -21.1), 7.2 long  (1179, 756) -> (1179, 767)  canal
+    1.1 yalm down (-19.9 to -21.1), 1.7 long  (1175, 743) -> (1177, 744)  canal  traced here, not drawn: wall-t12050
+  left out: 131 yalm of drops that an earlier trim shows too
+  179.0 yalm in all
