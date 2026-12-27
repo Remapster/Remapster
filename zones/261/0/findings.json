@@ -1,0 +1,158 @@
+{
+ "format": "remapster-findings/2",
+ "map": "261/0",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:02Z",
+   "reviewed": {
+    "decor.svg": "87eb3d3233dae449d7fc17a11cee5ea08540ee30",
+    "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+    "labels.json": "1759fe1f3ef55dd32b1798e754544a30929fd667",
+    "map.svg": "1cae332e3c6fbd20521251c799fdd9ea0e0c9794"
+   },
+   "coverage": {
+    "F-5": "west way to Yahse leaves open and fades, arrow in line with it; the wood matches the game map",
+    "E-6": "wood only, as the game map has it, and the tip of the dead end; clean",
+    "F-6": "the bent way, the pocket and the dead end follow the traced ledges and the game map; no wall across",
+    "G-5": "west end of the north clearing, true to the ledges though the game map lacks it; the giant tree stands on its edge",
+    "H-5": "giant tree at its real foot and the bent way to Yahse, open and fading at its end",
+    "G-6": "the triangular wood of the game map, clear of the way",
+    "H-6": "way from the clearing joins the ways at the home point; both sides run through, no wall across",
+    "J-5": "arrow starts at the end of the drawn way, head free; wood as on the game map",
+    "I-6": "way round the tree island on the west side, wood in the middle; clean",
+    "J-6": "bent way to Yahse, the fork and the arm west to the dead end follow the ledges; open throughout",
+    "E-7": "ring way round the small wood, west wood beside it; walls join and nothing crosses",
+    "F-7": "crossing in the north, ways to the camp and the narrow way south agree with the ledges and the game map",
+    "E-8": "ring way closes south, west wood keeps clear of it",
+    "F-8": "narrow way south between two woods and the ways to the small island on the east; all open",
+    "G-7": "way east from the camp to the crossing; the barrier way at _796/_797 is open; wood clear of the walls",
+    "H-7": "crossing at the north-west corner, the loop round wall-13 and the way south to the pocket; all open",
+    "G-8": "wood in the middle, narrow way with the barrier _792/_793 open, top of the island wall-14; clean",
+    "H-8": "ways widen and meet at the south edge as the ledges have them, wood keeps clear",
+    "I-7": "foot of the pocket is closed as on the game map; the wood runs round it, clear of the walls",
+    "J-7": "way along the north of the palm island and the corner to the Adoulin clearing; open and joined",
+    "I-8": "wood curves round the pocket, the ways at the south and east edge are open",
+    "J-8": "palm islands wall-7 and wall-8 with their ways, the beach begins at the south-east corner; clean",
+    "K-7": "clearing before Adoulin, gate with its two towers, way open between them; the towers lie on the wall ends on purpose, so decor-check's flag is fine; coast joined",
+    "L-7": "road fades at its end and the arrow follows it; the coast ends open at 1539,897 where the data ends, as the handoff says",
+    "K-8": "north bay with its shore line, headland with two palms; sea right up to the line",
+    "E-9": "dead end west and the way round the small wood follow the ledges; open",
+    "F-9": "mound-tree-west hides both narrow ways round the mound at a4 and b4 (finding); the rest is clean",
+    "E-10": "cave to Sih Gates with dashed sides from its mouth at 654,1295, open at both ends, wood keeps clear",
+    "F-10": "foot of the mound's ring under mound-tree-west, the way on south and the arm to the south ring are open",
+    "G-9": "wide clearing west of centre with the barrier _794/_795 open; ways and woods as the game map has them",
+    "H-9": "island wall-14 closes, ways round the middle wood are open and joined",
+    "G-10": "mound-tree-south covers the way along the north of its mound at a3 and b3 (same finding as F-9); the rest is clean",
+    "H-10": "way south between the two woods, joints and widths fit the ledges; clean",
+    "I-9": "dead end and the ways round the palm and tree island as the game map has them; barrier _790/_791 just north-west of it is open",
+    "J-9": "way to the middle bay between two headlands, the shore line meets both; clean",
+    "I-10": "way along the south, its short stub and the junction to the south; two trees as on the game map",
+    "J-10": "south bay with its beach and shore line, palm below it; joined",
+    "K-9": "headland with its palm, coast closed all round, full water at the land; the sea's name to the east is in light italic (finding)",
+    "K-10": "south coast ends open at 1402,1313 as the handoff says, but it is pale from its start on (finding for compose); no hard edge to the water",
+    "E-11": "foot of the south-west clearing closes, wood below it as on the game map",
+    "F-11": "wood only and the west tip of the southern dead end; clean",
+    "G-11": "southern dead end and the mouth of the cave at 956,1425, open; arrow and Sih Gates stand below the end of the cave",
+    "H-11": "dashed cave bends round clear of the wood; way along the north edge joined",
+    "I-11": "dead end south closes, four trees of the game map stand beside it; clean"
+   },
+   "summary": "The ways, clearings, beaches and coast follow the ground and the game map; every exit is open, and nothing crosses a way. Two things need the decorator: the trees on the two mounds hide the narrow ways round them, and the sea's name has the lettering of a lake."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-10/a3",
+   "box": [
+    707,
+    1180,
+    893,
+    1331
+   ],
+   "ids": [
+    "mound-tree-west",
+    "mound-tree-south"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The trees on the two mounds hide the ways round them",
+   "text": "The crown of mound-tree-south covers the way along the north side of its mound, from about (842, 1285) to (888, 1316), with the walls on both sides of it. The crown of mound-tree-west covers the ways on both sides of its mound at about (722, 1197) and (752, 1202). `svgq.py reach` lists the same three spots. People walk round both mounds, and the game map shows both rings open, with no tree on them; here each ring looks blocked by a tree. Right is: the whole ring of floor and both of its walls show round wall-22 and wall-17. The crown is about 57 px wide and the mounds only about 33 px, so moving it is not enough. Use a smaller stencil that stays inside the closed outline, or leave the mound empty as the game map does. Also in: F-9, F-10, G-10/b3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "L-9/c1",
+   "box": [
+    1540,
+    1103,
+    1664,
+    1133
+   ],
+   "ids": [
+    "water.senroh-sea"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Senroh Sea is lettered like a lake, not like a sea",
+   "text": "The label has the type water_name, so it stands in small light italic. N-14 gives the name of a sea wide, spaced capitals, and its sheet shows italic on a sea as wrong. Right is: type sea. The note says position and type come from water-names.json, a file I do not have. N-14 lets a given name keep its position and line breaks, but says nothing of its type. So keep the middle at (1602, 1116) and any line breaks given there; if it gives none, put each word on a line of its own. Then check with `svgq.py labels --full` that no horizontal grid line runs through a word (the nearest are y 1088 and y 1216), and move the name as little as that needs.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "K-10/a2",
+   "box": [
+    1321,
+    1259,
+    1403,
+    1314
+   ],
+   "ids": [
+    "wall-26"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south coast is pale along its whole length",
+   "text": "wall-26 is drawn pale nearly from its start at the beach, about (1325, 1260), to its open end at (1402, 1313), and the water beside it is lighter than at the other headlands. The end is meant to be open, as the data stops there, but the fade takes the whole stretch and not just the end. The game map draws this coast as clearly as the rest. Right is: full strength from the beach on, fading only near (1402, 1313).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

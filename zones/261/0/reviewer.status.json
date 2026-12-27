@@ -1,0 +1,71 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "87eb3d3233dae449d7fc17a11cee5ea08540ee30",
+      "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+      "labels.json": "1759fe1f3ef55dd32b1798e754544a30929fd667",
+      "map.svg": "1cae332e3c6fbd20521251c799fdd9ea0e0c9794"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-10/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The trees on the two mounds hide the ways round them"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "L-9/c1",
+       "severity": "medium",
+       "category": "design",
+       "title": "Senroh Sea is lettered like a lake, not like a sea"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "K-10/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The south coast is pale along its whole length"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the decorator"
+  }
+ ]
+}
