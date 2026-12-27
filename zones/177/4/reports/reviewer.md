@@ -1,3 +1,7 @@
+# Second review (r0 of the zone review's loop), map 177/4
+
+The 8 cells asked for looked at; no new findings. F001 is fixed: the four cells are crosses after the data, their doors as wide as before. I compared them with this map's data only; the other maps of the zone are not in this folder. The points below still hold.
+
 # Review r0, map 177/4 (Ve'Lugannon Palace)
 
 All 14 cells looked at; no findings. Reach and doors are fine. Lint names two gaps at (832, 1143) and (832, 1161): they are the jambs of door _mxd and meant. The drops listed lie on wall bulges, small ledges and the model's edge under the oval room.

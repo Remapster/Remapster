@@ -30,6 +30,28 @@
     "J-9": "lower half of the ramp, open to the passage, walls follow the floor; drops listed are the same wall bulges; clean"
    },
    "summary": "The small palace map is clear and true: hall, corridors, oval room, west chamber, four cells and the stepped ramp match the game map and the data, all five doors are open, and the way to 177/1 runs on and fades. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:46Z",
+   "reviewed": {
+    "decor.svg": "5b919e78fa5960f2189322f74aa27054d4d087d3",
+    "drawing.svg": "4f25452ab872e184dcf675fb69463a8ada009246",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e7fc62a8fbbebdfbc9bb27893dec5f24603e17a4"
+   },
+   "coverage": {
+    "F-8": "south-west lobe of the hall, unchanged; clean",
+    "G-8": "south lobe and corridor, unchanged and open; clean",
+    "F-9": "west chamber, unchanged; the two gaps lint names are the jambs of door _mxd and meant; clean",
+    "G-9": "cells at 864 and 928 are crosses that follow the texture and height map, doors 12 px, walls join; clean",
+    "H-8": "east lobe of the hall, unchanged; clean",
+    "I-8": "oval room and its doorways, unchanged; the drops listed are model edges below the floor; clean",
+    "H-9": "cells at 992 and 1056 are crosses like the other two, doors 12 px, walls join the corridor; clean",
+    "I-9": "corridor bend and the open, fading passage to 177/1, unchanged; clean"
+   },
+   "summary": "The four cells are now crosses after the data, with their doors open as before; nothing else changed. The map is clear and true, with no open findings."
   }
  ],
  "findings": [
@@ -63,6 +85,13 @@
       "wall-17",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four cells (wall-14 to wall-17) are straight-edged crosses with four short arms that follow the floor in the texture and height map; floor-1 follows them and the openings are still 12 px wide."
     }
    ],
    "role": "cartographer",
@@ -84,7 +113,7 @@
    "category": "design",
    "title": "The small rooms of 177/4 are rounds, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
    "text": "The small rooms at (864, 1190), (928, 1190), (992, 1190) and (1056, 1190) are drawn as rounds. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
