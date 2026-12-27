@@ -61,6 +61,97 @@
     ],
     "outputs": "8cc59a0b62aa00c6"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.992; all floor 0.992); marked not floor, in none of these shares: 155.7 m.u.² of reached floor: tunnel.ops[1] 33.8 (small holes 5 yalm and more up the cave wall, which nobody can reach: north and northwest caves); tunnel.ops[2] 22.9 (small holes 5 yalm and more up the cave wall, which nobody can reach: northwest and middle caves); tunnel.ops[3] 0.7 (small holes 5 yalm and more up the cave wall, which nobody can reach: south end of the north cave); tunnel.ops[4] 2.4 (small holes 5 yalm and more up the cave wall, which nobody can reach: east side of the middle cave); tunnel.ops[5] 5 (small holes 5 yalm and more up the cave wall, which nobody can reach: south side of the middle cave); tunnel.ops[6] 14.7 (small holes 5 yalm and more up the cave wall, which nobody can reach: east middle cave); tunnel.ops[7] 2.3 (small holes 5 yalm and more up the cave wall, which nobody can reach: northeast corner of the east middle cave); tunnel.ops[8] 21.9 (small holes 5 yalm and more up the cave wall, which nobody can reach: northeast cave); tunnel.ops[9] 6.2 (small holes 5 yalm and more up the cave wall, which nobody can reach: south ends of the northeast cave); tunnel.ops[10] 25.3 (small holes 5 yalm and more up the cave wall, which nobody can reach: low east cave, floor -10); tunnel.ops[11] 2.7 (small holes 5 yalm and more up the cave wall, which nobody can reach: north end of the low east cave, floor -10); tunnel.ops[12] 2.2 (small holes 5 yalm and more up the cave wall, which nobody can reach: west end of the low east cave); tunnel.ops[13] 15.8 (small holes 5 yalm and more up the cave wall, which nobody can reach: southwest cave, floor 9 to 10); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "walkable.geojson": "d1fa37f12440e696ade80205ae50ea3e155e8789"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "corner-pits-no-water",
+   "text": "There seems to be no water on this map. The entries under Water in brief.md are 14 spots in the cave corners, three sheets each: dark see-through sheets, one under the other, which make a hole look deep (object co2_titeiko). The game map shows no water there and draws each spot as a small nook. The data cuts these spots out of the floor; draw floor up to the hole. The ground slopes down under the wall there. One was looked at in 3D, at 1016,776 px; the others are the same object. Whether people can go in is not known.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-spikes",
+   "text": "The thin dark spikes round the caves are small holes in the cave walls, about 4 to 12 yalm over the floor, which nobody can reach. The game map does not draw them. Those 5 yalm and more up are marked as not floor. Some spikes still show, and a few wall lines still have a short barb into one: draw the cave wall straight past them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-on-floor",
+   "text": "The grey patches inside the caves and tunnels are low rock mounds on the floor, up to about 4 yalm high, not holes and not cave walls.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "reach-off",
+   "text": "The data was made again with the reach test off (frame.json), so it counts all ground as reached and cannot tell what nobody can reach. The caves and tunnels are one connected floor and all are on the game map: draw none of them as unreached (F-03).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-212-1",
+   "text": "The way south ends in a straight edge at about 1024,1312 px, height 10. That is where the data is cut: the tunnel goes on into map 212/1, so it stays open.",
+   "applies_to": {
+    "box": [
+     250,
+     316,
+     260,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "walkable.geojson": "d1fa37f12440e696ade80205ae50ea3e155e8789"
+   },
+   "outputs": {
+    "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d"
+   }
   }
  ]
 }
