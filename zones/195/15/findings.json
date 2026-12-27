@@ -39,6 +39,36 @@
     "H-10": "only the hall's south-east corner, joins cleanly"
    },
    "summary": "The map follows the data and the game map: all corridors, chambers and halls are there, every door is open and every way can be followed. The sunken halls, the one-way ledge in the east hall, the stairs and the exit read clearly. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:21Z",
+   "reviewed": {
+    "decor.svg": "72d6fbac4bec160458e7c3156807b3062934af8e",
+    "drawing.svg": "88a1abef7c980d94b69440d9dae8e382d383e87d",
+    "labels.json": "ce41e340ad58de53b0008ea4b050dbfce23e9767",
+    "map.svg": "6faeae3e923f0fe2e279e3e80e6f8427bea08b2f"
+   },
+   "coverage": {
+    "G-6": "three holes at the centres the walkable data gives, closed, filled up to the line; hall otherwise as before",
+    "H-6": "unchanged, entrance of the north hall and the bend join cleanly",
+    "G-7": "unchanged, small chamber with its broken wall closed, door _5f2 open",
+    "H-7": "unchanged, stepped chamber with four open doors",
+    "F-6": "unchanged, corridor bend joins cleanly",
+    "E-7": "unchanged, corner of the west hall's niches",
+    "F-7": "unchanged, stepped chamber with four open doors",
+    "E-8": "unchanged, west edge of the west hall",
+    "F-8": "three holes at the centres the walkable data gives, closed and filled up to the line, clear of the stairs",
+    "F-9": "unchanged, corridor bend and stepped chamber",
+    "G-8": "one hole in the middle of the centre chamber, closed and filled, with room to walk round it; door gaps and niches unchanged",
+    "H-8": "unchanged, door _5f1 and its niche open, broken wall closed",
+    "G-9": "three holes in the south hall at the centres the walkable data gives, closed and filled up to the line",
+    "H-9": "unchanged, stepped chamber and corridor bend",
+    "G-10": "unchanged, south edge of the south hall",
+    "H-10": "unchanged, corner of the south hall"
+   },
+   "summary": "The ten holes that drop to 195/16 are drawn now, each where the walkable data has its opening, closed, filled and easy to see. The rest of the map is as it was: ways, doors, stairs, ledge and exit read clearly. Nothing is open."
   }
  ],
  "findings": [
@@ -78,6 +108,13 @@
       "wall-109",
       "wall-110"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-101 to wall-110 stand within 1 px of the ten hole centres in walkable.geojson, which has no others. Each is closed, floor-1 is cut out inside, and the fill reaches the line. 8 px instead of 6 to 7 is fine, as the fill would not show otherwise. No red arrow, as E-09 asks."
     }
    ],
    "role": "cartographer",
@@ -95,7 +132,7 @@
    "category": "missing",
    "title": "The holes that drop down to map 195/16 are not drawn",
    "text": "In ten of the bone pits the walkable floor has a hole about 6 px wide, and each lies over walked floor of 195/16, some 27 to 31 yalms lower. Seen from 195/16 in 3D, shafts open in the ceiling at the four of these places looked at, and in the crypt under the middle chamber. The map shows plain floor, so a player falls to another map with no warning and does not see that this is a way there. By W-11 a hole people can drop through is drawn, however small. Centres in px: north hall (928, 781), (909, 800), (947, 800); west hall (736, 973), (755, 992), (736, 1011); south hall (928, 1165), (909, 1184), (928, 1184); middle chamber (928, 992). Right: one closed built wall line round each of these ten with data-hole=\"1\", and the floor taken out inside it; walkable.geojson has the ten outlines. Only these ten: the other pits, all those of the east hall among them, have walkable floor and stay as they are. No red arrow (E-09). Also in: F-8, G-8, G-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
