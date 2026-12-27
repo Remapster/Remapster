@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "revelation-rock",
-   "text": "The rock's slopes are floor people can walk up; only the sheer top in the middle is paper, as on the game map. The short strokes round it are real ledges of about 2 yalm, simplified and fewer than in the data. The pond lies on the slope at about (917, 868), beside the top: it is still to be drawn.",
+   "text": "The rock's slopes are floor people can walk up; only the sheer top in the middle is paper, as on the game map. The short strokes round it are real ledges of about 2 yalm, simplified and fewer than in the data. The pond lies on the slope at about (917, 868), beside the top, in a hole in the floor (see ponds-holes).",
    "applies_to": {
     "box": [
      860,
@@ -194,6 +211,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "ponds-holes",
+   "text": "The sand floor has a hole for each pond, traced from the desert texture because the decorator's outlines were not in my folder. The water should reach these outlines, or a little past them. Oasis of Hubol: 583,1172 585,1166 590,1162 598,1159 604,1161 607,1165 609,1170 612,1171 616,1168 624,1165 631,1167 635,1172 636,1177 633,1181 626,1182 621,1180 617,1177 613,1180 611,1186 609,1194 603,1199 598,1198 592,1194 588,1188 585,1182 583,1177. Revelation Rock, up to the wall of the sheer top: 887,877 890,873 897,871 903,868 904,861 900,857 899,853 902,851 906,853 912,853 918,851 927,852 931,849 938,850 944,853 944,856 937,859 938,863 942,866 936,867 930,866 931,872 932,879 927,876 923,869 918,868 917,874 920,881 916,880 912,874 907,872 908,879 910,883 904,886 903,890 895,891 890,886 887,881.",
+   "applies_to": {
+    "box": [
+     583,
+     849,
+     944,
+     1199
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -210,6 +246,21 @@
    },
    "outputs": {
     "drawing.svg": "c08b548956943a109cd5ce8890b5b2d525975b50"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   },
+   "outputs": {
+    "drawing.svg": "a9baea913581adbad068f4c0426d8682bbc424f0"
    }
   }
  ]

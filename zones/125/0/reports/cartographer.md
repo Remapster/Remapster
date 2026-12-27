@@ -1,6 +1,12 @@
-# Western Altepa Desert, map 125/0, round r0
+# Western Altepa Desert, map 125/0, round r1
 
-There was no feedback and there were no findings.
+There was no feedback. Three findings were open, and all three are done:
+
+- **F001:** both ponds have a hole in the floor. I traced the outlines from the texture, because the decorator's were not in my folder, so the shore may be a pixel or two off the water.
+- **F002:** at Korroloka Tunnel, Eastern Altepa Desert (K-7) and Kuftal Tunnel the cliff line runs on to where the dashes begin.
+- **F005:** the spike at J-6 is gone; the three lines meet in one point.
+
+The rest of the drawing is as it was in round r0, described below.
 
 ## What I drew
 
