@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "194/1",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -55,6 +55,38 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    912,
+    730,
+    1139,
+    870
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Amaryllis Tower is missing",
+   "text": "The game map prints ~Amaryllis Tower~ under the title, as on 194/5 and 194/14. Of these three maps of one tower only 194/14 has the name, so a player who comes from there through 194/5 cannot tell that this is the same tower. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the central hall, round (1024, 912).",
+   "status": "open"
   }
  ]
 }
