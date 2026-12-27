@@ -32,9 +32,19 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ],
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -149,7 +159,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+      "drawing.svg": "8d2b87040aa3f472643a6fc03d3b95e2f53b6160",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "45df1477a22c8c88a94f010521ea9f44833d3926"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "C-9/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "four western islands have no geometry in the data"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "E-8/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "home point and geomagnetic fount are listed for this map but lie on land without floor"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -164,7 +205,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+      "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+     },
+     "cartographer": {
+      "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+      "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+      "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+     },
+     "decorator": {
+      "drawing.svg": "8d2b87040aa3f472643a6fc03d3b95e2f53b6160",
+      "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+      "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+      "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+     }
+    }
+   }
   }
  ]
 }
