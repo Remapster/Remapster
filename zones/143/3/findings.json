@@ -40,6 +40,42 @@
     "J-11": "rightly empty: the same scorch mark, no floor in the data"
    },
    "summary": "The map is right and easy to follow: halls, tunnels, canal and bridges agree with the data and the game map, and every way is open. One thing is missing: the round gallery the game map draws past the north passage. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:10Z",
+   "reviewed": {
+    "decor.svg": "85a1d57603a5b073e40514990bf2b21ce6378730",
+    "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb",
+    "labels.json": "ec57a5652c9901fe87b1e5d4de9202332091beed",
+    "map.svg": "0741936ff49bb3abf06ed5ccfd717e4216ebe8fb"
+   },
+   "coverage": {
+    "I-6": "the round gallery now stands past the north passage as on the game map, joined to the corridor, its side way fading out",
+    "J-6": "cave and tunnel unchanged and clean",
+    "I-7": "halls and corridors unchanged; the corridor meets the gallery without a gap",
+    "J-7": "bend, side corridor and long east tunnel unchanged and right",
+    "H-6": "the gallery's west side way ends here and fades out, right",
+    "G-7": "west caves unchanged, the unreached tunnel pale behind the rockfall",
+    "H-7": "loop, corridors and the halls' north half unchanged and clean",
+    "E-8": "unchanged: water fades, the four bank lines still end blunt at x 640 (F005)",
+    "G-8": "cave, tunnel, bank and water unchanged, clean",
+    "H-8": "the tubs are gone; the platform's two arms and their gates read clearly, engine explains the east side. _3z2, _3zb and _3zc are tub parts and need no opening",
+    "G-9": "halls and corridors unchanged, clean",
+    "H-9": "halls and corridors unchanged, clean",
+    "I-8": "the leader now ends on the water at its name; it crosses its hall's wall, the bank's rear wall and the shore, which cannot be avoided with the name on the canal. It passes the next hall's corner 6 px off for about 10 px, too short to matter",
+    "J-8": "crossing, tunnel and bridge unchanged; the name's last letter clears both shores",
+    "I-9": "south tunnel and branch unchanged, clean",
+    "J-9": "both caves unchanged, clean",
+    "K-8": "banks and water unchanged, clean",
+    "G-10": "cave, shelf and tunnel unchanged, clean",
+    "H-10": "the cave past the east exit is whole now and narrows to a way that goes on east; the climb and its steps unchanged",
+    "I-10": "arrow starts where the east way now ends, clear of it; the south exit cave fades above, about 78 px from the shared name, still near enough",
+    "I-11": "rightly empty: the game map has only its black scorch mark here, no way or wall, and the data has no floor",
+    "J-11": "rightly empty: the same scorch mark, no floor in the data"
+   },
+   "summary": "The round gallery past the north passage, the cave past the east exit, the canal platform and the lift's leader are all put right. Every way is open and the map is easy to follow. Only the blunt ends of the canal's lines are left, a low one for compose."
   }
  ],
  "findings": [
@@ -58,7 +94,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The round gallery past the north passage is missing",
@@ -86,6 +122,13 @@
       "wall-24",
       "wall-25"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ring, its middle and both side ways stand where the game map has them and join the corridor. Side ways 20 px longer than on the game map are fine, as they fade; so is the small upright bar left out."
     }
    ]
   },
@@ -104,7 +147,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cave past the east exit fades out before its far side",
@@ -129,6 +172,13 @@
       "wall-21",
       "wall-26"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The cave is whole and narrows to a way that alone fades out; the exit arrow starts past its end."
     }
    ]
   },
@@ -147,7 +197,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The Elevator leader stops on the bank, short of its name",
@@ -169,6 +219,13 @@
      "changed": [
       "elevator"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader crosses the shore and ends on the water just above the letters. The bank's rear wall is one line more than N-11 has, but no way to the name on the canal avoids it."
     }
    ]
   },
@@ -188,7 +245,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two tubs blur the canal platform",
@@ -211,6 +268,13 @@
       "canal.tub-north",
       "canal.tub-south"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both tubs are gone, and the arms and gates read clearly."
     }
    ]
   },
@@ -246,6 +310,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the four lines at x 640 and the two south ones at x 1536 still end blunt. It is for compose, so for the editors."
     }
    ]
   }

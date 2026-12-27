@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -73,8 +73,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "85a1d57603a5b073e40514990bf2b21ce6378730",
+      "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb",
+      "labels.json": "ec57a5652c9901fe87b1e5d4de9202332091beed",
+      "map.svg": "0741936ff49bb3abf06ed5ccfd717e4216ebe8fb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's lines end blunt at the data's edge"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "cartographer": {
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "decorator": {
+      "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb",
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -87,6 +137,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
