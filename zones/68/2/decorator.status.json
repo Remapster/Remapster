@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fa9f4c3650ad7e3b3e3ba0dccb8005597f5161a5",
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arrows-along-tunnels",
+   "text": "The one-way arrows are longer than the tunnels are wide. Each is turned along the tunnels, not square to its ledge, so that its tail lies on the high floor and its head on the low floor. They keep the stencil's own size (L-06), so their wings and light border touch the walls.",
+   "applies_to": {
+    "box": [
+     950,
+     900,
+     1470,
+     1295
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-north-names",
+   "text": "The game map prints one Wajaom Woodlands for both north exits. They are 386 px apart, more than the 160 px within which exits share a label (E-05), so each has its own, both at the height of the printed name.",
+   "applies_to": {
+    "box": [
+     615,
+     620,
+     1370,
+     830
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The brief calls three passages to 68/5 stairs. The height map shows an even slope and the texture no lines across it, so they are ramps and stay plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     530,
+     990,
+     780,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "The stone pillars in the eastern chambers are not drawn: the game map shows none. The mossy round chamber has no water, as the surveyor found.",
+   "applies_to": {
+    "box": [
+     1190,
+     855,
+     1440,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fa9f4c3650ad7e3b3e3ba0dccb8005597f5161a5",
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   },
+   "outputs": {
+    "decor.svg": "ffb614217a2cb0ad6efd33b28df072227d46baef",
+    "labels.json": "e43366d1d13a2b8b3fa5364229387291ce4e0bc4"
+   }
+  }
+ ]
+}
