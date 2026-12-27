@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+    "features.geojson": "3163151cbce19da156aee3230854bed5d6c96224",
+    "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+    "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+    "walkable.geojson": "80562bbc87384d1d0cebe49ae1b46a2690e263ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,7 +61,7 @@
   },
   {
    "id": "ponds",
-   "text": "The nine ponds are cut out of the floor and have no outline yet: water and pond edges are yours. The shores of the stream between them are drawn.",
+   "text": "The nine ponds are cut out of the floor, about 1 px wider than their shores, so that your thin edge line shows whole. Keep the ponds as they were: do not grow them to the holes. The shores of the stream between them are drawn.",
    "applies_to": {
     "box": [
      752,
@@ -191,13 +208,13 @@
   },
   {
    "id": "hut",
-   "text": "The wooden hut is one closed outline without a door gap: the data gives no floor inside that players reach. If it can be entered it needs a door on its north side at 656,1568. It has a porch and steps on the west side.",
+   "text": "The wooden hut stands on a raised porch: laid floor with a built edge, open at the steps in the west (north end) and the east. House and porch are drawn 2 to 3 px larger north-south than in the data, so that floor shows between their lines. The house is closed: the data gives no floor inside that players reach. Its door is on the north side at 656,1568. The steps are plain floor.",
    "applies_to": {
     "box": [
-     644,
-     1560,
-     672,
-     1580
+     643,
+     1561,
+     671,
+     1581
     ]
    },
    "for": [
@@ -263,6 +280,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "hut-south-field",
+   "text": "A second wooden hut, with its back in the cliff: a closed outline with no floor inside. A wooden stair leads down from its south front, about x 870 to 874, y 1278 to 1283; it is left as plain floor. The lean-to at its east side is left out.",
+   "applies_to": {
+    "box": [
+     864,
+     1268,
+     882,
+     1284
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-deck",
+   "text": "The deck of the wooden bridge is laid floor. It is drawn 9 px wide instead of about 7 so that it stays open between its edges.",
+   "applies_to": {
+    "box": [
+     741,
+     1716,
+     764,
+     1729
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -279,6 +334,21 @@
    },
    "outputs": {
     "drawing.svg": "915f28caacccd8a8515cd619f342330c758d4690"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+    "features.geojson": "3163151cbce19da156aee3230854bed5d6c96224",
+    "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+    "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+    "walkable.geojson": "80562bbc87384d1d0cebe49ae1b46a2690e263ed"
+   },
+   "outputs": {
+    "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134"
    }
   }
  ]
