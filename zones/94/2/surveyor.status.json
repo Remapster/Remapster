@@ -1,0 +1,22 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (street 0.000, terraces 0.000)",
+   "failed": {
+    "id": "surveyor-failure-1",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim street shows 0.000 of its floor (goal 0.98)",
+     "cover: trim terraces shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d77d1d146d1b5de0"
+   }
+  }
+ ]
+}
