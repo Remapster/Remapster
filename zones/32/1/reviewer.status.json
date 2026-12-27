@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a8a1f9749eef32d4a2108cad8583878f454494d8",
+      "drawing.svg": "322265612abf2cb8eb6040a91e4fc9f132119319",
+      "labels.json": "490dcfdf77050a5c8531565e559df2f227867618",
+      "map.svg": "4d34c89ab12fecd318a23c3b875c1c20f3cd0692"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "I-12/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The water is almost gone round the south rock"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "62f2f082d277a44c09b10844bedef8b2d660b0be",
+      "frame.json": "012a02bf24ad0b2f11f1a1035bf616901a140370",
+      "walkable.geojson": "f4173a8470f4d4bec24979d55a1d2b8fe7285202"
+     },
+     "cartographer": {
+      "edges.geojson": "7c38ad5313f9324a99f7e5dd2e9499068cc139cc",
+      "features.geojson": "62f2f082d277a44c09b10844bedef8b2d660b0be",
+      "frame.json": "012a02bf24ad0b2f11f1a1035bf616901a140370",
+      "trim.json": "546fbe057080587804c511c20bb1c8ef867c1f94",
+      "walkable.geojson": "f4173a8470f4d4bec24979d55a1d2b8fe7285202"
+     },
+     "decorator": {
+      "drawing.svg": "322265612abf2cb8eb6040a91e4fc9f132119319",
+      "edges.geojson": "7c38ad5313f9324a99f7e5dd2e9499068cc139cc",
+      "features.geojson": "62f2f082d277a44c09b10844bedef8b2d660b0be",
+      "frame.json": "012a02bf24ad0b2f11f1a1035bf616901a140370",
+      "trim.json": "546fbe057080587804c511c20bb1c8ef867c1f94",
+      "walkable.geojson": "f4173a8470f4d4bec24979d55a1d2b8fe7285202"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
