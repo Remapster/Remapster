@@ -78,6 +78,50 @@
     "E-12": "south end of the pool, green and closed by its line, as on the game map; clean"
    },
    "summary": "The pool of the south-west chamber is now water with its shore line, as on the game map. The ways, passages, ledges and the door are right. Only two small blemishes are left: a rock step too many in I-7 and a short bank without its line in E-11."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:42Z",
+   "reviewed": {
+    "decor.svg": "bac8712e2355eae10c76808d001846e70eda0498",
+    "drawing.svg": "aa96d2ebd0152410c74a4b1fe48aee00b839057a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d8aa2955ec5c86b5c4c44dde660f0c1cd9ff1f76"
+   },
+   "coverage": {
+    "M-4": "the sides of the way to 176/1 are solid now and fade out; clean",
+    "K-5": "wall-t2d393 only wavers a little otherwise, still on its line; clean",
+    "J-6": "same slight waver of the north wall, tunnel as wide as before; clean",
+    "K-6": "same waver, tunnel mouth open; clean",
+    "L-5": "north wall wavers a little otherwise, tunnel and chamber mouth open; clean",
+    "M-5": "both walls run into the solid sides of the way to 176/1 without a seam; clean",
+    "L-6": "unchanged, clean",
+    "F-7": "unchanged, clean",
+    "G-7": "unchanged, clean",
+    "F-8": "unchanged, ledge-105 and its arrow right; clean",
+    "G-8": "wall-t2d393 wavers a little otherwise and still meets ledge-107; clean",
+    "H-7": "outer wall wavers a little otherwise, still on its line; clean",
+    "I-7": "compose still adds a tread between step-1 and step-2 (F001), the rest is clean",
+    "H-8": "ledge-109 still meets both walls, arrow right; clean",
+    "I-8": "unchanged, clean",
+    "J-7": "north wall of the tunnel wavers a little otherwise, width kept; clean",
+    "K-7": "unchanged, clean",
+    "J-8": "unchanged, clean",
+    "K-8": "unchanged, clean",
+    "L-7": "unchanged, clean",
+    "D-10": "unchanged, clean",
+    "E-10": "unchanged, ledge-111 and its arrow right; clean",
+    "F-9": "unchanged, ledge-106 and its arrow right; clean",
+    "G-9": "unchanged, ledge-108 and its arrow right; clean",
+    "F-10": "unchanged, clean",
+    "H-9": "unchanged, ledge-110 and its arrow right; clean",
+    "I-9": "unchanged, clean",
+    "E-11": "ledge-122 stands on the bank, ends on wall-120 and tapers out where the ground slopes evenly, so the free end lint names is right; pool as before; clean",
+    "F-11": "unchanged, clean",
+    "E-12": "unchanged, south end of the pool; clean"
+   },
+   "summary": "The map is right in its ways, passages, ledges, door and pool. The bank beside the pool has its ledge now and the way to 176/1 has solid sides. Only one small blemish is left, for compose: a rock step too many in I-7."
   }
  ],
  "findings": [
@@ -112,6 +156,13 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose still draws step-1.half0 between step-1 and step-2; nothing changed there"
+    },
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "compose still draws step-1.half0 between step-1 and step-2; nothing changed there"
@@ -180,7 +231,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "A short bank beside the pool has no ledge",
@@ -202,6 +253,13 @@
      "changed": [
       "ledge-122"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-122 runs along the bank from (636,1413) to wall-120 at (628,1439); its open north end tapers where people walk round it. It is no duplicate of F002: that one was about the fill of the pool, this one about a missing line on the rock beside it"
     }
    ]
   },
@@ -231,6 +289,13 @@
      "changed": [
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 has data-covered no; both sides of the way to 176/1 are solid, join the walls without a seam and fade out"
     }
    ],
    "role": "cartographer",
@@ -248,7 +313,7 @@
    "category": "design",
    "title": "The passage to map 1 has dashed sides, all other passages solid ones",
    "text": "The way out to map 1 at (1663, 576) fades out with dashed sides. Its other side on 176/1, at (1151, 1760), is solid, and so is every other passage of the zone, all of them cave tunnels under the same rock. Dashes mean that something lies over the way (L-05), so this one reads as a different kind of passage. Set data-covered=\"no\" on floor-2, as 176/1 does on its floor-10.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
