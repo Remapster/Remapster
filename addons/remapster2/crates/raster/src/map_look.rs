@@ -120,16 +120,19 @@ fn rules(map: &[u8], look: &MapLook, ours: &MapLook) -> String {
             paint.and_then(|(paint, name)| {
                 // What is seen of the grid goes with the paper too.
                 let is_other = |name| look.named(name) != ours.named(name);
-                if !(parts(name).any(is_other) || name == "grid" && is_other("paper")) {
+                let is_shaded =
+                    look.shading != ours.shading && parts(name).skip(1).any(is_shade) && !name.starts_with("white");
+                if !(parts(name).any(is_other) || is_shaded || name == "grid" && is_other("paper")) {
                     return None;
                 }
                 let new = if name != "grid" {
                     mixed(name, look)?
-                } else if let Some(share) = share_of_paper(look) {
-                    share
                 } else {
-                    css += "#grid{mix-blend-mode:normal!important}\n";
-                    look.colour(MapTint::Grid)
+                    let (lines, lighter) = lines_of_the_grid(look);
+                    if lighter {
+                        css += "#grid{mix-blend-mode:screen!important}\n";
+                    }
+                    lines
                 };
                 Some(format!("{paint}:{new}"))
             })
@@ -140,6 +143,11 @@ fn rules(map: &[u8], look: &MapLook, ours: &MapLook) -> String {
         }
     }
     css
+}
+
+/// Whether a part of a mix is light or shade on the ground.
+fn is_shade(part: &str) -> bool {
+    matches!(part, "light" | "shadow")
 }
 
 /// The names of the colours in one such as `floor-ground_edge-40-light-10`.
@@ -154,9 +162,12 @@ fn mixed(name: &str, look: &MapLook) -> Option<Colour> {
         let colour = if name == "white" { Colour([0xFF; 4]) } else { look.named(name)? };
         Some([0, 1, 2].map(|n| f32::from(colour.0[n])))
     };
-    let mut now = of(parts.next()?)?;
+    let first = parts.next()?;
+    let mut now = of(first)?;
     while let Some(next) = parts.next() {
         let (to, share) = (of(next)?, parts.next()?.parse::<f32>().ok()? / 100.0);
+        // What begins with white is in `shading`, whose strength is changed as a whole.
+        let share = if is_shade(next) && first != "white" { share * look.shading } else { share };
         for (now, to) in now.iter_mut().zip(to) {
             let to = if next == "shadow" { *now * to / 255.0 } else { to };
             *now += (to - *now) * share;
@@ -166,12 +177,19 @@ fn mixed(name: &str, look: &MapLook) -> Option<Colour> {
     Some(Colour([r, g, b, 0xFF]))
 }
 
-/// The maps multiply the lines of the grid over what is below them: with this the paper looks like `grid`. `None`: that is lighter than
-/// the paper somewhere, so the lines have to be laid on as they are.
-fn share_of_paper(look: &MapLook) -> Option<Colour> {
+/// What the lines of the grid are drawn with, so that they look like `grid` on the paper. They lie over everything else on a map and must
+/// not cut through the walls: darker ones are multiplied, as the maps have them, and lighter ones go the other way round, which is `true`.
+fn lines_of_the_grid(look: &MapLook) -> (Colour, bool) {
     let (Colour(line), Colour(paper)) = (look.colour(MapTint::Grid), look.colour(MapTint::Paper));
-    let share = |n: usize| (f32::from(line[n]) / f32::from(paper[n].max(1)) * 255.0).round() as u8;
-    (0..3).all(|n| line[n] <= paper[n]).then(|| Colour([share(0), share(1), share(2), 0xFF]))
+    let sum = |c: [u8; 4]| c[..3].iter().map(|v| u32::from(*v)).sum::<u32>();
+    let lighter = sum(line) > sum(paper);
+    // Where both are 0, too, the line changes nothing.
+    let share = |line: u8, paper: u8| {
+        if line >= paper { 255 } else { (f32::from(line) / f32::from(paper) * 255.0).round() as u8 }
+    };
+    let [r, g, b] =
+        [0, 1, 2].map(|n| if lighter { 255 - share(255 - line[n], 255 - paper[n]) } else { share(line[n], paper[n]) });
+    (Colour([r, g, b, 0xFF]), lighter)
 }
 
 #[cfg(test)]
@@ -185,10 +203,14 @@ mod tests {
 
     /// The colours of the four fields of `MAP`.
     fn fields(text: &str) -> [[u8; 3]; 4] {
+        drawn(MAP, text)
+    }
+
+    fn drawn(map: &str, text: &str) -> [[u8; 3]; 4] {
         let ours = MapLook::ours(Tone::Normal);
         let mut look = ours.clone();
         assert_eq!(look.read(text), []);
-        let tree = svg::parse(MAP.as_bytes(), &rules(MAP.as_bytes(), &look, ours), &FontdbResolver::default()).unwrap();
+        let tree = svg::parse(map.as_bytes(), &rules(map.as_bytes(), &look, ours), &FontdbResolver::default()).unwrap();
         let drawn = svg::draw(&tree, [1.0; 2], [0; 2], 4, 1, Vec::new()).data;
         [0, 1, 2, 3].map(|n| [drawn[4 * n + 2], drawn[4 * n + 1], drawn[4 * n]])
     }
@@ -215,6 +237,50 @@ mod tests {
             let got = fields(&format!("[colours]\npaper = \"{paper}\"\ngrid = \"#{r:02x}{g:02x}{b:02x}\""))[2];
             assert!((0..3).all(|n| got[n].abs_diff(grid[n]) <= 1), "{got:?} is not {grid:?}");
         }
+    }
+
+    /// They are over everything, so what is much lighter or darker than the paper has to stay as it is.
+    #[test]
+    fn the_grid_does_not_cut_through_the_walls() {
+        let map = MAP.replace(
+            "<path class=\"fill-grid\" fill='#d8d0bb' d='M2 0H3V1H2Z'/>",
+            "<path class=\"fill-grid\" fill='#d8d0bb' d='M0 0H4V1H0Z'/>",
+        );
+        for (paper, wall, grid) in
+            [("#101828", 0xFF, "#304060"), ("#f0f0f0", 0, "#a0a0a0"), ("#205080", 0xF0, "#306090")]
+        {
+            let look = format!(
+                "[colours]\npaper = \"{paper}\"\nwall = \"#{wall:02x}{wall:02x}{wall:02x}\"\ngrid = \"{grid}\""
+            );
+            let got = drawn(&map, &look)[0];
+            assert!(got.iter().all(|c| c.abs_diff(wall) <= 8), "{got:?} on {paper}");
+        }
+        // In the colour of the paper it is not there at all.
+        for (paper, grid, want) in [
+            ("#000000", "#000000", [0x80; 3]),
+            ("#ffffff", "#ffffff", [0x80; 3]),
+            ("#ff0000", "#ff2020", [0x80, 0x90, 0x90]),
+        ] {
+            let look = format!("[colours]\npaper = \"{paper}\"\nwall = \"#808080\"\ngrid = \"{grid}\"");
+            let got = drawn(&map, &look)[0];
+            assert!((0..3).all(|n| got[n].abs_diff(want[n]) <= 1), "{got:?} with {grid} on {paper}");
+        }
+    }
+
+    /// The ways out have the shade of the floor in their colours, and no layer for it.
+    #[test]
+    fn without_shades_a_way_out_is_as_the_floor() {
+        let mut look = MapLook::ours(Tone::Normal).clone();
+        assert_eq!(mixed("white-shadow-20", &look), mixed("white-shadow-20", MapLook::ours(Tone::Normal)));
+        look.read("[shading]\nstrength = 0");
+        assert_eq!(mixed("ground-shadow-20", &look), Some(look.colour(MapTint::Ground)));
+        assert_eq!(mixed("white-shadow-20", &look), mixed("white-shadow-20", MapLook::ours(Tone::Normal)));
+        let map = "<svg><path class=\"fill-ground-light-10 fill-white-shadow-20 fill-ground\"/></svg>";
+        let ground = look.colour(MapTint::Ground);
+        assert_eq!(
+            rules(map.as_bytes(), &look, MapLook::ours(Tone::Normal)),
+            format!(".fill-ground-light-10{{fill:{ground}!important}}\n")
+        );
     }
 
     #[test]

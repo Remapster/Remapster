@@ -1,6 +1,7 @@
 """The names of the colours in the addon's maps (colour_names.py)."""
 import json
 import os
+import re
 import unittest
 
 import numpy as np
@@ -50,6 +51,21 @@ class ColourNames(unittest.TestCase):
         self.assertEqual([e.get('class') for e in root.iter('{*}path', '{*}g')][1:], [
             'rm-m-stair stroke-stairs', 'rm-f-ink fill-stairs', None, 'rm-f-ink fill-wall', 'rm-f-paper rm-m-wall fill-paper stroke-wall', 'fill-drawing', None, None])
         self.assertEqual(left, {('walls.gen', '#010203')})
+
+    def test_a_way_past_an_exit_has_the_name_of_the_floor_there(self):
+        """The colours of a road and of the ground in a shade are nearly the same, and in the first two ways the very same."""
+        css = '.rm-f-floor_field{fill:#eac883}.rm-f-floor_built{fill:#f1daa4}.rm-f-paper{fill:#edd08e}'
+        way = lambda n, x: (f'<g id="context.shade.{n}.vec"><g transform="scale(0.01)"><path fill="#eccd8e" d="M{x}00 2000l1000 0 0 400-1000 0z"/>'
+                            f'<path fill="#e9c887" d="M{x}00 2400l1000 0 0 100-1000 0z"/></g></g>')
+        body = ('<g id="terrain.gen.walkable-L0"><path class="rm-f-floor_field" d="M0 0H99V19H0Z"/><path class="rm-f-floor_built" d="M100 0H200V19H100Z"/>'
+                '<path class="rm-f-paper" d="M45 0H52V19H45Z"/></g><g id="terrain.gen.roads"><g id="r.vec" fill="#f5e1b1"><g transform="scale(0.01)">'
+                '<path d="M7000 0l1000 0 0 1900-1000 0z"/></g></g></g>')
+        root, left = named(f'{body}<g id="terrain.gen.context">{way(0, 40)}{way(1, 140)}{way(2, 70)}{way(3, 400)}</g>', css=css)
+        shades = [re.sub(r'\d+', 'N', p.get('class')) for g in root.iter('{*}g') if 'context.shade' in (g.get('id') or '') for p in g.iter('{*}path')]
+        self.assertEqual(left, set())
+        for n, start in enumerate(('ground', 'floor', 'ground', 'ground')):
+            self.assertTrue(all(s.startswith(f'fill-{start}') for s in shades[2 * n:2 * n + 2]), shades)
+        self.assertFalse(any('road' in s for s in shades[:4] + shades[6:]), shades)
 
     def test_what_a_mask_or_an_editor_has_keeps_its_colour(self):
         root, left = named('<mask id="m"><path fill="#ffffff"/></mask><g id="walls.art"><path fill="#432206"/></g>')

@@ -387,19 +387,36 @@ impl Drop for Kept<'_> {
     }
 }
 
-/// Pictures that once took all of the memory, or minutes.
+/// Files that once took all of the memory, or minutes.
 fn known() {
     let folder = std::env::temp_dir().join(format!("remapster2-known-{}", std::process::id()));
     let svg = |body: &str| format!("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'>{body}</svg>");
     let groups = |n: usize| ["<g>", "</g>"].map(|tag| tag.repeat(n)).concat();
-    for (what, picture) in [
+    // Each of its names is a table of its own. With 256 KB of it one file took 143 MB.
+    let names = format!("x = [{}]", format!("{{{}a=1}},", "a.".repeat(74)).repeat(105));
+    assert!((15 << 10..16 << 10).contains(&names.len()));
+    let looks = ["", "minimap/", "fullmap/"].map(|place| {
+        ["map", "map-dynamis", "map-shadowreign", "map-abyssea", "map-escha", "map-woe"]
+            .map(|name| format!("moon/{place}{name}.toml"))
+    });
+    for (what, places, text) in [
         // With 3000 of them it was 3 GB.
-        ("a group that shows itself", svg(&format!("<g id='a'>{}<use href='#a'/></g>", "<g/>".repeat(300)))),
-        ("a rule with many ways", svg(&format!("<style>x g g g{{fill:red}}</style>{}", groups(880)))),
+        (
+            "a group that shows itself",
+            vec!["moon/icons/gear.svg".to_string()],
+            svg(&format!("<g id='a'>{}<use href='#a'/></g>", "<g/>".repeat(300))),
+        ),
+        (
+            "a rule with many ways",
+            vec!["moon/icons/gear.svg".into()],
+            svg(&format!("<style>x g g g{{fill:red}}</style>{}", groups(880))),
+        ),
+        ("a text with many names", looks.concat(), names),
     ] {
         prepare(&folder);
         let mut files = good();
-        files.iter_mut().find(|(name, _)| name == "moon/icons/gear.svg").unwrap().1 = picture.into_bytes();
+        files.retain(|(name, _)| !places.contains(name));
+        files.extend(places.into_iter().map(|place| (place, text.clone().into_bytes())));
         fs::write(folder.join("themes/a.zip"), zip::write(&files)).unwrap();
         let before = NOW.load(Relaxed);
         MOST.store(before, Relaxed);

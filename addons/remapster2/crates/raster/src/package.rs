@@ -23,8 +23,8 @@ use std::{
 /// The packs of a package.
 const PACKS: usize = 16;
 const ABOUT: usize = 4 << 10;
-/// Any other text, which nobody writes by hand when it is longer.
-pub const TEXT: usize = 256 << 10;
+/// Any other text. Our longest one has 6 KB. In a text made to do harm two bytes can take 600 in memory, and it is read for each widget.
+pub const TEXT: usize = 16 << 10;
 /// From an outer folder to a picture of a widget.
 const DEEP: usize = 5;
 

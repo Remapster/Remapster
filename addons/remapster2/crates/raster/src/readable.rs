@@ -30,7 +30,11 @@ impl Notes {
                     }
                 };
                 hard("walls", contrast(look.colour(MapTint::Wall), ground));
-                hard("names", contrast(look.colour(MapTint::Name), ground));
+                let mut names = contrast(look.colour(MapTint::Name), ground);
+                if on == "paper" {
+                    names = names.min(contrast(look.colour(MapTint::NameWater), ground)); // those of the seas
+                }
+                hard("names", names);
                 if on == "floor" {
                     // A dot has a ring around it, and one of the two is enough.
                     let dots = [Tint::Party, Tint::Alliance, Tint::Pet, Tint::Player, Tint::Npc, Tint::Monster];
@@ -54,7 +58,8 @@ impl Notes {
                 let widget = if widget == Widget::Fullmap { "full map" } else { widget.name() };
                 let zones = if tone == Tone::Normal { "" } else { &format!(" with the colours of {}", tone.name()) };
                 format!(
-                    "Hard to see in \"{pack}\": the {what} on the {on} of the {widget}{zones}. Their contrast is {contrast:.1}, and {ENOUGH} is good."
+                    "Hard to see in \"{pack}\": the {what} on the {on} of the {widget}{zones}. Their contrast is {:.1}, and {ENOUGH} is good.",
+                    (contrast * 10.0).floor() / 10.0
                 )
             })
             .collect();

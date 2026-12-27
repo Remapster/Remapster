@@ -152,7 +152,7 @@ The maps are green now, and the rocks are gone from them. What you leave out is 
 
 | names | what has this colour |
 |---|---|
-| `paper` | where there is no floor, and everything beside the map |
+| `paper` | where there is no floor, everything beside the map, and a thin rim round trees, rocks, mountains and names |
 | `floor`, `ground`, `ground-edge`, `road`, `building` | the floor of towns and dungeons, natural ground, the same near the walls, roads, and houses that nobody can walk into |
 | `pit`, `snow`, `sand`, `lava` | other kinds of ground. No map has snow, sand or lava yet |
 | `wall` | walls, coasts and everything that nobody can walk through |
@@ -160,19 +160,21 @@ The maps are green now, and the rocks are gone from them. What you leave out is 
 | `water`, `water-edge`, `water-line`, `pond` | seas, lakes and rivers, their edges, waves, and small ponds |
 | `grass`, `tree`, `palm`, `canopy`, `rock`, `mountain`, `crystal` | what grows or stands there |
 | `one-way`, `one-way-edge` | the arrows where one can only go one way, and the edge around them |
-| `way-out`, `way-home` | the arrows at the ways to other maps and to the Residential Area |
+| `way-out`, `way-home` | the arrows at the ways to other maps and to the Residential Area, and the names there when they have no plate |
 | `shadow`, `light` | the darkest and the lightest shade of the ground |
-| `grid` | the lines between the cells |
+| `grid` | the lines between the cells. On a dark paper they make everything lighter, on a light one darker, so walls show through them |
 | `name`, `name-water` | the names of places, and those of seas, lakes and rivers |
 | `ruler`, `on-ruler`, `bar-dark`, `bar-light` | the strips with letters and numbers along the edges of the full map, what is written there, and the bar in two colours beside them |
 | `cone`, `cone-edge` | what the camera sees |
 
-- Below `[show]`, `trees`, `rocks` and `mountains` can be `false`. Walls, water, stairs and arrows always show.
+- Below `[show]`, `trees`, `rocks` and `mountains` can be `false`. Walls, water, stairs and arrows always show. Where a tree or a rock was, the ground may keep a little of its rim.
 - Below `[shading]`, `strength = 0` takes away light and shade on the ground, and `0.5` leaves half of it.
 - Water, grass and pits lie thinly over the ground, so they look lighter than you write them.
 - A `map.toml` in the folder `minimap` or `fullmap` is only for that one. Two looks need a little more work from the game than one, so use one file for both if they look the same.
 
 Some zones look different in the theme of the addon: Dynamis is brown and the past is pale. As soon as you have a `map.toml`, your maps look the same in every zone. If you want another look there too, make one or more of these files beside it, with only what is different: `map-dynamis.toml`, `map-shadowreign.toml` for the past, `map-abyssea.toml`, `map-escha.toml` and `map-woe.toml` for the Walk of Echoes.
+
+With one of these files and no `map.toml`, only those zones change. What the file leaves out is then as in the file of the addon with the same name.
 
 ## 3. Draw a picture
 
@@ -340,7 +342,7 @@ They put it into their own folder `themes`, as it is. They do not have to unpack
 
 When you change something later, write a higher `version` into `package.toml`, such as `1.1`, and make a new zip. The addon never writes over one that is there. If somebody has both zips, the newer file counts.
 
-You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB.
+You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB, and a `.toml` 16 KB.
 
 ## 8. When something is wrong
 

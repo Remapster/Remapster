@@ -13,6 +13,8 @@ looks like sand. What is in a mask is a share and no colour. What an editor drew
 import re
 
 import numpy as np
+import shapely
+from shapely import affinity
 from shapely.geometry import Polygon, box
 
 from . import paper as P
@@ -34,6 +36,7 @@ SHAPES = {'tree': 'tree', 'palm': 'tree', 'canopy': 'tree', 'rock': 'rock'}
 SHADES = 'shading', 'terrain.gen.tone'
 HALO, HALO_REACH = 'halo.vec', 3          # map units: how far the paper round a symbol can be from it
 FAR = 3.0                 # levels of 255: a mix that is farther from the colour that is drawn is none
+BESIDE = 2                # map units: how near a floor is to the way that goes on from it
 FAR_SHADE = 16.0          # the shades are warmer and colder ones of about one colour
 
 
@@ -100,6 +103,7 @@ def name(root, tokens, theme):
     """Names the colours of the addon's version of a map, whose layers still have their ids. Returns what has none: {(layer, colour)}."""
     doc, colours, without = V.Map(root), Colours(tokens, theme), set()
     order = {c: n for n, c in enumerate(doc.css)}
+    ways, floors = {}, []
 
     def walk(el, layers, own):
         if not isinstance(el.tag, str) or el.tag in (f'{SVG}mask', f'{SVG}clipPath', f'{SVG}style'):
@@ -142,8 +146,8 @@ def name(root, tokens, theme):
             found = colours.mixed(value, ('white',), (('shadow',),), FAR_SHADE)
             return None if found == 'white' else found
         found = 'light' if SHADES[1] in layers else None
-        if 'terrain.gen.context' in layers:
-            found = colours.mixed(value, ('ground', 'floor', 'road', 'paper'), (('ground_edge',), ('light', 'shadow')))
+        if way := next((n for n in layers if n.startswith('context.shade.')), None):
+            found = colours.mixed(value, *beside(way))
         elif (wood := next((n for n in layers if n.startswith('rm-wood-')), None)) and (tint := re.match(r'rm-wood-\w+?-(\d)', wood)):
             to = 'drawing' if key == 'stroke' else 'canopy' if 'rm-f-canopy' in classes else 'tree'
             found = f'paper-{to}-{round(colours.tints[int(tint[1])][key == "stroke"] * 100)}'
@@ -152,9 +156,33 @@ def name(root, tokens, theme):
             without.add((layers[-1] if layers else '', value))
         return found
 
+    def beside(way):
+        """What the shades of a way past an exit are made of: they go on from those of the floor there (passage.py), and the colours of
+        the floors are too near to each other to tell by them which one it is."""
+        if way not in ways:
+            if not floors:
+                for layer, top in doc.ids.items():
+                    if layer.startswith('terrain.gen.walkable') or layer == 'terrain.gen.roads':
+                        for el in top.iter(*(f'{SVG}{tag}' for tag in ('path', 'rect', 'polygon', 'circle', 'ellipse'))):
+                            of = 'road' if layer.endswith('roads') else colour(el, 'fill', (el.get('class') or '').split(), (layer,), False)
+                            if of and of != 'paper':                       # that is a hole
+                                floors.append((area(el), of))
+            place = shapely.union_all([area(el) for el in doc.ids[way].iter(f'{SVG}path')]).buffer(BESIDE)
+            near = {of for shape, of in floors if shape.intersects(place)}
+            starts = sorted(near - {'road'}) or ['road' if near else 'ground']
+            soft = (('road',),) if 'road' in near and starts != ['road'] else ()       # its edges on the ground are soft
+            ways[way] = starts, (*soft, ('ground_edge',), ('light', 'shadow'))
+        return ways[way]
+
     walk(root, (), False)
     halo(root)
     return without
+
+
+def area(el):
+    """What a filled shape covers, in map units."""
+    scale = next((float(m[1]) for e in el.iterancestors() if (m := re.fullmatch(r'scale\(([\d.]+)\)', e.get('transform') or ''))), 1)
+    return affinity.scale(shapely.make_valid(V.SR.area_of(V.SR.element_rings(el))), scale, scale, origin=(0, 0))
 
 
 def symbol(el):

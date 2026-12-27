@@ -837,7 +837,7 @@ fn another_package_can_be_called_paper() {
 /// Each with one thing that is wrong, and what chat says of it. None of them can be chosen.
 #[test]
 fn packs_that_cannot_be_chosen() {
-    let long = "x".repeat(300 << 10);
+    let long = "x".repeat(17 << 10);
     let many: Vec<_> = (0..17).map(|n| (format!("p{n}/minimap/theme.toml"), String::new())).collect();
     let many: Vec<_> = many.iter().map(|(file, text)| (file.as_str(), text.as_str())).collect();
     let cases: &[(&[(&str, &str)], &str)] = &[
@@ -855,7 +855,7 @@ fn packs_that_cannot_be_chosen() {
         (&[("theme.toml", "")], "one folder further down"),
         (&[("moon/theme.toml", "")], "no folder minimap, fullmap or compass"),
         (&[("m\u{f6}nd/minimap/theme.toml", "")], "needs another name"),
-        (&[("moon/theme.toml", &long), ("moon/minimap/theme.toml", "")], "more than 256 KB"),
+        (&[("moon/theme.toml", &long), ("moon/minimap/theme.toml", "")], "more than 16 KB"),
         (&[], "There is no theme pack in it"),
         (&many, "more than 16 theme packs"),
     ];
