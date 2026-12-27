@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/5",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -176,6 +176,42 @@
    "title": "Two lines close the ramp of each warp platform",
    "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map draws a line across the foot and the top of the ramp, where people walk up. Right: leave out these four lines. Also in: I-7.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F013",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    934,
+    820,
+    950,
+    844
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The steps up to the warp platforms are not drawn, on 178/3 and 178/4 they are",
+   "text": "The way up to each warp platform is a flight of steps between two side walls: low, close 3D views show treads and risers on this map as on 178/3 and 178/4. My findings of r0 called it a smooth ramp and asked for it plain on all maps; that was wrong. F-08 asks for stair lines, and one model has one drawing (Z-01). Right: four rm-s-stair lines across each flight, about 4 px apart, between the two sides of the ledge, as stairs.dais-na-1 to -4 on 178/4. The ledges stay, and no line closes the foot. Also in: I-7.",
+   "status": "open"
   }
  ]
 }
