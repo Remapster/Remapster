@@ -1,0 +1,578 @@
+{
+ "format": "remapster-findings/2",
+ "map": "158",
+ "next_id": 17,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:07Z",
+   "reviewed": {
+    "158/1": "60613fc69a85eaa46ca343e77debe8762b668741",
+    "158/2": "4c96351af48e62cb995d257c141859bc72827a6d",
+    "158/3": "3510d79d49f8dbe5546e5693e7fbe8621868ed69",
+    "158/4": "0f7d86c494efa0c0270b3239a06c667ea76fe4e2",
+    "158/5": "925a366fbaf6f0908158d2316d09f6c42ab07dc6",
+    "158/6": "251eb49ab75f01529ab6cf17f4aeb7ce47ab2285"
+   },
+   "summary": "The six maps fit where they meet: every turn of the ramps goes on at the same place on the next map, and the way out is open. They do not look like one hand: two maps are drawn as laid stone and four as a cave, smooth ramps have step lines on five maps, and one shaft is floor on one map and a hole on the next. Map 158/1 lacks the name of its floor.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "158/1",
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    850,
+    370,
+    1200,
+    450
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Tenth Floor is missing",
+   "text": "The game map prints \"~Tenth Floor~\" under its title, at about (1024, 413). Maps 158/2 and 158/3 carry their \"Eleventh Floor\" and \"Twelfth Floor\" from the same place; this map has only \"Elevator\". Right: a label \"Tenth Floor\" of type place there, without the tildes, as on 158/2 (its floor.eleventh).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "158/2",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    774,
+    774,
+    1274,
+    1274
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "ledge-1",
+    "ledge-2",
+    "ledge-3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The eleventh floor is drawn as a cave",
+   "text": "The floor is natural ground, darker at its edges, and the walls are uneven, so going up from 158/1 or down from 158/3 looks like entering a cave. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. The holes keep their data-hole mark. Also in: F-6, G-7, I-6, F-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "158/4",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    970,
+    970,
+    1080,
+    1080
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t282ce",
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ramp is drawn as natural ground with uneven walls",
+   "text": "The ramp has natural floor and a wobbly outline, almost a square with round corners; the game map draws two clean circles. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. wall-1 keeps its data-pit mark.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "158/5",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    970,
+    966,
+    1124,
+    1078
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3",
+    "wall-tb3560"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ramp and its foot passage are drawn as natural ground with uneven walls",
+   "text": "The ring and the passage are natural floor with uneven walls, while the shaft in the middle is built. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "158/6",
+   "role": "cartographer",
+   "cell": "J-8",
+   "box": [
+    974,
+    832,
+    1600,
+    1168
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Hall, corridors and ramp are drawn as a cave",
+   "text": "The hall, its corridors and the ring are natural ground with uneven walls; only the doorway and the shaft are built. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. Also in: H-8, I-8, K-7, L-7, L-8, I-9, J-9, K-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "158/5",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1004,
+    1004,
+    1044,
+    1044
+   ],
+   "ids": [
+    "floor-2",
+    "wall-t69881"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The open shaft inside the ramp is drawn as floor",
+   "text": "The middle of the ramp is an open shaft with a low rim, and the walked floor at its foot lies at -19 yalm, far below the upper turns. 158/6 shows the same shaft of the same kind of ramp as a hole (its wall-8, data-hole), and 158/2 and 158/3 fill theirs too. Here it is a patch of darker floor in a closed wall. Right (W-11): take floor-2 out and mark the closed outline data-hole=\"1\", as on 158/6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "158/1",
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    775,
+    1159,
+    1273,
+    1273
+   ],
+   "ids": [
+    "stair-west-1",
+    "stair-east-1",
+    "stair-warp-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Step lines on smooth ramps",
+   "text": "The two round ramps in the south have step lines all the way round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stair-west-1 to -36, stair-east-1 to -48 and, on the short slope up to the platform in the north-west hall, stair-warp-1 to -4. Also in: G-9, I-9, J-9, F-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "158/2",
+   "role": "decorator",
+   "cell": "I-6",
+   "box": [
+    774,
+    776,
+    1274,
+    1274
+   ],
+   "ids": [
+    "stairs.ne-1",
+    "stairs.se-1",
+    "stairs.sw-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Step lines on smooth ramps",
+   "text": "Three of the four round chambers have step lines. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stairs.ne-1 to -36, stairs.se-1 to -36 and stairs.sw-1 to -12; the ledges between the turns stay. Also in: J-6, F-9, I-9, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "158/3",
+   "role": "decorator",
+   "cell": "I-6",
+   "box": [
+    1158,
+    832,
+    1216,
+    1216
+   ],
+   "ids": [
+    "north-east-stair.steps",
+    "south-east-stair.steps"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Step lines on smooth ramps",
+   "text": "Both ways down to 158/2 have step lines. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out these two shapes; the ledges and the fading ends show the way down. Also in: I-7, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "158/4",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    973,
+    1076,
+    1074
+   ],
+   "ids": [
+    "stair-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Step lines on a smooth ramp",
+   "text": "The ring has step lines all round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stair-1 to stair-36.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "158/5",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    970,
+    1076,
+    1076
+   ],
+   "ids": [
+    "stairs-spiral"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Step lines on a smooth ramp",
+   "text": "The ring has step lines all round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out stairs-spiral.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "158/6",
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    1091,
+    1005,
+    1131,
+    1043
+   ],
+   "ids": [
+    "stair-1",
+    "stair-2",
+    "stair-3",
+    "stair-4",
+    "stair-5",
+    "stair-6",
+    "stair-7",
+    "stair-8",
+    "stair-9",
+    "stair-10",
+    "stair-11"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Step lines on the smooth slope of the corridor",
+   "text": "In 3D this stretch of the corridor is a smooth slope of about 3 yalms, no stairs, so F-08 leaves it plain floor. The game map draws only one line across at each end of it, no steps. Right: take these lines out, together with the step lines on the ramps of 158/1 to 158/5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "158/5",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    970,
+    966,
+    1124,
+    1078
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ramp is far lighter than the same ramp on the other maps",
+   "text": "The ring and passage are nearly white here, while 158/4 and 158/6 show the same kind of ramp, over much the same heights, in the plain floor colour. A player takes it for another kind of place. Right: set the heights of the map so that the ring has the plain tone (./mg tone 158/5 shows them). Look at it after the shaft is a hole, which may settle it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "158/3",
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    489,
+    484,
+    1560,
+    1552
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower outline is stronger than on the other maps",
+   "text": "The faint line round the tower is the same landmark on all six maps. 158/1, 158/2, 158/4 and 158/5 draw it at half opacity (data-unreached=\"1\"), as pale as the game map has it. Here it lacks that mark and stands out about twice as strong. Right: the same mark and look as on 158/2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "158/6",
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    490,
+    490,
+    1562,
+    1560
+   ],
+   "ids": [
+    "tower-outline",
+    "tower-outline-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower outline is stronger than on the other maps",
+   "text": "The faint line round the tower is the same landmark on all six maps. 158/1, 158/2, 158/4 and 158/5 draw it at half opacity (data-unreached=\"1\"), as pale as the game map has it. Here it lacks that mark and stands out about twice as strong. Right: the same mark and look as on 158/2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "158/3",
+   "role": "decorator",
+   "cell": "F-10",
+   "box": [
+    795,
+    1214,
+    834,
+    1253
+   ],
+   "ids": [
+    "warp-step",
+    "warp-platform"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The raised platform is drawn otherwise than on 158/1",
+   "text": "The south-west chamber here and the north-west hall of 158/1 hold the same raised platform with a short slope between two low side walls; in 3D they look alike. 158/1 draws it as a round platform open towards the slope (its ledge-t2dda8), which is its true shape. Here it is two closed circles, so the way up looks shut. Right: one drawing on both (Z-01), the one of 158/1, turned so that it opens to the north-east, without step lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "158/1",
+  "158/2",
+  "158/3",
+  "158/4",
+  "158/5",
+  "158/6"
+ ]
+}
