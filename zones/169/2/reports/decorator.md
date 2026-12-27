@@ -1,12 +1,11 @@
-# Decorator, map 169/2, round r1
+# Decorator, map 169/2, round r2
 
 There were no remarks, and no findings for the decorator.
 
-## Changed in r1
+## Changed in r2
 
-- The upper flight down to the south-east round hall has one tread less, spaced so that none runs along the new covered wall at y 1075.
-- The way past the exit now goes straight north and ends just below the arrow, so the label and arrow stay, and the handoff entry on it is gone.
-- The stairs round the new pits in the two round halls still fit and are unchanged.
+- The last tread of each curved flight round the middle platforms of the two round halls is gone (four in all): it ran into the new covered lines there.
+- The ways through the kerbs down to the sunken floors have no stair lines: in 3D they are smooth ramps.
 
 ## Drawn
 
