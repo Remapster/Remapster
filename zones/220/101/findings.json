@@ -51,6 +51,26 @@
     "decorator:no-sea": "followed: no sea, waves or shore, the paper round the ship is plain"
    },
    "summary": "The lower deck is right in shape: hull, hold, cabins, shop, passages and stairs sit on the data, every way is open, and the crates, racks and counters explain where nobody walks. Two spots at the stern are not right: the machine's pit has the colour of floor, and the short ways past the two stair tops fade only in part."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T23:00Z",
+   "reviewed": {
+    "decor.svg": "20204f32e4556de3075363690cb7a520092b9134",
+    "drawing.svg": "f0e04a120b304134f29f7cc18b14ae2dcbea058d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "152ea84163d97750107ab7e9badb5a417f9e4a3e"
+   },
+   "coverage": {
+    "G-12": "unchanged and clean: hull, post and flight as before",
+    "H-12": "unchanged; northern half of the uneven fade, F002",
+    "I-12": "unchanged and clean: hull, post and flight as before",
+    "G-13": "unchanged; pit edge starts beside it without touching the pipes, the rope closes the way in",
+    "H-13": "pit filled right up to its line, wall-t87139 whole above it; F002 still shows. The pit's south edge lies on wall-2, so two half-strength lines make that stretch a little darker, which is hardly seen and no finding",
+    "I-13": "unchanged, mirrors the west side; the rope closes the way in"
+   },
+   "summary": "The machine's pit now reads as a pit, with the machine and its pipes standing in it, and nothing else on the deck changed. What is left is the half fade past the two stair tops, which is for compose."
   }
  ],
  "findings": [
@@ -71,7 +91,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The machine's pit is drawn as floor",
@@ -96,6 +116,13 @@
       "ledge-1",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t783b8 is one closed line marked as a pit and out of floor-1; compose fills it brown up to the line, and the machine stands clear in it. The north edge at y 1632 is fine: the strip left lies under wall-t87139 and does not show."
     }
    ]
   },
@@ -127,6 +154,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: north of about y 1603 both ways fade out, south of it they end hard at x 1017 and x 1033. The darker patch is gone on the west way and only just visible on the east one, so the fade is what remains. The cartographer's handoff pit-north-edge says that with the pit up to y 1630 the same fade also cut wall-t87139 open between about x 1010 and 1026."
     }
    ]
   }

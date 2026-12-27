@@ -1,13 +1,11 @@
-# Review r0 of 220/101
+# Review r1 of 220/101
 
-The map is right in shape and every way is open. Two findings, both at the stern.
+F001 is fixed: the machine's pit is filled and reads as a pit. No new findings. F002, the half fade past the two stair tops, is still there and is for compose.
 
-- **Pit in the engine space** (cartographer, medium). W-12 asks for the pit fill where the ground drops away and nobody walks below. I am not sure the editors want it in a part nobody can reach, where F-03 leaves the floor as it is. If they do not, the finding can be closed.
-- **Fade past the stair tops** (compose, medium). The fade covers only the northern half of both ways. I did not look for the cause in compose; the two ways end 16 px apart, which may play a part.
+What I am unsure of:
 
-Checked and left alone:
+- **Pit fill in a part nobody can reach.** W-12 asks for it, F-03 leaves the floor of such parts as it is. The editors may see it otherwise.
+- **Title.** The map reads "FERRY / Lower Deck". `title.json` is not in my folder, so I could not check that its change on master came through.
+- **Cause of F002.** I did not trace it. The two ways end 16 px apart, which may play a part. The cartographer saw the same fade cut into wall-t87139 when the pit reached y 1630.
 
-- The checks name doors _64u to _64y (crates) and _640, _644, _645 (Main Deck). The 3D view shows the crates, and the other three start at height 7.2 or more. No openings are needed.
-- lint names gaps at 902,1630 and 1147,1630. Ropes hang there and no wall stands.
-- The map has no labels. There is no game map, and I found no name for a place on this deck in the files.
-- The title reads "FERRY / Lower Deck". `title.json` is not in my folder, so I could not compare the two.
+The doors and gaps that the checks still name are the same as in r0, and none is a fault: crates, doors of the Main Deck, and the ropes at the engine space.
