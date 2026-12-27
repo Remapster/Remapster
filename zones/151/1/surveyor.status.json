@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.992; all floor 0.985); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+    "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "statue-rock",
-   "text": "A solid rock platform with a statue on it, just inside the middle west arch of the great hall. It slopes up from the arch to about 2 yalm over the hall floor. The data also has floor at -0.2 inside the rock: that is the red patch in the cover, not a hidden way. The game's map does not draw the platform. The wall lines have none for it.",
    "applies_to": {
     "box": [
      227,
@@ -31,6 +39,8 @@
      269
     ]
    },
+   "id": "statue-rock",
+   "text": "A solid rock platform with a statue on it, just inside the middle west arch of the great hall. It slopes up from the arch to about 2 yalm over the hall floor. The data also has floor at -0.2 inside the rock: that is the red patch in the cover, not a hidden way. The game's map does not draw the platform. The wall lines have none for it.",
    "for": [
     "cartographer",
     "reviewer"
@@ -39,8 +49,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "rock-pillars",
-   "text": "The round shapes in the great hall are thick rock pillars, cut about 3 yalm over the floor; the smooth discs at (236, 254.5) and (239.5, 274.5) are lower rocks. The small grey octagons are thin fire stands. The game's map draws none of them. The wall lines have only scraps for the two discs.",
    "applies_to": {
     "box": [
      227,
@@ -49,16 +57,16 @@
      285
     ]
    },
+   "id": "rock-pillars",
+   "text": "The round shapes in the great hall are thick rock pillars, cut about 3 yalm over the floor; the smooth discs at (236, 254.5) and (239.5, 274.5) are lower rocks. All of them are solid: no floor inside, no holes or pits. The small grey octagons are thin fire stands. The game's map draws none of them. The wall lines have only scraps for the two discs.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "pilaster-gaps",
-   "text": "The corridor walls are straight. The small white notches along them are wall pillars cut open by the trim, and the wall lines break at each one. Draw the wall through, as the game's map does.",
    "applies_to": {
     "box": [
      166,
@@ -67,6 +75,8 @@
      332
     ]
    },
+   "id": "pilaster-gaps",
+   "text": "The corridor walls are straight. The small white notches along them are wall pillars cut open by the trim, and the wall lines break at each one. Draw the wall through, as the game's map does.",
    "for": [
     "cartographer"
    ],
@@ -74,8 +84,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "corner-rooms",
-   "text": "Three small rooms, centres (296, 248), (280, 296) and (264, 280). The white holes and loose scraps at their corners are rock corner columns cut by the trim, not openings. The room at (264, 280) holds a statue on a raised stone. The game's map draws the three as round.",
    "applies_to": {
     "box": [
      259,
@@ -84,6 +92,8 @@
      301
     ]
    },
+   "id": "corner-rooms",
+   "text": "Three small rooms, centres (296, 248), (280, 296) and (264, 280). The white holes and loose scraps at their corners are rock corner columns cut by the trim, not openings. The room at (264, 280) holds a statue on a raised stone. The game's map draws the three as round.",
    "for": [
     "cartographer"
    ],
@@ -91,8 +101,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "lamps",
-   "text": "The dark dots along the middle of the corridors are fires and lamps, not holes in the floor.",
    "applies_to": {
     "box": [
      166,
@@ -101,6 +109,8 @@
      332
     ]
    },
+   "id": "lamps",
+   "text": "The dark dots along the middle of the corridors are fires and lamps, not holes in the floor.",
    "for": [
     "cartographer"
    ],
@@ -109,7 +119,7 @@
   },
   {
    "id": "east-stairs",
-   "text": "The east corridor climbs: the two dark bands near u 309 and 316 are stairs. The wall lines miss most of its sides from u 306 on; the walls run straight on to the end.",
+   "text": "One flight of stairs fills the east corridor from u 305 to 318, wall to wall, and climbs east from -0.2 to 7.8 yalm; flat floor before and after it. The two dark bands in the picture are only another stone on the same steps, not two flights. The wall lines miss most of the sides from u 306 on; the walls run straight on to the open end at u 320.",
    "applies_to": {
     "box": [
      300,
@@ -120,10 +130,66 @@
    },
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trap-door",
+   "text": "The door at (296, 260.5) is a real double door, 5 yalm wide (u 295 to 297), narrower than the corridor behind it. The white holes left and right of it are its frame cut by the trim, not openings. The brief has a trap door in the floor just south of it, at (296, 261.5). In the data the floor there is closed and level at -0.2, so the trim shows plain floor and no pit. This map has no floor below it.",
+   "applies_to": {
+    "box": [
+     294,
+     259,
+     299,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-ends",
+   "text": "The straight floor edges at (224, 216), (320, 248) and (288, 328) are where this map's data is cut at the passages to 151/6, 151/2 and 151/5. They are no walls. The trim ends there too; what lies past them is not in the pictures.",
+   "applies_to": {
+    "box": [
+     223,
+     212,
+     321,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ground-kinds",
+   "text": "What the pictures show of the ground: the great hall (box 227, 243, 269, 285) has earth with grass and moss, an uneven rock wall, and no ceiling in this map's data. The corridors and the three small rooms have bare brown ground of one texture with no paving to see, but straight walls of set stones. The choice of floor class is yours.",
+   "applies_to": {
+    "box": [
+     166,
+     212,
+     320,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
