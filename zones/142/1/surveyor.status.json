@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "side-tunnel",
-   "text": "A low side tunnel leaves the pool cave to the east, about 10 yalms long and 4 wide, a dead end. The game map leaves it out, but the data has walkable floor there and it is joined to the cave. The trim opens its roof with a lower cut. The wall preview gives no line round most of it: draw its two sides and its closed east end, open to the cave at the west.",
    "applies_to": {
     "box": [
      204.5,
@@ -31,6 +39,8 @@
      294.2
     ]
    },
+   "id": "side-tunnel",
+   "text": "A low side tunnel leaves the pool cave to the east, about 10 yalms long and 4 wide, a dead end. The game map leaves it out, but the data has walkable floor there and it is joined to the cave. The trim opens its roof with a lower cut. The wall preview gives no line round most of it: draw its two sides and its closed east end, open to the cave at the west.",
    "for": [
     "cartographer",
     "reviewer"
@@ -39,8 +49,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pool-west",
-   "text": "The dark flat patch is a pool with stalagmites standing in it. It lies below the floor round it and counts as unreached. brief.md lists it as water; `extract water` says no water shows, so the data does not agree with itself. The 3D view shows a dark flat surface. The game map has a faint darker patch there and no shore line. The short traced line inside its south part is no wall.",
    "applies_to": {
     "box": [
      186,
@@ -49,17 +57,17 @@
      294.5
     ]
    },
+   "id": "pool-west",
+   "text": "Water, not a pit: a shallow pool with stalagmites standing in it, its flat dark bed about 1 yalm below the floor round it, and nobody walks there. brief.md and `extract water` both show it as water (about 520 square yalms). The game map has a faint darker patch there and no shore line. The short traced line inside its south part is no wall.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "pool-east",
-   "text": "A second, smaller pool of the same kind, with stalagmites. The geomagnetic fount marker stands in it. The game map shows plain ground. The traced line on its north-east edge is a piece of its bank, not a wall.",
    "applies_to": {
     "box": [
      314,
@@ -68,27 +76,27 @@
      231.5
     ]
    },
+   "id": "pool-east",
+   "text": "A second, smaller pool of the same kind (about 220 square yalms), with stalagmites: also water in brief.md and in `extract water`, and no pit. The geomagnetic fount marker stands in it. The game map shows plain ground, and the last drawing followed that. The traced line on its north-east edge is a piece of its bank, not a wall.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
    "id": "rock-pillars",
-   "text": "White holes in the floor are rock pillars from floor to roof, cut open by the trim. The preview gives them no line. The game map draws those near (163.5, 309.5), (171.5, 308.5), (251, 283), (285, 229) and (317, 251); the one near (365, 189) it does not. Those near (163.5, 309.5) and (171.5, 308.5) are the largest.",
+   "text": "White holes in the floor are rock pillars from floor to roof, cut open by the trim. The preview gives them no line. The game map draws those near (163.5, 309.5), (171.5, 308.5), (251, 283), (285, 229) and (317, 251); the one near (365, 189) it does not. Those near (163.5, 309.5) and (171.5, 308.5) are the largest. Two larger rock masses also stand free in the floor, and the game map draws both: one beside the west pool, near (196.5, 285), and the long one near (241, 280). The preview gives both a line. None of these white shapes is a hole or pit in the ground.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "low-rise",
-   "text": "The single traced line in the middle of the large cave follows a low rise of the ground, about 1 yalm, with floor people walk on at both sides. The game map draws nothing there.",
    "applies_to": {
     "box": [
      298,
@@ -97,21 +105,24 @@
      238
     ]
    },
-   "for": [
-    "cartographer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "exit-tunnels",
-   "text": "The three exit tunnels run on past their zone lines to where the data ends: near (152, 295), (248, 239) and (344, 177). The game map stops a little earlier, near (148, 295), (255, 241) and (350, 174). The ends are open.",
+   "id": "low-rise",
+   "text": "The single traced line in the middle of the large cave runs along a long low rock, with floor people walk on all round it and none on it. The game map draws nothing there. The line is open; F002 settled that the rock has a closed ledge.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-tunnels",
+   "text": "The three exit tunnels run on past their zone lines to where the data ends: near (152, 295), (248, 239) and (344, 177). The game map stops a little earlier, near (148, 295), (255, 241) and (350, 174). The ends are open. The style guide (E-02) draws the way past an exit as far as the game map draws it, so the last piece of floor in the data need not be drawn.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   },
   {
    "id": "removed-roof",
