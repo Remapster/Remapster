@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dfa04603979760b052716a71cc2e93c7f37a8fe0",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg holds no shapes on purpose. The game map shows no water, building or landmark besides the three pits, which compose fills. The climbs at the north-west bend and in the east tunnel are bare rock slopes without treads, so they are ramps (F-08). Lava shows only as thin cracks in the rock everywhere, and the game map draws none.",
+   "applies_to": {
+    "box": [
+     354,
+     608,
+     1556,
+     1384
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollow-no-arrow",
+   "text": "The two ledges at the hollow in the west of the hall have no red arrow. By the brief the ground slopes down between them at about (806,1124), so the drop is not the only way in or out; an arrow of 112 px would also cover the hollow, which is about 50 px wide.",
+   "applies_to": {
+    "box": [
+     762,
+     1100,
+     816,
+     1158
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label-place",
+   "text": "Yuhtunga Jungle stands on two lines as on the game map, but about 70 px higher and centred under the arrow: at the printed place the grid line y 1088 runs between its two lines.",
+   "applies_to": {
+    "box": [
+     298,
+     972,
+     475,
+     1061
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dfa04603979760b052716a71cc2e93c7f37a8fe0",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   },
+   "outputs": {
+    "decor.svg": "b3314d335426b19030232f5f2687d6988e3943ab",
+    "labels.json": "2879fb0fe818b8780e7107e932070905a496ce77"
+   }
+  }
+ ]
+}
