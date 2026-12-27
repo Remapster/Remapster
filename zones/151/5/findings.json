@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "151/5",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -24,6 +24,28 @@
     "H-9": "south gate of the garden, open and faded; clean"
    },
    "summary": "The map reads well: a light gallery round a darker garden with its pool, island and tower, and the shapes follow the data and the game's map. The ways out west and south and the bridge to the east room are open. One dashed wall under the gallery stops short, a blemish."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:42Z",
+   "reviewed": {
+    "decor.svg": "f3e3f17ea6870fc58a7b428a0f6be8124071351b",
+    "drawing.svg": "12b1982e8589d54c9811fc46d46631d219b117af",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0139f8abd23af123732c2be0ee6ac3b47a5bdbb8"
+   },
+   "coverage": {
+    "G-7": "only the way west to 151/2: open, dashed sides, fades out; clean",
+    "H-7": "north gallery, closed towers, north-west chamber and the stream to the gallery's edge; walls join",
+    "G-8": "the garden's west passage runs on, solid beside the chamber, then dashed and fading; a very faint joint at x 948, in the same finding",
+    "H-8": "west garden passage now dashed right up to wall-5; pool, island, trunk and closed towers clean",
+    "H-9": "south gate to 151/15 open, dashed sides, fades out; its laid floor is shaded as dark as the garden's edge, raised for compose",
+    "I-7": "north-east chamber and the two closed towers; walls join, gallery open to the chamber",
+    "I-8": "east gallery, pond neck, island bridge open to the garden, long bridge open through door _476",
+    "J-8": "east chamber closed at its end, two small braziers; clean"
+   },
+   "summary": "The map has today's looks: a light laid gallery round a darker natural garden, a green pond with a thin edge, tapered or joined walls, and ways out that run on and fade. Shapes follow the data and the game map, every way is open, and there is no hole, pit, exit or name to draw. The dashed wall of the west passage now joins; only a faint tone step at two passage mouths is left."
   }
  ],
  "findings": [
@@ -42,7 +64,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "dashed north wall of the west passage stops short",
@@ -65,6 +87,45 @@
       "wall-tba5cb",
       "wall-t3942e"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tba5cb now goes on dashed from (980, 1050) to wall-5 at (966, 1050), thin only under the closed tower, and wall-t3942e meets wall-6 on the south side."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-9/d1",
+   "box": [
+    1048,
+    1079,
+    1064,
+    1116
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4",
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "tone step at the mouths of the two garden passages",
+   "text": "floor-3, the way past the south gate, is laid floor (rm-f-floor_built), but it comes out as dark as the darkest edge of the garden, and a slightly darker band about 1.5 px high lies across the mouth at y 1080 to 1082. By F-01 the darker edge does not go on over laid floor or across an open mouth, and by E-02 the floor goes on without a seam. Right would be: the tone runs through the mouth evenly and fades out, with no band. Also in: G-8, where a faint upright band shows at x 948 to 950, between floor-6 and floor-4. Seen only when zoomed in; the ways read as open.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
