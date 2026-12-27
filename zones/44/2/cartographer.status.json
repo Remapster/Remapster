@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,7 +115,7 @@
   },
   {
    "id": "coast",
-   "text": "The coast is taken from the outer edge of the rock in the texture. Sea lies between the outer and the inner coast line; nobody walks there. The four beaches have a wall line at the water as the shore; the shallows in front of the north, east and west beaches are water.",
+   "text": "The coast is the edge of the land seen from above, with the grassy cliff tops, as on the game map and on map 44/1, and has the same points as there. The island trim has those tops cut away, so its texture shows sea and dark rock on land up to about 20 px behind the line. Sea lies between the outer and the inner coast line; nobody walks there. The beaches have a wall line at the water as the shore; the shallows in front of the north, east and west beaches are water.",
    "applies_to": {
     "box": [
      640,
@@ -117,7 +134,7 @@
   },
   {
    "id": "coast-closed-by-hand",
-   "text": "In four places the data cuts the sea off square. There the coast is closed by hand after the game map: the south ends of the west and east bays (854,1311 and 1234,1316), and the tops of the two southern bays (898,1296 and 1194,1337).",
+   "text": "The data cuts the sea off square at the south ends of the west and east bays and of the two southern bays. There the coast runs as on the game map and map 44/1, not along the edges of the data.",
    "applies_to": {
     "box": [
      820,
@@ -136,7 +153,7 @@
   },
   {
    "id": "sea-open-ends",
-   "text": "The coast ends open on purpose at the north mouth (960,744 and 1092,744) and at the west channel (662,1152 and 662,1210), about where the game map lets the sea fade. The data has more sea beyond, and an isle at 612,1212, that the game map leaves out. Let the water fade there.",
+   "text": "The coast ends open on purpose at the north mouth (960,745 and 1087,745) and at the west channel (648,1154 and 647,1207), about where the game map lets the sea fade. The data has more sea beyond, and an isle at 612,1212, that the game map leaves out. Let the water fade there.",
    "applies_to": {
     "box": [
      600,
@@ -155,7 +172,7 @@
   },
   {
    "id": "isles",
-   "text": "Ten small isles are drawn as closed coast lines; they are land in the sea, not holes. A tiny rock at 904,949 and one at 1062,764 are left out, as the game map does not show them. Nobody reaches them, so their lines are lighter.",
+   "text": "Eight small isles are drawn as closed coast lines; they are land in the sea, not holes. Two more, at 1329,1092 and 904,1318, touch the land and are part of the coast. A tiny rock at 904,949 and one at 1062,764 have no line of their own, as the game map does not show them. Nobody reaches the isles, so their lines are lighter.",
    "applies_to": {
     "box": [
      760,
@@ -239,6 +256,21 @@
    },
    "outputs": {
     "drawing.svg": "b9aa0d0aeb4753e28690c08c07603bb031e34335"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+   },
+   "outputs": {
+    "drawing.svg": "23d933e12b2adb39fdb27ee988bdd7a12b4f458e"
    }
   }
  ]
