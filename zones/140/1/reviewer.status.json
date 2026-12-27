@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -89,8 +89,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8402b737892e701df45501272b41e26b81de114d",
+      "drawing.svg": "b6b0be671f118dbfa269c03bc69b4fd2e67dcc3b",
+      "labels.json": "ce018aadad80be372f951089f4b54c036ba90fa1",
+      "map.svg": "a3aa025560e11c5a8a8f22a357e76275ddc7a1a6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "D-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The river's bank lines are cut off square at its three ends"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+      "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+      "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+     },
+     "cartographer": {
+      "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+      "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+      "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+      "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+      "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+     },
+     "decorator": {
+      "drawing.svg": "b6b0be671f118dbfa269c03bc69b4fd2e67dcc3b",
+      "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+      "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+      "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+      "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+      "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -103,6 +153,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

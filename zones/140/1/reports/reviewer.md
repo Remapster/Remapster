@@ -1,17 +1,15 @@
-# Review r0 of 140/1, Ghelsba Outpost
+# Review r1 of 140/1, Ghelsba Outpost
 
-The map is close to done. Two faults send it back to the cartographer: a ledge in H-8 that stops short and seems to open a way (high), and a tongue of the plateau in I-8 that is missing (medium). Five low findings are blemishes.
+The six findings for the cartographer and the decorator are fixed, and I found nothing new. One low finding stays open for the editors: the river's bank lines end square (F007).
 
 ## Unsure
 
-- **The drop in H-8.** People may be able to jump down there from the west camp's strip into the ravine. If so, it is a one-way drop and would want a red arrow (E-09). The data I have does not say, so I ask only for the line.
-- **The two hooks at rock spurs (F-7, F-9).** The data counts the slopes behind them as walkable, while the game map bends the wall out round them. I follow the game map, at low severity.
-- **The round cave and tunnel in the north (I-5).** The game map does not show them. The surveyor says players reach them; I took that from the data and did not test it.
-- **The river's ends.** The style guide asks for a taper on wall lines that end in the open. Whether it also means the lighter bank lines is for the editors.
+- **The drop in H-8.** The ledge is closed now. People may still be able to jump down there; if so, it would want a red arrow (E-09). The data I have does not say.
+- **The gap north of the round hut (F-9).** The line round the rock spur leaves a gap of a few px to the hut. The walkable floor shows no way through it, but it leads only to the pocket at the hut's west door, which people reach through the hut. I did not raise it.
+- **The round cave and tunnel in the north (I-5).** The game map does not show them. That players reach them is from the data; I did not test it.
+- **The river's ends (F007).** Whether the taper of W-10 also means the lighter bank lines is for the editors.
 
-## Checked and fine
+## Checked
 
-- The bowl in the south-west is closed: the 3D view shows a palisade right across it, though the game map draws it open.
-- The loose end of wall-te3d93 in I-6 is the end of a real drop.
-- reach lists only places that are meant; the handoffs' reasons hold.
-- drops lists 229 spots without a line. I looked at the tallest and at those in the places I questioned, not at each one. Those I looked at are mostly banks, tents, rocks and slopes; the one that matters is the ledge in H-8.
+- reach lists only places that are meant, and all three exits are reached. The three loose ends left are the end of a real drop (wall-te3d93) and the river's west end.
+- drops still lists 226 spots beside walked floor without a line. I did not look at each one.

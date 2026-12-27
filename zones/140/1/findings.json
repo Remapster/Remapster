@@ -54,6 +54,56 @@
     "J-12": "way fades out, arrow to West Ronfaure starts below its end; clean"
    },
    "summary": "The map follows the game map and the data well: ways, bridges, tunnels, exits, water and labels are right and easy to read. Two faults need the cartographer: the ledge at the end of the west camp's strip stops short, so a way seems to lead into the ravine where there is a drop, and a tongue of the plateau in I-8 is not drawn. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:45Z",
+   "reviewed": {
+    "decor.svg": "8402b737892e701df45501272b41e26b81de114d",
+    "drawing.svg": "b6b0be671f118dbfa269c03bc69b4fd2e67dcc3b",
+    "labels.json": "ce018aadad80be372f951089f4b54c036ba90fa1",
+    "map.svg": "a3aa025560e11c5a8a8f22a357e76275ddc7a1a6"
+   },
+   "coverage": {
+    "G-5": "as before; tents clear of the wall",
+    "H-5": "as before; upper path and blind cave mouth open",
+    "G-6": "as before; way south and cave mouth open",
+    "H-6": "tunnel's west side is split anew and looks the same; mouth open; clean",
+    "I-5": "tunnel is split where the upper path covers it and looks as before; clean",
+    "J-5": "as before; river between light banks",
+    "I-6": "round hill is now open where both bridges land, its outline joins the bridge sides; clean",
+    "J-6": "as before; river bank and wall join",
+    "F-6": "as before; camp edge right",
+    "F-7": "the line goes all round the spur and meets the wall on both sides; clean",
+    "G-7": "west mouth of the tunnel is open, dashes start at the plateau's edge as before; clean",
+    "I-7": "tunnel's east mouth open, bridge joins plateau and hill, tent.7 close to the plateau's edge but clear; clean",
+    "J-7": "as before; river bend and tent",
+    "D-8": "river end is as before, bank lines still cut square (F007)",
+    "E-8": "as before; river runs on evenly",
+    "F-8": "as before; land bridge and ledge right",
+    "G-8": "path wall now closes at the plank bridge, water edge begins at its corner, ledge runs on; clean",
+    "H-7": "tunnel reads whole now, tent.6 stands clear inside it; clean",
+    "H-8": "ledge wall-t072fc meets the plateau's edge, no false way left; clean",
+    "I-8": "plateau's tongue is drawn to its tip and joins the hill's wall; one faint dash under it is the covered wall; clean",
+    "J-8": "as before; bridge and way to Fort Ghelsba right",
+    "J-9": "rock has a rounded uneven outline now; bridge open; clean",
+    "K-9": "as before; bank lines still end square (F007)",
+    "F-9": "line goes round the spur and meets the wall; the narrow gap to the hut leads only to the pocket at its west door, which people reach through the hut, so it misleads nobody",
+    "G-9": "rock is rounded and uneven now; clean",
+    "F-10": "as before; bowl closed by the palisade",
+    "G-10": "tent.11 clear of wall and rock, small rock rounded; clean",
+    "H-9": "as before; river, way into the woods and blind cave right",
+    "I-9": "as before; river and east camp's edge join",
+    "H-10": "as before; trees clear of the walls",
+    "I-10": "as before; way south-east open",
+    "G-11": "as before; way, arrow and label to Yughott Grotto right",
+    "H-11": "as before; covered way fades west",
+    "I-11": "as before; way back west open",
+    "J-10": "tent.10 clear of the wall and the rock; clean",
+    "J-11": "as before; way south goes on under rock"
+   },
+   "summary": "All six findings for the roles are put right: the ledge in H-8 closes the false way, the plateau's tongue is drawn, both rock spurs have a whole outline, and the tents and rocks read well. Nothing new is wrong. Only the square ends of the river's bank lines are left, for the editors."
   }
  ],
  "findings": [
@@ -74,7 +124,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-t5b9c7 is a loose hook at the rock spur",
@@ -97,6 +147,13 @@
       "wall-t5b9c7",
       "wall-t98b17"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t5b9c7 and wall-t98b17 go all round their spurs and meet the west wall on both sides, as on the game map; keeping the floor on top is right, as the data lets people climb there"
     }
    ]
   },
@@ -115,7 +172,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The first piece of wall-14 is a light water edge beside walked floor",
@@ -138,6 +195,13 @@
       "wall-14",
       "wall-t6b39a.3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the piece up to (886,1004) is a wall now and joins wall-ta12aa; the water edge begins at that corner"
     }
    ]
   },
@@ -157,7 +221,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The plateau's tongue at its south-east corner is not drawn",
@@ -183,6 +247,13 @@
       "floor-25",
       "floor-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the tongue is drawn to its tip at (1144,1034) and joins the hill's wall; the low ground stops at its north side"
     }
    ]
   },
@@ -202,7 +273,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledge wall-t072fc stops short and opens a way that is a drop",
@@ -224,6 +295,13 @@
      "changed": [
       "wall-t072fc"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t072fc ends on the plateau's edge at (980,980), so no way seems to lead down there"
     }
    ]
   },
@@ -245,7 +323,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four tents stand on lines",
@@ -270,6 +348,13 @@
       "tent.10",
       "tent.11"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all four tents stand clear of walls and dashes, and the tunnel's outline reads whole"
     }
    ]
   },
@@ -290,7 +375,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The three rocks look like built shapes",
@@ -314,6 +399,13 @@
       "rock.south-camp-small",
       "rock.east-camp"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the three rocks have rounded, uneven outlines at the same places"
     }
    ]
   },
@@ -349,6 +441,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the bank lines at D-8 and K-9 still end square, and nothing changed at I-5; it is low and waits for the editors"
     }
    ]
   }
