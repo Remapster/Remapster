@@ -213,6 +213,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "floor-5 now ends in the south, open at y 872. The arrow starts there, at (608,873), and points south. It is short, so that its head ends at y 897, above the lower cave. The name stands to the left of it, clear of both caves.",
+     "changed": [
+      "exit.zone_line:z1qk"
+     ]
     }
    ]
   },
@@ -371,6 +381,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The ring has a radius of 5.5 in place of 8, and its centre is 1 px further north, at (1312,1068): with 6 at the old centre the two strokes would still all but touch. Floor now shows between ring and wall. Two circles merge into a blot at this size, so the inner one is now a dot.",
+     "changed": [
+      "cauldron",
+      "cauldron.inner"
+     ]
     }
    ]
   },
