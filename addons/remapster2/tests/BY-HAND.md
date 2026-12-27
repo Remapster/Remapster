@@ -101,3 +101,4 @@ On a real Windows, with each launcher that you have.
 | Look into your folder `themes` after the first start. Delete `paper.zip` while the map runs, then reload the addon. | It is there after the start. The look does not change when it goes, chat says so once, and the reload brings it back. |
 | Change a colour in `paper.zip` and reload. Then type `rmap reset`. | The other colour shows, and the file is still yours after a reload and a reset. |
 | Put a text file with the name `paper.zip` into its place and reload. | The map looks as at the start. Chat has one line, and the console of Windower (on Ashita the newest file in `logs`) says which file and why. |
+| Copy `tests/themes/looks` into your folder `themes`. Choose `night` for the minimap and `blueprint` for the full map, open and close the full map a few times, and go to Dynamis. | Each has its own colours at once or within a second, with no piece of the other look in it. Dynamis is violet on the minimap. |

@@ -9,15 +9,11 @@
 //! ```
 //! Every file is one zstd frame with its checksum, so a damaged file is found when it is unpacked.
 //! Map places are map units: 0 to 512 across the map, x right, y down.
-use crate::{
-    read::Colour,
-    state::{Layer, Name},
-    work::MapId,
-};
+use crate::{map_look::Tone, state::Layer, work::MapId};
 use serde::Deserialize;
 use std::collections::BTreeMap;
 
-pub const FORMAT: u32 = 3;
+pub const FORMAT: u32 = 4;
 /// The width and height of a map in map units.
 pub const UNITS: f32 = 512.0;
 pub const SHEET: Bounds = [0.0, 0.0, UNITS, UNITS];
@@ -32,12 +28,9 @@ pub struct Index {
     /// are no ordinary way to walk.
     #[serde(default)]
     pub kinds: BTreeMap<String, Kind>,
-    /// By the name that zones have. A pack from before has none, and its maps no paper.
-    #[serde(default, rename = "themes")]
-    pub tones: BTreeMap<String, Tone>,
-    /// Of every zone that has another tone than the normal one, with or without a map.
-    #[serde(default, rename = "zone_themes")]
-    pub zone_tones: BTreeMap<u16, String>,
+    /// Of every zone that has another one than the normal one, with or without a map.
+    #[serde(default)]
+    pub tones: BTreeMap<u16, Tone>,
 }
 
 impl Index {
@@ -45,42 +38,10 @@ impl Index {
     pub fn has(&self, id: MapId) -> Option<bool> {
         self.zones.get(&id.zone).map(|z| z.maps.contains_key(&id.map))
     }
-}
 
-/// The paper that a zone's maps lie on, and how the colours of a normal map become those of the tone.
-#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
-pub struct Tone {
-    /// The colour of the paper without its stains, on which the maps are drawn.
-    #[serde(deserialize_with = "colour")]
-    pub paper: Colour,
-    /// A colour's new red, green and blue, from 0 to 1, are its old ones times the first three, plus the fourth.
-    pub tint: Option<[[f32; 4]; 3]>,
-}
-
-fn colour<'de, D: serde::Deserializer<'de>>(from: D) -> Result<Colour, D::Error> {
-    let text = String::deserialize(from)?;
-    Colour::new(&text).ok_or_else(|| serde::de::Error::custom("no colour"))
-}
-
-impl Tone {
-    pub const NORMAL: &str = "default";
-
-    pub fn change(&self, colour: Colour) -> Colour {
-        let Some(tint) = self.tint else { return colour };
-        let [r, g, b, a] = colour.0;
-        let old = [r, g, b].map(|c| f32::from(c) / 255.0);
-        let [r, g, b] = tint.map(|[r, g, b, more]| {
-            ((r * old[0] + g * old[1] + b * old[2] + more).clamp(0.0, 1.0) * 255.0).round() as u8
-        });
-        Colour([r, g, b, a])
-    }
-}
-
-impl Index {
-    /// Of a zone, whether it has a map or not. `None` in a pack from before there were tones.
-    pub fn tone(&self, zone: u16) -> Option<(Name, Tone)> {
-        let name = self.zone_tones.get(&zone).map_or(Tone::NORMAL, |name| name);
-        self.tones.get(name).map(|tone| (Name::new(name), *tone))
+    /// Of a zone, whether it has a map or not.
+    pub fn tone(&self, zone: u16) -> Tone {
+        self.tones.get(&zone).copied().unwrap_or_default()
     }
 }
 
@@ -158,6 +119,9 @@ pub struct Label {
     pub rotate: f32,
     pub opacity: f32,
     pub style: BTreeMap<String, String>,
+    /// The name of its colour, as the shapes of a map have it: `way_out`.
+    #[serde(default)]
+    pub colour: String,
     pub lines: Vec<Line>,
     /// The higher one stays when two overlap.
     pub priority: u8,
@@ -176,7 +140,6 @@ pub struct Line {
 pub struct Leader {
     pub label: String,
     pub points: Vec<[f32; 2]>,
-    pub colour: String,
     pub opacity: f32,
     pub width: f32,
     pub start: Option<LeaderStart>,
@@ -186,7 +149,6 @@ pub struct Leader {
 pub struct LeaderStart {
     pub r: Option<f32>,
     pub points: Option<Vec<[f32; 2]>>,
-    pub colour: String,
     pub opacity: f32,
 }
 

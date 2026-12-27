@@ -5,6 +5,7 @@ use rm_core::{
     Core,
     draw::*,
     input,
+    map_look::{Looks, MapLook, Tone},
     pack::MapData,
     pins::{Change, Pin},
     settings::{Choice, Settings},
@@ -59,6 +60,8 @@ minimap = ["travel", "players", "party"]
     include_str!("../../../../tests/themes/chalk/chalk/fullmap/theme.toml"),
     "\n# next file\n",
     include_str!("../../../../tests/themes/chalk/chalk/compass/theme.toml"),
+    "\n# map.toml\n",
+    include_str!("../../../../tests/themes/chalk/chalk/map.toml"),
 );
 pub const SCREEN: [u32; 2] = [1920, 1080];
 
@@ -71,13 +74,9 @@ pub fn index() -> Done {
     index_of("")
 }
 
-/// The same with two tones: zone 9 is in the colours as we ship them, and the zones 10 and 11 in half of them.
+/// The same with two tones: the zones 10 and 11 are of Dynamis.
 pub fn themed() -> Done {
-    index_of(
-        r##""themes": { "default": { "paper": "#edd08e" },
-            "past": { "paper": "#776847", "tint": [[0.5, 0, 0, 0], [0, 0.5, 0, 0], [0, 0, 0.5, 0]] } },
-            "zone_themes": { "10": "past", "11": "past" },"##,
-    )
+    index_of(r##""tones": { "10": "dynamis", "11": "dynamis" },"##)
 }
 
 fn index_of(tones: &str) -> Done {
@@ -91,7 +90,7 @@ fn index_of(tones: &str) -> Done {
     );
     Done::Index(
         serde_json::from_str(&format!(
-            r#"{{ "format": 3, {tones} "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
+            r#"{{ "format": 4, {tones} "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
                 "kinds": {{ "homepoint_1": {{ "icon": "home", "layer": "travel", "name": "Home Point #1" }},
                     "inn": {{ "icon": "bed", "layer": "shops", "name": "Inn" }} }} }}"#
         ))
@@ -118,12 +117,23 @@ fn data(map: MapId) -> MapData {
         _ => String::new(),
     };
     let text =
-        format!(r#"{{ "format": 3, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}] }}"#);
+        format!(r#"{{ "format": 4, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}] }}"#);
     serde_json::from_str(&text).unwrap()
+}
+
+/// After this a text such as `PAPER` can have the `map.toml` of a theme.
+pub const MAP_LOOK: &str = "\n# map.toml\n";
+
+fn looks(text: &str) -> Looks {
+    let Some((_, own)) = text.split_once(MAP_LOOK) else { return MapLook::all_ours().clone() };
+    let mut look = MapLook::ours(Tone::Normal).clone();
+    assert_eq!(look.read(own), []);
+    Tone::ALL.map(|_| look.clone())
 }
 
 /// The settings and the theme of a widget, from a text such as `PAPER`.
 pub fn parts(text: &str, widget: Widget) -> (Settings, Theme) {
+    let text = text.split(MAP_LOOK).next().unwrap();
     let files: Vec<_> = text.split("\n# next file\n").collect();
     let (mut settings, mut theme) = (Settings::default(), Theme::ours(widget));
     assert_eq!(settings.read(files[0]), vec![]);
@@ -142,7 +152,9 @@ pub fn read(minimap: &str, fullmap: &str) -> Files {
     let worn = PerWidget::new(|w| {
         let text = if w == Widget::Minimap { minimap } else { fullmap };
         let of = if text.contains("Uncial") { choice("chalk/chalk") } else { Choice::default() };
-        Worn { of, theme: Arc::new(parts(text, w).1), pictures: 1 + u32::from(!of.is_ours()) }
+        let looks = Arc::new(looks(text));
+        let theme = Arc::new(parts(text, w).1.on(&looks[0]));
+        Worn { of, theme, looks, pictures: 1 + u32::from(!of.is_ours()) }
     });
     let settings = parts(minimap, Widget::Minimap).0;
     let packs = ["paper/paper", "chalk/chalk"].map(|name| {
@@ -237,7 +249,7 @@ impl Worker {
         }
         if self.paper != wanted.paper.version {
             self.paper = wanted.paper.version;
-            self.papers = if wanted.paper.tone.is_some() && !self.no_paper { PAPER_PARTS } else { 0 };
+            self.papers = if wanted.paper.look.is_some() && !self.no_paper { PAPER_PARTS } else { 0 };
         }
         self.sent.retain(|(n, _)| *n > wanted.received);
         let next = wanted.tiles.iter().find(|t| !self.sent.iter().any(|(_, s)| s == *t));

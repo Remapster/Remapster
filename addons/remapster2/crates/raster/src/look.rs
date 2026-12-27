@@ -10,6 +10,7 @@ use resvg::usvg::{
     fontdb::{Database, Source},
 };
 use rm_core::{
+    map_look::{Looks, MapLook, Tone},
     read::Mistake,
     theme::{MORE_COLOURS, Theme, Tint},
     widget::Widget,
@@ -66,7 +67,7 @@ pub struct Content {
     pub shown: PathBuf,
     /// What it had when nothing was wrong with it: maybe older than the file is now.
     pub good: Option<Bytes>,
-    /// Of a `theme.toml`: what is in it now, which can have a mistake.
+    /// Of a text such as `theme.toml`: what is in it now, which can have a mistake.
     pub now: Option<Bytes>,
     pub mistake: Option<Mistake>,
     weight: usize,
@@ -85,7 +86,7 @@ impl Content {
             // One of ours that nobody changed, in our package or in a copy: it is in memory already, and nothing is wrong with it.
             Ok(bytes) if let Some(ours) = same(&bytes) => {
                 (content.good, content.weight) = (Some(Bytes::Ours(ours)), 0);
-                content.now = (kind(key) == Some(Kind::Theme)).then_some(Bytes::Ours(ours));
+                content.now = is_text(key).then_some(Bytes::Ours(ours));
                 return content;
             }
             Ok(bytes) if kind(key) == Some(Kind::Font) => match guarded(|| Ok(font::tamed(bytes))) {
@@ -95,7 +96,10 @@ impl Content {
             Ok(bytes) => Bytes::Read(Arc::new(bytes)),
             Err(says) => return Self { mistake: Some(Mistake { line: 0, says }), ..content },
         };
-        if kind(key) == Some(Kind::Theme) {
+        if let Some(says) = strange_zones(key) {
+            return Self { mistake: Some(Mistake { line: 0, says }), ..content };
+        }
+        if is_text(key) {
             content.now = Some(bytes); // whether that is good depends on what is below it
             return content;
         }
@@ -105,6 +109,23 @@ impl Content {
         }
         content
     }
+}
+
+fn is_text(key: &str) -> bool {
+    matches!(kind(key), Some(Kind::Theme | Kind::Map))
+}
+
+/// The file with the colours of the maps of a tone.
+fn map_file(tone: Tone) -> String {
+    if tone == Tone::Normal { "map.toml".into() } else { format!("map-{}.toml", tone.name()) }
+}
+
+/// What is wrong with the name of a file such as map-dynamics.toml.
+fn strange_zones(key: &str) -> Option<String> {
+    let name = key.rsplit('/').next().unwrap_or(key);
+    let strange = kind(key) == Some(Kind::Map) && !Tone::ALL.iter().any(|(_, tone)| map_file(*tone) == name);
+    let all: Vec<_> = Tone::ALL.iter().map(|(_, tone)| map_file(*tone)).collect();
+    strange.then(|| format!("The map knows no zones for this file. Its name can be one of these: {}.", all.join(", ")))
 }
 
 /// What we have at the same place of our pack.
@@ -198,8 +219,85 @@ pub struct Of<'a> {
     pub base: Option<&'a str>,
 }
 
-/// Puts the theme of a widget together. Also gives the files with a mistake, and those texts that have none.
-pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<String>) {
+/// The theme of a widget.
+pub struct Composed {
+    /// With the colours of the maps in the normal one of `looks`.
+    pub theme: Theme,
+    pub looks: Looks,
+    pub look: Look,
+    /// The files with a mistake.
+    pub wrong: Vec<Wrong>,
+    /// The texts that have none.
+    pub good: Vec<String>,
+}
+
+/// Reads a text over what is below it. `None`: there is no such file. What is there with a mistake counts only when there is nothing
+/// better.
+fn over<T>(
+    files: &Contents,
+    key: String,
+    read: impl Fn(&str) -> (T, Vec<Mistake>),
+    (wrong, good): (&mut Vec<Wrong>, &mut Vec<String>),
+) -> Option<T> {
+    let content = files.get(&key)?;
+    let read = |bytes: &Bytes| {
+        let (next, mut mistakes) = read(&String::from_utf8_lossy(bytes.as_ref()));
+        mistakes.sort_by_key(|m| m.line);
+        (next, mistakes)
+    };
+    let now = content.now.as_ref().map(read);
+    let mistakes = match (&now, &content.mistake) {
+        (Some((_, mistakes)), _) => mistakes.clone(),
+        (None, mistake) => mistake.iter().cloned().collect(),
+    };
+    if mistakes.is_empty() {
+        good.push(key);
+    }
+    let next = match &content.good {
+        Some(before) if !mistakes.is_empty() => Some(read(before).0),
+        _ => now.map(|(next, _)| next),
+    };
+    if let Some(mut first) = mistakes.first().cloned() {
+        first.says += &match mistakes.len() - 1 {
+            0 => String::new(),
+            1 => " There is one more mistake below it.".into(),
+            n => format!(" There are {n} more mistakes below it."),
+        };
+        wrong.push((content.shown.clone(), first));
+    }
+    next
+}
+
+/// How the maps look in a theme. `folders`: from the nearest. A theme that has a normal look of its own has that in all zones for
+/// which it has no other one; ours would not go with it.
+fn looks(files: &Contents, folders: &[String], to: (&mut Vec<Wrong>, &mut Vec<String>)) -> Looks {
+    let (wrong, good) = to;
+    let has = |tone: Tone| folders.iter().any(|folder| files.contains_key(&format!("{folder}/{}", map_file(tone))));
+    let mut of = |tone: Tone, below: &MapLook| {
+        let mut look = below.clone();
+        for folder in folders.iter().rev() {
+            let read = |text: &str| {
+                let mut next = look.clone();
+                let mistakes = next.read(text);
+                (next, mistakes)
+            };
+            look = over(files, format!("{folder}/{}", map_file(tone)), read, (&mut *wrong, &mut *good)).unwrap_or(look);
+        }
+        look
+    };
+    let normal = of(Tone::Normal, MapLook::ours(Tone::Normal));
+    Tone::ALL.map(|(_, tone)| match tone {
+        Tone::Normal => normal.clone(),
+        _ if has(Tone::Normal) => {
+            let sheet = if has(tone) { tone } else { Tone::Normal };
+            of(tone, &normal.with_sheet(Some(sheet)))
+        }
+        _ => of(tone, MapLook::ours(tone)),
+    })
+}
+
+/// Puts the theme of a widget together.
+pub fn compose(widget: Widget, of: Option<Of>) -> Composed {
     let empty = Contents::new();
     let files = of.map_or(&empty, |of| of.files);
     // The folders, from the nearest: those of the pack and then those of its base.
@@ -210,9 +308,10 @@ pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<
     let inside = |folder: &str, wanted: &[Kind]| {
         let start = format!("{folder}/");
         let all = files.range(start.clone()..).take_while(move |(key, _)| key.starts_with(&start));
-        let of_it = folder.split('/').count() + 2;
+        // The looks of the maps lie in it, and everything else in a folder icons or fonts.
+        let of_it = |k: Kind| folder.split('/').count() + if k == Kind::Map { 1 } else { 2 };
         let all: Vec<_> = all
-            .filter(|(key, _)| key.split('/').count() == of_it && kind(key).is_some_and(|k| wanted.contains(&k)))
+            .filter(|(key, _)| kind(key).is_some_and(|k| wanted.contains(&k) && key.split('/').count() == of_it(k)))
             .collect();
         all
     };
@@ -253,13 +352,10 @@ pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<
 
     let mut theme = Theme::ours(widget);
     for (n, folder) in folders.iter().flatten().enumerate().collect::<Vec<_>>().into_iter().rev() {
-        let key = format!("{folder}/theme.toml");
-        let Some(content) = files.get(&key) else { continue };
         let of = n.is_multiple_of(2).then_some(widget);
-        let read = |bytes: &Bytes| {
+        let read = |text: &str| {
             let mut next = theme.clone();
-            let text = String::from_utf8_lossy(bytes.as_ref());
-            let mut mistakes = next.read(&text, of).0;
+            let mut mistakes = next.read(text, of).0;
             let names = |theme: &Theme| [("text", theme.text.font.clone()), ("names", theme.names.font.clone())];
             for ((section, font), (_, before)) in names(&next).into_iter().zip(names(&theme)) {
                 if font == before || families.contains(&font.to_lowercase()) || section == "names" && font.is_empty() {
@@ -270,35 +366,20 @@ pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<
                     "\"font\" needs the name of a font whose file is in the folder fonts: {}. Now it is \"{font}\".",
                     all.into_iter().collect::<Vec<_>>().join(", ")
                 );
-                mistakes.push(Mistake { line: line_of(&text, section, "font"), says });
+                mistakes.push(Mistake { line: line_of(text, section, "font"), says });
                 *(if section == "text" { &mut next.text.font } else { &mut next.names.font }) = before;
             }
-            mistakes.sort_by_key(|m| m.line);
             (next, mistakes)
         };
-        let now = content.now.as_ref().map(read);
-        let mistakes = match (&now, &content.mistake) {
-            (Some((_, mistakes)), _) => mistakes.clone(),
-            (None, mistake) => mistake.iter().cloned().collect(),
-        };
-        if mistakes.is_empty() {
-            good.push(key);
-        }
-        // What is there with a mistake counts only when there is nothing better.
-        let next = match &content.good {
-            Some(before) if !mistakes.is_empty() => Some(read(before).0),
-            _ => now.map(|(next, _)| next),
-        };
-        theme = next.unwrap_or(theme);
-        if let Some(mut first) = mistakes.first().cloned() {
-            first.says += &match mistakes.len() - 1 {
-                0 => String::new(),
-                1 => " There is one more mistake below it.".into(),
-                n => format!(" There are {n} more mistakes below it."),
-            };
-            wrong.push((content.shown.clone(), first));
-        }
+        theme = over(files, format!("{folder}/theme.toml"), read, (&mut wrong, &mut good)).unwrap_or(theme);
     }
+    let folders = folders.concat();
+    for (key, content) in folders.iter().flat_map(|folder| inside(folder, &[Kind::Map])) {
+        let strange = content.mistake.clone().filter(|_| strange_zones(key).is_some());
+        wrong.extend(strange.map(|mistake| (content.shown.clone(), mistake)));
+    }
+    let looks = looks(files, &folders, (&mut wrong, &mut good));
+    let theme = theme.on(&looks[0]);
 
     let (css, fonts) = (theme.css(), svg::fonts(fonts));
     let (mut icons, mut weight) = (Icons::default(), 0);
@@ -306,10 +387,10 @@ pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<
     for (n, all) in ours("icons").into_iter().enumerate().collect::<Vec<_>>().into_iter().rev() {
         for (key, bytes) in all {
             let to = if key.ends_with(".png") { &mut icons.png } else { &mut icons.svg };
-            to.insert(stem(key).to_ascii_lowercase(), (folders.len() * 2 + n, Bytes::Ours(bytes)));
+            to.insert(stem(key).to_ascii_lowercase(), (folders.len() + n, Bytes::Ours(bytes)));
         }
     }
-    for (n, folder) in folders.iter().flatten().enumerate().collect::<Vec<_>>().into_iter().rev() {
+    for (n, folder) in folders.iter().enumerate().rev() {
         for (key, content) in inside(folder, &[Kind::Svg, Kind::Png]) {
             let name = stem(key).to_string();
             let mut mistake = content.mistake.clone();
@@ -338,7 +419,7 @@ pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<
             }
         }
     }
-    (theme, Look { icons, fonts, sources }, wrong, good)
+    Composed { theme, looks, look: Look { icons, fonts, sources }, wrong, good }
 }
 
 /// The line of a value, or of its section, from 1.
@@ -364,14 +445,15 @@ mod tests {
                 assert!(marker::read(bytes).is_ok() && bytes.len() <= marker::LIMIT, "{key}");
                 let svg = key.replace(".png", ".svg");
                 assert!(!OURS.contains_key(&svg), "{key} is there twice");
-            } else if kind(key) != Some(Kind::Theme) {
+            } else if !is_text(key) {
                 let bytes = Bytes::Read(Arc::new(bytes.to_vec()));
                 assert!(check(key, &bytes).is_ok(), "{key}: {:?}", check(key, &bytes));
             }
         }
         for widget in Widget::ALL {
-            let (theme, look, wrong, _) = compose(widget, None);
+            let Composed { theme, looks, look, wrong, .. } = compose(widget, None);
             assert_eq!((theme == Theme::ours(widget), wrong), (true, vec![]));
+            assert!(Tone::ALL.iter().zip(&looks).all(|((_, tone), look)| look == MapLook::ours(*tone)));
             let css = theme.css();
             for (name, (_, svg)) in look.icons.svg.iter().filter(|(name, _)| name.starts_with("dot-")) {
                 assert!(svg::shows(svg.as_ref(), &css, &look.fonts).unwrap(), "{name}");

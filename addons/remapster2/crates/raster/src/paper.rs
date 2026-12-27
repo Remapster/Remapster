@@ -22,8 +22,6 @@ pub struct Paper {
     /// Blue, green, red and 255, as `Pixels`.
     large: Vec<u8>,
     small: Vec<u8>,
-    /// The colour without stains, as the pixels are.
-    plain: [u8; 4],
     /// For blue, green, red and alpha: makes a colour of the picture, times 256, the share of the plain colour, by `ONE`.
     share: [u32; 4],
 }
@@ -37,7 +35,7 @@ struct Between {
 }
 
 impl Paper {
-    /// `plain`: the colour of the paper without its stains, red first.
+    /// `plain`: the colour of this paper without its stains, red first.
     pub fn read(folders: &Folders, tone: &str, plain: [u8; 3]) -> Result<Self, String> {
         let file = pack::paper(&folders.maps, tone)?;
         let options =
@@ -59,13 +57,13 @@ impl Paper {
             }
         }
         let [r, g, b] = plain;
-        Ok(Self { large, small, plain: [b, g, r, 255], share: [b, g, r, 255].map(|c| (ONE << 8) / u32::from(c)) })
+        Ok(Self { large, small, share: [b, g, r, 255].map(|c| (ONE << 8) / u32::from(c)) })
     }
 
-    /// For where there is no tile: a tile of a map with nothing on it, as `Done::Paper` says.
-    pub fn part(&self, part: u8, mut data: Vec<u8>) -> Pixels {
+    /// For where there is no tile: a tile of a map with nothing on it but this colour, as `Done::Paper` says.
+    pub fn part(&self, [r, g, b]: [u8; 3], part: u8, mut data: Vec<u8>) -> Pixels {
         data.clear();
-        data.extend(std::iter::repeat_n(self.plain, (TILE * TILE) as usize).flatten());
+        data.extend(std::iter::repeat_n([b, g, r, 255], (TILE * TILE) as usize).flatten());
         let mut tile = Pixels { w: TILE, h: TILE, data };
         self.lay([1, part % 2, part / 2], &mut tile);
         tile
@@ -123,12 +121,7 @@ mod tests {
     fn paper() -> Paper {
         let at = |x: usize, side: usize| if x < side / 2 { [100, 160, 200, 255] } else { [120, 192, 240, 255] };
         let of = |side: usize| (0..side * side).flat_map(|i| at(i % side, side)).collect();
-        Paper {
-            large: of(SIDE),
-            small: of(SMALL),
-            plain: [100, 160, 200, 255],
-            share: [100, 160, 200, 255].map(|c| (ONE << 8) / c),
-        }
+        Paper { large: of(SIDE), small: of(SMALL), share: [100, 160, 200, 255].map(|c| (ONE << 8) / c) }
     }
 
     fn laid(level: u8, x: u8, color: [u8; 4]) -> Pixels {

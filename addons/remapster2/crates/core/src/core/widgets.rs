@@ -1,5 +1,5 @@
 //! Draws what lies on the game all the time: the minimap and the compass, with the menu and the edit mode over them.
-use super::{Core, RANGE_LINE, act::desk, camera, draw_tiles, hand_over, heading, look};
+use super::{Core, RANGE_LINE, act::desk, camera, draw_tiles, hand_over, heading, viewed};
 use crate::{
     behaviour::{Turning, ZONE_KINDS},
     board::Shown,
@@ -135,11 +135,11 @@ impl Core {
         }
         let zoom = self.zoom.advance(passed);
         let under = self.under();
-        let on_paper = home.is_some_and(|id| self.paper_of(id.zone));
         let Some(id) = home else {
             self.tiles.stop();
             return;
         };
+        let look = self.look_of(id.zone, Widget::Minimap);
         self.want_names((id.zone, Some(id.map)), false);
         let (Some(layout), theme) = (&self.layout, &self.themes[Widget::Minimap]) else { return };
         let map = &self.index.zones[&id.zone].maps[&id.map];
@@ -152,7 +152,7 @@ impl Core {
             Turning::Camera => -camera(now),
         };
         let view = View::new(at, layout.view.middle(), zoom * layout.scale, turn);
-        self.tiles.look_home(look(id, on_paper, &view, Reach::Round(layout.reach)), &mut list.uploads);
+        self.tiles.look_home(viewed(id, look, &view, Reach::Round(layout.reach)), &mut list.uploads);
         // Without the mask there is no telling where the map ends.
         let (Some(sheet), Some([mask, frame])) = (&self.sheets.ready[Widget::Minimap], self.sheets.around(layout.view))
         else {

@@ -1,0 +1,72 @@
+# The colours of the maps themselves, on the minimap and on the full map. How everything around them looks is in theme.toml.
+#
+# A file map.toml in the folder minimap or fullmap is only for that one. With one file here both look the same, and the game needs no
+# more memory for them. GUIDE.md in the folder data/themes of the addon has more about it.
+#
+# Some zones have a look of their own: Dynamis, the past, Abyssea and so on. For them a theme can have more files beside this one:
+# map-dynamis.toml, map-shadowreign.toml, map-abyssea.toml, map-escha.toml and map-woe.toml. What one leaves out is as in map.toml.
+# A theme with a map.toml and none of them looks the same in every zone.
+#
+# A colour is "#rrggbb".
+
+[colours]
+# The ground.
+paper = "#edd08e"          # where there is no floor, and beside the map. The stains of the old paper lie over it
+floor = "#f1daa4"          # the floor of towns, dungeons and houses
+ground = "#eac883"         # natural ground, away from the walls
+ground-edge = "#e3bd73"    # the same at the walls. Between the two it goes softly from one to the other
+road = "#f5e1b1"           # roads and paths over natural ground
+building = "#e8c058"       # buildings that nobody can walk into
+pit = "#926332"            # shafts and pits, thinly over the ground
+snow = "#f6ecd4"           # no map has snow, sand or lava yet
+sand = "#e6c27c"
+lava = "#b5482a"
+# Lines.
+wall = "#432206"           # walls, coasts and everything that nobody can walk through
+stairs = "#432206"         # the steps of stairs, and slopes. The maps have them faint
+drawing = "#7e522e"        # the outlines of mountains and trees, and other thin lines that are no walls
+trail = "#7e522e"          # dashed lines, for ways under something
+# Water and what grows. All of these lie thinly over the ground, so there they look lighter than here.
+water = "#8f8c62"          # the sea, lakes and rivers
+water-edge = "#432206"     # their edges inside the map
+water-line = "#5f6a4c"     # waves and waterfalls
+pond = "#879a52"           # small ponds and springs
+grass = "#8dae7a"          # meadows and fields
+# What is drawn on the ground.
+tree = "#805c2e"           # trees with leaves or needles
+palm = "#4e2208"           # palms
+canopy = "#d1ac64"         # the crowns of a jungle
+rock = "#c9ad7c"           # rocks
+mountain = "#856438"       # the dark side of mountains and rocks
+crystal = "#a9bcc4"        # large crystals
+# Ways.
+one-way = "#9c2f2a"        # the arrows where one can only go one way, such as down a cliff
+one-way-edge = "#fff3cf"   # the light edge around them
+way-out = "#6e4523"        # the arrows at the ways to other maps
+way-home = "#5d5477"       # the same to the Residential Area
+# Light and shade. On most maps the ground is a little darker where it is low, and lighter where it is high.
+shadow = "#5a3a1a"         # the darkest that a shade could be. It is multiplied, so white is no shade at all
+light = "#ffffff"
+# The lines between the cells, on the map and beside it.
+grid = "#c9a968"
+# The names on the full map. Those of the ways out lie on plates and have on-ink of theme.toml.
+name = "#6e4523"           # places, houses, and the lines from a name to its place
+name-water = "#6e4523"     # seas, lakes and rivers
+# The strips with the letters and numbers of the cells, along the edges of the full map. These four and the cone can let what is under
+# them shine through: "#rrggbbaa".
+ruler = "#e6c988"
+on-ruler = "#4e1904"       # the letters and numbers, and the thin lines there
+bar-dark = "#a4814c"       # the bar between them and the map: the first half of each cell
+bar-light = "#edd08e"      # and the second
+# The view cone, which shows what the camera sees. How strong and how long it is stands in theme.toml.
+cone = "#e8641c"
+cone-edge = "#9a3a08"      # the thin lines along its two sides
+
+# What is drawn on the ground and is no part of the way can go. Walls, water, stairs and arrows always show.
+[show]
+trees = true
+rocks = true
+mountains = true
+
+[shading]
+strength = 1               # how much of light and shade there is, from 0, which is none, to 1

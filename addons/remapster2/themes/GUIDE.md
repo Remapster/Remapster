@@ -4,6 +4,7 @@ A theme changes how the map and the compass look. You can
 
 - draw your own arrow, dots, buttons, home points, frames and every other picture,
 - choose the colours, and all pictures follow,
+- give the maps themselves other colours, and leave out trees, rocks and mountains,
 - use another font,
 - put the buttons, the clock and the bars where you want them,
 - make the minimap round or square, larger or smaller.
@@ -63,6 +64,8 @@ You find it beside this guide, in the folder `paper`. On Windower that is `Windo
 | `PICTURES.md` | a list of all pictures and what each one is |
 | `paper/icons` | the pictures themselves |
 | `paper/theme.toml` | the colours, and what the minimap, the full map and the compass have together |
+| `paper/map.toml` | the colours of the maps themselves, and what is drawn on them |
+| `paper/map-dynamis.toml` and four more | the same for the maps of some zones |
 | `paper/minimap/theme.toml` | the minimap: its place, its shape and its buttons |
 | `paper/fullmap/theme.toml` | the full map with its window |
 | `paper/compass/theme.toml` | the compass |
@@ -125,11 +128,51 @@ A colour is `#` and six characters, as a paint program shows it. All colours tha
 
 The pictures use the same colours. If you change `ink`, every dark line in every icon changes with it.
 
-For a dark theme leave `ink` dark, as it is around all dots too, and a light rim there makes them hard to see. Give the pictures on the buttons a light colour of their own, `on-button`, such as `button = "#22303a"` with `on-button = "#e4ecf2"`.
-
-Six colours belong to the maps and follow the zone: `paper`, `grid`, `ruler`, `on-ruler`, `bar-dark` and `bar-light`. In Dynamis they are others than in a town. If you give one of them a value of your own, it is the same in every zone. With another `paper`, the old paper ends where the map ends, and your colour lies around it.
+For a dark theme leave `ink` dark. Give the pictures on the buttons a light colour of their own, `on-button`, such as `button = "#22303a"` with `on-button = "#e4ecf2"`. The rim around all dots is `ring`: dark on light maps and light on dark ones is easy to see.
 
 The dots of other players cannot be hidden: a dot that is too small or too faint to see is a mistake, and the map says so.
+
+### The maps themselves
+
+They have a file of their own, `map.toml`. Make `moss/moss/map.toml`:
+
+```toml
+[colours]
+paper = "#dfe6cf"
+floor = "#eef2dd"
+ground = "#cfdcb4"
+ground-edge = "#b9ca98"
+wall = "#24382a"
+
+[show]
+rocks = false
+```
+
+The maps are green now, and the rocks are gone from them. What you leave out is as in `paper/map.toml` of our example, where each line says what it is for. These are all the names:
+
+| names | what has this colour |
+|---|---|
+| `paper` | where there is no floor, and everything beside the map |
+| `floor`, `ground`, `ground-edge`, `road`, `building` | the floor of towns and dungeons, natural ground, the same near the walls, roads, and houses that nobody can walk into |
+| `pit`, `snow`, `sand`, `lava` | other kinds of ground. No map has snow, sand or lava yet |
+| `wall` | walls, coasts and everything that nobody can walk through |
+| `stairs`, `drawing`, `trail` | the steps of stairs, the outlines of what is drawn on the ground, and dashed lines for ways under something |
+| `water`, `water-edge`, `water-line`, `pond` | seas, lakes and rivers, their edges, waves, and small ponds |
+| `grass`, `tree`, `palm`, `canopy`, `rock`, `mountain`, `crystal` | what grows or stands there |
+| `one-way`, `one-way-edge` | the arrows where one can only go one way, and the edge around them |
+| `way-out`, `way-home` | the arrows at the ways to other maps and to the Residential Area |
+| `shadow`, `light` | the darkest and the lightest shade of the ground |
+| `grid` | the lines between the cells |
+| `name`, `name-water` | the names of places, and those of seas, lakes and rivers |
+| `ruler`, `on-ruler`, `bar-dark`, `bar-light` | the strips with letters and numbers along the edges of the full map, what is written there, and the bar in two colours beside them |
+| `cone`, `cone-edge` | what the camera sees |
+
+- Below `[show]`, `trees`, `rocks` and `mountains` can be `false`. Walls, water, stairs and arrows always show.
+- Below `[shading]`, `strength = 0` takes away light and shade on the ground, and `0.5` leaves half of it.
+- Water, grass and pits lie thinly over the ground, so they look lighter than you write them.
+- A `map.toml` in the folder `minimap` or `fullmap` is only for that one. Two looks need a little more work from the game than one, so use one file for both if they look the same.
+
+Some zones look different in the theme of the addon: Dynamis is brown and the past is pale. As soon as you have a `map.toml`, your maps look the same in every zone. If you want another look there too, make one or more of these files beside it, with only what is different: `map-dynamis.toml`, `map-shadowreign.toml` for the past, `map-abyssea.toml`, `map-escha.toml` and `map-woe.toml` for the Walk of Echoes.
 
 ## 3. Draw a picture
 
@@ -160,7 +203,7 @@ Draw the pins that players put on the maps, `pin-*.svg`, and their numbers all o
 
 `arrow.svg` is you, on both maps. Draw it pointing up: the map turns it to where your character looks. It does not have to be an arrow. A boat, a chocobo or a round face works too, as long as one can see which way is its front.
 
-The view cone starts at the camera or at you and shows what the camera sees. Its colours are `cone` and `cone-edge` below `[colours]`. How strong, how long and how sharp it is stands below `[cone]`, in the file of each of the two maps. To try it, put this into `moss/moss/fullmap/theme.toml`:
+The view cone starts at the camera or at you and shows what the camera sees. Its colours are `cone` and `cone-edge` in `map.toml`. How strong, how long and how sharp it is stands below `[cone]`, in the file of each of the two maps. To try it, put this into `moss/moss/fullmap/theme.toml`:
 
 ```toml
 [cone]
@@ -288,6 +331,9 @@ If something is there several times, the nearest one counts: first the folder of
 ## 7. Share it
 
 1. In the game, type `//rmap theme zip moss`, with the name of the package. The addon looks at everything in it, also at packs that you do not use now. If something is wrong, it says what, and makes no zip. It also names pictures that the map does not use, as their names are not right.
+
+   It may tell you what is hard to see too, such as walls that have nearly the colour of the floor. That is only a hint. The zip is made all the same, and nobody who uses your theme hears of it.
+
 2. The zip is in the folder `themes`, beside your package: `moss-1.0.zip`. Send that file to others.
 
 They put it into their own folder `themes`, as it is. They do not have to unpack it or restart the game. Then they choose it in the settings, or type `//rmap theme moss`.

@@ -243,13 +243,13 @@ fn names_that_were_drawn_once_allocate_nothing() {
         rotate: 0.0,
         opacity: 1.0,
         style: Default::default(),
+        colour: "name".into(),
         lines: vec![Line { text: "Name".into(), x: at(i)[0], y: at(i)[1], font_size: None }],
         priority: 1,
     };
     let leader = |i: u16| Leader {
         label: i.to_string(),
         points: vec![[256.0; 2], at(i)],
-        colour: "#000000".into(),
         opacity: 1.0,
         width: 0.5,
         start: None,
@@ -278,7 +278,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         &Words::ours(),
     );
     let place = OnSheet { w: 30, h: 12, advance: 30.0, ..Default::default() };
-    let places = vec![place; labels.request(1, "").items.len()];
+    let places = vec![place; labels.request(1, Widget::Fullmap, "").items.len()];
     labels.drawn([256.0; 2], places);
     let clip = Rect { x: 0.0, y: 0.0, w: 1000.0, h: 1000.0 };
     let (mut list, mut buttons) = (DrawList::default(), Vec::new());

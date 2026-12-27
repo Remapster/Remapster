@@ -140,8 +140,9 @@ impl Files {
         }
         if wanted.zip.0 != self.zips {
             self.zips = wanted.zip.0;
-            let says = self.themes.zip(wanted.zip.1);
-            self.say(says);
+            for line in self.themes.zip(wanted.zip.1) {
+                self.say(line);
+            }
         }
         for line in std::mem::take(&mut self.themes.says) {
             self.say(line);

@@ -5,10 +5,11 @@
 //! ```
 use rm_core::{
     draw::Pixels,
+    map_look::MapLook,
     work::{Done, MapId, TILE, TILE_MAP, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker};
-use std::{fs::File, io::Read, path::Path, process::Command};
+use std::{fs::File, io::Read, path::Path, process::Command, sync::Arc};
 
 #[test]
 #[ignore = "needs sample maps and librsvg"]
@@ -42,8 +43,9 @@ fn real_maps_look_as_librsvg_draws_them() {
                 // The four tiles around the middle, where most of a map is.
                 let middle = 1 << (level - 1);
                 let mut tile = |x, y| {
-                    let key = TileKey { map: MapId { zone: *zone, map: *map }, level, x, y, paper: false };
-                    let wanted = Wanted { tiles: vec![key], received: u64::MAX, ..Default::default() };
+                    let key = TileKey { map: MapId { zone: *zone, map: *map }, level, x, y, look: 1 };
+                    let looks = Arc::new(vec![(1, MapLook::ours(index.tone(*zone)).with_sheet(None))]);
+                    let wanted = Wanted { tiles: vec![key], looks, received: u64::MAX, ..Default::default() };
                     match worker.step(&wanted, &mut Vec::new) {
                         Some(Done::Tile { pixels, .. }) => pixels,
                         other => panic!("{key:?}: {other:?}"),
@@ -123,8 +125,10 @@ fn what_the_paper_costs() {
         // The first tile of a map also reads the map, and the first of a tone its paper.
         for (level, x, y) in (0..4u8).flat_map(|level| [(level, 0, 0), (level, (1 << level) / 2, (1 << level) / 2)]) {
             for (round, paper) in [false, true, false, true].into_iter().enumerate() {
-                let key = TileKey { map, level, x, y, paper };
-                let wanted = Wanted { tiles: vec![key], received, ..Default::default() };
+                let ours = MapLook::ours(index.tone(map.zone));
+                let looks = Arc::new(vec![(0, ours.with_sheet(None)), (1, ours.clone())]);
+                let key = TileKey { map, level, x, y, look: paper.into() };
+                let wanted = Wanted { tiles: vec![key], looks, received, ..Default::default() };
                 let mut memory = vec![0; (TILE * TILE * 4) as usize];
                 let start = std::time::Instant::now();
                 let Some(Done::Tile { .. }) = worker.step(&wanted, &mut || std::mem::take(&mut memory)) else {
@@ -135,9 +139,9 @@ fn what_the_paper_costs() {
                 if round >= 2 {
                     times[usize::from(level)][usize::from(paper)].push(took);
                 }
-                let tone = index.tone(map.zone).map(|(name, _)| name);
-                if round == 1 && tone != last {
-                    last = tone;
+                let tone = index.tone(map.zone);
+                if round == 1 && Some(tone) != last {
+                    last = Some(tone);
                     read.push(took);
                 }
             }

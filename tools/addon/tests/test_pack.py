@@ -18,7 +18,7 @@ from tools.addon.tests.test_rules import Repo, label, mark, square
 
 KINDS = '[ferry]\nicon = "boat"\nlayer = "travel"\nname = "Ferry Dock"\n[hatter]\nicon = "boat"\nlayer = "shops"\nname = "Hatter"\n'
 TOKENS = {'palette': {'paper': {'value': '#c86432'}}, 'themes': {'note': 'x', 'default': {}, 'past': {'tint': [[0.5, 0, 0, 0], [0, 0.5, 0, 0], [0, 0, 0.5, 0.1]]}}}
-SVG = '<svg xmlns="http://www.w3.org/2000/svg" data-format="1"/>\n'
+SVG = '<svg xmlns="http://www.w3.org/2000/svg" data-format="2"/>\n'
 
 
 def text(i, cls='rm-mt-exit'):
@@ -45,7 +45,7 @@ class Pack(unittest.TestCase):
         self.compose([text('agent:exit')])
 
     def compose(self, labels, **more):
-        self.repo.put('composed/7-1.json', {'format': 1, 'map': '7/1', 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'labels': labels,
+        self.repo.put('composed/7-1.json', {'format': 2, 'map': '7/1', 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'labels': labels,
                                             'leaders': [], **more})
         self.repo.text('composed/7-1.svg', SVG)
 
@@ -56,13 +56,13 @@ class Pack(unittest.TestCase):
         files = self.build()
         self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json', 'paper-default.jpg', 'paper-past.jpg'])
         one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'box': [0, 0, 110, 100]}
-        self.assertEqual(json.loads(files['index.json']), {'format': 3, 'zone_themes': {}, 'themes': {'default': {'paper': '#c86432'}, 'past': {'paper': '#643233', 'tint': TOKENS['themes']['past']['tint']}},
+        self.assertEqual(json.loads(files['index.json']), {'format': 4, 'tones': {},
             'names': {'7': 'Z', '9': 'Z'}, 'zones': {
             '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}},
             'kinds': {'ferry': {'icon': 'boat', 'layer': 'travel', 'name': 'Ferry Dock'},
                       'hatter': {'icon': 'boat', 'layer': 'shops', 'name': 'Hatter'}}})
         self.assertEqual(json.loads(files['7-1.json']), {
-            'format': 3, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
+            'format': 4, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None},
                       {'label': None, 'kind': 'ferry', 'x': 20, 'y': 30, 'zone': 6, 'map': None}],
             'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': []})
@@ -85,7 +85,7 @@ class Pack(unittest.TestCase):
             self.build()
         self.repo.zone(9)
         # Zone 8 has no map
-        self.assertEqual(json.loads(self.build()['index.json'])['zone_themes'], {'7': 'past', '8': 'past'})
+        self.assertEqual(json.loads(self.build()['index.json'])['tones'], {'7': 'past', '8': 'past'})
 
     def test_the_walls_near_a_name_with_a_leader(self):
         wall = '<path class="rm-m-wall_built" d="M0,10 h200 M300,300 L301,300 302,302Z"/><path class="rm-f-floor" d="M9 9L8 8"/>'
@@ -96,7 +96,7 @@ class Pack(unittest.TestCase):
 
     def test_the_arrow_beside_a_name(self):
         def arrow(x, y, tip):
-            return f'<path class="rm-m-leader" d="M{x},{y} L{tip - 4},{y}"/><path class="rm-f-label" d="M{tip},{y} L{tip - 7},{y + 2} Z"/>'
+            return f'<path class="rm-m-leader stroke-way_out" d="M{x},{y} L{tip - 4},{y}"/><path class="rm-f-label fill-way_out" d="M{tip},{y} L{tip - 7},{y + 2} Z"/>'
 
         def name(i, x, y):
             return {**text(i), 'anchor': 'start', 'lines': [{'text': 'Pit', 'x': x, 'y': y}]}
@@ -136,7 +136,7 @@ class Pack(unittest.TestCase):
 
     def test_what_it_does_not_take(self):
         for why, labels, more in (('has no priority', [text('exit', 'rm-mt-new')], {}), ('nothing says where', [text('exit.2')], {}),
-                                  ('another frame', [], {'off_x': 0}), ('not format 1', [], {'format': 2})):
+                                  ('another frame', [], {'off_x': 0}), ('not format 2', [], {'format': 1})):
             self.compose(labels, **more)
             with self.assertRaisesRegex(Stop, why):
                 self.build()
@@ -144,7 +144,7 @@ class Pack(unittest.TestCase):
     def test_all_bad_maps_are_named_at_once(self):
         self.repo.drawn(7, 3, square(0, 0, 100, 100), off=(-3, 4), labels=[])
         self.repo.text('composed/7-3.svg', SVG)
-        self.repo.text('composed/7-3.json', '{"format": 1, "lab')          # cut off
+        self.repo.text('composed/7-3.json', '{"format": 2, "lab')          # cut off
         self.compose([text('exit.2')])
         with self.assertRaises(Stop) as stop:
             self.build()

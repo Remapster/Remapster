@@ -1,5 +1,5 @@
 //! Draws the full map, and says what is under a right click there.
-use super::{Core, RANGE_LINE, draw_tiles, hand_over, heading, look};
+use super::{Core, RANGE_LINE, draw_tiles, hand_over, heading, viewed};
 use crate::{
     board::Shown,
     cone,
@@ -98,12 +98,12 @@ impl Core {
         let mouse = now.mouse.filter(|at| self.menu.is_none() && !on_window(at));
 
         let subject = shown.map_or((now.zone, None), |(id, _)| (id.zone, Some(id.map)));
-        let on_paper = self.paper_of(subject.0);
+        let look = self.look_of(subject.0, Widget::Fullmap);
         self.want_names(subject, true);
         let (Some(window), theme) = (&self.window, &self.themes[Widget::Fullmap]) else { return };
         let of = |id: MapId| self.index.zones.get(&id.zone)?.maps.get(&id.map);
         match &shown {
-            Some((id, view)) => self.tiles.look(look(*id, on_paper, view, window.reach()), &mut list.uploads),
+            Some((id, view)) => self.tiles.look(viewed(*id, look, view, window.reach()), &mut list.uploads),
             None => self.tiles.stop(),
         }
         let layers = self.behaviour.layers.full;

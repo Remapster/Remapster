@@ -9,28 +9,22 @@
 
 # "#rrggbb", or "#rrggbbaa" to let the game shine through. The pictures in the folder icons use these colours by their names:
 # class="fill-ink" fills a shape with ink, class="stroke-gold" draws its line in gold. So a colour changes everywhere at once.
-# paper, grid, ruler, on-ruler, bar-dark and bar-light follow the zone: Dynamis has other ones than a town. If you change one of them
-# here, it is the same in all zones.
+# The colours of the maps themselves are in map.toml beside this file.
 #
 # A second pack in one package can go on from the first. Then its theme.toml begins with the name of that one, above everything in [ ]:
 # base = "paper"
 
 [colours]
-paper = "#edd08e"       # the maps' own, for where a map ends or is not drawn yet. With another colour the old paper ends with the map
-grid = "#c9a968"        # the lines of the grid beside the map; those on the map belong to the map
 button = "#f2dcab"      # inside the buttons around the minimap
 on-button = "#33261b"   # the pictures on them. Without this line they have the colour of ink
-ink = "#33261b"         # dark lines and shapes, and the thin rims of all dots
+ink = "#33261b"         # dark lines and shapes
 gold = "#dcb372"        # thin lines around the windows, and what is on
 arrow = "#f0a63c"       # you
-ruler = "#e6c988"       # the strips with the letters and numbers of the cells, along the edges of the full map
-on-ruler = "#4e1904"    # those letters and numbers, and the thin lines there
-bar-dark = "#a4814c"    # the bar between them and the map: the first half of each cell
-bar-light = "#edd08e"   # and the second
 panel = "#2b221a"       # the window of the full map, the menu and the notes
 text = "#f4e3bd"        # all writing on that, and the pictures there
 on-ink = "#f4e3bd"      # writing and pictures on ink: the ways out, the position, the clock and what lies on the full map
 cream = "#fdf3dc"       # lighter than the paper: in the arrows for up and down, in some pins, and in pictures of the moon and the weather
+ring = "#33261b"        # the thin rims of all dots, which keep them apart from the map
 # The dots of others. They also differ in their shapes, for those who cannot tell the colours apart. The game may shine through
 # only a little here: with two characters more at the end, at least 80.
 party = "#3f9be0"
@@ -43,8 +37,6 @@ target = "#ffe04a"      # the brackets around your target, and the arrow to it a
 watched = "#d86be0"     # the ring around a name that you watch
 scan = "#1f7f8c"        # the circle that shows how far your last widescan reached
 tracked = "#f7f3ea"     # the crosshair around the one that you track, and the arrow there at the rim
-cone = "#e8641c"        # the view cone, which shows on both maps what the camera sees
-cone-edge = "#9a3a08"   # the thin lines along its two sides
 # The elements, for the pictures of the day and the weather.
 fire = "#d9683c"
 earth = "#b5834a"

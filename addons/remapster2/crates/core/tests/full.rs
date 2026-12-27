@@ -1181,7 +1181,7 @@ fn the_letters_beside_the_map_agree_with_the_position() {
 #[test]
 fn the_bar_is_dark_in_the_first_half_of_each_cell() {
     let mut p = Player::closed(SCREEN, 0.0, 0.0);
-    p.g = Game::new(&PAPER.replace("bar-dark = \"#a4814c\"", "bar-dark = \"#123456\""));
+    p.g = Game::new(&format!("{PAPER}{MAP_LOOK}[colours]\nbar-dark = \"#123456\""));
     p.settle();
     p.act(Action::ToggleFull);
     p.settle();
@@ -1222,15 +1222,9 @@ fn the_bar_is_dark_in_the_first_half_of_each_cell() {
 fn the_lines_of_the_grid_go_on_beside_the_letters() {
     const BETWEEN: Argb = 0x8010_2030;
     const RULE: Argb = 0xFF20_4060;
-    let look = [
-        ("on-ruler = \"#4e1904", "on-ruler = \"#204060"),
-        ("rule = 0.5              # how strong the lines", "rule = 1 #"),
-    ]
-    .iter()
-    .fold(PAPER.to_string(), |s, (from, to)| {
-        assert!(s.contains(from));
-        s.replace(from, to)
-    });
+    let from = "rule = 0.5              # how strong the lines";
+    assert!(PAPER.contains(from));
+    let look = PAPER.replace(from, "rule = 1 #") + MAP_LOOK + "[colours]\non-ruler = \"#204060\"";
     // Which sides have a strip: left, top, right, bottom.
     let some = [[true; 4], [false, true, false, false], [true, true, false, false], [false, false, true, true]];
     // On the larger screen the lines are two pixels thick.
@@ -1318,10 +1312,10 @@ fn the_lines_of_the_grid_go_on_beside_the_letters() {
 /// The cells that are marked in the strips are those of the position: the mouse's, and the player's only on their own map.
 #[test]
 fn the_marks_are_the_cells_of_the_mouse_and_of_the_player() {
-    let look =
-        [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("on-ruler = \"#4e1904", "on-ruler = \"#123456")]
-            .iter()
-            .fold(PAPER.replace("arrow = \"#f0a63c", "arrow = \"#654321"), |s, (from, to)| s.replace(from, to));
+    let look = [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("arrow = \"#f0a63c", "arrow = \"#654321")]
+        .iter()
+        .fold(PAPER.to_string(), |s, (from, to)| s.replace(from, to));
+    let look = look + MAP_LOOK + "[colours]\non-ruler = \"#123456\"";
     let mut p = Player::closed(SCREEN, 100.0, 60.0);
     p.g = Game::new(&look);
     p.settle();

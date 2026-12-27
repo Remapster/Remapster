@@ -5,9 +5,10 @@
 use crate::{
     files::{Stamp, stamp},
     guarded,
-    look::{self, Content, Contents, Look, Of, compose, replaces, stem},
+    look::{self, Composed, Content, Contents, Look, Of, compose, replaces, stem},
     marker,
     package::{Kind, Open, Pack, Package, TEXT, Wrong, kind},
+    readable::Notes,
     ship::{self, Others},
     zip,
 };
@@ -129,8 +130,8 @@ impl Themes {
     /// `folder`: may be empty, and then there is only ours. `settings`: where to keep what we know of our package in it.
     pub fn new(folder: PathBuf, settings: PathBuf) -> Self {
         let ours = PerWidget::new(|widget| {
-            let (theme, look, ..) = compose(widget, None);
-            (Worn { of: Choice::default(), theme: Arc::new(theme), pictures: 1 }, Rc::new(look))
+            let Composed { theme, looks, look, .. } = compose(widget, None);
+            (Worn { of: Choice::default(), theme: Arc::new(theme), looks: Arc::new(looks), pictures: 1 }, Rc::new(look))
         });
         let choice = Choice::default();
         let pack = work::Pack { package: choice.package, name: choice.pack, has: PerWidget::new(|_| true) };
@@ -609,19 +610,25 @@ impl Themes {
             let files = of.as_ref().and_then(|of| self.contents.get(&of.package));
             let from =
                 of.as_ref().zip(files).map(|(of, (_, files))| Of { files, pack: &of.pack, base: of.base.as_deref() });
-            let (theme, look, mistakes, good) = compose(widget, from);
-            wrong.extend(mistakes);
+            let composed = compose(widget, from);
+            wrong.extend(composed.wrong);
             // A text is good only for those that it was read for.
             if let Some((_, files)) = of.as_ref().and_then(|of| self.contents.get_mut(&of.package)) {
-                for key in good {
+                for key in composed.good {
                     if let Some(content) = files.get_mut(&key) {
                         content.good = content.now.clone();
                     }
                 }
             }
-            new.push((widget, of.as_ref().map(|of| of.of).unwrap_or_default(), theme, look));
+            new.push((
+                widget,
+                of.as_ref().map(|of| of.of).unwrap_or_default(),
+                composed.theme,
+                composed.looks,
+                composed.look,
+            ));
         }
-        for (widget, of, theme, look) in new {
+        for (widget, of, theme, looks, look) in new {
             // The same number for the same pictures, also when the other widget has them, so that nothing is drawn again.
             let same =
                 Widget::ALL.into_iter().filter(|w| *w <= widget).chain(Widget::ALL).find(|w| *self.looks[*w] == look);
@@ -632,7 +639,9 @@ impl Themes {
             });
             let before = &self.worn[widget].theme;
             let theme = if **before == theme { before.clone() } else { Arc::new(theme) };
-            let worn = Worn { of, theme, pictures };
+            let before = &self.worn[widget].looks;
+            let looks = if **before == looks { before.clone() } else { Arc::new(looks) };
+            let worn = Worn { of, theme, looks, pictures };
             self.is_new |= worn != self.worn[widget];
             (self.worn[widget], self.looks[widget]) = (worn, look);
         }
@@ -686,18 +695,18 @@ impl Themes {
 
     // ---- Making a zip ----
 
-    /// Makes a zip of a package that lies there as a folder, if nothing in it is wrong. Says how that went.
-    pub fn zip(&self, name: Name) -> String {
+    /// Makes a zip of a package that lies there as a folder, if nothing in it is wrong. Says how that went, and what is hard to see.
+    pub fn zip(&self, name: Name) -> Vec<String> {
         let folders = || self.found.iter().filter(|(_, found)| !found.is_zip);
         let is_it = |package: &Package| package.about.name.is(&name);
         let Some((path, _)) = folders().find(|(_, found)| found.package.as_ref().is_some_and(is_it)) else {
             let all: Vec<_> = folders().filter_map(|(_, f)| f.package.as_ref()).map(|p| p.about.name.text()).collect();
             let all =
                 if all.is_empty() { "There is none now".into() } else { format!("There can be: {}", all.join(", ")) };
-            return format!("There is no package \"{}\" as a folder in the folder themes. {all}.", name.text());
+            return vec![format!("There is no package \"{}\" as a folder in the folder themes. {all}.", name.text())];
         };
         match guarded(|| self.zip_of(path)) {
-            Ok((file, unused)) => {
+            Ok((file, unused, notes)) => {
                 let more = match unused.len() {
                     0 => String::new(),
                     1 => format!(" But the map uses no {}. Is that its right name and place?", unused[0]),
@@ -706,14 +715,18 @@ impl Themes {
                         unused[0]
                     ),
                 };
-                format!("{} is there now. Nothing is wrong with it, and you can share it.{more}", self.shown(&file))
+                let done = format!(
+                    "{} is there now. Nothing is wrong with it, and you can share it.{more}",
+                    self.shown(&file)
+                );
+                [done].into_iter().chain(notes.lines()).collect()
             }
-            Err(why) => why,
+            Err(why) => vec![why],
         }
     }
 
     /// Also gives the files that somebody made for a theme, by their looks, and that no theme uses.
-    fn zip_of(&self, path: &Path) -> Result<(PathBuf, Vec<String>), String> {
+    fn zip_of(&self, path: &Path) -> Result<(PathBuf, Vec<String>, Notes), String> {
         let first = |(path, mistake): &Wrong| {
             let line = if mistake.line > 0 { format!(", line {}", mistake.line) } else { String::new() };
             format!("There is no zip yet. {}{line}: {}", self.shown(path), mistake.says)
@@ -732,13 +745,16 @@ impl Themes {
             }
             contents.insert(key.clone(), content);
         }
-        let mut borders = BTreeSet::new();
+        let (mut borders, mut notes) = (BTreeSet::new(), Notes::default());
         for pack in &about.packs {
             for widget in Widget::ALL.into_iter().filter(|widget| pack.has[*widget]) {
                 let of = Of { files: &contents, pack: &pack.key, base: pack.base.as_deref() };
-                let (theme, _, wrong, _) = compose(widget, Some(of));
+                let Composed { theme, looks, wrong, .. } = compose(widget, Some(of));
                 if let Some(wrong) = wrong.first() {
                     return Err(first(wrong));
+                }
+                if Widget::MAPS.contains(&widget) {
+                    notes.look(&pack.key, widget, &theme, &looks);
                 }
                 borders.insert(theme.border.picture.to_lowercase());
             }
@@ -786,7 +802,7 @@ impl Themes {
         drop(new);
         let written = written.and_then(|()| fs::read(&file)).map_err(|e| e.to_string());
         if written.as_ref().is_ok_and(|there| *there == data) {
-            return Ok((file, unused));
+            return Ok((file, unused, notes));
         }
         _ = fs::remove_file(&file); // it is ours, and only half of it
         Err(format!(
@@ -808,7 +824,7 @@ fn has(of: &Use, widget: Widget, key: &str) -> bool {
 /// Also whether it is worth another try in a moment.
 fn read(open: &Open, key: &str, before: Option<&Content>) -> (Content, bool) {
     let most = match kind(key) {
-        Some(Kind::Theme) => TEXT,
+        Some(Kind::Theme | Kind::Map) => TEXT,
         Some(Kind::Png) => marker::LIMIT,
         _ => zip::FILE,
     };

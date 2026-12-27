@@ -1,6 +1,7 @@
 //! What the core asks of the tile thread, and what comes back. The thread does everything slow: files, unpacking, drawing.
 use crate::{
     draw::Pixels,
+    map_look::{Looks, MapLook},
     pack,
     pins::{Change, Pin},
     settings::{Choice, Settings},
@@ -30,8 +31,8 @@ pub struct TileKey {
     pub level: u8,
     pub x: u8,
     pub y: u8,
-    /// On the paper of its zone's tone. Else on a flat colour.
-    pub paper: bool,
+    /// The number of one of `Wanted::looks`.
+    pub look: u32,
 }
 
 /// A small picture for the sheet.
@@ -127,7 +128,10 @@ pub struct Files {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Worn {
     pub of: Choice,
+    /// With the colours of the maps of a zone with the normal ones.
     pub theme: Arc<Theme>,
+    /// How the maps look in it.
+    pub looks: Arc<Looks>,
     /// Another number when one of its pictures or fonts changed. Two widgets have the same one when theirs are the same.
     pub pictures: u32,
 }
@@ -178,6 +182,8 @@ pub struct Wanted {
     /// What the player did with the pins, in its order, and is not known to be in the file. The same number with something else is the
     /// same change grown larger.
     pub pins: Arc<Vec<Change>>,
+    /// How the tiles and the paper look that are asked for here, by their numbers.
+    pub looks: Arc<Vec<(u32, MapLook)>>,
     pub paper: PaperRequest,
     /// Find out whether this map can be drawn. `None`: none needed.
     pub map: Option<MapId>,
@@ -201,12 +207,12 @@ pub struct Wanted {
 /// How many tiles the paper without a map has.
 pub const PAPER_PARTS: u8 = 4;
 
-/// The paper of a tone, to be drawn where there is no tile. A new version when it is another tone, or when the texture is lost.
+/// The paper of a look, to be drawn where there is no tile. A new version when it is another one, or when the texture is lost.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct PaperRequest {
     pub version: u32,
-    /// `None`: none needed.
-    pub tone: Option<Name>,
+    /// Its number. `None`: none needed.
+    pub look: Option<u32>,
 }
 
 #[derive(Clone, Debug)]

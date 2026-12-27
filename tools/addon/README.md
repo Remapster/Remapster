@@ -35,7 +35,7 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 - `walls` has the wall lines near each place whose name has a leader, so that the addon can keep the name clear of them. Names of exits need none: they have a plate.
 - `arrow` of an exit is the arrow that is drawn beside its name, from its start to its tip. When the addon moves the name in, it stays beyond the tip.
 
-**Themes.** The index has the theme of each zone (`zones/world.json`, by way of mapgen) and for each theme the colour of its paper and its tint. The pack has the paper of every theme, also of those without a finished map. A map whose `map.svg` has the colours of another theme than its zone stops the build, which says what to run. `leaks.py` makes the papers again from the commit and compares them byte for byte, as a picture could be anything.
+**Tones.** The index has the tone of each zone (`zones/world.json`, by way of mapgen, where it is called a theme), unless it is the normal one. How a tone looks is in the addon's theme. The pack has the paper of every tone, also of those without a finished map. A map whose `map.svg` has the colours of another theme than its zone stops the build, which says what to run. `leaks.py` makes the papers again from the commit and compares them byte for byte, as a picture could be anything.
 
 **Zone names.** The index names every zone we know, with or without a map: from `zone.json`, else from `zones/world.json`. The build lists the zones that nothing names.
 

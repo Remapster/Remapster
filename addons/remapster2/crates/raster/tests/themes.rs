@@ -1,6 +1,7 @@
 //! Theme packages as they lie in the folder `themes`, zipped and not: which there are, what a widget wears, and what chat hears.
 use rm_core::{
     draw::Pixels,
+    map_look::{Looks, MapLook, MapTint, Tone},
     settings::{Choice, Settings},
     state::Name,
     theme::{Theme, Tint},
@@ -180,6 +181,10 @@ impl Run {
         &self.now().worn[widget].theme
     }
 
+    fn looks(&self, widget: Widget) -> &Looks {
+        &self.now().worn[widget].looks
+    }
+
     fn worn(&self) -> [String; 2] {
         Widget::MAPS.map(|w| self.now().worn[w].of.to_string())
     }
@@ -281,6 +286,142 @@ fn a_value_a_picture_and_a_font_come_from_the_nearest_place() {
         let shade = 60 * n as u8;
         assert_eq!((run.theme(MINI).colour(Tint::Gold).0[0], red(&run.icon(MINI, "gear"))), (shade, shade), "{place}");
     }
+}
+
+/// The map.toml of the widget, of the pack, and the same two of the base, each with the file of a tone over it.
+#[test]
+fn the_look_of_the_maps_comes_from_the_nearest_place() {
+    let here = Here::new("map-look");
+    let wall = |n: u8| format!("[colours]\nwall = \"#{n:02x}0000\"\n");
+    here.package(
+        "a",
+        &[
+            ("below/minimap/theme.toml", ""),
+            ("below/fullmap/theme.toml", ""),
+            ("above/theme.toml", "base = \"below\"\n"),
+        ],
+    );
+    let mut run = here.wearing("a/above", "a/above");
+    run.says(&[]);
+    let walls = |run: &Run, widget, tone| run.looks(widget)[tone as usize].colour(MapTint::Wall).0[0];
+    assert_eq!(run.looks(MINI), MapLook::all_ours());
+    for (n, place) in ["below", "below/minimap", "above", "above/minimap"].into_iter().enumerate() {
+        let n = 10 * (n as u8 + 1);
+        here.write(&format!("a/{place}/map.toml"), wall(n));
+        run.says(&[]);
+        let of_both = if n < 30 { 10 } else { 30 };
+        // One without a file for Dynamis looks the same there, and not as ours does.
+        for tone in [Tone::Normal, Tone::Dynamis] {
+            assert_eq!((walls(&run, MINI, tone), walls(&run, FULL, tone)), (n, of_both), "{place}");
+        }
+        assert_eq!(run.looks(MINI)[Tone::Dynamis as usize].sheet, Some(Tone::Normal));
+    }
+    // The file of a tone goes over all that is for every zone, wherever it lies.
+    here.write("a/below/map-dynamis.toml", wall(99));
+    run.says(&[]);
+    assert_eq!([Tone::Normal, Tone::Dynamis, Tone::Woe].map(|tone| walls(&run, MINI, tone)), [40, 99, 40]);
+    let looks = run.looks(FULL);
+    assert_eq!(looks[Tone::Dynamis as usize].sheet, Some(Tone::Dynamis));
+    assert_eq!(
+        looks[Tone::Dynamis as usize].colour(MapTint::Water),
+        MapLook::ours(Tone::Normal).colour(MapTint::Water)
+    );
+}
+
+/// Without a map.toml of its own a theme has our looks, and what it says of Dynamis goes over ours of Dynamis.
+#[test]
+fn a_theme_can_change_only_the_maps_of_some_zones() {
+    let here = Here::new("map-tone");
+    here.package(
+        "a",
+        &[
+            ("moon/map-dynamis.toml", "[show]\ntrees = false\n"),
+            ("moon/minimap/theme.toml", ""),
+            ("moon/fullmap/theme.toml", ""),
+        ],
+    );
+    let mut run = here.wearing("a/moon", OURS);
+    run.says(&[]);
+    let mut wanted = MapLook::all_ours().clone();
+    wanted[Tone::Dynamis as usize].show.trees = false;
+    assert_eq!((run.looks(MINI), run.looks(FULL)), (&wanted, MapLook::all_ours()));
+}
+
+#[test]
+fn chat_says_what_is_wrong_with_the_look_of_the_maps() {
+    let here = Here::new("map-wrong");
+    here.package(
+        "a",
+        &[
+            ("moon/minimap/theme.toml", ""),
+            ("moon/fullmap/theme.toml", ""),
+            ("moon/map.toml", "[colours]\nwall = \"#ff0000\"\n"),
+        ],
+    );
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&[]);
+    // What was right stays until it is right again.
+    for (text, says) in [
+        ("[colours]\nwall = \"red\"\n", "map.toml, line 2: "),
+        ("[colours]\nwalls = \"#ff0000\"\n", "map.toml, line 2: "),
+        ("[colours]\nwall = \"#ff000080\"\n", "without a strength"),
+        ("[show]\nwalls = false\n", "map.toml, line 2: "),
+        ("[shading]\nstrength = 2\n", "map.toml, line 2: "),
+        ("[colours\n", "map.toml, line 1: "),
+    ] {
+        here.write("a/moon/map.toml", text);
+        run.says(&[says]);
+        assert_eq!(run.looks(MINI)[0].colour(MapTint::Wall).0[0], 0xFF, "{text}");
+        here.write("a/moon/map.toml", "[colours]\nwall = \"#ff0000\"\n");
+        run.says(&["right again"]);
+    }
+    here.write("a/moon/theme.toml", "[colours]\npaper = \"#ff0000\"\n");
+    run.says(&["theme.toml, line 2: \"paper\" is a colour of the maps. Write it below [colours] in a file map.toml"]);
+    here.write("a/moon/theme.toml", "");
+    run.says(&["right again"]);
+    here.write("a/moon/map-dynamics.toml", "");
+    run.says(&["knows no zones for this file. Its name can be one of these: map.toml, map-shadowreign.toml"]);
+}
+
+/// A zip is made also of what nobody can read, and whoever made it hears of that.
+#[test]
+fn a_zip_comes_with_a_word_on_what_is_hard_to_see() {
+    let here = Here::new("hard");
+    here.package(
+        "a",
+        &[
+            ("moon/minimap/theme.toml", ""),
+            ("moon/fullmap/theme.toml", ""),
+            ("moon/map.toml", "[colours]\nwall = \"#f1daa4\"\n"),
+        ],
+    );
+    here.package("b", &[("moon/map.toml", "[colours]\nfloor = \"#808080\"\nground = \"#808080\"\npaper = \"#808080\"\nwall = \"#818181\"\nname = \"#828282\"\n"),
+        ("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", ""), ("moon/theme.toml", "[colours]\nring = \"#808080\"\n")]);
+    here.example("looks");
+    let mut run = here.start();
+    run.says(&[]);
+    run.wanted.zip = (1, Name::new("a"));
+    run.says(&[
+        "themes/a-1.0.zip is there now",
+        "the walls on the floor of the",
+        "the walls on the paper",
+        "the walls on the ground",
+    ]);
+    run.wanted.zip = (2, Name::new("b"));
+    run.says(&[
+        "themes/b-1.0.zip is there now",
+        "Hard to see",
+        "Hard to see",
+        "Hard to see",
+        "Hard to see",
+        "Hard to see",
+        "2 more like these",
+    ]);
+    // Whoever wears it hears nothing.
+    run.choose("a/moon", "b/moon");
+    run.says(&[]);
+    run.wanted.zip = (3, Name::new("looks"));
+    run.says(&["themes/looks-1.0.zip is there now"]);
 }
 
 /// A font whose letters are all this much farther apart.
@@ -887,7 +1028,7 @@ fn the_guide_says_what_is_there() {
         }
     }
     let count = |end: &str| files.iter().filter(|(name, _)| name.ends_with(end)).count();
-    assert_eq!((files.len(), count("package.toml"), count(".svg")), (13, 1, 1));
+    assert_eq!((files.len(), count("package.toml"), count(".svg")), (14, 1, 1));
     for (n, (name, text)) in files.iter().enumerate() {
         here.write(name, text);
         let is_green = |run: &Run, widget| run.theme(widget).colour(Tint::Arrow).0[..3] == [0x2f, 0x9e, 0x5b];

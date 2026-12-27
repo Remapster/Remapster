@@ -32,6 +32,8 @@ const DEEP: usize = 5;
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Kind {
     Theme,
+    /// The colours of the maps, `map.toml`, or of those of some zones, such as `map-dynamis.toml`.
+    Map,
     Svg,
     Png,
     Font,
@@ -40,12 +42,14 @@ pub enum Kind {
 /// The kind of a file that belongs to a pack. `key`: its name in small letters, such as moon/minimap/icons/gear.svg.
 pub fn kind(key: &str) -> Option<Kind> {
     let mut parts: Vec<_> = key.split('/').skip(1).collect();
+    let has_maps = parts.first() != Some(&Widget::Compass.name());
     if parts.first().is_some_and(|part| FOLDERS.contains(part)) {
         parts.remove(0);
     }
     let ending = key.rsplit('.').next().unwrap_or_default();
     match parts[..] {
         ["theme.toml"] => Some(Kind::Theme),
+        [name] if has_maps && (name == "map.toml" || name.starts_with("map-") && ending == "toml") => Some(Kind::Map),
         ["icons", _] if ending == "svg" => Some(Kind::Svg),
         ["icons", _] if ending == "png" => Some(Kind::Png),
         ["fonts", _] if ["ttf", "otf", "ttc"].contains(&ending) => Some(Kind::Font),
@@ -338,7 +342,7 @@ impl Package {
             let (mine, theirs) = (own(key), base.as_deref().map_or([false; FOLDERS.len()], own));
             let all: [bool; FOLDERS.len()] = std::array::from_fn(|n| mine[n] || theirs[n]);
             if all == [false; FOLDERS.len()] {
-                let says = "This pack has no folder minimap, fullmap or compass with a theme.toml or pictures in it, so nobody can choose it.";
+                let says = "This pack has no folder minimap, fullmap or compass with a theme.toml, a map.toml or pictures in it, so nobody can choose it.";
                 wrong.extend(at(key, says.into()));
             }
             let mut has =

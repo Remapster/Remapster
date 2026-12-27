@@ -339,6 +339,20 @@ impl Section<'_, '_> {
         });
     }
 
+    /// One without a strength.
+    pub fn whole_colour(&mut self, key: &'static str, to: &mut Colour) {
+        let now = *to;
+        self.value(key, to, |value| {
+            let found = value.as_str().and_then(Colour::new).filter(|c| c.0[3] == 0xFF);
+            let needs = || {
+                format!(
+                    "a colour in quotes: # and six of 0-9 and a-f, such as {key} = \"{now}\", without a strength behind it"
+                )
+            };
+            found.ok_or_else(needs)
+        });
+    }
+
     /// `least`: how much of it there has to be, of 255.
     pub fn colour(&mut self, key: &'static str, least: u8, to: &mut Colour) {
         let now = *to;

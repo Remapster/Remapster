@@ -2,10 +2,9 @@
 //! paper in them, so nobody sees where they begin.
 use crate::{
     draw::{Argb, DrawList, Pixels, Rect, Tex, Upload, WHITE},
-    pack::{Tone, UNITS},
+    pack::UNITS,
     paint::{Paint, quad},
     sheet::faint,
-    state::Name,
     view::View,
     work::{PAPER_PARTS, PaperRequest, TILE},
 };
@@ -15,7 +14,6 @@ const FAR: f32 = 16.0;
 
 #[derive(Default)]
 pub struct Paper {
-    tone: Option<(Name, Tone)>,
     pub asked: PaperRequest,
     /// Finished, but not uploaded yet.
     coming: Vec<(u8, Pixels)>,
@@ -24,22 +22,10 @@ pub struct Paper {
 }
 
 impl Paper {
-    pub fn tone(&self) -> Option<Tone> {
-        self.tone.map(|(_, tone)| tone)
-    }
-
-    /// Says whether this is another tone.
-    pub fn turn_to(&mut self, tone: Option<(Name, Tone)>) -> bool {
-        let new = self.tone != tone;
-        self.tone = tone;
-        new
-    }
-
-    /// Whether the paper of the tone is needed.
-    pub fn ask(&mut self, needed: bool) {
-        let tone = self.tone.filter(|_| needed).map(|(name, _)| name);
-        if tone != self.asked.tone {
-            self.asked.tone = tone;
+    /// The number of the look whose paper is needed.
+    pub fn ask(&mut self, look: Option<u32>) {
+        if look != self.asked.look {
+            self.asked.look = look;
             self.lose();
         }
     }
@@ -49,12 +35,6 @@ impl Paper {
         self.asked.version += 1;
         self.coming.clear();
         self.ready = 0;
-    }
-
-    /// Another pack: the tone may be another one of the same name.
-    pub fn forget(&mut self) {
-        self.asked.tone = None;
-        self.lose();
     }
 
     pub fn drawn(&mut self, version: u32, part: u8, pixels: Pixels) {

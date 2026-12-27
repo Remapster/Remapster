@@ -3,6 +3,7 @@ mod helpers;
 use helpers::*;
 use rm_core::{
     draw::*,
+    map_look::{MapLook, MapTint, Tone},
     pins::{Look, Pin},
     read::Colour,
     state::*,
@@ -11,7 +12,7 @@ use rm_core::{
 };
 
 const MIDDLE: [f32; 2] = [1920.0 - 28.0 - 130.0, 88.0 + 130.0];
-const PAST: u32 = 0xFF77_6847;
+const BROWN: u32 = 0xFFB9_9E80;
 
 fn in_zone(zone: u16, east: f32, north: f32) -> Snapshot {
     Snapshot { zone, ..snapshot(1, east, north, 0.7) }
@@ -42,6 +43,20 @@ fn tiles(g: &mut Game, now: &Snapshot) -> Vec<TileKey> {
         }
     }
     panic!("never done");
+}
+
+/// Whose old paper is asked for beside the map.
+fn sheet(g: &Game) -> Option<Tone> {
+    look(g, g.wanted.paper.look?).sheet
+}
+
+fn look(g: &Game, number: u32) -> &MapLook {
+    &g.wanted.looks.iter().find(|(n, _)| *n == number).unwrap().1
+}
+
+/// Whether all of these have the old paper in them.
+fn on_paper(g: &Game, tiles: &[TileKey]) -> bool {
+    tiles.iter().all(|tile| look(g, tile.look).sheet.is_some())
 }
 
 /// The place on the sheet for a place in map units: every other sheet is mirrored.
@@ -107,26 +122,26 @@ fn it_goes_on_beyond_the_full_map_at_every_zoom() {
 
 #[test]
 fn another_theme_brings_its_colours_and_its_paper() {
-    let (mut g, here, past) = (Game::themed(PAPER), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
+    let (mut g, here, dynamis) = (Game::themed(PAPER), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
     g.settle(&here);
     let asked = g.wanted.paper;
-    assert_eq!(asked.tone, Some(Name::new("default")));
+    assert_eq!(sheet(&g), Some(Tone::Normal));
     assert!(has_paper(&g));
     // Until the other paper is there, the colour of it, and never the old one.
-    g.frame(&past);
+    g.frame(&dynamis);
     assert!(!has_paper(&g));
-    assert_eq!(colour(&g, Tex::Mask), Some(PAST));
-    assert_eq!(g.wanted.paper, PaperRequest { version: asked.version + 1, tone: Some(Name::new("past")) });
-    g.settle(&past);
+    assert_eq!(colour(&g, Tex::Mask), Some(BROWN));
+    assert_eq!((g.wanted.paper.version, sheet(&g)), (asked.version + 1, Some(Tone::Dynamis)));
+    g.settle(&dynamis);
     assert!(has_paper(&g) && !has(&g, Tex::Mask));
     // One that was asked for before, and comes too late.
     g.core.done(Done::Paper { version: asked.version, part: 0, pixels: Pixels::default() });
-    assert!(!g.frame(&past));
+    assert!(!g.frame(&dynamis));
     // Zone 12 is of no tone, so of the normal one.
-    g.settle(&Snapshot { map: None, ..past });
-    assert_eq!(g.wanted.paper.tone, Some(Name::new("past")));
+    g.settle(&Snapshot { map: None, ..dynamis });
+    assert_eq!(sheet(&g), Some(Tone::Dynamis));
     g.settle(&in_zone(12, 0.0, 0.0));
-    assert_eq!(g.wanted.paper.tone, Some(Name::new("default")));
+    assert_eq!(sheet(&g), Some(Tone::Normal));
 }
 
 /// The number of a pin has an edge in the colour of the paper that it lies on, in both views.
@@ -141,16 +156,16 @@ fn the_edges_of_the_numbers_on_pins_follow_the_zone() {
             name: String::new(),
         })
         .into();
-    let [r, g_, b] = [16, 8, 0].map(|by| (PAST >> by) as u8);
-    let past = rules("paper", Colour([r, g_, b, 0xFF]));
+    let [r, g_, b] = [16, 8, 0].map(|by| (BROWN >> by) as u8);
+    let dynamis = rules("paper", Colour([r, g_, b, 0xFF]));
     for full in [false, true] {
         if full {
             g.core.act(Action::ToggleFull);
         }
-        for (zone, is_past) in [(9, false), (10, true), (9, false)] {
+        for (zone, is_dynamis) in [(9, false), (10, true), (9, false)] {
             g.settle(&in_zone(zone, 0.0, 0.0));
             assert!(has(&g, Tex::Pins));
-            assert_eq!(g.wanted.pin_art.css.contains(&past), is_past, "zone {zone}, full map: {full}");
+            assert_eq!(g.wanted.pin_art.css.contains(&dynamis), is_dynamis, "zone {zone}, full map: {full}");
         }
     }
 }
@@ -158,7 +173,7 @@ fn the_edges_of_the_numbers_on_pins_follow_the_zone() {
 /// The letters beside the full map have the colour of the zone, and nothing is drawn again for that.
 #[test]
 fn the_letters_beside_the_map_go_with_the_tone() {
-    let (mut g, here, past) = (Game::themed(PAPER), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
+    let (mut g, here, dynamis) = (Game::themed(PAPER), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
     let has = |g: &Game, color| g.list.vertices.iter().any(|v| v.color == color);
     g.settle(&here);
     g.core.act(Action::ToggleFull);
@@ -166,14 +181,13 @@ fn the_letters_beside_the_map_go_with_the_tone() {
     let art = |g: &Game| g.wanted.art.iter().map(|(_, art)| art.version).collect::<Vec<_>>();
     let before = art(&g);
     assert!(has(&g, 0xFF4E_1904));
-    g.settle(&past);
-    // Half of each, as the paper's.
-    assert!(has(&g, 0xFF27_0D02) && !has(&g, 0xFF4E_1904));
+    g.settle(&dynamis);
+    assert!(has(&g, 0xFF39_1204) && !has(&g, 0xFF4E_1904));
     assert_eq!(art(&g), before);
-    let mut own = Game::themed(&PAPER.replace("on-ruler = \"#4e1904", "on-ruler = \"#102030"));
-    own.settle(&past);
+    let mut own = Game::themed(&format!("{PAPER}{MAP_LOOK}[colours]\non-ruler = \"#102030\""));
+    own.settle(&dynamis);
     own.core.act(Action::ToggleFull);
-    own.settle(&past);
+    own.settle(&dynamis);
     assert!(has(&own, 0xFF10_2030));
 }
 
@@ -185,37 +199,60 @@ fn a_zone_without_a_map_has_its_theme_too() {
     g.core.act(Action::ToggleFull);
     g.settle(&nowhere);
     assert!(has_paper(&g));
-    assert_eq!(g.wanted.paper.tone, Some(Name::new("past")));
+    assert_eq!(sheet(&g), Some(Tone::Dynamis));
 }
 
 #[test]
 fn the_setting_takes_it_away_and_leaves_the_colours() {
     let (mut g, now) = (Game::themed(PAPER), in_zone(10, 500.0, 0.0));
-    assert!(tiles(&mut g, &now).iter().all(|t| t.paper));
+    let before = tiles(&mut g, &now);
+    assert!(on_paper(&g, &before));
     g.core.act(Action::TogglePaper);
     let flat = tiles(&mut g, &now);
-    assert!(!flat.is_empty() && flat.iter().all(|t| !t.paper));
+    assert!(!flat.is_empty() && flat.iter().all(|t| look(&g, t.look).sheet.is_none()));
     assert!(!has_paper(&g));
-    assert_eq!((g.wanted.paper.tone, colour(&g, Tex::Mask)), (None, Some(PAST)));
+    assert_eq!((g.wanted.paper.look, colour(&g, Tex::Mask)), (None, Some(BROWN)));
     g.core.act(Action::TogglePaper);
-    assert!(tiles(&mut g, &now).iter().all(|t| t.paper));
-    assert!(has_paper(&g));
+    let again = tiles(&mut g, &now);
+    assert!(on_paper(&g, &again) && has_paper(&g));
+    // Their textures may be there still.
+    assert!(again.iter().all(|t| t.look == before[0].look));
 }
 
+/// A theme with a look of its own for the maps has that in every zone, in the tiles and beside them.
 #[test]
-fn an_old_pack_and_a_theme_with_a_paper_of_its_own_have_a_flat_one() {
-    let (mut old, now) = (Game::new(PAPER), in_zone(9, 500.0, 0.0));
-    assert!(tiles(&mut old, &now).iter().all(|t| !t.paper));
-    assert!(!has_paper(&old) && old.wanted.paper.tone.is_none());
-    assert_eq!(colour(&old, Tex::Mask), Some(0xFFED_D08E));
-    // The maps themselves keep theirs.
-    let mut own = Game::themed(&PAPER.replace("paper = \"#edd08e\"", "paper = \"#102030\""));
+fn a_look_of_the_maps_goes_on_beside_them_in_all_zones() {
+    let own = format!("{PAPER}{MAP_LOOK}[colours]\npaper = \"#102030\"\ngrid = \"#405060\"");
+    let mut g = Game::themed(&own);
+    let mut number = None;
     for zone in [9, 10] {
         let now = in_zone(zone, 500.0, 0.0);
-        assert!(tiles(&mut own, &now).iter().all(|t| t.paper));
-        assert!(!has_paper(&own) && own.wanted.paper.tone.is_none());
-        assert_eq!(colour(&own, Tex::Mask), Some(0xFF10_2030));
+        for tile in tiles(&mut g, &now) {
+            assert_eq!(*number.get_or_insert(tile.look), tile.look);
+            assert_eq!(look(&g, tile.look).colour(MapTint::Paper), Colour([0x10, 0x20, 0x30, 0xFF]));
+        }
+        assert!(has_paper(&g) && g.wanted.paper.look == number);
     }
+}
+
+/// Each widget has its own look, and what the other one has is not drawn again when it comes back.
+#[test]
+fn each_widget_has_its_own_look_of_the_maps() {
+    let own = format!("{PAPER}{MAP_LOOK}[colours]\nwall = \"#102030\"");
+    let (mut g, now) = (Game::themed(PAPER), in_zone(9, 0.0, 0.0));
+    g.core.done(Done::Files(Box::new(read(PAPER, &own))));
+    let wall = |g: &Game, tile: &TileKey| look(g, tile.look).colour(MapTint::Wall).0[0];
+    let minimap = tiles(&mut g, &now);
+    assert!(!minimap.is_empty() && minimap.iter().all(|t| wall(&g, t) == 0x43));
+    g.core.act(Action::ToggleFull);
+    let full = tiles(&mut g, &now);
+    assert!(!full.is_empty() && full.iter().all(|t| wall(&g, t) == 0x10));
+    g.core.act(Action::ToggleFull);
+    assert_eq!(tiles(&mut g, &now), []);
+    // The same look for both is one.
+    g.core.done(Done::Files(Box::new(read(&own, &own))));
+    let minimap = tiles(&mut g, &now);
+    assert!(minimap.iter().all(|t| t.look == full[0].look));
 }
 
 #[test]
@@ -236,5 +273,5 @@ fn a_paper_that_never_comes_leaves_the_colour() {
     let (mut g, now) = (Game::themed(PAPER), in_zone(9, 500.0, 0.0));
     g.worker.no_paper = true;
     g.settle(&now);
-    assert!(g.wanted.paper.tone.is_some() && !has_paper(&g) && has(&g, Tex::Mask));
+    assert!(g.wanted.paper.look.is_some() && !has_paper(&g) && has(&g, Tex::Mask));
 }
