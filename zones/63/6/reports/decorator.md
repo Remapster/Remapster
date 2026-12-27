@@ -1,4 +1,4 @@
-# Decorator, map 63/6, round r0
+# Decorator, map 63/6, round r1
 
 Nothing is added to the floorplan, and there are no labels.
 
@@ -9,6 +9,8 @@ Nothing is added to the floorplan, and there are no labels.
 - One-way arrows: none. The only drops found are the pits, which get no arrow.
 
 No remarks and no findings to answer.
+
+Round r1: the floorplan changed only at the lava pit near 870,1240, now a C round a rock people can walk on. I compared it with the texture and the heights; it needs nothing from me, and my files stay as they were.
 
 ## Unsure
 
