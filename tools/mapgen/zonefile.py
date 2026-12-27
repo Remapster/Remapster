@@ -29,6 +29,8 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
 - `frame`: an editor's. `"frame": {"scale": 32, "off_x": -254, "off_y": -291}`: where the map lies and how large it is, in place of the
   game's map record, whose numbers these are like (frame.project). The map then has no game map: for a ship, whose game map is
   a chart of the route. Setup reads it;
+- `decks` of the zone: an editor's. For a zone where the game says map 0 on every deck, as on the ships: which map the player is on,
+  by boxes. The addon goes by it, mapgen does not (SPEC 32);
 - `level`: which storey of the zone the map lies on, 0 the lowest, worked out from its height maps (levels.py).
   `"level_by_hand": true` beside it: an editor set it (`mapgen levels 9/2 --set 2`), and nothing changes it;
 - `type`, `look`, `wade`: an editor's (`mapgen zones 85 --type dungeon`), for the zone, and on a map that differs from it.
@@ -372,7 +374,8 @@ def build(zone, client, repo='.', file_ids=None):
     rest = [{'remapster': n, 'image': e.get('bg')} for n, e in enumerate(entries, 1) if n not in used]
     style = {k: old[k] for k in STYLE if k in old}
     style.setdefault('wade', wades(old.get('look') or old.get('type'), len(records)))
-    return {'format': FORMAT, 'zone': zone, 'name': title, **style, 'maps': maps, **({'remapster_only': rest} if rest else {})}
+    decks = {'decks': old['decks']} if old.get('decks') else {}
+    return {'format': FORMAT, 'zone': zone, 'name': title, **style, 'maps': maps, **decks, **({'remapster_only': rest} if rest else {})}
 
 
 def with_level(m, level):

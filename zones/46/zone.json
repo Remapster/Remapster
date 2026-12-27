@@ -5,7 +5,11 @@
  "type": "city",
  "wade": false,
  "maps": [
-  {"id": 0, "name": "Open sea route to Al Zahbi", "remapster": 1, "image": "46.png", "linked_by": "zone file dat path", "frame": {"scale": 32, "off_x": -254, "off_y": -291}, "alternate_of": "220/0"},
+  {"id": 0, "name": "Main Deck", "remapster": 1, "image": "46.png", "linked_by": "zone file dat path", "alternate_of": "220/0", "frame": {"scale": 32, "off_x": -254, "off_y": -291}},
   {"id": 101, "name": "Lower Deck", "remapster": null, "image": null, "linked_by": null, "alternate_of": "220/101"}
+ ],
+ "decks": [
+  {"map": 0, "x": [-6.4, 4], "n": [-18.3, -10], "h": [2.9, null]},
+  {"map": 101, "x": [-10, 10], "n": [-24, 21], "h": [0, 6.9]}
  ]
 }
