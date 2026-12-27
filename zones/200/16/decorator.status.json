@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d2a8129326d9cf29fb936068469026ec533a9537",
+    "edges.geojson": "75ec0320f8e9ee47f321641c0be2048480537f20",
+    "features.geojson": "e815389be1f1614c4d5cf400e14bdfe5605b4e04",
+    "frame.json": "6deab51939c4122f361368182c8977952ed6ace9",
+    "trim.json": "f14091980ef4e3095194127ac78367390884aefe",
+    "walkable.geojson": "840fdd7da51413621efc91a73c2c416d70a0b995"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools-drawn",
+   "text": "Three small pools are drawn at the feet of the rock blocks: this box, and the same at (963, 916) to (977, 943) and (1155, 980) to (1169, 1006). The data flags water there, the floor has a hollow, and the game map has a darker shape. The texture and the 3D view show dry ground and no water surface, so this is a judgement, not a certainty. The colour and the thin edge are those of a pond. The water fills the floor's hole, up to about 7 px past the flagged patch at the tips. If you judge them dry, the pools go and the cartographer closes the three holes in floor-1.",
+   "applies_to": {
+    "box": [
+     880,
+     915,
+     893,
+     942
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-edge-layer",
+   "text": "The three pool edges are on the drawing layer landmarks, not water: on water the floor covers part of the line and the edge looks broken.",
+   "applies_to": {
+    "box": [
+     880,
+     915,
+     893,
+     942
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-landing",
+   "text": "The two middle flights are drawn 4 px apart with the landing 17 px wide, about 1 px off the real steps. With a gap of 15 px compose put an extra tread on the flat landing. Each flight has fewer lines than steps (F-08).",
+   "applies_to": {
+    "box": [
+     870,
+     794,
+     921,
+     806
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only the zone's title, the map has no exit to another zone, and a passage gets no name (E-04).",
+   "applies_to": {
+    "box": [
+     780,
+     730,
+     1260,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d2a8129326d9cf29fb936068469026ec533a9537",
+    "edges.geojson": "75ec0320f8e9ee47f321641c0be2048480537f20",
+    "features.geojson": "e815389be1f1614c4d5cf400e14bdfe5605b4e04",
+    "frame.json": "6deab51939c4122f361368182c8977952ed6ace9",
+    "trim.json": "f14091980ef4e3095194127ac78367390884aefe",
+    "walkable.geojson": "840fdd7da51413621efc91a73c2c416d70a0b995"
+   },
+   "outputs": {
+    "decor.svg": "4fb25cb834751e5f91b06747849353a72dba47c4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
