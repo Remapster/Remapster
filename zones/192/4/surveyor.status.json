@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tower 0.988; all floor 0.988); marked not floor, in none of these shares: 49.2 m.u.² of reached floor: tower.ops[1] 43.3 (tops of the wall mouldings, pillars and lamps, 3 yalm and more over the flat floor at 0; the teleporter platform (2.64) stays floor); tower.ops[2] 5.9 (tops of the wall mouldings in the level part of the way down, about 4 yalm over its floor at -8); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "db96136f48b94742b1bc8c490a525bec11bdc5a4",
+    "frame.json": "d24d69decb1377ae10af963d932f3924ccec7579",
+    "walkable.geojson": "aa315c12888f9e0b909f2acba754322c1feb24bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-pillars",
+   "text": "The hall has four solid pillars from floor to ceiling (mesh isk_hsr2), not marks on the floor. The trim cuts them open, so floor colour shows inside and only a thin pale outline is left; the floor data has no holes there either. Core of each about 2.4 by 2.4 map units with a round bulge of 0.4 on each side, centres at (251.2, 219.2), (260.8, 219.2), (251.2, 228.8), (260.8, 228.8). The wall lines give only part of each outline. The game map does not draw them. Each stands on a low plinth of 4 by 4 map units, 0.5 yalm high, which people step over: no line needed.",
+   "applies_to": {
+    "box": [
+     249,
+     217,
+     263,
+     231
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teleporter-platform",
+   "text": "In the north-east chamber stands a stone platform with steps up from the south (mesh warp01), top at 2.2 to 2.6 yalm; the brief puts teleporter_f here. Its top is floor people walk on. The floor data also has floor at 0 under it, but that is sealed inside solid stone: the red patch in the cover, nothing to draw. So P2 in the brief is a raised platform, not a bridge over a way, and needs no hidden walls under it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     260,
+     196,
+     268,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mouldings-not-floor",
+   "text": "All level 1 pieces except P2 (P7, P8 and P15 in the brief among them) are tops of wall mouldings, pillars and lamps, 3 yalm or more over the floor. They are marked as no floor. Draw no upper floor and no hidden walls for them.",
+   "applies_to": {
+    "box": [
+     232,
+     174,
+     280,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-down-lines",
+   "text": "The way down north of the north-west chamber is walled on both sides all along, but the wall lines miss its three sloping parts: from about (248, 191) round the corner to (255, 184), from (264, 174) north to (264, 161), and from (264, 159) round the corner to the end at (272, 152). Take the edges from the floor. It falls from 0 to -8, runs level, then falls to -24. Short strokes across it, where slope and level meet, are no walls.",
+   "applies_to": {
+    "box": [
+     246,
+     150,
+     273,
+     196
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-down-not-on-game-map",
+   "text": "The game map ends at the north-west chamber and shows its north wall closed. The data has an open way there, down to Toraimarai Canal. The trim shows all of it. The brief puts the exit z5cc at (264, 172), where the second slope begins, while the floor goes on to a straight open edge at (272, 152).",
+   "applies_to": {
+    "box": [
+     246,
+     150,
+     273,
+     197
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "At the outer end of each of the four side corridors are two small cells, one north and one south, each behind a door in the corridor wall: eight in all. The game does not list them as rooms of their own. Their doorways are narrow, about 3.4 yalm; the wall lines miss the sides of the doorways and some cell walls. Each cell has a small shaft in its ceiling, which the trim removes.",
+   "applies_to": {
+    "box": [
+     232,
+     210,
+     280,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only ceilings and what stands more than 3 yalm over the floor. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-passages",
+   "text": "The two corridors at the south end at v 240 because the data is cut there. They go on to map 192/3. The wall lines close them with a stroke across: leave both open.",
+   "applies_to": {
+    "box": [
+     246,
+     235,
+     266,
+     241
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "db96136f48b94742b1bc8c490a525bec11bdc5a4",
+    "frame.json": "d24d69decb1377ae10af963d932f3924ccec7579",
+    "walkable.geojson": "aa315c12888f9e0b909f2acba754322c1feb24bb"
+   },
+   "outputs": {
+    "trim.json": "fad5523ae943badb5d742efc50ed8f62eb0e83e8"
+   }
+  }
+ ]
+}
