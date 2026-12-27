@@ -1,6 +1,8 @@
-# Report, map 200/14, round r1
+# Report, map 200/14, round r2
 
-**F001, fixed:** the arch to 200/3 is now 7 px clear between the inked ends (it was about 3). Both stubs stay. The corridor walls start 1 px further out there, so that the stubs still show. There were no remarks.
+**F002, fixed:** the way past the arch is now y 1050 to 1062, as on 200/3, with laid floor and built walls. A small laid piece inside the arch, where the texture shows paving, keeps the natural tone off it. compose still leans its sides in by 1 px beside the arch.
+
+**F001, fixed in r1:** the arch to 200/3 is now 7 px clear between the inked ends (it was about 3). Both stubs stay. The corridor walls start 1 px further out there, so that the stubs still show. There were no remarks.
 
 **Drawn:** the rock corridor (natural walls and ground), the anteroom and the round chamber (built), and a short way past the passage to 200/3.
 
