@@ -1,6 +1,11 @@
-# West Ronfaure, decorator, round r0
+# West Ronfaure, decorator, round r1
 
-There were no remarks and no findings.
+## Round r1
+- F001: fixed, the wall arm's way has its own arrow to the one name Northern San d'Oria.
+- F006: fixed, the arrow to La Theine Plateau stands 5 px farther east, clear of the cliff.
+- The pond Knightwell and its edge follow the cartographer's new, rounder cut-out.
+
+In r0 there were no remarks and no findings.
 
 ## Drawn
 - Water: the pond Knightwell, with a thin edge.
@@ -12,9 +17,8 @@ There were no remarks and no findings.
 ## Unsure
 - Knightwell's name is not at its given place; the reason is in the handoff.
 - The east side of the city wall is mirrored from the west side, not measured.
-- The arrow to Northern San d'Oria is long (170 px), as the name does not fit inside the city.
+- The two arrows to Northern San d'Oria are long (170 and 183 px), as the name does not fit inside the city.
 - The roads are faint on the pale high ground in the north.
-- The pond is angular, because the floor's cut-out is.
 - The crest of San d'Oria on the game map is left out (P-01: not built yet).
 
 ## A file outside the sandbox

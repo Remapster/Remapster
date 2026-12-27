@@ -20,27 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "536933899403af56bacecee541afa37059d51819",
+    "edges.geojson": "d976f9b88b6757a894785828036b55fa83377156",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "pond-outline",
-   "text": "The floor is cut out round Knightwell with straight sides and sharp corners. The pond in the texture is rounder. Water lies under the floor, so its edge can only follow the cut-out. A rounder cut-out would let the pond be drawn as it is.",
-   "applies_to": {
-    "box": [
-     900,
-     1316,
-     1020,
-     1372
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "id": "knightwell-name-moved",
    "text": "water-names.json gives the name at (1214, 1580). Hills of the south field reach into that place, and a leader from there would cross the ridge twice (N-11). So the name stands beside the pond without a leader (N-08).",
@@ -97,7 +97,7 @@
   },
   {
    "id": "san-doria-labels",
-   "text": "The game map does not name the two city gates. Their labels stand east of the city wall because the city is too narrow for them; the arrows stop inside the wall. Both ways into Northern San d'Oria share one name.",
+   "text": "The game map does not name the two city gates. Their labels stand east of the city wall because the city is too narrow for them; the arrows stop inside the wall. Both ways into Northern San d'Oria share one name. The label entry exit.zone_line:z2sa has an empty text on purpose: it only carries the second arrow (F001).",
    "applies_to": {
     "box": [
      1150,
@@ -130,6 +130,23 @@
    "outputs": {
     "decor.svg": "6195af2a129649dbadd093528bff665c7858f77d",
     "labels.json": "24dd2d960e35301f066ad13a5ac50a41c2ab24e5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "536933899403af56bacecee541afa37059d51819",
+    "edges.geojson": "d976f9b88b6757a894785828036b55fa83377156",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   },
+   "outputs": {
+    "decor.svg": "73ad06ae3be40b64cb44b66a8f1961fc5d3039bd",
+    "labels.json": "fb46a94ffc5e8788d52fc18d1d26400615e3fea1"
    }
   }
  ]
