@@ -1,0 +1,736 @@
+{
+ "format": "remapster-findings/2",
+ "map": "169/1",
+ "next_id": 14,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:13Z",
+   "reviewed": {
+    "decor.svg": "2f808f0fc726fda2c71ef2b4a72540430976229d",
+    "drawing.svg": "5ceac6e1004d4eed5dda3a8bb1e64dc7879a2bc1",
+    "labels.json": "4a8c2b5857ab86ba6d6df19cf7260253a7a2ca04",
+    "map.svg": "ae4992a122fc744a3f6337dae423d00e846b31e4"
+   },
+   "coverage": {
+    "F-5": "walls, bend and stairs of the way to z4p0 fit the data; the red one-way arrow starts in the other exit's way and hides the junction; the way past z4p6 stops short and its exit arrow leaves through a wall",
+    "G-5": "corridor and its corner fit; the head of the red arrow reaches in from F-5, see there",
+    "G-6": "corridor, canal head with its sunk end and the gated alcove fit the data; exit name in the south is clear of all lines",
+    "H-6": "canal between two walkways, small bridge at (992,800) as in the data; clean",
+    "G-7": "way past z4p4 fits, dashed and fading; its inner corner at (858,934) has a small kink, see the compose finding",
+    "H-7": "junction, gated alcove at _4p9, stairs to the bed at _4p0 and the canal's end over the tunnel all fit; clean",
+    "I-6": "canal end, walkway round it and the stairs to the bed at _4p1 fit; leaving out the curved canal north of it is right, it has no floor and is not on the game map",
+    "I-7": "both junctions and the wide walkways fit, small bridge at (1120,928) as in the data; clean",
+    "J-7": "ring corner, wide walkway and the way east fit; the bed runs on under the walkway at the canal's end; clean",
+    "K-7": "the way on to the zone's other map runs on 32 px and fades; clean",
+    "F-8": "way from z4p4, round chamber, bend and stairs fit; door _4pb leaves 2 px a side, so no jambs is fine; the chamber at -25 has the walkway's tone, see the tone finding",
+    "E-9": "round chamber with its pillar and narrow neck fit the data; tone as in the tone finding",
+    "F-9": "hall walkways, basins, stairs and landings fit; the low walls at y 1103 and 1137 stand on a step of 1 yalm and are rightly left out, which explains the drops listed there",
+    "G-8": "tunnel bend, canal end over it and stairs at _4p2 fit; the tunnel at bed level has the walkway's tone, see the tone finding",
+    "H-8": "tunnels and round chamber with its pillar fit, neck open; tone as in the tone finding",
+    "G-9": "hall landing, canal and wide walkway fit; clean",
+    "H-9": "canal bend, corridor north and the stairs at _4p3 fit; clean",
+    "I-8": "ring corner over the west tunnel, wide walkway and small bridge at (1184,1056) fit; clean",
+    "J-8": "ring corner and the round chamber with its corridor fit; clean",
+    "I-9": "canal head with its sunk end, gated alcove at _4pa and wide walkway fit; clean",
+    "J-9": "landing, stairs at _4p4 and both ways on to the zone's other map are open and fit",
+    "H-10": "only the south wall of the landing from H-9 reaches in; clean"
+   },
+   "summary": "The walls, canals, tunnels and the great hall fit the data, and every way is open. What misleads is the spot in F-5 where the two exits meet: the red arrow starts in the wrong way and the way past z4p6 stops short. The low tunnels also have the same tone as the walkways above them, so the two levels are hard to tell apart."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:28Z",
+   "reviewed": {
+    "decor.svg": "3e4ae6d149d71b13754813938b2d5460099ce683",
+    "drawing.svg": "5b9a215708f4826946bcf4a21342f10b8715d125",
+    "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85",
+    "map.svg": "11f6c9ab9160189a621284e948743d5e2a9051bf"
+   },
+   "coverage": {
+    "E-5": "the arrow and name of Inner Horutoto Ruins moved 6 px west with the way's end; clear of all lines",
+    "F-5": "the lower way now passes under the upper one and comes out south, and the red arrow starts on the right side of the upper way's wall; its light border still fades the lines",
+    "F-6": "arrow and name of z4p6 stand at the end of the new way south; clean",
+    "G-5": "tip of the red arrow now ends before the corner and the corridor stays clear; its border still fades the walls",
+    "G-6": "canal with its sunk end, corridor and gated alcove as before, the bed one shade darker; name clear of lines",
+    "H-6": "canal bed one shade darker than the walkways, small bridge plain; reads well",
+    "I-6": "unchanged but for the darker bed; canal end and stairs fit",
+    "I-7": "junctions and small bridge as before, bed and walkways now clearly apart",
+    "J-7": "unchanged walls; the bed and the way on past the walkway share one dark tone, as they should",
+    "G-7": "sides of the way past z4p4 are solid now; the kink at its inner corner (858,934) is still there",
+    "H-7": "walls unchanged; the canal's end and the tunnel under it now read as one low level",
+    "G-8": "tunnel now darker than the walkway round the canal's end, so the two levels are clear",
+    "H-8": "tunnels and round chamber one shade darker than the walkways; clean",
+    "K-7": "way on to the zone's other map fades out as before; clean",
+    "F-8": "round chamber and lower flight now darker than the hall's walkway, the climb reads; walls unchanged",
+    "E-9": "round chamber one shade darker, as the bed; clean",
+    "F-9": "walls and stairs unchanged; the canal through the hall is now the darkest floor in the middle basin",
+    "I-8": "walls unchanged, bed one shade darker; the west tunnel's end under the ring now reads as the lower level",
+    "J-8": "unchanged walls; the round chamber at -16 rightly keeps the walkway's tone",
+    "I-9": "unchanged walls; the way on at (1088,1184) stays plain, as the data has 2 px of floor there, which is acceptable",
+    "J-9": "top tread at y 1100 is gone, the flight lies between its walls; the bar at x 1279 is still there",
+    "G-9": "walls unchanged, canal bed one shade darker; clean",
+    "H-9": "top tread at y 1204 is gone; the canal's shadow still darkens the higher landing",
+    "H-10": "only the south wall of the landing from H-9; clean"
+   },
+   "summary": "The map is now sound throughout. The two exits in F-5 read as two ways, one under the other, the red arrow starts on the right side, and the low tunnels stand out from the walkways by their tone. Only small blemishes are left, all of them for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:48Z",
+   "reviewed": {
+    "decor.svg": "d942148ebb19149b005332df497d594451bc5ce7",
+    "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+    "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85",
+    "map.svg": "36eca9cfc4c478703a55d80deabf48936ac651f4"
+   },
+   "coverage": {
+    "F-5": "unchanged: the two ways pass one under the other and the red arrow starts right; its light border still fades the lines",
+    "G-5": "unchanged; the arrow's border still fades the corridor's walls",
+    "G-6": "unchanged; canal head, alcove and name are clean",
+    "H-6": "unchanged; clean",
+    "G-7": "unchanged: the kink at (858,934), the pale outer wall and the faint bar at y 951 past z4p4 are still there",
+    "H-7": "two new step lines at the canal's south end, y 940 and 944, lie on the steps of the height map; clean",
+    "I-6": "two new step lines at the canal's north end, y 783 and 787, fit the height map; the rest unchanged",
+    "I-7": "unchanged; clean",
+    "J-7": "two new step lines before the walkway at the east end, x 1311 and 1315, fit the height map; clean",
+    "K-7": "unchanged; the way on fades out, clean",
+    "F-8": "unchanged; chamber, stairs and the hall's north basins fit",
+    "E-9": "the pillar is now a plain circle at (672,1120) with paper inside, and the octagon is gone; clean",
+    "F-9": "four step lines in the middle channel at x 755, 759, 777 and 781 lie on the steps of the height map; clean",
+    "G-8": "two new step lines at the canal's north end, y 1039 and 1043, inside the canal; the rest unchanged",
+    "H-8": "the pillar is now a circle at (1056,1056) of the size of the stone one, the octagon is gone; clean",
+    "G-9": "two new step lines at the west end, x 860 and 864, fit the height map; clean",
+    "H-9": "two new step lines before the walkway, x 1069 and 1073; the shadow still reaches the higher landing",
+    "I-8": "the two step lines at the ring's south-west corner bend as the steps do in the height map; the rest unchanged",
+    "J-8": "unchanged; clean",
+    "I-9": "unchanged; the sunk end rightly has its ledge and no step lines",
+    "J-9": "two new step lines at x 1261 and 1265; the bar at x 1279 is still there and now looks like a third one",
+    "H-10": "only the south wall of the landing from H-9; clean"
+   },
+   "summary": "The map is sound. The two pillars are now circles as on map 169/2, and the hall's channel and the canal ends have their step lines where the height map shows the steps. Only five small blemishes for compose are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "F-5/c4",
+   "box": [
+    735,
+    651,
+    847,
+    691
+   ],
+   "ids": [
+    "drop-fountain"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The red one-way arrow starts in the way to Inner Horutoto Ruins",
+   "text": "The tail of drop-fountain begins at about (743,677), on the wall of the way past z4p0. It reads as a drop from that way through its wall into the corridor. People come from the landing past z4p6, x 752 to 779, and drop over ledge-9 at x 779. E-09: the tail starts on the level people come from. Right: move the arrow about 10 px east, to x 745 or so, in its own size. The tail then starts on the landing at about x 753, it still crosses ledge-9, and the tip ends at about x 849, before the corridor's corner. Also in: G-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved the arrow 10 px east, in its own size. Its tail now starts at about (753, 677) on the steps up to the landing past z4p6, it crosses ledge-9 at x 779, and its tip ends at about x 849, before the corridor's corner.",
+     "changed": [
+      "drop-fountain"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the tail starts at about (753,677) on the steps to the landing past z4p6, east of the upper way; the arrow crosses ledge-9 and its tip ends before the corner"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-5/b4",
+   "box": [
+    728,
+    664,
+    782,
+    714
+   ],
+   "ids": [
+    "floor-18"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way past z4p6 stops short, and its exit arrow leaves through the wall",
+   "text": "floor-18 is 27 px long and ends open to the west at x 752, right beside the way past z4p0. E-02 asks for at least 32 px. The exit arrow points south from (754,678), where the drawing has a closed wall, so nobody can see which way it belongs to. The height map shows the real way: from the landing west to x 742, then down and south under the way past z4p0, and out again at x 730 to 742, y 678 to 704. Right: draw that course in context, west to the upper way, under it as F-07 shows a lower way under an upper one (sides hidden there), and on south to about y 712, where it fades. The lines of the upper way then stay whole, so the two do not read as a crossroads. The exit arrow of z4p6 can then start at that south end, about (736,712), and the decorator moves its label to fit.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The way past z4p6 now runs west from the landing, under the way past z4p0 with its sides hidden there, and out south to y 712, where it fades. The upper way's lines are whole. One difference from the finding: the crossing (floor-25, floor-26) is map floor with its own walls, not context, as compose joined the two ways into a crossroads when both were context. Only the two ends, floor-18 south and floor-19 west, are context. floor-19 goes on to x 698, 6 px past the data, to be 32 px long.",
+     "changed": [
+      "floor-18",
+      "floor-19",
+      "floor-25",
+      "floor-26",
+      "wall-9",
+      "wall-10",
+      "wall-tf2982",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the way runs west, under the way past z4p0 with its sides hidden there, and out south to y 712; the upper way is whole and the exit arrow starts at the lower way's end. That the crossing is map floor and not context is fine, as is the 6 px that floor-19 goes past the data"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-8/a2",
+   "box": [
+    650,
+    920,
+    1112,
+    1142
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Tunnels at bed level have the same tone as the walkways 6 yalms above",
+   "text": "The narrow tunnels and round chambers at about -22, and the chamber in F-8 at -25, have the same plain colour as the walkways at -16 (measured: 241,218,164 for all). The canal bed they run on from is dark, but only by the shadow at its walls, so one level shows in two tones. Where a tunnel meets the end of a canal, as at (992,958), (928,1026) and (1109,992), it looks like a walkway closed by a wall. No heights are set: mg tone puts the lowest at -76 and the highest at 44, while the floor lies between -25 and -8. Right: set the three heights with mg tone so that floor at -21 and lower is at least one shade darker than the walkways, for instance main -16 with lowest about -40, and compare in the preview. Also in: E-9, F-8, F-9, G-8, H-7, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Heights set with mg tone: lowest -42.5, main -12.5, highest 77.5. The proposed -16 and -40 is refused by mg tone as too close, and with main -16 and lowest -46 only the floor at -24 got darker, not the tunnels at -21.5. Measured in the preview now: tunnels, round chambers and the chamber in F-8 228,204,151; walkways 241,218,164 as before. The canal bed is a little darker still, 221,191,136, by the shadow at its walls. One place stays nearly plain, 239,216,161: the short way past to 169/2 at (1088,1184), where the data has only 2 px of floor."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "measured: tunnels and round chambers 228,204,151, walkways 241,218,164, bed 221,191,136; the two levels are now easy to tell apart. The short way on at (1088,1184) stays plain, which is fine with 2 px of floor in the data"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "G-7/a4",
+   "box": [
+    830,
+    920,
+    872,
+    952
+   ],
+   "ids": [
+    "floor-20"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Only the way past z4p4 is dashed",
+   "text": "The sides of floor-20 are dashed, those of the ways past z4p0 and z4p6 and of the four passages are solid. All of them are the same kind of roofed tunnel, and the handoff bed-tunnels says dashes would tell nothing on this map. Right: one way for all, so data-covered=\"no\" on floor-20 as on floor-18 and floor-19.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-20 has data-covered=\"no\"; its sides are solid like those of the other ways.",
+     "changed": [
+      "floor-20"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides of floor-20 are solid like those of the other ways"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "H-9/d4",
+   "box": [
+    1049,
+    1202,
+    1063,
+    1206
+   ],
+   "ids": [
+    "stairs-bed-south-west",
+    "stairs-bed-south-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The top tread sticks out past its flight",
+   "text": "The tread at y 1204 of stairs-bed-south-west lies on the landing beyond the ends of the two walls and is wider than the opening between them. The same at y 1100 of stairs-bed-south-east. Right: leave out these two treads, or keep each between the walls. Also in: J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Took out both treads, y 1204 in the south-west flight and y 1100 in the south-east one. The three treads left in each lie between the two walls.",
+     "changed": [
+      "stairs-bed-south-west",
+      "stairs-bed-south-east"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both treads are gone, the three left in each flight lie between the walls"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "H-9/d4",
+   "box": [
+    1040,
+    1202,
+    1072,
+    1216
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The canal's shadow spills onto the higher landing",
+   "text": "The soft shadow of the canal bed goes on up the stairs and darkens the landing south of them, round (1056,1208). The landing at -16 is the higher ground; H-06 puts the shadow on the lower ground only. Fainter in J-9 round (1250,1095).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the landing round (1056,1206) is still darker, 236,211,156 against 241,218,164 on the walkways"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the landing round (1056,1206) is 236,211,156 against 241,218,164 on the walkways"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "J-9/b2",
+   "box": [
+    1277,
+    1116,
+    1281,
+    1124
+   ],
+   "ids": [
+    "floor-23"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A darker bar lies across the floor where the passage begins",
+   "text": "At x 1278 to 1280, y 1117 to 1123, a strip about 1.5 px wide crosses the bed in a darker tone, just where floor-1 meets floor-23. It looks like a stair tread. E-02: the floor goes on without a seam.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the bar at x 1279 is still there, 203,170,116 against 221,192,136 beside it. A fainter one lies across the way past z4p4 at y 951 to 952, where floor-1 meets floor-20 (G-7)"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the bar at x 1278 to 1280 is still there, 203,170,116 against 221,192,136 beside it. With the two real step lines now at x 1261 and 1265 it is easily taken for a third; the height map has no step there, and the decorator says it is not theirs. The fainter one past z4p4 at y 951 is there too"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "F-5/a4",
+   "box": [
+    718,
+    662,
+    734,
+    670
+   ],
+   "ids": [
+    "floor-19",
+    "floor-20"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Walls past two exits have a small kink at the corner",
+   "text": "The north side of the way past z4p0 slants by about 1 px between x 724 and 730 before it meets the corner, though floor-19 is straight there. The same at the inner corner of the way past z4p4, about (858,934), beside floor-20. Right: straight up to the corner. Also in: G-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "gone in F-5, where the wall is now drawn whole; the inner corner past z4p4 at (858,934) still slants from x 852 on"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "gone in F-5; the inner corner past z4p4 at (858,934) in G-7 still slants from x 852 on"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "F-5/c4",
+   "box": [
+    735,
+    651,
+    847,
+    691
+   ],
+   "ids": [
+    "drop-fountain"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The light border of the red arrow washes out the walls and the ledge",
+   "text": "The arrow's light border lies over the lines and turns the corridor's walls and ledge-9 grey, so the edge the arrow is about is hard to make out. Right: the border lightens the floor, and the lines keep their colour, as with the halo in L-06. Also in: G-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the light border still turns the corridor's walls and ledge-9 grey, now 10 px farther east"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the border still turns the walls of the corridor and ledge-9 grey"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "compose",
+   "cell": "G-7/b3",
+   "box": [
+    836,
+    918,
+    874,
+    932
+   ],
+   "ids": [
+    "floor-20"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The outer wall past z4p4 is pale up to its corner, the inner one is not",
+   "text": "The outer side of floor-20 is already half faded at its corner (870,922) and along its whole north side, while the inner side is at full strength up to about x 852. The two sides of one way look like two kinds of line. Right: both sides keep their full strength up to the same distance from the open end, then fade together (E-02).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the outer side of floor-20 is pale up to its corner, the inner side is at full strength"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both outlines are taken out and the floor runs on under them, with no hole. The handoff round-pillars asks the decorator for the two circles, at (1056,1056) and (672,1120), as on map 169/2.",
+     "changed": [
+      "wall-t09938",
+      "wall-t7aa8c",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both octagons are gone and plain floor runs under the pillars"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1049,
+    1050,
+    1062,
+    1062
+   ],
+   "ids": [
+    "wall-t09938",
+    "wall-t7aa8c"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The pillars of two round rooms are octagons here and circles on map 2",
+   "text": "wall-t09938 (round room at 1056,1056) and wall-t7aa8c (round room at 672,1120) draw the pillar as an eight-sided wall. Map 169/2 draws the same pillar in seven round rooms as a circle of 6 px radius, a landmark by the decorator. In 3D it is the same round stone pillar on both maps. Z-01 asks for one drawing. Right: take out these two outlines and keep plain floor there, as the decorator draws the circles. Also in: E-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F012",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Drew both pillars as circles on landmarks, radius 6, rm-f-paper with rm-s-building, at (1056, 1056) and (672, 1120).",
+     "changed": [
+      "pillar-east",
+      "pillar-west"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both pillars are circles of 6 px radius with paper inside, at (1056,1056) and (672,1120), the size of the stone pillar in the texture"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1049,
+    1050,
+    1062,
+    1062
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Draw the pillars of the two round rooms as on map 2",
+   "text": "Map 169/2 draws the pillar in the middle of its round rooms as a circle: rm-f-paper with rm-s-building, radius 6, on landmarks (pillar.north there). Here the cartographer's wall-t09938 and wall-t7aa8c are octagons, and there is a finding to take them out. Right: the same circle at (1056, 1056) and at (672, 1120). Also in: E-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F013",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The hall's middle channel has the four lines at x 755, 759, 777 and 781, drawn from y 1113 to 1127, the middle of its two edge lines, so that they do not stick out. I measured every canal end. Seven have the same two steps of about 0.5 yalm and now have two lines each: at (1071,1184), (992,942), (1184,785), (928,1041), (862,1120), (1313,928) and (1263,1120). At the eighth, the ring's south-west corner at (1120,992), the steps go round the corner, so the two lines bend there. The two sunk ends at (922,736) and (1114,1120) fall 2 yalms at once and keep their ledge; no steps there.",
+     "changed": [
+      "stairs-hall-channel",
+      "stairs-end-west-canal",
+      "stairs-end-north-canal",
+      "stairs-end-north-east",
+      "stairs-end-bed-west",
+      "stairs-end-hall-side",
+      "stairs-end-east-canal",
+      "stairs-end-south-canal",
+      "stairs-end-ring-south-west"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the four lines in the middle channel lie on its steps, and eight canal ends have two lines each at the steps of the height map. The two sunk ends fall 2 yalms at once and rightly keep a ledge instead"
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    734,
+    1112,
+    802,
+    1128
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The hall's middle channel has no step lines, the same hall on map 2 has them",
+   "text": "The great hall here and the west hall of map 169/2 are the same building: the height maps show the same low, broad steps down to the bridge in the middle channel. Map 2 draws them (stair.west-hall-bed.1 to .4), this map draws none. Right: the same four lines across the channel, at x 755, 759, 777 and 781, from y 1112 to 1128. Map 2 also has two such lines at the lower end of each canal bed (stair.bed-west.1 and .2 and the like), and map 1 has none there: its height map shows the steps at the end of the west canal, at x 1069 and 1073. Look at the ends of the other canals too. Also in: H-9.",
+   "status": "fixed"
+  }
+ ]
+}
