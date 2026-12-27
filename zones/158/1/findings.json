@@ -40,6 +40,40 @@
     "J-10": "dashed end wall of the lower floor right by F-07, treads even"
    },
    "summary": "The storey is complete and reads well: halls, corridors, the three doors, the lift and its label are in place, and the plain round walls look drawn. One way is shut to the eye: the corridor to the east spiral stairs ends at a solid wall. The round platform in the north-west hall and the water basin have lost the shapes the game map gives them."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:59Z",
+   "reviewed": {
+    "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "labels.json": "c9465ce4cca09e70836c3838c03719bc4539e019",
+    "map.svg": "60613fc69a85eaa46ca343e77debe8762b668741"
+   },
+   "coverage": {
+    "F-6": "round platform is now an even ring open at its steps, treads between the side walls; the free ends lint lists stand on both sides of the steps",
+    "G-6": "hall wall clean, east side wall of the steps straight",
+    "F-7": "corridor mouth open, steps side wall ends free on the hall floor as meant",
+    "G-7": "corridor mouth open, walls join, clean",
+    "H-6": "unchanged, corridor bend clean",
+    "H-7": "unchanged, door _4e0 open at its true width, junction walls join",
+    "F-8": "unchanged, side hall clean, door _4e4 open",
+    "G-8": "unchanged, west bay of the great hall clean",
+    "F-9": "unchanged, corridor joins the west stairs, mouth open",
+    "G-9": "unchanged, treads even; the free end at 832,1197 is the open side of the low core, meant by ramp-core",
+    "H-8": "unchanged, lift and label clear; no line at _4e2 and _4e3 is right, they lie in the floor; the drops belong to the ledge under the hall",
+    "I-8": "unchanged, east bay clean",
+    "H-9": "unchanged, south bay clean",
+    "I-9": "basin has its neck and wider end, water fills it to the line, clear of the east stairs",
+    "J-8": "unchanged, side hall clean, door _4e5 open",
+    "J-9": "corridor mouth to the east stairs is open, the ring ends on both corridor walls with no gap",
+    "F-10": "treads evenly spaced; the one next to the dashed end wall touches it, too faint to disturb; upper end open at the cut of the data (E-01)",
+    "G-10": "treads evenly spaced all round, clean",
+    "J-10": "treads evenly spaced, dashed end wall of the lower floor right by F-07",
+    "I-10": "west half of the east stairs clean, treads evenly spaced"
+   },
+   "summary": "All three findings of r0 are fixed: the corridor runs openly into the east spiral stairs, the round platform is an even ring with its steps, and the basin has its neck and wider end. Nothing new was found; the map is complete, readable and close to the game map."
   }
  ],
  "findings": [
@@ -58,7 +92,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-t2a955 closes the corridor mouth at the east spiral stairs",
@@ -80,6 +114,13 @@
      "changed": [
       "wall-t2a955"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arc across the mouth is gone and corridor and stairs join openly, as in the west. Ending the ring at (1256,1175) is better than the point I named: it meets the corridor's inner wall there with no gap."
     }
    ]
   },
@@ -98,7 +139,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The round platform in the north-west hall is a lopsided polygon",
@@ -120,6 +161,13 @@
      "changed": [
       "ledge-t2dda8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The platform is an even ring round (811,811), open only at the steps, with straight side walls and the treads between them. A radius of 16 px fits the rim in the height map."
     }
    ]
   },
@@ -139,7 +187,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The basin south-east of the great hall has lost its neck",
@@ -161,6 +209,13 @@
      "changed": [
       "wall-t97bd2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The basin has a narrow neck and a wider end behind the pillar bases, the water follows the new outline up to the line, and it keeps clear of the stairs."
     }
    ]
   }
