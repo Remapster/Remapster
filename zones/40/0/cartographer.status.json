@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "48b64a00ba7838ce225b2b1c08d93a419836ee83",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -107,33 +125,33 @@
     ]
    },
    "id": "f6-tunnel-closed",
-   "text": "Place 5, remark gone-exit-f6: the tunnel runs on to the end of its ground at about (719,672) and is closed there by a dashed line, as at K-6. It is a dead end, open only at its mouth in the south-east. No fade, no exit label. The game map does not show the tunnel.",
+   "text": "Place 5, remark gone-exit-f6: the tunnel runs on to the end of its ground at about (719,672) and is closed there by a dashed line, as at K-6. It is a dead end, open only at its mouth in the south-east. No fade, no exit label. The game map does not show the tunnel. The new rocks of place 3 do not close it, unlike those at D-7: the walkable floor goes on past their west side, through an opening of about 2.5 to 3 yalms, up to the mouth. The brief lists the tunnel's floor as floor no path reaches, but the view into the mouth from (765,730) shows open ground with no step or rock.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
    "applies_to": {
     "box": [
      444,
      808,
-     547,
+     572,
      874
     ]
    },
    "id": "d7-way-closed",
-   "text": "Place 4, remark gone-exit-d7: the way is now ordinary floor with walls, as far as its ground goes, to x 448, and closed there. Nothing in the models bars it earlier. The last 20 px are drawn 2 to 4 px wider than the ground, so that floor shows between the two lines. The game map stops at about x 460. No exit label.",
+   "text": "Place 4, remark gone-exit-d7, finding F002: three new rocks stand across the way from rock wall to rock wall, and the walkable floor ends in front of them. The way is closed there, at about (559,853), by a natural wall. Everything west of it, to x 447, is gone from the drawing: floor and walls, with nothing paler in their place. Nothing else belongs there either: no decoration, name or arrow. The game map still draws the way to about x 460; the difference is meant. No exit label.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
    "applies_to": {
@@ -157,7 +175,7 @@
   {
    "applies_to": {
     "box": [
-     447,
+     556,
      653,
      1526,
      1230
@@ -171,7 +189,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -204,6 +222,22 @@
    },
    "outputs": {
     "drawing.svg": "d9c4118e5aa79af56293456741986967f953dbe1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "48b64a00ba7838ce225b2b1c08d93a419836ee83",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   },
+   "outputs": {
+    "drawing.svg": "1b0781bd074cb4b9d2ab7729288cdbe643c8766a"
    }
   }
  ]
