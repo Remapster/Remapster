@@ -1,0 +1,258 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "567b302e4fc687740ae2db22abdabacc0ec0c4db",
+    "features.geojson": "f22cd75385ed8fb16226dd0a53f25ab2ee77778b",
+    "frame.json": "89332fd5ab37ba20e5b26af318b2fbe4d87cecca",
+    "trim.json": "f7cdd519fa80dbf7765b349b3d8bc130e50cf939",
+    "walkable.geojson": "e3b2ee191097d9e870a56ab771024f36b50e6b69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "island-ways-1",
+   "text": "High ground (about 3 yalm) between the sunken ways, closed by its bank all round (about 4 yalm, steep on every side). Where footbridges touch it they are its way in; the game map draws it the same way.",
+   "applies_to": {
+    "box": [
+     1181,
+     855,
+     1306,
+     1003
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-ways-2",
+   "text": "High ground (about 3 yalm) between the sunken ways, closed by its bank all round (about 4 yalm, steep on every side). Where footbridges touch it they are its way in; the game map draws it the same way.",
+   "applies_to": {
+    "box": [
+     1309,
+     873,
+     1440,
+     1003
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-ways-3",
+   "text": "High ground (about 3 yalm) between the sunken ways, closed by its bank all round (about 4 yalm, steep on every side). Where footbridges touch it they are its way in; the game map draws it the same way.",
+   "applies_to": {
+    "box": [
+     1256,
+     800,
+     1370,
+     924
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-camp",
+   "text": "High ground (about 3 yalm) between the sunken ways, closed by its bank all round (about 4 yalm, steep on every side). Where footbridges touch it they are its way in; the game map draws it the same way.",
+   "applies_to": {
+    "box": [
+     863,
+     1184,
+     999,
+     1253
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-basin-west",
+   "text": "High ground (about 3 yalm) between the sunken ways, closed by its bank all round (about 4 yalm, steep on every side). Where footbridges touch it they are its way in; the game map draws it the same way.",
+   "applies_to": {
+    "box": [
+     681,
+     1247,
+     801,
+     1315
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-ways-4",
+   "text": "High ground (about 3 yalm) between the sunken ways, closed by its bank all round (about 4 yalm, steep on every side). Where footbridges touch it they are its way in; the game map draws it the same way.",
+   "applies_to": {
+    "box": [
+     1192,
+     1003,
+     1299,
+     1048
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "footbridges",
+   "text": "The narrow double bars are footbridges at about 2.3 to 4.8 yalm, open at both ends; the sunken way runs on below. The two long ones in the south-west basin are listed in the brief as floor nobody reaches; the game map draws both.",
+   "applies_to": {
+    "box": [
+     680,
+     1110,
+     905,
+     1285
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-stairways",
+   "text": "Four curved covered stairways lead from the ends of the sunken ways down to map 92/15, under the high ground. The game map leaves them out. The pieces P1 to P4 of the brief are the high ground over them and are drawn as part of it, not as bridges. Stairs: the flights run along these curves, from about -2 to -14 yalm.",
+   "applies_to": {
+    "box": [
+     720,
+     752,
+     1488,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Six gates, each two built towers with an opening of 8 px at the door. The game map draws the ways without them. Their inside is a closed shell, so it has no floor, also behind door _2k1, against the brief.",
+   "applies_to": {
+    "box": [
+     696,
+     816,
+     1420,
+     1258
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "huts",
+   "text": "The small rings are 20 huts, the octagon at 819,1189 is a tall tower; all solid. The game map has none of them. Rocks and trees on the high ground are left as plain floor on purpose, some up to about 25 px wide.",
+   "applies_to": {
+    "box": [
+     600,
+     740,
+     1055,
+     1430
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end",
+   "text": "The high ground and the sunken way are drawn to u 576, past the zone line at u 608, and fade there. The data runs on to u 448; the rim's scallops north of v 766 and south of v 962 beside the exit are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     576,
+     740,
+     628,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "567b302e4fc687740ae2db22abdabacc0ec0c4db",
+    "features.geojson": "f22cd75385ed8fb16226dd0a53f25ab2ee77778b",
+    "frame.json": "89332fd5ab37ba20e5b26af318b2fbe4d87cecca",
+    "trim.json": "f7cdd519fa80dbf7765b349b3d8bc130e50cf939",
+    "walkable.geojson": "e3b2ee191097d9e870a56ab771024f36b50e6b69"
+   },
+   "outputs": {
+    "drawing.svg": "3f1442aab164b1693ecdc67a88286d5e1e58becb"
+   }
+  }
+ ]
+}
