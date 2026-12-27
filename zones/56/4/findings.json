@@ -32,6 +32,36 @@
     "H-11": "the west deck shows a way up that is not there, see the finding; the east deck and the way to 56/8 are right"
    },
    "summary": "The map follows the data and the game map closely: every tunnel, chamber, passage, pool and the bridge are there and open. One deck in the east storehouse chamber is drawn with a way up that does not exist. The rest is small: one ledge's end, two cut-off nooks and the sides of one passage."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:59Z",
+   "reviewed": {
+    "decor.svg": "09f1097cf272e706c0cceacb62e3407edd5d0326",
+    "drawing.svg": "82b3b69adacef9dbc0c0d6bb380a6fabaae58d2b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ccacfef37d83dfe979a69f288435d7344302b7d9"
+   },
+   "coverage": {
+    "H-6": "the sides of the way to 56/3 are dashed now and fade out",
+    "I-6": "the way to 56/3 joins its chamber without a gap; both chambers as before",
+    "I-7": "only the small sway of the wall lines differs; columns, bends and ways are as in the data",
+    "J-6": "only the small sway of the wall line differs; the chamber still fits the data",
+    "J-7": "walls join, the four rock columns have floor all round them, every way open",
+    "I-8": "the south nook is there and its wall is whole; spurs, bridge, pools and rock pillar as before",
+    "J-8": "ledge-12 now runs round the foot of the hump and ends at (1248,992), where the slope evens out",
+    "F-9": "the way to 56/3 is open, dashed and fades out",
+    "G-8": "the way north is open and ledge-11 follows the drop; only the sway of the wall lines differs",
+    "G-9": "ledge-9, the columns and both chambers as before; walls join, ways open",
+    "H-8": "the north nook is there with its tip at (1014,967); pool, spur and bridge as before",
+    "H-9": "ledge-10, tunnels and columns as before; walls join, ways open",
+    "G-10": "unchanged and right: both decks with their stairways, columns, tunnels",
+    "H-10": "unchanged and right: tunnels, columns, the north-east chamber and the way south",
+    "G-11": "unchanged and right: both decks with their stairways",
+    "H-11": "the west deck is closed all round and the ground before it is chamber floor; the east deck and the way to 56/8 as before"
+   },
+   "summary": "All four findings of the last review are fixed, and the changes brought no new fault. The map follows the data and the game map, every way is open, and nothing is left to raise."
   }
  ],
  "findings": [
@@ -50,7 +80,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The end of ledge-12 bends onto the hump instead of round its foot",
@@ -72,6 +102,13 @@
      "changed": [
       "ledge-12"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the end follows the drop south to (1248,992), as in the three chambers of the same kind"
     }
    ]
   },
@@ -92,7 +129,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west deck of the east chamber has a way up that is not there",
@@ -116,6 +153,13 @@
       "ledge-21",
       "ledge-22"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the deck keeps only the strip west of x 973, its edge runs unbroken from wall to wall, and no way up shows"
     }
    ]
   },
@@ -136,7 +180,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two nooks of the cavern that people can walk into are cut off",
@@ -160,6 +204,13 @@
       "wall-4",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall and floor follow both nooks to their tips, in I-8 and in H-8"
     }
    ]
   },
@@ -178,7 +229,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sides of one passage are solid, those of the other three dashed",
@@ -200,6 +251,13 @@
      "changed": [
       "floor-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides of floor-5 are dashed like those of the other three passages"
     }
    ]
   }
