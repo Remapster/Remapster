@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -115,7 +115,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "95da9d9fe46135011acc3f6f73e81b9299b34937",
+      "drawing.svg": "a059f4929813d165ee4c6a2519c28c0fdfcfee6a",
+      "labels.json": "f3c8ff86530c52a5c70dce843c18548784026a9b",
+      "map.svg": "be686d814a05da539354f0a1b1cd90decdb53bdd"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "data",
+       "cell": "K-14",
+       "severity": "low",
+       "category": "design",
+       "title": "The name Blacktea River stands far from the river"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "K-11/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "A sliver of ground shows inside the westernmost gate tower"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -130,7 +161,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     },
+     "cartographer": {
+      "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     },
+     "decorator": {
+      "drawing.svg": "a059f4929813d165ee4c6a2519c28c0fdfcfee6a",
+      "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -158,6 +217,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

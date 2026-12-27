@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "94/1",
- "next_id": 8,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -133,6 +133,74 @@
     "L-12": "unchanged and right: the way ends open, arrow and name clear"
    },
    "summary": "All four findings of the last review are put right. The way to the Residential Area now reads as open under its arch, and the gate wall and terrace before it have their true shape. I found nothing new; the map is ready for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:19Z",
+   "reviewed": {
+    "decor.svg": "95da9d9fe46135011acc3f6f73e81b9299b34937",
+    "drawing.svg": "a059f4929813d165ee4c6a2519c28c0fdfcfee6a",
+    "labels.json": "f3c8ff86530c52a5c70dce843c18548784026a9b",
+    "map.svg": "be686d814a05da539354f0a1b1cd90decdb53bdd"
+   },
+   "coverage": {
+    "F-4": "laid floor in the hall, natural ground from its mouth at y 544, where the grass begins in the texture; way out open",
+    "G-4": "same change of ground, clean seam between the walls",
+    "F-5": "Odin's Gate court is natural ground now, shaded along its bank, no seam inside",
+    "G-5": "natural ground up to the bank line, soft edge",
+    "E-6": "unchanged and right: shore and leader",
+    "F-6": "road is natural ground down to the town street, where it changes to laid floor at the shore line",
+    "E-7": "unchanged and right: shore and water",
+    "F-7": "unchanged and right: leader clear of the corners, street edge closed",
+    "G-6": "natural ground of the road ends at the street mouth, bank and shore join",
+    "H-6": "unchanged and right: shore, leader",
+    "G-7": "unchanged and right: street edge, gold house, terrace stairs",
+    "H-7": "unchanged and right: shore, leader crosses once",
+    "I-7": "unchanged and right: both shores",
+    "J-7": "unchanged and right: narrow path round the corner, shore",
+    "K-7": "unchanged and right: forecourt and plank bridge, laid floor",
+    "L-7": "unchanged and right: narrow path turns the corner",
+    "H-8": "unchanged and right: shop, leader, street edge",
+    "I-8": "unchanged and right: shore and bare land",
+    "H-9": "unchanged and right: plank bridge laid, room open at its door",
+    "I-9": "laid bridge changes to natural road right at the shore, no gap",
+    "J-8": "road is natural ground, shaded along both banks",
+    "K-8": "plank bridge changes to natural road at the shore line; north gate tower as before",
+    "J-9": "crossroads one even natural ground, the bridge stays laid and joins at the shore",
+    "K-9": "the gate wall stands in the road on both sides and leaves its arch open; no seam between the floors of the road east",
+    "L-8": "unchanged and right: shore",
+    "M-8": "unchanged and right: shore",
+    "L-9": "road east is even natural ground, shaded along both banks",
+    "M-9": "same road, east bank, no seam",
+    "E-10": "unchanged and right: walkway, end of the hostelry",
+    "F-10": "unchanged and right: both houses, landings and deck",
+    "E-11": "unchanged and right: shore and leader",
+    "F-11": "shore as before, the natural road only touches the corner",
+    "G-10": "unchanged and right: walkways, plaza corner",
+    "H-10": "unchanged and right: room open at both doors",
+    "G-11": "laid bridge changes to the natural road at the shore, sides join",
+    "H-11": "unchanged and right: shore",
+    "I-10": "natural road in its bend, shaded at the bank; lake shore as before",
+    "J-10": "road end and bridge meet at the river, banks clean",
+    "I-11": "unchanged and right: shore",
+    "J-11": "unchanged and right: river between its banks",
+    "K-10": "road and glade one even natural ground without a seam, shaded at the banks",
+    "L-10": "same glade, east bank clean",
+    "K-11": "natural ground ends at the terrace ledge, laid floor behind it follows the bay, way under the arch open; a sliver of ground shows in the westernmost tower (finding)",
+    "L-11": "same on the east side; towers, bay and bank join",
+    "M-10": "road east fades out open, ground and sides together, no seam at the edge of the data",
+    "E-12": "unchanged and right: shore",
+    "F-12": "road south is natural ground between its banks, runs on past the data without a seam",
+    "G-12": "natural road fades out open together with its sides",
+    "H-12": "unchanged and right: shore",
+    "G-13": "last faded bit of the road, natural ground, open",
+    "J-12": "river ends in one rounded bank, its line goes on from the west bank without a gap",
+    "K-12": "east bank runs round into the same end; the way to the Residential Area ends open",
+    "K-13": "bare paper now, the two bank lines and the fade are gone",
+    "L-12": "unchanged and right: the way ends open, arrow and name clear"
+   },
+   "summary": "The three findings of the zone review are put right: roads and glade are natural ground, the Blacktea River ends in its bank, and the gate over the road east has its narrow arch. Nothing else has suffered. Two low blemishes are left: the river's name now stands far from the river, and the westernmost gate tower has a sliver of ground along the bank."
   }
  ],
  "findings": [
@@ -365,6 +433,13 @@
       "floor-103",
       "wall-t6e0a1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the roads, the court of Odin's Gate and the glade are natural ground, shaded along their banks; plank bridges, the gate's hall, the terrace and the way to the Residential Area stay laid; the changes lie at the shore, the hall's mouth and the ledge, and no other seam shows"
     }
    ],
    "role": "cartographer",
@@ -387,7 +462,7 @@
    "category": "design",
    "title": "The country roads are laid floor here and natural ground on 94/2",
    "text": "The road through the passage is rm-f-floor_built on this map and rm-f-floor_field on 94/2 (its floor-12 and floor-13), so the same piece of road is pale here and dark with a shaded edge there. In the texture and in 3D it is trodden earth between grass banks, on both maps, and its walls here are natural already. By F-01 that is natural ground: 94/2 is right. Set floor-8 and floor-9 (road south) to rm-f-floor_field, and the other roads of the same earth: floor-11 (between the lakes), floor-13 (crossroads), floor-14 and floor-15 (road east). The plank bridges floor-7, floor-10 and floor-12 stay laid. Look too at the winding road in floor-2, about y 630 to 800, and the glade in floor-16 north of ledge-102 and ledge-103: both are earth and grass between natural walls, and each shares its shape with built floor, so it would have to be split. Also in: F-12, F-13, G-13, I-9, J-9, K-9, L-9, M-10.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -418,6 +493,13 @@
       "bank.blacktea-west",
       "bank.blacktea-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the river ends in a rounded bank at y 1587, its line joins both banks, and nothing is left south of it; that its name now stands far off is a finding of its own"
     }
    ],
    "role": "decorator",
@@ -437,7 +519,7 @@
    "category": "correctness",
    "title": "Blacktea River runs on past the end it has on 94/2",
    "text": "Here the river goes on south to y 1712 and fades out. On 94/2 the same river is closed by its bank at y 756, which is y 1588 on this map. The data of 94/2 shows that end: the water stops in a rounded bank there and grass lies south of it. This map's own data stops at y 1568, so the end could not be seen from here. The last 125 px are drawn where the game has no water (S-01, M-03). End the river as 94/2 has it: from (1312, 1568) by (1325, 1587), (1344, 1588) and (1357, 1587) to (1370, 1568), with the bank line round it and no fade, and take out the two bank lines south of that. The game map lets it run on, but on both maps, so it does not decide between them.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -465,6 +547,13 @@
      "changed": [
       "east-gate-posts"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the gate's walls stand in the road and leave an arch of about 10 px; in 3D it is the same, with a wall on both sides of a narrow arch"
     }
    ],
    "role": "decorator",
@@ -482,7 +571,67 @@
    "category": "correctness",
    "title": "The gate over the road east is open across the whole road",
    "text": "east-gate-posts are two stubs that end at the road's edge, so the gate looks 28 px wide. In the texture, the heights and 3D its walls stand in the road on both sides and leave an arch of about 10 px, from about y 1117 to 1127. The two gates of the same build on 94/2 are drawn that way, with the wall in the road and a gap of about 9 px. Let the two posts reach to about (1409, 1117) and (1409, 1127), and leave the arch open.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "data",
+   "cell": "K-14",
+   "box": [
+    1354,
+    1741,
+    1452,
+    1801
+   ],
+   "ids": [
+    "water.blacktea-river"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The name Blacktea River stands far from the river",
+   "text": "Since the river ends at y 1587 (F006), its name, from y 1741 down, stands on bare paper about 150 px south of the water, with nothing between them. Near is up to 100 px for a place (N-10). The decorator kept it there because water-names.json gives that position (N-06), which was made for the river as the game map draws it, running on to about y 1720. For the editors to decide: give the name a position by the river's end, for example between the grid lines y 1600 and y 1728 and close under the bank, or leave it where the game map prints it.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "decorator",
+   "cell": "K-11/b1",
+   "box": [
+    1372,
+    1345,
+    1380,
+    1365
+   ],
+   "ids": [
+    "gate-tower-0-fill"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "A sliver of ground shows inside the westernmost gate tower",
+   "text": "The paper fill of gate-tower-0 ends up to 1.5 px short of the bank line: along x 1374 to 1377 a thin strip of the darker natural ground shows between the two, above and below y 1355. It became visible when the glade turned to natural ground. Let the west side of gate-tower-0-fill reach the middle of the bank line, wall-tcad87, which covers its edge; the outline gate-tower-0 stays.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

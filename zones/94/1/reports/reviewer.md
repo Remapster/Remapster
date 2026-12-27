@@ -1,11 +1,12 @@
-# Review r1 of 94/1, Windurst Waters [S]
+# Review r0 after the zone review, 94/1, Windurst Waters [S]
 
-The 25 cells of this review looked at. F001 to F004 are fixed, nothing new found.
+The 54 cells of this review looked at. F005, F006 and F007 are fixed. Two new findings, both low: one for the editors (`data`), one for the decorator.
 
 ## Unsure
 
 - **The arch.** The game map draws it as strong as the walls. Ours is now lighter, so that the way reads open (F001). If the editors want it dark, that is theirs to say.
-- **Floor colour of the roads.** Every floor is laid floor (`rm-f-floor_built`), also the roads outside the town and the glade. The texture shows cobbles there with wide grass edges, so I did not raise it, but the glade could be natural ground as well (F-01).
+- **The name Blacktea River.** It keeps its given position, now about 150 px from the river's end. I raised it for the editors, as only they can change a given position.
+- **The hostel's grounds** and Huntsman's Court are laid floor, though the texture has grass between the cobbles there too. I take them as town ground.
 - **The road to map 94/2.** The game map has an arrow at its south end, at about (832, 1650). Ours has none. The style guide asks for no arrow at a passage, so this is no finding.
 - **Yards beside the gate.** Two low fences, left out as clutter (left-out), keep people off the ground left and right of the way behind the gate. The map shows it as plain floor, as the brief asks for floor nobody reaches.
 - **The road east** ends at the edge of the data with no name; I do not know where it leads.
