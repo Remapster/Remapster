@@ -11,3 +11,8 @@
 
 - The drop into the great hall is read from the heights and a 3D view, not tried in the game.
 - The stones and pillars go beyond the game map. They can be taken out without touching anything else.
+
+## Round r1
+
+- F003: the sixteen hut pillars have the dark line of the walls.
+- F004: the two big blocks carry their round pillar; four small stones are circles, four are square, as in the texture. The likeness to 160/2 rests on the finding's description, as that map is not in this folder.
