@@ -1,0 +1,129 @@
+{
+ "format": "remapster-findings/2",
+ "map": "176/5",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:13Z",
+   "reviewed": {
+    "decor.svg": "3605fc973cb32a938143cab6d65554b25af85526",
+    "drawing.svg": "6d12078c76f9ca56a4ddb8e55dc9629de5c8a6f7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "931cc1c7ac3b92082303917def6da9a3a88e8a66"
+   },
+   "coverage": {
+    "H-5": "north passage open and fading, both walls on the rock's foot; clean",
+    "I-5": "only the nook at (1128, 695), a real low hollow; clean",
+    "H-6": "west wall closes the shaft mouths as the handoff says and follows the rock; clean",
+    "I-6": "cavern floor even, walls join, tunnel mouth south is open; clean",
+    "J-6": "east end closed along the rock; clean",
+    "H-7": "bend follows the rock, the low bank at its west end has no line and needs none; clean",
+    "I-7": "opening at door _4w9 has the door's width, jambs join both walls; clean",
+    "I-8": "outer wall of the bend is right; clean",
+    "I-10": "east end closed along the rock, floor even; clean",
+    "H-10": "cavern open to the tunnel, the tunnel's walls join its north side; clean",
+    "G-10": "cavern's west wall closes the shaft mouths, tunnel to the west open; clean",
+    "H-11": "only the nook at (999, 1352), a real low hollow; clean",
+    "F-9": "passage to 176/4 open and fading; the shelf in the inner corner has no line along its edge (low)",
+    "F-10": "tunnel's south wall follows the rock; clean",
+    "G-9": "tunnel's north wall follows the rock; clean",
+    "H-8": "bend and walls are right; ledge-1 starts here and stops about 5 px before its step ends, see the ledge finding",
+    "H-9": "ledge-2 and ledge-4 stop short of the wall though the step reaches it; walls and tunnel are right"
+   },
+   "summary": "A clear map with true shapes: both caverns, the tunnel between them, the door and the two passages are right and open. The ledges on the way down to the south cavern stop short of a wall where the step runs on, so the map shows ways round that are not there."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-9/c1",
+   "box": [
+    1008,
+    1072,
+    1082,
+    1142
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-4"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-2 and ledge-4 stop short of the wall, but the step runs on to it",
+   "text": "The open ends read as a way round each step. The handoff tunnel-ledges gives a slope without a step there as the reason; the height map (measure.py grid, step 1) shows a step instead. West end of ledge-2, drawn to (1050, 1095): at x 1046 the floor drops from -4.1 to -5.1 to -6.0, at x 1044 from -4.1 to -5.4, at x 1043 from -4.1 to -5.6 within one px, right up to wall-t78e15. East end of ledge-4, drawn to (1034, 1136): -7.9 to -9.5 at x 1037, -7.7 to -9.3 at x 1039, -7.6 to -8.9 at x 1041, right up to the wall. The texture shows each step's dark edge from wall to wall too. That the walkable floor is continuous does not tell where a slope is: it covers the whole width, also over the drawn parts. Right: ledge-2 goes on along about (1047, 1096), (1044, 1099) and ends on wall-t78e15 near (1041, 1101); ledge-4 goes on along about (1038, 1137), (1041, 1139) and ends on wall-tefec8 near (1043, 1141) (W-05). The same step under ledge-1 goes on past its end at (1066, 1077) to about (1071, 1084), bending down beside the wall; only the last 2 or 3 px there are a slope. Lengthen it that far. ledge-3 can stay: at its west end the ground does get less steep toward the wall. If you have proof that people walk up at one of these ends, name the spot and its heights. Tell the decorator that the lines now cross the way. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1008,
+    1072,
+    1082,
+    1142
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow on the way down to the south cavern",
+   "text": "The arrow was left out because each ledge was said to have a slope beside it. At ledge-2 and ledge-4 the height map shows a step of 1.3 to 1.9 yalm over the whole width, more than the 1.0 yalm people walk up by the brief. When the cartographer has drawn these lines to the wall, the way works only downward, to the south, and needs the red arrow of E-09: the stencil rm-one-way across a ledge, its tail on the upper, northern side and its head on clear floor below. One arrow is enough if two do not fit in the tunnel. If the cartographer proves a way up, leave it out and say so.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-9/c4",
+   "box": [
+    778,
+    1172,
+    810,
+    1206
+   ],
+   "ids": [
+    "wall-ta100d"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shelf in the bend of the southwest tunnel has no line at its edge",
+   "text": "The handoff calls the banks low, but this one stands 1.4 to 2.2 yalm over the way beside it: -8.3 to -10.1 at (780, 1184), -8.3 to -10.1 at (788, 1204). It is about 4 yalm wide and is walkable floor, so its edge is a drop with a line by W-05. The traced line wall-ta100d of walls.svg runs along it. Right: one simple ledge from the east wall near (783, 1172) down to about (780, 1188), and one along the south edge from about (785, 1202) to the wall near (811, 1202). Between them, at about (780, 1190) to (783, 1200), the texture shows a slope: leave that open. The narrower banks farther along the tunnel need no line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
