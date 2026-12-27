@@ -15,3 +15,7 @@ First drawing; no remarks and no findings to answer.
 **Unsure of.**
 - The largest rocks in the tunnel, at (624, 940) and (644, 1024), take some of its width. The game map does not show them, so the wall runs past them.
 - Sand covers the west half of the first chamber; it is drawn as laid floor.
+
+## r1
+
+- F001, fixed: the walls past both exits go on solid and fade out, no longer dashed. Nothing else changed.
