@@ -1,26 +1,23 @@
 {
  "format": "remapster-run-record/1",
  "map": "223",
- "run": "2026-12-27T16:47:28",
- "ended": "2026-12-27T17:00:40",
+ "run": "2026-12-27T17:05:50",
+ "ended": "2026-12-27T17:06:53",
  "outcome": "ended",
  "end": null,
- "mapgen": "a197ba7b",
+ "mapgen": "fe389654",
  "launcher": "claude-p",
  "sessions": [
-  {"role": "zone-reviewer", "round": 0, "part": 1, "why": null, "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-27T16:57:23", "s": 68.2, "api_s": 57.8, "turns": 30, "tokens": {"input": 18, "cache_write": 88278, "cache_read": 248015, "output": 6787, "thinking": 1892}, "cost_usd": 0.8918, "refused": false, "crashed": []},
-  {"role": "zone-reviewer", "round": 1, "part": 1, "why": null, "new_session": false, "model": "claude-opus-5-6", "start": "2026-12-27T17:00:02", "s": 17.0, "api_s": 14.7, "turns": 5, "tokens": {"input": 8, "cache_write": 12334, "cache_read": 383424, "output": 1520, "thinking": 66}, "cost_usd": 0.2058, "refused": false, "crashed": []}
+  {"role": "zone-reviewer", "round": 0, "part": 1, "why": null, "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-27T17:05:50", "s": 54.6, "api_s": 47.9, "turns": 30, "tokens": {"input": 18, "cache_write": 94113, "cache_read": 380974, "output": 5339, "thinking": 1044}, "cost_usd": 0.9362, "refused": false, "crashed": []}
  ],
  "steps": [
-  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-27T16:57:22", "s": 0.4},
-  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-27T17:00:01", "s": 0.4},
-  {"step": "debrief", "start": "2026-12-27T17:00:18", "s": 22.4, "ok": true, "cost_usd": 0.050142, "sessions": 1, "from_reports": 0, "part": 1}
+  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-27T17:05:50", "s": 0.4},
+  {"step": "debrief", "start": "2026-12-27T17:06:44", "s": 8.3, "ok": true, "cost_usd": 0.047339, "sessions": 1, "from_reports": 0, "part": 1}
  ],
  "rounds": [
-  {"loop": 1, "round": 0, "maps_sent_back": ["223/101"]},
-  {"loop": 1, "round": 1, "maps_sent_back": []}
+  {"loop": 2, "round": 0, "maps_sent_back": []}
  ],
  "files": {
-  "zone-reviewer": {"run": "2026-12-27T16:47:28", "files": {}, "left_out": {}, "left_out_n": 0}
+  "zone-reviewer": {"run": "2026-12-27T17:05:50", "files": {}, "left_out": {}, "left_out_n": 0}
  }
 }
