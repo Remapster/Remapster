@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -73,6 +73,42 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "08719080d8884c8bb5410a833fb4bc2cf48c97a1",
+      "drawing.svg": "67a4eb57b3a9548138e20ca5afcb589ce359b5dc",
+      "labels.json": "a58fd01077fc35c1cda2aa714c649ff436bc2c8e",
+      "map.svg": "084811fa5f9667d18ff4aaaf2b17739db49ca837"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The beaches end in straight darker edges"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "G-5/b4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The way between the northern rock and the cliff looks closed"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -87,6 +123,11 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 3 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "120/0",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -93,6 +93,77 @@
     "M-14": "Only the game map's compass is here; ours stands at the top left, so nothing is missing"
    },
    "summary": "The map reads well: coast, exits, bridges, road, forts, towers and names are all there and at the right place. One way round a rock in L-7 looks closed, and several terrace ledges, above all round the hollow in J-10, stop before the drop does. The rest is small."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:24Z",
+   "reviewed": {
+    "decor.svg": "08719080d8884c8bb5410a833fb4bc2cf48c97a1",
+    "drawing.svg": "67a4eb57b3a9548138e20ca5afcb589ce359b5dc",
+    "labels.json": "a58fd01077fc35c1cda2aa714c649ff436bc2c8e",
+    "map.svg": "084811fa5f9667d18ff4aaaf2b17739db49ca837"
+   },
+   "coverage": {
+    "E-4": "Coast as before, clean",
+    "D-5": "Beach and bridge as before; straight edge at y 640 still there, F005",
+    "E-5": "Coast and north wall of the way as before, clean",
+    "F-4": "Coast and bare land, clean",
+    "F-5": "North bay as before, clean",
+    "H-4": "Coast, clean",
+    "I-4": "Coast and sea, clean",
+    "I-5": "Coast, clean",
+    "J-5": "Bay and shore, clean",
+    "K-5": "Coast joins the shore, clean",
+    "G-5": "Way north of the rock looks almost shut at (875,688), raised now; I missed it in r0",
+    "L-4": "Coast and sea, clean",
+    "L-5": "Coast and bare land, clean",
+    "D-6": "Beach and bridge as before; straight edge at y 768 stays, F005",
+    "E-6": "Way and rampart gate as before, clean",
+    "D-7": "Great Jeuno Bridge as before, clean",
+    "E-7": "Ways open as before; straight edges at y 832 and 928 stay, F005",
+    "F-6": "Road and broken walls as before, clean",
+    "G-6": "ledge-t9cd6a now meets ledge-t54840 as one bend round the tower, right",
+    "F-7": "Rampart arches open, clean",
+    "G-7": "Way into the west pocket stays open, ridge and forts clean",
+    "H-6": "North wall and road as before, clean",
+    "I-6": "North wall, road and ledges as before, clean",
+    "H-7": "Road fork and broken walls as before, clean",
+    "I-7": "ledge-t9485e now bends on along its drop, clear of the tower; fort and road clean",
+    "J-6": "ledge-t72db4 runs on to (1284,815) along the drop, right",
+    "K-6": "ledge-tebb61 runs on to (1373,783), right",
+    "J-7": "ledge-t6eb77 runs on to (1348,943), right; road and mountain edge clean",
+    "K-7": "Forts, road and crater as before, clean",
+    "L-6": "East wall as before, clean",
+    "L-7": "Way round the rock now shows a clear strip of floor; the smaller hill keeps clear of the rock's line",
+    "H-8": "Fort, tower and mountain edge as before, clean",
+    "G-9": "Coast as before, clean",
+    "H-9": "West wall, ledges and fort as before, clean",
+    "J-8": "Mountain edge, name and tower as before, clean",
+    "I-9": "Mountain edge, ridge and hollow as before, clean",
+    "J-9": "Forts and ledges clean; ledge-t5e85b starts here as before",
+    "K-8": "Road, tower and ledges clean; ledge-t0a547 now ends at (1466,1040), right",
+    "L-8": "Fort and east wall clean, ledge-t0a547 follows its drop",
+    "K-9": "ledge-t7384b runs on along the drop, right; road, tower and forts clean",
+    "L-9": "ledge-t7384b turns down to (1487,1125), right; east wall clean",
+    "G-10": "Coast and hill as before, clean",
+    "H-10": "wall-112 joins the corner of ledge-t8392c and runs to (1073,1284), right; fort clean",
+    "G-11": "Coast as before, clean",
+    "H-11": "Way, arrow and name as before; the name's letters keep clear of wall-14 though its box is 2.3 px off",
+    "I-10": "Ridge, forts and south wall as before, clean",
+    "J-10": "Ledge now runs all round the south end of the hollow and up to (1295,1242), right; way to Garlaige Citadel open",
+    "I-11": "Coast and exit name as before, clean",
+    "J-11": "Arrow and name as before, clean",
+    "K-10": "Road and way south as before, clean",
+    "L-10": "Pocket and covered way as before, clean",
+    "K-11": "Winding way south as before, clean",
+    "I-12": "Sea, clean",
+    "J-12": "Coast runs on and fades later, right",
+    "J-13": "Coast fades out at (1346,1625) above the exit name, and the sea fades with it",
+    "K-12": "Way fades out, arrow at its end, clean",
+    "K-13": "Name whole and clear of the coast's end, clean"
+   },
+   "summary": "The cartographer's changes are all right: the way round the rock in L-7 is open to the eye, the hollow in J-10 has its ledge all round, and the other ledges follow their drops. One way of the same kind, behind the northern rock in G-5, still looks closed; it was so in r0 and I missed it. Otherwise only the straight darker edges of the beaches are left, for compose."
   }
  ],
  "findings": [
@@ -112,7 +183,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way between the rock and the cliff looks closed",
@@ -136,6 +207,13 @@
       "wall-10",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The lines are now 6.7 px apart at the narrowest place and a strip of floor about 3 px wide shows between the inks, also at zoom 3."
     }
    ]
   },
@@ -154,7 +232,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledge round the sunken hollow stops half way",
@@ -176,6 +254,13 @@
      "changed": [
       "ledge-t5e85b"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t5e85b runs round the south end of the hollow and up to (1295,1242), on the break in the walkable floor."
     }
    ]
   },
@@ -199,7 +284,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Six terrace ledges end before the drop does",
@@ -229,6 +314,13 @@
       "ledge-t9cd6a",
       "ledge-t0a547"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six ledges follow their drops to the end, wall-112 included; ledge-t9cd6a and ledge-t0a547, which the cartographer found besides, are right too. The breaks still without a line are short ones, stubs, rocks and the ridges."
     }
    ]
   },
@@ -247,7 +339,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south coast ends about 110 px early",
@@ -269,6 +361,13 @@
      "changed": [
       "wall-111"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The coast runs on and fades at (1346,1625), clear of the exit name; the rest would run through the name."
     }
    ]
   },
@@ -296,6 +395,44 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here: the straight darker edges at y 640, 768, 832 and 928 still show. It is for compose, so for the editors."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "G-5/b4",
+   "box": [
+    866,
+    680,
+    888,
+    698
+   ],
+   "ids": [
+    "wall-19",
+    "wall-10"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The way between the northern rock and the cliff looks closed",
+   "text": "The same fault as F001 had, at the rock with three hills. It was there in r0 already and I missed it. People can walk round the north-east side of the rock wall-19: the walkable floor runs through to the cliff, 4 to 5 px wide at its narrowest. At y 688 the data has the rock's edge at x 872.5 and the cliff's at x 878. On the map the lines come within 4 px of each other at (873,686) and (877,685), so under 2 px of floor shows between the inks and the way reads as shut. Move this side of wall-19 just inside the rock's edge, about (865,681), (867,686), (871,688), (872,693), (875,695), (885,698), and wall-10 1 to 2 px behind the cliff's edge, about (877,682), (879,688), (883,691), with the floor's edge along both, as you did in L-7. Leave the rest of both outlines as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
