@@ -1,10 +1,13 @@
-# Cartographer's report, map 29/1, round r0
+# Cartographer's report, map 29/1, round r1
 
-First drawing. There were no remarks and no findings.
+## This round
+- F001, fixed: the open cleft round the central plateau has its outer line, and the floor ends there. It is marked as a pit (W-12), which the finding did not ask for, so compose fills it brown. The outer line stands off a little more than the cleft is wide.
+- F002, fixed: the shelf in the north-east bay has one closed pale outline, drawn a little smaller than the shelf so that the cleft round it shows.
+- Nothing else in the drawing changed. The brief changed only by the notes of round r0.
 
 ## What is drawn
 - The main island: its outer edge from the walkable data, simplified, and five hills as closed ledges along their foot.
-- The central plateau with its lower step on the west side, as raised floor on level 1.
+- The central plateau with its lower step on the west side, as raised floor on level 1, standing free in an open cleft.
 - The southern heights: foot of the cliff, then the top, three peaks and the outer coast in paler lines, because nobody reaches them. They fade out in the south, where the terrain has square gaps.
 - Two short caves, drawn as covered ways. The game map does not have them.
 - Twelve small islands from the height map, and four western islands from the game map.
@@ -22,7 +25,7 @@ All lines are drawn new from measured heights and the walkable data, so they car
 ## Unsure
 - The four western islands have no geometry here. Their shape and place are only as good as the game map, a few px. An editor should decide, or the data be mended.
 - Whether players can get on the central plateau. The data has floor on it, but I found no way up.
-- The north-east basin: drawn without floor, as a bay with a shelf about 15 yalms lower. The game map draws loops there that the data does not explain.
+- Whether the brown fill of the cleft is wanted: the bay beside the island opens on the same empty air and stays plain, because it is not inside the floor.
 - The two markers named zone, at (655,1097) and (1764,1105), lie over empty air in the data and on the game map. No floor is drawn for them.
 
 ## Checks

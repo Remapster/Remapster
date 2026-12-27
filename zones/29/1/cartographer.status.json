@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -101,13 +118,13 @@
   },
   {
    "id": "central-plateau",
-   "text": "A plateau about 12 yalms high with a lower step about 4 yalms high on its west side. It is raised, not a pit. The data has floor on it, so it is drawn as floor, but no way up was found. The game map draws a double line with loops round it, the data one cliff.",
+   "text": "A plateau about 12 yalms high with a lower step about 4 yalms high on its west side, standing free in an open cleft. The cleft is marked as a pit (W-12): nobody can walk on below. It is 3 to 6 px wide in the data; its outer line stands off a little so that the two lines read apart, as on the game map. The few small rocks in it are left out. The data has floor on the plateau, so it is drawn as floor, but no way up was found.",
    "applies_to": {
     "box": [
-     1070,
-     1070,
-     1170,
-     1170
+     1062,
+     1062,
+     1178,
+     1178
     ]
    },
    "for": [
@@ -120,7 +137,7 @@
   },
   {
    "id": "northeast-basin",
-   "text": "No floor here on purpose: the island's edge runs round a bay in which a shelf of land floats about 15 yalms lower, without floor data. The pale line is the north edge of that shelf. The game map draws loops here instead.",
+   "text": "No floor here on purpose: the island's edge runs round a bay in which a shelf of land floats about 15 yalms lower, without floor data. The pale closed line is that shelf, drawn a few px smaller than it is so that the cleft round it shows.",
    "applies_to": {
     "box": [
      1388,
@@ -208,6 +225,21 @@
    },
    "outputs": {
     "drawing.svg": "3fd1ad3719e937e185d94dec16f4e118b82a7cbf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   },
+   "outputs": {
+    "drawing.svg": "0c3a0bdd7f5e8a48ff3c9f9c48925fbc6bf0527a"
    }
   }
  ]
