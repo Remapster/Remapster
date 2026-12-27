@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "53b309bc7ae541a6f88daae24c957bddde84579b",
+    "edges.geojson": "36774c75763c58434310678a96fa90106e574d68",
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "trim.json": "a9b04c3af66886cf2b860885f7f4486520fa5dd4",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only the title, the brief lists no exits, and passages carry no label (E-04).",
+   "applies_to": {
+    "box": [
+     740,
+     560,
+     1480,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-southeast",
+   "text": "The coast east of the passage to 55/2 follows the V the game map draws there. In the data the next map's beach and wreckage lie here. It starts at the passage's side, as the passage is open here and closed on the game map.",
+   "applies_to": {
+    "box": [
+     1380,
+     1230,
+     1475,
+     1315
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-open-ends",
+   "text": "Past the ends of the four coast lines the edge of the sea is chosen, not measured. It has no line and compose fades it. In the east it spreads wider than the data's bay, over land of the next maps: as a narrow strip compose took it for a river and coloured it to the edge of the map.",
+   "applies_to": {
+    "box": [
+     1100,
+     560,
+     2048,
+     1700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-and-sea-rocks",
+   "text": "The wreck near (1089,879) and the rocks in the sea near (1118,1100), (1124,1160) and (997,1235) are in the data but not on the game map, so they are not drawn.",
+   "applies_to": {
+    "box": [
+     985,
+     836,
+     1136,
+     1250
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "53b309bc7ae541a6f88daae24c957bddde84579b",
+    "edges.geojson": "36774c75763c58434310678a96fa90106e574d68",
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "trim.json": "a9b04c3af66886cf2b860885f7f4486520fa5dd4",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   },
+   "outputs": {
+    "decor.svg": "18d4ef955d37bcbe49dedf9d4ec3757a06a01b17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
