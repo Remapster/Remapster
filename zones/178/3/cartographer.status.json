@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -64,7 +81,7 @@
   },
   {
    "id": "channel-nw",
-   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too.",
+   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too. The middle is narrow on purpose: blocks stand on both sides of it, outside the line. Changed in r1, so the water has to follow the new line.",
    "applies_to": {
     "box": [
      790,
@@ -83,7 +100,7 @@
   },
   {
    "id": "channel-ne",
-   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too.",
+   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too. The middle is narrow on purpose: blocks stand on both sides of it, outside the line. Changed in r1, so the water has to follow the new line.",
    "applies_to": {
     "box": [
      1191,
@@ -102,7 +119,7 @@
   },
   {
    "id": "channel-sw",
-   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too.",
+   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too. The middle is narrow on purpose: blocks stand on both sides of it, outside the line. Changed in r1, so the water has to follow the new line.",
    "applies_to": {
     "box": [
      790,
@@ -121,7 +138,7 @@
   },
   {
    "id": "channel-se",
-   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too.",
+   "text": "Side channel, bed 3.2 yalms below the hall, water in the data and grey on the game map. The closed line is its edge, with no floor inside: the decorator's water goes there. The rim in the hall is a drop. The far end is closed on purpose: a honeycomb wall stands there, and the game map closes it too. The middle is narrow on purpose: blocks stand on both sides of it, outside the line. Changed in r1, so the water has to follow the new line.",
    "applies_to": {
     "box": [
      1191,
@@ -250,6 +267,21 @@
    },
    "outputs": {
     "drawing.svg": "9db897d112bf393068f3f621aec0be431026808f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   },
+   "outputs": {
+    "drawing.svg": "10ba623fec8ffc095eb3e00914b7bdfef08521a5"
    }
   }
  ]

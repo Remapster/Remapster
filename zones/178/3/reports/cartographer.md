@@ -1,6 +1,7 @@
-# The Shrine of Ru'Avitau, map 178/3, round r0
+# The Shrine of Ru'Avitau, map 178/3, round r1
 
-There were no remarks and no findings.
+There were no remarks. One finding:
+- F001, fixed: the four side channels now have their narrow middle, along the inner edge of the blocks. Nothing else in the drawing changed.
 
 ## Drawn
 - Two halves, north and south, each five round halls joined by four corridors. The south half mirrors the north, as in the data.
