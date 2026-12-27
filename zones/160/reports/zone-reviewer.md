@@ -1,8 +1,10 @@
-# Zone review r0, zone 160 (Den of Rancor)
+# Zone review r1, zone 160 (Den of Rancor)
 
-All nine maps were looked at whole beside the game map, and every passage of passages.json from both sides. The passages agree. No floor is drawn on two maps, apart from the strips at the passages.
+160/1, 160/2, 160/3, 160/4 and 160/8 changed. They were looked at whole, and each finding beside the same thing on the other maps. All eight findings of r0 are fixed. The passages are as open as before.
 
-Two findings are medium, both about one thing: the stone ruin in the low hall of 160/3. The other six are low and are about one drawing for one thing.
+One new finding, low: the ruin on 160/3 has a darker line than those on 160/1 and 160/2. My first finding named the shapes and places but not the line, and the decorator could not see 160/2.
+
+The pillars round the chambers of 160/2 and 160/8 are drawn as wall lines, a little thinner and less round than the circles of 160/1 and 160/5. At normal size they look alike, so I raised nothing.
 
 ## Unsure
 

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "160",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -27,6 +27,24 @@
     "160/4": 2,
     "160/8": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:21Z",
+   "reviewed": {
+    "160/1": "4186df2450f83d060a9e2bd7984dd5dfd951f1c4",
+    "160/2": "517da3e85a5f5c33c2a85dbef3133984cbae3645",
+    "160/3": "9fb15b4e611faf29b03d5f64392f2e79a509975d",
+    "160/4": "57a46baf51bdc160d58abdc5e632d71c8e94c8cd",
+    "160/5": "083eb0afd202069355adc5256bc7939718bb9966",
+    "160/6": "422b1d079d0892ee568e775caa7e2be13d780a9a",
+    "160/7": "d96d62ba8739283995fc10a87c4caf0c0e866269",
+    "160/8": "83341610636af55783a642f1bf8c8438fcb57d3d",
+    "160/9": "c3e358f05dbbff0ecdec8d29b58647b0c5f43ed2"
+   },
+   "summary": "The nine maps fit together: the passages are open and in the same place on both sides, and the ruins, lantern pillars, round pillars and gate lanterns now have the same shapes on every map. One blemish is left: the ruin on 160/3 has a darker line than those on 160/1 and 160/2.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -46,7 +64,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stone ruin of the low hall is not drawn as on 160/1 and 160/2",
@@ -58,6 +76,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ruin has its big block with the round pillar on it and its four smaller stones, at the places and nearly in the sizes of 160/2. Only its line is darker than there: that is a new low finding."
     }
    ]
   },
@@ -77,7 +102,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-3 draws a stone ruin as one natural rock",
@@ -89,6 +114,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-3 is gone, and the floor runs on under the stones without a hole or shadow."
     }
    ]
   },
@@ -109,7 +141,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lantern pillar of the round chamber is drawn otherwise than on 160/1",
@@ -121,6 +153,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lantern pillar is one circle of radius 7, as on 160/1 and 160/8."
     }
    ]
   },
@@ -141,7 +180,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lantern pillar of the round room is drawn otherwise than on 160/1",
@@ -153,6 +192,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lantern pillar is one circle of radius 7 without the dot, as on 160/1 and 160/2."
     }
    ]
   },
@@ -187,7 +233,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pillars of the round chambers are paler than on the other maps",
@@ -199,6 +245,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All sixteen pillars have the dark line, as on 160/2, 160/5 and 160/8."
     }
    ]
   },
@@ -221,7 +274,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stone ruins have no round pillars, as they have on 160/2",
@@ -233,6 +286,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both blocks carry their round pillar and the round stones are circles; seen beside 160/2, the ruins look alike."
     }
    ]
   },
@@ -249,7 +309,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two lanterns at the gate are not drawn, as they are on 160/2",
@@ -261,6 +321,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both lanterns are drawn, in the size and line of those on 160/2."
     }
    ]
   },
@@ -277,7 +344,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two lanterns at the gate are not drawn, as they are on 160/2",
@@ -286,6 +353,49 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both lanterns are drawn, in the size and line of those on 160/2."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "160/3",
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    782,
+    1130,
+    826,
+    1172
+   ],
+   "ids": [
+    "stone-m1",
+    "stone-m2",
+    "stone-m3",
+    "stone-m4",
+    "stone-m4-top",
+    "stone-m5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The ruin of the low hall has a darker line than on 160/1 and 160/2",
+   "text": "The six shapes of the ruin have the dark brown line rm-s-building. The same ruins on 160/1 (G-6, I-9) and 160/2 (G-11 and others) have the paler line rm-s-decoration, so this one looks heavier (Z-01). Give the six shapes the classes rm-f-paper rm-s-decoration, as on those two maps. Their places and sizes are right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
