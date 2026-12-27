@@ -53,6 +53,57 @@
     "I-12": "open south end: the faded floor hardly shows and has no side lines, see the low finding for compose"
    },
    "summary": "The map is right and a player can find every way: the tunnels, both pool rooms, the cavern under the rock bridge and the south chamber match the data and the game's map, every junction is open and the exit is labelled. Only blemishes are left: the cavern has the same tone as the bridge over it, one pool touches its wall, and the open south end has no side lines."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:25Z",
+   "reviewed": {
+    "decor.svg": "bae8587008d5a543ede60486c3b03ac387959d44",
+    "drawing.svg": "ae5374d144d94ae1ef617f60387b3251047549af",
+    "labels.json": "9f8c1f7dec3124f9762a176a86e10f15c20d807f",
+    "map.svg": "220b6ee9909dfedb67bf23d0d7a991980e480b89"
+   },
+   "coverage": {
+    "C-4": "exit to Western Altepa Desert open, sides fade out, arrow starts at the end of the way",
+    "D-4": "tunnel walls follow the data, floor fades well at the exit",
+    "D-5": "tunnel bend clean, both walls whole",
+    "E-5": "junction open on all sides, walls join",
+    "F-5": "dead-end nook closed and on its data line",
+    "E-6": "tunnel south clean, no line across it",
+    "F-6": "pool fills from shore to rock, green pond colour, shore line thin, as the game map has it",
+    "G-5": "west wall of the north room joins the pool",
+    "H-5": "round room closed, wall smooth, small jogs of the data rightly left out",
+    "G-6": "pool filled to the rock, shore meets both walls",
+    "H-6": "way out of the room open, walls whole",
+    "E-7": "west corner of the pool room closed, on its data line",
+    "F-7": "room opens into the east tunnel, floor pieces meet without a seam",
+    "G-7": "tunnel bend clean, both walls whole",
+    "H-7": "bend south of the north room clean",
+    "G-8": "bend into the middle junction clean",
+    "H-8": "junction open three ways, small pools clear of the walls and with room to pass",
+    "I-7": "junction open to all three sides",
+    "J-7": "bend to the south clean",
+    "I-8": "tunnel clean, pool leaves room to pass on both sides",
+    "J-8": "tunnel narrows and widens as in the data, walls whole",
+    "K-8": "side way to the north-east nook open, walls whole",
+    "J-9": "east hall open to the north and west; upper step lines fade in the middle of the hall",
+    "K-9": "east end of the hall closed, no pit in the pictures here",
+    "L-8": "nook closed, on its data line",
+    "F-9": "west end of the cavern closed, pool clear of the wall",
+    "G-9": "cavern evenly one step darker, north wall smooth",
+    "F-10": "west end of the cavern whole, pool clear of the wall",
+    "G-10": "south wall whole, pools have thin shores and the pond colour",
+    "H-9": "bridge has solid edges, the cavern goes on under it with a dashed wall and is now darker than the deck",
+    "I-9": "cavern open to the east hall, steps match the bent treads of the texture, one tone step on the slope",
+    "H-10": "south end of the bridge joins cleanly, dashed wall underneath",
+    "I-10": "south-east bay of the cavern closed, on its data line",
+    "G-11": "pool 17 now clear of the wall, clam has paper inside, chamber wall whole; door _4t3 is the clam, so no opening is due",
+    "H-11": "junction open three ways, pools leave room to pass",
+    "I-11": "tunnel clean, pools clear of the walls and with room to pass",
+    "I-12": "open south end now has solid sides that run past the grid line and fade out"
+   },
+   "summary": "The map is at the style guide of today: uneven cave walls, natural floor with its darker edge, open ends that fade out, one pond colour, and a cavern one tone step darker than the rock bridge over it. Every way can be walked and all three old findings are settled. No hole or pit is due: the dark patches seen in 3D are water."
   }
  ],
  "findings": [
@@ -72,7 +123,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the cavern under the rock bridge has the same tone as the deck",
@@ -91,6 +142,13 @@
      "by": "cartographer",
      "reply": "fixed",
      "text": "Main height set to 16 with mg tone. At 14.5 the cavern came out in blotches and at 15 with ragged edges, as its floor is not quite level; at 16 the whole cavern is one step darker, and the deck, the tunnels and the rooms stay plain. The tone changes once on the slope to the east hall."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The cavern is evenly one step darker than the deck on both sides of the bridge, and the tunnels and rooms stay plain. The one change of tone lies on the slope to the east hall."
     }
    ]
   },
@@ -109,7 +167,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the shore of the small south pool touches the chamber's wall",
@@ -132,6 +190,13 @@
       "wall-17",
       "floor-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "There is clear floor between the shore of wall-17 and the chamber's wall, the water follows the new shore, and the pool stays clear of the clam."
     }
    ]
   },
@@ -150,7 +215,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the way beyond the open south end hardly shows",
@@ -162,6 +227,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both walls now run on past the grid line at y 1471 and fade out with the floor, as at the west exit."
     }
    ]
   }
