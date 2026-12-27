@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "159/2",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -214,6 +214,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-7",
+   "box": [
+    1262,
+    838,
+    1430,
+    960
+   ],
+   "ids": [
+    "exit.zone_line:z4fc"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The cave at J-7 leaves the zone with no arrow and seems to join the cave at K-7",
+   "text": "Two caves lead to Den of Rancor here: the one of the long hall (fades out near 1332,900) and the one of the north-eastern stairs (fades out near 1420,945). They share one label, which E-05 allows, but only the second has an arrow. The open end of the first points at the side of the second, about 25 px away, so a player reads one cave that joins the long hall to the north-eastern stairs. In the data they are two separate ways out (z4fg and z4fc in exits.json); every other exit on the zone's maps has its arrow. Right: an arrow from the end of each cave towards the one name, as the sheet of E-05 shows, clear of the walls and of the other cave. If a label can hold one arrow only, give the J-7 cave an exit label of its own, with its arrow.",
+   "status": "open"
   }
  ]
 }
