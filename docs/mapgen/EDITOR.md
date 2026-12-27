@@ -94,8 +94,8 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
  "base": Base, "draft": {"state": State, "base": Base, "at": "..."} or null, "behind": [],
  "drawn": {"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn},
  "generated": {"title": {"at": [1024, 80], "size": 1, "title": "..."}, "compass": {"at": [1728, 1728], "size": 1}},
- "pics": {"stamp": "ab12", "size": 4096, "below": "<url>", "grid": "<url>", "edge": "<url>" or null,
-          "paper": {"dark": "<url>", "light": "<url>"} or null, "whole": "<url>"},
+ "pics": {"stamp": "ab12", "size": 4096, "below": "<url>", "below_large": "<url>", "grid": "<url>", "edge": "<url>" or null,
+          "paper": {"dark": "<url>", "light": "<url>"} or null, "whole": "<url>", "css": "<tokens.css of the map's theme>", "defs": "<filter .../>..."},
  "problems": ["<a sentence>"]}
 ```
 
@@ -109,11 +109,16 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
  "arrow_ends": [[x, y], [x, y]] or null}
 ```
 
-`box` is the text block before it is turned, `at` the point that it turns about (anchor plus offset), both in px. `glow` is the opacity of the glow or of the paper round it. For a title or compass there are only `svg`, `box`, `at` and `size`.
+`box` is the text block before it is turned, `at` the point that it turns about (anchor plus offset), both in px. `glow` is the opacity of the glow or of the paper round it. For a title or compass there are only `svg`, `box`, `at` and `size`; it is null when the map has none or it is hidden. What cannot be drawn is `{"error": "<why>"}`. `arrow_ends` are its tail and its tip.
 
 ## The layers of the page
 
-From below: `below` (all under the labels), the glow, leaders and texts (one inline SVG, viewBox 0 0 512 512, with tokens.css and the three fonts of `addons/remapster2/themes/paper/paper/fonts/`), title and compass, `grid` (`mix-blend-mode: multiply`), `paper.dark` (multiply), `paper.light` (color-dodge), `edge`. Handles lie over all of it, in an SVG of screen px. `below` has no paper round the labels: the page draws it as it draws the glow. It shows where trees made way for labels when the map was last composed; that is right again after the next compose.
+From below: `below` (all under the labels), the glow, leaders and texts (one inline SVG, viewBox 0 0 512 512, with tokens.css and the three fonts of `addons/remapster2/themes/paper/paper/fonts/`), title and compass, `grid` (`mix-blend-mode: multiply`), `paper.dark` (multiply), `paper.light` (color-dodge), `edge` (no blend mode). Handles lie over all of it, in an SVG of screen px. `below` has no paper round the labels: the page draws it as it draws the glow. It shows where trees made way for labels when the map was last composed; that is right again after the next compose.
+
+- **The pictures** are made when they are asked for: `editpic.pics` names them at once, and `GET /pic/...` answers with `editpic.path(bundle, stamp, name)`, which makes the picture first where it is missing. So the page asks for all it needs and shows each as it comes: `below` (2048 px, 0.1 to 1 s), and then `below_large` (`size` px, 0.5 to 2.5 s) over it or in its place. `whole` takes 2 to 3 s and is asked for only to compare. The server asks for the old map's `whole` before a compose, since a picture of an older map is no longer made after it. `editpic` gives the paper as a file of the repository (`assets/paper/default-dark.jpg`), for `/asset/`.
+- **Colours**: a map with a theme ([S], Dynamis, Abyssea) has its own. `pics.css` is tokens.css in them, and Drawn's SVG has them too. The page takes the css of the tab that is shown, in place of the one of `/api/start`.
+- **The glow**: `pics.defs` goes into the `<defs>` of the inline SVG. A label with `on_tint` false: `<g filter="url(#rm-label-glow)" opacity="<glow>" style="mix-blend-mode:screen">` round a copy of `text`. With `on_tint` true: the same with `url(#rm-label-paper)` and no blend mode. The order as compose has it: paper, leaders and arrows, texts with `on_tint`, glows, the other texts. The paper is an approximation: compose takes it from the ground only, and here it lightens lines under it as well.
+- **The torn edge**: outside it `edge` is opaque, `#1b1b1d`, which is therefore the ground of the page round the map.
 
 ## Files outside git
 
