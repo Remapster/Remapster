@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "90fe2be3e5b4961d6322927ff9528d1ed6c11109",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -96,8 +114,26 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-decor",
-   "text": "decor.svg has no shapes on purpose. The game map shows no landmark, the slopes have no lines across them in the texture, so they are ramps (F-08), and a cave has no stencils (L-09).",
+   "id": "only-one-way-arrow",
+   "text": "The one-way arrow is the only shape in decor.svg, on purpose. The game map shows no landmark, the slopes have no lines across them in the texture, so they are ramps (F-08), and a cave has no stencils of the open land (L-09). ledge-2, ledge-3 and ledge-4 get no arrow: people walk up round their open ends.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-glow",
+   "text": "The neck is only about 12 px wide, so the light border of the one-way stencil pales ledge-1 and the walls beside it. The red itself touches no wall. The stencil has its own size (L-06).",
+   "applies_to": {
+    "box": [
+     1425,
+     745,
+     1465,
+     782
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -138,6 +174,23 @@
    },
    "outputs": {
     "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+    "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "90fe2be3e5b4961d6322927ff9528d1ed6c11109",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   },
+   "outputs": {
+    "decor.svg": "3f655cf9e52a38e1a8c183891f5a9c418c191228",
     "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796"
    }
   }
