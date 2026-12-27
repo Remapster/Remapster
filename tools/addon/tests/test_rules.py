@@ -120,8 +120,15 @@ class Stops(unittest.TestCase):
         self.repo = Repo(self)
 
     def test_links(self):
-        self.stops('has an old floor of its own', m1={}, m2={'remapster': 1, 'same_as': '7/1'})
-        self.stops('or that is no drawn map', m1={'same_as': '7/2'}, m2={'part_of': '7/3'}, m3={})
+        self.stops('has an old floor of its own', m1={}, m2={'remapster': 1, 'part_of': '7/1'})
+        self.stops('but that is no drawn map', m1={'same_as': '7/2'}, m2={'part_of': '7/3'}, m3={})
+        self.stops('but that is no drawn map', m1={'same_as': '7/4'})
+
+    def test_a_map_of_an_old_floor_that_looks_like_another(self):
+        self.repo.zone(7, m1={}, m2={'remapster': 1, 'same_as': '7/1'})
+        self.assertEqual(self.repo.atlas().maps['7/2'].home, '7/1')
+        self.repo.hand(7, mark('inn', 4, 4, on=2))                 # nobody would see it there
+        self.stops('inn is on map 2, .*or not drawn there', m1={}, m2={'remapster': 1, 'same_as': '7/1'})
 
     def test_a_map_that_is_not_there_or_drawn_elsewhere(self):
         self.repo.hand(7, mark('inn', 4, 4, on=2))
@@ -249,8 +256,11 @@ class AllZones(unittest.TestCase):
 
     def test_maps_that_look_the_same(self):
         same = [m for m in self.atlas.maps.values() if m.entry.get('same_as')]
-        self.assertEqual({m.zone for m in same}, {133, 189})
-        self.assertTrue(all(m.home == f'275/{m.id}' for m in same))
+        homes = {133: 275, 189: 275, 221: 220, 227: 220, 228: 220, 47: 46, 59: 58, 224: 223, 225: 223, 226: 223}
+        self.assertEqual({m.zone for m in same}, set(homes))
+        self.assertTrue(all(m.home == f'{homes[m.zone]}/{m.id}' for m in same))
+        for zone, home in homes.items():                           # every deck, not only the first
+            self.assertEqual([m['id'] for m in self.atlas.zones[zone]['maps']], [m['id'] for m in self.atlas.zones[home]['maps']])
 
     def test_the_common_frame(self):
         """Lifts, whose place in the world mapgen has from the game, against the letters somebody put on the pictures of the old

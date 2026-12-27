@@ -28,7 +28,7 @@ The format is `addons/remapster2/crates/core/src/pack.rs`. The same input gives 
 The markers and exits are in `zones/<zone>/`, each with its place in the world and the game's number of its map ([docs/zone-data.md](../../docs/zone-data.md)). Until 2026-12-24 the build read the old addon's files and converted their floors and pixels itself. Nothing here reads `addons/remapster` any more. The build stops where no rule fits.
 
 **Maps**
-- A `same_as` map (zones 133 and 189, which look like 275) and a `part_of` map (50/1) show the file and the frame of the other. Their world is the same one.
+- A `same_as` map (zones 133 and 189, which look like 275, and the ships, such as 221, which is 220) and a `part_of` map (50/1) show the file and the frame of the other. Their world is the same one. A `same_as` map may have a number in the old addon, but no markers: the build stops for one, since nobody would see it.
 - A map without a `map.svg` or without composed files is not in the index. An exit can still lead to it.
 - `box` is the part of the sheet that has the floor, the exits and the names. The full map opens on it.
 - The name is `null` unless a map has one of its own.
