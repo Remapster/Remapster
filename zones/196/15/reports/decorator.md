@@ -1,7 +1,9 @@
-# Decorator's report, 196/15 Gusgen Mines, r1
+# Decorator's report, 196/15 Gusgen Mines, r2
 
-No remarks and no findings to answer in r0 or r1.
+No remarks and no findings to answer in r0, r1 or r2.
 
+## Round r2
+The cartographer added terrace ledges in the caverns, straight walls round the decks, floors for the three covered ways, narrower south doorways and the fade at the passage to 196/17. None of it touches the decor: the pool, its edge and the stairs still fit in the preview, so `decor.svg` and `labels.json` are as in r0.
 ## Round r1
 The cartographer added the shaft in the north-east cavern (`wall-17`) and a ledge on the west side of the west deck (`ledge-4`). Neither touches the decor, so `decor.svg` and `labels.json` are as in r0. The shaft gets no arrow and no fill from the decorator (W-11, W-12). The handoff `shaft-missing` is settled and taken out.
 
