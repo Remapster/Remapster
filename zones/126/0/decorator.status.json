@@ -43,12 +43,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-from-above",
-   "text": "The game map draws Delkfutt's Tower from the side, 170 px high. Here it is drawn from above, at its true place and size (radius 43), with the rings and four spires of the texture. The side view would cover the north-west cave, which the game map does not show.",
    "applies_to": {
     "box": [
      686,
@@ -57,6 +73,8 @@
      813
     ]
    },
+   "id": "tower-from-above",
+   "text": "The game map draws Delkfutt's Tower from the side, 170 px high. Here it is drawn from above, at its true place and size (radius 43), with the rings and four spires of the texture. The side view would cover the north-west cave, which the game map does not show.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +83,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "great-wall-doorway",
-   "text": "The great wall is one white shape on the game map. It is drawn in two halves, open from y 759 to 777, so that the way to the tower stays visible.",
    "applies_to": {
     "box": [
      804,
@@ -75,6 +91,8 @@
      849
     ]
    },
+   "id": "great-wall-doorway",
+   "text": "The great wall is one white shape on the game map. It is drawn in two halves, open from y 759 to 777, so that the way to the tower stays visible.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +101,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "conduits-over-walls",
-   "text": "The conduits lie over cave walls and coast lines on purpose: in the data they run through the caves above the floor, and in the south cave the floor east of them is not reached. The one in the north-west cave is not on the game map; it is there because it shuts off the floor at the cave's south edge.",
    "applies_to": {
     "box": [
      575,
@@ -93,6 +109,8 @@
      761
     ]
    },
+   "id": "conduits-over-walls",
+   "text": "The conduits lie over cave walls and coast lines on purpose: in the data they run through the caves above the floor, and in the south cave the floor east of them is not reached. The one in the north-west cave is not on the game map; it is there because it shuts off the floor at the cave's south edge.",
    "for": [
     "reviewer"
    ],
@@ -101,8 +119,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tower-labels",
-   "text": "Known departures from the label rules. Lower Delkfutt's Tower stands in three lines under its arrow, with the grid line y 832 in the gap between its first and second line: the land there is too narrow for two lines, and too low for three in one row. Delkfutt's Tower stands north of the cave, and its leader crosses both sides of the narrow cave corridor. Nothing stands between Behemoth's Dominion and its arrow (F002).",
    "applies_to": {
     "box": [
      550,
@@ -111,6 +127,8 @@
      935
     ]
    },
+   "id": "tower-labels",
+   "text": "Known departures from the label rules. Lower Delkfutt's Tower stands in three lines under its arrow, with the grid line y 832 in the gap between its first and second line: the land there is too narrow for two lines, and too low for three in one row. Delkfutt's Tower stands north of the cave, and its leader crosses both sides of the narrow cave corridor. Nothing stands between Behemoth's Dominion and its arrow (F002).",
    "for": [
     "reviewer"
    ],
@@ -119,17 +137,54 @@
    "at": "2026-12-23"
   },
   {
-   "id": "port-jeuno-on-water",
-   "text": "The label Port Jeuno lies on the sea. On the game map the sea ends north of it, but the style guide colours the sea to the edge of the map (S-05), so there is no land near this exit. The game map prints The Grand Duchy of Jeuno here; the label has the name of the zone the exit leads to.",
    "applies_to": {
     "feature": "z3i0"
    },
+   "id": "port-jeuno-on-water",
+   "text": "The label Port Jeuno lies on the sea. On the game map the sea ends north of it, but here compose keeps the water strong round the cave and the label (S-05), so there is no bare paper near this exit. The game map prints The Grand Duchy of Jeuno here; the label has the name of the zone the exit leads to.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-beside-north-land",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     640,
+     350
+    ]
+   },
+   "text": "North of the two coast ends at (296, 346) and (586, 304) the sea goes on to the top edge of the map with no shore line, as neither the data nor the game map shows one. In the preview compose fades the water out softly there. No line is wanted from the cartographer.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-is-water",
+   "applies_to": {
+    "box": [
+     996,
+     932,
+     1020,
+     956
+    ]
+   },
+   "text": "The hole at (1008, 944) is filled as water, not with the pit fill of W-12: the data has water in it and the game map gives it the colour of the sea (F005).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -182,6 +237,23 @@
    "outputs": {
     "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
     "labels.json": "e0ca05e25cfd85d395673f4adcfe772d96e31e98"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
+    "labels.json": "ca329925b96e9bb37ada0ac63f8dae397a5afb72"
    }
   }
  ]
