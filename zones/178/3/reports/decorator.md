@@ -1,14 +1,14 @@
-# Decor of 178/3, r1
+# Decor of 178/3, r2
 
-There were no remarks and no findings for the decorator.
+- **F002, fixed**: the four side channels have the pond colour, as on 178/2 and 178/5.
+- **F003, refused**: the stair lines on the four warp platforms stay. The height map has ten steps of 0.2 to 0.3 yalm there, and the 3D view shows them. The reviewer decides.
 
-Changed in r1: the floorplan now narrows each side channel in the middle, and the water follows the new line. The rest is as in r0.
+The rest is as in r1:
 
-- **Water**: the four side channels, in the colour of rivers and lakes, up to the line of the floorplan.
-- **Stairs**: the short flight of each of the four round warp platforms, treads across the climb.
+- **Water**: the four side channels, up to the line of the floorplan.
 - **Labels**: none. The game map prints no name but its title, and there are no exits.
 - **Not drawn**: the eight standing stones and the eight gates, which the game map does not show either.
 
 ## Unsure
 
-- The channels as water: the data marks them so and the game map fills them grey, but the brief's table reads the grey as ground. In the texture the bed is nearly black.
+- The warp platforms should look the same on all five maps of the zone. I only see this one; if the others stay plain, they and this map differ.

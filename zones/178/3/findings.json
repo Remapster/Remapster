@@ -180,6 +180,19 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All four channels now have the class rm-f-pond. Their shapes and outlines are as before.",
+     "changed": [
+      "water-channel-nw",
+      "water-channel-ne",
+      "water-channel-sw",
+      "water-channel-se"
+     ]
     }
    ],
    "role": "decorator",
@@ -218,6 +231,13 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "refused",
+     "text": "The way up is a flight of steps, not a smooth ramp, so F-08 asks for the lines. Height map: `measure.py line 764 644 782 626 --climb 0.2` gives ten rises of 0.2 to 0.3 yalm, from -100.6 to -98.0, with level treads between them. 3D: `mg view 178 3 --at 758,650 --yaw 45 --pitch -5 --fov 60` shows the steps between the two side walls; the views of the other three platforms show the same. From above the slope looks even because a tread is only about 1.5 px deep and has the colour of the hall. The brief calls it a stair too. I agree that one model needs one drawing (Z-01): if it is the same model on the other maps, the drawing that fits the data is the ring, the two side walls and the thin stair lines between them, on all five. If you still want it plain for the whole zone, say so and I take the four sets out."
     }
    ],
    "role": "decorator",

@@ -38,12 +38,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "10ba623fec8ffc095eb3e00914b7bdfef08521a5",
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "channels-as-water",
-   "text": "The four side channels are drawn as water. The data marks their beds as water, and the game map fills them with a grey unlike the halls. The brief's water table reads the same spots as plain ground or a filled shape. The water ends at the closed line of the floorplan; the short piece of bed past the honeycomb wall at each far end is left out, as on the game map.",
+   "text": "The four side channels are drawn as water, in the pond colour (F002). The data marks their beds as water, and the game map fills them with a grey unlike the halls. The brief's water table reads the same spots as plain ground or a filled shape. The water ends at the closed line of the floorplan; the short piece of bed past the honeycomb wall at each far end is left out, as on the game map.",
    "applies_to": {
     "box": [
      790,
@@ -72,6 +90,24 @@
   {
    "id": "lock-shrines",
    "text": "The eight standing stones (brief: _4yw to _4yz, _my0 to _my3) are not drawn, as the game map does not show them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-stairs",
+   "text": "The four warp platforms have stair lines on purpose: the height map and the 3D view show ten steps of 0.2 to 0.3 yalm between the side walls. See the answer to F003.",
+   "applies_to": {
+    "box": [
+     758,
+     598,
+     1290,
+     1450
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -112,6 +148,23 @@
    },
    "outputs": {
     "decor.svg": "29bc2ff67d03f99df2575ffba4f37c756c479169",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "10ba623fec8ffc095eb3e00914b7bdfef08521a5",
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   },
+   "outputs": {
+    "decor.svg": "4a0db3ea530692d19937b8ed4d1bf70f291afc5e",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
