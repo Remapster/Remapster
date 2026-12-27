@@ -1,16 +1,21 @@
 # Decor notes, 151/4
 
-- Water: the two sunk channels south of the middle platform. Unsure: the data flags water, the pictures show dark pits.
-- Decorations: fire bowls in the arena and the cross halls, and the six nests on the arena wall (simplified half-rounds). The four bowls south of the bridges are moved about 1 px off the bridge line.
-- Trap room: the shrine, and the trap floor as a one-way drop.
-- Label: "Trap Floor", from the brief. The game map prints no names. Unsure whether people want this label.
-- No exit labels: the brief lists no exits. The corridor ends stay unnamed.
+Regeneration run of 2026-12-27, round r0: the decor brought to the style guide of today. There were no findings and no remarks.
 
-## Round 2
+## Changed
 
-The floorplan now has the buttresses under the long ramps and a closed terrace edge. Neither touches the decor, so the decor, the label and the handoff are unchanged.
+- Drop to map 2 (y 588): the red line and triangle are gone; the one-way arrow of E-09 lies across the ledge, pointing north.
+- Trap floor: its red box, triangle and label are gone. It is plain floor and has a label only where the game map or a remark names it (R-07).
+- Entrance corridor: stairs drawn, two flights with a landing between. An earlier note called it a smooth slope; the 3D view from below shows steps.
+- Nests: the six thin half-rounds are gone, as the arena wall now bends round each nest.
+- Statue in the trap room: a small landmark with paper inside, in the wall colour.
+- Channels: the water now ends at y 814, with the floor's cut-out.
+- The style block in decor.svg is that of today's tokens.css.
 
-## Round 3
+The fire bowls are unchanged. The map has no labels: the game map prints no names and the brief lists no exits.
 
-- F005: fixed. The one-way drop to map 2 at the north end of the corridor has a red line on the ledge and a triangle pointing north.
-- The rest of the decor and the label are unchanged.
+## Unsure
+
+- Channels: the data flags water, the 3D view shows dark, dry trenches. They stay water for now.
+- The arrow is large for the 12 px corridor. It pales the walls beside it, and its head lies past the end of the drawn way. A longer way north would help; it is in the handoff for the cartographer.
+- Nests: without lines of their own, only the bends of the wall show them.
