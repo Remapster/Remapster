@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c6db281b26f0c3676939da81c7c037724861b6eb",
+    "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+    "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+    "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3",
+    "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-floor",
+   "text": "The sand pit is drawn as plain floor on floor-L1 right across the trap floor _5sl, not as a hole (R-07). Its ledge is open on the east, where the sand slope is the least steep and the walkable floor runs in. The narrow strip between the ledge and the cave's west wall is walkable floor.",
+   "applies_to": {
+    "box": [
+     592,
+     857,
+     690,
+     946
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-cut-off",
+   "text": "The north-west tunnel ends under the sand pit, about 15 yalm lower. People get into it only by falling through the trap floor, so the wall between cave and tunnel is closed on purpose, and exit z5so is not joined by floor to the rest. Its round end is dashed under the pit.",
+   "applies_to": {
+    "feature": "z5so"
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-past-exits",
+   "text": "Both exit lines (z5so at v 677, z5sg at v 1408) reach right across their way, so the floor behind them is drawn as the way past an exit, 68 to 76 px, and not to the end of the data. Left out: the tunnel's bend to u 448 and the hall's turn east at v 1508. The game map lets the hall end sooner, at about v 1300. data-covered is no: both ways are as open as the rest of the map, and the game map draws the hall's walls solid.",
+   "applies_to": {
+    "box": [
+     448,
+     480,
+     540,
+     690
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "raised-mouths",
+   "text": "The mouths of the three dark corridors are raised 3 to 4 yalm behind a rim of rock. The rim is a ledge, open where the ground is less steep: a small gap in the west cave at v 1048 to 1060, the north end in the north cave, the east end in the south cave. No stairs. The two loose ends svgq lint names are these.",
+   "applies_to": {
+    "box": [
+     629,
+     975,
+     670,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-corridors",
+   "text": "The three corridors fade to black and lead nowhere the data names. The game map leaves them out. Their ends are drawn closed, as traced, so that they do not read as exits.",
+   "applies_to": {
+    "box": [
+     538,
+     781,
+     1254,
+     1382
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "root-pillars",
+   "text": "In the middle of the north and the south cave stands a ring of thick roots on a low rock, about 7 yalm wide, at (1087, 832) and (1087, 1216). The game map does not draw them and the walkable data has floor there, so the drawing has no line. They could be a landmark. The other loose rocks and roots are left out as small.",
+   "applies_to": {
+    "box": [
+     1074,
+     820,
+     1101,
+     1230
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c6db281b26f0c3676939da81c7c037724861b6eb",
+    "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+    "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+    "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3",
+    "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+   },
+   "outputs": {
+    "drawing.svg": "d0e0c0c404c9ab550cb36ee9a2ee354db4915c9e"
+   }
+  }
+ ]
+}
