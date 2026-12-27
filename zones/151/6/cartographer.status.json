@@ -53,12 +53,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+    "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "two-storeys-drawn",
-   "text": "Two storeys on one map. The inner scalloped line is the open edge of the gallery (about 16 yalms, light), a drop to the garden (about 0 yalms, dark). The ground floor runs on a little way under the gallery; that part has no floor piece, because it would darken the gallery above it. The gallery floor is on floor-L1 although the brief counts one level, for the same reason.",
    "applies_to": {
     "box": [
      960,
@@ -67,17 +82,17 @@
      1098
     ]
    },
+   "id": "two-storeys-drawn",
+   "text": "Two storeys on one map. The inner scalloped line is the open edge of the gallery (about 16 yalms, built floor, light), a drop to the garden (about 0 yalms, natural ground, dark). People can drop into the garden but not climb back, so svgq reach calls it an island. The garden runs on a little way under the gallery; that part has no floor piece and its far walls are not drawn, because they would darken and clutter the gallery above.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "gallery-bays",
-   "text": "The thirteen round bays in front of the gallery's straight outer wall are solid stone, not rooms or alcoves: no floor inside them, though their outlines are closed. The brief calls their tops alcoves.",
    "applies_to": {
     "box": [
      966,
@@ -86,17 +101,17 @@
      1082
     ]
    },
+   "id": "gallery-bays",
+   "text": "The thirteen round bays in front of the gallery's straight outer wall are solid stone, not rooms or alcoves: no floor inside them, though their outlines are closed. Neighbouring bays now meet in one point on the wall; the slits of about 2 px between them are left out (W-07).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "west-passage",
-   "text": "The passage to the Altar Room is on the garden storey and runs under the first west bay and the gallery into the garden. The outer wall is open for it at x 966, y 922 to 934. The front of the bay is drawn across it on purpose, as it stands on the gallery above, so svgq reach calls the garden and gallery cut off from this exit. Two dashed lines lead from the bay to the edge of the gallery: keep labels and decorations off them. The game map leaves this passage out.",
    "applies_to": {
     "box": [
      832,
@@ -105,17 +120,17 @@
      946
     ]
    },
+   "id": "west-passage",
+   "text": "The passage to the Altar Room is a tunnel on the garden storey that the game map leaves out, so it is a covered way (E-08): paper colour, two thin dashed sides, from past the exit to the edge of the gallery over the garden. The outer wall is open for it at x 966, y 922 to 934. The front of the first west bay is drawn across it on purpose, as it stands on the gallery above. Keep labels and decorations off the dashed lines.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "stacked-exits",
-   "text": "The north-east and east openings exist on both storeys, one above the other. Solid lines are the gallery's opening, dashed lines the garden's below it. The floor past them has no data on this map: its bends follow the game's map, and the east one runs about 26 px further south than printed.",
    "applies_to": {
     "box": [
      1108,
@@ -124,17 +139,17 @@
      1112
     ]
    },
+   "id": "stacked-exits",
+   "text": "The east opening exists on both storeys, one above the other: the gallery's leads to 151/2, the garden's to 151/1. The thin dashed lines from the opening to the edge of the gallery are the garden's way below. North-east only the gallery's opening leads on, to 151/15. The garden's one below it is a short dead end under the gallery: its dashed lines are taken out on purpose. All these ways are roofed, seen in 3D, so their floor past the opening has data-covered yes. Their bends follow the game map, and the east one runs about 26 px further south than printed, so that the way to the map's marker at (1188,1097) shows.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "corner-towers",
-   "text": "The three round rooms at the gallery's corners are real floor, open to the gallery. The game's map cuts these corners off straight.",
    "applies_to": {
     "box": [
      960,
@@ -143,6 +158,8 @@
      1098
     ]
    },
+   "id": "corner-towers",
+   "text": "The three round rooms at the gallery's corners are real floor, open to the gallery. The game's map cuts these corners off straight.",
    "for": [
     "decorator",
     "reviewer"
@@ -152,8 +169,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "tower-foot",
-   "text": "The ring on the island is the solid foot of a great stone tower, not a pit. It could take a tower landmark.",
    "applies_to": {
     "box": [
      1048,
@@ -162,6 +177,8 @@
      1000
     ]
    },
+   "id": "tower-foot",
+   "text": "The ring on the island is the solid foot of a great stone tower, not a pit. It could take a tower landmark.",
    "for": [
     "decorator",
     "reviewer"
@@ -171,8 +188,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "pool",
-   "text": "The pool, its south-west pond and the channel are left open in the floor. The channel ends at the south wall, at a grate. The bridge at y 988 to 996 crosses the water. The shore corners at the bridge moved: now (1102,988) on its north side and (1098,996) on its south side; water.pool should follow.",
    "applies_to": {
     "box": [
      988,
@@ -181,12 +196,53 @@
      1084
     ]
    },
+   "id": "pool",
+   "text": "The pool, its south-west pond and the channel are left open in the floor. Their shore line is in my drawing (wall-1, wall-2): draw no second one round the water. The channel ends at the south wall, at a grate. The bridge at y 988 to 996 crosses the water and slopes down to the ground at about x 1106, where its open end is. The shore meets it at (1102,988) and (1098,996).",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "garden-island",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     966,
+     922,
+     1127,
+     1083
+    ]
+   },
+   "text": "The garden is cut off from the gallery on purpose: no stairs join them. Its ways out are the covered ways west and east under the gallery.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ground-classes",
+   "applies_to": {
+    "box": [
+     960,
+     886,
+     1162,
+     1098
+    ]
+   },
+   "text": "The garden is natural ground (grass, earth, rock behind its low south-west border), so its outer wall is an uneven line. The gallery, towers, island and bridge are masonry in 3D, so floor and lines there are built. The gallery's edge is a built line though it also borders the garden. The palms are real trees in a walled garden (L-09).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -233,6 +289,21 @@
    },
    "outputs": {
     "drawing.svg": "b9c1b9b6e0971273ade2ef2f9ca6cba4b52177be"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+    "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+   },
+   "outputs": {
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01"
    }
   }
  ]
