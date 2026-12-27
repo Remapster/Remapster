@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "2cc67331f1937b260925505e23c4998835622540",
+      "drawing.svg": "38865b9a702fc9274e24eeb0d883d02e9c8c425c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a34f95353332ee32cfbe6e0883c42eae79e9e506"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-10/a2",
+       "severity": "high",
+       "category": "missing",
+       "title": "The stair up seems to end on the floor it starts from"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "E-7/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The ways down the two spiral stairs stop half way round"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "A small kink in the east wall of the short corridor"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "format": "remapster-findings/2",
+ "map": "184/2",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:12Z",
+   "reviewed": {
+    "decor.svg": "2cc67331f1937b260925505e23c4998835622540",
+    "drawing.svg": "38865b9a702fc9274e24eeb0d883d02e9c8c425c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a34f95353332ee32cfbe6e0883c42eae79e9e506"
+   },
+   "coverage": {
+    "F-5": "tower outline and the head of the north-west hall, clean",
+    "E-6": "pale tower outline and the west end of the hall, joined and clean",
+    "F-6": "stepped built wall of the hall joins at every corner, clean",
+    "G-5": "round head of the hall, as the game map has it",
+    "H-5": "bend of the north corridor, true width, bulges rightly left out",
+    "G-6": "alcove and the mouth of the corridor open, clean",
+    "H-6": "the two corridors pass each other with a wall band between, as in the data and the game map",
+    "I-5": "north corridor enters the hall at its north-west, mouth open and true to the data",
+    "J-5": "tower outline and the head of the north-east hall, clean",
+    "I-6": "west alcove and its corridor open, clean",
+    "J-6": "east alcove and its corridor open, clean",
+    "K-6": "bend of the east corridor and the pale tower outline, clean",
+    "E-7": "the way down (floor-3) fades out after 40 px, the game map draws the ring on to the edge of the upper floor: raised",
+    "F-7": "ledge-1 and the treads follow the data; its free end at 764,832 is where the first step lies level with the floor, so it is fine",
+    "E-8": "round west room, plugged middle is rightly plain floor, mouth open",
+    "F-8": "corridor to the south-west rooms, clean",
+    "G-7": "the halls run into one another with no wall between, as in the data",
+    "H-7": "north alcove of the central hall and its corridor open, clean",
+    "G-8": "stepped south-west wall joins at every corner, clean",
+    "H-8": "closed block of the hall at its true size, plain square as on the game map, nicks at the corners rightly left out",
+    "I-7": "short corridor between the halls open at both ends; a 2 px kink in its east wall raised",
+    "J-7": "south hall mouth and the corridor east open, clean",
+    "I-8": "east alcove of the central hall, clean",
+    "J-8": "round east room with its small hole, filled up to the line, mouth open",
+    "K-7": "junction of the east corridor open on all sides, clean",
+    "K-8": "junction to the round east room open, clean",
+    "E-9": "the way down (floor-4) fades out early, the mirror of E-7: same finding",
+    "F-9": "alcove, ledge-2 and the treads are right; the ledge's free end at 764,1216 lies where the stair starts level with the floor",
+    "E-10": "outer wall and the curved edge of the upper floor joined; the ring beside it is part of the finding at E-7",
+    "F-10": "stepped wall joins, clean",
+    "G-9": "south-west lobe of the central hall and the head of the south-west room, clean",
+    "H-9": "south alcove and corridor open; no wall at the lattice, as on the game map",
+    "G-10": "east alcove of the south-west room, clean",
+    "F-11": "foot of the south-west room and the tower outline, clean",
+    "G-11": "foot of the south-west room, clean",
+    "K-9": "straight east corridor, clean",
+    "K-10": "bend of the corridor and the pale tower outline, clean",
+    "I-9": "south-east lobe of the hall is clean; the stair's treads climb the right way round",
+    "J-9": "foot of the stair up level with the floor, wall and rim follow the data; the rim's free end belongs to the finding at J-10",
+    "I-10": "ledge-3 rightly crosses the corridor mouth, people walk under it; no wall across the way below",
+    "J-10": "the top of the stair up runs into the lower floor with no line, and the way on to the third floor does not show: raised",
+    "H-10": "round south room whole; the ring at 31.6 yalms is floor of the third floor and rightly left out, which settles the drops listed there"
+   },
+   "summary": "The halls, rooms and corridors are true to the data, join well and read like the game map, and every way is open. The three spiral stairs are what is left: the one up seems to come back to the floor it starts from, and the two down stop half way round the ring that the game map draws whole."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-10/a2",
+   "box": [
+    1197,
+    1210,
+    1272,
+    1272
+   ],
+   "ids": [
+    "floor-6",
+    "floor-5",
+    "ledge-t43ae3",
+    "ledge-3"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stair up seems to end on the floor it starts from",
+   "text": "The spiral stair climbs to 28 yalms at x=1216 (y 1235 to 1270). The treads stop there and the plain floor of the round room, at 16 yalms, begins without any line. floor-6, the way on to the third floor, lies in the context layer over that floor and does not show at all. So a player reads a stair that goes round and comes out on the same floor, by the east corridor, and sees neither the 12 yalm drop nor the way up to the third floor. The handoff stair-top-open says the open end is meant. That the way goes on is right, but the map has to show it. The game map does: its ring runs on over the south-east quarter, its outer edge crosses the mouth of the east corridor from about (1238,1266) to (1254,1254) just as ledge-3 crosses the west one, the inner rim goes on to about (1235,1219), and a line from there to the outer wall at about (1270,1219) parts the top of the stair from its foot. E-02 asks for the way as far as the game map draws it. Right would be: floor-6 goes on round to that line and shows above the room's floor as an upper level (F-07), with solid lines along its rim, along its outer edge over the east corridor and at y=1219, while the room and both corridor mouths run on under it with no wall across the way below. Also in: J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "E-7/d1",
+   "box": [
+    650,
+    832,
+    704,
+    886
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways down the two spiral stairs stop half way round",
+   "text": "At the north-west stairs the way past the passage (floor-3) covers only the first part of the ring and has faded out by about x=670. The game map draws the ring whole here: its outer wall goes on from (704,886) round the west to (650,832), and the way runs on until it goes under the curved edge of the upper floor, between (650,832) and (685,832). E-02 asks for the way as far as the game map draws it, and the short piece of 32 px is only for places where the game map draws none. As it is, the round stair looks broken off, with a bite of bare paper beside the upper floor. Right would be: floor-3 goes on round the ring, between the outer circle and the rim of the eye, up to that curved edge, so that the outer wall of the ring closes as on the game map. The south-west stairs are the mirror of it: floor-4 the same way, from (704,1162) round to (650,1216) and the curved edge at (650,1216) to (685,1216). Also in: E-6, E-9, E-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "I-7/c3",
+   "box": [
+    1164,
+    878,
+    1170,
+    914
+   ],
+   "ids": [
+    "wall-t89c3b",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A small kink in the east wall of the short corridor",
+   "text": "The east wall of the corridor between the north-east hall and the central hall steps in by 2 px at (1166,896), between (1168,880) and (1168,911). It is a leftover of a bulge in the wall and looks like a slip of the pen; the game map draws this wall straight, and the west wall opposite is straight too (W-07). Right would be one straight line from (1168,880) to (1168,911), in the wall and in the floor's edge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
