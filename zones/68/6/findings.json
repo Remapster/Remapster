@@ -1,0 +1,89 @@
+{
+ "format": "remapster-findings/2",
+ "map": "68/6",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:40Z",
+   "reviewed": {
+    "decor.svg": "dacb40b115e1bc1cfe4c8b60038aa28aa2845a35",
+    "drawing.svg": "de60a89dd3afa6acc5cfbbf6ad86bd6af0ad7199",
+    "labels.json": "f5a15280b2da3351332d16a091fbaac1af0d5fbe",
+    "map.svg": "dbeaa64445f95eafaa155b55e948fa3855808bd6"
+   },
+   "coverage": {
+    "G-7": "the north side of the passage to 68/7 runs on and fades out (E-03); nothing else here",
+    "H-7": "chamber, pool with shore and rock wall, and the neck to the fork join and match the game map; the drop listed at 1005,894 lies in the pool's bed, so it needs no line; the upper end of ledge-1 is paled by the arrow's border",
+    "G-8": "the south side of the passage to 68/7 fades out like the north one; nothing else here",
+    "H-8": "ledge-1 is right: heights and the 3D view show a steep step of 3.4 yalm over the whole fork, so the red arrow is right too, and its half size fits the narrow way; the dead end and cave match the data; the cave's sloping shelf needs no line; the climb west has no height tone",
+    "H-9": "the way up and the exit match the data; its end fades out, the arrow starts past it, and the label is clear of all lines; the floor is no lighter than in the cave 31 yalm below"
+   },
+   "summary": "The tunnel, pool, fork, dead end, passage and exit all match the height map, the texture and the game map, and every wall joins. The map reads well as a drawing by hand. What is left is for compose: the climb of 31 yalm to the exit has no height tone, and the arrow's light border pales a piece of the ledge."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-9/a1",
+   "box": [
+    962,
+    1058,
+    1056,
+    1164
+   ],
+   "ids": [
+    "tone.L0.b0"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The climb of 31 yalm to the exit has no height tone",
+   "text": "The floor rises from -33.5 yalm in the cave (1055,1040) over -25.3 (1005,1080), -14.8 (972,1070) and -8.1 (985,1098) to -2.3 at the exit (1010,1151), but its colour in the finished map is the same at all these spots (234,200,131). map.svg has a single tone shape, tone.L0.b0, over the whole floor. H-02 wants a long ramp to go from shade to shade, and mg tone itself gives one step per 15 yalm over the main floor at -33.2, so the exit should be about two steps lighter than the cave. Right would be the plain tone in the cave and at the foot of the ramp, a lighter one round the bend, and the lightest from the upper way to the exit. It looks as if the tunnel is taken as one area with one flat tone, as no wall or ledge divides the ramp. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/a4",
+   "box": [
+    984,
+    952,
+    993,
+    963
+   ],
+   "ids": [
+    "oneway.fork",
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow's light border pales the ledge",
+   "text": "Where oneway.fork crosses ledge-1, the light border of the stencil rm-one-way lies over the line and turns it from dark ink to a pale grey brown, from about 985,954 to 991,961. At normal size the ledge looks as if it had a gap beside the wall, though the drop runs on there. The border should lighten the floor only and leave the line at full strength, as the halo round symbols does (L-06). The place and the size of the arrow are fine. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
