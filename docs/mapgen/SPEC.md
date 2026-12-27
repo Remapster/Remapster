@@ -1357,6 +1357,9 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 - For a middle at world (x, n): `off_x = scale / 5 * x - 256`, `off_y = -scale / 5 * n - 256`. Scale 32 makes a cell of the grid 5 yalms, and all the ships fit at it.
 - The cells are those of our frame. They are not what the game's `<pos>` is worked out from.
 - Setup reads it. A map that is drawn already lies in its old frame: change it with `mg fresh`. An alternate needs the same `frame` as its original (`same_sheet`).
+- **A lower deck of its own.** The ferries (220, 46, 58) and the airship (223) have a map 101, "Lower Deck", in `geometry_patch.json`, in the frame of map 0. That is enough because the game keeps each room below as an object of its own; only the hull spans the decks, and it stays with map 0. On the ferries the box ends just under the middle of the upper stairs, so the stairs change maps at their landing. On the airship they belong to the lower deck up to the main deck's floor. The game says map 0 on every deck, so the addon has to tell them apart itself.
+- A zone with no door and no exit (1, 3, 223) needs a start point for the flood: `seeds` in the map's `settings.json`.
+- The zone's name is a route ("Ship bound for Selbina"). The neutral title, "Ferry", is `by_hand` in `title.json`.
 
 **What a drawing keeps.** The wobble of a line is seeded with Remapster's number as before (`draw.wobble_seed`), so the finished maps compose to the same lines.
 
