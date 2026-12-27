@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -191,7 +208,7 @@
   },
   {
    "id": "door-4e1",
-   "text": "The door _4e1 stands across the corridor at x 1216. The way is open there at the corridor's full width: the height map shows no narrower frame. The door's box is 19 px wide, the corridor 28.",
+   "text": "The doorway of _4e1 is drawn as two short jambs at x 1216, with 18 px open between them, about the width of the door. The corridor on both sides is 28 px wide. The game map draws a line across it there; the way is open, so none is drawn.",
    "applies_to": {
     "feature": "_4e1"
    },
@@ -236,6 +253,21 @@
    },
    "outputs": {
     "drawing.svg": "ce12ec6cd944e7b4e2d79007b97e821439bf3834"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   },
+   "outputs": {
+    "drawing.svg": "58cf558c09f2cd3f956fdaa13718a9201f87d3aa"
    }
   }
  ]

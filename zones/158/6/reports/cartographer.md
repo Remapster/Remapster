@@ -1,6 +1,11 @@
-# Upper Delkfutt's Tower, map 158/6, r0
+# Upper Delkfutt's Tower, map 158/6, r1
 
-There were no remarks and no findings.
+There are no remarks.
+
+## This round
+
+- F001, fixed: the doorway of _4e1 now has a jamb on each side at x 1216, with 18 px open between them. In r0 I had missed the frame in the height map.
+- The brief changed only by the handoffs of r0. Nothing else in the drawing changed.
 
 ## Drawn
 
