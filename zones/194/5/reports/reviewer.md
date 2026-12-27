@@ -1,11 +1,11 @@
-# Review r0 of map 194/5
+# Review of map 194/5 after the zone review
 
-The map is in good order: 13 cells looked at, no finding for a role, two low ones for compose.
+No new finding. F003 and F004 are fixed, F002 is accepted, F001 (low, compose) stays open.
 
-- **Door _5e5**: the drawing narrows the wall at the door, the finished map does not. The two short wall ends are gone after compose; that its trimming of line ends does it is my guess.
-- **Title**: the game map says ~Amaryllis Tower~ under the title, ours says Map #5. The editors decide whether the name belongs there.
+- **F001, door _5e5**: still as wide as the corridor in the finished map, though the drawing narrows it. That compose's trimming of line ends does it is my guess.
+- **F002, title**: it still says Map #5. The name is on the map as a label now, so I closed it; the editors can still choose to put it in the title.
 
 Unsure of:
 
-- The west wing lies behind a door and leads nowhere else, so R-01 could make it a room. It is drawn as floor with walls, because the data lists no room there (R-02). I left it so.
-- The drops the tool lists are the foot of the dome in the tower, which the landmark's outline shows, and slopes of earth at the west passage (738,798) and in the long hall (872,1005). I looked at both in 3D.
+- F004 asks for the dome as on 194/3. That map is not in this folder: I checked the size, place and shape the finding names, not the line classes against 194/3.
+- The drops the tool lists are the same as last time: the foot of the dome, inside its outline now, and two slopes of earth. None needs a line.

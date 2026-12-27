@@ -29,6 +29,33 @@
     "I-8": "south edge of the east cave follows the texture, closed"
    },
    "summary": "The map follows the data closely and reads like the game map, with the west wing added. Every way is open, both passages fade out, and the walls join. Two low findings for compose: door _5e5 loses its narrow opening, and the title lacks the name Amaryllis Tower."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:42Z",
+   "reviewed": {
+    "decor.svg": "831147d93af559b41fe0618b2670e4c228a7013b",
+    "drawing.svg": "5e96bcc000a87299ecf53adc762dcb08e331b44c",
+    "labels.json": "ca14f53e559a859a7152126dc817a2b6a21417fb",
+    "map.svg": "f4d27cec215ba5722f371912777f64a4fd6c83ff"
+   },
+   "coverage": {
+    "F-8": "the dome is two clean circles in the middle of the round tower, clear floor all round; corridor and square chamber unchanged",
+    "G-8": "unchanged; door _5e5 still shows as wide as the corridor, F001",
+    "G-9": "the name Amaryllis Tower starts here, on plain paper, clear of the hall above and of the horizontal grid lines",
+    "H-2": "title's second line still says Map #5, legible and clear of the banner; see F002",
+    "F-6": "unchanged; west cave and its open way to map 14",
+    "G-6": "unchanged; edge of the cave closed",
+    "F-7": "unchanged; south edge of the cave closed",
+    "G-7": "unchanged; tunnel open into both halls, walls join",
+    "I-6": "unchanged; way to map 1 open and fading",
+    "I-7": "unchanged; east hall and end chamber closed, walls join",
+    "H-7": "unchanged; only the two cave edges at its foot",
+    "H-8": "unchanged; tunnel open end to end, the new name well below it",
+    "I-8": "unchanged; foot of the east cave closed"
+   },
+   "summary": "The name Amaryllis Tower now stands under the caves and the dome is two plain circles, so both findings for the decorator are fixed. Nothing else changed and nothing new is wrong. One low finding for compose stays open: door _5e5 shows as wide as its corridor."
   }
  ],
  "findings": [
@@ -60,6 +87,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: compose did not touch the walls here. The opening is still 9 px between the corridor's walls, and the short wall ends of the drawing are missing."
     }
    ]
   },
@@ -75,7 +109,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The title lacks the tower's name",
@@ -87,6 +121,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The title still says Map #5, but the name now stands on the map as a place label (F003), so nothing the game map names is missing. The second line of the title is mapgen's own."
     }
    ]
   },
@@ -116,6 +157,13 @@
      "changed": [
       "place.amaryllis-tower"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Amaryllis Tower stands under the caves as a place label, centred on (980, 1152), between two grid lines and 48 px from the nearest wall."
     }
    ],
    "role": "decorator",
@@ -130,7 +178,7 @@
    "category": "missing",
    "title": "The name Amaryllis Tower is missing",
    "text": "The game map prints ~Amaryllis Tower~ under the title, as on 194/1 and 194/14. The passage in the west leads to 194/14, which has the name; this map, the largest part of the tower, has none. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the caves, round (980, 1140).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -161,6 +209,13 @@
       "tower-pedestals",
       "stairs-tower-step"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The dome is two circles centred on (736, 992), r 8 and r 3, with paper inside; the dots and the pale ring are gone. That is what the finding asks for. 194/3 is not in this folder, so I could not compare the line classes with it."
     }
    ],
    "role": "decorator",
@@ -180,7 +235,7 @@
    "category": "design",
    "title": "The dome is drawn otherwise than on the other three maps",
    "text": "The round chamber with the dome is the same on 194/2, 194/3, 194/4 and 194/5: the four 3D views from its door are alike, dome, pedestals and low ring step. 194/2, 194/3 and 194/4 draw it as two circles, one in the other. Here it is a small circle with six dark dots, which reads as a nut, inside a pale ring (Z-01: one drawing for one landmark). Draw it as on 194/3 (dome, r 8, and dome-top, r 3), centred on (736, 992), in place of the three shapes named here.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
