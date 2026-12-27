@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9d6a3838c926f7878d6cf22e63e9c57f51517a3c",
+    "edges.geojson": "259a68071bbebf6fb0826df3d6d3fd2a5d2df489",
+    "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+    "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+    "trim.json": "a2ff64cf89c10df710d235351e966043c77d3528",
+    "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-inlet-shore",
+   "text": "The water north of y 960 and its west and north shore (x 1056-1106, y 872-928) lie past this map's data, on 56/8. The game map draws this pool closed here, so it is drawn; its shape follows the zone's geometry seen from above. The shore line is rm-s-decoration, as S-04 asks, but compose leaves it brown and does not make it a wall.",
+   "applies_to": {
+    "box": [
+     1050,
+     868,
+     1110,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-pillars",
+   "text": "Two tall stone pillars stand in the sea and on the north edge of the island. The game map leaves them out, as it does the islands; they are drawn as paper-filled landmarks at half opacity. The one on the island lies over the island's shore line on purpose, as the pillar itself does (decor-check reports it).",
+   "applies_to": {
+    "box": [
+     1114,
+     1205,
+     1208,
+     1237
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "The game map prints no name but the title, and the brief lists no exit, so labels.json is empty on purpose. The wrecks in the water are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     740,
+     860,
+     1410,
+     1480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9d6a3838c926f7878d6cf22e63e9c57f51517a3c",
+    "edges.geojson": "259a68071bbebf6fb0826df3d6d3fd2a5d2df489",
+    "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+    "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+    "trim.json": "a2ff64cf89c10df710d235351e966043c77d3528",
+    "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+   },
+   "outputs": {
+    "decor.svg": "8a4205dab12e82eb4ce30c74a0cb8c4c0a5f43c4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
