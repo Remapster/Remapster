@@ -92,6 +92,62 @@
     "I-13": "exit to Valkurm Dunes open, both sides fade out, arrow and name clear; clean"
    },
    "summary": "The ways, exits, gorges, tunnels and the Crag of Holla agree with the data, and all six exits can be reached. Two exit names, both Ordelle's Caves, lie along the main road and hide it; that sends the map back to the decorator. The rest are small blemishes in trees and one ledge end."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:06Z",
+   "reviewed": {
+    "decor.svg": "a9594c62464549b26808b1c9d38f29f478578952",
+    "drawing.svg": "45abf7b5abc4fad2e968bce1851d1e3c31582271",
+    "labels.json": "62f0497d51b6a6ff99d8d721d093d0e3ef1461dc",
+    "map.svg": "65da7198daef3517202f8705a929186eb80694bf"
+   },
+   "coverage": {
+    "C-6": "unchanged; the ledge end t3a3d2 is still blunt, F001 stays open",
+    "D-6": "unchanged, way through between the ledge ends open; clean",
+    "D-7": "unchanged, road and rock clear; clean",
+    "E-6": "unchanged; clean",
+    "F-6": "unchanged; clean",
+    "E-7": "the road shows whole now; the two new trees stand north of it, clear of road and ledge; clean",
+    "F-7": "the leader's dot sits at the end of the cave way, the road is free; clean",
+    "G-6": "unchanged; clean",
+    "G-7": "unchanged; clean",
+    "H-7": "unchanged; the cave mouth and both waters as before; clean",
+    "D-8": "unchanged; clean",
+    "E-8": "the name is gone and two trees of the game map's group stand clear of ledge and road; clean",
+    "D-9": "unchanged; clean",
+    "E-9": "unchanged; clean",
+    "F-8": "the exit name stands on clear ground between rock and road, the road runs whole below it; the 0 px that labels reports is the label's glow edge, no letter touches",
+    "G-8": "unchanged but for the end of the name; rock clear; clean",
+    "F-9": "new tree south of the road, clear of the wall; clean",
+    "G-9": "road whole again; the O of the exit name comes near wall t00edc but no letter touches it; two new trees below; clean",
+    "H-8": "unchanged; clean",
+    "I-8": "unchanged; clean",
+    "H-9": "the name stands between the road and the arrow and touches neither, the road shows whole; clean",
+    "I-9": "last letter of the name keeps clear of the road; clean",
+    "J-8": "unchanged; clean",
+    "J-9": "unchanged; clean",
+    "E-10": "unchanged; the end of ledge t322de at (699,1246) is as blunt as the one of F001, noted there",
+    "F-10": "unchanged; clean",
+    "F-11": "unchanged; clean",
+    "G-10": "new tree stands clear of the outer wall; clean",
+    "H-10": "new tree stands clear of ledge t4e05e, the cave way is unchanged; clean",
+    "G-11": "unchanged; clean",
+    "H-11": "unchanged; clean",
+    "I-10": "unchanged; clean",
+    "J-10": "unchanged; clean",
+    "I-11": "unchanged; clean",
+    "J-11": "the four trees now differ in size, height and gap and stand clear of road and wall; clean",
+    "K-10": "unchanged, the way through at (1437,1333) is open; clean",
+    "L-10": "unchanged; clean",
+    "K-11": "the last tree of the row keeps clear of the pond; clean",
+    "L-11": "unchanged; clean",
+    "I-12": "unchanged; clean",
+    "J-12": "unchanged; clean",
+    "K-12": "unchanged; clean"
+   },
+   "summary": "Both Ordelle's Caves names are off the main road, which can now be followed from West Ronfaure to Valkurm Dunes. The tree row at J-11 is loosened and the two missing groups are back as far as they fit. Only one blemish stays open, two blunt ledge ends for compose."
   }
  ],
  "findings": [
@@ -122,6 +178,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The end at (413,709) is unchanged and still blunt. The end of ledge-t322de at (699,1246) looks the same, so it belongs here too: E-10."
     }
    ]
   },
@@ -141,7 +204,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The name Ordelle's Caves hides the main road",
@@ -163,6 +226,13 @@
      "changed": [
       "exit.zone_line:z2u6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The road runs whole through E-7 and F-8. The name stands on clear ground between rock and road, and its leader crosses only the side of the cave way. The small type is accepted, as I found no place for a larger one either."
     }
    ]
   },
@@ -182,7 +252,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The name Ordelle's Caves at H-10 hides the main road",
@@ -205,6 +275,13 @@
       "exit.zone_line:z2ua",
       "tree-41"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The road shows whole at G-9 and H-9. The name stands on one line below it and touches neither road, wall nor arrow."
     }
    ]
   },
@@ -226,7 +303,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four trees in one even row at J-11",
@@ -255,6 +332,13 @@
       "tree-64",
       "tree-65"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four trees differ in size, height and gap and no longer read as a planted row."
     }
    ]
   },
@@ -274,7 +358,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two tree groups of the game map are left out",
@@ -303,6 +387,13 @@
       "tree-72",
       "tree-73"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Four trees stand for the group south of the road and two for the one at E-8, clear of road, ledges and names; the handoff says what found no room."
     }
    ]
   }
