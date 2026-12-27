@@ -1,11 +1,16 @@
-# Decorator, map 94/1, r0
+# Decorator, map 94/1, r1
 
-There were no remarks and no findings.
+There were no remarks. Findings of this round:
+- F001: the arch before the Residential Area is a thinner, lighter line; the way reads as open.
+- F002: the Optistery's leader keeps clear of the street's edge.
+- F003: the third east tower of the gate wall is drawn, and the free part of the third west one.
+
+The new bays of the front terrace touch nothing of the decor.
 
 ## Drawn
 - Water: west lake, north-east lake, Blacktea River.
 - Gold: Optistery, Aurastery, Acolyte Hostel (two houses), Culinarians' Guild (two), Ensasa's Catalyst Shop, Timbre Timbers Tavern, Rarab Tail Hostelry.
-- Landmarks: the two mounds and the arch before the Residential Area, from the game map. Added from the data: four towers of the gate wall, the stone gate on the road east.
+- Landmarks: the two mounds and the arch before the Residential Area, from the game map. Added from the data: six towers of the gate wall, the stone gate on the road east.
 - Seven flights of stairs, and two low platforms in the room by the south-east plaza.
 - All twelve names of the game map, the exits included. Blacktea River stands where water-names.json puts it.
 
