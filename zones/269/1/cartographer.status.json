@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2bf84810a63c088ae0b1adc14e724dd8cedfa503",
+    "features.geojson": "0d73135504b28110846db7c80b4036b9303a2cd6",
+    "frame.json": "557076889b57c888eb015260487918965521713f",
+    "trim.json": "7d469b7af08c0ee3b303db76e0ed23ef485bc7bb",
+    "walkable.geojson": "3d47c393df295ca35ca9705af7df3ed44132ec99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ivy-ledges",
+   "text": "Two drops of about 10 yalm cross the way from wall to wall, at y 1312 and y 1184. Both are drawn as ledges on purpose, though the game map draws neither. People climb them by ivy, so they are no closed walls: the north side is low (-40), the south side high (-30). A small mark for the ivy would help at each.",
+   "applies_to": {
+    "box": [
+     996,
+     1176,
+     1236,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southeast-cave",
+   "meant": true,
+   "text": "This cave is reached only by climbing the ivy at (1213, 1184). It has full lines, not data-unreached, as the surveyor asks. That reach calls it an island is no mistake.",
+   "applies_to": {
+    "box": [
+     1190,
+     1180,
+     1430,
+     1338
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits",
+   "text": "Nine pits with glowing sides are marked data-pit: five small ones, and four large ones at the chamber walls near (828, 880), (1036, 864), (1388, 988) and (1340, 1040). The game map paints the large ones further, behind the wall, where the pit's bottom runs on under the rock. That part is left out on purpose: it is no floor. No lava colour is needed over the pits.",
+   "applies_to": {
+    "box": [
+     806,
+     660,
+     1410,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-pool",
+   "text": "The round east end of this chamber is a pool, green on the game map. It has walls round it and its shore at x 1451, and no floor. The decorator fills it with water; until then it shows bare paper.",
+   "applies_to": {
+    "box": [
+     1448,
+     798,
+     1530,
+     868
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-burrows",
+   "text": "The game map draws ragged spikes round the chambers. They are small burrows high in the walls, not floor, and are left out on purpose; the walls follow the floor's edge.",
+   "applies_to": {
+    "box": [
+     752,
+     648,
+     1488,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways",
+   "text": "The ways past the four exits follow the game map, since the trim cuts three of them short. compose dashes their sides, as rock lies over them; the game map draws them open.",
+   "applies_to": {
+    "box": [
+     496,
+     580,
+     1272,
+     1580
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2bf84810a63c088ae0b1adc14e724dd8cedfa503",
+    "features.geojson": "0d73135504b28110846db7c80b4036b9303a2cd6",
+    "frame.json": "557076889b57c888eb015260487918965521713f",
+    "trim.json": "7d469b7af08c0ee3b303db76e0ed23ef485bc7bb",
+    "walkable.geojson": "3d47c393df295ca35ca9705af7df3ed44132ec99"
+   },
+   "outputs": {
+    "drawing.svg": "af7b5ce40fef33525b80a3fc50e39ad79ced24c7"
+   }
+  }
+ ]
+}
