@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.997, stairs 0.990; all floor 0.992); marked not floor, in none of these shares: 575.3 m.u.² of reached floor: halls.ops[3] 473.4 (shelves on the walls and arches of halls and corridors, 3 to 8 yalms up: nobody gets there); halls.ops[4] 51.3 (the same shelves in the west corridor); halls.ops[5] 50.6 (foot of the stairs' core (0:147), sunk 4 yalms under the hall's floor: closed on all sides); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spiral-stairs",
+   "text": "Two spiral stairs climb from this floor (0) to the second floor (12 yalms), anticlockwise in the north-west and clockwise in the south-west. Take their shape from the trim stairs. Each starts at the hall on its east side (u 190), and its top end at u 176 is the passage to map 2: leave it open. Ring outside, round open well inside with floor 0 at its bottom. The hall floor beside them, in the quarter with no flight over it, is on this map.",
+   "applies_to": {
+    "box": [
+     161,
+     193,
+     191,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "halls-stair-gaps",
+   "text": "In the trim halls the first flight of each spiral is cut to show the low floor under it, and in the south-west most of the second and third flight too. In the north-west the second and third flight still stand there, since the data has almost no floor under them. Steps, ragged edges and short lines inside the two rings in halls are remains of these cuts, not walls. The game map draws both spirals: the trim stairs has them whole.",
+   "applies_to": {
+    "box": [
+     161,
+     193,
+     191,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-under-stairs",
+   "text": "The west corridor joins the south-west hall under the third flight of the stairs (floor 0 below, stairs at 8 to 12 yalms above). It is a real way: open in halls, its walls hidden under the stairs. The game map draws the corridor only up to the ring.",
+   "applies_to": {
+    "box": [
+     158,
+     288,
+     180,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grated-pits",
+   "text": "The four dark shapes are pits behind a low sill in the hall wall, floor about 3.8 yalms down, with a grate at the far end. The data says players do not reach them. The game map draws all four, in the grey-green of water, though the brief says plain ground there; the data flags water in them, but no water surface shows in the pictures. Draw them, as the game map does, and not as ways between the halls. Whether they get the water colour is open: I would follow the game map.",
+   "applies_to": {
+    "box": [
+     214,
+     213,
+     330,
+     359
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basement-stairs",
+   "text": "The way east from the west corridor goes down from 0 to -8 yalms and leaves for map 15 at v 272: open there. Use the trim halls; in the trim stairs its roof is still on. The game map shows only a small notch at its mouth. The few cross strokes in the wall lines are its vault, not walls.",
+   "applies_to": {
+    "box": [
+     164,
+     249,
+     199,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-passage",
+   "text": "The short way south from the north corridor ends at v 175 where the data was cut, and goes on to map 15 through a door. The wall lines close it with a point: leave it open.",
+   "applies_to": {
+    "box": [
+     249,
+     164,
+     263,
+     186
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "centre-block",
+   "text": "The hole in the central hall is a closed block of wall up to the ceiling, no floor inside on this map. The game map draws it as a square.",
+   "applies_to": {
+    "box": [
+     239,
+     239,
+     273,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-outline",
+   "text": "The faint lobed line the game map draws round the whole floor, the outside of the tower, has no 3D shape in this map's data. No trim removed it; its only source is the game map.",
+   "applies_to": {
+    "feature": "outline of the tower"
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-shelves",
+   "text": "Shelves on walls and arches 3 to 8 yalms up count as no floor, as does the sunk foot of the south-west stairs' core at -4 yalms, which lies closed in under the hall's floor. The brief's level 1 pieces outside the two spirals are mostly these: draw none of them as floor.",
+   "applies_to": {
+    "box": [
+     154,
+     150,
+     362,
+     372
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   },
+   "outputs": {
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786"
+   }
+  }
+ ]
+}
