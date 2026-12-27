@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "de60a89dd3afa6acc5cfbbf6ad86bd6af0ad7199",
+    "edges.geojson": "d03edac5d594a0a4c6bf00c7e6d2bf0ddadaee43",
+    "features.geojson": "c48fe8c2c1faac091bd1b823158ae847283ae60b",
+    "frame.json": "8cf9ee300d59cc979877ae84722c542d36d6a6d7",
+    "trim.json": "cd221690c0699c501e123aba4cb786436283cb02",
+    "walkable.geojson": "92a32ada98c7820af50528f4d5abfe0d18ca51ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "de60a89dd3afa6acc5cfbbf6ad86bd6af0ad7199",
+    "edges.geojson": "d03edac5d594a0a4c6bf00c7e6d2bf0ddadaee43",
+    "features.geojson": "c48fe8c2c1faac091bd1b823158ae847283ae60b",
+    "frame.json": "8cf9ee300d59cc979877ae84722c542d36d6a6d7",
+    "trim.json": "cd221690c0699c501e123aba4cb786436283cb02",
+    "walkable.geojson": "92a32ada98c7820af50528f4d5abfe0d18ca51ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-size",
+   "text": "The one-way arrow oneway.fork has the stencil's own size (F003). The way is only about 14 px wide there, so the wings of its head lie over both walls on purpose. It crosses ledge-1 aslant, along the passage, because square to the ledge its head and tail would lie outside the tunnel.",
+   "applies_to": {
+    "box": [
+     943,
+     935,
+     1055,
+     975
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-no-stairs",
+   "text": "The long climb from about -31 to -5 yalm has no lines across it in the texture, so it is a ramp and has no stairs (F-08).",
+   "applies_to": {
+    "box": [
+     962,
+     1058,
+     1030,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-no-name",
+   "text": "The passage to 68/7 has no label: the game map does not draw the way, and E-04 says that nothing on a map tells which map a passage leads to.",
+   "applies_to": {
+    "box": [
+     910,
+     948,
+     960,
+     976
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "de60a89dd3afa6acc5cfbbf6ad86bd6af0ad7199",
+    "edges.geojson": "d03edac5d594a0a4c6bf00c7e6d2bf0ddadaee43",
+    "features.geojson": "c48fe8c2c1faac091bd1b823158ae847283ae60b",
+    "frame.json": "8cf9ee300d59cc979877ae84722c542d36d6a6d7",
+    "trim.json": "cd221690c0699c501e123aba4cb786436283cb02",
+    "walkable.geojson": "92a32ada98c7820af50528f4d5abfe0d18ca51ce"
+   },
+   "outputs": {
+    "decor.svg": "dacb40b115e1bc1cfe4c8b60038aa28aa2845a35",
+    "labels.json": "f5a15280b2da3351332d16a091fbaac1af0d5fbe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "de60a89dd3afa6acc5cfbbf6ad86bd6af0ad7199",
+    "edges.geojson": "d03edac5d594a0a4c6bf00c7e6d2bf0ddadaee43",
+    "features.geojson": "c48fe8c2c1faac091bd1b823158ae847283ae60b",
+    "frame.json": "8cf9ee300d59cc979877ae84722c542d36d6a6d7",
+    "trim.json": "cd221690c0699c501e123aba4cb786436283cb02",
+    "walkable.geojson": "92a32ada98c7820af50528f4d5abfe0d18ca51ce"
+   },
+   "outputs": {
+    "decor.svg": "65839149e266c5893c96bc604094586e98114760",
+    "labels.json": "f5a15280b2da3351332d16a091fbaac1af0d5fbe"
+   }
+  }
+ ]
+}

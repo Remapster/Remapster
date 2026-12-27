@@ -1,0 +1,192 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.983; all floor 0.983); marked not floor, in none of these shares: 113.8 m.u.² of reached floor: halls.ops[1] 113.8 (tops of the stone door frames, 5 to 6 yalm over the way through: nobody walks there; the cut then takes the lintels and leaves the jambs); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f20761cc1bdb5879e41f98ea7b9231499e99f3df",
+    "frame.json": "1e323593d91e0a8499560df699b2cb2de7fc71ff",
+    "walkable.geojson": "027a714817d639b12009faa5ed6f3d434ff558bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, halls, shows the whole map: no hall lies over another. Ceilings and the lintels of the stone door frames (isiwaku1) are cut; the jambs stay, so the frames show the true width of each doorway.",
+   "applies_to": {
+    "box": [
+     172,
+     188,
+     336,
+     314
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-over-hall",
+   "text": "The strip along the west wall of the east hall is a stone ledge at 52 yalm, 4 yalm over the hall floor (48), with a doorway behind it to map 195/17. It is floor and shows; it is not a bridge, though the brief lists it as a piece that crosses the floor (P13). Under it are only shallow niches of the hall floor, hidden by the ledge in this trim. I saw no stairs from the ledge to the hall, so the way looks like a one-way drop from 195/17 into the hall.",
+   "applies_to": {
+    "box": [
+     320,
+     275,
+     325,
+     285
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-walls",
+   "text": "Four doorways between the ring of corridors and the small chambers hold a broken wall (to2): waist-high stones below, a hole above. The floor data runs on under them, so the walkable floor joins there, but the game map draws all four ways closed. I could not tell from the data whether people get over. They stand at about (232,229), (232,267), (213,248) and (251,248).",
+   "applies_to": {
+    "box": [
+     211,
+     227,
+     253,
+     269
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bone-pits",
+   "text": "The pale squares in the four large halls (nine each) and in the centre chamber are shallow, stone-rimmed beds of bones, not openings to a lower floor. The preview traces only four of the nine in each hall; the game map draws none.",
+   "applies_to": {
+    "box": [
+     172,
+     188,
+     291,
+     308
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-edges",
+   "text": "The four large halls are sunken: floor at about 28 yalm, a step at 30 along the sides, niches between pillars at 32, level with the corridors. The inner line of the preview is that edge, the outer strokes are the back walls of the niches.",
+   "applies_to": {
+    "box": [
+     172,
+     188,
+     291,
+     308
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-lines",
+   "text": "The preview has gaps in the side walls of the climbing corridors in the east (x 328 from 256 to 304; x 304 to 314 at 230 and 264) and around the four small side niches near the centre. The walls are there and close these ways; tracing settings did not bring the lines. Take the edge of the floor.",
+   "applies_to": {
+    "box": [
+     227,
+     227,
+     331,
+     305
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-things",
+   "text": "Small pale oblongs in the corridors and the two eastern halls are slabs and coffins lying on the floor; the small square block in each of the four small chambers is a stone stand. Floor goes on under them.",
+   "applies_to": {
+    "box": [
+     172,
+     188,
+     336,
+     314
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "specks",
+   "text": "Tiny specks away from the map, near (298,304), (293,319) and (280,145), have no floor under or beside them: crumbs of geometry, not places.",
+   "applies_to": {
+    "box": [
+     260,
+     130,
+     300,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-bend",
+   "text": "The Batallia Downs exit line lies at about (328,305). The corridor's geometry goes on past it, bends east and is cut at (336,312). The game map runs it straight south and does not draw the bend.",
+   "applies_to": {
+    "box": [
+     325,
+     303,
+     336,
+     314
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bare-floor",
+   "text": "Grey in the cover picture at about (314,230): a patch of floor data at 38 yalm north of the corridor corner, with nothing drawn over it. It lies behind the wall and is no part of the corridor.",
+   "applies_to": {
+    "box": [
+     311,
+     227,
+     316,
+     231
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f20761cc1bdb5879e41f98ea7b9231499e99f3df",
+    "frame.json": "1e323593d91e0a8499560df699b2cb2de7fc71ff",
+    "walkable.geojson": "027a714817d639b12009faa5ed6f3d434ff558bc"
+   },
+   "outputs": {
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63"
+   }
+  }
+ ]
+}

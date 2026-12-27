@@ -26,29 +26,29 @@
       "link": {
         "zone": 111
       },
-      "note": "gamemap: printed at (1357, 1285), two lines, and spelled Beaucedine there; exits.json and the brief's exit table have Beaucidine",
+      "note": "gamemap: printed at (1357, 1285), two lines",
       "style": "label.exit",
       "type": "exit"
     },
     {
-      "id": "lift.shaft",
-      "type": "place",
       "anchor": {
         "map": [
           1024,
-          1016
+          1024
         ]
       },
+      "id": "lift.shaft",
       "label": {
-        "text": "Lift",
+        "align": "center",
         "offset": [
           0,
           0
         ],
-        "align": "center",
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "brief: lift @093 in the ways to the other maps; the game map prints no name here. Added because the shaft is drawn open, without floor"
+      "note": "brief: lift @093; the word is the one of E-10. The game map prints no name here. Type door: the larger types do not fit in the shaft",
+      "type": "door"
     }
   ],
   "units": "px"

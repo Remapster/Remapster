@@ -1,0 +1,66 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "reef",
+   "why": "the ground of the reef, its caves and the main decks of the wrecks, with the rock arches, plank bridges and upper decks over them taken away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      112,
+      112,
+      360,
+      408
+     ],
+     "h": [
+      19.5,
+      90
+     ],
+     "why": "tops of rocks, rock arches and trees: the highest way on this map is at 19.1, so nobody walks up here"
+    },
+    {
+     "op": "cut",
+     "above": 2.2,
+     "why": "rock arches, cave roofs, plank bridges, upper decks and rigging over the lowest floor"
+    }
+   ]
+  },
+  {
+   "name": "decks",
+   "why": "the upper decks of the three wrecks, the plank bridges between the rocks and the high footbridge",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 16,
+     "why": "sails, masts, rock arches and tree tops; the highest passage lies at 15.9 and the footbridge at 13.6, so a fixed height leaves the ground and ledges beside the decks whole"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "sh_top01"
+     ],
+     "why": "the mast tops and sails of the wrecks, which hang over their decks"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 14
+   }
+  }
+ ]
+}

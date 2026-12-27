@@ -1,13 +1,12 @@
-# Report, decorator, 99/3, r1
+# Report, decorator, 99/3, r0 of the regeneration run
 
-No remarks and no findings were open for this role.
+No remarks and no findings were open for this role. Decor and labels are unchanged from what this run started with.
 
-- **This round**: the cartographer made the floor past both passages longer (F001). In the preview both ways now have side walls and fade out. No decor touches them, so decor and labels are unchanged. The handoff entry `passage-ends-no-walls` is settled and taken out.
-- **Decor**: as on the original. The pool in the hall fits the game map and the data. The brief's water table calls it "no water: a filled shape"; the game map fills it with a greenish tone, and the original has it as a pond.
-- **Pillars (rows 1 and 2 of the brief)**: solid rubble, seen in 3D; the cartographer's round walls are enough.
-- **Stairs**: none. Both passages climb as ramps; the dark bands in the west passage are texture.
-- **Labels**: none. The game map prints only its title, and there are no exits.
+- **Stairs**: the original gained stairs in both passages on master, and they are in this map. They are right here too: the height map rises in steps of 0.2 to 0.5 yalm along the same stretches, and 3D views show the treads. My last report called these ways ramps; that was wrong, and its handoff entry is replaced by `stairs-in-passages`.
+- **Pool**: kept as a pond, as on the original. The brief's water table says "no water: a filled shape", but the game map fills it with a greenish tone.
+- **Pillars (rows 1 and 2 of the brief)**: the cartographer's round walls are enough, no decor added.
+- **Labels**: none. The game map prints no name on this map, and there are no exits.
 
 Unsure:
-- The sides past both passages are dashed (`data-covered="yes"`), where the game map draws them solid. E-02 allows dashes where rock or a building lies over the way, so this may be right; it is the reviewer's to judge.
-- Whether the pillars should be on the map, as the game map leaves them out. I agree with drawing them, since players walk round them.
+- The south passage has a short landing at y 1341 to 1345 (2.5 yalm). The stair lines run on over it, as on the original; it is too short to show at 5 px between lines.
+- The game map leaves the two pillars out. I agree with drawing them, since players walk round them.

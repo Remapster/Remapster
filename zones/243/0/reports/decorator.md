@@ -1,4 +1,20 @@
-# Decorator, map 243/0, rounds r0 and r1
+# Decorator, map 243/0
+
+## Run of 2026-12-27, round r0 (ticket: pit fill, W-12)
+
+No findings and no feedback.
+
+- **Pits**: the cartographer marks seven (two in the audience hall, five in the Quadrangle) and compose fills them. The decor needed no change for it: no bed, stair, landmark or name lies on a pit, and `decor-check` is clean.
+- **Auction House leader** (N-11, newer wording): its dot stood 4 px from the edge of the gold. It is now at (797, 1050), on the floor between the counter and the curved step, 13 px from each. F009 stays kept. The leader now also crosses the gold and its wall. The name did not move.
+- **Windurst leader** (N-11): its dot is now at (1127, 1136), farther from the planted bed. The name did not move.
+- F002, F008 and F010 are kept. F001 is kept only as far as R-06 allows, see below.
+
+**Unsure**
+- The five Quadrangle pits are brown here, but the game map shades them only like the land outside. That is the cartographer's reading of W-12, and nobody has tried those pits or the two in the hall in the game.
+- The San d'Oria and Bastok dots have only 8 to 11 px round them. The rooms leave little more, so they stay as F013 settled them.
+- The points under "Unsure" below still hold.
+
+# Earlier run, 2026-12-23
 
 **Round r1**
 - F013, fixed: the San d'Oria dot stands well inside room 433, at (930, 1184), and the Bastok leader crosses the outline of room 431 once, clear of its notch. The labels did not move.
@@ -18,7 +34,7 @@ No findings and no feedback in that round. No water shows on this map.
 **Kept from earlier runs**
 - F002: the palace court has its beds.
 - F008: the Upper Jeuno arrow is in the exit passage, the name just below.
-- F009: the auction house leader ends at (780, 1050), on the floor.
+- F009: the auction house leader ended at (780, 1050), on the floor (moved since, see above).
 - F010: Residential Area stands east of the rings, off every wall, its leader on the lifts. The small blue arrow of E-07 is back and touches no line.
 - F001 is not kept as written: R-06 now asks for plain gold with no rooms or door gaps. The gold ends on the court's wall.
 

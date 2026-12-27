@@ -1,0 +1,174 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the two halves of the town with their stairs, ways out, bridges and pier",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, towers and the walkway crossings over the streets, gates and bridges"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      232.0,
+      323.3,
+      251.5,
+      338.5
+     ],
+     "h": [
+      -2.5,
+      6.0
+     ],
+     "why": "the ferry at its quay: a ship's hold with crates, barrels and lanterns (room 571) and its gangway, which has no mesh; the game map draws no ship"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:344",
+      "0:345",
+      "0:346",
+      "0:391",
+      "0:392",
+      "0:571"
+     ],
+     "why": "the two harbour towers the game map draws as squares; no floor under them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      232.0,
+      324.5,
+      248.5,
+      339.0
+     ],
+     "h": [
+      -3.0,
+      6.0
+     ],
+     "why": "the hold of the ferry at its quay with its cargo; the game map draws only water there"
+    }
+   ]
+  },
+  {
+   "name": "upper",
+   "why": "the walkway round both halves with its crossings over the gates and lanes, which the street trim cuts away",
+   "target": [
+    {
+     "source": "main",
+     "level": 1,
+     "h": [
+      6.3,
+      6.8
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      5.5,
+      6.8
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, arches and towers over the walkway"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220.1,
+      268.6,
+      221.0,
+      275.4
+     ],
+     "h": [
+      6.99,
+      8.69
+     ],
+     "why": "the curved top of the parapet over the west gate arch, an ornament"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236.6,
+      227.0,
+      243.4,
+      227.9
+     ],
+     "h": [
+      6.99,
+      8.69
+     ],
+     "why": "the curved top of the parapet over the north half's south gate arch, an ornament"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220.1,
+      204.6,
+      221.0,
+      211.4
+     ],
+     "h": [
+      6.99,
+      8.69
+     ],
+     "why": "the curved top of the parapet over the north half's west gate arch, an ornament"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      232.0,
+      323.3,
+      251.5,
+      338.5
+     ],
+     "h": [
+      -2.5,
+      6.0
+     ],
+     "why": "the ferry at its quay: a ship's hold with crates, barrels and lanterns (room 571) and its gangway, which has no mesh; the game map draws no ship"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:344",
+      "0:345",
+      "0:346",
+      "0:391",
+      "0:392",
+      "0:571"
+     ],
+     "why": "the two harbour towers the game map draws as squares; no floor under them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      232.0,
+      324.5,
+      248.5,
+      339.0
+     ],
+     "h": [
+      -3.0,
+      6.0
+     ],
+     "why": "the hold of the ferry at its quay with its cargo; the game map draws only water there"
+    }
+   ]
+  }
+ ]
+}

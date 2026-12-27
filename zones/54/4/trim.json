@@ -1,0 +1,146 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map as people walk it: tunnels, chambers, and the four wooden decks with their ramps in the east chambers",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      277.9,
+      273.5,
+      284.8,
+      278.1
+     ],
+     "h": [
+      14.8,
+      17.5
+     ]
+    },
+    {
+     "box": [
+      277.9,
+      281.8,
+      284.8,
+      286.6
+     ],
+     "h": [
+      14.8,
+      17.5
+     ]
+    },
+    {
+     "box": [
+      282.0,
+      245.9,
+      286.6,
+      252.9
+     ],
+     "h": [
+      14.8,
+      17.5
+     ]
+    },
+    {
+     "box": [
+      282.0,
+      261.9,
+      286.6,
+      268.9
+     ],
+     "h": [
+      14.8,
+      17.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 19.6,
+     "why": "rock ceilings; just over the wooden decks at 19.3, so the decks stay whole"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 1.6
+   }
+  },
+  {
+   "name": "storerooms",
+   "why": "the storerooms under the four wooden decks, and the cave floor under their ramps",
+   "target": [
+    {
+     "box": [
+      277.9,
+      273.5,
+      284.8,
+      278.1
+     ],
+     "h": [
+      14.8,
+      17.5
+     ]
+    },
+    {
+     "box": [
+      277.9,
+      281.8,
+      284.8,
+      286.6
+     ],
+     "h": [
+      14.8,
+      17.5
+     ]
+    },
+    {
+     "box": [
+      282.0,
+      245.9,
+      286.6,
+      252.9
+     ],
+     "h": [
+      14.8,
+      17.5
+     ]
+    },
+    {
+     "box": [
+      282.0,
+      261.9,
+      286.6,
+      268.9
+     ],
+     "h": [
+      14.8,
+      17.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 18.6,
+     "why": "rock ceilings and the wooden decks (18.9 to 19.3) over the storerooms"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ra_kaidan01",
+      "ra_kaidan01_s"
+     ],
+     "why": "the four ramps up to the decks, over cave floor"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the open shore round the lagoon, the island in it and the tunnels beside it",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel ceilings and the trees over the rim"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:510",
+      "0:511"
+     ],
+     "why": "the island with the tall rock in its middle, which the game map draws; the cut tore holes round the foot of the rock"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5769",
+      "0:5821"
+     ],
+     "why": "two rocks at the shore that the game map draws: the pillar at 235,225, and the ridge on both sides of the hidden way at 240,200"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5822"
+     ],
+     "why": "the rock that is door _1ju; it opens, and the way under it joins the west and east shore"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1024",
+      "0:1025",
+      "0:1063",
+      "0:1064"
+     ],
+     "why": "plates of water under and beside the tunnels in the north-west; no part of this map, the game map shows land there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      249,
+      262,
+      263
+     ],
+     "h": [
+      15,
+      30
+     ],
+     "why": "top of the tall rock on the island, 15 yalm over the ground: a hilltop nobody reaches"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232,
+      221.5,
+      238.5,
+      227.7
+     ],
+     "h": [
+      8,
+      37
+     ],
+     "why": "top of the pillar at the shore, 26 yalm and more over the ground"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:5821"
+     ],
+     "h": [
+      7,
+      24
+     ],
+     "why": "tops of the rock ridge; the way through it lies at 5"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:2278",
+      "0:2449",
+      "0:2450",
+      "0:2451",
+      "0:2452",
+      "0:2453",
+      "0:2454",
+      "0:2455",
+      "0:2456",
+      "0:2457",
+      "0:2458",
+      "0:2459",
+      "0:2460",
+      "0:2461",
+      "0:2462",
+      "0:2463",
+      "0:2464",
+      "0:4240",
+      "0:4241",
+      "0:4242",
+      "0:4243",
+      "0:4244",
+      "0:4245",
+      "0:4246",
+      "0:4247",
+      "0:4248",
+      "0:4249",
+      "0:4250",
+      "0:4251",
+      "0:5767",
+      "0:5770",
+      "0:5771",
+      "0:6343"
+     ],
+     "why": "wreckage afloat in the lagoon (planks, barrels, crates) and two bare rocks in it"
+    }
+   ]
+  }
+ ]
+}

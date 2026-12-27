@@ -1,0 +1,346 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the whole map as people walk it: the cavern with its two rope bridges, the tunnels, and the ground of the six store chambers, also under their lofts",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      177,
+      209.5,
+      207,
+      219
+     ],
+     "h": [
+      18.4,
+      24
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      177,
+      245,
+      191,
+      253.6
+     ],
+     "h": [
+      18.4,
+      24
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      257,
+      293,
+      271,
+      301.6
+     ],
+     "h": [
+      18.4,
+      24
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      241,
+      309,
+      255,
+      317.6
+     ],
+     "h": [
+      18.4,
+      24
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      225,
+      325,
+      239,
+      333.6
+     ],
+     "h": [
+      18.4,
+      24
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock roofs over tunnels, chambers and cavern edge; in the store chambers also the lofts, which the trim lofts shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271,
+      263,
+      287,
+      272
+     ],
+     "h": [
+      40,
+      80
+     ],
+     "why": "the top of the cliff at the cavern's south-east rim, 40 yalms and more over the floor: nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      233,
+      229,
+      236,
+      235
+     ],
+     "h": [
+      24,
+      36
+     ],
+     "why": "a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      212.4,
+      245,
+      215.4,
+      251
+     ],
+     "h": [
+      24,
+      36
+     ],
+     "why": "a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261,
+      244.5,
+      267,
+      247.4
+     ],
+     "h": [
+      24,
+      36
+     ],
+     "why": "a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245.4,
+      264.6,
+      251,
+      267.6
+     ],
+     "h": [
+      24,
+      36
+     ],
+     "why": "a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282,
+      264.5,
+      286,
+      268.6
+     ],
+     "h": [
+      24,
+      36
+     ],
+     "why": "a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below"
+    }
+   ]
+  },
+  {
+   "name": "lofts",
+   "why": "the same map with the twelve wooden lofts, two in each store chamber, about 3 yalms over the ground, and the stairs up to them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock roofs over the lofts, tunnels and chambers"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      177.2,
+      210.8,
+      182.6,
+      218.6
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      185.4,
+      210.8,
+      191,
+      218.6
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      193.2,
+      210.8,
+      198.6,
+      218.6
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      201.4,
+      210.8,
+      207,
+      218.6
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      177.2,
+      245.6,
+      182.6,
+      253.3
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      185.4,
+      245.6,
+      191,
+      253.3
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      257.2,
+      293.5,
+      262.6,
+      301.4
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      265.4,
+      293.5,
+      271,
+      301.4
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      241.2,
+      309.4,
+      246.6,
+      317.4
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      249.4,
+      309.4,
+      255,
+      317.4
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      225.2,
+      325.4,
+      230.6,
+      333.4
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      233.4,
+      325.4,
+      239,
+      333.4
+     ],
+     "h": [
+      15,
+      18.4
+     ]
+    }
+   ]
+  }
+ ]
+}

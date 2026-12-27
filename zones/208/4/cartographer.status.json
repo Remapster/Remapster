@@ -1,0 +1,248 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnels-added",
+   "text": "The game map draws only the halls. The natural tunnels in the north-west are floor it leaves out, 8 to 21 yalm below the halls; they hold three of the four exits and the home point, so they are drawn in full.",
+   "applies_to": {
+    "box": [
+     470,
+     380,
+     1130,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-under-hall",
+   "text": "The tunnel runs on under the west hall, 17 yalm down: hall walls solid, tunnel walls dashed. The two do not meet here. The check calls the loop south of the hall an island only because the hall lies over the way to it.",
+   "applies_to": {
+    "box": [
+     612,
+     945,
+     792,
+     1050
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-in-hall",
+   "text": "A hole broken through the hall floor, onto the end of the tunnel loop about 21 yalm below, with a natural line (F005). It reaches from wall to wall: the rims the data has there are 1 to 3 px, and the hole's line lies against the walls. The tunnel's end lies straight below it, a few px wider on the west side; no dashed line is drawn for that. It is a hole, so it gets no red arrow.",
+   "applies_to": {
+    "box": [
+     745,
+     881,
+     798,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hall-end",
+   "text": "The hall stops at the data's edge with no exit or passage. Its last 27 px, x 576 to 603, are in context, so that floor and walls fade out, as on the game map and on map 7 (F006). The hole cuts this part off from the rest of the halls, so the check calls it an island. It keeps full lines because the game map draws it. No label or arrow belongs here.",
+   "applies_to": {
+    "box": [
+     572,
+     880,
+     757,
+     940
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-the-exits",
+   "text": "The data has more floor past the four exit lines, up to 200 px of it. Only a short way of 48 to 66 px is drawn, with solid sides: the way goes on as the same tunnel or corridor and nothing new lies over it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label-south",
+   "text": "The label of exit z5s6 starts on top of the halls, near (1280, 1100). The game map prints it to the right of the corridor, near (1360, 1350).",
+   "applies_to": {
+    "box": [
+     1140,
+     1060,
+     1420,
+     1300
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climbing-corridor",
+   "text": "The south-east corridor climbs from 0 to 16 yalm between the wide hall and the exit. It is drawn as plain floor.",
+   "applies_to": {
+    "box": [
+     1139,
+     1341,
+     1293,
+     1549
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sill-ledge",
+   "meant": true,
+   "applies_to": {
+    "feature": "z5su"
+   },
+   "text": "The ledge ledge-1 crosses the north tunnel at y 499 to 502, just south of exit z5su. The rock face there is 1.5 to 1.9 yalm high; the high side is the north. People coming in from the Chamber of Oracles can drop south over it and not get back up, so the check calls this exit not reachable, and that is right. It wants one red arrow from north to south (F001).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   },
+   "outputs": {
+    "drawing.svg": "578e7a9f5a23122b128b3ae1f47378500d415437"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   },
+   "outputs": {
+    "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   },
+   "outputs": {
+    "drawing.svg": "95c019c197c1b2357f3c0815ba9ca13cbde267e7"
+   }
+  }
+ ]
+}

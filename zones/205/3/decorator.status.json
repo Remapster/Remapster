@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ddf4630e505f3cd3b480a7e52f04e6dc0d79a9d7",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "498e01a83b136cd558dc03e9b3e1ee105b1a7174",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws no water, landmark, wood, building or name on this map, only the cave and two brown patches, which the cartographer drew as pits and compose fills. The brief lists no exits and no water. The four ways out are passages to other maps of the zone, so they have no label (E-04).",
+   "applies_to": {
+    "box": [
+     640,
+     640,
+     1460,
+     1460
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs-south-passage",
+   "text": "The brief calls the passage to 205/2 at (960, 1280) stairs. In the texture map and in 3D it is a slope of bare rock without steps, so it is plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     934,
+     1210,
+     984,
+     1322
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-lava",
+   "text": "The red cracks in the rock are part of its texture, on walls and floor alike. In 3D neither pit showed a pool of lava, and the game map draws none, so no lava is drawn.",
+   "applies_to": {
+    "box": [
+     790,
+     780,
+     1140,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-arrows-shelf-ledges",
+   "text": "The 16 shelf ledges drawn for F001 have no one-way arrow, on purpose. Going by the cartographer's slope measurements, 14 of the shelves are open to the chamber floor where the front eases into a slope, so people get up as well as down. The two closed ones (shelf-closed-ne, shelf-closed-sw) can only be dropped off, and no way leads up to them, so nobody comes from there. No route on this map depends on a drop, and an arrow of 112 px would cover shelves only about 10 to 20 px wide. If map 5 has arrows at its ledges, tell me and I will match it; I have not seen that map.",
+   "applies_to": {
+    "box": [
+     680,
+     680,
+     1240,
+     1366
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ddf4630e505f3cd3b480a7e52f04e6dc0d79a9d7",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   },
+   "outputs": {
+    "decor.svg": "480e4c6522f192e958be5ef607bf6cfc9c335c02",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ruins",
+   "why": "the only storey of the map: halls, tunnels and the tower rooms in the west",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the tunnels, halls and tower rooms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      175,
+      180,
+      303,
+      274
+     ],
+     "h": [
+      3.7,
+      16
+     ],
+     "why": "cornices along the walls and the crown of the machine in the round tower: the floor people walk on ends at 2.6 yalm"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      181,
+      243.4,
+      187,
+      252.6
+     ],
+     "h": [
+      2.25,
+      3.6
+     ],
+     "why": "the top of the stone dome in the round tower, part of the machine: nobody gets up there"
+    }
+   ]
+  }
+ ]
+}

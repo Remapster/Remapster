@@ -1,0 +1,32 @@
+trim: out/trim.json
+Floor no picture shows: 4 places of 20 m.u.² or more, 124.9 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+4 that nobody reaches, 124.9 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1370,1305 px (box [1348, 1297, 1395, 1312]): 40.7 m.u.², height 4.5 to 12.2, under it nothing; open to the sky untrimmed
+  at 960,672 px (box [944, 653, 976, 688]): 32.5 m.u.², height 38.8 to 59.9, under it other floor at 2; open to the sky untrimmed
+  at 831,657 px (box [800, 640, 836, 691]): 27.5 m.u.², height 6.2 to 14.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 736,1216 px (box [723, 1202, 746, 1233]): 24.2 m.u.², height 2.9 to 11.8, under it nothing; something is drawn over it (a cave, a room, or trees)
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+ground | 23046.9 | 8.3 | 0.9931 | 0.0068 | 0.0000 | 0.0000 | 3293.8
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 23038.6 m.u.² (bare 8.3 left out), visible in a layer 0.9931, in no trim's target 0.0000; by bake {'main': 0.9931}; unreached floor visible in a trim 0.8669
+
+ground: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1412 ke_trunk03 3.6 [275.0, 278.1, 279.3, 280.2] floor [10.4, 13.2] surface [14.5, 19.4]
+  0:691 ke_cave_en01_m 2.9 [238.1, 355.2, 241.0, 357.0] floor [-8.3, -5.1] surface [3.5, 12.1]
+  0:863 ke_cave_en01_m 2.5 [161.3, 323.0, 163.7, 324.8] floor [-8.3, -5.2] surface [3.6, 12.1]
+  0:8887 _ke_moss03_h 2.5 [195.3, 242.1, 198.7, 246.7] floor [-0.5, 6.3] surface [10.6, 13.0]
+  0:1449 _ke_moss03_h 2.2 [251.0, 296.8, 252.7, 301.7] floor [-0.6, 8.0] surface [12.1, 14.7]
+  0:2482 _ke_moss03_h 1.9 [266.6, 224.3, 271.4, 224.8] floor [-0.5, 5.3] surface [11.9, 13.7]
+  0:5946 _ke_trunk10 1.8 [156.0, 226.5, 158.1, 231.6] floor [2.3, 11.0] surface [15.4, 24.7]
+  0:6154 _ke_trunk10 1.8 [188.0, 186.5, 190.1, 191.6] floor [2.3, 11.0] surface [15.4, 24.7]
+  0:6755 _ke_trunk10 1.8 [164.0, 266.5, 166.1, 271.6] floor [2.3, 11.0] surface [15.4, 24.7]
+  0:6877 _ke_trunk10 1.8 [148.0, 282.5, 150.1, 287.6] floor [2.3, 11.0] surface [15.4, 24.7]
+  0:6943 _ke_trunk10 1.8 [180.0, 282.5, 182.1, 287.6] floor [2.3, 11.0] surface [15.4, 24.7]
+  0:1898 ke_trunk09 1.7 [330.8, 225.5, 335.0, 229.6] floor [-0.6, 7.2] surface [10.5, 13.5]
+  0:5838 _ke_trunk10 1.6 [204.1, 224.8, 206.0, 229.6] floor [2.5, 11.0] surface [13.8, 24.4]
+  0:5901 _ke_trunk10 1.6 [155.1, 242.9, 160.1, 245.0] floor [2.7, 11.0] surface [14.9, 23.9]
+  0:6001 _ke_trunk10 1.6 [180.1, 224.8, 182.0, 229.6] floor [2.5, 11.0] surface [13.8, 24.4]
+passed (each layer and all floor at least 0.98): True
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again

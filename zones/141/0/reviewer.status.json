@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "83a0fcdbf4eb64f5c8947e66154f660b6c1a3e3c",
+      "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+      "labels.json": "627073244d12ec78cd4a60c4b86c3a544f7686f2",
+      "map.svg": "1e878719e22eca9423dcbec46a7bb7afd0837d81"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The terraces from 44 to 84 yalm all have one tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+      "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+      "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+     },
+     "cartographer": {
+      "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+      "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+      "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+      "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+      "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+     },
+     "decorator": {
+      "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+      "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+      "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+      "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+      "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+      "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

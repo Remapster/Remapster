@@ -1,0 +1,229 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "The game map closes the coast and the tunnels all round. The data has walkable ways to other maps of the zone, so the wall is open there with a short way past it: west tunnel to 55/6, north cave to 55/10, the planks at the wreck's stern to 55/5 and 55/0, the plank bridges south to 55/8 at (924,1268) and (1192,1017), and the gap between two rocks to 55/8 at (1409,871). The rows of the brief at height -0.9 are sea floor and have no opening.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-beach-end",
+   "text": "The floor data stops at x 704. The zone's geometry shows the beach going on to a cliff at about x 682, as on the game map, so floor and wall are drawn to there. The coast line west of it to (580,1279) is from the game map; its free end is meant.",
+   "applies_to": {
+    "box": [
+     576,
+     1226,
+     712,
+     1284
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks",
+   "text": "The 13 great rocks are closed rings with no floor inside: rock, no holes and no water. People walk through the gap between the two rocks of each pair; the reports call these gaps shut because the door boxes reach into the rocks.",
+   "applies_to": {
+    "box": [
+     780,
+     780,
+     1304,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-rock",
+   "text": "A small rock in the sea that nobody reaches. The game map has a small ring at about (1023,995) on the shore instead; here it is at its place in the data.",
+   "applies_to": {
+    "box": [
+     1030,
+     1014,
+     1050,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plank-bridges",
+   "text": "Seven plank bridges and the wreck's gangway are plain floor over water, with solid edges. The enclosed areas without floor between the shores are sea.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-stairs",
+   "text": "Stairs on the wreck's deck: two flights side by side at about (795,1299) and (799,1308), up to the fore deck, and one at (767,1311), up to the aft deck. A short flight at about (748,1327) leads up to the stern platform, between two short ledges. The short ledge at (776,1324) is the front of the aft deck. Rails, masts and hatches are left out.",
+   "applies_to": {
+    "box": [
+     732,
+     1276,
+     834,
+     1346
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gangway-rock",
+   "text": "The rock at the gangway has steep sides with a ledge on the west and the east. People climb it from the north, about (831,1251), where it is open on purpose.",
+   "applies_to": {
+    "box": [
+     810,
+     1246,
+     848,
+     1276
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-coast-gap",
+   "text": "Between (1168,858) and (1191,865) the cliff stands straight in the water: a wall with no floor beside it.",
+   "applies_to": {
+    "box": [
+     1164,
+     854,
+     1194,
+     869
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-mouth",
+   "text": "The mouth to 55/8 is the gap between two rocks at y 865 to 878. The rows of the brief at (1408,857) and (1408,847) lie under the north rock and have no floor on purpose. Both rocks are in the data of 55/8 only, so this map's pictures show open beach where the coast now runs. A third rock, taken as door _1jr, closes the gap in the full geometry; it is left out like the one at door _1jo. The game map's coast line running south-west from about (1388,885) is left out.",
+   "applies_to": {
+    "box": [
+     1382,
+     838,
+     1448,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   },
+   "outputs": {
+    "drawing.svg": "f2552e38710d0c689d9641bcdf3407003648957c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   },
+   "outputs": {
+    "drawing.svg": "b20cf930aad741b20c8e7fdf14869bcf3ad87277"
+   }
+  }
+ ]
+}

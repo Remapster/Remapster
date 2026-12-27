@@ -1,0 +1,279 @@
+{
+ "format": "remapster-findings/2",
+ "map": "158/4",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:50Z",
+   "reviewed": {
+    "decor.svg": "427bae0dc2799d7f9b883b823c03540784cbd77b",
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e6a7975b328e4168a89df00e503bcd4ac101be46"
+   },
+   "coverage": {
+    "H-8": "ring closed and clean, shaft rightly a pit, no line at the seam is right; the steps of the spiral stairs are missing"
+   },
+   "summary": "The ring, its shaft and the faint outline of the tower are all there, at the right place and as the game map has them. One thing is missing: the way round the shaft is a spiral staircase with real steps, and the map shows it as plain floor."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:53Z",
+   "reviewed": {
+    "decor.svg": "81af5472781ba2dd8ca25f1318fab8afc948af79",
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0f7d86c494efa0c0270b3239a06c667ea76fe4e2"
+   },
+   "coverage": {
+    "H-8": "36 stair lines fan evenly round the ring, meet both walls and stay clear of each other at the shaft; no line stands out at the seam; walls and shaft clean"
+   },
+   "summary": "The spiral now reads as a staircase round an open shaft, with thin, even lines from the shaft to the outer wall. The ring, the shaft and the faint outline of the tower are unchanged and right. Nothing is left to fix."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:16Z",
+   "reviewed": {
+    "decor.svg": "c09d43edf850abb1e8d69caaf0b737fb9faf8c96",
+    "drawing.svg": "645ac5258b9c756de83c1b6fe3e5fb673a2c8805",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ad2a429d375ced7eadd7754bf41b7bfe88503b49"
+   },
+   "coverage": {
+    "H-8": "two clean circles, laid floor right up to both, shaft filled to its line; the 36 stair lines end on the new walls and stand for real steps"
+   },
+   "summary": "The spiral is now laid floor between two clean circles, as the game map draws it, with thin stair lines round the open shaft. The shaft and the faint outline of the tower are right. Nothing is left to fix on this map."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/c1",
+   "box": [
+    974,
+    973,
+    1076,
+    1074
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The spiral is a staircase, but no stairs are drawn",
+   "text": "The handoffs no-labels-no-exits and no-line-at-the-seam call the way round the shaft a smooth ramp. The data has steps. Along y 985 the floor of the top turn is flat at 103.0 yalm up to x 1012, 103.25 at x 1013 to 1015, 103.5 at x 1016 to 1018, 103.75 at x 1019 to 1021 and 104.0 from about x 1023: treads 3 to 4 px deep, each 0.25 yalm higher. The other three turns have the same steps at the same places. The profile in the west, along x 990, rises in flat stretches too. The risers show in 3D: ./mg view 158/4 0 --at 1000,985 --yaw 90 --pitch -5 --height 103.2 --fov 70 --filter detail. From above the rough rock texture hides them, so the texture alone reads as a ramp; but F-08 calls a ramp a slope without steps, and this has steps. Right: thin rm-s-stair lines on the layer stairs, fanned round the whole ring, each pointing at the centre (1024, 1024) and running from the shaft's line wall-1 to the outer wall wall-t282ce. The real steps are closer than the 4 to 6 px of F-08, so draw fewer lines than steps, about 5 to 7 px apart halfway across the ring, so that they do not crowd at the shaft. Carry them on evenly across the seam in the south (x 1024), with no stronger line there. The floor and both walls stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "You are right: the height map of the top turn has 64 steps of 0.25 yalm round the ring, and the risers show in 3D. I drew 36 rm-s-stair lines on stairs, each pointing at (1024, 1024) and running from wall-1 to wall-t282ce. They are 10 degrees apart, about 6 px halfway across the ring and 3.5 px at the shaft, and go on evenly across the seam with no stronger line. They are fewer than the steps, so a line does not mark one certain step. The handoff that called it a smooth ramp is replaced.",
+     "changed": [
+      "stair-1",
+      "stair-2",
+      "stair-3",
+      "stair-4",
+      "stair-5",
+      "stair-6",
+      "stair-7",
+      "stair-8",
+      "stair-9",
+      "stair-10",
+      "stair-11",
+      "stair-12",
+      "stair-13",
+      "stair-14",
+      "stair-15",
+      "stair-16",
+      "stair-17",
+      "stair-18",
+      "stair-19",
+      "stair-20",
+      "stair-21",
+      "stair-22",
+      "stair-23",
+      "stair-24",
+      "stair-25",
+      "stair-26",
+      "stair-27",
+      "stair-28",
+      "stair-29",
+      "stair-30",
+      "stair-31",
+      "stair-32",
+      "stair-33",
+      "stair-34",
+      "stair-35",
+      "stair-36"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "36 thin stair lines run round the whole ring, each towards the centre and from wall-1 to wall-t282ce, evenly across the seam too. They are fewer than the 64 steps, as asked, and read as stairs, not as walls."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-1 is now rm-f-floor_built, and both walls are rm-s-wall_built and clean circles round (1024, 1024): wall-t282ce with a radius of 53 px, wall-1 with 20 px. The outer radius is that of the data, whose wall foot lies 50 to 56 px from the centre; the game map's circle is about 4 to 5 px larger. wall-1 keeps data-pit.",
+     "changed": [
+      "floor-1",
+      "wall-t282ce",
+      "wall-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-1 is laid floor, and wall-t282ce and wall-1 are built walls and clean circles round (1024, 1024), as on the game map. The outer one keeps the size of the data, wall-1 its pit mark, and no floor shows outside the line."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    970,
+    970,
+    1080,
+    1080
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t282ce",
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The ramp is drawn as natural ground with uneven walls",
+   "text": "The ramp has natural floor and a wobbly outline, almost a square with round corners; the game map draws two clean circles. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. wall-1 keeps its data-pit mark.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "refused",
+     "text": "The ground does have steps, so F-08 asks for the lines, as F001 did. (1) In 3D the risers show without any filter: ./mg view 158/4 --at 1000,985 --yaw 90 --pitch -5 --height 103.2 --fov 70, where the foot of the shaft's wall on the left goes up in a stair shape. They show in the west as well: --at 990,1024 --yaw 0 --height 101.2 --fov 60 --filter detail. From above or from farther off the rough texture hides them. (2) Round the top turn the height map has 64 jumps with flat floor between, 0.25 yalm each on average. This is not the rounding of the height map (0.18 yalm): a smooth slope of 16 yalm would give about 90 equal jumps. (3) The cartographer measured it anew and agrees (low-steps-on-the-ramp). That the game map draws no steps does not count against them: F-08 takes stairs from the texture and the height map. You are right that the two maps must agree; I cannot see the drawing of 158/6, but if its turn has the same steps, it should get lines there. I kept the 36 lines and only fitted their ends to the new round walls. If you still want plain floor, stair-1 to stair-36 can go without touching anything else.",
+     "changed": [
+      "stair-1",
+      "stair-2",
+      "stair-3",
+      "stair-4",
+      "stair-5",
+      "stair-6",
+      "stair-7",
+      "stair-8",
+      "stair-9",
+      "stair-10",
+      "stair-11",
+      "stair-12",
+      "stair-13",
+      "stair-14",
+      "stair-15",
+      "stair-16",
+      "stair-17",
+      "stair-18",
+      "stair-19",
+      "stair-20",
+      "stair-21",
+      "stair-22",
+      "stair-23",
+      "stair-24",
+      "stair-25",
+      "stair-26",
+      "stair-27",
+      "stair-28",
+      "stair-29",
+      "stair-30",
+      "stair-31",
+      "stair-32",
+      "stair-33",
+      "stair-34",
+      "stair-35",
+      "stair-36"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The decorator's refusal is right: the ground has steps, so F-08 asks for the lines. The exact floor heights are flat treads 0.25 yalm apart, measured again in three places: in the north along y 985 (103.0, 103.25, 103.5, 103.75, 104.0), in the east along x 1063 (107.0 at y 1012, 107.25 at 1013 to 1015, 107.5 at 1016 to 1018, 107.75 at 1019 to 1021, 108.0 at 1022) and in the south along y 1063 (97.0, 97.25, 97.5). All four turns have them at the same places. The risers show in 3D without a filter too: ./mg view 158/4 0 --at 1000,985 --yaw 90 --pitch -5 --height 103.2 --fov 70. From farther off or from above the rock texture hides them. stair-1 to stair-36 stay. That 158/6 leaves its turn plain is a question for 158/6: check it for the same steps."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    973,
+    1076,
+    1074
+   ],
+   "ids": [
+    "stair-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Step lines on a smooth ramp",
+   "text": "The ring has step lines all round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stair-1 to stair-36.",
+   "status": "accepted"
+  }
+ ]
+}

@@ -19,12 +19,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8da4bafe21044426120a4c792a0ac1c41a146083",
+    "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+    "frame.json": "f4d8872b3299f37052a2ced319fca1eef990f108",
+    "trim.json": "2645f7b385b7777d3f1f01527316fb7789fd26a2",
+    "walkable.geojson": "f0bea0b34efaf39a3409fd9d03e68b2a12898994"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "trapdoor-room",
-   "text": "The closed octagon is a sealed room at -24 over the north end of the low corridor (-40). The game's map leaves it out. Its only door, _47d, is a trapdoor in its floor, so the outline has no gap. The corridor under it runs on to v 1056 and is dashed there. Both share floor-4, because the brief has one level.",
    "applies_to": {
     "box": [
      1168,
@@ -33,17 +48,18 @@
      1076
     ]
    },
+   "id": "trapdoor-room",
+   "text": "The closed octagon is a sealed room at -24 over the north end of the low corridor (-40). The game's map leaves it out. It is on floor-L1 as floor with walls, no longer a room outline: the brief lists no room here. Its only door, _47d, is a trapdoor in its floor, so the walls have no gap; the floor stays plain there, with no hole mark (R-07). The corridor under it runs on to y 1056 and is dashed there. Its walls have full strength; if nobody can get in, F-03 would halve them.",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "one-way-drop",
-   "text": "The line across the ring's east corridor is meant: the floor south of it stands 5.9 yalm higher, at -18.3 against -24.2, and slopes down to the south. You can drop north over it, not climb back. The game's map does not show it.",
    "applies_to": {
     "box": [
      1112,
@@ -52,6 +68,8 @@
      1104
     ]
    },
+   "id": "one-way-drop",
+   "text": "The line across the ring's east corridor is meant: the floor south of it stands 5.9 yalm higher, at -18.3 against -24.2, and slopes down to the south. You can drop north over it, not climb back. The game's map does not show it.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "pool-hole",
-   "text": "The circle in the big hall is the pool the brief lists at -23.73. The floor is cut out there, so it needs the water. The game's map draws plain floor. Its stone rim is about 1 yalm high and has no line. The chest marker at (1033, 1096) falls on the pool's edge by the data.",
    "applies_to": {
     "box": [
      1008,
@@ -71,17 +87,17 @@
      1104
     ]
    },
+   "id": "pool-hole",
+   "text": "The round gap in the floor of the big hall, centre (1024, 1088), radius 14, is the pool the brief lists at -23.73. It has no line now: the edge of a basin inside the floor is the decorator's (S-04). It needs the water and its edge, or bare paper shows. It is water, no hole or pit. The game's map draws plain floor. The stone rim outside it is about 1 yalm high. The chest marker at (1033, 1096) falls inside the circle by the data.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "hall-posts",
-   "text": "Four posts stand round the pool, at about (1005, 1070), (1043, 1070), (1005, 1107) and (1044, 1106). They are left out of the walls.",
    "applies_to": {
     "box": [
      1000,
@@ -90,6 +106,8 @@
      1112
     ]
    },
+   "id": "hall-posts",
+   "text": "Four posts stand round the pool, at about (1005, 1070), (1043, 1070), (1005, 1107) and (1044, 1106). They are left out of the walls.",
    "for": [
     "decorator"
    ],
@@ -98,8 +116,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "shrine",
-   "text": "The dead-end room south of the big hall holds a dark statue on a horseshoe dais, about 1.5 yalm high, near (1056, 1190). No line is drawn for it; it needs a landmark.",
    "applies_to": {
     "box": [
      1040,
@@ -108,6 +124,8 @@
      1200
     ]
    },
+   "id": "shrine",
+   "text": "The dead-end room south of the big hall holds a dark statue on a horseshoe dais, about 1.5 yalm high, near (1056, 1190). No line is drawn for it; it needs a landmark.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +135,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "small-rooms",
-   "text": "The four square rooms are drawn by the floor inside their ledges, with the corners cut, as the game's map rounds them. The ledges, about 4 yalm up, are left out. Nobody climbs to them.",
    "applies_to": {
     "box": [
      912,
@@ -127,6 +143,8 @@
      1200
     ]
    },
+   "id": "small-rooms",
+   "text": "The four square rooms are drawn by the floor inside their ledges, with the corners cut, as the game's map rounds them. The ledges, about 4 yalm up, are left out. Nobody climbs to them.",
    "for": [
     "reviewer"
    ],
@@ -135,27 +153,25 @@
    "at": "2026-12-22"
   },
   {
-   "id": "altar-way",
-   "text": "The way west of the zone line at x 887 is drawn as far as the data goes. The game's map fades it out near x 880.",
    "applies_to": {
     "box": [
-     768,
-     1240,
+     836,
+     1238,
      888,
-     1320
+     1258
     ]
    },
+   "id": "altar-way",
+   "text": "The way west of the zone line at x 887 now ends at x 839, a short piece as E-02 asks; it went on to x 768 before. The game's map fades it out near x 880. It is marked as not covered: only the corridor's own ceiling lies over it, as over the corridor before it, so its sides are solid.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "open-ends",
-   "text": "The corridors at (864, 704) and (1248, 1344) go out into the open on other maps of the zone. The 28 px past each end only give the fade and hold map_i and map_j. The data has no floor there on this map.",
    "applies_to": {
     "box": [
      856,
@@ -164,17 +180,17 @@
      1348
     ]
    },
+   "id": "open-ends",
+   "text": "The corridors at (864, 704) and (1248, 1344) go out into the open on other maps of the zone. The 36 px past each end only give the fade and hold map_i and map_j. The data has no floor there on this map.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "east-corridor",
-   "text": "No drawn way joins the east corridor to the main halls: the data has none on this map. It is drawn as street, as on the game's map, not as a room.",
    "applies_to": {
     "box": [
      1168,
@@ -183,12 +199,33 @@
      1384
     ]
    },
+   "id": "east-corridor",
+   "text": "No drawn way joins the east corridor to the main halls: the data has none on this map. It is drawn as street, as on the game's map, not as a room.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-22"
+  },
+  {
+   "id": "hall-edge",
+   "applies_to": {
+    "box": [
+     970,
+     1034,
+     1078,
+     1142
+    ]
+   },
+   "text": "The walls of the big hall are meant to be wavy: they follow the foot of the bulging stone wall, as the game's map does. The waves are rounder than in the last drawing, which had sharp points.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -205,6 +242,21 @@
    },
    "outputs": {
     "drawing.svg": "4a1f7034bde9075eee84ae9de11650dbc28d5cd4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8da4bafe21044426120a4c792a0ac1c41a146083",
+    "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+    "frame.json": "f4d8872b3299f37052a2ced319fca1eef990f108",
+    "trim.json": "2645f7b385b7777d3f1f01527316fb7789fd26a2",
+    "walkable.geojson": "f0bea0b34efaf39a3409fd9d03e68b2a12898994"
+   },
+   "outputs": {
+    "drawing.svg": "43ceddecc0b6c401324df776cb21e070025b5209"
    }
   }
  ]

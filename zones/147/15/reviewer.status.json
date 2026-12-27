@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "84b8ec1cf603be0730633e473110be78c878411e",
+      "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+      "labels.json": "c76e6dc6b9ba5ec42ac32e1f3c6375b31c3177e8",
+      "map.svg": "738cf887bb41af3298a5c9f6b98523b0ecb60ec5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-7/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Ragged pale patches along the walls of the big chamber"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+      "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+      "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+     },
+     "cartographer": {
+      "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+      "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+      "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+      "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+      "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+     },
+     "decorator": {
+      "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+      "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+      "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+      "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+      "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+      "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

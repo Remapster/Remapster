@@ -1,13 +1,16 @@
-# Decorator, Giddeus 145/15, r1
+# Decorator, Giddeus 145/15, r0 of the regeneration
 
-There were no remarks, and no findings for the decorator. In r1 the cartographer took out the short way north of the east chamber (F001). None of the decor touches it, so decor and labels are unchanged since r0.
+There were no remarks and no findings for the decorator. The ticket asks for the style guide of today; I checked the decor and labels against it.
 
-- **Water**: none. The brief and the data show no water.
-- **Landmarks**: none. The game map draws only the passages and chambers.
-- **Decorations**: four baskets and six pots in the west chamber, which show why the strip along its wall is not walked on; a fire stand in each of the two north-west chambers and in the cave south-east of the door; the rock at (931, 854) that nobody walks on.
-- **Labels**: none. The game map prints only the zone's name in its banner, and there are no exits.
+- **Classes**: decor.svg carried the old values of the classes; it now has those of today's `tokens.css`.
+- **Decorations**: today's thicker detail line made two baskets of the west chamber touch. The four baskets are a little smaller and further apart, and one pot moved 1 px. The other pots, the three fire stands and the rock at (931, 854) are unchanged.
+- **Stairs**: none. The three passages that climb about 9 yalm show no treads in the texture, so they are ramps (F-08).
+- **Ledges**: no red arrow at the two short ledges in the bends; people walk round them (E-09).
+- **Holes and pits**: none on this map, so nothing to change.
+- **Water and landmarks**: none. The data has no water, and the game map draws only passages and chambers.
+- **Labels and exits**: none. The game map prints only the zone's name in its banner, and there are no exits to other zones.
 
 ## Unsure
 
 - The baskets, pots and rock stand a few px off their true place, to keep clear of the wall. See `chamber-decor-moved-in`.
-- The grass tufts in the round caves and the walkable rock at (948, 879) are left out, as the game map leaves them out and they explain nothing.
+- The five stone stumps in the east chamber are left out, as are the grass tufts in the round caves and the walkable rock at (948, 879): the game map does not draw them.

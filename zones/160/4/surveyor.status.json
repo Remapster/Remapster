@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.992; all floor 0.991); marked not floor, in none of these shares: 63.5 m.u.² of reached floor: cave.ops[1] 37.2 (tops of the eight roped stone pillars, 5 to 10 yalms tall: nobody stands there); cave.ops[3] 7.2 (top of the hanging cloths and beams); cave.ops[5] 19.1 (top of the beams and rocks over the gate, 4 yalms and more over its floor at -6); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "walkable.geojson": "40d652da441722b135657161866c5d2c1d9fc6ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-north",
+   "text": "The narrow gap at the north end is a lattice gate (door _4g2), about 3 map units wide, in the way to map 160/5. The game map does not draw it and closes the chamber south of it. Draw the way open through the gate up to the straight edge at y 192, where the data is cut. The four squares beside the gap are stone pillars, two on each side of the gate; the wall lines stop at them, but the alcove goes on to the rock behind.",
+   "applies_to": {
+    "box": [
+     203,
+     192,
+     213,
+     200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-ledges",
+   "text": "Three ledges of about 1.5 yalms run through the chamber, higher on the wall side (-5.0 against -6.6), and the wall-line preview has no line for them: along x 201.5 from y 219 to 230; along x 214 from y 221 to 235; along y 234 from x 215 to 233. They show as thin dark lines in the texture and as steps in the heights. The first and second fade out to the north, the third to the east, where people walk up.",
+   "applies_to": {
+    "box": [
+     200,
+     219,
+     234,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-patch",
+   "text": "The dark patch in the south-west of the chamber (190 square yalms, at -7.3) is flagged as water and as floor nobody reaches. In the 3D it is flat dark gravel, the lowest ground of the chamber, with no water surface in the data; the game map draws plain ground there. I cannot tell from the data whether the game shows water on it. The trim leaves it in view.",
+   "applies_to": {
+    "box": [
+     201,
+     229,
+     216,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "Eight stacked stone pillars tied with rope, about 2 map units wide, 6 to 10 yalms tall: four in the chamber near (204,219), (212,219), (205.5,223.5), (210.5,223.5), four in the crossing near (279.5,286.5), (279.5,284), (286.5,279.5), (284.5,279.5). They are solid, not floor and not on the game map. The cut takes off the tops of the tall ones; the short hooked wall lines there are their sides. Two lanterns stand at (205.5,202.5) and (210.5,202.5).",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cloths-removed",
+   "text": "Removed: a cloth on a wooden beam across the mouths of the north-east and south-west tunnels of the crossing, and the beams and rocks over the gate. People walk under them, and the game map draws none of them. No shape of the game map is removed.",
+   "applies_to": {
+    "box": [
+     273,
+     273,
+     302,
+     304
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-steps",
+   "text": "The curved dark lines across the tunnel from the chamber to the south-east are seams and small sills of a way that falls steadily from -7 to -16: a ramp, no stairs and no walls. It is one way, open from end to end.",
+   "applies_to": {
+    "box": [
+     234,
+     226,
+     256,
+     245
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-wall-lines",
+   "text": "The wall-line preview has no line on some tunnel sides that are real walls: the east side of the long tunnel from about (269,241) to (279,271), the east side of the south tunnel from (281,304) to (277,320), and the north side of the east tunnel from (305,297) to (320,299). Follow the edge of the floor there. The straight ends at y 256, y 320 and x 320 are open passages.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "walkable.geojson": "40d652da441722b135657161866c5d2c1d9fc6ba"
+   },
+   "outputs": {
+    "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2"
+   }
+  }
+ ]
+}

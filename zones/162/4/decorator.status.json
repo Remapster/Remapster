@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "284c79795008a3d4b0300718dd34d5cc09722814",
+    "edges.geojson": "1fac8598fe2fa2de40de12d4b5f7f7d25620d742",
+    "features.geojson": "62b6df9841cce50f8bb107be7de2cc700f609d35",
+    "frame.json": "0271023124058563bfdcc7b320d5a31624139d0d",
+    "trim.json": "887c3e3635238c855ae61b8c25186e14206a8ab0",
+    "walkable.geojson": "bc03bc81104e19227a5358b594032c2998616485"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names-on-game-map",
+   "text": "The game map prints only its title on this map. The one label is therefore the exit to the Throne Room. The east passage to map 3 has none, by E-04.",
+   "applies_to": {
+    "box": [
+     848,
+     768,
+     1190,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-platforms",
+   "text": "Three low round platforms, about 1.4 yalm high on the terraces and lower in the hidden chamber, are not on the game map. The height map and 3D show them. The data has an event point on each (e4i6, e4i7, e4i5). They are walked floor, so they have an outline and no paper fill. The outline is the raised top; the short ramps and pillars round it are left out.",
+   "applies_to": {
+    "box": [
+     940,
+     876,
+     1066,
+     980
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-drops-no-arrow",
+   "text": "The terrace edges drop about 4 yalm to the way and show no railing in 3D, so people brought up there could perhaps jump down (E-09). No red arrow is drawn: it is not known that players get up there, and the stencil is 112 px long, while the way beside the edge is only 25 px wide.",
+   "applies_to": {
+    "box": [
+     918,
+     854,
+     1005,
+     1002
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "porch-steps-two-lines",
+   "text": "The flight up to the porch is only 6 px deep, x 915.5 to 921.5. At the 4 to 6 px spacing of F-08 that is two lines, near the two the game map draws there.",
+   "applies_to": {
+    "box": [
+     912,
+     916,
+     926,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "284c79795008a3d4b0300718dd34d5cc09722814",
+    "edges.geojson": "1fac8598fe2fa2de40de12d4b5f7f7d25620d742",
+    "features.geojson": "62b6df9841cce50f8bb107be7de2cc700f609d35",
+    "frame.json": "0271023124058563bfdcc7b320d5a31624139d0d",
+    "trim.json": "887c3e3635238c855ae61b8c25186e14206a8ab0",
+    "walkable.geojson": "bc03bc81104e19227a5358b594032c2998616485"
+   },
+   "outputs": {
+    "decor.svg": "94e67ee893c69d97f80ef20d9d37a8f74e6205a8",
+    "labels.json": "1d9e6cef8b332b7be7489e2a750c3b710c6f2d95"
+   }
+  }
+ ]
+}

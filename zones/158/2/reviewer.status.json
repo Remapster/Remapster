@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e09e1e70151592264f11b155cd9a2d496b8dc1fc",
+      "drawing.svg": "1a7e30174ec78b14ea144e0af5d6c8b723fba427",
+      "labels.json": "4f283270dba45d865f3a070a21899eae041675cb",
+      "map.svg": "a601c8b04e8625ad124d907cfe2bff36b7c52891"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/a1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The rock floor and rock walls are drawn as laid floor and built walls"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-7/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of ledge-1 is cut off square"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-10/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The floor of the way to 158/1 stops short of ledge-2"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e09e1e70151592264f11b155cd9a2d496b8dc1fc",
+      "drawing.svg": "3d3f868c459c5c9de116d4c50d55f109cafab900",
+      "labels.json": "4f283270dba45d865f3a070a21899eae041675cb",
+      "map.svg": "4c96351af48e62cb995d257c141859bc72827a6d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "F-10/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "A jagged strip of the way's floor stays unfaded along ledge-2"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+      "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+      "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+     },
+     "cartographer": {
+      "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+      "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+      "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+      "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+      "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+     },
+     "decorator": {
+      "drawing.svg": "3d3f868c459c5c9de116d4c50d55f109cafab900",
+      "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+      "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+      "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+      "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+      "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e09e1e70151592264f11b155cd9a2d496b8dc1fc",
+      "drawing.svg": "d4650ca1f25cbf7cbd515f070c18840353bbf013",
+      "labels.json": "4f283270dba45d865f3a070a21899eae041675cb",
+      "map.svg": "c4c29032a99224a06e31d12c5da52788e66b3762"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-7/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of ledge-1 is cut off square"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "F-10/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "A jagged strip of the way's floor stays unfaded along ledge-2"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+      "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+      "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+     },
+     "cartographer": {
+      "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+      "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+      "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+      "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+      "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+     },
+     "decorator": {
+      "drawing.svg": "d4650ca1f25cbf7cbd515f070c18840353bbf013",
+      "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+      "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+      "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+      "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+      "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

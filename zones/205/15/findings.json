@@ -1,0 +1,198 @@
+{
+ "format": "remapster-findings/2",
+ "map": "205/15",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:11Z",
+   "reviewed": {
+    "decor.svg": "9c546140c54a142cf075d1a740f8573e0e4e346b",
+    "drawing.svg": "6d907b78ada874399d654162964edbf799e05741",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "08ace872c6512fae4baf7615fee5bc9739fed557"
+   },
+   "coverage": {
+    "G-4": "the passage to 205/3 runs on and fades, open",
+    "H-4": "north side of the bend follows the texture and the game map",
+    "G-5": "south side of the passage fades out, open",
+    "H-5": "both walls follow the data; the climb is a ramp and stays plain floor",
+    "H-6": "walls follow the data; the jut at c1/c2 is a real rock about 6 yalms high at the east wall, the way beside it is open",
+    "H-7": "chamber walls and the bridge fit the data; the west opening beside the bridge has the colour of the chamber floor, see the finding",
+    "I-7": "walls fit; the east opening beside the bridge does not read as a drop, see the finding; the dashed cave fits the pit trim",
+    "H-8": "bridge and south edge fit; west opening as in H-7; the dashed cave fits the pit trim",
+    "I-8": "walls fit; east opening as in I-7",
+    "H-9": "both tunnel walls follow the data, the way is open; the bank at about (1016,1180) has its line about 2 yalms off, within what may be simplified",
+    "H-10": "both walls follow the data, no gap",
+    "H-11": "east half of the south chamber fits the texture and the game map; its north mouth is open",
+    "F-11": "north side of the passage to 205/16 fades out, open",
+    "G-11": "west half of the south chamber and its mouth fit the data",
+    "F-12": "south side of the passage fades out, open; door _5p4, which svgq doors flags in E-12, lies about 45 yalms below this map and off its floor, so no opening is right",
+    "G-12": "south wall of the passage follows the data, open to the west"
+   },
+   "summary": "The lava tube, its two chambers and both passages fit the data and the game map, and every way is open. One fault: the two openings beside the rock bridge look like chamber floor, not like a drop of about 9 yalms, and should be drawn as holes. No label, landmark, water or stairs is missing."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:18Z",
+   "reviewed": {
+    "decor.svg": "9c546140c54a142cf075d1a740f8573e0e4e346b",
+    "drawing.svg": "9c9f195f4a24740e63d50045337ab814c58507bc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3faaf93e3ab98b10de1a6ec5becd9b7c54e32fe6"
+   },
+   "coverage": {
+    "H-6": "unchanged and clean, the way into the chamber is open",
+    "H-7": "the west opening is a filled hole up to its line; the bridge is light and open to the north",
+    "I-7": "the east opening is a filled hole up to its line; the dashed cave starts at the chamber's wall, as meant",
+    "H-8": "west hole filled up to its line; the bridge joins the south half of the chamber with no line across; the west cave is an island in reach, meant, as people enter it from the pit",
+    "I-8": "east hole filled up to its line, no strip of floor left; the east cave is meant in the same way",
+    "H-9": "unchanged and clean"
+   },
+   "summary": "The two openings beside the rock bridge are now filled holes, as on the game map, and the bridge reads as the way across. Both tunnels, both chambers and both passages are open and fit the data. Nothing is left to fix."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:36Z",
+   "reviewed": {
+    "decor.svg": "9c546140c54a142cf075d1a740f8573e0e4e346b",
+    "drawing.svg": "39063aea9539ff7a79e5d904cdf3f665c96789f0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "33baaef94292e2da8e9981b4bca799fdfe97acbc"
+   },
+   "coverage": {
+    "H-6": "unchanged and clean",
+    "H-7": "the west cave is floor with solid walls that meet the hole's corner; the dashes at the bridge's north end are the pit's wall under it, the bridge stays open",
+    "I-7": "the east cave is floor with solid walls that join the chamber's wall; the hole is filled up to its line",
+    "H-8": "west cave closed at its far end, walls join the chamber's corner; an island in reach, meant, as people enter it from the pit; dashes at the bridge's south end are the pit's wall under it",
+    "I-8": "south wall of the east cave meets the hole's corner; the cave is meant as an island in the same way",
+    "H-9": "unchanged and clean"
+   },
+   "summary": "The two side caves of the pit are now floor with solid walls, and the pit's walls run on dashed under the rock bridge. The holes stay filled, and both passages and the way over the bridge are open. Nothing is left to fix."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/d1",
+   "box": [
+    1032,
+    928,
+    1145,
+    992
+   ],
+   "ids": [
+    "floor-5",
+    "ledge-t6f324",
+    "ledge-t6f324.1",
+    "ledge-t8e4bd",
+    "ledge-t8e4bd.1",
+    "wall-3",
+    "wall-4"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two openings beside the rock bridge do not read as drops",
+   "text": "West and east of the bridge the ground drops about 9 yalms (chamber and bridge about -20, pit about -29), but floor-5 is drawn as plain floor there. On the finished map it has nearly the same tone as the chamber, so the two openings look like two more pieces of the chamber behind lines, and the bridge does not stand out as the only way across. The game map draws both openings clearly darker. The height tone cannot help: it is already at the limit mapgen allows (lowest -50). W-11 covers this case: inside the floor, or against its wall, the ground drops away and floor people walk lies below, on this map too. Right is one closed outline with data-hole=\"1\" for each opening, with no floor left inside it. West: ledge-t6f324, wall-3, ledge-t6f324.1, and the chamber's west wall from about (1032,979) to (1033,940). East: ledge-t8e4bd, the chamber's east wall from about (1145,942) to (1139,986), ledge-t8e4bd.1, and wall-4. The bridge floor-8 stays light floor and joined to the chamber at both ends. About your handoff pit-two-storeys: the line at the two cave mouths is not a wall across the way down there. It is the chamber's wall, which stands over the mouths in the tunnel trim (your handoff side-caves says so too), and the hole shows what is seen from above. The dashed caves floor-6 and floor-7 can stay as they are, starting at that line; if reach then lists them as islands, say in a handoff that it is meant. Also in: H-7, I-7, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each opening is now one closed outline with data-hole=\"1\" and no floor inside: ledge-t6f324 in the west, ledge-t8e4bd in the east. They take in the former ledge-t6f324.1, ledge-t8e4bd.1, wall-3 and wall-4, and the chamber's wall over each cave mouth. floor-5 is gone. The bridge floor-8 stays light and joined to the chamber at both ends; I also took out the dashed lines wall-1 and wall-2 under it, which would now look like bars across it. The caves stay as covered ways, and the handoffs west-cave and east-cave say that these islands are meant. The height tone is back to mapgen's own points, as the -50 was only there for the pit.",
+     "changed": [
+      "ledge-t6f324",
+      "ledge-t8e4bd",
+      "ledge-t6f324.1",
+      "ledge-t8e4bd.1",
+      "floor-5",
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both openings are closed outlines with data-hole, filled dark up to the line, with no floor inside. The bridge is light and joined to the chamber at both ends. Taking out the dashed lines under it is right, as they would look like bars across it."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The two caves are now natural floor on floor-L0 (floor-6, floor-7) with solid natural walls (wall-t2931d, wall-t2931d.1). The pit's walls run on under the bridge as wall-1 and wall-2 on walls-hidden. Those two lines were taken out for F001, and the reviewer agreed then; they are back because this finding asks for them. The holes of F001 stay as they are, so the line at each cave mouth stays too: it is the hole's edge and the chamber's wall over the mouth. The ground in the caves is at about -29 in the height map; the -24 is the flat floor of the walkable data, which nothing in the geometry shows. I went by the finding's text, as map 16's drawing is not in my folder.",
+     "changed": [
+      "floor-6",
+      "floor-7",
+      "wall-t2931d",
+      "wall-t2931d.1",
+      "wall-1",
+      "wall-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-6 and floor-7 are natural floor on floor-L0 with solid natural walls, and wall-1 and wall-2 are dashed under the bridge, as the finding asks and F-07 has it. The line left at each cave mouth is right: it closes the hole of F001 and is the chamber's wall over the mouth. Map 16 is not in this folder, so the likeness to it is judged by the finding's text only."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    975,
+    922,
+    1202,
+    997
+   ],
+   "ids": [
+    "wall-t2931d",
+    "wall-t2931d.1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The side caves of the twin holes are drawn otherwise than on map 16",
+   "text": "The caves west and east of the two holes are floor at about -24 yalms, reached by dropping in. Map 16 has the same place at (700,1280), and draws it with floor, solid walls beside the upper room, and dashes only under the rock bridge. Here the caves have thin brown dashes and no floor, so they read as a covered way or as nothing. Right, as on map 16 and F-07: their floor, on the lower level, with solid walls beside the room, and between the two holes the walls under the bridge in walls-hidden (Z-01, F-02). Also in: H-7, I-7.",
+   "status": "fixed"
+  }
+ ]
+}

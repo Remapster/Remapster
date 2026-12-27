@@ -1,0 +1,189 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map: one walkable storey of tunnels, halls and chambers",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings, the stone roofs of halls and corridors, and the beams and cornices under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      90,
+      142,
+      144,
+      166
+     ],
+     "h": [
+      13.5,
+      14.3
+     ],
+     "why": "west corridor: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      379,
+      112.2,
+      401,
+      165
+     ],
+     "h": [
+      21.5,
+      22.3
+     ],
+     "why": "north-east corridor: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      311,
+      87,
+      361,
+      136
+     ],
+     "h": [
+      13.5,
+      16.8
+     ],
+     "why": "north-east hall: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282,
+      135,
+      326,
+      230
+     ],
+     "h": [
+      13,
+      16.2
+     ],
+     "why": "great hall, the corridor north of it and the ledge round its pillars: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      135,
+      184,
+      249,
+      216
+     ],
+     "h": [
+      5.5,
+      8.7
+     ],
+     "why": "west hall and its side ways: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      154,
+      282,
+      198,
+      326
+     ],
+     "h": [
+      5,
+      8.1
+     ],
+     "why": "square hall in the south-west: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280,
+      326,
+      296,
+      424
+     ],
+     "h": [
+      5.5,
+      6.7
+     ],
+     "why": "south hall: cornice of the stone walls, about 6 yalm over the floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      309,
+      402,
+      334,
+      430
+     ],
+     "h": [
+      7.2,
+      9.9
+     ],
+     "why": "wooden beams under the ceiling of the south-east chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      374,
+      263,
+      426
+     ],
+     "h": [
+      4.5,
+      6.9
+     ],
+     "why": "poles hung under the ceilings of the two west chambers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278,
+      443,
+      293,
+      458
+     ],
+     "h": [
+      8.5,
+      10.5
+     ],
+     "why": "ledge inside the shaft in the ceiling, 15 yalm over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      299.8,
+      170.2,
+      308.3,
+      178.6
+     ],
+     "h": [
+      7.5,
+      10.5
+     ],
+     "why": "inside of the north brick pillar of the great hall, which is solid"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      299.8,
+      199,
+      308.3,
+      207.6
+     ],
+     "h": [
+      7.5,
+      10.5
+     ],
+     "why": "inside of the south brick pillar of the great hall, which is solid"
+    }
+   ]
+  }
+ ]
+}

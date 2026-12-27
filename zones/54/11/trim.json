@@ -1,0 +1,251 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "reef",
+   "why": "the reef, its caves and tunnels, and the wrecks people walk over",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings, cliffs and rigging over the ways"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      155,
+      120,
+      360,
+      385
+     ],
+     "h": [
+      22,
+      80
+     ],
+     "why": "cliff tops, rock pillars and cave roofs, 22 yalms and more up, over any way people walk"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:2929"
+     ],
+     "why": "the outer leg of the natural arch: solid rock, not a hollow; only the span over the way is cut",
+     "box": [
+      251.3,
+      203,
+      258.2,
+      214.1
+     ]
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:2939"
+     ],
+     "why": "the outer leg of the natural arch: solid rock, not a hollow; only the span over the way is cut",
+     "box": [
+      204.4,
+      330.9,
+      211.4,
+      341.9
+     ]
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:2921"
+     ],
+     "why": "the outer leg of the natural arch: solid rock, not a hollow; only the span over the way is cut",
+     "box": [
+      300.4,
+      307.2,
+      307.4,
+      318.3
+     ]
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:2938"
+     ],
+     "box": [
+      265.2,
+      263,
+      271.8,
+      268.8
+     ],
+     "why": "the outer leg of the natural arch: solid rock, not a hollow; only the span over the way is cut"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:2942"
+     ],
+     "why": "a rock pillar standing in the water: solid, no way under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272.3,
+      191.3,
+      279.6,
+      196.9
+     ],
+     "h": [
+      0,
+      3.3
+     ],
+     "why": "sea bed buried inside the solid outcrop 0:1164; people walk over its top, which counts and shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      314.5,
+      185.4,
+      318.9,
+      190.6
+     ],
+     "h": [
+      0.1,
+      2.8
+     ],
+     "why": "sea bed buried inside the solid outcrop 0:1168; people walk over its top, which counts and shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192.8,
+      224.8,
+      199.0,
+      230.0
+     ],
+     "h": [
+      0.1,
+      3.5
+     ],
+     "why": "sea bed buried inside the solid outcrop 0:1541; people walk over its top, which counts and shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.5,
+      296.8,
+      270.4,
+      302.4
+     ],
+     "h": [
+      -0.9,
+      3.4
+     ],
+     "why": "sea bed buried inside the solid outcrop 0:1167; people walk over its top, which counts and shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      297.4,
+      267.4,
+      303.7,
+      273.9
+     ],
+     "h": [
+      1.2,
+      3.4
+     ],
+     "why": "sea bed buried inside the solid outcrop 0:1186; people walk over its top, which counts and shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272.8,
+      296.2,
+      277.2,
+      302.2
+     ],
+     "h": [
+      0.1,
+      3.3
+     ],
+     "why": "sea bed buried inside the solid outcrop 0:1754; people walk over its top, which counts and shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.9,
+      186.7,
+      273.9,
+      191.0
+     ],
+     "h": [
+      0,
+      3.4
+     ],
+     "why": "sea bed buried inside the solid outcrop 0:5551; people walk over its top, which counts and shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      313.3,
+      137.7,
+      318.4,
+      142.3
+     ],
+     "h": [
+      -0.9,
+      3.3
+     ],
+     "why": "sea bed buried inside the solid outcrop 0:1181; people walk over its top, which counts and shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      301,
+      308.6,
+      303.6,
+      315.1
+     ],
+     "h": [
+      0,
+      5
+     ],
+     "why": "ground buried inside the leg of the arch 0:2921: rock from x 300.4 on"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.4,
+      263.2,
+      268.2,
+      267.8
+     ],
+     "h": [
+      0,
+      5
+     ],
+     "why": "ground buried inside the leg of the arch 0:2938"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      315.9,
+      177.4,
+      319.2,
+      181.2
+     ],
+     "h": [
+      0,
+      1.0
+     ],
+     "why": "sea bed buried inside the solid outcrop 0:1121; people walk over its top, which counts and shows"
+    }
+   ]
+  }
+ ]
+}

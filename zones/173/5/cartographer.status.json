@@ -19,12 +19,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7d33d683bd91d03aaf11f2de6328832d8d7ba21a",
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "e52b9fdfca64b70d582a1850ebaa20446e207871",
+    "trim.json": "c866c07b1e35176f1c41dcdeb152a58733f70883",
+    "walkable.geojson": "574ebcb15b4c210274abedb70222b5da2807c548"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pools",
-   "text": "17 dark patches in the pictures are water. The floor is cut out inside each and a water-edge line drawn round it. The three largest lie against the rock (west pool room, north pool room, west end of the south chamber): there the shore line runs from wall to wall and the water fills the space between shore and wall. The game's map shows only these three. All need the decorator's water fill, or they read as holes.",
    "applies_to": {
     "box": [
      740,
@@ -33,6 +48,8 @@
      1465
     ]
    },
+   "id": "pools",
+   "text": "17 dark patches in the pictures are water. The floor is cut out inside each and a water-edge line drawn round it. The three largest lie against the rock (west pool room, north pool room, west end of the south chamber): there the shore line runs from wall to wall and the water fills the space between shore and wall. The game's map shows only these three. All need the decorator's water fill, or they read as holes.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +59,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "small-pools-moved",
-   "text": "Seven small pools beside a wall are moved 2 to 5 px away from it on purpose, so that the shore line and the wall do not touch: take the water shape from the drawn shore lines, not from the data.",
    "applies_to": {
     "box": [
      820,
@@ -52,17 +67,17 @@
      1455
     ]
    },
+   "id": "small-pools-moved",
+   "text": "Seven small pools beside a wall are moved 2 to 5 px away from it on purpose, so that the shore line and the wall do not touch: take the water shape from the drawn shore lines, not from the data. New in this run: wall-17 (F002) is a little smaller at its lower right, wall-16 lost one point, and the two ends of wall-3 stop inside the chamber's wall. water.pool-17 and the other two have to follow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "rock-bridge-drawn",
-   "text": "The north-south tunnel crosses the cavern on a rock bridge, about 5 yalms up. The deck is floor-L1 (the brief knows one level only); the cavern floor and its two walls go on below it, the walls dashed in walls-hidden. Nobody passes from the tunnel to the cavern here on the level: it is a drop.",
    "applies_to": {
     "box": [
      1032,
@@ -71,17 +86,17 @@
      1264
     ]
    },
+   "id": "rock-bridge-drawn",
+   "text": "The north-south tunnel crosses the cavern on a rock bridge, about 5 yalms up. The deck is floor-L1; the cavern floor and its two walls go on below it, the walls dashed in walls-hidden. Nobody passes from the tunnel to the cavern here on the level: it is a drop.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "wall-holes-left-out",
-   "text": "The narrow black holes round the west part of the cavern and round the south chamber are left out on purpose: they look out of reach and the game's map does not draw them. Traced lines there are unused, and the drops report still names some.",
    "applies_to": {
     "box": [
      785,
@@ -90,17 +105,17 @@
      1490
     ]
    },
+   "id": "wall-holes-left-out",
+   "text": "The narrow black holes round the west part of the cavern and round the south chamber are left out on purpose: the surveyor marks them as no floor, high in the wall, and the game map does not draw them. The drops report still names some.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "west-exit-end",
-   "text": "The passage past the zone line is drawn as a short straight end to x 424. In the data it bends north to (380, 368); the game's map does not draw that.",
    "applies_to": {
     "box": [
      352,
@@ -109,36 +124,36 @@
      536
     ]
    },
+   "id": "west-exit-end",
+   "text": "The way past the zone line is drawn as a short straight end to x 424. In the data it bends north to (380, 368); the game map does not draw that. Its sides are solid on purpose (data-covered=no): it is the same cave tunnel going on, and the game map draws both sides solid there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "south-end",
-   "text": "The south tunnel ends at y 1471, the edge of the data, and is left open. A short faded piece of floor beyond it, to y 1494, is not measured: it holds the map_d marker at (1184, 1484).",
    "applies_to": {
     "box": [
-     1165,
-     1465,
+     1163,
+     1460,
      1205,
-     1496
+     1510
     ]
    },
+   "id": "south-end",
+   "text": "The south tunnel ends at y 1471, the edge of this map's data, and is left open. The 36 px of floor beyond it, to y 1507, are not measured; they follow the game map, which lets both sides run on. They hold the map_d marker at (1184, 1484). The sides are solid on purpose (data-covered=no), as at the west exit. This answers F003 from the drawing's side.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "door-4t3",
-   "text": "Door _4t3 stands free on the floor of the south chamber, at a small round object in the pictures. No wall is near, so there is nothing to open.",
    "applies_to": {
     "box": [
      900,
@@ -147,6 +162,8 @@
      1434
     ]
    },
+   "id": "door-4t3",
+   "text": "Door _4t3 stands free on the floor of the south chamber, at a small round object in the pictures. No wall is near, so there is nothing to open.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,6 +171,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-22"
+  },
+  {
+   "id": "cavern-tone",
+   "text": "The main height of the tone is set to 16 (mg tone) for F001, though most of the floor is at 9.8: so the cavern (about -1.4) is one step darker than the bridge over it, and all tunnels and rooms stay plain. The step at the cavern's east end, near x 1170, is the slope up to the east hall, no ledge.",
+   "applies_to": {
+    "box": [
+     812,
+     1132,
+     1182,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -170,6 +206,21 @@
    },
    "outputs": {
     "drawing.svg": "4e59aff8cbd2d48e6bb14b92439c4e161ed6fdd6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7d33d683bd91d03aaf11f2de6328832d8d7ba21a",
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "e52b9fdfca64b70d582a1850ebaa20446e207871",
+    "trim.json": "c866c07b1e35176f1c41dcdeb152a58733f70883",
+    "walkable.geojson": "574ebcb15b4c210274abedb70222b5da2807c548"
+   },
+   "outputs": {
+    "drawing.svg": "ae5374d144d94ae1ef617f60387b3251047549af"
    }
   }
  ]

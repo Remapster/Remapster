@@ -1,0 +1,25 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: tunnels, two chambers and the wooden deck in the north-east one",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "cave roof; 2 instead of 3 also clears rock overhangs that hid floor along the tunnel sides and at the gates"
+    }
+   ]
+  }
+ ]
+}

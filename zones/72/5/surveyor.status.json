@@ -1,0 +1,163 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ruins 0.999; all floor 0.999); marked not floor, in none of these shares: 868.6 m.u.² of reached floor: ruins.ops[0] 688.7 (tops of walls, ceilings, window arches and pillars; the highest floor people walk on lies at 8 yalms); ruins.ops[1] 179.9 (the same tops in the eastern part, where the floor lies at 4 yalms and lower); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, ruins, shows all floor. Nothing people walk on lies over other floor. The pieces of levels 1 and 2 in the brief (P4, P6 and so on, 'crosses the floor') are tops of walls, ceilings, window arches and pillars: draw no bridges, no bars and no dashed walls for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trim removes only ceilings, upper walls and the upper ends of pillars. No shape the game map draws is gone.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-drops",
+   "text": "In each of the three halls the end by the great window lies about 4.5 yalms below the rest: north and south 4 down to -0.5, east 0 down to -4.5. The edge runs straight from the side walls and bows out round the middle. It is a sheer drop with no stairs: a ledge. The game map does not draw it. Only the east hall has lifts in the data (east-lifts).",
+   "applies_to": {
+    "box": [
+     223,
+     177,
+     351,
+     367
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-lifts",
+   "text": "Doors _20r and _20s of the brief are two platforms, 4 by 4 yalms, at (330.5, 266.5) and (330.5, 277.5), beside the drop of the east hall. They look like the lifts between its two heights; the data does not say so outright.",
+   "applies_to": {
+    "box": [
+     327,
+     263,
+     334,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "window-ring",
+   "text": "The curved strip outside each great window (about 4 to 6 map units wide, up to the grey rim) is no floor. The hall ends at the inner curve, along the window's pillars, as on the game map; the preview also traces the strip's outer edges.",
+   "applies_to": {
+    "box": [
+     217,
+     170,
+     358,
+     374
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "seabed",
+   "text": "The dark banks and purple corals beyond the three great windows are the sea floor seen through the glass. Nobody gets there and the game map leaves them out: draw nothing.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-stair",
+   "text": "The corridor west of the east hall, behind the door _20m (297.5, 272), goes up a stair from 0 to 4 yalms and ends at a closed door at x 281. No floor lies behind it, so it ends with a wall. The game map draws only its first piece, to about x 294; the data has floor to x 281.",
+   "applies_to": {
+    "box": [
+     280,
+     268,
+     306,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teal-discs",
+   "text": "The teal discs in five chambers, at (208, 272), (224, 256), (224, 288), (256, 256) and (256, 288), and in the east hall at (337, 272) are the tops of low round platforms, 0.5 to 1 yalm high. The brief has teleporters at the four chambers off the middle axis. They are not water.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Straight corridors with a stair of 4 yalms: centred at (224, 224), (224, 320), (240, 256), (240, 288), (288, 240), (288, 304) and (288, 272); the higher end is the west one. The two north-south corridors at (176, 272) and (256, 272) are flat.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e"
+   }
+  }
+ ]
+}

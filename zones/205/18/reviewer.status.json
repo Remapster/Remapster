@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "dbf949b8084801ca3a8f3790a2f218a64466d0de",
+      "drawing.svg": "b0ec14e6c8c022f00245a81f26730f1ef430d446",
+      "labels.json": "58b274d98ecb975043a1ce92a4f2013097cbc98f",
+      "map.svg": "a35632078db6d2edc980b812ab45d97efb0ce033"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-5/c3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The west branch runs on far past the exit"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "E-5/a3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Cloister of Flames stands too far west of its exit"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "One flat tone over a climb of 33 yalm"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "dbf949b8084801ca3a8f3790a2f218a64466d0de",
+      "drawing.svg": "c6f60d92d3adaf4852dc5a3b57ce7283ad7993d2",
+      "labels.json": "9b1ef5c1e1d674e75654d0e896816b990879589a",
+      "map.svg": "5f6f9055ea7c80eae09a709fe03aa21f5766fe6a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "One flat tone over a climb of 33 yalm"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+      "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+      "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+     },
+     "cartographer": {
+      "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+      "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+      "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+      "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+      "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+     },
+     "decorator": {
+      "drawing.svg": "c6f60d92d3adaf4852dc5a3b57ce7283ad7993d2",
+      "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+      "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+      "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+      "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+      "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

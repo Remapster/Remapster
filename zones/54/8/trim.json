@@ -1,0 +1,131 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the two store caves with their wooden platforms and ramps, the corridors and the caves east of them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      243,
+      250.2,
+      250.2,
+      254.5
+     ],
+     "h": [
+      15,
+      17.6
+     ]
+    },
+    {
+     "box": [
+      243,
+      257.5,
+      250.2,
+      261.8
+     ],
+     "h": [
+      15,
+      17.6
+     ]
+    },
+    {
+     "box": [
+      243,
+      241.5,
+      250.2,
+      246
+     ],
+     "h": [
+      15,
+      17.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceiling over the halls and corridors"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5613"
+     ],
+     "why": "the deck of the north-west platform at 19.3: its ramp leads up to it, but the room data calls it unreached, so the cut took it for a roof"
+    }
+   ]
+  },
+  {
+   "name": "cells",
+   "why": "the cells and the ground under the wooden platforms and ramps, reached by the six small doors",
+   "target": [
+    {
+     "box": [
+      243,
+      250.2,
+      250.2,
+      254.5
+     ],
+     "h": [
+      15,
+      17.6
+     ]
+    },
+    {
+     "box": [
+      243,
+      257.5,
+      250.2,
+      261.8
+     ],
+     "h": [
+      15,
+      17.6
+     ]
+    },
+    {
+     "box": [
+      243,
+      241.5,
+      250.2,
+      246
+     ],
+     "h": [
+      15,
+      17.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 18.5,
+     "why": "the platform decks at 19.3 with the crates on them, and the cave ceiling"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5614",
+      "0:5615",
+      "0:5618",
+      "579:12",
+      "579:54",
+      "579:82"
+     ],
+     "why": "the three ramps up to the platforms, which hide the ground under them; the halls trim shows them"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "sea",
+   "why": "the whole map as people see it: open water between its banks, the shelves in the shallows, the causeway and the shrines",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_tm_*",
+      "_tl_*",
+      "_tn_*"
+     ],
+     "why": "corals and sea plants: their crowns hide the floor round their stems; the game map draws none"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_water_id0?u"
+     ],
+     "why": "the underside of the water, 2 yalms down: its dark pattern hides the shelves in the shallows"
+    }
+   ]
+  },
+  {
+   "name": "under-causeway",
+   "why": "the water that runs on under the causeway and its gate, south of the Celestial Capital",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      253.5,
+      359.5,
+      258.5,
+      380
+     ],
+     "h": [
+      -0.2,
+      1.0
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_tm_*",
+      "_tl_*",
+      "_tn_*"
+     ],
+     "why": "corals and sea plants: their crowns hide the floor round their stems; the game map draws none"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_water_id0?u"
+     ],
+     "why": "the underside of the water, 2 yalms down: its dark pattern hides the shelves in the shallows"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "gat_*"
+     ],
+     "box": [
+      250,
+      340,
+      262,
+      386
+     ],
+     "h": [
+      -1,
+      40
+     ],
+     "why": "the causeway with its gate and ramp: it lies over the water"
+    }
+   ]
+  }
+ ]
+}

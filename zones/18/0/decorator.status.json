@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "068ff4cd463f4f70b5d43b3c86bddb35603e8264",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "85c364ea2cda7e4eb5147955cf2e128a54e575b1",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platforms",
+   "text": "The game map does not show the 16 small platform symbols. They are standing structures seen in the texture and height map: 11 square ones with four buttresses, at the memory receptacles, and 5 round ones with four posts, at the promyvion_exit markers. I added them because people find their way by them. They have no fill, as they are part of the floor. To be without them, remove the ids platform-* and round-platform-* in decor.svg.",
+   "applies_to": {
+    "box": [
+     470,
+     370,
+     1645,
+     1740
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spire-landmark",
+   "text": "The game map shows the Spire of Dem only as a dark violet stain without lines. Its outline, sixteen sides and about 60 px in radius, comes from the texture and height map; the inner rings are simplified. It is filled with paper, as the game map has no gold there.",
+   "applies_to": {
+    "box": [
+     1028,
+     1092,
+     1148,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spire-label",
+   "text": "The exit arrow stands on the neck before the Spire and not at the faded south end of the island: the way ends at the Spire's door on the north side. It is slanted by 10 degrees on purpose, to keep off the grid line (F006). The name stands under the island, about 200 px from the arrow and without a leader, because on the island it would cross the Spire and the walls.",
+   "applies_to": {
+    "box": [
+     974,
+     1028,
+     1202,
+     1332
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mills-and-rings",
+   "text": "The game map does not show the four mill towers (F004) and the three rings behind the doors (F005) either. Position and size come from their gaps in the walkable floor.",
+   "applies_to": {
+    "box": [
+     500,
+     530,
+     1515,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "068ff4cd463f4f70b5d43b3c86bddb35603e8264",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   },
+   "outputs": {
+    "decor.svg": "2c92d566e6c55612198501d466da0ef87985a0db",
+    "labels.json": "45dc2048f028dafac7f5a8bb185c7ffdc6d7dc9c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "85c364ea2cda7e4eb5147955cf2e128a54e575b1",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   },
+   "outputs": {
+    "decor.svg": "2c6cc9f1815c54a82dbe02459dacec1f27e9060c",
+    "labels.json": "ff1bf239d45b9b80ea15af8927a900124c7bcf6f"
+   }
+  }
+ ]
+}

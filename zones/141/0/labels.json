@@ -1,0 +1,149 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     660,
+     1007
+    ]
+   },
+   "arrow": {
+    "angle": 180,
+    "gap": 10,
+    "length": 84
+   },
+   "id": "exit.zone_line:z3x0",
+   "label": {
+    "align": "right",
+    "offset": [
+     -114,
+     0
+    ],
+    "text": "Ghelsba Outpost",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 140
+   },
+   "note": "exits.json: the exit label compose generates (rid:z3x0>z3w5); arrow starts at the end of the drawn road",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1368,
+     1011
+    ]
+   },
+   "arrow": {
+    "angle": -36,
+    "gap": 14,
+    "length": 74
+   },
+   "id": "exit.zone_line:z3x2",
+   "label": {
+    "align": "left",
+    "offset": [
+     112,
+     -83
+    ],
+    "text": "Yughott Grotto",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 142
+   },
+   "note": "exits.json: the exit label compose generates (rid:z3x2>z3y1, z3x4>z3y3); one label for z3x2 and z3x4 (E-05), between the two ways",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1030,
+     1212
+    ]
+   },
+   "arrow": {
+    "angle": 80,
+    "gap": 8,
+    "length": 66
+   },
+   "id": "exit.zone_line:z3x6",
+   "label": {
+    "align": "center",
+    "offset": [
+     12,
+     105
+    ],
+    "text": "Yughott Grotto",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 142
+   },
+   "note": "exits.json: the exit label compose generates (rid:z3x6>z3y5); arrow starts at the end of the drawn tunnel; name south of the terrace, clear of its walls",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1382,
+     845
+    ]
+   },
+   "arrow": {
+    "angle": 38,
+    "gap": 14,
+    "length": 74
+   },
+   "id": "exit.zone_line:z3x4",
+   "label": {
+    "align": "left",
+    "offset": [
+     98,
+     83
+    ],
+    "text": "",
+    "valign": "middle",
+    "wrap": 320
+   },
+   "link": {
+    "zone": 142
+   },
+   "note": "exits.json: second arrow to the shared label of z3x2 (rid:z3x4>z3y3)",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "id": "elevator",
+   "type": "building",
+   "anchor": {
+    "map": [
+     966,
+     868
+    ]
+   },
+   "label": {
+    "text": "Elevator",
+    "offset": [
+     -6,
+     -125
+    ],
+    "align": "center"
+   },
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "note": "brief: the handoff \"lift\" asks for the label Elevator; the game map prints none. Above the plank bridge, as there is no free land nearer that keeps clear of the grid line y=832"
+  }
+ ],
+ "units": "px"
+}

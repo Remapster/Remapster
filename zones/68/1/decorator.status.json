@@ -1,0 +1,190 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0cebd21648d653bd312de0d734c0a574a256372a",
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aabcd237ca277473f27581db2610504fb4f1bd42",
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basin-water",
+   "text": "The pit in the stone platform is drawn as a basin with water. The game map does not show it. In the 3D view its bottom looks the same as the west pond (dark, flat, with floating leaves), and the data flags it as water. It is on the landmarks layer, with paper under the wash, because the floor runs on under it and would hide the water layer. If the floor is cut out there, the wash can move to the water layer.",
+   "applies_to": {
+    "box": [
+     1048,
+     1112,
+     1064,
+     1128
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-west-bank",
+   "text": "The wash of the west pond fills the whole outline the cartographer drew. In the data a strip of steep bank about 10 px wide on its west side, (716, 1040) to (726, 1055), is not water. The game map paints most of that strip green too, and left bare it would look like floor with no way to it.",
+   "applies_to": {
+    "box": [
+     714,
+     1033,
+     748,
+     1060
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-plain",
+   "text": "The ways that climb between the lower and the upper caves have no stair lines: their texture shows no treads, so they are ramps. The only stairs are the steps on the four sides of the stone platform.",
+   "applies_to": {
+    "box": [
+     790,
+     900,
+     1190,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "clutter-left-out",
+   "text": "The thin broken pillars, fallen trunks and shallow hollows in the great cave are not drawn: they are small and the game map shows none. The six large pillars are in the floorplan.",
+   "applies_to": {
+    "box": [
+     925,
+     1044,
+     1128,
+     1196
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-exit-anchor",
+   "text": "The anchor of the east exit label is 18 px north of the zone line on purpose: the drawn way ends at about (1314, 910), and the arrow starts there.",
+   "applies_to": {
+    "box": [
+     1276,
+     900,
+     1424,
+     936
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-arrows",
+   "text": "The three red arrows are 10 % smaller than the stencil (L-07) and turned alike, so that each head has room before the far wall of the small chambers. Each crosses its ledge near the middle.",
+   "applies_to": {
+    "box": [
+     860,
+     935,
+     1220,
+     1085
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0cebd21648d653bd312de0d734c0a574a256372a",
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   },
+   "outputs": {
+    "decor.svg": "1e383f75be081831dca8f2cc512ce3ef8d69bb15",
+    "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aabcd237ca277473f27581db2610504fb4f1bd42",
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   },
+   "outputs": {
+    "decor.svg": "712fdab87fb7c1335292843d8ad18b7e5bddb29d",
+    "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc"
+   }
+  }
+ ]
+}

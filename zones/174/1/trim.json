@@ -1,0 +1,163 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnel",
+   "why": "the whole tunnel as one walks it, with the upper terrace whole up to its fence",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      247,
+      238,
+      266,
+      250
+     ],
+     "h": [
+      8,
+      16
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave ceiling and the overhang of its walls"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:126",
+      "0:127",
+      "0:129"
+     ],
+     "why": "the three large boulders across the north hall: whole, not sliced open by the cut"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:126",
+      "0:127",
+      "0:129"
+     ],
+     "why": "tops of the boulders in the north hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      277.8,
+      225.4,
+      280.8,
+      230.6
+     ],
+     "h": [
+      15.85,
+      16.85
+     ],
+     "why": "top of a rock bulge in the wall, over the floor at its foot"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.2,
+      257.4,
+      266.2,
+      262.6
+     ],
+     "h": [
+      25.85,
+      26.85
+     ],
+     "why": "top of a rock bulge in the wall, over the floor at its foot"
+    }
+   ]
+  },
+  {
+   "name": "under-terrace",
+   "why": "the lower way where it runs on under the lip of the terrace",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      240,
+      190,
+      330,
+      256
+     ],
+     "h": [
+      8,
+      15.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the ceiling, and the lip of the terrace over the lower way"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:126",
+      "0:127",
+      "0:129"
+     ],
+     "why": "the three large boulders across the north hall: whole, not sliced open by the cut"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      248,
+      204,
+      253.2,
+      208.2
+     ],
+     "h": [
+      10,
+      11.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      255,
+      205.6,
+      259.4,
+      209.4
+     ],
+     "h": [
+      10,
+      11.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      259,
+      210.2,
+      263.2,
+      213.8
+     ],
+     "h": [
+      10,
+      11.8
+     ]
+    }
+   ]
+  }
+ ]
+}

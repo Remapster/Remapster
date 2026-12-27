@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "6166267269ef5b93af618ebc9cceeb121b512bd6",
+      "drawing.svg": "3ae559b9a73db5e9a5b1be427f6009ceec3d8c43",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c3e358f05dbbff0ecdec8d29b58647b0c5f43ed2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "I-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The long climb in the east tunnel has one flat tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "b25eb61366e1a1d8ab3a402f500d578fa6a1529e",
+      "walkable.geojson": "4320125f43cad9e4dcf54c2892df668f97ef93fc"
+     },
+     "cartographer": {
+      "edges.geojson": "9a8d123b776e71874a9403b97c3817ec768d9670",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "b25eb61366e1a1d8ab3a402f500d578fa6a1529e",
+      "trim.json": "227bd77586538c0c4c532f7e40a2274215aaa66e",
+      "walkable.geojson": "4320125f43cad9e4dcf54c2892df668f97ef93fc"
+     },
+     "decorator": {
+      "drawing.svg": "3ae559b9a73db5e9a5b1be427f6009ceec3d8c43",
+      "edges.geojson": "9a8d123b776e71874a9403b97c3817ec768d9670",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "b25eb61366e1a1d8ab3a402f500d578fa6a1529e",
+      "trim.json": "227bd77586538c0c4c532f7e40a2274215aaa66e",
+      "walkable.geojson": "4320125f43cad9e4dcf54c2892df668f97ef93fc"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

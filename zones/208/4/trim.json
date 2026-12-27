@@ -1,0 +1,188 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the built halls and corridors, and the hall floor that lies over the cave",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "h": [
+      -9,
+      4
+     ],
+     "box": [
+      144,
+      219,
+      248,
+      235
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      -25,
+      -1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      205,
+      115,
+      300,
+      160
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      110,
+      55,
+      215,
+      185
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247,
+      183,
+      372,
+      362
+     ],
+     "h": [
+      5,
+      8.7
+     ],
+     "why": "wall cornices and door heads 6 to 8 yalm over the level hall floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      284,
+      358,
+      303.5,
+      389
+     ],
+     "h": [
+      5,
+      6.7
+     ],
+     "why": "the same cornice, along the south corridor before it climbs"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      315,
+      315,
+      337,
+      358
+     ],
+     "h": [
+      18.5,
+      25
+     ],
+     "why": "the same cornice over the upper end of the climbing corridor, whose floor is at 16 at most"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      144,
+      219,
+      248,
+      235
+     ],
+     "h": [
+      5,
+      9
+     ],
+     "why": "cornice and pillar heads of the west hall, floor at 0"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ari_*"
+     ],
+     "why": "the cave tunnels with their rocks: shown by the caves trim"
+    }
+   ]
+  },
+  {
+   "name": "caves",
+   "why": "the natural tunnels below, also where they run on under the hall",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      -25,
+      -1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "h": [
+      -25,
+      -9
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      205,
+      115,
+      300,
+      160
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      110,
+      55,
+      215,
+      185
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roofs, and the hall over the tunnel"
+    },
+    {
+     "op": "drop",
+     "box": [
+      247,
+      183,
+      373,
+      391
+     ],
+     "h": [
+      -3,
+      30
+     ],
+     "why": "the ring hall and the corridors: shown by the halls trim, no cave floor under them"
+    }
+   ]
+  }
+ ]
+}

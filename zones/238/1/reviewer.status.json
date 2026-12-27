@@ -133,6 +133,87 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #359",
+   "new_remarks": [
+    "decorator:pond-green-water",
+    "decorator:labels-as-before"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "877a75e9ef90abc2d8c41cbc7d67e9a836a241eb",
+      "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+      "labels.json": "fa64e63dcb993d3560be2cbf9ee4b8f236f7c1a3",
+      "map.svg": "888e686615ab9584863aeb76e406be59742c5036"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "J-12/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "River banks turn into a thin light-brown line at the data's edge"
+      }
+     ],
+     "remarks": {
+      "decorator:labels-as-before": "cd4e42492cb6",
+      "decorator:pond-green-water": "7aa2aad164ec"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:pond-green-water",
+     "decorator:labels-as-before"
+    ],
+    "remarks": {
+     "decorator:pond-green-water": "7aa2aad164ec",
+     "decorator:labels-as-before": "cd4e42492cb6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+      "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+      "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+     },
+     "cartographer": {
+      "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
+      "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+      "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+      "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+      "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+     },
+     "decorator": {
+      "decorator.feedback.json": "76855c66a62eb8638506c35ae484d4c9dc27eb30",
+      "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+      "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
+      "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+      "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+      "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+      "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -155,6 +236,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 3 started: regeneration ticket #359; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

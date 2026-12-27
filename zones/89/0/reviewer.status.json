@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ccee68e9f188693a4ef952d116be55c7506009d3",
+      "drawing.svg": "915f28caacccd8a8515cd619f342330c758d4690",
+      "labels.json": "2f78a272035a2ccb39e1e1395f95254cbb9b9ea3",
+      "map.svg": "4ac5ec65ae1a080ee752178e0018c38e322139fa"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-5/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The cave's mouth in Witchfire Glen looks shut"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-5/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The floor's angular holes cut into the edges of the ponds"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-7/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "hill-3's foot touches the field's wall"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-10/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The hut under the north wall of the south field is not drawn"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "E-12/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The hut's porch is not drawn"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "F-13/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The wooden bridge has the floor of grass"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "9b6a99459e8a78a103bb9d5275f27a81b6178ab1",
+      "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134",
+      "labels.json": "2f78a272035a2ccb39e1e1395f95254cbb9b9ea3",
+      "map.svg": "c489ea46630d038bf6a9fc8e2bcdee7414054f5d"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3163151cbce19da156aee3230854bed5d6c96224",
+      "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+      "walkable.geojson": "80562bbc87384d1d0cebe49ae1b46a2690e263ed"
+     },
+     "cartographer": {
+      "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+      "features.geojson": "3163151cbce19da156aee3230854bed5d6c96224",
+      "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+      "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+      "walkable.geojson": "80562bbc87384d1d0cebe49ae1b46a2690e263ed"
+     },
+     "decorator": {
+      "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134",
+      "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+      "features.geojson": "3163151cbce19da156aee3230854bed5d6c96224",
+      "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+      "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+      "walkable.geojson": "80562bbc87384d1d0cebe49ae1b46a2690e263ed"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

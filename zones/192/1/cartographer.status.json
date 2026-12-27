@@ -1,0 +1,207 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "790bf1e698fae7a6923b8a40df719bb6abd9ec90",
+    "features.geojson": "3d5e43734bb0234d48f2b9ae926e21ae227eb262",
+    "frame.json": "e52601365393828c6e12a118ecfa034050ddae14",
+    "trim.json": "b535f200f8bfa228168ca006e46bffd7c7fd7b47",
+    "walkable.geojson": "6dd9cfead54738d26f097315665f427b67ce0ba3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "entrance-end",
+   "text": "The map's floor ends at the exit line z5c4 on the upper stairs (x 1134), and the way beyond goes on west to x 1102, about as far as the game map draws it. The data has more floor past the exit (west, then north to 1056,832). It is left out on purpose: people change zone before they get there.",
+   "applies_to": {
+    "box": [
+     1048,
+     828,
+     1140,
+     874
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platforms",
+   "text": "Six raised platforms with a magic device, 2.5 yalms high, are drawn as a ledge on three sides. The fourth side, with the steps, is open. They stand free: they are not bars across the hall, as the brief's 'crosses the floor' says, and nothing runs under them, so there is no dashed line. The short fronts beside the steps are left out, as they would close the opening at this scale. The game map does not draw the platforms.",
+   "applies_to": {
+    "box": [
+     912,
+     984,
+     1200,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-steps",
+   "text": "Steps lead up to each platform, about 4 px wide and 7 px long: at x 926 to 933 in the two west chambers, 1179 to 1186 in the two east chambers (y 990 to 994 and 1118 to 1122), and in the hall at x 1002 to 1009 and 1103 to 1110 (y 1054 to 1058).",
+   "applies_to": {
+    "box": [
+     912,
+     984,
+     1200,
+     1128
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "long-stairs",
+   "text": "Two long flights, plain floor in the drawing: x 1094 to 1144, y 922 to 934, climbing east from 0 to 8 yalms; and x 1096 to 1146, y 858 to 870, climbing west from 8 to 16. The second one goes on past the exit, so its treads should fade out with the way.",
+   "applies_to": {
+    "box": [
+     1094,
+     856,
+     1148,
+     936
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The four small squares in the hall are solid pillars, about 6 yalms wide, drawn from the data. The game map leaves them out. They are no holes or pits.",
+   "applies_to": {
+    "box": [
+     1024,
+     998,
+     1088,
+     1114
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dome",
+   "text": "A stone dome about 14 px across stands in the middle of the round chamber, at (1120, 1248), with six small devices round it. Nobody walks on it. The floor goes on under it in the drawing: it needs a landmark there. The low ledge round the chamber (about 1 yalm in all) has no line.",
+   "applies_to": {
+    "box": [
+     1100,
+     1228,
+     1140,
+     1268
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-wing",
+   "text": "Everything south of the hall is real floor that the game map does not show. Its door _5c0 looks like plain wall in the game, and _5c5 is a carved stone door. The corridor's west end at x 986 is a solid wall.",
+   "applies_to": {
+    "box": [
+     984,
+     1126,
+     1138,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages",
+   "text": "The north-west and south-west chambers are open to map 192/2 at the doors _5c1 and _5c2. The game map draws both chambers closed.",
+   "applies_to": {
+    "box": [
+     912,
+     940,
+     946,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow",
+   "text": "The label of exit z5c4 starts with its arrow to the east (0 degrees), but the way leaves to the west. On the game map the arrow lies west of the fading corridor, at about y 864, and points west, with the name above it.",
+   "applies_to": {
+    "feature": "z5c4"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "790bf1e698fae7a6923b8a40df719bb6abd9ec90",
+    "features.geojson": "3d5e43734bb0234d48f2b9ae926e21ae227eb262",
+    "frame.json": "e52601365393828c6e12a118ecfa034050ddae14",
+    "trim.json": "b535f200f8bfa228168ca006e46bffd7c7fd7b47",
+    "walkable.geojson": "6dd9cfead54738d26f097315665f427b67ce0ba3"
+   },
+   "outputs": {
+    "drawing.svg": "d2c6ccfc2e41e495daf3948cda82869b6c501ac3"
+   }
+  }
+ ]
+}

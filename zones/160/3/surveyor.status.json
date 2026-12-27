@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.994; all floor 0.994); marked not floor, in none of these shares: 75.1 m.u.² of reached floor: cave.ops[3] 21.2 (the same cloths and banners: nobody stands on them); cave.ops[4] 33.3 (tops of the stone pillars in the low hall, 4 yalms and more high); cave.ops[5] 20.7 (the rock over and beside the grate to map 160/4); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e4a59d6074a3e9789210e20d36ae6a7a7cc71365",
+    "frame.json": "dc91ab38da5d0ab7b333ff8d763c7c22bfd9c080",
+    "walkable.geojson": "133594a39d613cac727e764c6354158db8da2b5e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-drops",
+   "text": "Both north corridors end over the low hall in a drop. The floor falls from about -27 to -32 yalm within a step or two, then slopes down to -36. The lines across the two mouths are real ledges, about (172, 276) and (226, 276) in map units: keep them. By their steepness they look one-way, from the corridor down into the hall. The way back up is the south corridor. The game map draws no line there.",
+   "applies_to": {
+    "box": [
+     170,
+     272,
+     230,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-corridor",
+   "text": "The game map leaves out the corridor at the north-west of the low hall. It is real floor, and its straight end at y 256 is the passage to map 160/4. Draw it.",
+   "applies_to": {
+    "box": [
+     163,
+     255,
+     178,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate",
+   "text": "The narrow doorway on the west of the north chamber is a wooden grate (door _4g1) between rocks, and the passage to map 160/4. The game map leaves it out. The trim removes the lintel rock over it. The opening is about 3 map units wide, y 238.5 to 241.5. The four square blocks beside it are roped rocks standing against the wall, and the two round things east of it are stone lanterns (doors _4g9 and _4ga in the brief): these are no doors and need no opening.",
+   "applies_to": {
+    "box": [
+     216,
+     235,
+     228,
+     245
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "Five standing stone pillars in the middle of the low hall, the tallest about 10 yalms high. Pieces P13, P23, P27 and others in the brief are their tops, not bridges: draw no floor-L1 and no walls-hidden for them. The wall lines catch only two. The pillars stand at about (202, 290.5), (199, 291.3), (197, 288), (204.8, 289.5) and (204.8, 284.5) in map units. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     195,
+     283,
+     207,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hangings",
+   "text": "The trim removes cloths on wooden beams across three corridors, near (280, 240), (232, 256) and (296, 259), and five banners hung in the low hall. All hang overhead and people walk under them; the game map draws none.",
+   "applies_to": {
+    "box": [
+     195,
+     235,
+     301,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "The map has one floor and no crossing ways. All level 1 and 2 pieces in the brief are pillar tops, cloths, banners or the rock over the grate. The dark squares on the floor are only another ground texture, with no edge.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-offset",
+   "text": "The game map's drawing does not line up with the data, and its shapes differ in proportion. Take positions from the trim pictures.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e4a59d6074a3e9789210e20d36ae6a7a7cc71365",
+    "frame.json": "dc91ab38da5d0ab7b333ff8d763c7c22bfd9c080",
+    "walkable.geojson": "133594a39d613cac727e764c6354158db8da2b5e"
+   },
+   "outputs": {
+    "trim.json": "0aa0ebb50603e2d521d70a004b47b8e25c50ad0f"
+   }
+  }
+ ]
+}

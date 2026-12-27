@@ -1,0 +1,271 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bridge-broken",
+   "text": "The east arm of the forked bridge is broken in this zone: the planks between about (1121,830) and (1136,846) have fallen into the pond, a gap of about 4 to 5 yalm. The game map draws it whole. The gap and the torn ends are meant. People reach the Rhinostery over the stone bridge from the lakeside street.",
+   "applies_to": {
+    "box": [
+     1108,
+     808,
+     1156,
+     862
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-shops",
+   "text": "The three shops on the pond are gold on the game map. They have plain floor in the shape of their decks and no outline here (R-06); the gold shapes and their outlines are the decorator's. Only the west shop has a walkway to the street; the game map also draws walkways to the other two and one between the west and middle shops, but the data has none.",
+   "applies_to": {
+    "box": [
+     844,
+     894,
+     1026,
+     984
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rhinostery-gold",
+   "text": "The Rhinostery's two houses, their roof terraces at 9.75 yalm, the footbridge between them and the stairs up along the south house lie inside the gold shape of the game map (R-06). Nothing of them is drawn: the floor at street level runs on under them. North house about (1222,974) to (1339,1030), south house (1222,1084) to (1340,1148), footbridge about (1258,1030) to (1275,1070).",
+   "applies_to": {
+    "box": [
+     1220,
+     972,
+     1342,
+     1150
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs outdoors: a flight on the Rhinostery's south side goes down east from the upper ground (4 yalm) to the lower terrace (1.3 yalm), about x 1242 to 1267, y 1152 to 1171; plain floor is left there. The wall along y 1152 stands above it and is meant to end free at 1250.",
+   "applies_to": {
+    "box": [
+     1240,
+     1150,
+     1270,
+     1172
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grove-yard",
+   "text": "The yard of the Gingerberry Grove house has no way to the road in the data: the data ends at x 576 and the ways between them, which the game map draws further west, have no geometry. Its island is meant. The house is gold on the game map, about (577,787) to (621,890), with a porch on its east side to x 635. The floor west of x 576 and north of y 736 fades out along the game map's lines.",
+   "applies_to": {
+    "box": [
+     536,
+     700,
+     656,
+     932
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end",
+   "text": "The road into Gingerberry Grove fades out at the west where the data ends. The other houses of the grove on the game map have no geometry on either map and are left out.",
+   "applies_to": {
+    "box": [
+     536,
+     1000,
+     600,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet",
+   "text": "The islet in the pond is drawn as the game map draws it. Nobody seems to reach it; its shore keeps the full line because it is coast (S-04).",
+   "applies_to": {
+    "box": [
+     1072,
+     862,
+     1136,
+     939
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-banks",
+   "text": "The banks of the Blacktea River lie outside this map's data. Their shape is measured in the 3D view of the whole zone, to within a few px: down to about y 540 they agree with the game map, further south the river really runs south-east under the ground and ends at (1600,756), while the game map bends it west and ends it near (1540,890). It needs water inside and its name to make sense. The north end is open on purpose, as on the game map.",
+   "applies_to": {
+    "box": [
+     1500,
+     438,
+     1630,
+     760
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Two stone gates cross the ways, at (834,1010) to the grove and at (1030,1090) to the south road. Each is drawn as two short walls with the opening between its piers, about 3 yalm wide. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     815,
+     985,
+     1056,
+     1095
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gardens",
+   "text": "Vegetable beds: about (1075,992) to (1138,1034) on the lakeside street and (1280,917) to (1343,960) on the Rhinostery. No drop of 1 yalm, so no line.",
+   "applies_to": {
+    "box": [
+     1075,
+     915,
+     1344,
+     1036
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wooded-land",
+   "text": "The data counts the wooded banks round the roads and the pond as floor; the game map does not and they are left as paper. The 94/1 passages listed at (969,735), (1221,735) and (1613,735) are such banks and have no floor on purpose. The one real way to 94/1 is the path at (1087,736).",
+   "applies_to": {
+    "box": [
+     576,
+     735,
+     1728,
+     1376
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-end",
+   "text": "The south road ends at the data's edge at y 1376 with no exit or passage there. It fades out from y 1330, as on the game map.",
+   "applies_to": {
+    "box": [
+     876,
+     1326,
+     912,
+     1376
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   },
+   "outputs": {
+    "drawing.svg": "bba250188240165c8579303ae04111d263804ed2"
+   }
+  }
+ ]
+}

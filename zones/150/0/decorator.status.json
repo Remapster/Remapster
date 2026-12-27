@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "68f65b6815859f4468d6222c1b27c1c017276236",
+    "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+    "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+    "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+    "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+    "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-small",
+   "text": "The one-way arrow at the ledge is 0.45 of the stencil's size, against L-06. In its own size it covers the whole chamber and its walls, so that ledge and way are lost, and its head has no room on the low side (E-09). I put the room round the head first.",
+   "applies_to": {
+    "box": [
+     1238,
+     778,
+     1272,
+     834
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tube-halves",
+   "text": "The northeast half of the broken tube has the paper colour, as nobody can get in. The southwest half stays floor, as people can walk in. The brown curve across each half is the hoop round the tube, no barrier. The game map leaves this chamber blank; the shape is from the texture.",
+   "applies_to": {
+    "box": [
+     664,
+     768,
+     746,
+     838
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "black-ground-plain",
+   "text": "The black patch round the crystals is walkable ground, no water and no hole, so nothing marks it. Only the large clump of crystals is drawn, as a stencil at 0.9 size.",
+   "applies_to": {
+    "box": [
+     688,
+     736,
+     736,
+     828
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-markers",
+   "text": "The placed zone icons of z460, z464 and z466 lie on the exit arrows, as the arrows start where the drawn way ends (E-05). The icons are not part of the drawing.",
+   "applies_to": {
+    "box": [
+     920,
+     780,
+     1480,
+     1345
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "68f65b6815859f4468d6222c1b27c1c017276236",
+    "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+    "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+    "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+    "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+    "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+   },
+   "outputs": {
+    "decor.svg": "145d3bd37848c96ee189d7ae7c6a65a11496ab68",
+    "labels.json": "e1953d21360a5ed4585e59a123d1c26cdd0dccd2"
+   }
+  }
+ ]
+}

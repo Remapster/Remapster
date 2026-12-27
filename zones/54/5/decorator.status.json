@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "46ef2ea373df2253f44823b50f437e944bdddd82",
+    "edges.geojson": "bcdf5e9a34617c7105bfcf441240a7950ce496dd",
+    "features.geojson": "965f03249e7a7a3d49728e17f547f2a446fe4836",
+    "frame.json": "390175d12819b218768c1aff91c56435f201bb2b",
+    "trim.json": "af1ccb585f39b52cc7e4461fc8c40f36ecd09092",
+    "walkable.geojson": "0dad9a15c53051b57b79208c7ff02d95f649088d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "decor.svg and labels.json are empty on purpose. The game map shows only the outline of the caves: no names, landmarks or water. The brief lists no exits, only passages, which get no name (E-04).",
+   "applies_to": {
+    "box": [
+     838,
+     844,
+     1212,
+     1170
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-drop-arrow",
+   "text": "The ledge from (1177, 934) to (1180, 953) drops about 3 to 5 yalm, steeply, to the east. E-09 asks for a red arrow at a one-way drop. I tried the stencil: it is 112 px long, the chamber about 50 px wide, so it crossed both outer walls and its head lay outside the cave. It is left out. Whether people can jump down there was not tested in the game.",
+   "applies_to": {
+    "box": [
+     1158,
+     920,
+     1210,
+     954
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-unnamed",
+   "text": "Room 582, six barred cells under two platforms, has no label: neither the game map nor the data names it (N-01, R-07). The plank walls between the cells are left out: the cells are about 6 px wide.",
+   "applies_to": {
+    "box": [
+     844,
+     1092,
+     1014,
+     1114
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-plain",
+   "text": "The ramps of the five platforms are plain sloping planks in 3D, with no steps, and the way down in the east chamber is a slope of rock. No stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     844,
+     1028,
+     1016,
+     1148
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "46ef2ea373df2253f44823b50f437e944bdddd82",
+    "edges.geojson": "bcdf5e9a34617c7105bfcf441240a7950ce496dd",
+    "features.geojson": "965f03249e7a7a3d49728e17f547f2a446fe4836",
+    "frame.json": "390175d12819b218768c1aff91c56435f201bb2b",
+    "trim.json": "af1ccb585f39b52cc7e4461fc8c40f36ecd09092",
+    "walkable.geojson": "0dad9a15c53051b57b79208c7ff02d95f649088d"
+   },
+   "outputs": {
+    "decor.svg": "87d753b92bc4db682055e6883d425ec24c1f2e16",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

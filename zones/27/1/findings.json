@@ -1,0 +1,113 @@
+{
+ "format": "remapster-findings/2",
+ "map": "27/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:38Z",
+   "reviewed": {
+    "decor.svg": "ae76da3af1b5bc06f3065ba81f49d7ac76bbed2b",
+    "drawing.svg": "ab6377c01a99d86d092d23ac669bfe6d3062caaf",
+    "labels.json": "1d62ed46aba1db56b93b0e754c1dc582b506ce76",
+    "map.svg": "fb646f310bfe79c860c7bb7054459194b3b2b359"
+   },
+   "coverage": {
+    "B-4": "passage to 27/2 is open and fades out past the cut, clean",
+    "C-4": "tunnel and its corner join, open to the west, clean",
+    "C-5": "junction open on all sides, walls join, clean",
+    "D-4": "small hall, gutter filled as a pit up to its line, slabs north and west of it stay floor; the two short gutter ends behind them are left out, fine at that size",
+    "D-5": "tunnel bend, walls join, clean",
+    "E-4": "junction open three ways, walls join, clean",
+    "F-4": "passage to 27/2 open and fading past the cut, clean",
+    "E-5": "tunnel bend, clean",
+    "F-5": "tunnel bend, clean",
+    "C-6": "dead end closed by a wall, as in the data, clean",
+    "F-6": "doorway with the rope ladder: the ladder explains the way, but the ledge lies a few px behind the real drop and crowds the jambs, one low finding",
+    "G-6": "hall's north-east corner, clean",
+    "F-7": "hall's south-west corner, clean",
+    "G-7": "south-east doorway: the two short walls into the hall are real masonry piers in the 3D view, stairs lead down into the channel, channel lines fit the picture",
+    "H-7": "dead end closed at the end of the walkways, as on the game map; the pipe behind it is rightly left out",
+    "G-8": "tunnel bend with the dry channel, one line along each side, clean",
+    "H-8": "junction, channel lines open where the arms meet, clean",
+    "G-9": "junction; the walkway reach calls an island is only across the 1 yalm channel, fine",
+    "H-9": "junction, walls and channel lines join, clean",
+    "F-9": "west dead end closed where the walkways stop, as on the game map",
+    "G-10": "south dead end closed where the walkways stop, as on the game map",
+    "I-9": "tunnel bend with the channel, clean",
+    "I-10": "channel ends in stairs at its true east end, clean",
+    "J-10": "entrance hall keeps the game map's shape, the ways west and south are open; the two short lines are the stone blocks beside the gate's ramp",
+    "J-11": "way to Tavnazian Safehold is open and fades out, the arrow starts at its end and the name stands clear below it"
+   },
+   "summary": "The map is clean and easy to follow: every way is open, the shapes match the data and the game map, and the added tunnels to 27/2 are right. Only two blemishes are left, at the rope-ladder doorway and at the ends of four short walls."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-6/c3",
+   "box": [
+    762,
+    760,
+    784,
+    784
+   ],
+   "ids": [
+    "ledge-1",
+    "wall-3",
+    "wall-4"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge and door jambs make a double line at the rope ladder",
+   "text": "ledge-1 runs some 5 px behind the short jambs wall-3 and wall-4, with slivers of floor between them. At normal size the doorway is a dark knot and looks shut. In the texture and the height map the jambs are solid stone with no floor behind them, and the 6 yalm drop lies between them, from about (769, 777) to (777, 769). Right is one ledge there, between the two jambs, with no floor showing behind them, and the tunnel floor reaching up to it. The ladder then starts at that ledge; its place on the hall's side is right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "J-10/b2",
+   "box": [
+    1258,
+    1244,
+    1302,
+    1273
+   ],
+   "ids": [
+    "ledge-t7ee48",
+    "ledge-ta9267",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "short walls that end in the open are cut off square",
+   "text": "The free ends of ledge-t7ee48 and ledge-ta9267, at (1262, 1269) and (1298, 1269), are square at full width. W-10 wants a wall line that ends in the open to taper to a point. All four lines are about 21 px long, shorter than the 28 px compose tapers, which may be why. Also in: G-7, the hall ends of wall-1 and wall-2 at (861, 887) and (887, 861), if they do not count as the two sides of an opening.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

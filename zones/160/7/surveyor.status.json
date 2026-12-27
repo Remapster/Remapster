@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 1.000, upper-tunnel 0.996; all floor 0.996); marked not floor, in none of these shares: 52.6 m.u.² of reached floor: caves.ops[1] 52.6 (cloths hung under the ceiling, over the round cave and across tunnel mouths: nobody walks on them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d3b467ea2c649a1a62024918080449275412233b",
+    "frame.json": "544f0ba07135839a65efb3ab0de67a298f197c84",
+    "walkable.geojson": "b8107ae6dd130428db8494ca5bed9b978efd5a74"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "past-the-exits",
+   "text": "Both high tunnels go on past their zone lines, and players change zone there. West: the line to Yhoator Jungle is at (176, 221), and the data goes on north-west to (160, 171). East: the line to Temple of Uggalepih is at (336, 288), and the data goes on, winding up over the lower caves, to (320, 240). The game map ends both ways at these lines. By the exit rule a short piece past each line is enough. The trims show all of it only because the data counts it as floor.",
+   "applies_to": {
+    "box": [
+     139,
+     171,
+     342,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-tunnel-over-caves",
+   "text": "The upper-tunnel trim shows only the east tunnel, up to and past the exit to Temple of Uggalepih, height 6 to 46, from (320, 304) up. It crosses over the lower caves twice: at (320, 272) over the passage to 160/8, and at (312, 240) over the wide cave. In the caves trim it is cut off at about height 18, so its ragged end at (333, 275) is no wall. The straight ends at (320, 240) and, in the caves trim, at (320, 272) are cuts of the data. The straight end of the upper-tunnel trim at (320, 304) is only where that trim stops: the caves trim shows the way going on.",
+   "applies_to": {
+    "box": [
+     299,
+     232,
+     342,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-ledge",
+   "text": "The way from 160/9 comes in from the south, height 12 to 17, and ends in a hole high in the wall of the round cave, whose floor is at about 4. At the mouth the ground falls about 5 to 7 yalms within a few steps, near (277, 299): people can come down, but not walk up. The line across its mouth is a ledge, not a closed wall. The game map does not draw this way at all.",
+   "applies_to": {
+    "box": [
+     267,
+     292,
+     288,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-pits",
+   "text": "The two white holes in the tunnel floor are real pits with rock sides, no error of the trim. They open into a cave of map 160/9 about 20 yalms below. Floor runs between them as a narrow way. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     244,
+     262,
+     252,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hanging-cloths",
+   "text": "Removed: patterned cloths hung under the ceiling, a cross of them over the middle of the round cave and one over several tunnel mouths. The brief lists them as upper-level pieces P5, P6, P9, P12, P13 and P64; they are neither bridges nor floor. The game map does not draw them. The small post with lanterns under the cross, at (288, 288), stays.",
+   "applies_to": {
+    "box": [
+     206,
+     220,
+     340,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d3b467ea2c649a1a62024918080449275412233b",
+    "frame.json": "544f0ba07135839a65efb3ab0de67a298f197c84",
+    "walkable.geojson": "b8107ae6dd130428db8494ca5bed9b978efd5a74"
+   },
+   "outputs": {
+    "trim.json": "4f8352b41b0342d05de97da4720bba671fe587dc"
+   }
+  }
+ ]
+}

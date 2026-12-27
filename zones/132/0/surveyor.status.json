@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (plateau 1.000, below 0.000)",
+   "failed": {
+    "id": "surveyor-failure-1",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim below shows 0.000 of its floor (goal 0.98)"
+    ],
+    "outputs": "bbaedc58f7ddfa20"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (plateau 1.000, below 0.000)",
+   "failed": {
+    "id": "surveyor-failure-2",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim below shows 0.000 of its floor (goal 0.98)"
+    ],
+    "outputs": "bbaedc58f7ddfa20"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (plateau 1.000, below 0.000)",
+   "failed": {
+    "id": "surveyor-failure-3",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim below shows 0.000 of its floor (goal 0.98)"
+    ],
+    "outputs": "bbaedc58f7ddfa20"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (plateau 1.000, below 0.000)",
+   "failed": {
+    "id": "surveyor-failure-4",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim below shows 0.000 of its floor (goal 0.98)"
+    ],
+    "outputs": "bbaedc58f7ddfa20"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (plateau 0.982, below 1.000; all floor 0.982); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fd5d56dfc30337d87f5a94b1efd67a933e6c6b4d",
+    "frame.json": "838ce277991bbaa7bc3dd0c7f634c0c0f25e3864",
+    "walkable.geojson": "b22a08a57a18fd4301e351effddfb5bbfc18b921"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "rock-counts-as-floor",
+   "text": "The walkable data counts nearly all ground as reached, the rock round the plateau and its tops up to 58 yalm too. Do not take the outline of floor-L0 as the edge of the plateau: follow the approved walls of the original 102/0, the plateau picture and the wall lines. The large pieces of levels 1 to 3, such as P296, P180, P103 and P367, are one rock lying in another, and P284 to P289 are single boulders: no bridges.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels-gone",
+   "text": "The tunnels between the gorges and the cave mouths to Ordelle's Caves are gone in the game: no mesh ri_tua_*, lat_ta_ed2_m or lat_ta_ed3_m is left, and 14 pieces lat_ta_futa_m stand at the old mouths. Take out the covered ways and close the gorge walls there. Pieces stand at (map units) 146,252; 322,219; 198,172; 98,132; 131,182; 182,299; 267,314; 244,214; 203,222; 226,347; 355,170; 379,186; 283,194; 316,190. This covers rows 4, 5 and 7 to 10 of the table.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crag-gone",
+   "text": "The Crag of Holla does not stand here: its site at K-8 is open grass (row 1), seen in 3D and in the plateau trim. Take out its walls and its landmark, and draw plain natural floor.",
+   "applies_to": {
+    "box": [
+     320,
+     240,
+     397,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollow-i7",
+   "text": "A hollow in the rock, open to the north at (283, 210), runs south under the rock to about (284, 216) and ends there. The walkable data counts it as floor people reach, at -12 to -8. Only the trim below shows it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     281,
+     209,
+     286,
+     217
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "below-use",
+   "text": "Use the trim below only for the hollow at I-7. Everywhere else it shows the same ground as plateau, and the bare square around the hollow is where the rock is cut away.",
+   "applies_to": {
+    "box": [
+     278,
+     207,
+     288,
+     217
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rows-not-checked",
+   "text": "Rows 2, 3 and 6 of the table (M-7, I-12, E-3) are rock pieces changed at the border. The trims cut nothing there. I did not compare them with the original, whose geometry I do not have: compare the drawn walls with the plateau picture.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ponds-are-water",
+   "text": "All four patches in the Water table of the brief are ponds, also the three it calls no water. The game map draws each as a small ring with green inside, about 1 to 2 map units south-east of the data, so the table may have looked beside them. Centres in the data (map units): 260,228; 244,220; 372,332; 340,356. Draw them as water, at the place of the data.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hidden-rock",
+   "text": "The cover lists 14 patches of 20 square map units or more that no picture shows. I looked at the ten it gives a place for: in each, a rock tile lies over another. The game map draws no way there, so no trim opens them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-trees",
+   "text": "The small dots in a line round the open ground of K-8 are trees (rat_w07_h) that the plateau trim leaves standing. Lines round them are no walls.",
+   "applies_to": {
+    "box": [
+     310,
+     230,
+     362,
+     290
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fd5d56dfc30337d87f5a94b1efd67a933e6c6b4d",
+    "frame.json": "838ce277991bbaa7bc3dd0c7f634c0c0f25e3864",
+    "walkable.geojson": "b22a08a57a18fd4301e351effddfb5bbfc18b921"
+   },
+   "outputs": {
+    "trim.json": "2fc3586116ea0414c4a09383135877f87b78acaa"
+   }
+  }
+ ]
+}

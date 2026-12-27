@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c6f8d9f81e583e2d7eef18c5f7e1f181556c8f9c",
+    "edges.geojson": "b413a48707618f1618f989318dd4b40a6b202f1e",
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-no-labels",
+   "text": "decor.svg has only its empty groups and labels.json has no entries, on purpose. The game map shows no water, landmark, gold building or place name here, only the title and compass, which mapgen adds. The brief lists no exit to another zone, only two passages to other maps of this zone, and those get no label (E-04).",
+   "applies_to": {
+    "box": [
+     440,
+     780,
+     1320,
+     1204
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-ramp",
+   "text": "No stairs are drawn in the north-east tunnel, although the brief calls the way to 197/15 stairs. It climbs about 16 yalms, but the texture shows bare ground without lines across the climb, so it is a ramp and stays plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     1172,
+     784,
+     1266,
+     870
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nest-things-left-out",
+   "text": "Boulders, web, pale rings, small flowers and the pale round things in the middle chamber are in the data but not on the game map. They are left out as clutter, not landmarks.",
+   "applies_to": {
+    "box": [
+     440,
+     845,
+     1266,
+     1202
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c6f8d9f81e583e2d7eef18c5f7e1f181556c8f9c",
+    "edges.geojson": "b413a48707618f1618f989318dd4b40a6b202f1e",
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   },
+   "outputs": {
+    "decor.svg": "97d4cd7cfd3484a3cf5797070f05a8dbd63d7f85",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

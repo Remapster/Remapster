@@ -1,0 +1,28 @@
+{
+ "format": "remapster-findings/2",
+ "map": "34/1",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:09Z",
+   "reviewed": {
+    "decor.svg": "67bd120912940a3d3d5bc0501efdbbf39d3613c8",
+    "drawing.svg": "46419c8e50bc62261ddd4ca6812a650f915c145d",
+    "labels.json": "00b08c429c19f2bb9dc4e5a92c0c3b337797dd71",
+    "map.svg": "920f985b1ab9413cafc7d0e47fc373550a4d8f5a"
+   },
+   "coverage": {
+    "H-6": "arrow to The Garden of Ru'Hmet starts just past the fading corridor and points north; clear of lines and text",
+    "H-7": "north corridor at its true width and open at its end, two flights of steps in place; the neck at y 946 is real and open (lint's two stubs are its sides, 3 px long because the neck is that narrow)",
+    "G-8": "west corridor straight, open at its end and fading, two flights of steps where the data has them; no name, as the data has no exit there",
+    "H-8": "hall and its two side arms as on the game map, at the data's place. Doors _iyb and _iyc open about 11 px between the lines for a 9.2 px door, _iya about 11 for 12.8: close enough at this scale, and no line crosses a way",
+    "I-8": "east corridor straight, open at its end and fading, two flights of steps where the data has them; no name, as exits.json has none for this passage inside the zone",
+    "H-9": "south corridor level and open at its end; the arrow to Al'Taieu starts just past it and points south, as on the game map"
+   },
+   "summary": "A small, clean map: the entrance hall with its two side arms, as on the game map, and the four corridors the data adds. Walls join, every way is open, both exits are named at the right corridor. Nothing to send back."
+  }
+ ],
+ "findings": []
+}

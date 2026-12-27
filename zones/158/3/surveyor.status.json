@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (floor 0.998; all floor 0.998); marked not floor, in none of these shares: 210.7 m.u.² of reached floor: floor.ops[1] 210.7 (ledges on the walls and on the outer back of the corridor vaults, 2 yalms and more over the highest floor (176): nobody gets there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+    "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+    "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "centre-not-in-picture",
+   "text": "The square in the middle of the hall (px 960,960 to 1088,1088) is blank in the pictures, also untrimmed, because its floor mesh is not in this map's data. It is plain laid floor at 175.4 yalm, level with the hall, and the game map draws it as part of the hall. Draw the floor straight across it: the edge of the square is no wall. The four passages to 158/2 listed in the brief at 175.4 yalm sit in this square and are only where the data was divided, not ways out.",
+   "applies_to": {
+    "box": [
+     240,
+     240,
+     272,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "four-squares-in-hall",
+   "text": "Inside the blank square the walkable floor and the wall lines have four square holes of 6.4 map units. Map 158/2 has four pieces of floor at exactly these places and at the hall's height (175.44 yalm), and the view of the whole zone shows continuous floor there. So they are hall floor given to the other map, not pillars, and the game map draws nothing there. Leave out their four outlines and draw plain floor.",
+   "applies_to": {
+    "box": [
+     243,
+     243,
+     269,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-east-stair-chamber",
+   "text": "The round chamber in the south-east is not on the game map of this floor. It is real floor in this map's data: a landing at 176 yalm and a spiral stair that goes down round its north-west side to 172, where the data stops and the stair goes on in 158/2. No way from it to the hall on this map was found. It is kept in the trim. Whether it belongs on this map or on 158/2 is for the reviewer.",
+   "applies_to": {
+    "box": [
+     288,
+     288,
+     319,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-cut-by-data",
+   "text": "Two spiral stairs go down to 158/2, in the north-east and the south-east chamber. Each ends at a straight north-south edge at u 304 (px 1216), at 172 yalm: that is where the data stops, so no wall belongs there although the wall lines have one. The small pieces of floor in a ring beyond it (u 304 to 319) are the feet of the chamber wall seen past the missing steps, not separate places. The wall lines also miss the north-west wall of the south-east stair and part of the round edge of the well in both chambers.",
+   "applies_to": {
+    "box": [
+     288,
+     193,
+     319,
+     319
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-g10",
+   "text": "The object in the south-west chamber (mesh zil_warp) is a raised round platform with its top at 177.9 yalm, 2.4 over the floor, with arms round it. The game map draws it as a larger and a smaller ring. It stays in the trim and hides about 10 square map units of floor under it. The brief lists its top as piece P5 that crosses the floor: it is no bridge.",
+   "applies_to": {
+    "box": [
+     196,
+     302,
+     210,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-walls-cut",
+   "text": "The walls of the two west corridors lean inward over the floor, so the trim cuts them at 178.2 yalm to show the whole width at the floor. The ledges on the outer back of their vaults (brief pieces P6, P7, P9, P10, 180.7 to 184 yalm) are marked as not floor: draw nothing for them. No shape the game map draws is removed.",
+   "applies_to": {
+    "box": [
+     216,
+     210,
+     233,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+    "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+    "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+   },
+   "outputs": {
+    "trim.json": "2c9416824c09fba434775d1e95a3c3739cd0f16a"
+   }
+  }
+ ]
+}

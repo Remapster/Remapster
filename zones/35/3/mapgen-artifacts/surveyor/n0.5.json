@@ -1,0 +1,4 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the five temple wings and the middle hall, ceilings off",
+   "target": [{"source": "main"}],
+   "ops": [{"op":"notfloor","names":["si_tua_p2"],"why":"x"},{"op":"notfloor","box":[100,115,412,412],"h":[11,18],"why":"x"},{"op": "cut", "above": 0.5, "why": "ceilings and upper walls over the halls and corridors"}]}]}

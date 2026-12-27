@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,22 +17,30 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.993; all floor 0.985); marked not floor, in none of these shares: 108.4 m.u.² of reached floor: tunnel.ops[1] 8.4 (small burrow high in the NW chamber wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[2] 4.4 (small burrow high in the NW chamber north wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[3] 9.9 (small burrow high in the north wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[4] 6.5 (small burrow high in the north wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[5] 4 (small burrow high in the north wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[6] 8.6 (small burrow high in the east chamber NE wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[7] 4.7 (small burrow high in the east chamber east wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[8] 5 (small burrow high in the west chamber west wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[9] 8.4 (small burrow high in the west chamber SW wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[10] 4.9 (small burrow high in the west chamber south wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[11] 8.4 (small burrow high in the west chamber SE wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[12] 8.2 (small burrow high in the south chamber west wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[13] 3 (small burrow high in the south chamber SW wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[14] 13.7 (small burrow high in the south chamber south wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[15] 8.4 (small burrow high in the south chamber SE wall: a dead-end hole nobody can climb to, not on the game map); tunnel.ops[16] 2 (small burrow high in the south chamber east wall: a dead-end hole nobody can climb to, not on the game map); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c2d99a757f55db9e6323cf39f6b0ec6ed3afda38",
+    "walkable.geojson": "439b4c54a9ea2b0d29bf3836343634d73eaad65e"
+   }
   }
  ],
  "handoff": [
   {
    "id": "wall-burrows",
-   "text": "Sixteen small burrows open high in the chamber walls (2 to 10 yalm up). Nobody walks there, the game's map does not draw them, and they are marked notfloor. Black scraps of four remain in the picture, at about (231,222), (236,223), (286,227) and (238,299): draw no floor or wall for them.",
+   "text": "Sixteen small burrows open high in the chamber walls (2 to 10 yalm up), above head height in the 3D views. The game map does not draw them, and they are marked notfloor. Black scraps of four remain in the picture, at about (231,222), (236,223), (286,227) and (238,299): draw no floor, hole or wall for them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "chasm",
-   "text": "The dark holes across the middle of the big chamber are a deep cleft, floor about 7 yalm down: two pits with a rock bridge between them, and floor past them at the outer sides. The game's map draws them as two filled bars. The black rectangles at its north and south ends are the cleft running on under the rock: no floor.",
    "applies_to": {
     "box": [
      250,
@@ -41,25 +49,28 @@
      257
     ]
    },
+   "id": "chasm",
+   "text": "Two pits lie across the middle of the big chamber, at about (256,234) and (256,246), with a rock bridge between them and floor past them at the outer sides. Their bottom is about 7 yalm down and nobody walks there. They are holes, not pools: the data flags the bottom as water, but the 3D view shows dark rock and no water. The game map draws them as two filled bars. The black pieces at (255,225) and (257,255) are the cleft running on under the rock: no floor and no hole there.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "pools",
-   "text": "The soft dark patches along the walls and in the chambers are shallow pools about 1.5 yalm below the zero height, seen as dark water in the 3D view. The brief lists them as water; the game's map mostly does not show them.",
+   "text": "The soft dark patches along the walls and in the chambers are shallow hollows, 1.5 yalm below the zero height, with a flat, dark, blue-green bottom that reads as water in the 3D view. The brief lists them as water; the data does not count their bottom as reached floor. They are not deep pits like the two in the big chamber. The game map shows only the one at the south end.",
    "for": [
-    "cartographer"
+    "cartographer",
+    "decorator",
+    "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "south-pool-walls",
-   "text": "The traced wall lines are missing or broken round the pools at the south end of this chamber. The chamber wall runs behind the pools: take it from the texture and height pictures.",
    "applies_to": {
     "box": [
      210,
@@ -68,6 +79,8 @@
      302
     ]
    },
+   "id": "south-pool-walls",
+   "text": "The traced wall lines are missing or broken round the pools at the south end of this chamber. The chamber wall runs behind the pools: take it from the texture and height pictures.",
    "for": [
     "cartographer"
    ],
@@ -85,13 +98,14 @@
   },
   {
    "id": "open-ends",
-   "text": "The passages end in a straight cut at (160,240) and (288,208): that is the edge of this map's data. The game's map draws both going on a little further north. The brief lists no exits. Leave both ends open.",
+   "text": "The two straight cuts are passages to other maps of this zone, not walls and not exits to another zone: (160,240) goes on north to map 173/2, (288,208) north to map 173/1. The geometry of the whole zone shows both tunnels running on past the cut, to about (160,222) and (288,190), and the game map draws them on too. An earlier note that no geometry stands behind them is wrong. Leave both ends open.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "removed-shapes",

@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9c8dd7a81dfb7e5e99c9d860b73e4af1572259ba",
+    "edges.geojson": "689356ea3f6007e7e4f165b6003ff679a33e423e",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "103e97349f224356a772aea9559ac345c6902800",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "1841d8e6607c968ba0549c872a528db6fb5133d8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "19a16933eae8069d8315385d150b6e164c3da8cb",
+    "edges.geojson": "689356ea3f6007e7e4f165b6003ff679a33e423e",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "103e97349f224356a772aea9559ac345c6902800",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "1841d8e6607c968ba0549c872a528db6fb5133d8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-arrow-hall",
+   "text": "No red arrow at the four short ledges beside the rock bridge: the data does not show whether people can jump down to the hall. None at the wall at (957,1375) either: the game has a climbing point there, so it may work both ways.",
+   "applies_to": {
+    "box": [
+     1184,
+     864,
+     1244,
+     924
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cirdas-label",
+   "text": "The game map prints no name at the way to Cirdas Caverns. The name is from the exits data.",
+   "applies_to": {
+    "box": [
+     1250,
+     1176,
+     1610,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-on-landmarks",
+   "text": "The pool is on the drawing layer landmarks, not water. The cartographer has cut it out of the floor, but on water compose's ground tone (ground.edge) still covers the small hole and the pool does not show at all.",
+   "applies_to": {
+    "box": [
+     1000,
+     580,
+     1032,
+     602
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-along-tunnels",
+   "text": "The eight red arrows run along the tunnels, not square to the slanted ledges: square to them, the heads would lie on rock. They are 10 % smaller than the stencil, as a group; the wings are as wide as the tunnels and touch the walls in places. one-way-w1 is mirrored, so that its bow follows the bend of its tunnel.",
+   "applies_to": {
+    "box": [
+     530,
+     640,
+     1200,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9c8dd7a81dfb7e5e99c9d860b73e4af1572259ba",
+    "edges.geojson": "689356ea3f6007e7e4f165b6003ff679a33e423e",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "103e97349f224356a772aea9559ac345c6902800",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "1841d8e6607c968ba0549c872a528db6fb5133d8"
+   },
+   "outputs": {
+    "decor.svg": "9aa9d5b6107b48b098f85eae4665c64300dbe77c",
+    "labels.json": "0089caf01f284b4100149ebd8dfadea21b8e5aee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "19a16933eae8069d8315385d150b6e164c3da8cb",
+    "edges.geojson": "689356ea3f6007e7e4f165b6003ff679a33e423e",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "103e97349f224356a772aea9559ac345c6902800",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "1841d8e6607c968ba0549c872a528db6fb5133d8"
+   },
+   "outputs": {
+    "decor.svg": "d53f79d10eb9e955ade9ed49a38b3ac6fafdea3f",
+    "labels.json": "0089caf01f284b4100149ebd8dfadea21b8e5aee"
+   }
+  }
+ ]
+}

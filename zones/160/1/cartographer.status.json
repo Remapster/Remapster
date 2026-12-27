@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c3fcab94a192b8e2d073413e2292d65bf391cf3b",
+    "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+    "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+    "trim.json": "2bbc7a2b8412fa62eb6267aa2c9a874c5d884913",
+    "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cloister-ledge",
+   "meant": true,
+   "text": "The line across the tunnel mouth at (1260, 1105) is a ledge: the floor falls from about -9 to -15 yalms into the great hall. People coming from the Cloister of Tides drop down here and, by the heights, cannot climb back, so the exit z4ge is cut off from the other exits on purpose. Taken from the heights, not tried in the game. It wants a one-way arrow (E-09), pointing from the tunnel into the hall.",
+   "applies_to": {
+    "box": [
+     1244,
+     1084,
+     1282,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cloister-exit-cut-off",
+   "meant": true,
+   "text": "The exit z4ge is reached over the one-way ledge only. The game map leaves this tunnel out; it is real floor and is drawn.",
+   "applies_to": {
+    "box": [
+     1380,
+     1140,
+     1436,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond",
+   "text": "The bare part at the west end is the pond, left out of the floor for the water. Water area: from the wall at (797, 1288) along the floor's edge (790,1302) (777,1310) (770,1319) (770,1331) (775,1338) (772,1346) (764,1349) (746,1348) (738,1352) (731,1363) to the wall at (720,1368), then along the wall round the cave mouth at (680, 1346), which is under water on the game map too. The shore has no line yet: a pond's edge is the decorator's.",
+   "applies_to": {
+    "box": [
+     676,
+     1280,
+     800,
+     1370
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-huts",
+   "text": "Each round hut has a ring of 8 pillars, about 3 yalms wide each, and a lantern pillar in the middle, at (576, 640) and (1216, 1664). The pillars are left out as on the game map; the floor is open between them. The lantern pillar could be a landmark.",
+   "applies_to": {
+    "box": [
+     516,
+     580,
+     636,
+     700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lantern-doors",
+   "text": "The doors _4gd to _4gi are parts of the lantern pillars, and the way to 160/0 at (1216, 1664) is the pillar too, by the surveyor's note. No wall and no opening is drawn for them.",
+   "applies_to": {
+    "box": [
+     1192,
+     1640,
+     1240,
+     1688
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-under-hut",
+   "text": "The tunnel to map 3 at (1280, 1664) lies about 10 yalms lower and runs partly under the south round hut: the hut's wall is solid over it and the tunnel's west wall is dashed under the hut. The game map draws the two apart. South of (1280, 1664) the short way past the passage is drawn narrower than it is, x 1276 to 1298 in place of 1262 to 1298: only the part that is clear of the hut, so that its end stays open.",
+   "applies_to": {
+    "box": [
+     1254,
+     1630,
+     1304,
+     1700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "close-tunnels",
+   "text": "Where two tunnels pass close by each other, two walls run side by side with a thin strip of rock between, at (757, 1078), (1034, 1334) and (1290, 1078). The ways do not join there.",
+   "applies_to": {
+    "box": [
+     1254,
+     1060,
+     1310,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c3fcab94a192b8e2d073413e2292d65bf391cf3b",
+    "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+    "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+    "trim.json": "2bbc7a2b8412fa62eb6267aa2c9a874c5d884913",
+    "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+   },
+   "outputs": {
+    "drawing.svg": "b73ccd072f461abe4394718128e9c7efa764a1db"
+   }
+  }
+ ]
+}

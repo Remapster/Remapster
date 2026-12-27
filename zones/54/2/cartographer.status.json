@@ -1,0 +1,352 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cove-mouth",
+   "text": "The Talacca Cove zone line lies across the tunnel at (864, 1380), so the map's floor ends there. The tunnel's bend past it, up to x 880, is in context and fades out; the last piece of the tunnel, to (912, 1408), is left out on purpose. The hand-placed zone marker (853, 1420) lies on the bend.",
+   "applies_to": {
+    "box": [
+     840,
+     1376,
+     916,
+     1426
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "caves-floor",
+   "text": "Chambers and tunnels that the game map leaves out. They are floor with walls, not a room: room 578 is only the piece at the door _jia, which people walk through, so its empty group was removed. The way narrows at the door on purpose.",
+   "applies_to": {
+    "box": [
+     964,
+     994,
+     1136,
+     1142
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-ledge",
+   "text": "The line inside the west chamber is a ledge round a raised part, about 3 yalms high. Its north end is open on purpose: the ground slopes down there.",
+   "applies_to": {
+    "box": [
+     966,
+     1014,
+     996,
+     1052
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-lobes",
+   "text": "Two rocks 12 to 15 yalms high at the shore, closed outlines with no floor. They are not holes and get no fill of water.",
+   "applies_to": {
+    "box": [
+     950,
+     736,
+     982,
+     774
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-lobe-east",
+   "text": "The same rock as at (965, 756): closed outline, no floor, no hole.",
+   "applies_to": {
+    "box": [
+     1192,
+     1128,
+     1224,
+     1162
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-loops",
+   "text": "Thin stone loops over the sea, at (955, 930) and (1222, 1088). The game map draws both. Inside them is sea.",
+   "applies_to": {
+    "box": [
+     946,
+     910,
+     966,
+     952
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-loop-east",
+   "text": "The second stone loop. Inside it is sea.",
+   "applies_to": {
+    "box": [
+     1208,
+     1072,
+     1232,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "planks",
+   "text": "A plank bridge joins the west islet to the path at one level: plain floor in the drawing. More planks lie in the floor at about (1064, 1172) and (995, 1290).",
+   "applies_to": {
+    "box": [
+     1008,
+     760,
+     1040,
+     778
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-stacks",
+   "text": "Free rock stacks in the sea, not drawn by the cartographer: (892, 684), 22 yalms high, and (948, 900), 36 yalms high. They could be landmarks.",
+   "applies_to": {
+    "box": [
+     878,
+     668,
+     962,
+     914
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-shore",
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     704,
+     1088,
+     806,
+     1236
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-tip",
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
+   "applies_to": {
+    "box": [
+     704,
+     1062,
+     742,
+     1108
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-tip",
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
+   "applies_to": {
+    "box": [
+     900,
+     606,
+     948,
+     636
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-tip",
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
+   "applies_to": {
+    "box": [
+     1177,
+     812,
+     1218,
+     858
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-tip",
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
+   "applies_to": {
+    "box": [
+     958,
+     1452,
+     988,
+     1501
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-north",
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     968,
+     1190,
+     1018,
+     1242
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-south",
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     1032,
+     1383,
+     1082,
+     1434
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   },
+   "outputs": {
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631"
+   }
+  }
+ ]
+}

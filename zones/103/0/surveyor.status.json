@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,6 +17,16 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (dunes 1.000; all floor 1.000); marked not floor, in none of these shares: 93.8 m.u.² of reached floor: dunes.ops[1] 22.3 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[2] 20.3 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[3] 12.8 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[4] 12.7 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[5] 12.5 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); dunes.ops[6] 13.3 (grass hilltop over a tunnel mouth, up a cliff nobody climbs); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   }
   }
  ],
  "handoff": [
@@ -31,8 +41,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel-west-beach",
-   "text": "Tunnel from the northwest dunes (mouth about 107,196) to the west beach (mouth about 91,219). The game map does not show it: a covered way. Its roof and the hill over its mouths are cut away in the trim.",
    "applies_to": {
     "box": [
      90,
@@ -41,6 +49,8 @@
      222
     ]
    },
+   "id": "tunnel-west-beach",
+   "text": "Tunnel from the northwest dunes (mouth about 107,196) to the west beach (mouth about 91,219). The game map does not show it: a covered way. Its roof and the hill over its mouths are cut away in the trim.",
    "for": [
     "cartographer",
     "reviewer"
@@ -49,8 +59,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel-konschtat",
-   "text": "Tunnel between the southeast dunes (mouth about 356,293) and the area with the Konschtat Highlands exit (mouth about 372,300). The game map does not show it: a covered way. Roof and hill cut away in the trim.",
    "applies_to": {
     "box": [
      355,
@@ -59,6 +67,8 @@
      310
     ]
    },
+   "id": "tunnel-konschtat",
+   "text": "Tunnel between the southeast dunes (mouth about 356,293) and the area with the Konschtat Highlands exit (mouth about 372,300). The game map does not show it: a covered way. Roof and hill cut away in the trim.",
    "for": [
     "cartographer",
     "reviewer"
@@ -67,8 +77,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel-gustav",
-   "text": "Tunnel from the west beach (mouth about 58,245) that ends at about 68,250. The exit to Gustav Tunnel (z2v6) lies on it, at 62,252. Roof and hill cut away in the trim.",
    "applies_to": {
     "box": [
      52,
@@ -77,6 +85,8 @@
      254
     ]
    },
+   "id": "tunnel-gustav",
+   "text": "Tunnel from the west beach (mouth about 58,245) that ends at about 68,250. The exit to Gustav Tunnel (z2v6) lies on it, at 62,252. Roof and hill cut away in the trim.",
    "for": [
     "cartographer",
     "reviewer"
@@ -85,8 +95,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel-stubs",
-   "text": "Two short tunnels off the bays, with mouths at about 163,287 and 291,294. Both end blind in the data, and no exit is listed there. Roofs and the hill over them are cut away: the pale gaps beside them are cut hill, not floor.",
    "applies_to": {
     "box": [
      152,
@@ -95,6 +103,8 @@
      292
     ]
    },
+   "id": "tunnel-stubs",
+   "text": "Two short tunnels off the bays, with mouths at about 163,287 and 291,294. Both end blind in the data, and no exit is listed there. Roofs and the hill over them are cut away: the pale gaps beside them are cut hill, not floor.",
    "for": [
     "cartographer",
     "reviewer"
@@ -103,8 +113,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel-stub-siren",
-   "text": "The second of the short tunnels, east of Siren Sands: see tunnel-stubs.",
    "applies_to": {
     "box": [
      290,
@@ -113,6 +121,8 @@
      300
     ]
    },
+   "id": "tunnel-stub-siren",
+   "text": "The second of the short tunnels, east of Siren Sands: see tunnel-stubs.",
    "for": [
     "cartographer",
     "reviewer"
@@ -121,8 +131,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "west-beach-not-on-game-map",
-   "text": "The beach in the west is real floor, reached by the tunnel, but the game map leaves it out.",
    "applies_to": {
     "box": [
      44,
@@ -131,6 +139,8 @@
      260
     ]
    },
+   "id": "west-beach-not-on-game-map",
+   "text": "The beach in the west is real floor, reached by the tunnel, but the game map leaves it out.",
    "for": [
     "cartographer",
     "reviewer"
@@ -149,8 +159,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "siren-shore-line",
-   "text": "The wall preview has no line along the cliff on the east side of the southeast bay, about 292,299 to 303,316. The cliff is there in the picture.",
    "applies_to": {
     "box": [
      284,
@@ -159,6 +167,8 @@
      320
     ]
    },
+   "id": "siren-shore-line",
+   "text": "The wall preview has no line along the cliff on the east side of the southeast bay, about 292,299 to 303,316. The cliff is there in the picture.",
    "for": [
     "cartographer"
    ],
@@ -166,8 +176,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "outpost",
-   "text": "The dark block at 242,234 is the guard house of the outpost, with its watchtower at 243,239. Both are kept, as the game map names the outpost.",
    "applies_to": {
     "box": [
      237,
@@ -176,6 +184,8 @@
      240
     ]
    },
+   "id": "outpost",
+   "text": "The dark block at 242,234 is the guard house of the outpost, with its watchtower at 243,239. Both are kept, as the game map names the outpost.",
    "for": [
     "cartographer",
     "decorator",
@@ -193,6 +203,44 @@
    ],
    "by": "surveyor",
    "at": "2026-12-23"
+  },
+  {
+   "id": "sea-data-end-south",
+   "applies_to": {
+    "box": [
+     152,
+     278,
+     296,
+     336
+    ]
+   },
+   "text": "The sea bed of the two bays stops in straight steps at y 328 (x 152 to 240) and y 336 (x 240 to 296), and at x 152 and 296. That is only the end of the data, no shore. The pale grey band along it is a higher sea bed, no beach. The game map has the Sea of Zafmlug going on from there to the west and south edges of the map, so its extent and its coast past these lines come from the game map.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-data-end-west",
+   "applies_to": {
+    "box": [
+     16,
+     176,
+     64,
+     280
+    ]
+   },
+   "text": "The sea bed off the west beach stops in straight steps, at x 16 at the furthest, and at y 176 and about y 280. That is the end of the data, no shore, and the pale grey band along it is no beach. The game map draws no sea and no coast here, so how far this water goes on north and south is not known from the game map or the data.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

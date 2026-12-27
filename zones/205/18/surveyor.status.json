@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.988; all floor 0.988); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-end-open",
+   "text": "The tunnel's west end at x 176 is open, not a wall: the zone's data has no floor and no geometry past it at this height. brief.md lists no passage there, and none was found. The exit to the Cloister of Flames (z5p4) stands further back, in the middle of the south-going tunnel at about (225, 184); the game map fades this branch out at about x 208. The trim shows the floor to its true end.",
+   "applies_to": {
+    "box": [
+     176,
+     150,
+     235,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crater-not-in-data",
+   "text": "The game map draws a pale round crater with a gold middle south of the tunnel, about (224, 254) to (294, 322). No trim removed it: this map's data ends at y 240, at the passage to 205/16, and has no crater in it. In the whole zone's data there is a large lava crater to the south, seen through the tunnel's mouth. Whether to draw it as a pale outline, after the game map, is open.",
+   "applies_to": {
+    "box": [
+     222,
+     240,
+     296,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bank-gap",
+   "text": "The small white notch in the west side at about (220, 172) is where the cut took a leaning piece of rock, not a hole in the floor. The floor runs on there; the wall line passes it correctly.",
+   "applies_to": {
+    "box": [
+     217,
+     168,
+     223,
+     177
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-lumps",
+   "text": "Small spurs and jogs in the wall lines at about (200, 158), (222, 184), (259, 200) and (244, 221) follow low rock lumps at the foot of the walls. They are no side ways or walls across the tunnel. All walls here are natural rock.",
+   "applies_to": {
+    "box": [
+     176,
+     150,
+     272,
+     240
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   },
+   "outputs": {
+    "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0"
+   }
+  }
+ ]
+}

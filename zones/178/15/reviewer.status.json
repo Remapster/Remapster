@@ -1,0 +1,373 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+      "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+      "labels.json": "f6977c9b1a65e9d46264359c1bee3534bb2ec8b5",
+      "map.svg": "ccc8bc0f037de4ac9700336226d9bf19265dbabf"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "ledge-tec311 closes the passage to 178/1 at the top of the ramp"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-7/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The arrow to The Celestial Nexus starts above the wall, not at the way's open end"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+      "drawing.svg": "421dfe4d339e4916ba3cae8d3b1d78a42194400e",
+      "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+      "map.svg": "61a61c76380a35123c149b71441e00b669bd1068"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-8/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The 12 yalm drop at the top of the ramp has no line"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+      "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+      "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+      "map.svg": "871bb039934d4cdf1ac3909c35a6f98af059e643"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "cartographer": {
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "decorator": {
+      "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3699f6961aa0422283b066078d2ed9277ed91d7d",
+      "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+      "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+      "map.svg": "0a5ad56e217dc24de093dbacd941045a5d33ba69"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The shadow round the north platform is nearly gone at its south side"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "cartographer": {
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "decorator": {
+      "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review loop 2 r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "995a5f796b3dad64e636bc8b5ae27502ecb72e7d",
+      "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+      "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+      "map.svg": "9d0cd154704b454efe78e1c1540fc7797e3947bf"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The shadow round the north platform is nearly gone at its south side"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    2,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "cartographer": {
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "decorator": {
+      "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r2: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 started: zone review loop 2 r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
+  }
+ ]
+}

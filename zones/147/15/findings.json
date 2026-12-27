@@ -1,0 +1,71 @@
+{
+ "format": "remapster-findings/2",
+ "map": "147/15",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:01Z",
+   "reviewed": {
+    "decor.svg": "84b8ec1cf603be0730633e473110be78c878411e",
+    "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+    "labels.json": "c76e6dc6b9ba5ec42ac32e1f3c6375b31c3177e8",
+    "map.svg": "738cf887bb41af3298a5c9f6b98523b0ecb60ec5"
+   },
+   "coverage": {
+    "J-6": "the passage to 147/1 bends north and fades as on the game map; clean",
+    "K-6": "the S-shaped tunnel and the fork match the data and the game map; ways open",
+    "K-7": "chamber and both tunnels right in shape; ragged paler patches of tone along the chamber's walls (compose)",
+    "L-6": "chamber and long tunnel fit the data; the tone step in the tunnel at x 1545 is a slope; clean",
+    "M-6": "bend and the north chamber fit the data, open to the south",
+    "M-7": "the narrow crossing is open on all four sides, about as wide as its doors; both chambers right",
+    "F-7": "three chambers in a row and the way south, all joined and closed; clean",
+    "G-7": "chambers and tunnels fit the data, forks open; clean",
+    "F-8": "the hook to the passage to 147/1 is open and fades north, as on the game map",
+    "G-8": "chamber and fork right, all ways open; clean",
+    "H-7": "the hook to 147/1 stays clear of the exit way below it, short as on the game map; exit way open",
+    "I-7": "the exit way fades where the game map fades it, the arrow starts at its end and points at the name",
+    "H-8": "east chamber closed and joined; clean",
+    "K-8": "south chamber closed, joined to its tunnel; the hook's west bend fits the data; clean",
+    "L-8": "the hook is open at both ends, passage and exit way apart; arrow north starts at the way's end; names clear of the walls",
+    "M-8": "exit way to Qulun Dome open and fading west, arrow starts at its end, name below it",
+    "N-7": "east chamber and the bend south fit the data; the vents are rightly left out",
+    "N-8": "the bend runs on into the exit way without a seam in the walls; clean"
+   },
+   "summary": "Two groups of tunnels and chambers, true to the data and as the game map composes them. All three exits and four passages are open, the names are clear of every line, and leaving out the copy of the Dome's approach and the burnt hole is right. Only a tone blemish in the big chamber is left, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "K-7/c2",
+   "box": [
+    1374,
+    860,
+    1442,
+    930
+   ],
+   "ids": [
+    "tone.L0.b-1.natural"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Ragged pale patches along the walls of the big chamber",
+   "text": "The darker height tone of the chamber at (1408, 896) stops short of its walls and leaves paler patches with jagged edges, up to about 6 px deep, on the north, west, south and east side. The floor there is one chamber that rises by only a yalm or two to its walls, with no edge a player could see. Right: one even tone up to the wall line, with only the soft darker edge of natural ground on it (H-02, F-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

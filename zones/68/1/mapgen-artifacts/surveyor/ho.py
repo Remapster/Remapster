@@ -1,0 +1,14 @@
+import json
+A=["cartographer","reviewer"]; D=["cartographer","decorator","reviewer"]
+H=[
+("one-trim",A,"One trim, cave, shows the whole map. No way crosses over another: the pieces of level 1 and 2 that the brief lists as crossing the floor are bulges of the rock walls, roots, fallen trunks and pillar tops. Draw no bridge bars for them and nothing on walls-hidden. The two real raised floors are in east-terrace and pit-platform.",[178,207,336,320]),
+("natural-walls",A,"All cave and tunnel walls are natural rock, though the wall preview gives them the class for built walls. Only the platform round the pit and the pillars are laid stone.",[178,207,336,320]),
+("spurs-at-mouths",A,"The wall preview has a short stray spur at the mouth between the north cave and the north-east chamber (280, 247), and the same at the mouths near (232, 262) and (296, 262). These mouths are open.",[278,244,283,250]),
+("west-pond",D,"The north half of the west cave is a pond, about 3 yalm below the bank; the game map paints it green. `extract water` finds no water surface in the trim, but the brief lists it (box 715,1034 to 746,1059 px). The preview has a line on its south bank and none along its north shore, where the rock wall is the edge.",[178,258,187,265]),
+("pit-platform",D,"A square stone platform with steps on its sides stands in the middle of the great cave, 1 to 2 yalm high, with a stepped pit in it. Its top is floor, the pit is not. The game map does not draw it. The brief lists water at the bottom of the pit and calls it unsure; in the 3D view it is a dark basin.",[260,276,268,284]),
+("east-terrace",A,"The north side of the east cave rises in two natural steps of 1 to 2 yalm, up to about 30 yalm. The upper one is floor and shows. The wall preview has no line at the steps.",[325,260,334,265]),
+("great-cave-clutter",D,"Round marks in the great cave are the cut stumps of tall pillars, small round ones are broken pillars, and the brown arcs are fallen trunks with plants. The dark patches with leaves are shallow hollows in the ground, which the game map does not draw.",[232,261,282,299]),
+("trunk-ends-outside",A,"Two small blobs just outside the walls, at (280.5, 242) and (254, 297), are ends of trunks that stick through the rock. They are no floor.",[279,240,282,244]),
+("ways-past-exits",D,"The data goes on past both exits to Bhaflau Thickets, further than the game map: north-west to (200, 208), north-east round a bend to (328, 240). Both ends are open, cut straight by the edge of the data.",[198,207,336,241]),
+("ceilings-removed",["reviewer"],"The trim removes only what is more than 3 yalm over the floor: rock ceilings, hanging plants, and the upper parts of pillars and trunks. The game map draws none of them; every shape it draws is still there.",[178,207,336,320])]
+json.dump([{"id":i,"for":f,"text":t,"applies_to":{"box":b}} for i,f,t,b in H],open('out/handoff.json','w'),indent=1)

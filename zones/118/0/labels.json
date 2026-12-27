@@ -3,37 +3,41 @@
     {
       "anchor": {
         "map": [
-          819,
-          1222
+          812,
+          1224
         ]
       },
       "id": "exit.zone_line:z3a8",
       "label": {
-        "align": "center",
+        "align": "right",
         "offset": [
-          -61,
-          87
+          -216,
+          176
         ],
         "text": "Bibiki Bay",
         "valign": "middle",
         "wrap": 320
       },
-      "link": {
-        "zone": 4
-      },
-      "note": "gamemap: printed at (440, 1243), where nothing leads to the way. Moved so that the leader reaches the mouth of the covered way without crossing a cliff; no land beside it is wide enough",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
         "points": [
           [
             0,
-            54
+            40
+          ],
+          [
+            -136,
+            176
           ]
         ],
         "shape": "straight",
-        "start": "dot"
-      }
+        "start": "arrow"
+      },
+      "link": {
+        "zone": 4
+      },
+      "note": "feedback: labels-bibiki-onzozo gives this place. West of the bay, with a long leader to the mouth of the way at the shore; the end of the name on the water is meant. The game map prints it at (440, 1243)",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
@@ -41,6 +45,11 @@
           464,
           862
         ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 6,
+        "length": 84
       },
       "id": "exit.zone_line:z3a0",
       "label": {
@@ -58,12 +67,7 @@
       },
       "note": "gamemap: printed at (220, 855) on two lines; moved down between two grid lines. The arrow starts at the end of the drawn road",
       "style": "label.exit",
-      "type": "exit",
-      "arrow": {
-        "angle": 180.0,
-        "gap": 6,
-        "length": 84
-      }
+      "type": "exit"
     },
     {
       "anchor": {
@@ -71,6 +75,11 @@
           712,
           676
         ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 4,
+        "length": 36
       },
       "id": "exit.zone_line:z3a4",
       "label": {
@@ -88,42 +97,42 @@
       },
       "note": "exits: not on the game map. The arrow starts at the end of the drawn cave",
       "style": "label.exit",
-      "type": "exit",
-      "arrow": {
-        "angle": 270.0,
-        "gap": 4,
-        "length": 36
-      }
+      "type": "exit"
     },
     {
       "anchor": {
         "map": [
-          1383,
-          784
+          1364,
+          776
         ]
       },
       "id": "exit.zone_line:z3a6",
       "label": {
         "align": "right",
         "offset": [
-          -138,
-          -160
+          -164,
+          -152
         ],
         "text": "Labyrinth of Onzozo",
         "valign": "middle",
         "wrap": 210
       },
+      "leader": {
+        "points": [
+          [
+            -152,
+            -152
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
       "link": {
         "zone": 213
       },
-      "note": "exits: not on the game map. On the land beside the coast, as the headland is too narrow; the leader ends at the covered way",
+      "note": "feedback: labels-bibiki-onzozo gives this place. The dot stands on the land in front of the way. Not on the game map",
       "style": "label.exit",
-      "type": "exit",
-      "leader": {
-        "points": [],
-        "shape": "straight",
-        "start": "dot"
-      }
+      "type": "exit"
     },
     {
       "anchor": {
@@ -131,6 +140,11 @@
           1184,
           1176
         ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 4,
+        "length": 56
       },
       "id": "exit.zone_line:z3a2",
       "label": {
@@ -148,32 +162,25 @@
       },
       "note": "gamemap: printed at (1190, 1237); a little lower for its arrow, which starts at the end of the drawn road",
       "style": "label.exit",
-      "type": "exit",
-      "arrow": {
-        "angle": 90.0,
-        "gap": 4,
-        "length": 56
-      }
+      "type": "exit"
     },
     {
-      "id": "outpost",
-      "type": "building",
       "anchor": {
         "map": [
           640,
           928
         ]
       },
+      "id": "outpost",
       "label": {
-        "text": "Outpost",
+        "align": "right",
         "offset": [
           -134,
           72
         ],
-        "align": "right",
+        "text": "Outpost",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (430, 1000)",
       "leader": {
         "points": [
           [
@@ -183,89 +190,91 @@
         ],
         "shape": "elbow",
         "start": "none"
-      }
+      },
+      "note": "gamemap: printed at (430, 1000)",
+      "type": "building"
     },
     {
-      "id": "mighoya-dunes",
-      "type": "region",
       "anchor": {
         "map": [
           1510,
           860
         ]
       },
+      "id": "mighoya-dunes",
       "label": {
-        "text": "Mighoya Dunes",
+        "align": "center",
         "offset": [
           0,
           0
         ],
-        "align": "center",
+        "text": "Mighoya Dunes",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1510, 855), on the sea beside the beach"
+      "note": "gamemap: printed at (1510, 855), on the sea beside the beach",
+      "type": "region"
     },
     {
-      "id": "khoonta-dunes",
-      "type": "region",
       "anchor": {
         "map": [
           872,
           1290
         ]
       },
+      "id": "khoonta-dunes",
       "label": {
-        "text": "Khoonta Dunes",
+        "align": "left",
         "offset": [
           0,
           0
         ],
-        "align": "left",
+        "text": "Khoonta Dunes",
         "valign": "middle",
         "wrap": 150
       },
-      "note": "gamemap: printed at (930, 1290) on two lines, on the sea beside the beaches"
+      "note": "gamemap: printed at (930, 1290) on two lines, on the sea beside the beaches",
+      "type": "region"
     },
     {
-      "id": "kibubu-lighthouse",
-      "type": "region",
       "anchor": {
         "map": [
           1540,
           1152
         ]
       },
+      "id": "kibubu-lighthouse",
       "label": {
-        "text": "Kibubu Lighthouse",
+        "align": "left",
         "offset": [
           0,
           0
         ],
-        "align": "left",
+        "text": "Kibubu Lighthouse",
         "valign": "middle",
         "wrap": 180
       },
-      "note": "gamemap: printed at (1650, 1150) on two lines, on the sea beside the lighthouse"
+      "note": "gamemap: printed at (1650, 1150) on two lines, on the sea beside the lighthouse",
+      "type": "region"
     },
     {
-      "id": "gugru-blue",
-      "type": "sea",
       "anchor": {
         "map": [
-          1157,
-          1664
+          1158,
+          1670
         ]
       },
+      "id": "gugru-blue",
       "label": {
-        "text": "Gugru\nBlue",
+        "align": "center",
         "offset": [
           0,
           0
         ],
-        "align": "center",
+        "text": "Gugru Blue",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1157, 1665)"
+      "note": "gamemap: printed at (1157, 1665) on one line; place and line break from water-names.json (water.gugru-blue)",
+      "type": "sea"
     }
   ],
   "units": "px"

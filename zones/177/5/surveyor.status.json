@@ -1,0 +1,200 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (basement 0.992; all floor 0.992); marked not floor, in none of these shares: 320.3 m.u.² of reached floor: basement.ops[0] 320.3 (bulges of the rock walls and the lintels of the cell doors, 2 yalm and more over the floor at -16; nobody can stand there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "The map is one floor and has one trim, basement. The level 1 pieces of the brief are bulges of the rock walls and lintels over the cell doors, not bridges or ledges: draw no upper level and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     214,
+     182,
+     338,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes nothing the game map draws: only the rock ceilings, the upper parts of the walls and of the pillars, and what hangs from the ceilings.",
+   "applies_to": {
+    "box": [
+     214,
+     182,
+     338,
+     306
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "leaning-walls",
+   "text": "The rock walls lean in over the edge of the floor and have a niche every few yalm. The wall lines follow the foot of the wall with all its niches; the game map draws them straight and the round halls as plain circles.",
+   "applies_to": {
+    "box": [
+     214,
+     208,
+     338,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-stray-lines",
+   "text": "The way from the passage is a stairway around two bends, from about 0 at the passage down to -16 at y 208. The short wall lines inside its bends, near px (894,767), (1025,766), (914,786), (1010,793) and (951,785), come from bulges of the rock: no wall stands there.",
+   "applies_to": {
+    "box": [
+     217,
+     185,
+     263,
+     208
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-true-walls",
+   "text": "On the stairway the picture and the wall lines show the floor too wide in three places: the floor slab runs on behind the rock, where nobody can walk. The rock meets the floor at px x 883 and 909 at the passage (y 831), at px y 755 and 781 in the middle (x 960), and at px x 1011 and 1037 at the foot (y 831), where it goes on straight into the corridor. There is no step in the wall at the foot. Between these places the walls swing out into niches.",
+   "applies_to": {
+    "box": [
+     217,
+     185,
+     263,
+     211
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage",
+   "text": "The straight end of the floor at px (896,833) is the cut to map 177/1: leave it open.",
+   "applies_to": {
+    "box": [
+     218,
+     204,
+     230,
+     209
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "Rock pillars stand in the round halls, about 2 to 3 map units wide at the foot. They are cut low and hardly show in the picture, and have no wall line. Centres in map units: (240,240); (281.5,224), (294.5,224), (288,220.7); (320,288), (324.8,283.4), (324.8,292.6). The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     226,
+     210,
+     334,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-gates",
+   "text": "The thin arcs beside the ways into the two eastern round halls are the leaves of the gates _mx8 and _mx5, which slide into the rock. They are no walls; the way between them is an opening.",
+   "applies_to": {
+    "box": [
+     280,
+     237,
+     307,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "The four small cells behind the doors _mx3, _mx4, _mx6 and _mx7 belong to the main zone, not to the rooms of the data, so the room list is empty. Their floors show whole.",
+   "applies_to": {
+    "box": [
+     242,
+     243,
+     304,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   },
+   "outputs": {
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e"
+   }
+  }
+ ]
+}

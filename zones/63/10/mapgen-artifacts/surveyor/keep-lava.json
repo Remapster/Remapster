@@ -1,0 +1,28 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: its halls and tunnels lie beside each other",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the halls and tunnels"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "mag_camid"
+     ],
+     "why": "15 flat sheets of lava in 16 by 16 squares, 2 to 3 yalm under the cave floor; they run on under solid rock past the walls, and show only in the pools"
+    }
+   ]
+  }
+ ]
+}

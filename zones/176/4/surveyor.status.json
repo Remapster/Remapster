@@ -1,0 +1,161 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (grotto 0.992; all floor 0.992); marked not floor, in none of these shares: 3.8 m.u.² of reached floor: grotto.ops[1] 1.7 (a bulge of the tunnel wall (0:62 kurista_14), 3 yalm over the tunnel floor: rock nobody walks on, no bridge); grotto.ops[2] 1 (seaweed hanging from the ceiling (0:1816 _nor_wakam02)); grotto.ops[3] 1.1 (seaweed hanging from the ceiling (0:1387 _nor_wakam02)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "junction-ledges",
+   "text": "The seven crossings are not flat. A rock slope of about 10 yalm runs diagonally across each, with a small pool at its foot. High side / low side in yalm: (192,254) south-east -30 / north-west -40; (224,254) -20 / -30; (256,254) -10 / -20; (192,290) north-east -30 / south-west -40; (224,290) -20 / -30; (256,290) -10 / -20; (160,322) north-east -40 / south-west -50. The floor data has no walk up any of them, so each is a ledge across the whole way. The preview already has a line there. The game map draws the crossings open, with no ledge. They look like jumps down, one way; the data shows only that nobody walks up.",
+   "applies_to": {
+    "box": [
+     148,
+     242,
+     268,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "part-not-on-game-map",
+   "text": "The game map leaves out the ways at (156..200, 283..338), the tunnel east of them and the hall at (232..271, 337..363). They are real floor and the trim shows them. The brief calls all of it floor behind door _4w8, for interiors. The data shows otherwise: the door is at (208,352), inside the tunnel. West of it is open cave: people come down into it over the ledge at (192,290) and leave over the ledge at (160,322). I read that stretch as floor with walls, and only what lies east of the door, the hall and its tunnel, as a possible room.",
+   "applies_to": {
+    "box": [
+     154,
+     283,
+     271,
+     363
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wet-ground",
+   "text": "Every water patch in the brief is dark pebble ground in the pictures, about 0.2 to 0.5 yalm under the floor beside it, with no water surface drawn. The holes in the walkable floor at the crossings, in the big chamber, in the hall and in the south-west chamber are these patches, not pits or walls. The game map shows no water at any of them. The hall is almost all such ground, so its floor in the data is only a rim and some islands: take its outline from the texture.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-mounds",
+   "text": "The round spots in the hall are low mossy rock tables with jars, books and chests on them, not pillars. The three round spots in the big chamber, near (363,246), (366,240) and (369,237), are low mossy mounds too. The preview rings some of them.",
+   "applies_to": {
+    "box": [
+     230,
+     336,
+     272,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burrows",
+   "text": "Two short holes in the wall of the big chamber, at (387,230) and (358,258), stand behind low wooden fences. A dark burrow leaves the south-west chamber at (159,368). None has walkable floor behind it, so none is an exit. The game map draws the south-west one, in a darker tone, and not the other two.",
+   "applies_to": {
+    "box": [
+     153,
+     360,
+     166,
+     375
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-south-east",
+   "text": "The way to 176/5 leaves at (384,272). It is a channel with a wet bed at -10.2 and a narrow bank on each side; draw it as one way, open at the cut. At its north end, near (380,252), it drops about 10 yalm to the big chamber at -20: a ledge. The game map does not draw this way.",
+   "applies_to": {
+    "box": [
+     374,
+     246,
+     390,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "The map has one level of floor. Piece P57 in the brief, at (292,305), is a bulge of the tunnel wall and no bridge; the other two pieces of level 1 are seaweed hanging from the ceiling. All three are marked as no floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only what is more than 3 yalm over the floor: the rock ceiling, and the seaweed and shells that hang from it. The game map draws none of these.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   },
+   "outputs": {
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c"
+   }
+  }
+ ]
+}

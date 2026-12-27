@@ -1,0 +1,63 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnel",
+   "why": "the whole cave: its floor lies on one level, only the rock ceiling hides it",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the tunnels and halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      189.8,
+      241.4,
+      192.8,
+      246.6
+     ],
+     "h": [
+      -14.15,
+      -13.15
+     ],
+     "why": "flat top of a bulge of the rock wall, 7 yalm over the floor, nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223.8,
+      249.4,
+      226.5,
+      251.5
+     ],
+     "h": [
+      -14.25,
+      -12.95
+     ],
+     "why": "flat top of a rock cone at the wall, 7 yalm over the floor, nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      191.8,
+      292.5,
+      194.5,
+      294.6
+     ],
+     "h": [
+      -14.15,
+      -12.95
+     ],
+     "why": "flat top of a rock cone at the wall, 7 yalm over the floor, nobody gets up there"
+    }
+   ]
+  }
+ ]
+}

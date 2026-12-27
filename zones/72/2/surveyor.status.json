@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.997; all floor 0.994); marked not floor, in none of these shares: 276.7 m.u.² of reached floor: halls.ops[1] 207 (tops of cornices, wall mouldings and arches 8 to 16 yalms up the walls; no stairs lead there); halls.ops[2] 69.7 (domes of the towers seen through the arches, outside the ruins; nobody gets there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a84d880bcea2cd3fc10db7a99ed34b10c0191816",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "scenery-north",
+   "text": "North of the arches the data has domed towers and four rock faces, seen only as a view. The trim removes them; the game map draws none of them. The data counts one tower's domes as floor: draw nothing there.",
+   "applies_to": {
+    "box": [
+     222,
+     160,
+     290,
+     211
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-ledges",
+   "text": "All level 1 and 2 pieces of 7.5 yalms and higher, the ones brief.md calls crossing pieces (P3, P4, P6 to P9, P11) included, are tops of cornices, mouldings and arches along the walls. Nothing leads up to them and none is a bridge: draw no floor-L1 bar and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     198,
+     216,
+     283,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-drop",
+   "text": "The north end of the great hall, under the arches, lies 4 to 4.5 yalms lower than the rest. The edge is a sheer drop along y 233 and round the platform of the northern basin (x 251 to 261, up to y 226). I found no stairs or ramp. The game map leaves this drop out; it needs a ledge.",
+   "applies_to": {
+    "box": [
+     240,
+     217,
+     273,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-arc",
+   "text": "Outside the arches the picture shows a paved strip and a parapet. walkable.geojson has no floor there and the game map ends at the arches: the wall runs along the arches (about y 218 at the middle), not along the outer arc, although the wall preview traces the outer arc too.",
+   "applies_to": {
+    "box": [
+     233,
+     211,
+     280,
+     227
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-stairs",
+   "text": "The game map ends the south corridor at y 272, at a door. The data goes on behind it: a corridor with stairs that climb 4 yalms southward to a closed door at y 288. It is walkable floor and shows in the trim.",
+   "applies_to": {
+    "box": [
+     252,
+     271,
+     260,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basins",
+   "text": "Three square bases with a round, blue-green basin and four short posts stand in the north of the great hall, at (256, 231), (245, 237) and (267, 237). The brief's assault_seal marker is not one of them: it is at the south door.",
+   "applies_to": {
+    "box": [
+     241,
+     227,
+     272,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doorways",
+   "text": "Between the halls the floor narrows to doorways about 2 map units (8 px) wide in walkable.geojson. The game map draws these openings as wide as the corridors; R-06 wants the true width. The wall preview has gaps there.",
+   "applies_to": {
+    "box": [
+     200,
+     245,
+     260,
+     289
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-door",
+   "text": "The east corridor ends at a closed door at (280, 248). The data has no floor behind it and brief.md lists no exit. The game map closes the corridor there.",
+   "applies_to": {
+    "box": [
+     271,
+     245,
+     281,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a84d880bcea2cd3fc10db7a99ed34b10c0191816",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   },
+   "outputs": {
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085"
+   }
+  }
+ ]
+}

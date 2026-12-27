@@ -1,0 +1,104 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e4e8dcba1c0ad760f6d1be2e6ed745a5e2f67648",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "88c0ea3f713cc734b6d10ae23096514247684e98",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "road-width",
+   "text": "The road is traced from the texture, where it is only 2 to 7 px wide. It is drawn 6.5 to 9 px wide, so that it still shows with its soft edges; the game map draws it about 10 px wide. The road-bank ledges lie on its edge, so decor-check names them: that is meant.",
+   "meant": true,
+   "applies_to": {
+    "feature": "road"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "castle-towers-left-out",
+   "text": "The three round towers of Castle Oztroja east of the gate are not drawn: the game map does not show them, and the arrow of the exit stands there.",
+   "applies_to": {
+    "box": [
+     1502,
+     1004,
+     1568,
+     1104
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plants-left-out",
+   "text": "The cacti and low plants in the texture are left out: the game map draws none (L-07).",
+   "applies_to": {
+    "sub_area": "mountains"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e4e8dcba1c0ad760f6d1be2e6ed745a5e2f67648",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   },
+   "outputs": {
+    "decor.svg": "75cdf488d003870b8f92349e140416e6bb1f24b2",
+    "labels.json": "87eba91a3ce0191f90ca0493e21d96fb07f93ecc"
+   }
+  }
+ ]
+}

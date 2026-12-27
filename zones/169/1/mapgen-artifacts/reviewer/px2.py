@@ -1,0 +1,4 @@
+from PIL import Image
+im=Image.open('views/map-576-576-1472-1344-x2.png').convert('RGB')
+pts={'sump W':(922,736),'bed W':(940,736),'sump S':(1114,1120),'bed S':(1150,1120),'walk':(988,864),'tunnel mid':(1000,992),'F8 chamber':(800,992),'E9':(658,1120),'I8 chamber':(1042,1056),'way z4p4 a':(864,970),'way z4p4 b':(864,955),'ctx z4p4':(864,945),'ctx z4p4 c':(864,928),'tunnel H7':(992,970),'pass K7 a':(1336,928),'pass J7':(1341,928),'pass I9':(1092,1184),'pass J9 a':(1275,1120),'bar':(1279,1120),'pass J9 b':(1284,1120),'z4p6 south':(736,696),'z4p0 west':(716,672),'landing':(748,668),'hall bed':(745,1120),'hall mid':(745,1100),'hall N':(745,1070),'hall W tunnel':(705,1120),'landing H9':(1056,1206),'landing J9':(1248,1095),'under bridge':(992,800)}
+for k,(x,y) in pts.items(): print(k,(x,y),im.getpixel(((x-576)*2,(y-576)*2)))

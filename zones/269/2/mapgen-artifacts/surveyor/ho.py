@@ -1,0 +1,8 @@
+import json
+R=["cartographer","reviewer"]
+h=[
+{"id":"one-storey","for":R,"text":"One trim shows everything. The floor lies at about -40 in the west, -50 in the middle and -60 in the east, with slopes between; no floor lies over other floor. The level 1 pieces in the data are vent shafts and wall shoulders, not a storey."},
+{"id":"lava-pools","for":["cartographer","decorator","reviewer"],"text":"Three holes in the pictures, about at 312,196, 324,207 and 312,241, are not pits or pillars. The game map draws red there, the rock round them glows, and the data has floor in them at about -60.5 but no drawn surface: they look like lava pools. The first two run on into the dark red alcoves at 311,189 and 331,207. No trim can show their surface; they are nearly all of the floor the cover still misses. The traced lines run across the mouths of both alcoves and close them off, and trace the edge of the pool at 312,241 as if it were a wall. Whether people can walk on the pools is not known."},
+{"id":"vent-shafts","for":R,"text":"The spikes along the walls of the halls and bends are vent shafts: small holes 3 yalm and more up in the rock, which nobody can climb to. The trim marks them as not floor and cuts most of them off; stubs and loose crumbs remain, as at 230,238, 276,234, 282,242, 198,290, 230,270 and 250,258. They are no openings: the wall runs on past them. The game map draws them as squiggles in the wall line."},
+{"id":"reach-off","for":R,"text":"The data of this map was made with the search for reached floor switched off, so all floor counts as reached. It does not tell what players can really get to."}]
+json.dump(h,open('out/handoff.json','w'),indent=1)

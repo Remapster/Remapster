@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cavern 0.995; all floor 0.995); marked not floor, in none of these shares: 296.2 m.u.² of reached floor: cavern.ops[1] 185.2 (boughs of the great tree, 12 yalms and more over its island); cavern.ops[2] 77.1 (the top of the rock fall south of the pond and a rock ledge beside it, too high to reach); cavern.ops[3] 11.2 (rock ledges on the cavern wall, 9 yalms over the ground); cavern.ops[4] 18.2 (rock ledges over the mouths of the four tunnels, 6 yalms and more over the ground); cavern.ops[5] 4.6 (a rock ledge on the wall of the end chamber, 15 yalms over its floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "eede12d102f49281702cded303b2231b4aa63834",
+    "frame.json": "1f771e882d8fb9f693f1c00be15341bf089a6553",
+    "walkable.geojson": "fa404b6bcde60372a2bad9244c54a1163a1d39ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "great-tree",
+   "text": "A great tree stands on the island in the pond. Its boughs hang 12 yalms and more over the ground, so the trim removes them and marks them as not floor (P6, P11, P15 and P24 of the brief): draw no upper floor there. The broken ring of lines on the island is the foot of its trunk, not a room. The game map does not draw the tree. It could be a landmark.",
+   "applies_to": {
+    "box": [
+     243,
+     243,
+     270,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond",
+   "text": "The dark ground is the pond, with four streams running from it: north, west, east and south to a basin. The game map shows plain ground there, but the 3D shows dark water at about 18 yalms, between banks at about 19 to 20. The data leaves it out of the walkable floor. The low banks have no traced line: take the shore from the picture.",
+   "applies_to": {
+    "box": [
+     192,
+     192,
+     320,
+     353
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-basin",
+   "text": "A high dark rock face, which looks like the bed of a waterfall, closes the basin in the south. Its top, about 25 yalms up, is cut away, because nobody can reach it. The game map's outline runs on to about y 362 there; the foot of the rock is at about y 353. The tracer gives almost no line along the south and west of the basin: draw the wall along the edge of the picture.",
+   "applies_to": {
+    "box": [
+     253,
+     324,
+     290,
+     363
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stream-passages",
+   "text": "Where the streams reach the wall in the north, west and east, the ground falls from about 18 to between 5 and 10 yalms, into the tunnels to maps 153/1 and 153/3. These are the passages of the brief. The lines across them are the drop, not a closed wall; the ways stay open at the map's edge. The game map does not draw these three.",
+   "applies_to": {
+    "box": [
+     176,
+     176,
+     336,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledges",
+   "text": "The small upper pieces of the brief along the cavern wall and over the tunnel mouths (P47, P50 to P53, P111, P148 to P151) are bulges of the rock, not floor. Draw none of them. The niches at the foot of the wall (west, north and east) show doubled lines: the outer one is the wall, the inner one the rock over it.",
+   "applies_to": {
+    "box": [
+     184,
+     184,
+     330,
+     432
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southeast-tunnel",
+   "text": "The game map leaves out this tunnel, but it is real floor, with the exit to Cloister of Storms and the home point. The data has floor on past the exit, to a chamber with straight edges at x 304 and y 432: there the zone's data ends, no other map goes on. Whether players can get past the exit into the chamber is not known.",
+   "applies_to": {
+    "box": [
+     283,
+     350,
+     328,
+     433
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "eede12d102f49281702cded303b2231b4aa63834",
+    "frame.json": "1f771e882d8fb9f693f1c00be15341bf089a6553",
+    "walkable.geojson": "fa404b6bcde60372a2bad9244c54a1163a1d39ae"
+   },
+   "outputs": {
+    "trim.json": "034770d49ea524519e188b16b6082dcdc9ec43cc"
+   }
+  }
+ ]
+}

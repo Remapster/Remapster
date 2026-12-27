@@ -1,0 +1,208 @@
+{
+ "format": "remapster-findings/2",
+ "map": "27/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:38Z",
+   "reviewed": {
+    "decor.svg": "f046f30659a09fd18b3b86a07c18a28229cb1ab0",
+    "drawing.svg": "88082b84f492c4dca4748bfbb3da9b7b100e0150",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c4bc072395c63b8b05db9e257e09fadbd467ef71"
+   },
+   "coverage": {
+    "C-8": "west half of the well chamber, walls close and match the game map",
+    "D-8": "round chamber, both door openings, well filled to its line, steps faint; a very faint darker patch at the north and south doors",
+    "D-9": "corridor bend, both walls join, clean",
+    "D-7": "corridor corner, both walls join and lie on the game map lines",
+    "E-7": "three pairs of alcoves 6 px (1.9 yalm) deep, in the data and deep enough to stay; clean",
+    "E-8": "slab chamber with its inner doorway and east door open, slab reads as a block; clean",
+    "F-7": "hall with four openings, two rack rows closed at the wall, way round both; clean",
+    "G-7": "channel chamber: hatches filled to their lines, the channel is left in paper colour and reads as solid wall",
+    "F-8": "inner corridor, hidden door to the slab corridor open, clean",
+    "K-6": "corridor beyond the door ends open at the data edge; its wall ends are cut square",
+    "L-6": "only the tips of the corridor walls, cut square",
+    "K-7": "door _0rc open at 16 px in the recess the game map draws; clean",
+    "L-7": "corridor corner, clean",
+    "J-7": "hall, racks, three openings (east, south door _0rh, none west as in the data); clean",
+    "J-8": "inner corridor, opening to the slab corridor, clean",
+    "K-8": "slab chamber mirrored, both openings free, slab drawn; _ir6 is its lid, no opening needed",
+    "E-9": "corridor with its three alcove pairs, clean",
+    "F-9": "hall, west and north openings free, racks closed at the wall, way round both; clean",
+    "I-9": "channel chamber mirrored: hatches filled to their lines, the channel is left in paper colour and reads as solid wall",
+    "J-9": "hall, three openings free, racks closed at the wall; clean",
+    "K-9": "door _0rd open at 16 px in the recess the game map draws; clean",
+    "L-8": "round chamber, door openings drawn in its wall at 16 px, steps faint, well filled; a very faint darker patch at the north door",
+    "M-8": "east end of the well chamber, closed, matches the game map",
+    "L-9": "corridor bend, clean",
+    "J-10": "only the tips of the corridor walls, cut square",
+    "K-10": "corridor beyond door _0rd ends open at the data edge; its wall ends are cut square"
+   },
+   "summary": "The two halves follow the data and the game map: walls join, all doors are open, the wells and hatches are filled, and every walked spot of each half can be reached. The sunken channels in the two hatch chambers look like solid wall and need the pit fill. The rest is two blemishes for compose."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:41Z",
+   "reviewed": {
+    "decor.svg": "f046f30659a09fd18b3b86a07c18a28229cb1ab0",
+    "drawing.svg": "3d7f9679fe67bafa340ba5e35de3c674d88fa33b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "56f1834fa96a276fcda3e31bd7ea80cf6acde795"
+   },
+   "coverage": {
+    "G-7": "channel and both outlets filled brown up to their lines, darker than the hatches, floor between them whole; clean",
+    "F-7": "unchanged hall, clean",
+    "F-8": "unchanged corridor, clean",
+    "I-9": "mirrored channel and outlets filled brown up to their lines, hatches unchanged; clean",
+    "J-8": "unchanged corridor, clean",
+    "J-9": "unchanged hall, clean",
+    "K-6": "corridor end open, both walls still cut square (F002)",
+    "L-6": "only the square tips of the two walls (F002)",
+    "L-8": "openings, steps and well clean; the faint darker patch at the north door is still there (F003)",
+    "J-10": "only the square tips of the walls of the corridor beyond _0rd (F002)"
+   },
+   "summary": "The sunken channels in the two hatch chambers are filled as pits now and no longer look like wall. The two halves follow the data and the game map, with all doors open and all floor in each half reached. Only two low blemishes for compose stay open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-7/c2",
+   "box": [
+    876,
+    864,
+    929,
+    929
+   ],
+   "ids": [
+    "ledge-tf20e4",
+    "ledge-1",
+    "ledge-2",
+    "ledge-ta1a7f",
+    "ledge-3",
+    "ledge-4"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sunken channels read as solid wall",
+   "text": "The channel in the chamber and its two short outlets have wall lines and bare paper inside, the same look as the solid racks in the halls, so a player takes them for walls that stand up. They are 2 yalms deep: the height map has 22.0 there against 24.0 beside it, the 3D view shows a bare paved bottom without water, and walkable.geojson has no floor in them. The style guide counts a place inside the floor or against its wall, where the ground drops away and nobody walks at the bottom, as a pit (W-11, W-12). Right would be: ledge-tf20e4, ledge-1 and ledge-2 each as one closed line, closed along the chamber wall, with data-pit=\"1\", the floor left out inside as now; compose then fills them brown. Keep their shape and the floor between channel and outlets. Also in: I-9 (box 1119,1119 to 1172,1185), the mirrored ledge-ta1a7f, ledge-3 and ledge-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The channel and its two outlets in each of the two chambers are now closed along the chamber wall and marked data-pit=\"1\"; compose fills them brown. Shape and the floor between them are unchanged, and the floor stays left out inside.",
+     "changed": [
+      "ledge-tf20e4",
+      "ledge-1",
+      "ledge-2",
+      "ledge-ta1a7f",
+      "ledge-3",
+      "ledge-4"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In G-7 and I-9 the channel and both outlets are closed along the chamber wall and filled brown right up to their lines; shape and the floor between them are unchanged."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "K-6/d2",
+   "box": [
+    1444,
+    752,
+    1475,
+    784
+   ],
+   "ids": [
+    "wall-t269bd",
+    "wall-tc3260",
+    "wall-t0e145",
+    "wall-tbb6c7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Open wall ends of the two east corridors are cut square",
+   "text": "The corridor beyond door _0rc ends open where the data ends, which is right, but its two walls stop at x 1472 at full width with a square end. W-10 asks for a taper over the last 28 px where a wall line ends in the open. In map.svg these lines are plain strokes with a butt end. Also in: L-6, J-10 and K-10, where the walls of the corridor beyond door _0rd stop at x 1344 (y 1267 and 1293).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The walls of both corridors still end square at full width, at x 1472 in K-6 and L-6 and at x 1344 in J-10."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "L-8/c2",
+   "box": [
+    1510,
+    993,
+    1562,
+    1016
+   ],
+   "ids": [
+    "floor-9",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Faint darker patch on flat floor at the chamber doors",
+   "text": "Inside the round chamber, below its north door, the floor has a soft darker patch: #f0d8a2 at (1536, 1000) against #f1daa4 at (1520, 1024). The height map is flat there at 24.0, so the tone should be even (H-01). It is hardly visible. Also in: D-8, at the north and the south door of the west chamber, (519, 1000) and (519, 1050).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint darker patch below the north door of the east chamber still shows in L-8/c2."
+    }
+   ]
+  }
+ ]
+}

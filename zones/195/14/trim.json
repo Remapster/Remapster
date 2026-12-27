@@ -1,0 +1,47 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "chamber",
+   "why": "the round chamber and its corridor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 3,
+     "why": "the domed ceiling of the chamber and the roof of the corridor, from under the niches in the wall up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      336,
+      400,
+      352,
+      416
+     ],
+     "h": [
+      2.3,
+      17
+     ],
+     "why": "sills of the niches in the chamber wall, about 4 yalm up a sheer wall that overhangs the floor: no way up, only scenery"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "dupricater"
+     ],
+     "why": "the machine in the middle of the chamber: its top and ledges are no floor"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5,
+    "shortest_line_yalm": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "format": "remapster-findings/2",
+ "map": "160/8",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:58Z",
+   "reviewed": {
+    "decor.svg": "99b5a67c598df1f11e2dcf1fce967f324c3cb9da",
+    "drawing.svg": "20687ad87971041069cf76f6d7520eb1ebf65afd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7dd1d931bd6c1489146454d70a51ab90fe748877"
+   },
+   "coverage": {
+    "G-6": "north-west half of the round room: outer wall smooth and closed, on the texture's edge; pillars wall-1 and wall-8 sit on the data's holes",
+    "H-6": "north-east half of the round room: wall closed, pillars wall-2 and wall-3 in place; the lantern pillar in the middle is a landmark people walk round",
+    "G-7": "south-west of the round room: wall closed, pillars wall-6 and wall-7 in place, floor open between them",
+    "H-7": "mouth of the round room and the way north are open; the west wall drawn by hand follows the texture and the game map. Door _4gb and the 2.4 yalm drop are the lantern pillar, no doorway and no ledge",
+    "G-8": "west chamber: closed wall on the texture's edge, simplified as on the game map; the way to the crossing is open",
+    "H-8": "crossing open on all four sides, walls join where wall-t5688c, wall-t3b27c and wall-tdcca6 meet; the thin lantern pillar in the middle is drawn larger than its 4 px, which keeps it visible, and it blocks nothing",
+    "I-8": "east chamber: closed wall on the texture's edge, no nooks; the way from the crossing is open",
+    "H-9": "the way south-east bends as on the game map; the 3D view shows a rock slope without steps, so plain floor is right",
+    "I-9": "the passage to map 160/7 is open at x 1088 and runs on 34 px, fading out with its walls; no name, as E-04 asks"
+   },
+   "summary": "A small, clean cave map: the round room, the crossing with its two chambers and the way to map 160/7 have the shape of the data and the composition of the game map. Every way is open, the walls join, and nothing on the game map is missing. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:15Z",
+   "reviewed": {
+    "decor.svg": "b0b4350209a76928738138807f04e86b54c1caeb",
+    "drawing.svg": "20687ad87971041069cf76f6d7520eb1ebf65afd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "83341610636af55783a642f1bf8c8438fcb57d3d"
+   },
+   "coverage": {
+    "G-6": "lantern-pillar redrawn, its line clean; outer wall, wall-1 and wall-8 unchanged and in place",
+    "H-6": "lantern-pillar has radius 7 and no dot; outer wall, wall-2 and wall-3 unchanged",
+    "G-7": "lower edge of lantern-pillar is clean, with open floor round it; wall-6 and wall-7 unchanged",
+    "H-7": "the larger pillar leaves the way through the round room open; door _4gb and the 2.4 yalm drop are this pillar, no doorway and no ledge",
+    "G-8": "west chamber unchanged: closed wall, open way to the crossing",
+    "H-8": "crossing unchanged: open on all four sides, walls join; crossing-lantern is clean and blocks nothing",
+    "I-8": "east chamber unchanged: closed wall, open way from the crossing"
+   },
+   "summary": "Only the lantern pillar of the round room changed: it is now a plain paper-coloured circle of radius 7 without a dot, as F001 asked. The rest of the map is as it was: every way is open and the walls join. No new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "lantern-pillar now has radius 7 and lantern-pillar-light is gone, as on 160/1.",
+     "changed": [
+      "lantern-pillar",
+      "lantern-pillar-light"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lantern-pillar now has radius 7 and lantern-pillar-light is gone, in decor.svg and on the finished map, as the finding asked"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    952,
+    823,
+    968,
+    839
+   ],
+   "ids": [
+    "lantern-pillar",
+    "lantern-pillar-light"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The lantern pillar of the round room is drawn otherwise than on 160/1",
+   "text": "It is the same lantern pillar as in the two round chambers of 160/1 and the one of 160/2, but has a radius of 6 and a dark dot in it. One landmark has one drawing (Z-01). Draw it as on 160/1: lantern-pillar with radius 7, without lantern-pillar-light.",
+   "status": "fixed"
+  }
+ ]
+}

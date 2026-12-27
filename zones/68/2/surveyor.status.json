@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.998; all floor 0.990); marked not floor, in none of these shares: 453.1 m.u.² of reached floor: cave.ops[1] 145.4 (roots and rock shoulders across the eastern tunnels, 5 yalm and more over the floor; nobody gets up there); cave.ops[2] 117.3 (tree roots, branches and rock shoulders over the north-western chambers, floor at -8; nobody gets up there); cave.ops[3] 79.9 (roots and rock shoulders over the south-central tunnels; nobody gets up there); cave.ops[4] 43.1 (roots over the south-eastern tunnels and chamber; nobody gets up there); cave.ops[5] 36.8 (roots over the north-eastern tunnels; nobody gets up there); cave.ops[6] 13 (roots over the tunnel north of the long corridor; nobody gets up there); cave.ops[7] 21 (roots and rock shoulders over the tunnels to the east chamber; nobody gets up there); cave.ops[8] 7.3 (roots over the three sloping tunnels to the surface; nobody gets up there); cave.ops[9] 6.1 (roots over the lower part of two sloping tunnels; nobody gets up there); cave.ops[10] 7.2 (roots over the bends of the sloping tunnels; nobody gets up there); cave.ops[11] 6.4 (root arch over the crossing, 5 yalm up; nobody gets up there); cave.ops[12] 15.8 (root arch over the crossing; nobody gets up there); cave.ops[13] 4.1 (roots over the sloping tunnel to the pool cave; nobody gets up there); cave.ops[14] 3.2 (root arch over the crossing; nobody gets up there); cave.ops[15] 7.4 (rock lip on the back wall of the small cave, over its shelf; nobody gets up there); cave.ops[16] 7.4 (rock lip on the back wall of the small cave, over its shelf; nobody gets up there); cave.ops[17] 7.4 (rock lip on the back wall of the small cave, over its shelf; nobody gets up there); cave.ops[18] 7.4 (rock lip on the back wall of the small cave, over its shelf; nobody gets up there); cave.ops[19] 2.9 (roots over the sloping tunnel; nobody gets up there); cave.ops[20] 2.5 (root arch over the corridor; nobody gets up there); cave.ops[21] 2.4 (root arch over the corridor; nobody gets up there); cave.ops[22] 4.5 (rock ceiling and roots over the pool cave; nobody gets up there); cave.ops[23] 2.6 (roots over the tunnel; nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The whole map is one floor in one trim. The upper-level pieces the brief lists, also those marked as crossing the floor (P273, P263, P268, P274, P275, P620, P621, P637), are roots, branches, rock lips and ceiling rock over the tunnels: no bridges. Draw no floor-L1 bar and no dashed walls for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-chamber-floor",
+   "text": "The dark middle of the round chamber has a water flag in the data, but it shows plain mossy ground in 3D, level with the rim (-8.3 against -8.4 yalm), and the game map shows plain ground. The floor files leave the middle out and call it unreached: draw the chamber as one whole floor, no water. The small strip near (189, 260) is the foot of a tree root.",
+   "applies_to": {
+    "box": [
+     183,
+     247,
+     201,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-cave",
+   "text": "The dead-end cave has a real pool in its west part, about 1.5 to 3 yalm under the bank; the game map colours it as water too. The ground runs along its east side. The trim takes away the rock and roots over it.",
+   "applies_to": {
+    "box": [
+     162,
+     261,
+     172,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-cave-shelves",
+   "text": "Four small caves have a low rock shelf along one wall, about 2 yalm over the floor, with mushrooms on it. The shelf is visible floor in the trim, and its front edge is a real small drop. The rock lip on the wall behind it is no floor.",
+   "applies_to": {
+    "box": [
+     227,
+     244,
+     333,
+     280
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chambers-linked",
+   "text": "The north-east chamber and the round east chamber are joined by a short open way here: in the data the floor runs through and one sees through it in 3D. The game map draws the two chambers apart. The geometry shows no door; whether the game closes the way with one is not known from it.",
+   "applies_to": {
+    "box": [
+     354,
+     243,
+     363,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-ends",
+   "text": "Straight ends of the floor are where the data was cut, not walls: the passages at (136, 256), (160, 296), (192, 296), (240, 280), (248, 288), (296, 320), and the ends of the three exit tunnels at (306, 199), (213, 215), (272, 328). The game map does not draw the six passages.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "Stone pillars and stumps stand in the two large eastern chambers and the round east chamber. The trim cuts them low, so they show as small rings; the closed wall line near (345, 217) is one of them, not a wall. The game map draws none.",
+   "applies_to": {
+    "box": [
+     326,
+     213,
+     374,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   },
+   "outputs": {
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633"
+   }
+  }
+ ]
+}

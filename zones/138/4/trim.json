@@ -1,0 +1,35 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "the whole map: one square rock hall with four raised quarters, the sunken ways between them, four ramps and four teleporter pads",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the hall's rock ceiling (-6) and the upper parts of its columns and walls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229,
+      229,
+      267,
+      267
+     ],
+     "h": [
+      -15.6,
+      7
+     ],
+     "why": "bulges and mouldings of the rock walls and columns, 4 yalm and more over the quarters (-19); the highest floor people reach is the teleporter pads at about -17.9"
+    }
+   ]
+  }
+ ]
+}

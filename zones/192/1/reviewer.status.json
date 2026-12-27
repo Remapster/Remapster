@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e4cbd0fb10aadd557116db5a2a6a0cf939350d39",
+      "drawing.svg": "d2c6ccfc2e41e495daf3948cda82869b6c501ac3",
+      "labels.json": "d6f03c96a6f601240fbb279863ce44e5db20a1ec",
+      "map.svg": "e5a8e8579ecc95f5e2035143bef6858a0b66a65e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-7/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "floor-2 ends 2 px before the marker zone_5"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The tower's name, Lily Tower, is nowhere on the map"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3d5e43734bb0234d48f2b9ae926e21ae227eb262",
+      "frame.json": "e52601365393828c6e12a118ecfa034050ddae14",
+      "walkable.geojson": "6dd9cfead54738d26f097315665f427b67ce0ba3"
+     },
+     "cartographer": {
+      "edges.geojson": "790bf1e698fae7a6923b8a40df719bb6abd9ec90",
+      "features.geojson": "3d5e43734bb0234d48f2b9ae926e21ae227eb262",
+      "frame.json": "e52601365393828c6e12a118ecfa034050ddae14",
+      "trim.json": "b535f200f8bfa228168ca006e46bffd7c7fd7b47",
+      "walkable.geojson": "6dd9cfead54738d26f097315665f427b67ce0ba3"
+     },
+     "decorator": {
+      "drawing.svg": "d2c6ccfc2e41e495daf3948cda82869b6c501ac3",
+      "edges.geojson": "790bf1e698fae7a6923b8a40df719bb6abd9ec90",
+      "features.geojson": "3d5e43734bb0234d48f2b9ae926e21ae227eb262",
+      "frame.json": "e52601365393828c6e12a118ecfa034050ddae14",
+      "trim.json": "b535f200f8bfa228168ca006e46bffd7c7fd7b47",
+      "walkable.geojson": "6dd9cfead54738d26f097315665f427b67ce0ba3"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

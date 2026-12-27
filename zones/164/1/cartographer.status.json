@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "way-under-g7",
+   "text": "The north corridor's west end (height -6) leads on south to map 164/4, under the corner of the exit way (height 3). The two do not join, although the game map puts them in one line with a pale patch between. The corner's north wall is closed on purpose; the lower way runs up to it with dashed sides. compose gave this way no side walls and no fade of its own, so its sides are drawn on walls-hidden.",
+   "applies_to": {
+    "box": [
+     918,
+     890,
+     938,
+     926
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rooms-differ",
+   "text": "The game map's block of 12 equal rooms is not in the data. Drawn instead: the 7 store rooms the data has, the west corridor that joins the two stubs, 3 store rooms in the north-east, and the three halls behind the doors _mk6, _mk7 and _mk8.",
+   "applies_to": {
+    "box": [
+     830,
+     764,
+     1260,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rooms-as-floor",
+   "text": "Store rooms and halls are floor with walls, not interiors: the game keeps no separate rooms on this map (R-02). Neighbouring rooms, and a room and its corridor, share one wall line; the data has 2 to 4 px of stone between them, too little for two lines.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "halls-pillars",
+   "text": "Each of the three halls has four pillars, 3 px square, about 3 square yalms each. They are left out as too small (W-08). Crates, tables and shelves are left out too.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-gate-in-the-south",
+   "text": "The passages to 164/2 at 1056,1216 and 1173,1024 in the brief come from the invisible sheet at -3 yalms (surveyor, slab-no-floor). No opening is drawn there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-doorways",
+   "text": "The ten shallow doorways with no room behind them are closed, as the surveyor asked.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Steps, on the kerbs beside the middle track: exit way y 845 to 882 (12 down to 6) and x 900 to 922 (6 to 3), then y 934 to 954 (3 to 0); north corridor x 974 to 1011 (-6 up to 0); the corridor at x 1056, y 902 to 922 and y 934 to 954 (up to 3 between them); east of it x 1062 to 1082 at y 928 (3 to 0). The ends are read from the pictures, to a few px.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-door-4kx",
+   "text": "The walls and floor-2 run 6 px past the door _4kx on purpose, beyond the end of this map's data at y 832. Without that, compose joins the sides of the way to the door's inner edges and they flare.",
+   "applies_to": {
+    "box": [
+     1238,
+     828,
+     1258,
+     842
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   },
+   "outputs": {
+    "drawing.svg": "0126cb4abaf87336cae9f29a74806f6277833e8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   },
+   "outputs": {
+    "drawing.svg": "a14ea41330683ec483cd6bd4aa2a90a19407d560"
+   }
+  }
+ ]
+}

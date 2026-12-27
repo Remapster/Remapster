@@ -1,0 +1,201 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/10",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:22Z",
+   "reviewed": {
+    "decor.svg": "697caac8106bfe1de88269e186ada22e68b8d0be",
+    "drawing.svg": "efd69632dc9a62f620420125a5bce6576e3d5a72",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5de51d2ba02332113ab6245bedfdd626582a3ce8"
+   },
+   "coverage": {
+    "H-6": "the passage runs on west past the edge and fades, no wall across it",
+    "I-6": "small cave with its lava pool, walls follow the rock edge, clean",
+    "H-7": "two tunnels meet above the hall, both open; pool lava-8 in the small cave, clean",
+    "I-7": "the bend of the tunnel joins I-6 and H-7, clean",
+    "G-7": "the west chamber and its two tunnels are open and follow the rock, clean",
+    "G-8": "small cave with pool lava-10, its tunnel opens into the hall between lava-14 and lava-15, clean",
+    "H-8": "the hall is open on all sides, pools lava-1 to lava-4 lie clear of the walls with floor between them",
+    "F-8": "small cave with pool lava-9, the way south keeps its width past the bend, clean",
+    "F-9": "the passage south runs on past the edge and fades, open",
+    "G-9": "tunnel from the hall to the west chamber and south is open; lava-17 and lava-19 leave the mouth free",
+    "I-8": "loop tunnel with pool lava-11 is open at both ends, lava-5 lies clear of the wall, clean",
+    "H-9": "both ways round the middle rock are open, lava-6 with its rock and lava-12 as in the texture",
+    "I-9": "three ways leave the hall, all open; lava-16 and lava-18 stand at the mouth of the south tunnel as in the texture and leave a gap; the ring's shelf (1.1 yalm) and the rock bulge at its north wall have no line, see the report",
+    "J-8": "the passage north keeps its width and fades past the edge, open",
+    "J-9": "tunnel from the hall meets the north to south way, both open, clean",
+    "G-10": "small cave with pool lava-13 joins three tunnels, all open, clean",
+    "H-10": "the small cave ends in rock on all sides, as on the game map",
+    "I-10": "the ring round the rock is open on its west side, walls follow the edge",
+    "J-10": "the ring is open on its east and south side, walls follow the edge"
+   },
+   "summary": "The cave reads at once: hall, tunnels and small caves stand as on the game map, with true shapes, and the three passages to map 63/8 are open. The lava pools match the texture and leave every way free. No finding."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:36Z",
+   "reviewed": {
+    "decor.svg": "b49bfc70b905cd6bfb52820fdd2ce09af6c18ae9",
+    "drawing.svg": "50eb5f68f4527efd98aa523dd924ece8c4d827de",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "55258ce778d5132a06dfb03ad4af23316f748e26"
+   },
+   "coverage": {
+    "H-6": "passage west open and fading, as before",
+    "I-6": "wall-1 closes round its lava, floor beside it stays open",
+    "H-7": "wall-2 closes round its lava with the ochre right up to the line, ways open",
+    "I-7": "tunnel bend unchanged, clean",
+    "G-7": "unchanged, chamber and tunnels open",
+    "G-8": "wall-6, wall-10 and wall-12 are closed and filled, the tunnel mouth between the two small pools is open",
+    "H-8": "four large pools have wall lines and ochre up to them; the openings onto their inner rocks are pinched",
+    "F-8": "wall-5 closes round its lava, both ways past it are open",
+    "F-9": "passage south open and fading, unchanged",
+    "G-9": "wall-15 and wall-17 meet the cave wall cleanly, the tunnel mouth between them is narrow but open",
+    "I-8": "wall-7 clean; wall-11 closes round lava-5, its opening onto the inner rock is pinched like those in H-8",
+    "H-9": "wall-13 with its rock and wall-18 are closed and filled, both ways past them open",
+    "I-9": "wall-14 and wall-16 meet the cave wall, the south tunnel stays open between them",
+    "J-8": "passage north open and fading, unchanged",
+    "J-9": "unchanged, both ways open",
+    "G-10": "wall-19 closes round its lava, the ways past it to north and east stay open",
+    "H-10": "dead end unchanged, clean",
+    "I-10": "unchanged, the ring is open",
+    "J-10": "unchanged, the ring is open"
+   },
+   "summary": "All 19 lava pools now have a closed wall line with the floor cut out and ochre right up to it, so F001 is fixed. Every way and all three passages stay open. One low finding is left: the openings onto the rocks inside the five large pools are drawn too narrow."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All 19 lava pools have a closed wall line (rm-s-wall) and the floor is cut out inside. They have no hole or pit mark, so the ochre can stay. Same pools have the same drawing: one shape for the five large ones, one for the seven in the small caves. I could not see 63/2 and 63/4 from this sandbox, so I followed the finding's description of them. Removing the thin edges and fitting the ochre fill to the new lines is left to the decorator (handoff lava-pools).",
+     "changed": [
+      "floor-1",
+      "wall-t99ff0",
+      "wall-t86118",
+      "wall-t961bb",
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "wall-15",
+      "wall-16",
+      "wall-17",
+      "wall-18",
+      "wall-19"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 to wall-19 are closed wall lines on every pool, the floor is cut out inside them, the thin edges are gone and the ochre fill meets the lines. The rock in wall-13 stays floor. No way is closed by them. 63/2 and 63/4 cannot be seen from here, so the likeness to them was judged by the finding's words only."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    797,
+    798,
+    1191,
+    1251
+   ],
+   "ids": [
+    "lava-1",
+    "lava-2",
+    "lava-3",
+    "lava-4",
+    "lava-5",
+    "lava-6",
+    "lava-7",
+    "lava-8",
+    "lava-9",
+    "lava-10",
+    "lava-11",
+    "lava-12",
+    "lava-13",
+    "lava-14",
+    "lava-15",
+    "lava-16",
+    "lava-17",
+    "lava-18",
+    "lava-19"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Lava pools have a thin edge instead of a wall line",
+   "text": "lava-1 to lava-19 have the right ochre, but a thin edge (rm-s-water_edge) with the floor running on under them. On 63/2 and 63/4 the same pools have a wall line. The drop to the lava is 2 to 3 yalms, so it needs one (W-05). These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). The decorator's thin edges then go; the fill stays.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    987,
+    984,
+    997,
+    996
+   ],
+   "ids": [
+    "wall-3",
+    "wall-4",
+    "wall-8",
+    "wall-9",
+    "wall-11"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The openings onto the rocks in the large lava pools are pinched",
+   "text": "The two joined rocks inside each large pool are floor that joins the hall through a gap between the tips of the pool's two arms. At wall-3 the height map has this gap from y 985.5 to 992.5 at x 993, 7 px wide. The drawn lines are 3 to 4 px apart there (993,989 to 994,992), so with the width of the ink 1 px or less is left and the rock reads as nearly shut off. reach lists the same gaps as closed by ink. The five pools are one shape, so it is the same at wall-4, wall-8, wall-9 and wall-11. Right: end the two arms a little earlier, so that their lines are about 7 px apart at the opening, the same on all five; the rest of the shape can stay. The fills of lava-1 to lava-5 then follow the new lines (decorator). Also in: I-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

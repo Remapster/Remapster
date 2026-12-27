@@ -76,6 +76,30 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a3d736f55dad7edec4cdc0e1ad56f207f5f111cf",
+    "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -186,6 +210,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "applies_to": {
+    "box": [
+     523,
+     1505,
+     1029,
+     1672
+    ]
+   },
+   "id": "sea-name-given-place",
+   "text": "SEA / OF / ZAFMLUG stands exactly at the place and with the line breaks of water-names.json, which is also where the game map prints it. The grid line y 1600 touches the foot of OF there. That is meant: a name with a given position keeps it (N-14), before N-05.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -257,6 +299,42 @@
    "outputs": {
     "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
     "labels.json": "f23321952804939266756c61b453bdafb9adca37"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a3d736f55dad7edec4cdc0e1ad56f207f5f111cf",
+    "drawing.svg": "9c39bf26f218af595ac9bc12e241570c5b0aecce",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
+    "labels.json": "e6ca2659f3f095e8e541d3c9cbb89df3a6d5dbb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a3d736f55dad7edec4cdc0e1ad56f207f5f111cf",
+    "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
+    "labels.json": "9542bcf7b7079876038def223cdc1cc19229bf54"
    }
   }
  ]

@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "37c9e4502644ea4a694f3a873bcbcb80442924be",
+    "features.geojson": "5841be5b19125e4c66ef24d53e93c8b355b313c0",
+    "frame.json": "f94c104aab1517d54b2ebae57296de9a275a90fd",
+    "trim.json": "57cc6ace414daf7671de0743e4c96052920fa1aa",
+    "walkable.geojson": "b856d355f8bf87864129ea3f727d19aa6738593e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "deck-no-room",
+   "text": "Room 581 has no outline in interiors on purpose: it is a raised wooden deck open to the chamber, about 4 yalm over its floor, drawn as built floor with ledges. The ramp climbs east onto it from (1065, 996) between the two ledge ends; it is a slope of planks, so no stairs. The carts and crates in the chamber have no lines.",
+   "applies_to": {
+    "box": [
+     1062,
+     970,
+     1084,
+     1003
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Four gates narrow the way to about 8 px: the short built walls at (992, 966), (1024, 992), (1056, 1024) and door _1i3 at (1088, 1056) are their sides, not stray stubs. The game map does not show them. The gate at (992, 966) is not in the brief: mg view shows it only with --of zone, closed in the model.",
+   "applies_to": {
+    "box": [
+     984,
+     962,
+     1092,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-open",
+   "text": "The game map closes the ways at (992, 960) and (1088, 1056) with a wall. They are open here, as both are passages to 54/11 (E-01). The straight pieces past them are short ways out, not the true shape of 54/11: open ground lies to the north, a chamber with a rock pillar to the east.",
+   "applies_to": {
+    "box": [
+     984,
+     924,
+     1124,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-the-exit",
+   "text": "The way past the exit to Caedarva Mire follows the data for 32 px and fades. The data's floor goes on round a bend to a dead end at (880, 1184); that part is left out on purpose, as the game map draws none of it.",
+   "applies_to": {
+    "box": [
+     876,
+     1158,
+     944,
+     1206
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The three closed outlines in the south-east chamber are rock pillars from the data, not holes or pits. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     1040,
+     1040,
+     1078,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "37c9e4502644ea4a694f3a873bcbcb80442924be",
+    "features.geojson": "5841be5b19125e4c66ef24d53e93c8b355b313c0",
+    "frame.json": "f94c104aab1517d54b2ebae57296de9a275a90fd",
+    "trim.json": "57cc6ace414daf7671de0743e4c96052920fa1aa",
+    "walkable.geojson": "b856d355f8bf87864129ea3f727d19aa6738593e"
+   },
+   "outputs": {
+    "drawing.svg": "a3429ec199bf511e7707b32dd963ae14f2cae7ac"
+   }
+  }
+ ]
+}

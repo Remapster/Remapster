@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cavern 0.992; all floor 0.992); marked not floor, in none of these shares: 3684.6 m.u.² of reached floor: cavern.ops[0] 3672.3 (lava sheets under the hall (17 yalm) and the six junction caves (27 and 37 yalm); the data counts them as floor); cavern.ops[2] 12.3 (faces of the two rock pillars in the lava and rock shelves on the hall side walls: nobody reaches them, the lava lies between); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-hall",
+   "text": "The hall is a lava lake at 17 yalm with a rock causeway over it, 30 yalm high in the south rising to 39 in the north. The game map draws the lake as two darker areas left and right of the causeway, inside a thinner outline. The lava is marked as not floor. The lake's outer shore is where the orange meets the dark rock in the picture; no wall line is traced along it, so draw it from the picture and the game map. The straight orange edges further out are only the ends of the lava sheet, under solid rock: no shore and no wall.",
+   "applies_to": {
+    "box": [
+     208,
+     240,
+     256,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "Two rock pillars stand in the lake, at about (224, 270) and (242, 260). They reach the ceiling and are cut open by the trim, so they look like rings with lava inside; they are solid rock. The game map does not draw them. Small rock shelves on the hall's side walls are no floor either. The faces of the pillars and of the side walls are marked as not floor.",
+   "applies_to": {
+    "box": [
+     214,
+     248,
+     250,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-lava-pits",
+   "text": "Six small round caves have a lava pit in the middle, about 4 map units wide, with the path running round it: near (265, 214), (311, 217), (231, 297), (184, 312), (200, 326), (230, 327). The pits are real shapes and have traced lines; the game map leaves them out. The lava lies 2 yalm under the rim. The data has an invisible flat floor at rim height across each pit, so people may be able to walk over it; not checked in the game.",
+   "applies_to": {
+    "feature": "lava pits"
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-sheet-edges",
+   "text": "The lava of the six caves is a square sheet that sticks out under the rock. The short straight wall lines across the tunnels at the edges of these squares (for example at u 224, v 295 and at u 272, v 216) are the ends of the sheets: cut them, the tunnel runs on. So are the two short lines at v 288 south of the hall.",
+   "applies_to": {
+    "feature": "lava sheets"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-necks",
+   "text": "At the doors _1rx, _1ry, _1rz, _jr0 and _jr1 the tunnel narrows to a neck, about 2 map units wide in the picture. The way goes through: keep it open. The game map draws these places as wide as the tunnel.",
+   "applies_to": {
+    "feature": "tunnel necks"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "The seven passages of brief.md end where the data was cut: (200, 256), (208, 200), (312, 224), (184, 320), (208, 344), (264, 288), (280, 272). The preview has a line across most of them; they must be open. The game map closes these ends with a round wall. The three end caves at (232, 184), (200, 233) and (281, 200) have a small nub in the rock but no passage in the data: they stay closed.",
+   "applies_to": {
+    "feature": "passages"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   },
+   "outputs": {
+    "trim.json": "5850f5f599b6a26cf042f276936c32c367e94e63"
+   }
+  }
+ ]
+}

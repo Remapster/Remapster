@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "aqueduct",
+   "why": "the whole aqueduct: tunnels, the round hall and the entrance hall, one storey with a few steps and ledges",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults over the tunnels and halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      188,
+      187.5,
+      198,
+      198
+     ],
+     "h": [
+      9.5,
+      15
+     ],
+     "why": "tops of the two door arches between the north-west tunnel and the round hall, 10 to 14 yalm up; the cut then sits on the real floor under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      203,
+      227,
+      312,
+      328
+     ],
+     "h": [
+      5.5,
+      8
+     ],
+     "why": "tops of the stone beams across the southern tunnels, 6 to 7 yalm over the walkways; the cut then sits on the walkways and takes the beams away"
+    }
+   ]
+  }
+ ]
+}

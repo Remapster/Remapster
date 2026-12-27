@@ -1,0 +1,118 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole open field, its river and its covered ways: no walkable floor lies over other walkable floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_ron_w*"
+     ],
+     "why": "trees: they hide the ground they stand on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      329.5,
+      218,
+      341.8,
+      224
+     ],
+     "why": "rock and roof over the covered way to the east basin, west end"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      338,
+      224,
+      342,
+      234.6
+     ],
+     "why": "tunnel roof over the covered way to the east basin, middle"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      338.5,
+      234.6,
+      350.5,
+      238.5
+     ],
+     "why": "rock and roof over the covered way to the east basin, east end"
+    },
+    {
+     "op": "cut",
+     "h": 22,
+     "box": [
+      330,
+      363.5,
+      342,
+      370
+     ],
+     "why": "cliff over the way from the gatehouse into the tunnel to Jugner Forest [S]; its floor is at 17.3 to 21.7"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      342,
+      364.5,
+      353,
+      377
+     ],
+     "why": "tunnel roof on the way to Jugner Forest [S]"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "ron03_sho_*"
+     ],
+     "why": "the gatehouse before the tunnel stays whole"
+    },
+    {
+     "op": "cut",
+     "above": 4,
+     "box": [
+      213,
+      183,
+      221,
+      197
+     ],
+     "why": "arch, doors and vault over the way into Southern San d'Oria [S]"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "san_kabe_st*",
+      "san_kabe_co*"
+     ],
+     "why": "the city wall beside the gate stays whole"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208,
+      136,
+      346,
+      162
+     ],
+     "h": [
+      80,
+      103
+     ],
+     "why": "hilltops behind the northern cliffs, 85 to 102 yalms high over a field at about 60; the game map ends at the foot of these cliffs"
+    }
+   ]
+  }
+ ]
+}

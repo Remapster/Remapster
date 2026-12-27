@@ -1,0 +1,187 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "065eda011126fcb88b0afac0057c79a29e234ee4",
+    "walkable.geojson": "13bd9419a521056e12d4767da4ef4425455f701a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "climb-caves",
+   "text": "The upper caves in the southwest are real floor (19 to 22 yalm) that the game map draws, with the exit z7g6 to Foret de Hennetiel. The data calls them unreached because people get in by climbing a vine at each of two walls. Draw them as normal floor at full strength, not as a part nobody can reach. The wall lines given have none here: trace the walls from the texturemap and heightmap.",
+   "applies_to": {
+    "box": [
+     178,
+     288,
+     236,
+     355
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climb-wall-west",
+   "text": "A climbing wall across the whole cave at y 288 to 289: lower floor about 10 yalm in the north, upper floor about 20 in the south. It is a ledge, climbed by a vine at (213, 288). The game map draws no line here.",
+   "applies_to": {
+    "box": [
+     207,
+     285,
+     219,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climb-wall-east",
+   "text": "The same kind of climbing wall at y 304 to 305: lower floor about 10 yalm in the north, upper floor about 20 in the south, vine at (229, 304).",
+   "applies_to": {
+    "box": [
+     223,
+     301,
+     235,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-east",
+   "text": "The east end of this chamber is a pool on the game map (green). The data has no water surface there, only the bed at about -7 yalm, which looks nearly black in the texturemap, and a mossy shore. Take the shore from the texturemap; the brief's water boxes are only strips of it. The bed is no floor.",
+   "applies_to": {
+    "box": [
+     384,
+     256,
+     406,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-south",
+   "text": "A pool on the game map (green), across the whole chamber; the bed is at about -7 yalm and no water surface is in the data. The ground east of it (x 332 to 340) is drawn by the game map, but nobody reaches it: floor, with paler lines.",
+   "applies_to": {
+    "box": [
+     320,
+     336,
+     340,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-north",
+   "text": "A small pool, green on the game map, in the north end of this cave. The narrow dark strip north of it (y 214 to 218) is a channel in the rock with its bed at about -5 yalm: no floor.",
+   "applies_to": {
+    "box": [
+     349,
+     213,
+     362,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways",
+   "text": "The trim shows the ways past the exits only for a short piece; the tunnels run on and climb about 10 yalm more, past where the game map stops. The ragged ends of the ground at the exits are where the cut meets the climbing floor, not real edges: leave them open.",
+   "applies_to": {
+    "box": [
+     100,
+     135,
+     320,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-patches",
+   "text": "The small dark green patches on the tunnel floors and the small grey squares in the big chambers are only colour on the ground, at floor height: no holes, no water, no objects.",
+   "applies_to": {
+    "box": [
+     110,
+     150,
+     390,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "065eda011126fcb88b0afac0057c79a29e234ee4",
+    "walkable.geojson": "13bd9419a521056e12d4767da4ef4425455f701a"
+   },
+   "outputs": {
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e"
+   }
+  }
+ ]
+}

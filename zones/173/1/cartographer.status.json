@@ -36,12 +36,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+    "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+    "walkable.geojson": "5faa4e496fcee472af12e000e843f6e7fe690aa7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-beyond-data",
-   "text": "The floor and walls west of x 256 are drawn from the game's map and from 3D views of the whole zone, as this map's pictures stop at x 256. The low cavern runs on there with the same width. Its wall line is approximate.",
    "applies_to": {
     "box": [
      118,
@@ -50,6 +65,8 @@
      1276
     ]
    },
+   "id": "west-beyond-data",
+   "text": "The floor and walls west of x 256 are drawn from the game's map and from 3D views of the whole zone, as this map's pictures stop at x 256. The low cavern runs on there with the same width. Its wall line is approximate.",
    "for": [
     "surveyor",
     "decorator",
@@ -60,27 +77,25 @@
    "at": "2026-12-22"
   },
   {
-   "id": "west-pits",
-   "text": "Two deep dark pits in the cavern floor with a natural rock bridge between them, seen in the 3D view and drawn dark on the game's map. They are cut out of the floor on purpose. Both open into the wall: the south rim of the south pit is the cavern wall. They want a dark fill.",
    "applies_to": {
     "box": [
      165,
      1152,
      210,
-     1254
+     1258
     ]
    },
+   "id": "west-pits",
+   "text": "Two pits in the cavern floor with a natural rock bridge between them (style guide W-12, which names them). ledge-2 (north) and ledge-3 (south) are closed lines with data-pit, not data-hole as the ticket says: 3D views of the whole zone show a closed gully about 8 yalms down with dark ends and no way on. compose fills them: take out your own fills, edges and red arrows there and add none. Both open into the cavern wall, so the pit's line is the wall there, and wall-te35af, wall-10, wall-tf4e81 and wall-11 end on it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "bridges-and-ledges",
-   "text": "The two narrow strips across the cavern are natural bridges on floor-L1; the low floor runs on under them. The long inner lines are the edges of ledges about 6 yalms over the low floor, not walls to the ceiling. The dashes under each bridge are the edges of the low hall running on below.",
    "applies_to": {
     "box": [
      290,
@@ -89,6 +104,8 @@
      1260
     ]
    },
+   "id": "bridges-and-ledges",
+   "text": "The two narrow strips across the cavern are natural bridges on floor-L1; the low floor runs on under them. The long inner lines are the edges of ledges about 6 yalms over the low floor, not walls to the ceiling. The dashes under each bridge are the edges of the low hall running on below.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +115,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "spring-pools",
-   "text": "Three shallow pools are left out of the floor here for the decorator's water, each with a water edge. The south one has no line of its own along the cave wall: its water reaches the wall. The one door of the brief is on a giant clam on open floor and needs no opening. The game's map leaves the whole cave out.",
    "applies_to": {
     "box": [
      650,
@@ -108,6 +123,8 @@
      1330
     ]
    },
+   "id": "spring-pools",
+   "text": "Three shallow pools are left out of the floor here for the decorator's water, each with a water edge. The south one has no line of its own along the cave wall: its water reaches the wall. The one door of the brief is on a giant clam on open floor and needs no opening. The game's map leaves the whole cave out.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +134,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "added-passages",
-   "text": "The game's map leaves out the loop passage in the south-east, the spring cave, the passage south and the one north-west. They are walked floor in the data and are drawn.",
    "applies_to": {
     "box": [
      300,
@@ -127,6 +142,8 @@
      1378
     ]
    },
+   "id": "added-passages",
+   "text": "The game's map leaves out the loop passage in the south-east, the spring cave, the passage south and the one north-west. They are walked floor in the data and are drawn.",
    "for": [
     "reviewer"
    ],
@@ -135,8 +152,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "zeruhn-end",
-   "text": "The data's tunnel runs on past the zone line, east to x 2001. It is beyond the exit, so only a short piece is drawn as context, as the game's map ends it.",
    "applies_to": {
     "box": [
      1836,
@@ -145,6 +160,8 @@
      915
     ]
    },
+   "id": "zeruhn-end",
+   "text": "The data's tunnel runs on past the zone line, east to x 2001. It is beyond the exit, so only a short piece is drawn as context, as the game's map ends it.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +171,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "left-out-rocks",
-   "text": "Flat boulder plates 1 to 1.5 yalms high on the low cavern floor, and the rock pillars along the ledge edges, have no line on purpose: the game's map leaves them out and one walks round them. The decorator may show some as rocks.",
    "applies_to": {
     "box": [
      256,
@@ -164,6 +179,8 @@
      1280
     ]
    },
+   "id": "left-out-rocks",
+   "text": "Flat boulder plates 1 to 1.5 yalms high on the low cavern floor, and the rock pillars along the ledge edges, have no line on purpose: the game's map leaves them out and one walks round them. The decorator may show some as rocks.",
    "for": [
     "decorator",
     "reviewer"
@@ -202,6 +219,21 @@
    },
    "outputs": {
     "drawing.svg": "fda4eea6ba5e3195bee866a6ca29bb74dce6ffe5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+    "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+    "walkable.geojson": "5faa4e496fcee472af12e000e843f6e7fe690aa7"
+   },
+   "outputs": {
+    "drawing.svg": "d26d36d7deaaf03f738c5b1f4b384ee20deffc93"
    }
   }
  ]

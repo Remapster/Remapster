@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "876cd5d974239532a19f829396ebcd97dbe44d7c",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "12496e560ec0a2462d304293885b01a3dcf5cbe4",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-stairs",
+   "text": "The tunnels that fall by about 8 yalm (I-7, J-7, H-8, I-8, H-9, H-10, I-10) are ramps: the texture shows no lines across the climb. No stairs are drawn.",
+   "applies_to": {
+    "box": [
+     990,
+     860,
+     1300,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "876cd5d974239532a19f829396ebcd97dbe44d7c",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   },
+   "outputs": {
+    "decor.svg": "1b2b15e60aef1a64711504790805abd4a51e60b6",
+    "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "12496e560ec0a2462d304293885b01a3dcf5cbe4",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   },
+   "outputs": {
+    "decor.svg": "93c8d447c0d5b03b98999faad2590afac6e154c5",
+    "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc"
+   }
+  }
+ ]
+}

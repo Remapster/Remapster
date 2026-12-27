@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3b978398623d62280a98704400957f6a710dfe47",
+    "edges.geojson": "04a71952d56046a3583d378fc91dce95818ba398",
+    "features.geojson": "db92c6346ceeeefc350b1139bcd3b7bdc565969d",
+    "frame.json": "d9a939605555697a829d31c9c7d018293354c49d",
+    "trim.json": "8f96b270a881ea8ea933bd1de41b3d9d2940fcc2",
+    "walkable.geojson": "c5b360bb71e0d4c0b7fe3c3d2826b604d19346ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-on-ramp",
+   "text": "The way in the north is a flight of steps, not a plain ramp as the entry no-stairs says. The height map has level treads about 3.2 px deep with rises of 0.4 to 0.5 yalm, all the way from the oval hall to the passage to map 177/1, fanned in both bends; mg view from (1024, 826) looking north shows the risers. They are faint in the texture map. Drawn as rm-s-stair, about 5 px apart, so fewer lines than steps. The floor and walls need no change.",
+   "applies_to": {
+    "box": [
+     996,
+     740,
+     1180,
+     832
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and there is no exit to another zone. The passage to map 177/1 gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     708,
+     740,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "3D views show a slender column in the middle of the round hall, near (960, 1088), and two broken column stumps with rubble in the west hall, near (756, 1128) and (756, 1175). The game map draws none of them and the walkable floor in the data runs on under them, so they are left out. The honeycomb paving in the west hall is only a floor pattern and is left out too.",
+   "applies_to": {
+    "box": [
+     708,
+     1032,
+     1016,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3b978398623d62280a98704400957f6a710dfe47",
+    "edges.geojson": "04a71952d56046a3583d378fc91dce95818ba398",
+    "features.geojson": "db92c6346ceeeefc350b1139bcd3b7bdc565969d",
+    "frame.json": "d9a939605555697a829d31c9c7d018293354c49d",
+    "trim.json": "8f96b270a881ea8ea933bd1de41b3d9d2940fcc2",
+    "walkable.geojson": "c5b360bb71e0d4c0b7fe3c3d2826b604d19346ec"
+   },
+   "outputs": {
+    "decor.svg": "49c6452edb56efa2f44be7a80feccd4f8c21342f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

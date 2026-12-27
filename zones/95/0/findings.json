@@ -1,0 +1,39 @@
+{
+ "format": "remapster-findings/2",
+ "map": "95/0",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:39Z",
+   "reviewed": {
+    "decor.svg": "1008bbc38d1c80899e99dd006c66a48b7b110d11",
+    "drawing.svg": "68517ce489308324a1a091c9d8ce52d104d3cfc8",
+    "labels.json": "267c8d27f3f3ec321f21e7371d826a0696b64fb3",
+    "map.svg": "91e6673021f67742f718bb46dd9e33501e93c4b4"
+   },
+   "coverage": {
+    "S1": "tower outline closed, room, covered way, arrow and name gone; the landmark over the wall is as in the original",
+    "S2": "new fort way matches the walkable floor: covered way open at both mouths, gate 8 px open, way on fades out below the arrow; no stairs is right, the height map is level",
+    "S3": "closed by a straight wall at the gate, x 1328, corners joined, nothing drawn behind; the Yagudo tower stands clear of the walls",
+    "S4": "Yagudo tower at its place beside the road; the tower of place 11 stands on the rock out of reach, the tree of place 18 was not drawn before either",
+    "S5": "outpost, its name and leader gone; the solid stone tower matches the texture; craters and low barricades can be walked past and stay out (W-08)",
+    "S6": "places 13, 17, 19, 23, 32: only thin low barricades in the texture, no new ledge in the heights, so nothing to draw",
+    "S7": "closed by a straight wall at the gate, y 925, nothing drawn behind; Yagudo tower at its place; the one at place 6 stands behind the gate, so none is right",
+    "S8": "place 28: a low barricade too small to draw, floor and hills as in the original",
+    "S9": "places 26 and 31: only craters beside the road, which people walk through; the heights show no new edge",
+    "S11": "closed by a straight wall at the gate, x 1404, nothing drawn behind; the Yagudo tower is about 4 px south of its place to stay clear of the wall, which is fine; places 12 and 27 are low barricades",
+    "S12": "the way behind the gate is gone with its walls (E-11), the bare paper is right",
+    "S10": "east tower: closed outline fits the hole in the walkable floor, room, covered way and name gone, landmark clear of road and outline; place 24 is a low barricade; the way to Windurst Waters [S] is open",
+    "S13": "covered way with a closed end at x 826, where the walkable floor ends; mouth to the field open, no name or arrow",
+    "S14": "gate to Port Windurst is a 9 px nook closed by a wall, nothing behind; places 9, 14 and 16 are craters and low barricades people walk through or past",
+    "S15": "tower outline closed and on the hole in the walkable floor; room, name and leader gone; landmark as in the original",
+    "S16": "places 21, 22, 30: low barricades and a crater, nothing to draw; walls and road as in the original",
+    "whole": "coast, water, road and landmarks as on the original and the game map; four closed ways end at walls; both exit arrows start at their road's end and each name is the nearest to its tip; no uncovered difference in the texture"
+   },
+   "summary": "The map matches its original wherever the game does, and shows each real change: the new way to Fort Karugo-Narugo [S], the closed ways, the solid towers and the stone tower in place of the outpost. Both exits can be reached and nothing is drawn behind a closing. No findings."
+  }
+ ],
+ "findings": []
+}

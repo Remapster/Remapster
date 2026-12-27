@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "75bb0568fe7b76bf11e82181634400c5850fb1e3",
+    "edges.geojson": "bc78f12435965ba6637dbb8c50b18835dd4f4f2b",
+    "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+    "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+    "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc",
+    "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "787383856471cfd5697dd9b76af6a855ea340716",
+    "edges.geojson": "bc78f12435965ba6637dbb8c50b18835dd4f4f2b",
+    "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+    "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+    "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc",
+    "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "coast-fades",
+   "text": "The game map lets the coast fade out at both ends, near (657,1412) and (1285,695). Two short coast lines go on from the floorplan there, and past them the sea ends without a line, so it fades. The data has more coast farther on, but it belongs to other maps of the zone.",
+   "applies_to": {
+    "box": [
+     640,
+     1340,
+     700,
+     1480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exits, and passages get no label (E-04).",
+   "applies_to": {
+    "box": [
+     628,
+     628,
+     1344,
+     1344
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-stairs",
+   "text": "Each wreck has two flights of three lines: at the bow from rail to rail, where a hatch in the middle parts the real stairs, and beside the cabin front at the stern. The masts, crates and hatches are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     815,
+     655,
+     1092,
+     908
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "75bb0568fe7b76bf11e82181634400c5850fb1e3",
+    "edges.geojson": "bc78f12435965ba6637dbb8c50b18835dd4f4f2b",
+    "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+    "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+    "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc",
+    "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+   },
+   "outputs": {
+    "decor.svg": "cee8a9500ebf5e8763361275ff755dae4133196c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

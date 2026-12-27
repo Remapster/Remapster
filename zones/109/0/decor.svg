@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="marsh" data-name="Pashhow Marshlands">
+<path id="road.north" data-layer="decorations" class="rm-f-road" d="M1080,792 L1084,790 L1096,786 L1102,782 L1106,775 L1110,761 L1113,759 L1117,757 L1125,756 L1143,758 L1173,754 L1184,755 L1192,759 L1195,764 L1199,776 L1206,784 L1216,787 L1228,786 L1247,788 L1257,785 L1263,780 L1269,765 L1273,759 L1289,752 L1295,748 L1301,731 L1307,726 L1314,724 L1332,726 L1356,723 L1380,724 L1387,722 L1394,713 L1397,701 L1399,697 L1403,694 L1418,688 L1425,680 L1430,652 L1426,623 L1424,622 L1422,621 L1420,622 L1419,624 L1422,652 L1417,677 L1413,681 L1400,687 L1393,691 L1389,698 L1386,710 L1383,715 L1379,716 L1355,715 L1332,718 L1313,716 L1303,719 L1294,726 L1288,743 L1285,745 L1268,753 L1261,761 L1257,775 L1253,777 L1246,780 L1228,778 L1217,779 L1210,777 L1206,772 L1202,761 L1198,753 L1186,748 L1173,746 L1143,750 L1125,748 L1114,749 L1108,752 L1103,757 L1098,772 L1096,776 L1092,779 L1080,782 L1074,787 L1069,796 L1067,810 L1062,811 L1036,814 L1025,812 L1020,810 L1014,805 L1009,791 L1005,786 L988,778 L983,773 L977,760 L973,754 L960,748 L951,748 L939,750 L925,747 L919,741 L909,722 L900,717 L883,713 L859,717 L838,722 L836,724 L836,728 L840,730 L861,725 L884,721 L897,724 L903,728 L912,746 L921,754 L939,758 L951,756 L959,756 L968,760 L970,764 L976,778 L984,785 L1000,792 L1002,795 L1007,809 L1016,817 L1022,820 L1036,822 L1063,819 L1067,818 L1070,852 L1066,875 L1070,906 L1068,927 L1071,937 L1075,943 L1082,946 L1100,949 L1121,948 L1126,949 L1129,952 L1132,958 L1132,967 L1134,979 L1133,991 L1135,1000 L1143,1008 L1161,1014 L1162,1017 L1164,1025 L1163,1049 L1168,1066 L1177,1074 L1203,1081 L1212,1085 L1214,1085 L1217,1081 L1217,1079 L1215,1078 L1206,1074 L1180,1067 L1175,1062 L1171,1048 L1172,1024 L1170,1014 L1166,1007 L1148,1001 L1142,996 L1141,991 L1142,978 L1140,966 L1140,957 L1136,946 L1129,942 L1122,940 L1101,941 L1084,939 L1081,937 L1078,933 L1076,926 L1078,906 L1074,875 L1078,852 L1075,819 L1077,799 Z"/>
+<path id="road.south" data-layer="decorations" class="rm-f-road" d="M1358,1097 L1354,1130 L1356,1148 L1355,1155 L1351,1161 L1345,1163 L1333,1162 L1291,1166 L1279,1165 L1271,1167 L1264,1173 L1260,1183 L1260,1191 L1262,1203 L1262,1208 L1259,1219 L1255,1224 L1248,1227 L1236,1226 L1197,1230 L1177,1230 L1171,1233 L1166,1238 L1163,1253 L1159,1258 L1152,1260 L1131,1259 L1111,1262 L1103,1270 L1098,1283 L1096,1287 L1090,1291 L1075,1290 L1061,1292 L1050,1289 L1047,1286 L1042,1272 L1037,1267 L1031,1263 L1020,1258 L1016,1256 L1013,1249 L1014,1237 L1011,1210 L1005,1202 L997,1196 L984,1196 L972,1198 L953,1198 L944,1205 L938,1222 L932,1226 L928,1227 L913,1226 L894,1229 L867,1236 L865,1238 L865,1241 L867,1243 L869,1244 L896,1236 L913,1234 L928,1235 L935,1233 L944,1227 L951,1210 L956,1206 L973,1206 L984,1204 L995,1204 L1000,1207 L1003,1213 L1006,1238 L1005,1250 L1010,1261 L1016,1266 L1027,1270 L1032,1273 L1035,1276 L1040,1290 L1047,1296 L1060,1300 L1075,1298 L1092,1298 L1102,1292 L1106,1286 L1110,1275 L1115,1270 L1132,1267 L1153,1268 L1163,1265 L1170,1257 L1173,1242 L1176,1239 L1180,1237 L1197,1238 L1236,1234 L1249,1235 L1259,1231 L1267,1221 L1270,1209 L1270,1202 L1268,1190 L1268,1185 L1271,1178 L1275,1174 L1279,1173 L1292,1174 L1333,1170 L1345,1171 L1356,1167 L1362,1159 L1364,1149 L1362,1130 L1366,1097 L1363,1066 L1362,1064 L1360,1063 L1357,1064 L1355,1067 Z"/>
+<path id="road.southwest" data-layer="decorations" class="rm-f-road" d="M760,1294 L755,1294 L740,1292 L729,1294 L723,1298 L719,1303 L714,1315 L712,1319 L709,1322 L694,1327 L687,1335 L685,1343 L685,1358 L682,1381 L677,1386 L663,1390 L656,1396 L652,1403 L652,1411 L654,1426 L656,1428 L659,1429 L662,1426 L660,1410 L660,1405 L662,1402 L667,1397 L682,1393 L689,1384 L693,1359 L693,1344 L694,1339 L699,1334 L712,1329 L718,1325 L722,1319 L726,1307 L728,1304 L732,1301 L740,1300 L755,1302 L762,1302 L797,1291 L799,1289 L800,1287 L798,1284 L795,1283 Z"/>
+<path id="water.hoaxmarsh" data-layer="water" class="rm-f-pond" d="M683,627 L675,621 L669,621 L663,617 L659,611 L659,601 L642,589 L627,586 L621,591 L605,589 L600,586 L595,579 L595,569 L577,557 L563,554 L558,559 L537,557 L525,574 L521,585 L515,589 L504,591 L493,607 L493,614 L510,627 L520,630 L525,637 L522,653 L527,658 L525,679 L542,691 L553,695 L557,701 L559,712 L575,723 L589,726 L594,721 L615,723 L627,706 L631,695 L637,691 L643,691 L654,683 L653,683 L650,682 L656,674 L660,660 L681,653 L688,642 L688,638 L680,627 Z"/>
+<path id="water.hoaxmarsh-edge" data-layer="decorations" class="rm-s-water_edge" d="M654,683 L653.5,683.0 Q653,683 651.5,682.5 L651.5,682.5 Q650,682 653.0,678.0 L653.0,678.0 Q656,674 657.4,669.2 L658.6,664.8 Q660,660 664.7,658.4 L676.3,654.6 Q681,653 683.7,648.8 L685.3,646.2 Q688,642 688.0,640.0 L688.0,640.0 Q688,638 685.1,634.0 L682.9,631.0 Q680,627 681.5,627.0 L683,627"/>
+<path id="water.rotmarsh" data-layer="water" class="rm-f-pond" d="M715,1231 L716,1227 L723,1219 L726,1203 L721,1198 L723,1178 L706,1165 L695,1162 L691,1155 L691,1145 L673,1133 L665,1134 L653,1150 L649,1161 L643,1165 L633,1165 L621,1182 L623,1192 L638,1203 L649,1207 L653,1213 L653,1219 L661,1230 L661,1229 L662,1226 L670,1232 L685,1232 L691,1229 L706,1232 L715,1226 L715,1229 Z"/>
+<path id="water.rotmarsh-edge" data-layer="decorations" class="rm-s-water_edge" d="M661,1230 L661.0,1229.5 Q661,1229 661.5,1227.5 L661.5,1227.5 Q662,1226 666.0,1229.0 L666.0,1229.0 Q670,1232 675.0,1232.0 L680.0,1232.0 Q685,1232 688.0,1230.5 L688.0,1230.5 Q691,1229 695.9,1230.0 L701.1,1231.0 Q706,1232 710.2,1229.2 L710.8,1228.8 Q715,1226 715.0,1227.5 L715.0,1227.5 Q715,1229 715.0,1230.0 L715,1231"/>
+<path id="water.luremarsh" data-layer="water" class="rm-f-pond" d="M1227,974 L1235,963 L1235,957 L1239,951 L1245,947 L1261,945 L1267,950 L1281,947 L1299,935 L1299,926 L1287,909 L1277,909 L1271,905 L1267,894 L1254,877 L1245,877 L1233,885 L1234,885 L1238,885 L1232,894 L1228,908 L1207,915 L1200,926 L1203,941 L1199,954 L1200,963 L1203,969 L1214,976 L1218,976 L1226,970 L1227,973 Z"/>
+<path id="water.luremarsh-edge" data-layer="decorations" class="rm-s-water_edge" d="M1233,885 L1233.5,885.0 Q1234,885 1236.0,885.0 L1236.0,885.0 Q1238,885 1235.2,889.2 L1234.8,889.8 Q1232,894 1230.6,898.8 L1229.4,903.2 Q1228,908 1223.3,909.6 L1211.7,913.4 Q1207,915 1204.3,919.2 L1202.7,921.8 Q1200,926 1201.0,930.9 L1202.0,936.1 Q1203,941 1201.5,945.8 L1200.5,949.2 Q1199,954 1199.5,958.5 L1199.5,958.5 Q1200,963 1201.5,966.0 L1201.5,966.0 Q1203,969 1207.2,971.7 L1209.8,973.3 Q1214,976 1216.0,976.0 L1216.0,976.0 Q1218,976 1222.0,973.0 L1222.0,973.0 Q1226,970 1226.5,971.5 L1226.5,971.5 Q1227,973 1227.0,973.5 L1227,974"/>
+<path id="water.hexmarsh" data-layer="water" class="rm-f-pond" d="M1138,1387 L1149,1395 L1155,1395 L1161,1399 L1165,1405 L1162,1421 L1167,1426 L1165,1446 L1183,1459 L1192,1457 L1203,1442 L1207,1431 L1213,1427 L1224,1426 L1235,1410 L1239,1399 L1245,1395 L1261,1398 L1266,1393 L1286,1395 L1299,1377 L1302,1363 L1297,1358 L1298,1337 L1281,1325 L1267,1322 L1261,1327 L1242,1323 L1236,1315 L1235,1309 L1227,1298 L1227,1299 L1226,1301 L1218,1296 L1203,1296 L1197,1299 L1181,1296 L1175,1299 L1168,1310 L1164,1324 L1143,1331 L1136,1342 L1135,1351 L1139,1363 L1136,1378 L1141,1386 L1139,1387 Z"/>
+<path id="water.hexmarsh-edge" data-layer="decorations" class="rm-s-water_edge" d="M1227,1298 L1227.0,1298.5 Q1227,1299 1226.5,1300.0 L1226.5,1300.0 Q1226,1301 1222.0,1298.5 L1222.0,1298.5 Q1218,1296 1213.0,1296.0 L1208.0,1296.0 Q1203,1296 1200.0,1297.5 L1200.0,1297.5 Q1197,1299 1192.1,1298.1 L1185.9,1296.9 Q1181,1296 1178.0,1297.5 L1178.0,1297.5 Q1175,1299 1172.3,1303.2 L1170.7,1305.8 Q1168,1310 1166.6,1314.8 L1165.4,1319.2 Q1164,1324 1159.3,1325.6 L1147.7,1329.4 Q1143,1331 1140.3,1335.2 L1138.7,1337.8 Q1136,1342 1135.5,1346.5 L1135.5,1346.5 Q1135,1351 1136.6,1355.7 L1137.4,1358.3 Q1139,1363 1138.0,1367.9 L1137.0,1373.1 Q1136,1378 1138.5,1382.0 L1138.5,1382.0 Q1141,1386 1140.0,1386.5 L1140.0,1386.5 Q1139,1387 1138.5,1387.0 L1138,1387"/>
+<path id="water.outpost-pool" data-layer="water" class="rm-f-pond" d="M1365,785 L1357,797 L1358,808 L1375,819 L1389,822 L1394,817 L1414,819 L1427,802 L1430,787 L1425,782 L1427,765 L1420,754 L1419,758 L1410,752 L1399,755 L1392,766 L1388,780 L1374,784 L1366,789 L1365,786 Z"/>
+<path id="water.outpost-pool-edge" data-layer="decorations" class="rm-s-water_edge" d="M1420,754 L1419.5,756.0 Q1419,758 1414.8,755.2 L1414.2,754.8 Q1410,752 1405.2,753.3 L1403.8,753.7 Q1399,755 1396.3,759.2 L1394.7,761.8 Q1392,766 1390.6,770.8 L1389.4,775.2 Q1388,780 1383.2,781.4 L1378.8,782.6 Q1374,784 1370.0,786.5 L1370.0,786.5 Q1366,789 1365.5,787.5 L1365.5,787.5 Q1365,786 1365.0,785.5 L1365,785"/>
+</g>
+<g id="outpost" data-name="Outpost">
+<path id="outpost.house" data-layer="landmarks" class="rm-f-paper" d="M1408,721 L1415,729 L1405,738 L1398,730 Z"/>
+</g>
+</svg>

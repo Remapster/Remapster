@@ -1,0 +1,198 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c150b2b55c3febac3d8bc23579eb8c52e6c59ab5",
+      "drawing.svg": "ac3d18dc35335d2195890bfac05133b2bb5af7dc",
+      "labels.json": "6ac6421d3eae5f8256b2bc7d2661b0db98f8a97a",
+      "map.svg": "9cfee980b6646821232ad57704d3eacffd957254"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-10/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The two gold patches of the game map have paper inside"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c70e8b4a615c4d98a8b09e06fa4f58dfda8c7d14",
+      "drawing.svg": "ac3d18dc35335d2195890bfac05133b2bb5af7dc",
+      "labels.json": "6ac6421d3eae5f8256b2bc7d2661b0db98f8a97a",
+      "map.svg": "a75a82be9dc986d7e184b35e7a7f3527e4fa8128"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+      "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+      "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+     },
+     "cartographer": {
+      "edges.geojson": "c429637d0a22ebab2e5b2e1548a0d61361de0c3b",
+      "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+      "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+      "trim.json": "4bfce3ee836aef16e0fa3b3a5db613abd3c1a50a",
+      "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+     },
+     "decorator": {
+      "drawing.svg": "ac3d18dc35335d2195890bfac05133b2bb5af7dc",
+      "edges.geojson": "c429637d0a22ebab2e5b2e1548a0d61361de0c3b",
+      "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+      "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+      "trim.json": "4bfce3ee836aef16e0fa3b3a5db613abd3c1a50a",
+      "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ac898365513eb401bf5227a69eae60f57943abc8",
+      "drawing.svg": "c13570cb12f6b3e0c52f553a9fad028fce15e85d",
+      "labels.json": "6ac6421d3eae5f8256b2bc7d2661b0db98f8a97a",
+      "map.svg": "cd37cff7cd92f4b38d0c4af64501fc4c1f2f1708"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "F-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Six ledges have no shadow at their foot, the other ten have one"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+      "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+      "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+     },
+     "cartographer": {
+      "edges.geojson": "c429637d0a22ebab2e5b2e1548a0d61361de0c3b",
+      "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+      "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+      "trim.json": "4bfce3ee836aef16e0fa3b3a5db613abd3c1a50a",
+      "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+     },
+     "decorator": {
+      "drawing.svg": "c13570cb12f6b3e0c52f553a9fad028fce15e85d",
+      "edges.geojson": "c429637d0a22ebab2e5b2e1548a0d61361de0c3b",
+      "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+      "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+      "trim.json": "4bfce3ee836aef16e0fa3b3a5db613abd3c1a50a",
+      "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

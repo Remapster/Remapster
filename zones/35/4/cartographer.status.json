@@ -1,0 +1,455 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "island-north",
+   "meant": true,
+   "text": "The north hall stands alone: the data has no exit, passage or floor joining it to the other halls. Its closed outline is no mistake.",
+   "applies_to": {
+    "box": [
+     866,
+     510,
+     1090,
+     642
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-arm-north",
+   "text": "The game map draws a second arm here. The data has no floor for it, so it is left out (F-04); the hall's wall is closed, with a shallow niche.",
+   "applies_to": {
+    "box": [
+     1080,
+     552,
+     1184,
+     600
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-north",
+   "text": "Left as plain floor: a low ring, four pillars at its corners and a device in the centre. The game map draws a four-lobed shape here; it needs a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     1004,
+     556,
+     1044,
+     596
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-west",
+   "meant": true,
+   "text": "The west hall stands alone: the data has no exit, passage or floor joining it to the other halls. Its closed outline is no mistake.",
+   "applies_to": {
+    "box": [
+     446,
+     894,
+     578,
+     1118
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-arm-west",
+   "text": "The game map draws a second arm here. The data has no floor for it, so it is left out (F-04); the hall's wall is closed, with a shallow niche.",
+   "applies_to": {
+    "box": [
+     488,
+     800,
+     536,
+     904
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-west",
+   "text": "Left as plain floor: a low ring, four pillars at its corners and a device in the centre. The game map draws a four-lobed shape here; it needs a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     492,
+     940,
+     532,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-east",
+   "meant": true,
+   "text": "The east hall stands alone: the data has no exit, passage or floor joining it to the other halls. Its closed outline is no mistake.",
+   "applies_to": {
+    "box": [
+     1470,
+     802,
+     1602,
+     1026
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-arm-east",
+   "text": "The game map draws a second arm here. The data has no floor for it, so it is left out (F-04); the hall's wall is closed, with a shallow niche.",
+   "applies_to": {
+    "box": [
+     1512,
+     1016,
+     1560,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-east",
+   "text": "Left as plain floor: a low ring, four pillars at its corners and a device in the centre. The game map draws a four-lobed shape here; it needs a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     1516,
+     940,
+     1556,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-south-west",
+   "meant": true,
+   "text": "The south-west hall stands alone: the data has no exit, passage or floor joining it to the other halls. Its closed outline is no mistake.",
+   "applies_to": {
+    "box": [
+     702,
+     1470,
+     926,
+     1602
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-arm-south-west",
+   "text": "The game map draws a second arm here. The data has no floor for it, so it is left out (F-04); the hall's wall is closed, with a shallow niche.",
+   "applies_to": {
+    "box": [
+     608,
+     1512,
+     712,
+     1560
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-south-west",
+   "text": "Left as plain floor: a low ring, four pillars at its corners and a device in the centre. The game map draws a four-lobed shape here; it needs a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     748,
+     1516,
+     788,
+     1556
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-south-east",
+   "meant": true,
+   "text": "The south-east hall stands alone: the data has no exit, passage or floor joining it to the other halls. Its closed outline is no mistake.",
+   "applies_to": {
+    "box": [
+     1214,
+     1470,
+     1438,
+     1602
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-arm-south-east",
+   "text": "The game map draws a second arm here. The data has no floor for it, so it is left out (F-04); the hall's wall is closed, with a shallow niche.",
+   "applies_to": {
+    "box": [
+     1120,
+     1512,
+     1224,
+     1560
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-south-east",
+   "text": "Left as plain floor: a low ring, four pillars at its corners and a device in the centre. The game map draws a four-lobed shape here; it needs a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     1260,
+     1516,
+     1300,
+     1556
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "moats",
+   "text": "The brown bands in each hall are the sunken moat, about 3 yalm deep with no walkable floor, drawn as pits (W-12). The two gaps in each are ramps up to the raised middle (about 2.8 yalm): slopes, no stairs seen. The small bulges halfway along the moat's long sides are left out (W-07).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arm-doors",
+   "text": "Each arm has two door plates, at the hall and halfway along. Both are openings on the walkable way, so nothing is drawn across. The six-sided room at the arm's end is floor with walls: the brief lists no rooms.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arm-room-north",
+   "text": "The six-sided room at the arm's end is drawn as plain floor, as on the game map and in the walkable outline. The pictures and 3D views show more: a ring about 2.4 yalm up, reached by a ramp from the arm, over an open shaft with lattice. In the north hall's room, 4 of the points probed in the band round the ring had no walkable floor on L0. If that band is truly open it may need a pit (W-12); it is only about 5 to 8 px wide. The ring suits a landmark.",
+   "applies_to": {
+    "box": [
+     872,
+     557,
+     906,
+     595
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arm-room-west",
+   "text": "The six-sided room at the arm's end is drawn as plain floor, as on the game map and in the walkable outline. The pictures and 3D views show more: a ring about 2.4 yalm up, reached by a ramp from the arm, over an open shaft with lattice. In the north hall's room, 4 of the points probed in the band round the ring had no walkable floor on L0. If that band is truly open it may need a pit (W-12); it is only about 5 to 8 px wide. The ring suits a landmark.",
+   "applies_to": {
+    "box": [
+     493,
+     1078,
+     531,
+     1112
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arm-room-east",
+   "text": "The six-sided room at the arm's end is drawn as plain floor, as on the game map and in the walkable outline. The pictures and 3D views show more: a ring about 2.4 yalm up, reached by a ramp from the arm, over an open shaft with lattice. In the north hall's room, 4 of the points probed in the band round the ring had no walkable floor on L0. If that band is truly open it may need a pit (W-12); it is only about 5 to 8 px wide. The ring suits a landmark.",
+   "applies_to": {
+    "box": [
+     1517,
+     808,
+     1555,
+     842
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arm-room-south-west",
+   "text": "The six-sided room at the arm's end is drawn as plain floor, as on the game map and in the walkable outline. The pictures and 3D views show more: a ring about 2.4 yalm up, reached by a ramp from the arm, over an open shaft with lattice. In the north hall's room, 4 of the points probed in the band round the ring had no walkable floor on L0. If that band is truly open it may need a pit (W-12); it is only about 5 to 8 px wide. The ring suits a landmark.",
+   "applies_to": {
+    "box": [
+     886,
+     1517,
+     920,
+     1555
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arm-room-south-east",
+   "text": "The six-sided room at the arm's end is drawn as plain floor, as on the game map and in the walkable outline. The pictures and 3D views show more: a ring about 2.4 yalm up, reached by a ramp from the arm, over an open shaft with lattice. In the north hall's room, 4 of the points probed in the band round the ring had no walkable floor on L0. If that band is truly open it may need a pit (W-12); it is only about 5 to 8 px wide. The ring suits a landmark.",
+   "applies_to": {
+    "box": [
+     1398,
+     1517,
+     1432,
+     1555
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   },
+   "outputs": {
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf"
+   }
+  }
+ ]
+}

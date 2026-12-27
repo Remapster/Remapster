@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.997; all floor 0.997); marked not floor, in none of these shares: 353.6 m.u.² of reached floor: halls.ops[1] 114.9 (beams and vault ledges under the floor of the round hall, in the ceiling of the storey below); halls.ops[2] 41.6 (the stone frame round the lift: its rings at -24 and -16 and the ledges of its pillars); halls.ops[3] 176.3 (tops of wall mouldings, capitals and walls; the floor of these rooms is at -32, the dais in the north at -30); halls.ops[4] 51.1 (tops of wall mouldings and walls in the two west rooms and their hall; the floor is at -32); halls.ops[5] 9.2 (the moulding along the walls at the corridor's bend; the floor there is at -24); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9681eb834955857b7d5875681ad12f7f3c4c547b",
+    "frame.json": "713566c3c59d9548c402ae2cfe01ee64a754c95f",
+    "walkable.geojson": "f762791bb3dce55b7d2d6858545e98a66b2a5c1a"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "stairs-without-walls",
-   "text": "The traced lines have no side walls along the two flights of stairs of the north-west corridor, because the floor slopes there; no tracing setting brings them. The walls are straight, in line with the traced ones at the bend: u 212.8 and 219.2 for the south flight (v 226 to 241), v 212.8 and 219.2 for the east flight (u 225.6 to 240). The lines at the ends of the flights are the arches over the stairs, not walls across the way.",
    "applies_to": {
     "box": [
      212,
@@ -31,16 +39,17 @@
      242
     ]
    },
+   "id": "stairs-without-walls",
+   "text": "The traced lines have no side walls along the two flights of stairs of the north-west corridor, because the floor slopes there; no tracing setting brings them. The walls are straight, in line with the traced ones at the bend: the south flight between x 212.8 and x 219.2 (y 226 to 241), the east flight between y 212.8 and y 219.2 (x 225.6 to 240), in map units. The lines at the ends of the flights are the arches over the stairs, not walls across the way. Both flights are real steps, not ramps, in a corridor people walk through, so F-08 asks for stairs on them. They climb from -32 to -24 at the bend and on to -16.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "corridor-goes-on",
-   "text": "The north-west corridor climbs from -32 to -16 and goes on into map 9/6 at its east end (u 240). The straight end is where the data was cut, so leave it open; the game's map fades the corridor out there. It does not join the room east of it, whose floor is at -32.",
    "applies_to": {
     "box": [
      226,
@@ -49,16 +58,17 @@
      220
     ]
    },
+   "id": "corridor-goes-on",
+   "text": "The north-west corridor climbs from -32 to -16 and goes on into map 9/6 at its east end (x 240 in map units), where it opens into a hall of that map at -16. This is a passage. The straight end is where the data was cut, so leave it open. The game map fades the corridor out before the cut, near x 232 to 234. The north-west one of the two north rooms begins 1.6 map units past the cut, 16 yalms lower: the corridor does not join it, so there is no space for a long way past the cut.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "lift-spokes",
-   "text": "The six pairs of short lines round the lift shaft are beams under this floor, in the ceiling of the storey below. They are not on this floor: cut them. The ring itself is the edge of the open shaft.",
    "applies_to": {
     "box": [
      250,
@@ -67,6 +77,8 @@
      262
     ]
    },
+   "id": "lift-spokes",
+   "text": "The six pairs of short lines round the lift shaft are beams under this floor, in the ceiling of the storey below. They are not on this floor: cut them. The ring itself is the edge of the open shaft.",
    "for": [
     "cartographer"
    ],
@@ -74,26 +86,25 @@
    "at": "2026-12-22"
   },
   {
-   "id": "lift-shaft",
-   "text": "The white round hole in the middle of the hall is the open lift shaft, with a low stone kerb. The lift itself is not in the pictures. The stone frame that stood on the kerb (pillars, and rings at -24 and -16) is cut away: it hides the hall's floor, and the game's map does not draw it.",
    "applies_to": {
     "box": [
-     251,
-     251,
-     261,
-     261
+     250.5,
+     250.5,
+     261.5,
+     261.5
     ]
    },
+   "id": "lift-shaft",
+   "text": "The white round hole in the middle of the hall is where the lift runs (lift @093, to 9/0, 9/5 and 9/6). The platform is not in the pictures, so the hole is missing data, not a pit. E-10 asks for a plain platform with the label \"Elevator\". The hole's edge has a radius of 3.4 map units round (256, 256). Round it lies a flat stone rim at -31.9, and its outer kerb has a radius of 5.1; the kerb is 0.9 yalm over the hall's floor, low enough to step over. The stone frame on the rim (four pillars, and rings at -24 and -16) is cut away: it hides the hall's floor, and the game map does not draw it. The game map draws the hall as plain floor, without hole or rim.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "dais",
-   "text": "In the north-east room, steps lead up to a dais at -30 against the north wall, 2 yalms over the room's floor. It is walkable. The floor counted as hidden there lies inside the solid dais.",
    "applies_to": {
     "box": [
      260,
@@ -102,23 +113,26 @@
      217
     ]
    },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "ways-at-wall-tops",
-   "text": "From the heights, most ways to other maps in brief.md are not ways: those at 0, -13 and -37 lie on wall tops and ledges, and those at -16 are over rooms whose floor is at -32. The real ones are the lift in the round hall and the north-west corridor at px (960, 864) to 9/6.",
+   "id": "dais",
+   "text": "In the north-east room, steps lead up to a dais at -30 against the north wall, 2 yalms over the room's floor. It is walkable; the game map leaves it out. Its top has about 18 square yalms, so by H-04 it gets no tone of its own. The steps lie wholly inside this chamber, see F-08. The floor counted as hidden there lies inside the solid dais.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-at-wall-tops",
+   "text": "From the heights, most ways to other maps in brief.md are not ways: those at 0, -13 and -37 lie on wall tops and ledges, and those at -16 are over rooms whose floor is at -32. The real ones are the lift in the round hall and the end of the north-west corridor, to 9/6. The map has no exit to another zone.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   },
   {
    "id": "nothing-drawn-removed",
@@ -128,6 +142,17 @@
    ],
    "by": "surveyor",
    "at": "2026-12-22"
+  },
+  {
+   "id": "chambers-not-rooms",
+   "text": "The game keeps no room apart on this map: the room list is empty, and all the floor is in the zone itself. The square chambers behind doors _09w, _09x, _i90 and _i91 are therefore floor with walls, all laid stone. Their doorways are about 3 yalms wide, much narrower than the game map draws them; the dungeon page asks for the true width.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

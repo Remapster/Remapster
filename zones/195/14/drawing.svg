@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="chamber" data-name="Round chamber">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" d="M1406,1627 A30 30 0 1 0 1406 1637 L1409,1637 L1411,1643 L1431,1643 L1431,1621 L1411,1621 L1409,1627 Z"/>
+<path id="wall-t0874f" class="rm-s-wall_built" data-layer="walls" d="M1431,1627 L1431,1621 L1411,1621 L1409,1627 L1406,1627 A30 30 0 1 0 1406 1637 L1409,1637 L1411,1643 L1431,1643 L1431,1637"/>
+</g>
+<g id="tunnel" data-name="Rock tunnel">
+<path id="floor-2" class="rm-f-floor_field" data-layer="floor-L0" d="M1431,1627 L1435,1623 L1445,1623 L1452,1625 L1472,1625 L1472,1639 L1459,1639 L1453,1641 L1443,1641 L1435,1640 L1431,1637 Z"/>
+<path id="wall-1" class="rm-s-wall" data-layer="walls" d="M1431,1627 L1435,1623 L1445,1623 L1452,1625 L1472,1625"/>
+<path id="wall-t417aa" class="rm-s-wall" data-layer="walls" d="M1472,1639 L1459,1639 L1453,1641 L1443,1641 L1435,1640 L1431,1637"/>
+<path id="floor-3" class="rm-f-floor_field" data-layer="context" d="M1472,1625 L1496,1623 L1497,1608 L1496,1582 L1508,1582 L1510,1615 L1524,1624 L1524,1631 L1510,1654 L1497,1654 L1487,1643 L1487,1638 L1472,1639 Z"/>
+</g>
+</svg>

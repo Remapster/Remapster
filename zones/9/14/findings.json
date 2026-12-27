@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/14",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -91,6 +91,38 @@
     "J-9": "corridor open at its east end; the context piece still has its hard edge (F002)"
    },
    "summary": "The great hall now reads as it is: floor only on the north terrace and on the south terrace with its landings, and an open middle between them. Rooms, doors, corridors and drop marks are unchanged and sound. Only a low blemish for compose is left: the three context pieces end in hard edges."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:38Z",
+   "reviewed": {
+    "decor.svg": "c4a55dfa586886a9caa5788a3a1eac31b1687b1a",
+    "drawing.svg": "892cb5a68d429ccafab2e6d4ece1f5cb6ad805e4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0dcdcc7293720a7e5143dc6d85c99c0ebeb4cb33"
+   },
+   "coverage": {
+    "F-6": "room, narrow south door and corridor join cleanly; the hole is filled up to its line, no arrow",
+    "G-6": "three rooms with true narrow doors, two filled holes, corridor bends west; all lines meet",
+    "F-7": "end room closed on three sides, open to its corridor; clean",
+    "G-7": "corridor and end room clean; hall west wall runs whole here, solid at the way to 9/13, which is 16 yalm higher",
+    "H-6": "four rooms with narrow doors, two filled holes; walls meet, both ways into the hall are open",
+    "I-6": "two rooms with filled holes, corridor bends south; clean",
+    "H-7": "north terrace has its floor and its parapet line; the open middle south of it is rightly without floor",
+    "I-7": "end room clean; the hall east wall runs whole here",
+    "J-6": "corner room and room below it with narrow doors, one filled hole; clean",
+    "J-7": "corridor runs south into its end room, all lines join",
+    "G-8": "west landing, its two flights and the open way north are right; the hall west wall is missing from about y 998 to 1015",
+    "H-8": "south terrace middle with parapet and both flights; open middle without floor, as meant",
+    "G-9": "corridor and the platform steps read well; the loose ends lint lists are the sides of the steps",
+    "H-9": "two corridors leave the hall south wall, both open and joined",
+    "F-9": "warp room and its raised platform with a line and a soft shadow at its foot; matches the data",
+    "I-8": "mirror of the west side: landing and flights right, the hall east wall missing from about y 998 to 1015",
+    "I-9": "corridor clean; the fallen blocks are a landmark on floor that goes on, so the drops listed there need no line",
+    "J-9": "the corridor runs on past the data at x 1280 without a seam and fades out with its walls"
+   },
+   "summary": "The map is at the style guide of today: straight built walls, one laid floor, eight filled holes without arrows, thin stairs, and ways past the edge that fade out. Every place can be reached and the game map prints no names here. One fault is left, for compose: the fade at the hall's two stairs also takes a piece out of the hall's west and east walls."
   }
  ],
  "findings": [
@@ -186,7 +218,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridor's end past the data is a hard-edged pale block",
@@ -212,6 +244,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "floor-9 is drawn as before, at one even opacity with a straight end and no thin sides. The new context pieces at the hall's stairs show the same: floor-11 (G-8) and floor-12 (I-8) end on a straight edge at y 1015, with no thin side towards the open middle"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-9 now goes on from the corridor without a seam at x 1280, and its floor and both walls fade out before x 1314; floor-11 and floor-12 fade out too, with a side towards the open middle. The gap this fade leaves in the hall's walls is a new finding."
     }
    ]
   },
@@ -271,6 +310,37 @@
    "title": "The open middle of the hall is drawn as floor of this level",
    "text": "On this level the hall has two terraces at -32: the north one, and the south one, whose two ends lead down stairs to -38 and on down to 9/15. Between them the hall is open, down to 9/15's floor at -48. floor-5 fills all of it in the terraces' tone, and the south ledge is open at both ends (x 902 to 928 and 1120 to 1146, y 1037), so a player reads one flat floor and walks from the south terrace to the middle. 9/15 shows the same hall with its levels apart. Right: floor in this level's tone only on the two terraces and the stairs, going on a short way north in context at the two stairs (x 902 to 934 and 1114 to 1146, from y 1037 to about 1015), and the middle left without floor, as 9/5 does with its open halls, or as a clearly lower level.",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "G-8/c2",
+   "box": [
+    898,
+    994,
+    932,
+    1018
+   ],
+   "ids": [
+    "wall-t61025",
+    "wall-t744f1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The hall's west and east walls have a gap beside the stairs",
+   "text": "On the finished map the hall's west wall (x 902) fades out at about y 1015 and starts again, cut off raggedly, at about y 996; between them is bare paper. It looks like an opening to the west. In drawing.svg wall-t61025 and wall-t744f1 run through without a break, the game map draws both walls whole, and in 3D they are solid. The fade of the ways past the passage (floor-11, floor-12) reaches these walls too. Right: the two hall walls go on at full strength from corner to corner, and only the context floor, its stairs and its inner side (x 928 and x 1120) fade. Also in: I-8 (x 1146, the same heights).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

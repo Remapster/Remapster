@@ -1,11 +1,12 @@
-# Decorator, map 9/16, round 2
+# Decorator, map 9/16, regeneration run, round 0
 
-- F003: Beaucedine Glacier is taken out. This map has no way there.
-- F002: the Lift leader ends without a dot at the west side of the circle.
-- F004: Lift is lettered as type door, as on the other maps of the zone.
-- Water: the brief lists none and there is no water picture, so none is drawn.
-- Landmarks: the game's map has none besides its plain walls. The small circle stands for lift @094 in the middle of the round hall.
-- The rooms stay empty: the 3D views I looked at show only paving and wall mouldings.
+- Lift (E-10): the small circle is out; the plain floor inside the ring is the platform. The label says Elevator in place of Lift, type door as before (F004), at the west of the hall. Its leader still has no dot (F002) and now ends in the middle of the platform.
+- Pit (W-12): compose fills it. No fill, edge or arrow of mine lies on it.
+- Exits: exits.json is empty, so there is no exit label. Beaucedine Glacier stays out (F003).
+- Water: the brief lists none, so none is drawn.
+- Stairs: the height map shows no flight on the walkable floor, so none are drawn.
+- Landmarks: the game's map has none in the part drawn here. decor.svg has no shapes now.
 
 Unsure of:
-- The lift's shape and size: the data has no mesh for it.
+- Whether Elevator should stand nearer. At its size it does not fit inside the hall.
+- The round west wall of the hall shows corners in the finished map, though the drawing has an arc. It is in the handoff for the cartographer (west-wall-corners).

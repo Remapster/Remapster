@@ -1,0 +1,90 @@
+{
+ "format": "remapster-findings/2",
+ "map": "192/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:09Z",
+   "reviewed": {
+    "decor.svg": "e4cbd0fb10aadd557116db5a2a6a0cf939350d39",
+    "drawing.svg": "d2c6ccfc2e41e495daf3948cda82869b6c501ac3",
+    "labels.json": "d6f03c96a6f601240fbb279863ce44e5db20a1ec",
+    "map.svg": "e5a8e8579ecc95f5e2035143bef6858a0b66a65e"
+   },
+   "coverage": {
+    "G-7": "only the passage to 192/2 comes in from the south, open and fading; clean",
+    "H-7": "the chamber at the foot of the stairs and its corridor join well; the exit arrow points west and lies on nothing",
+    "G-8": "north-west chamber: open at door _5c1; the platform has its ledge on three sides and steps to the east; _5cu is the magic device on it, no door",
+    "H-8": "hall corner with its two notches as on the game map, pillars and west platform clear of the ways; _5ct is the device on the platform, no door",
+    "I-7": "both long flights have treads across the climb and walls on both sides; the way past exit z5c4 is open and fades out to the west; the drops listed at x 1109 to 1131 lie along its drawn north wall",
+    "I-8": "north-east chamber and hall corner join well; both platforms have their ledge and steps; _5cp and _5cq are the devices on them, no doors",
+    "G-9": "south-west chamber: open at door _5c2 with the way to 192/2 fading out; platform and steps as in the north-west; _5cs is the device on it, no door",
+    "H-9": "the way south is open at door _5c0; the corridor's west end is closed, as the data has a solid wall there; both pillars are clean",
+    "I-9": "south-east chamber with its platform and steps, the chamber of the south wing and the way through door _5c5 all join and stay open; _5cr is the device on the platform, no door",
+    "I-10": "round chamber closed all round and open to the north; the double ring is the stone dome, so the drops listed there are its own sides; _5cl is a tiny thing at the south wall, 0.1 yalm tall, no door"
+   },
+   "summary": "The map is clean and easy to follow: every way is open, walls join, and the shapes match the data and the game map. The south wing, platforms and pillars that the game map leaves out are drawn from the data. Two blemishes are left: the short way past the exit and the tower's name."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-7/a2",
+   "box": [
+    1096,
+    858,
+    1134,
+    870
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "floor-2 ends 2 px before the marker zone_5",
+   "text": "The brief lists zone_5 at (1100, 869) as a point the drawn floor must hold, but floor-2, the way past exit z5c4, ends at x 1102. The data has floor there. Right: floor-2 goes on west to about x 1096, with the same width and still open at its end; the exit arrow starts at x 1086 and stays clear.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-2",
+   "box": [
+    870,
+    190,
+    1190,
+    240
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's name, Lily Tower, is nowhere on the map",
+   "text": "The game map prints ~Lily Tower~ under its title banner, at about (1031, 378). The finished map has only Map #1 there. It names this whole map, not a spot on it, so it belongs with the title that mapgen adds and not in labels.json. Editors: should the line under the title give the tower's name?",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

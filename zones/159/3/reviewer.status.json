@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "08724e7253ef826e92c358bc81e3c85728217a00",
+      "drawing.svg": "66ea00df849d33628ff1f23dea123ac19785da21",
+      "labels.json": "924000f7e2de635c84ce6ec97b2c352ac86c6093",
+      "map.svg": "a0e89da6934ec7dec7bcaecebd021d1511d04ac5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-7/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arrow's light border washes out the ledge"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the two garden ledges are cut square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+      "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+      "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+     },
+     "cartographer": {
+      "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+      "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+      "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+      "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+      "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+     },
+     "decorator": {
+      "drawing.svg": "66ea00df849d33628ff1f23dea123ac19785da21",
+      "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+      "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+      "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+      "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+      "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "08724e7253ef826e92c358bc81e3c85728217a00",
+      "drawing.svg": "c5d727955a441769363a41f5a99e2c39cf780535",
+      "labels.json": "924000f7e2de635c84ce6ec97b2c352ac86c6093",
+      "map.svg": "fea3a99406a8bec589802db55c2b683e0c04d3cb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-7/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arrow's light border washes out the ledge"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the two garden ledges are cut square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+      "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+      "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+     },
+     "cartographer": {
+      "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+      "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+      "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+      "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+      "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+     },
+     "decorator": {
+      "drawing.svg": "c5d727955a441769363a41f5a99e2c39cf780535",
+      "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+      "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+      "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+      "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+      "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

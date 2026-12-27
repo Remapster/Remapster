@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "142/2",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -34,6 +34,38 @@
     "J-9": "south way to Horlais Peak is open, bends south and fades as on the game map; label and arrow are clear"
    },
    "summary": "The map is clear and true: one connected cave, its walls on the lines of the data and the game map, three open exits with the right names. Only one blemish: the west pillar has the outline of a small doorway instead of a round rock."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:25Z",
+   "reviewed": {
+    "decor.svg": "50138e0f4131933851c9d3d032c088abdbe6cd91",
+    "drawing.svg": "c093e3cde26548f9b02fcd89e6a033df325c711c",
+    "labels.json": "a565476e284924027de3300cd481fcfacda1a03e",
+    "map.svg": "834a17cf94c6cb9e0869603394a43f49c5f15d5e"
+   },
+   "coverage": {
+    "G-5": "only the edge of the closed side tunnel wall-1, paler as F-03 asks; clean",
+    "H-5": "the chamber's north end and the closed side tunnel wall-1, whose mouth the cave wall closes; clean",
+    "G-6": "the blind end of the open side tunnel at (956, 752), rounded and closed; clean",
+    "H-6": "chamber wall uneven and joined, ground darker at the wall; a light sliver shows between rock-north and its ledge at the lower right",
+    "F-7": "west way open at the exit, its sides run on dashed and fade out without a seam, as E-02 asks; clean",
+    "G-7": "chamber wall joined and uneven, pillar wall-t7fcc5 now round; the second pillar at (920, 871) has no line, which W-08 allows for its size",
+    "I-6": "closed side tunnel wall-4 paler behind the cave wall, the two open side tunnels rounded at their ends; clean",
+    "J-6": "north-east way open at the exit, sides dashed past it and fading out by x 1344 as on the game map; clean",
+    "I-7": "main cave walls joined, side tunnels at (1124, 836) and (1212, 932) open to it; a thin light sliver beside rock-middle",
+    "J-7": "way to the north-east exit clear at full width, closed side tunnel wall-5 paler; clean",
+    "H-7": "the way from the north chamber to the main cave is open between the two rock spurs, closed side tunnel wall-2 paler; clean",
+    "G-8": "tunnel from the west chamber to the south-west chamber open all along, its walls smooth and uneven; clean",
+    "H-8": "chamber walls joined, the mouths of the closed side tunnels wall-2 and wall-3 shut by the cave wall; a light sliver under rock-south-west",
+    "G-9": "only the outer bend of the closed side tunnel wall-3, paler; clean",
+    "H-9": "the blind end of the open side tunnel at (1010, 1090), closed and rounded; clean",
+    "I-8": "main cave opens to the south-east chamber between two spurs, pillar wall-t7b0e0 round and unfilled as rock should be; clean",
+    "J-8": "chamber walls joined, open side tunnel at (1284, 1008), closed wall-5 shut by the cave wall; a light sliver along the top of rock-south-east",
+    "J-9": "south-east way open at the exit, dashed sides fade out as it bends south, the arrow starts just past its end; clean"
+   },
+   "summary": "The map is brought to the style guide of today: uneven cave walls that join, darker ground along them, three open exits whose sides run on dashed and fade, arrows at the ends of the ways, and paler lines on the five side tunnels nobody reaches. There is no hole or pit to draw. F001 is fixed; one low blemish is new, a light sliver between the fill of the low rocks and their outline."
   }
  ],
  "findings": [
@@ -52,7 +84,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pillar wall-t7fcc5 looks like a small doorway",
@@ -60,6 +92,60 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-t7fcc5 is now an uneven, roundish outline of eight points on the edge of the hole in the texture map, (870, 915) to (882, 927), with no flat foot. The gap in floor-1 has the same points. The other pillar, wall-t7b0e0, and the rocks ledge-t10658 and ledge-t7fd9f had corners from the tracing too and were redrawn the same way.",
+     "changed": [
+      "wall-t7fcc5",
+      "floor-1",
+      "wall-t7b0e0",
+      "ledge-t10658",
+      "ledge-t7fd9f"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 wall-t7fcc5 is a small round, slightly uneven outline on the edge of the hole in the texture map; the flat foot and the square corners are gone."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-6/c2",
+   "box": [
+    1032,
+    734,
+    1049,
+    753
+   ],
+   "ids": [
+    "rock-north",
+    "rock-middle",
+    "rock-south-west",
+    "rock-south-east"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The fill of the low rocks stops short of their outline on one side",
+   "text": "Between rock-north and the line of ledge-t10658 a light sliver about 1 px wide shows at the lower right, seen from zoom 3 on. The fill follows the ledge's own points moved inwards, but compose shifts and rounds the ledge line, so on one side the two part. Right would be a fill that meets the inner side of the line as map.svg draws it, all round, without covering the line. Also in: I-7 (rock-middle), H-8 (rock-south-west, at its foot), J-8 (rock-south-east, along its top).",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

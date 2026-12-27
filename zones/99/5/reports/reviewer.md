@@ -1,10 +1,11 @@
-# Review of 99/5 after the stairway was changed
+# Review of 99/5 after its original changed
 
-F002 is fixed: the way down to 99/1 now runs on 34 px under the gallery, with both sides dashed. Two low findings are open, both for compose: the end of that way does not fade (new), and the shore under the west bridge is solid (F001).
+The map is in order: what master changed on the original is here, and what this zone has otherwise is kept. F001 is fixed. Three low findings are open, all for compose: the south way ends without a fade (F003), a pale patch at the start of the east bridge (new), and a covered line that loses its dashes beside the south way (new).
 
 What I am unsure of:
 
-- **The stairway's sides over the gallery.** They now cross the gallery's floor, a chamber's outline and the dashed line of the other passage to 99/1. I find it readable, but it is a busy corner. lint calls the end of wall-7 at (985, 1054) loose and reach calls the floor between the sides cut off; both come from the way running below, and are meant.
-- **Symbol of the levels beside the title.** It shows 4 levels with this map as the lowest; the original shows 5 with its map second from below. One passage here goes 16 yalms down to 99/1. I did not look into how mapgen sets the symbol; an editor may want to check it.
-- **Island under the platform.** Its dashed edge is drawn 3 to 4 px inside its true place, so that it does not blur into the platform's edge. I accepted that.
-- **Drops.** I matched the 39 the tool lists to palms, tree rings, column feet and railing by their places, not one by one in 3D. The number has not changed.
+- **One palm.** The game shows several palms in the garden. The changed original has this one palm at the same place, so I kept it as master's choice.
+- **Cause of the pale patch.** The floor there lies close to the height where the tone changes. That is my guess at the cause; I did not trace it in compose.
+- **The south-west corner.** The stairway's sides cross the gallery's floor, a chamber's outline and the other passage to 99/1. It is readable but busy.
+- **Symbol of the levels beside the title.** It shows this map as the lowest level, while the original's is second from below. One passage here goes 16 yalms down to 99/1. An editor may want to check it.
+- **Drops.** The tool lists 23 without a line that the original does not have. I took them for palms, tree rings, column feet and railing from the pictures and the last report, and did not check each one in 3D.

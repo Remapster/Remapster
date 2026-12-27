@@ -1,0 +1,163 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.998; all floor 0.996); marked not floor, in none of these shares: 450 m.u.² of reached floor: halls.ops[1] 325.1 (cornices high on the walls, door lintels and shelves in the eastern half, where people walk at -1.5 to 2.1 yalm); halls.ops[2] 73.1 (cornices high on the walls of the western hall and the junction, where people walk at 8 yalm); halls.ops[3] 51.8 (cornices high on the walls of the entrance corridor, where people walk at 16 yalm); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beyond-game-map",
+   "text": "The game map draws only the west and middle. It leaves out the corridor east of the broken edge (x 346), the eastern square hall, the corridor with four side chambers, the walled garden, the first bends of the entrance corridor and the cave to Den of Rancor. All of it is floor in the data and shows in the halls trim.",
+   "applies_to": {
+    "box": [
+     160,
+     184,
+     400,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-no-lines",
+   "text": "The preview has no wall lines along the curved stairs: here, and at boxes 252,220,270,238 and 252,275,270,292 and 380,275,391,292. The walls are there (seen in 3D); take the edge of the floor. Other tracing settings did not bring them.",
+   "applies_to": {
+    "box": [
+     211,
+     220,
+     228,
+     238
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-edge",
+   "text": "The corridor floor breaks off at x 346.5: 2 yalm high to the east, 0 to the west, with rubble up to about 1.5 yalm along both sides below. It is a ledge across the way, not a wall. Stairs at x 357 to 363 lead back down to 0. Not settled: whether people can climb the rubble, or it is one way, east to west.",
+   "applies_to": {
+    "box": [
+     340,
+     220,
+     349,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "garden-pond",
+   "text": "The dark band round the garden's walkway is a pond, with water lilies in it, at -2 yalm; the walkway is at -1.5. The game map does not draw the garden at all, so it says nothing against the water. The roots and the small wall niches over the pond are no walkway.",
+   "applies_to": {
+    "box": [
+     275,
+     249,
+     301,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-corners",
+   "text": "The dark corner pieces round two round junctions (here, and at box 249,249,263,263) lie at 16 yalm, 8 over the floor, outside the round wall: no floor. The wall is the round line. The strip south of y 302 is the same.",
+   "applies_to": {
+    "box": [
+     217,
+     281,
+     231,
+     304
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-cornices",
+   "text": "Marked as no floor: cornices 4 to 6 yalm up the walls, door lintels, and shelves in the halls. The cover lists five patches of them under 'Floor no picture shows'. None is a bridge or a way.",
+   "applies_to": {
+    "box": [
+     160,
+     184,
+     400,
+     293
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "furniture-lines",
+   "text": "Short lines inside this hall come from its furniture, not from walls. The library at box 313,185,327,199 has bookcases, tables and crates too.",
+   "applies_to": {
+    "box": [
+     307,
+     275,
+     327,
+     295
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+   },
+   "outputs": {
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3"
+   }
+  }
+ ]
+}

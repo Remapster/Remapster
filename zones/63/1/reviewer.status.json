@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c09771fa9739d279520d9b0b640397e7ea7c007e",
+      "drawing.svg": "4d5907e9c7fcde6db282f97cf818a24aff16e5f4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "34604885e9c060bcae9a64275fc4106c965e28e5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The ledges of the three big pools cross the necks to their rocks"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-8/c2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The rocks in the three big pools are paper, though people walk on them"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "511613ba6961306cab71b8d10b6e50839cff53bd",
+      "drawing.svg": "4110445cafbef50192e878439025af20bedb5b2e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d0273653b29a55a0eaf21b6a971cd53aa056aec7"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+      "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+      "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+     },
+     "cartographer": {
+      "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+      "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+      "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+      "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+      "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+     },
+     "decorator": {
+      "drawing.svg": "4110445cafbef50192e878439025af20bedb5b2e",
+      "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+      "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+      "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+      "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+      "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d27a17311d2ea3ce8708929dd86958f5d4540a0f",
+      "drawing.svg": "4507f682a3bb16a45500903351e5066b1ebdbe0b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "00652a2385b02ae53eefb1a1b08bd8c766edbb39"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+      "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+      "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+     },
+     "cartographer": {
+      "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+      "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+      "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+      "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+      "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+     },
+     "decorator": {
+      "drawing.svg": "4507f682a3bb16a45500903351e5066b1ebdbe0b",
+      "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+      "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+      "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+      "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+      "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

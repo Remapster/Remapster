@@ -9,15 +9,15 @@
       },
       "arrow": {
         "angle": 90.0,
-        "gap": 62,
-        "length": 68
+        "gap": 40,
+        "length": 56
       },
       "id": "exit.zone_line:z094",
       "label": {
         "align": "center",
         "offset": [
           0,
-          140
+          124
         ],
         "text": "Beaucedine Glacier",
         "valign": "top",
@@ -26,89 +26,89 @@
       "link": {
         "zone": 111
       },
-      "note": "gamemap: printed at (791, 1474), on two lines with the grid line y=1472 between them. Moved up into row 11 so that no grid line runs through it, centred under the arrow. Spelling is the game map's; exits.json has 'Beaucidine'.",
+      "note": "gamemap: printed at (791, 1474), on two lines with the grid line y=1472 between them. Moved up into row 11 so that no grid line runs through it, centred under the arrow. The arrow starts where the drawn way ends (E-05); its head stays above the grid line y=1344.",
       "style": "label.exit",
       "type": "exit"
     },
     {
-      "id": "lift.north",
-      "type": "door",
       "anchor": {
         "map": [
           1056,
           864
         ]
       },
+      "id": "lift.north",
       "label": {
-        "text": "Lift",
+        "align": "left",
         "offset": [
           36,
           0
         ],
-        "align": "left",
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "zone: finding F001, the name 9/4, 9/13 and 9/15 give their lifts. The game's map prints no name here. Beside its room, as inside the room it would cover the lift."
+      "note": "brief: lift in the passages table; the word is the style guide's (E-10). The game map prints no name here. Beside its room, as it is wider than the room.",
+      "type": "door"
     },
     {
-      "id": "lift.east",
-      "type": "door",
       "anchor": {
         "map": [
           1184,
           1056
         ]
       },
+      "id": "lift.east",
       "label": {
-        "text": "Lift",
+        "align": "left",
         "offset": [
           36,
           0
         ],
-        "align": "left",
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "zone: finding F001, the name 9/4, 9/13 and 9/15 give their lifts. The game's map prints no name here. Beside its room, as inside the room it would cover the lift."
+      "note": "brief: lift in the passages table; the word is the style guide's (E-10). The game map prints no name here. Beside its room, as it is wider than the room.",
+      "type": "door"
     },
     {
-      "id": "lift.west",
-      "type": "door",
       "anchor": {
         "map": [
           864,
           1056
         ]
       },
+      "id": "lift.west",
       "label": {
-        "text": "Lift",
+        "align": "center",
         "offset": [
           0,
           36
         ],
-        "align": "center",
+        "text": "Elevator",
         "valign": "top"
       },
-      "note": "zone: finding F001, the name 9/4, 9/13 and 9/15 give their lifts. The game's map prints no name here. Beside its room, as inside the room it would cover the lift."
+      "note": "brief: lift in the passages table; the word is the style guide's (E-10). The game map prints no name here. Beside its room, as it is wider than the room.",
+      "type": "door"
     },
     {
-      "id": "lift.south",
-      "type": "door",
       "anchor": {
         "map": [
           992,
           1184
         ]
       },
+      "id": "lift.south",
       "label": {
-        "text": "Lift",
+        "align": "right",
         "offset": [
           -38,
           0
         ],
-        "align": "right",
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "zone: finding F001, the name 9/4, 9/13 and 9/15 give their lifts. The game's map prints no name here. Beside its room, as inside the room it would cover the lift."
+      "note": "brief: lift in the passages table; the word is the style guide's (E-10). The game map prints no name here. Beside its room, as it is wider than the room.",
+      "type": "door"
     }
   ],
   "units": "px"

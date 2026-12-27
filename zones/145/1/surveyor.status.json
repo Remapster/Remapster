@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ground 0.994, under-bridge 1.000; all floor 0.995); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "stone-bridge",
-   "text": "A stone bridge (gd_p_hasi) crosses a sunken, dark channel here. The ground trim shows the bridge, the under-bridge trim the floor and channel below it. The game map does not draw it.",
    "applies_to": {
     "box": [
      203,
@@ -31,6 +39,8 @@
      325
     ]
    },
+   "id": "stone-bridge",
+   "text": "A stone bridge (gd_p_hasi) crosses a sunken, dark channel here. The ground trim shows the bridge, the under-bridge trim the floor and channel below it. The game map does not draw it.",
    "for": [
     "cartographer",
     "reviewer"
@@ -39,8 +49,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "under-bridge-lines",
-   "text": "Use the under-bridge trim only inside this box. Its many short lines elsewhere are strays; the rest of the map comes from ground.",
    "applies_to": {
     "box": [
      203,
@@ -49,6 +57,8 @@
      328
     ]
    },
+   "id": "under-bridge-lines",
+   "text": "Use the under-bridge trim only inside this box. Its many short lines elsewhere are strays; the rest of the map comes from ground.",
    "for": [
     "cartographer"
    ],
@@ -65,8 +75,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnels",
-   "text": "The ways between the two canyons are covered tunnels in rock; ground removes their ceilings. The rock over their mouths, at v 208-224 and v 288-304, is cut too, so the picture is blank beside the mouths.",
    "applies_to": {
     "box": [
      190,
@@ -75,6 +83,8 @@
      304
     ]
    },
+   "id": "tunnels",
+   "text": "The ways between the two canyons are covered tunnels in rock; ground removes their ceilings. The rock over their mouths, at v 208-224 and v 288-304, is cut too, so the picture is blank beside the mouths.",
    "for": [
     "cartographer",
     "reviewer"
@@ -83,8 +93,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel-end",
-   "text": "The tunnel from the south ends in a straight edge at v 256: a passage to 145/15 by the brief. It does not join the round chamber north of it on this map.",
    "applies_to": {
     "box": [
      244,
@@ -93,6 +101,8 @@
      273
     ]
    },
+   "id": "tunnel-end",
+   "text": "The tunnel from the south ends in a straight edge at v 256: a passage to 145/15 by the brief. It does not join the round chamber north of it on this map.",
    "for": [
     "cartographer",
     "reviewer"
@@ -137,6 +147,35 @@
    ],
    "by": "surveyor",
    "at": "2026-12-23"
+  },
+  {
+   "id": "camp-pits",
+   "text": "The dark patches in the camp floors are sunken pits. In 3D I looked at four places: the central pit (3 yalm deep, box given), the small one at (227,341), the channel at (204,140) and the pool at (363,390). All show dark ground with sloping sides and no water surface, but the 3D view may leave water out. The data flags them as water; the game map colours only the pool at (363,390).",
+   "applies_to": {
+    "box": [
+     225,
+     322,
+     238,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stumps",
+   "text": "The small white spots in the camp floors of the ground picture, about 1 map unit wide, such as (227,337), (302,317) and (254,435), are no holes and no pits. The one at (227,337) is a low stump whose top has no surface in the data, so it is white untrimmed too; the others have the same shape and size. The floor goes on: draw nothing there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

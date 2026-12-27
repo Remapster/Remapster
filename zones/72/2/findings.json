@@ -1,0 +1,488 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/2",
+ "next_id": 9,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:21Z",
+   "reviewed": {
+    "decor.svg": "9ff6d89e4e5e803693eb33b590e8636cf0540ab9",
+    "drawing.svg": "f4045c6fc3dd026aaeff57f577685017af0f325e",
+    "labels.json": "b7a986c210776478ecf103576ccb557c566aa8b4",
+    "map.svg": "c36d57e5a2c09a30d7449ededb2a5eb29fbad884"
+   },
+   "coverage": {
+    "G-7": "bare paper only, right: the outer arc and parapet are a view outside the arches (handoff outer-arc), no floor in the data and none on the game map",
+    "H-7": "arches, ledge round the northern platform and the three basins stand where heights and texture have them; no red arrow is right, as nothing shows a one-way jump; two columns on the low floor are missing (raised)",
+    "G-8": "bend, corridor and north chamber match the heights; doorways are narrow as R-06 wants; door _206 is open",
+    "H-8": "great hall, its four columns, east stub and south corridor match texture and game map; the drops listed along the walls are pilasters and mouldings; _20u is the lid in the floor at the open door _20o and needs no opening of its own",
+    "I-7": "bare paper, right: only the end of the outer arc lies here, a view with no walkable floor",
+    "I-8": "the east corridor stub is shut at x 1117, as on the game map; closed door with no floor behind it",
+    "F-8": "the upper west bend meets heights and game map; its doorways to both chambers are open and narrow",
+    "F-9": "west chamber and lower west bend join, both doorways open; the shallow door niches in the outer walls are rightly left out",
+    "G-9": "middle corridor, south chamber and the bends match the heights, every doorway open, corners closed",
+    "H-9": "south corridor beyond the door is walkable floor though the game map stops at the door; six stair lines lie where texture and heights have the flight, end wall at the closed door"
+   },
+   "summary": "The map has every hall, bend and doorway of the data in its place, all ways are open, and the drop at the north end has its ledge and shadow. The south stairs, basins and hall columns add to what the game map shows. One blemish: the two free-standing columns on the low floor under the arches are missing."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:39Z",
+   "reviewed": {
+    "decor.svg": "cf2e17e9fd8a4f4e06ec4d5250e13650d45c3af9",
+    "drawing.svg": "de0fe7b1f1516bd40dc949b42befaf6032a347b7",
+    "labels.json": "b7a986c210776478ecf103576ccb557c566aa8b4",
+    "map.svg": "7636e4597541a30268850b7bb1f4194e0cdd25be"
+   },
+   "coverage": {
+    "G-7": "bare paper only, right as before; the arrow box reaches in but nothing of the arrow shows",
+    "H-7": "arrow crosses the ledge from hall to low court between the west platform and the column, clear of both; platforms are brown outlines with plain rings; both columns stand as small wall outlines",
+    "G-8": "doorways are now gaps in one wall line, at door _206 (x 928) and round the north chamber; all open, corridors reach the chamber walls",
+    "H-8": "the arrow tail starts on the hall floor between the two northern columns; the hall, its columns and the south corridor are clean; _20u is the lid in the floor at the open door _20o",
+    "I-7": "bare paper, right: only the outer arc of the view lies here, no walkable floor",
+    "I-8": "unchanged: the east corridor stub is shut at its closed door, as on the game map",
+    "F-8": "the upper west bend now runs up to both chamber walls and joins them; its doorways are plain gaps",
+    "F-9": "west chamber has one wall line with a gap to each bend; bends end on it cleanly",
+    "G-9": "middle corridor and lower bend meet the chamber walls, each doorway a gap of the old width, nothing pokes through",
+    "H-9": "the south door is one gap in one line at y 1088; the six stair lines run nearly from wall to wall, as the heights climb"
+   },
+   "summary": "All seven open findings are settled: the doorways are gaps in one wall line, the platforms and stairs are drawn as on the other maps, both columns stand on the low floor, and a red arrow marks the drop. Every way is open and the walls join. One new blemish: the light border of the arrow pales the wall lines beside it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-7/b3",
+   "box": [
+    990,
+    916,
+    1058,
+    928
+   ],
+   "ids": [
+    "column-nw",
+    "column-ne",
+    "column-sw",
+    "column-se"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two columns on the low floor under the arches are not drawn",
+   "text": "Two thick columns stand free on the low floor of the north end, one on each side of the northern platform, at about (996, 921) and (1052, 921). The 3D view shows them rising from the floor to the ceiling (./mg view 72 2 --at 1000,880 --yaw 150), and walls.svg traces them as wall-tde62f and wall-t62f72, about 6 px wide. The texture and height maps hardly show them, as the trim cuts them away. The map draws the four columns of the great hall (the ids listed, which stay as they are) but plain floor here. Right would be two more circles in the same style, at these two spots and about 3 px in radius, their true size.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Fixed in the floorplan, not by me: the cartographer drew both columns for F006, as wall-tde62f and wall-t62f72. I added no circles, as they would lie on top of those. The two are therefore dark small outlines, not brown circles like the four columns of the hall."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both columns are on the map, drawn by the cartographer for F006 as wall-tde62f and wall-t62f72; a second pair of circles would be wrong. Small dark outlines suit them, as people walk round them."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The pond fill is gone; the three discs are plain rm-s-decoration rings, same place and size. The ids still end in -water.",
+     "changed": [
+      "basin-north-water",
+      "basin-west-water",
+      "basin-east-water"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the three discs are plain brown rings with no pond fill, same place and size"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    970,
+    911,
+    1078,
+    962
+   ],
+   "ids": [
+    "basin-north-water",
+    "basin-west-water",
+    "basin-east-water"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The discs of the platforms are filled as ponds",
+   "text": "The turquoise disc is the top of a low platform that people step on: the walkable floor runs across it, and the game map shows no water here (S-01). The same platforms are drawn without water on 72/1, 72/4, 72/5, 72/8, 72/9, 72/10, 72/11 and 72/12, so one thing reads as a pond here and as a platform there (Z-01). Right: these circles as plain rm-s-decoration rings without the pond fill, as on 72/1 (platform-west-disc). Keep their place and size.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow is there, west of the balcony, in its own size, tail on the hall and head on the low court. It leans to the upper left (rotated by -122 degrees) and does not point straight up: straight up it would run over the western platform or the new column wall-tde62f. For the same reason its anchor (1004, 947) lies south of the edge; the shaft crosses the ledge at about x 992. By calculation it keeps about 2 px from every other line; only its soft border touches some.",
+     "changed": [
+      "one-way-north-ledge"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow one-way-north-ledge starts on the hall floor, crosses the ledge at about x 992 and has its head on the low court, clear of platform, column and walls. The slant is a fair answer to the narrow way through."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c3",
+   "box": [
+    961,
+    871,
+    1087,
+    958
+   ],
+   "ids": [
+    "ledge-t9e50b"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the north side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing up, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three squares have the rm-s-decoration outline and keep their paper fill.",
+     "changed": [
+      "basin-north",
+      "basin-west",
+      "basin-east"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the three squares have the thin brown outline and the paper fill"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    970,
+    911,
+    1078,
+    962
+   ],
+   "ids": [
+    "basin-north",
+    "basin-west",
+    "basin-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the outline is the dark rm-s-building, as heavy as a wall. Right: rm-s-decoration.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F024",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All six lines run from x 1014 to 1034.",
+     "changed": [
+      "stair-south-1",
+      "stair-south-2",
+      "stair-south-3",
+      "stair-south-4",
+      "stair-south-5",
+      "stair-south-6"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the six lines run from x 1014 to 1034, close to both walls"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    1012,
+    1108,
+    1036,
+    1132
+   ],
+   "ids": [
+    "stair-south-1",
+    "stair-south-2",
+    "stair-south-3",
+    "stair-south-4",
+    "stair-south-5",
+    "stair-south-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The stair lines stop short of the walls",
+   "text": "The lines are 12 px long in a corridor of 24 px. The height map climbs across the whole width, and the same flight goes from side to side on 72/1, 72/4, 72/5, 72/6, 72/7, 72/8, 72/9, 72/10 and 72/12 (F-08, Z-01). Right: each line from wall to wall, x 1014 to 1034.",
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F028",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both columns are drawn as small closed outlines on their traced lines, and the floor is cut out inside them. F001 asks the decorator for the same columns; the handoff says not to draw them twice.",
+     "changed": [
+      "wall-tde62f",
+      "wall-t62f72"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both columns are closed outlines on their traced lines at (996, 921) and (1052, 921), with no floor inside"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    991,
+    917,
+    1057,
+    927
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 922), (1052, 922).",
+   "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F036",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Every doorway, all nine, is now a gap in one wall line, 8 px wide as before and on the same axis. The chambers keep their true size; the corridors and bends run on up to 5 px to meet them. The two doorways between corridors have the line at the door itself, x 928 and y 1088.",
+     "changed": [
+      "wall-t9e50b",
+      "wall-t3e85d",
+      "wall-t61136",
+      "wall-tc94d1",
+      "wall-td87b6",
+      "wall-t7efe8",
+      "wall-t2d97a",
+      "wall-td0af5",
+      "wall-t3bf22",
+      "wall-t7d070",
+      "wall-tdd6f2",
+      "wall-t6c309",
+      "wall-te9d8d",
+      "wall-t94d8a",
+      "wall-tf3ee9",
+      "wall-tdfa47",
+      "wall-t26822",
+      "wall-t6d02e",
+      "wall-taf0db"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all nine doorways are one wall line with a gap, 8 px between the line ends and on the same axis; corridors and bends end on the chamber walls with nothing poking through"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8/d4",
+   "box": [
+    826,
+    978,
+    1038,
+    1190
+   ],
+   "ids": [
+    "wall-t9e50b",
+    "wall-t3e85d",
+    "wall-tc94d1",
+    "wall-td87b6",
+    "wall-t7efe8",
+    "wall-t2d97a",
+    "wall-t7d070"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The doorways are drawn as necks, on the other maps as a gap in one wall",
+   "text": "Each doorway here has two walls 5 px apart with a neck between them. On the other eleven maps the same doorway is one wall line with a gap (for instance wall-1 and wall-2 on 72/10), and 72/3, whose rooms are the same turned over, looks plainly different beside this map (Z-01). Right: one line with the gap at each doorway. Keep every opening where it is and as wide as it is. Also in: F-9, G-9, H-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "H-7/a3",
+   "box": [
+    966,
+    888,
+    1000,
+    948
+   ],
+   "ids": [
+    "one-way-north-ledge",
+    "wall-tde62f",
+    "wall-t9f1eb"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The light border of the red arrow pales the walls beside it",
+   "text": "The soft light border of one-way-north-ledge lies over the lines next to it. The western column wall-tde62f and the wall at x 971, y 905 to 930, come out greyish, while the same column and wall on the east side are full dark brown; the ledge and the corner of the western platform pale a little too. Right: the border lightens the floor only and the lines keep their full colour, as round symbols (L-06). The arrow itself is right where it is.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

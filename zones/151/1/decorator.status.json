@@ -20,12 +20,30 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "34c4c3903c1f5254f1d15154de3782600a89a3f4",
+    "edges.geojson": "ec0b0db3ad5fb9643578264e036d12c3a77fd425",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+    "trim.json": "ee5ca2d8ee6d965a501284daf2661bff5f1ea413",
+    "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "statues",
-   "text": "The game's map draws neither statue. Both are added as small landmarks (a ringed dot): one on the rock platform just inside the middle west arch, one in the round room south of the hall. People walk round them. The platform itself has no outline, since a line there would read as a wall across the way in.",
+   "text": "The game map draws neither statue. Both are added as small landmarks, a ring with paper inside and a dot: one on the rock platform just inside the middle west arch, one in the small room south of the hall. People walk round them. The platform itself has no outline, since a line there would read as a wall across the way in.",
    "applies_to": {
     "box": [
      908,
@@ -39,16 +57,16 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "ways-on-unnamed",
-   "text": "The three corridors that end open, at (896,864), (1280,992) and (1152,1312), have no label: the game's map prints none, and no file here says which map of the castle each leads to.",
+   "text": "The three passages at (896,864), (1280,992) and (1152,1312) have no label on purpose: the game map prints none, and E-04 says that nothing on a map tells which map a passage leads to.",
    "applies_to": {
     "box": [
-     880,
+     860,
      840,
-     1300,
+     1316,
      1330
     ]
    },
@@ -57,17 +75,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "exit-arrow",
-   "text": "The exit arrow lies level at y 1056, as on the game's map, though the drawn road bends south as it fades at about x 672.",
+   "id": "east-stairs",
+   "text": "The game map draws no stairs in the east corridor. The height map and the 3D view show one flight from x 1220 to 1272, so it has thin stair lines (F-08), 5 px apart and so fewer than the real steps.",
    "applies_to": {
     "box": [
-     580,
-     1030,
-     770,
-     1092
+     1218,
+     984,
+     1274,
+     1000
     ]
    },
    "for": [
@@ -75,7 +93,25 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-fills",
+   "text": "decor-check lists the six rock fills as lying on their outlines. That is meant: each follows the inner edge of its outline as compose draws it and laps about a quarter of a px onto it, so that no paper shows between. If the outlines change, the fills must be traced again.",
+   "applies_to": {
+    "box": [
+     938,
+     1003,
+     1041,
+     1104
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -94,6 +130,23 @@
    "outputs": {
     "decor.svg": "1de0980491a6de10d30d0e18fc5d579dedd2d1b5",
     "labels.json": "5514c754272bc5f507869cfd657269ce073ef1f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "34c4c3903c1f5254f1d15154de3782600a89a3f4",
+    "edges.geojson": "ec0b0db3ad5fb9643578264e036d12c3a77fd425",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+    "trim.json": "ee5ca2d8ee6d965a501284daf2661bff5f1ea413",
+    "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+   },
+   "outputs": {
+    "decor.svg": "d3c1daf0af7ae4a9d305528a8d4d3021079ac40c",
+    "labels.json": "64a62e2a8730d7630887feb6231ecfbaa580fee6"
    }
   }
  ]

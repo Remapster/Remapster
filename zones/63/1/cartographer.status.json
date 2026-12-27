@@ -1,0 +1,221 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gorge-pits",
+   "text": "The two gorges are brown pits: lava lies 27 yalm under the ways and no floor is walked there on any map. The game map draws them as plain floor and leaves out the bridges and the drop. Lava stays ochre, so add no other colour.",
+   "applies_to": {
+    "box": [
+     704,
+     784,
+     1216,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorge-ways",
+   "text": "The rock bridges at x 864 and 1056 and the ledges along the gorge walls are 3 to 4 yalm wide in the data and drawn up to about 2 px wider on purpose, so that floor shows between the two lines. Unreachable rock shelves in the walls are left out.",
+   "applies_to": {
+    "box": [
+     813,
+     783,
+     1112,
+     832
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorge-ramp",
+   "text": "The slanting way through the south gorge is a ramp, from about 6 yalm at 880,1176 to about 25 yalm at 1000,1204. It has no steps: draw no stairs.",
+   "applies_to": {
+    "box": [
+     873,
+     1167,
+     1043,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools",
+   "text": "All eleven lava pools now have one drawing, as on 63/2 and 63/4: a closed wall line with the floor cut out inside it. Until they are filled they show bare paper. Decorator: fill each with rm-f-canopy up to its line, and take out your thin edges pool.west, pool.hall-1 to pool.hall-4 and pool.south. The lines are ledge-431 to ledge-437, ledge-t39db3, ledge-t4f631, ledge-t16069 (west) and ledge-t56071 (south). In the three big ones the lava is C-shaped: the rock it bends round is hall floor, so put no lava on it. The rocks in the two round ones stay yours. The lines carry no pit or hole mark, so that compose does not fill them brown.",
+   "applies_to": {
+    "box": [
+     797,
+     976,
+     1142,
+     1383
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "A rock gate stands across each of the four passages in the zone's geometry. The ways on have solid sides all the same, as on 63/2 and 63/3 (F005). The game map closes and rounds these ends.",
+   "applies_to": {
+    "box": [
+     855,
+     983,
+     1408,
+     1385
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools-by-wall",
+   "text": "The four small pools at the hall wall, ledge-434 to ledge-437, sit 1 to 3 px further into the hall than in the data, so that their line and the wall do not run into one.",
+   "applies_to": {
+    "box": [
+     996,
+     976,
+     1137,
+     1012
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "drawing.svg": "4d5907e9c7fcde6db282f97cf818a24aff16e5f4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "drawing.svg": "4110445cafbef50192e878439025af20bedb5b2e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "drawing.svg": "4507f682a3bb16a45500903351e5066b1ebdbe0b"
+   }
+  }
+ ]
+}

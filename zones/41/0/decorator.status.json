@@ -20,12 +20,33 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c288b1445348411501aee99b6efb630e5cfc70eb",
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "773bf2e10174ee69bc59b1c8febb3fae28a3cc6d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "names-from-original",
-   "text": "The game map of 41/0 prints no place names, only its title. Both labels come from the original 126/0 and are kept, since an event has the names of the place it copies (battlefield page). The old notes said 'gamemap: printed at'; that is not so here, and I corrected them. No file in this sandbox but the inherited labels has the name Sea of Shumeyo, so I could not check it.",
    "applies_to": {
     "box": [
      589,
@@ -34,34 +55,34 @@
      573
     ]
    },
+   "id": "names-from-original",
+   "text": "The game map of 41/0 prints no place names, only its title. Both labels come from the original 126/0 and are kept, since an event has the names of the place it copies (battlefield page). No file in this sandbox but the inherited labels has the name Sea of Shumeyo, so its spelling is unchecked.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "closed-ways-no-decor",
-   "text": "The three blocks of the table (roots at the tower gate, rocks in the south-east cave, and the rocks in the north-west cave the table lacks) get no decor. The game map draws none of them, they are some 5 to 13 px in size, and the floorplan already closes each way with a wall line. Their three exits are gone, so there are no exit labels or arrows.",
    "applies_to": {
     "box": [
      458,
      646,
-     816,
-     781
+     1160,
+     1432
     ]
    },
+   "id": "closed-ways-no-decor",
+   "text": "The three closings (roots at the tower gate, rocks in the north-west and south-east caves) get no decor: the game map draws none of them, they are some 5 to 13 px in size, and a wall closes each way. Behind them there were no stairs, exit labels or arrows left to take out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "tower-leader",
-   "text": "svgq leaders reports the leader of Delkfutt's Tower: it crosses both walls of the north-west cave and ends on the tower, not on floor. It is unchanged from the finished original: the cave lies between label and tower.",
    "applies_to": {
     "box": [
      690,
@@ -70,6 +91,8 @@
      750
     ]
    },
+   "id": "tower-leader",
+   "text": "svgq leaders reports the leader of Delkfutt's Tower: it crosses both walls of the north-west cave and ends on the tower, not on floor. It is unchanged from the finished original: the cave lies between label and tower.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +101,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "conduits-over-walls",
-   "text": "svgq decor-check reports the conduits, the great wall and the tower on walls. They are unchanged from the original and lie there in the texture maps too.",
    "applies_to": {
     "box": [
      577,
@@ -88,12 +109,68 @@
      1358
     ]
    },
+   "id": "conduits-over-walls",
+   "text": "svgq decor-check reports the conduits, the great wall and the tower on walls. They are unchanged from the original and lie there in the texture maps too.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "sea-behind-south-cave",
+   "text": "The cave's end south of the rocks is left out now (E-11), so the sea is closed over it: its cut-out ends at the new wall, y 1379, where it ran to y 1408. The game map still shows that end of the cave; the difference is meant.",
+   "applies_to": {
+    "box": [
+     1126,
+     1373,
+     1146,
+     1430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-keeps-name",
+   "text": "Nobody can enter Delkfutt's Tower here, but N-15 lets landmarks keep their names, and the tower is a landmark of the game map with no rooms on this map or label for one. So its name and leader stay. If the tower counts as a building people enter, the label place.delkfutts-tower has to go; its shape stays either way.",
+   "applies_to": {
+    "box": [
+     589,
+     500,
+     776,
+     812
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-name-one-line",
+   "text": "Sea of Shumeyo has the type sea already. It stands on one line, not one word to a line: its note says type, line breaks and place are those of the new 126/0, and this run keeps what the original changed. There is no water-names.json here and the original's labels are not in this sandbox, so I could not check that. If 126/0 has one word to a line, this label should too.",
+   "applies_to": {
+    "box": [
+     936,
+     357,
+     1893,
+     415
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -112,6 +189,40 @@
    "outputs": {
     "decor.svg": "cd0f773d2a1d4bfa422b837e788dc2b95692d161",
     "labels.json": "f483bb39152b1fa1ecf95c96976c7454bd67f79e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d2d8e5ab2fdbdb0971f9ceb950bcf7c235200f0e",
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "773bf2e10174ee69bc59b1c8febb3fae28a3cc6d"
+   },
+   "outputs": {
+    "decor.svg": "cd0f773d2a1d4bfa422b837e788dc2b95692d161",
+    "labels.json": "0d7dc84b4c0bee03161122ba06f3dde0c3530349"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c288b1445348411501aee99b6efb630e5cfc70eb",
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "773bf2e10174ee69bc59b1c8febb3fae28a3cc6d"
+   },
+   "outputs": {
+    "decor.svg": "437192aeadee41e5ada8f25950d90dd17ab2432e",
+    "labels.json": "0d7dc84b4c0bee03161122ba06f3dde0c3530349"
    }
   }
  ]

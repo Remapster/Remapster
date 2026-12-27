@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "5118525fb5a144ff22abb37b9ce09a09a4e24b52",
+      "drawing.svg": "a2763fd8d329d843b4152fafa7c452cb6b0cd5a0",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b834d771528ee2d20f28af3cb2c1bad6cf8572c5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-8/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "No one-way arrow at the ledges of the cross: the stencil does not fit"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+      "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+      "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+     },
+     "cartographer": {
+      "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+      "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+      "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+      "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+      "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+     },
+     "decorator": {
+      "drawing.svg": "a2763fd8d329d843b4152fafa7c452cb6b0cd5a0",
+      "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+      "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+      "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+      "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+      "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "92c72a0fc4f2306d759e3f15ef1c9e8d2d1d4732",
+      "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6b6244885926b20f4c2f85d12d89c786d69a9b4c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-8/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "No one-way arrow at the ledges of the cross: the stencil does not fit"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "H-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The pale walls of the sealed ends are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+      "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+      "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+     },
+     "cartographer": {
+      "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+      "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+      "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+      "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+      "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+     },
+     "decorator": {
+      "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d",
+      "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+      "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+      "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+      "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+      "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

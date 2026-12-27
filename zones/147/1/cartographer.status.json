@@ -1,0 +1,368 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plateau-and-mud",
+   "text": "Two grounds, one above the other: the plateau at about 3 yalm and the mud ways at about -1. The line between them is the steep bank, drawn at about half its height. I found no ramp between the two in the height map, so every bank is a closed line; it opens only at the burrows, the stairways and the west exit.",
+   "applies_to": {
+    "box": [
+     448,
+     660,
+     1580,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burrows",
+   "text": "The 16 small keyhole shapes are the rooms under the ground: door, stepped way and round chamber (floor -3.5), under the plateau. The game map does not show them. The way in is a little wider than the door that stands in it. The chambers are drawn as octagons. The steps lie wholly behind the door, inside the room.",
+   "applies_to": {
+    "box": [
+     630,
+     695,
+     1355,
+     1418
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burrow-43e",
+   "text": "The chamber behind door _43e is drawn 2 px smaller and about 4 px further south than in the data, so that its outline stays clear of the bank just north of it.",
+   "applies_to": {
+    "box": [
+     1300,
+     878,
+     1324,
+     926
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-down",
+   "text": "The four dashed, curved strips are covered stairways from the mud ways (about -1) down to map 147/15 (-14). Past the edge of this map's data each goes on for about 35 px along the true bend of the way on map 147/15, in paper colour on the context layer. compose adds no sides and no fade to these four pieces, so I drew their dashed sides myself; the paler floor comes from compose. The fade to nothing (E-02, E-03) is still missing: it is compose's part, and seems to be skipped where the way runs under floor of this map. The stairs themselves are the decorator's.",
+   "applies_to": {
+    "box": [
+     723,
+     754,
+     1486,
+     1069
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-island",
+   "text": "No bridge leads to this piece of plateau between the mud ways, in the data or on the game map. Its banks keep full strength, as they are also the sides of the mud ways.",
+   "applies_to": {
+    "box": [
+     1254,
+     798,
+     1372,
+     926
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-west",
+   "text": "A grassy islet in the mud, up to 1.7 yalm high, with steep sides. The game map leaves it out.",
+   "applies_to": {
+    "box": [
+     778,
+     1199,
+     801,
+     1219
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out",
+   "text": "Huts, furnace huts and boulders have no outline, as in the brief and on the game map. Nor do the flat reed patches in the mud, which rise less than 1 yalm. The five furnace huts on the south island (876 to 982, 1192 to 1244) could become a landmark.",
+   "applies_to": {
+    "box": [
+     600,
+     660,
+     1580,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-exit",
+   "text": "The map's floor ends at x 614, just before the zone line. The mud way and the plateau on both sides go on to x 574 and fade there, as on the game map; the data goes on to x 448. I drew the two mud banks along this stretch myself, because compose adds none between neighbouring pieces of context floor.",
+   "applies_to": {
+    "box": [
+     570,
+     760,
+     618,
+     965
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-ramp",
+   "text": "A plank ramp leads from the mud up to this islet, from (813,1133) to (819,1139). The islet is open there and the ramp is plain floor with two side edges. Any mud fill has to leave the ramp and the islet free.",
+   "applies_to": {
+    "box": [
+     809,
+     1129,
+     833,
+     1151
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-752-1234",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     746,
+     1227,
+     759,
+     1241
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-826-1242",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     818,
+     1235,
+     832,
+     1249
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-811-1218",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     805,
+     1211,
+     818,
+     1225
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-840-1170",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     834,
+     1163,
+     847,
+     1177
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-854-1174",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     847,
+     1167,
+     862,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-724-1346",
+   "meant": true,
+   "text": "A small islet in the mud, about 2 yalm high with steep sides: nobody walks up. It has a line for its drop; the game map leaves it out. Any mud fill has to leave it free.",
+   "applies_to": {
+    "box": [
+     717,
+     1340,
+     731,
+     1353
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   },
+   "outputs": {
+    "drawing.svg": "bc2e2215aeec7683652523661e0e6416c647d6ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   },
+   "outputs": {
+    "drawing.svg": "26b03145c6bc436d91a4a7b1671823b15ce5bbed"
+   }
+  }
+ ]
+}

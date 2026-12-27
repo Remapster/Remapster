@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "20d252941cc8b71efdd9ae43bf6085eee72094dd",
+    "edges.geojson": "969d61b785ab82ea59f4f4f22eb82f345b53e3e3",
+    "features.geojson": "8566306f3c36f742b3614bea8e33a16f277dc4eb",
+    "frame.json": "fe75f36be47ca72481fad31d03688cc3c7379d3a",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "7f78249c72ae3a958c7cd1409b48de34f74c275b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7f3a535f8640874116b03bab0dd7d5232c35e6a1",
+    "edges.geojson": "969d61b785ab82ea59f4f4f22eb82f345b53e3e3",
+    "features.geojson": "8566306f3c36f742b3614bea8e33a16f277dc4eb",
+    "frame.json": "fe75f36be47ca72481fad31d03688cc3c7379d3a",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "7f78249c72ae3a958c7cd1409b48de34f74c275b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "coffin",
+   "text": "Difference 1 of the brief: the closed coffin in the middle chamber is drawn as a small landmark, at its true size and place, on the plain floor the cartographer left. The original has an open hole there. The game map does not show the coffin.",
+   "applies_to": {
+    "box": [
+     920,
+     984,
+     936,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "altars-left-out",
+   "text": "Differences 2 to 5: an altar with candles and offerings stands at the outer side of each of the four halls. Each is about 11 by 5 px, right at the ledge line; the game map shows none and they change no way. Left out on purpose.",
+   "applies_to": {
+    "box": [
+     688,
+     752,
+     1168,
+     1232
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits-unchanged",
+   "text": "Differences 6 and 7 name no object. Both boxes hold a pit that is open in the texture and already drawn (wall-104, wall-103). I saw nothing there to change in the decor.",
+   "applies_to": {
+    "box": [
+     724,
+     788,
+     960,
+     976
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "20d252941cc8b71efdd9ae43bf6085eee72094dd",
+    "edges.geojson": "969d61b785ab82ea59f4f4f22eb82f345b53e3e3",
+    "features.geojson": "8566306f3c36f742b3614bea8e33a16f277dc4eb",
+    "frame.json": "fe75f36be47ca72481fad31d03688cc3c7379d3a",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "7f78249c72ae3a958c7cd1409b48de34f74c275b"
+   },
+   "outputs": {
+    "decor.svg": "8c2c055800d14924a24a0421cc26d36161dbd066",
+    "labels.json": "c8f2b69e5ddc3865259feadcd4bb10fd7bb7b710"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7f3a535f8640874116b03bab0dd7d5232c35e6a1",
+    "edges.geojson": "969d61b785ab82ea59f4f4f22eb82f345b53e3e3",
+    "features.geojson": "8566306f3c36f742b3614bea8e33a16f277dc4eb",
+    "frame.json": "fe75f36be47ca72481fad31d03688cc3c7379d3a",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "7f78249c72ae3a958c7cd1409b48de34f74c275b"
+   },
+   "outputs": {
+    "decor.svg": "49d8962f0aeb57c951690e384772a40ada79c51c",
+    "labels.json": "c8f2b69e5ddc3865259feadcd4bb10fd7bb7b710"
+   }
+  }
+ ]
+}

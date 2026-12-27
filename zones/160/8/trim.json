@@ -1,0 +1,52 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map: one floor of caves, roofs taken off",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roofs, with the ledges, canopy and lantern tops under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225,
+      193,
+      254.7,
+      222.7
+     ],
+     "h": [
+      -23,
+      -14
+     ],
+     "why": "round room: top of the ring-shaped rock beam on eight pillars, 7 yalm up with no way to it, the wall posts and the top of the lantern pillar"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.8,
+      251.8,
+      260.4,
+      260.4
+     ],
+     "h": [
+      -23,
+      -12
+     ],
+     "why": "crossing: the hanging cloth canopy and the top of the lantern pillar under it"
+    }
+   ]
+  }
+ ]
+}

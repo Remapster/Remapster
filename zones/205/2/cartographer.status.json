@@ -1,0 +1,224 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+    "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+    "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+    "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+    "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+    "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+    "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+    "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+    "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shaft-hole",
+   "text": "The middle of the ring is an open shaft, marked data-hole: its rocky bottom, about 65 yalms down, belongs to map 205/16. Whether people walk there was judged from the 3D view, as this folder has no walkable floor of that map. The game map leaves the shaft plain and draws only the gold glow of the bottom in it.",
+   "applies_to": {
+    "box": [
+     868,
+     866,
+     1198,
+     1198
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-breaks",
+   "meant": true,
+   "text": "The ring path really breaks here. A steep rock neck joins the ends and nobody can walk it, so the shaft's line runs along the neck and the two ends of the path stay apart. The rock hump beside it, 3.9 to 6.4 yalms up, is left out: nobody reaches it (F-05).",
+   "applies_to": {
+    "box": [
+     1176,
+     970,
+     1216,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-breaks-south",
+   "meant": true,
+   "text": "The same break as ring-breaks, mirrored; its hump is left out too.",
+   "applies_to": {
+    "box": [
+     970,
+     1176,
+     1040,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cracks",
+   "text": "Twelve cracks in the tunnel floor, about 2 by 5 yalms and 2.8 deep, are left out on purpose: each is under 9 square yalms and the game map has none. The example is one of them.",
+   "applies_to": {
+    "box": [
+     896,
+     706,
+     910,
+     728
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "altar",
+   "text": "A stone altar about 5 yalms tall stands on the ring path here; the floor runs on under it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1128,
+     1132,
+     1152,
+     1160
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-far-below",
+   "text": "Door _5p4 stands at -64.9 yalms, at the bottom of the shaft. It is not on this map, so no wall is opened for it.",
+   "applies_to": {
+    "feature": "_5p4"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-fill-northwest",
+   "meant": true,
+   "text": "A pit in the chamber floor, filled (W-12). The rock seen lies at -4.1 yalms. The data also has an unseen floor over it at -1.9 that people can stand on; it leads nowhere, so the pit has no floor drawn.",
+   "applies_to": {
+    "box": [
+     752,
+     860,
+     796,
+     904
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-fill-south",
+   "meant": true,
+   "text": "The same pit as pit-fill-northwest, in the southern chamber.",
+   "applies_to": {
+    "box": [
+     888,
+     1264,
+     932,
+     1306
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+    "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+    "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+    "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+    "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+   },
+   "outputs": {
+    "drawing.svg": "ba55401e2df2b12daea9a9f4dfb1c759bc7290a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+    "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+    "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+    "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+    "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+   },
+   "outputs": {
+    "drawing.svg": "5d8237e1c12ec5d05baeb8279b7362ee26e17b1f"
+   }
+  }
+ ]
+}

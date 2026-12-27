@@ -1,0 +1,134 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "87eb3d3233dae449d7fc17a11cee5ea08540ee30",
+      "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+      "labels.json": "1759fe1f3ef55dd32b1798e754544a30929fd667",
+      "map.svg": "1cae332e3c6fbd20521251c799fdd9ea0e0c9794"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-10/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The trees on the two mounds hide the ways round them"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "L-9/c1",
+       "severity": "medium",
+       "category": "design",
+       "title": "Senroh Sea is lettered like a lake, not like a sea"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "K-10/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The south coast is pale along its whole length"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "2848b9ea3a6e29d0ad220e8ac54b2df60617ab08",
+      "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+      "labels.json": "5d37c2504e29bd25dad57df0c194c12bebdfc526",
+      "map.svg": "f254835ba31e883d9c2ec6c4b5c8484a31c81bc0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "K-10/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The south coast is pale along its whole length"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+      "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+      "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+     },
+     "cartographer": {
+      "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+      "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+      "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+      "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+      "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+     },
+     "decorator": {
+      "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+      "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+      "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+      "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+      "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+      "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

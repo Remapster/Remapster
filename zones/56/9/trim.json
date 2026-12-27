@@ -1,0 +1,214 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole cave with the storehouse decks and the two rope bridges",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceilings over halls and tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      172,
+      204,
+      358,
+      324
+     ],
+     "h": [
+      23.5,
+      40
+     ],
+     "why": "tops of rock columns (35 to 36) and ledges over the tunnel mouths (30 to 33), 15 yalms over any way: nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "pai_a_iwa09"
+     ],
+     "h": [
+      17,
+      23.5
+     ],
+     "why": "tops at 22 of three tall rocks standing on ground at 3 to 5: nobody gets up there"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      177,
+      259,
+      182.5,
+      266.5
+     ],
+     "h": [
+      15,
+      18.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      185.5,
+      259,
+      191,
+      266.5
+     ],
+     "h": [
+      15,
+      18.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      206,
+      262,
+      210,
+      282
+     ],
+     "h": [
+      -1,
+      12.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      214,
+      286,
+      234,
+      290
+     ],
+     "h": [
+      -1,
+      12.4
+     ]
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2
+   }
+  },
+  {
+   "name": "under-decks",
+   "why": "the same cave without the storehouse decks and the two rope bridges, to show the floor under them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      177,
+      259,
+      191,
+      267
+     ],
+     "h": [
+      18.6,
+      23.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      206,
+      262,
+      210,
+      282
+     ],
+     "h": [
+      12.4,
+      19.3
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      214,
+      286,
+      234,
+      290
+     ],
+     "h": [
+      12.4,
+      19.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceilings over halls and tunnels"
+    },
+    {
+     "op": "cut",
+     "h": 18.6,
+     "box": [
+      177,
+      257,
+      191,
+      267
+     ],
+     "why": "the two storage decks at 19.2 in the storehouse, over walkable floor at 15.4 to 16.9"
+    },
+    {
+     "op": "drop",
+     "box": [
+      206,
+      262,
+      210,
+      282
+     ],
+     "h": [
+      12.4,
+      19.3
+     ],
+     "names": [
+      "psi_h_hasi*"
+     ],
+     "why": "the north-south rope bridge at 13.1, over the cave floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      214,
+      286,
+      234,
+      290
+     ],
+     "h": [
+      12.4,
+      19.3
+     ],
+     "names": [
+      "psi_h_hasi*"
+     ],
+     "why": "the east-west rope bridge at 13.1, over the cave floor"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "aa12a37c46bba6c5ceb7741365e6c3048d575a53",
+      "drawing.svg": "bc2e2215aeec7683652523661e0e6416c647d6ed",
+      "labels.json": "56992de34514f1c36bba7e883814d44af00fc6e0",
+      "map.svg": "8e1102a8f3452f58bffa4053bb6a829eb8d0d77d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-9/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-46 closes the islet that a ramp leads up to"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-8/c1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The covered ways to map 147/15 end square, with a pale strip behind"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-10/b1",
+       "severity": "low",
+       "category": "missing",
+       "title": "Small islets with steep sides have no line"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "E-10/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The mud fill leaves pale slivers along the banks"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The mud fill does not fade at the west exit"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "bbcba81061b10bbc5d6fe835b5d667cebb4b2239",
+      "drawing.svg": "26b03145c6bc436d91a4a7b1671823b15ce5bbed",
+      "labels.json": "56992de34514f1c36bba7e883814d44af00fc6e0",
+      "map.svg": "addad872607e8e0335c71ff3e2ce2bc1cafa2380"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The mud fill does not fade at the west exit"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "F-8/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The covered ways to map 147/15 do not fade out"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "F-10/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "A ground fill on decorations lies over the walls and misses their wobble"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+      "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+      "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+     },
+     "cartographer": {
+      "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+      "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+      "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+      "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+      "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+     },
+     "decorator": {
+      "drawing.svg": "26b03145c6bc436d91a4a7b1671823b15ce5bbed",
+      "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+      "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+      "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+      "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+      "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

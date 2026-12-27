@@ -1,0 +1,189 @@
+finish: NOT OK, 2 of 4 checks to look at
+  lint: OK: nothing found
+  reach: OK: nothing but 4 places a handoff says are meant
+  doors: NOT OK, 25 doors to look at: _4x8 no line at G-3/c2; _4x7 no line at I-3/c2; _4xk no line at F-3/d2; _4xj no line at J-3/a2; _4x9 no line at F-4/c2; _4x6 no line at J-4/b1; _4xl no line at D-4/b2; _4xi no line at L-4/c2; _4x5 no line at M-4/a4; _4xa no line at D-6/b1; _4x4 no line at L-5/d4; _4xm no line at D-8/a2; _4xh no line at L-8/d2; _4xb no line at C-9/d1; _4x3 no line at M-9/b1; _4xc no line at D-11/a4; _4x2 no line at L-12/d1; _4xn no line at E-12/a2; _4xg no line at K-12/d2; _4xe no line at G-13/c3; _4x0 no line at I-13/b3; _4xd no line at F-13/c4; _4x1 no line at J-13/c4; _4xo no line at H-13/a4; _4xf no line at H-13/d4
+  drops: NOT OK, 592 beside walked floor with no drawn line, the tallest 15 yalm (153 more with a line just off, 20 elsewhere)
+
+== lint ==
+out/drawing.svg: nothing found
+
+== reach ==
+reach: OK: nothing but 4 places a handoff says are meant
+  meant: island 907.1 yalm² at H-6/c3 (meant: lone-room-1)
+  meant: island 907.1 yalm² at F-9/a1 (meant: lone-room-2)
+  meant: island 907.1 yalm² at K-9/a1 (meant: lone-room-3)
+  meant: island 907.1 yalm² at H-11/c3 (meant: lone-room-4)
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 177/2: drawn  at 544,448 D-4/d1
+  way to 177/3: drawn  at 640,480 E-4/c2
+  way to 177/4: drawn  at 1408,480 K-4/c2
+  way to 177/5: drawn  at 1504,448 L-4/b1
+  way to 177/6: drawn  at 416,1216 C-10/d1
+  way to 177/7: drawn  at 480,1344 D-11/b1
+  way to 177/8: drawn  at 1568,1344 L-11/d1
+  way to 177/9: drawn  at 1632,1216 M-10/b1
+  island 907.1 yalm² at H-6/c3, box 997 741 1051.5 795.5, cells H-6; walls round it: wall-96
+  island 907.1 yalm² at F-9/a1, box 677 1061 731.5 1115.5, cells E-8 F-8 E-9 F-9; walls round it: wall-95
+  island 907.1 yalm² at K-9/a1, box 1317 1061 1371.5 1115.5, cells J-8 K-8 J-9 K-9; walls round it: wall-98
+  island 907.1 yalm² at H-11/c3, box 997 1381 1051.5 1435.5, cells H-11; walls round it: wall-97
+  exit z4x0 to zone 130: reachable  at 864,1721.6 G-13/b4
+  exit z4x2 to zone 130: reachable  at 1184,1721.6 I-13/d4
+  exit z4x4 to zone 130: reachable  at 1593.7,1504 L-12/d2
+  exit z4x6 to zone 130: reachable  at 1657.6,1056 M-8/b4
+  exit z4x8 to zone 130: reachable  at 1529.6,416 L-3/b4
+  exit z4xa to zone 130: reachable  at 1248,454.4 J-4/b1
+  exit z4xc to zone 130: reachable  at 800,454.4 F-4/d1
+  exit z4xe to zone 130: reachable  at 518.4,416 D-3/c4
+  exit z4xg to zone 130: reachable  at 390.4,1056 C-8/c4
+  exit z4xi to zone 130: reachable  at 454.4,1504 D-12/a2
+  ink: judged by ../preview/map.svg
+  not a split: wall-105, the edge of an upper floor drawn over lower floor
+  not a split: wall-106, the edge of an upper floor drawn over lower floor
+  not a split: wall-39, the edge of an upper floor drawn over lower floor
+  not a split: wall-43, the edge of an upper floor drawn over lower floor
+  not a split: wall-107, the edge of an upper floor drawn over lower floor
+  not a split: wall-108, the edge of an upper floor drawn over lower floor
+  not a split: wall-79, the edge of an upper floor drawn over lower floor
+  not a split: wall-86, the edge of an upper floor drawn over lower floor
+  not a split: wall-109, the edge of an upper floor drawn over lower floor
+  not a split: wall-110, the edge of an upper floor drawn over lower floor
+  10 exits, 0 not reachable; 4 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 10 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 25 doors to look at: _4x8 no line at G-3/c2; _4x7 no line at I-3/c2; _4xk no line at F-3/d2; _4xj no line at J-3/a2; _4x9 no line at F-4/c2; _4x6 no line at J-4/b1; _4xl no line at D-4/b2; _4xi no line at L-4/c2; _4x5 no line at M-4/a4; _4xa no line at D-6/b1; _4x4 no line at L-5/d4; _4xm no line at D-8/a2; _4xh no line at L-8/d2; _4xb no line at C-9/d1; _4x3 no line at M-9/b1; _4xc no line at D-11/a4; _4x2 no line at L-12/d1; _4xn no line at E-12/a2; _4xg no line at K-12/d2; _4xe no line at G-13/c3; _4x0 no line at I-13/b3; _4xd no line at F-13/c4; _4x1 no line at J-13/c4; _4xo no line at H-13/a4; _4xf no line at H-13/d4
+door _4x8 at 896,352 G-3/c2: no line, opening 14.4 of 11.2 px; -
+door _4x7 at 1152,352 I-3/c2: no line, opening 14.4 of 11.2 px; -
+door _4xk at 821.9,373.9 F-3/d2: no line, opening 4.8 of 1.6 px; -
+door _4xj at 1226.1,373.9 J-3/a2: no line, opening 4.8 of 1.6 px; -
+door _4x9 at 768,480 F-4/c2: no line, opening 14.4 of 11.2 px; -
+door _4x6 at 1280,480 J-4/b1: no line, opening 14.4 of 11.2 px; -
+door _4xl at 501.9,501.9 D-4/b2: no line, opening 4.8 of 1.6 px; -
+door _4xi at 1546.1,501.9 L-4/c2: no line, opening 4.8 of 1.6 px; -
+door _4x5 at 1600,544 M-4/a4: no line, opening 14.4 of 11.2 px; -
+door _4xa at 480,704 D-6/b1: no line, opening 14.4 of 11.2 px; -
+door _4x4 at 1568,704 L-5/d4: no line, opening 14.4 of 11.2 px; -
+door _4xm at 458.1,1013.9 D-8/a2: no line, opening 4.8 of 1.6 px; -
+door _4xh at 1589.9,1013.9 L-8/d2: no line, opening 4.8 of 1.6 px; -
+door _4xb at 416,1088 C-9/d1: no line, opening 14.4 of 11.2 px; -
+door _4x3 at 1632,1088 M-9/b1: no line, opening 14.4 of 11.2 px; -
+door _4xc at 480,1472 D-11/a4: no line, opening 14.4 of 11.2 px; -
+door _4x2 at 1568,1472 L-12/d1: no line, opening 14.4 of 11.2 px; -
+door _4xn at 586.1,1525.9 E-12/a2: no line, opening 4.8 of 1.6 px; -
+door _4xg at 1461.9,1525.9 K-12/d2: no line, opening 4.8 of 1.6 px; -
+door _4xe at 928,1664 G-13/c3: no line, opening 14.4 of 11.2 px; -
+door _4x0 at 1120,1664 I-13/b3: no line, opening 14.4 of 11.2 px; -
+door _4xd at 768,1696 F-13/c4: no line, opening 14.4 of 11.2 px; -
+door _4x1 at 1280,1696 J-13/c4: no line, opening 14.4 of 11.2 px; -
+door _4xo at 970.1,1717.9 H-13/a4: no line, opening 4.8 of 1.6 px; -
+door _4xf at 1077.9,1717.9 H-13/d4: no line, opening 4.8 of 1.6 px; -
+out/drawing.svg: 25 doors: 25 no line
+
+== drops ==
+layers stairs, halls, box 0 0 2048 2048: 765 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 745, 153 of them with a line just off, the tallest other 15 yalm
+beside walked floor, tallest first:
+   15.0 yalm down (14.9 to -0.0), 44.0 long  (1687, 1032) -> (1627, 1068)  stairs
+   15.0 yalm down (14.9 to -0.2), 40.6 long  (368, 1031) -> (421, 1068)  stairs
+   12.2 yalm down (12.4 to 0.1), 2.0 long  (1012, 1386) -> (1013, 1389)  stairs
+   11.9 yalm down (12.1 to 0.2), 1.3 long  (717, 1068) -> (717, 1070)  stairs
+   11.4 yalm down (11.9 to -0.0), 1.7 long  (1009, 1389) -> (1011, 1390)  stairs
+   10.9 yalm down (10.9 to -0.0), 1.0 long  (544, 476) -> (545, 477)  stairs
+    9.9 yalm down (10.6 to -0.0), 1.0 long  (543, 461) -> (544, 462)  stairs
+    8.0 yalm down (11.9 to 3.9), 2.0 long  (941, 1708) -> (943, 1709)  stairs  traced here, not drawn: wall-td98d6
+    7.4 yalm down (7.3 to -0.0), 1.3 long  (715, 473) -> (715, 475)  stairs  traced here, not drawn: wall-tf5ab1
+    7.4 yalm down (7.3 to -0.0), 1.3 long  (1355, 473) -> (1355, 475)  stairs  traced here, not drawn: wall-tad62f
+    6.9 yalm down (6.8 to -0.0), 1.9 long  (1366, 427) -> (1364, 429)  stairs  traced here, not drawn: wall-te25b0
+    6.9 yalm down (6.8 to -0.0), 1.9 long  (534, 619) -> (532, 621)  stairs  traced here, not drawn: wall-tafe72
+    6.9 yalm down (6.8 to -0.0), 1.9 long  (406, 1131) -> (404, 1133)  stairs  traced here, not drawn: wall-tb4844
+    6.9 yalm down (6.8 to -0.0), 1.9 long  (470, 1387) -> (468, 1389)  stairs  traced here, not drawn: wall-t0f3b8
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (984, 408) -> (984, 424)  stairs
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (1064, 408) -> (1064, 424)  stairs  traced here, not drawn: wall-t68891
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (408, 792) -> (424, 792)  stairs
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (1624, 792) -> (1640, 792)  stairs
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (408, 872) -> (424, 872)  stairs
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (1624, 872) -> (1640, 872)  stairs  traced here, not drawn: wall-t40bed
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (600, 1624) -> (600, 1640)  stairs
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (680, 1624) -> (680, 1640)  stairs
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (1368, 1624) -> (1368, 1640)  stairs
+    5.1 yalm down (-0.0 to -5.1), 10.6 long  (1448, 1624) -> (1448, 1640)  stairs  traced here, not drawn: wall-t6922a
+    4.6 yalm down (11.9 to 7.3), 1.6 long  (1107, 1706) -> (1106, 1708)  stairs
+    4.1 yalm down (28.1 to 24.1), 3.8 long  (1514, 413) -> (1512, 418)  stairs
+    4.1 yalm down (28.1 to 24.1), 3.5 long  (861, 1706) -> (866, 1704)  stairs
+    4.1 yalm down (28.1 to 24.1), 3.5 long  (1181, 1706) -> (1186, 1704)  stairs
+    4.1 yalm down (28.1 to 24.1), 3.2 long  (534, 413) -> (536, 417)  stairs
+    3.9 yalm down (3.9 to -0.0), 4.4 long  (925, 383) -> (931, 383)  stairs
+    3.9 yalm down (3.9 to -0.0), 4.4 long  (1117, 383) -> (1123, 383)  stairs
+    3.9 yalm down (3.9 to -0.0), 4.4 long  (1599, 733) -> (1599, 739)  stairs
+    3.9 yalm down (3.9 to -0.0), 4.4 long  (383, 925) -> (383, 931)  stairs
+    3.8 yalm down (3.8 to -0.0), 4.4 long  (541, 1599) -> (547, 1601)  stairs
+    3.8 yalm down (3.8 to -0.0), 4.4 long  (1501, 1599) -> (1507, 1601)  stairs
+    3.7 yalm down (25.8 to 21.7), 16.7 long  (794, 405) -> (812, 424)  stairs
+    3.0 yalm down (27.9 to 24.1), 19.1 long  (1503, 409) -> (1533, 410)  stairs
+    3.0 yalm down (27.9 to 24.1), 19.1 long  (515, 410) -> (545, 410)  stairs
+    3.0 yalm down (27.1 to 24.1), 10.2 long  (1240, 477) -> (1255, 481)  stairs
+    3.0 yalm down (27.1 to 24.1), 10.1 long  (481, 1497) -> (478, 1513)  stairs  traced here, not drawn: wall-tb079a
+  and 552 more, 3 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   15.2 yalm down (14.9 to -0.0), 41.2 long  (1236, 467) -> (1253, 404)  stairs  a drawn line 5.2 yalm off
+   15.2 yalm down (14.9 to -0.2), 34.4 long  (852, 1696) -> (852, 1750)  stairs  a drawn line 4.2 yalm off
+   15.1 yalm down (23.7 to 8.7), 4.0 long  (852, 1752) -> (854, 1757)  stairs  traced here, not drawn: wall-t63c00  a drawn line 2.4 yalm off
+   15.1 yalm down (23.7 to 8.7), 4.0 long  (1196, 1752) -> (1194, 1757)  stairs  traced here, not drawn: wall-t6614b  a drawn line 2.4 yalm off
+   15.0 yalm down (14.9 to -0.0), 41.2 long  (812, 467) -> (795, 404)  stairs  a drawn line 5.5 yalm off
+   15.0 yalm down (14.9 to -0.3), 34.7 long  (1197, 1695) -> (1196, 1750)  stairs  a drawn line 4.5 yalm off
+   14.2 yalm down (14.2 to -0.0), 6.0 long  (1542, 488) -> (1533, 490)  stairs  a drawn line 4.2 yalm off
+   14.0 yalm down (13.9 to -0.0), 15.0 long  (940, 1748) -> (935, 1725)  stairs  a drawn line 3.6 yalm off
+   14.0 yalm down (13.9 to -0.0), 15.0 long  (1108, 1748) -> (1113, 1725)  stairs  a drawn line 3.6 yalm off
+   13.4 yalm down (13.7 to 0.1), 1.6 long  (361, 1026) -> (363, 1027)  stairs  a drawn line 3.8 yalm off
+   13.2 yalm down (13.2 to -0.0), 1.4 long  (820, 1644) -> (819, 1646)  stairs  a drawn line 3.5 yalm off
+   12.9 yalm down (12.9 to -0.0), 2.5 long  (1622, 1418) -> (1620, 1420)  stairs  a drawn line 3 yalm off
+   12.4 yalm down (12.4 to -0.0), 2.6 long  (366, 1138) -> (363, 1140)  stairs  a drawn line 3.3 yalm off
+   12.2 yalm down (12.7 to -0.0), 2.6 long  (1013, 1516) -> (1009, 1517)  stairs  a drawn line 3.4 yalm off
+   12.2 yalm down (12.1 to -0.0), 1.0 long  (499, 1554) -> (500, 1555)  stairs  a drawn line 3.8 yalm off
+   11.9 yalm down (11.9 to -0.0), 1.0 long  (1104, 1708) -> (1105, 1709)  stairs  traced here, not drawn: wall-t8b863  a drawn line 3.8 yalm off
+   11.4 yalm down (12.1 to -0.0), 2.4 long  (1554, 1548) -> (1556, 1551)  stairs  a drawn line 3.2 yalm off
+   11.2 yalm down (11.1 to -0.0), 5.6 long  (1290, 476) -> (1290, 484)  stairs  a drawn line 3.6 yalm off
+   11.2 yalm down (11.1 to -0.0), 5.6 long  (1628, 1077) -> (1636, 1077)  stairs  a drawn line 3.6 yalm off
+   11.2 yalm down (11.4 to -0.0), 1.0 long  (810, 1652) -> (811, 1651)  stairs  traced here, not drawn: wall-t488ef  a drawn line 2.4 yalm off
+   10.9 yalm down (11.1 to -0.0), 2.0 long  (546, 480) -> (545, 482)  stairs  a drawn line 4.1 yalm off
+   10.9 yalm down (10.9 to -0.0), 1.3 long  (1503, 485) -> (1502, 483)  stairs  a drawn line 3.9 yalm off
+   10.7 yalm down (10.6 to -0.0), 6.7 long  (476, 1455) -> (484, 1461)  stairs  a drawn line 3.8 yalm off
+   10.7 yalm down (10.6 to -0.0), 1.0 long  (540, 460) -> (541, 461)  stairs  a drawn line 2.7 yalm off
+   10.5 yalm down (10.5 to -0.0), 6.2 long  (1627, 1074) -> (1637, 1074)  stairs  a drawn line 3.4 yalm off
+   10.5 yalm down (10.5 to -0.0), 1.3 long  (1503, 462) -> (1502, 461)  stairs  a drawn line 3.9 yalm off
+   10.4 yalm down (10.4 to -0.0), 2.4 long  (1571, 1455) -> (1568, 1457)  stairs  a drawn line 3.9 yalm off
+   10.4 yalm down (11.1 to -0.0), 1.6 long  (1504, 458) -> (1502, 460)  stairs  a drawn line 4.2 yalm off
+   10.4 yalm down (10.4 to -0.0), 1.3 long  (1453, 1551) -> (1453, 1552)  stairs  a drawn line 2.5 yalm off
+   10.1 yalm down (10.2 to -0.0), 4.1 long  (1509, 453) -> (1505, 458)  stairs  a drawn line 2.8 yalm off
+   10.1 yalm down (10.6 to -0.0), 2.9 long  (1567, 1457) -> (1563, 1458)  stairs  a drawn line 3.6 yalm off
+    9.9 yalm down (10.4 to -0.0), 11.0 long  (1505, 465) -> (1502, 482)  stairs  a drawn line 3.6 yalm off
+    9.9 yalm down (9.9 to -0.0), 3.3 long  (750, 475) -> (752, 480)  stairs  a drawn line 3 yalm off
+    9.9 yalm down (9.9 to -0.0), 1.7 long  (548, 465) -> (546, 466)  stairs  a drawn line 3.3 yalm off
+    9.8 yalm down (10.0 to -0.0), 4.5 long  (544, 484) -> (539, 488)  stairs  a drawn line 3.8 yalm off
+    9.8 yalm down (10.0 to -0.0), 3.5 long  (1504, 485) -> (1509, 486)  stairs  a drawn line 3.4 yalm off
+    9.4 yalm down (9.9 to -0.0), 5.9 long  (1627, 1104) -> (1636, 1107)  stairs  a drawn line 3.6 yalm off
+    8.9 yalm down (10.1 to -0.0), 6.1 long  (411, 1105) -> (420, 1107)  stairs  a drawn line 3.3 yalm off
+    8.9 yalm down (23.8 to 14.9), 1.3 long  (812, 426) -> (812, 427)  stairs  traced here, not drawn: wall-t7d339  a drawn line 2 yalm off
+    8.9 yalm down (23.8 to 14.9), 1.3 long  (1236, 426) -> (1236, 427)  stairs  traced here, not drawn: wall-tccb45  a drawn line 2 yalm off
+  and 113 more, 8.6 yalm down or less (--top 0: all)
+elsewhere, tallest first:
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (946, 386) -> (946, 395)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1138, 386) -> (1138, 395)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (910, 437) -> (910, 446)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1102, 437) -> (1102, 446)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (386, 718) -> (395, 718)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1602, 718) -> (1611, 718)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (437, 754) -> (446, 754)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1653, 754) -> (1662, 754)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (386, 910) -> (395, 910)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1602, 910) -> (1611, 910)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (437, 946) -> (446, 946)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1653, 946) -> (1662, 946)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (562, 1602) -> (562, 1611)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (754, 1602) -> (754, 1611)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1330, 1602) -> (1330, 1611)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1522, 1602) -> (1522, 1611)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (526, 1653) -> (526, 1662)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (718, 1653) -> (718, 1662)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1294, 1653) -> (1294, 1662)  stairs
+    1.8 yalm down (-2.1 to -3.8), 5.9 long  (1486, 1653) -> (1486, 1662)  stairs
+  left out: 841 yalm of drops that an earlier trim shows too
+  2262.4 yalm in all

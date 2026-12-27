@@ -1,0 +1,32 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+fort | 12327.8 | 0.0 | 0.9910 | 0.0090 | 0.0000 | 0.0000 | 6453.7
+under | 77.4 | 0.0 | 0.9990 | 0.0010 | 0.0000 | 0.0000 | 6438.3
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 12327.8 m.u.² (bare 0.0 left out), visible in a layer 0.9933, in no trim's target 0.0000; by bake {'main': 0.9933}; unreached floor visible in a trim 0.9591
+
+fort: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:160 ro_davoi_pu1 8.9 [306.6, 262.2, 317.9, 264.9] floor [-4.3, 3.1] surface [2.2, 13.2]
+  0:39 ro_davoi_ri3 6.2 [305.9, 338.1, 314.6, 351.2] floor [-3.5, -0.6] surface [1.3, 12.3]
+  0:47 ro_davoi_ri3 6.2 [226.1, 261.4, 239.2, 270.1] floor [-3.4, -0.6] surface [1.6, 12.3]
+  0:48 ro_davoi_ri3 6.2 [179.2, 257.9, 189.9, 266.6] floor [-3.5, -0.6] surface [1.7, 12.2]
+  0:49 ro_davoi_ri3 6.2 [146.1, 261.4, 159.2, 270.1] floor [-3.4, -0.6] surface [1.6, 12.3]
+  0:50 ro_davoi_ri3 6.2 [257.9, 226.1, 266.6, 239.2] floor [-3.5, -0.6] surface [1.3, 12.3]
+  0:90 ro_davoi_ri3 6.2 [261.4, 194.1, 270.1, 207.2] floor [-3.4, -0.6] surface [1.6, 12.3]
+  0:91 ro_davoi_ri3 6.2 [211.2, 257.9, 221.9, 266.6] floor [-3.5, -0.6] surface [1.7, 12.2]
+  0:92 ro_davoi_ri3 6.2 [163.1, 257.9, 173.9, 266.6] floor [-3.5, -0.6] surface [1.7, 12.2]
+  0:106 ro_davoi_ri3 6.2 [129.8, 242.1, 138.6, 255.2] floor [-3.5, -0.6] surface [1.3, 12.3]
+  0:465 davoi_uw5 5.4 [310.9, 259.9, 312.6, 264.4] floor [-4.3, -3.1] surface [2.7, 3.2]
+  0:191 _davoi_rift1 4.5 [249.2, 265.2, 253.2, 268.4] floor [2.0, 9.3] surface [9.0, 14.4]
+  0:120 ro_davoi_ce4 4.1 [275.1, 256.9, 280.4, 271.9] floor [-3.7, -0.2] surface [2.1, 6.9]
+  0:164 ro_davoi_ce8 3.5 [256.1, 247.9, 269.4, 252.4] floor [-3.2, -1.0] surface [0.4, 3.4]
+  0:51 ro_davoi_ce1 2.5 [272.6, 272.1, 280.6, 277.4] floor [-4.6, -2.5] surface [4.1, 6.7]
+
+under: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:120 ro_davoi_ce4 0.1 [276.8, 268.8, 277.2, 269.4] floor [-1.1, -0.8] surface [1.1, 1.5]
+  0:160 ro_davoi_pu1 0.0 [314.6, 264.2, 314.6, 264.2] floor [-3.3, -3.3] surface [-1.3, -1.3]
+passed (each layer and all floor at least 0.98): True
+cover run 5 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 5` brings it back); this text is in scratch/cover-history/005/cover.txt: read or grep it there rather than run cover again

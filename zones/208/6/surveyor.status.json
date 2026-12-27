@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.988, tunnel 0.983; all floor 0.988); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+    "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+    "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sand-pit",
+   "text": "The round hole in the west cave is a sand pit: its floor slopes from about 0 down to -6.7 yalm. The caves trim shows a dark disc about 9.5 m.u. wide in its middle. That is no pillar: the pit's own surface there is a door object (_5sl, a trap floor) which the pictures lack, and the disc is the roof of the tunnel below, seen through the opening. The walkable data has floor across the disc, except for a spot about 3 m.u. wide. By the dungeon page a trap floor is plain floor, so draw the pit's floor across it. The traced circles at the disc are not walls.",
+   "applies_to": {
+    "box": [
+     152,
+     214,
+     174,
+     237
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-under-pit",
+   "text": "The north-west tunnel ends under the sand pit, at -21.9 yalm, about 15 yalm below the pit's floor. The caves trim shows it only as far as the pit; take its walls, down to the round end, from the tunnel trim. There is no walk from the cave to the tunnel: the wall between them at about v 214 is real, and the data's only link is the trap floor. The two dark scraps just south of the round end in the tunnel trim are bits of the shaft above it, no floor.",
+   "applies_to": {
+    "box": [
+     150,
+     184,
+     174,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-not-on-game-map",
+   "text": "The game map does not draw the north-west tunnel. It is walkable floor with an exit to Western Altepa Desert (z5so), so both trims show it. It ends open in the west at u 112, at the edge of the data.",
+   "applies_to": {
+    "box": [
+     112,
+     118,
+     170,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-corridors",
+   "text": "Three straight, short corridors lead out of the caves and fade to black: west (v 256), east (v 197) and south (u 282). The black is the texture, not a hole; they have floor up to their end. The game map leaves them out, and the data names no exit or passage at their ends. Whether their ends are open or closed the data does not say; the traced lines close them.",
+   "applies_to": {
+    "box": [
+     134,
+     190,
+     314,
+     346
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-hall",
+   "text": "The built hall at the exit runs further south than the game map draws it and turns east at v 377. Its floor ends open at u 368, at the edge of the data. The exit marker z5sg stands in the hall itself, at (352, 352).",
+   "applies_to": {
+    "box": [
+     344,
+     312,
+     368,
+     392
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks",
+   "text": "The dark lumps and arched strands in the caves are rocks and roots, some with a red glow. They cover nearly all the floor that still counts as hidden. The small level 1 pieces there are mostly the tops of these rocks, no upper floor.",
+   "applies_to": {
+    "box": [
+     112,
+     118,
+     360,
+     312
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+    "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+    "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+   },
+   "outputs": {
+    "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3"
+   }
+  }
+ ]
+}

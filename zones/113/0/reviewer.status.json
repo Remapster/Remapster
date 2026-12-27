@@ -1,0 +1,168 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "cf57df1a30dd900dd76240967c4df3af5e7dbcf9",
+      "drawing.svg": "ad8e79798b63d8807ed09134f3067f595890c035",
+      "labels.json": "0b1df792e4268927ae1d65d7df213793bc46b580",
+      "map.svg": "7edf8c8f1adf41ca997ad07e78a57357339512c1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-7/a3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No one-way arrow at ledge-2"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Head of the north arrow touches the cliff"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arrow's light border pales the ledge and the cliffs"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "J-9/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The beach tunnel's exit has no arrow"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-9/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two small rocks are square on two sides and off their place"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "470d5c13feaa3234edb5c9964104b8c09a6b7018",
+      "drawing.svg": "77e163c385069fe8c59996a2113445cb6e8e5a92",
+      "labels.json": "0b1df792e4268927ae1d65d7df213793bc46b580",
+      "map.svg": "7481d49cb8ec275dd24706f8980f1ac0afa9f846"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arrow's light border pales the ledge and the cliffs"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "J-9/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The beach tunnel's exit has no arrow"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "H-8/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Three more small rocks stand about 3 px off their place"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+      "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+      "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+     },
+     "cartographer": {
+      "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+      "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+      "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+      "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+      "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+     },
+     "decorator": {
+      "drawing.svg": "77e163c385069fe8c59996a2113445cb6e8e5a92",
+      "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+      "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+      "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+      "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+      "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

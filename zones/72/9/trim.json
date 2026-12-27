@@ -1,0 +1,52 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ruins",
+   "why": "the hall with the arcade, and the corridor to Caedarva Mire",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings of the corridor and the hall, over the floor people walk on"
+    },
+    {
+     "op": "cut",
+     "h": 7,
+     "why": "the arcade's arches and the tops of walls and pillars along the floor's edge; the highest floor is at 5.85"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239,
+      215,
+      276,
+      287
+     ],
+     "h": [
+      8.5,
+      16.5
+     ],
+     "why": "cornices along the walls, pillar heads and the arcade ornament, 5 yalms and more over the highest floor; no way leads up"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_ts_pole01_h"
+     ],
+     "h": [
+      3,
+      4.5
+     ],
+     "why": "tops of the eight posts at the corners of the two side pools, 2 to 3 yalms over the pool rims"
+    }
+   ]
+  }
+ ]
+}

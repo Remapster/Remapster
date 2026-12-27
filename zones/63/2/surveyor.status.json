@@ -1,0 +1,116 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cavern 0.987; all floor 0.987); marked not floor, in none of these shares: 4543.3 m.u.² of reached floor: cavern.ops[1] 4543.3 (the flat lava surface, 3 to 13 yalm below the ways and running on under the rock: a liquid, nobody walks on it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0d36db4cc15acf52732437b0859841dce408e7ae",
+    "frame.json": "f25a6367e5f012ff131ae35121c6310a2fcc32b1",
+    "walkable.geojson": "1a284fcabc89446459f16342679607b6546734bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-not-floor",
+   "text": "The flat orange squares are the game's lava surface (mesh mag_camid), at -3 yalm in the hall and 6 to 7 yalm under the side chambers. The data counts them as walkable level 0, so walkable.floor-L0 and the brief show them as big rectangles: that is no floor. They run on under the rock as whole squares; outside the walls draw nothing. Lava shows only inside the hall and in the pits of the chambers. The real floor is the tunnels, chambers and walkways, about 8 to 25 yalm high; where it lies over lava the data calls it level 1, but it is one storey, not a bridge level.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-square-lines",
+   "text": "The wall preview has straight lines across the ways, on the edges of the lava squares (x or y = 208, 224, 240, 256, 272, 288 map units, times 4 in px). They come from the lava below, and the floor runs on without a step. Cut them all; the tunnels are open there.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-hall",
+   "text": "The hall: a winding walkway runs north to south between the two cross ways, with lava 13 yalm below on both sides. The game map draws the two lava areas darker, with an outer wall on the west (about x 234) and east (about x 262). The preview has no line for these two outer walls and not for all columns: in the texture they are the thin and broken dark strips. Draw the walls from there.",
+   "applies_to": {
+    "box": [
+     231,
+     240,
+     265,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-columns",
+   "text": "Four rock columns stand in the lava and go up to the roof. The cut takes their tops, so they show as rings with holes: read each as one solid rock, its outer ring being its foot at the lava. Kept whole they widen upwards and the cover falls to 97.8%. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     235,
+     249,
+     261,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits",
+   "text": "The holes with orange in the chambers are pits with lava 2 to 4 yalm below the floor, some with a rock in the middle. They are real: people walk round them. The game map leaves them out. Those at the chamber edge (about 250,213; 249,219; 214,245; 213,250; 283,278; 282,283) lie beside the mouth of a tunnel, which stays open between them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "The ends at (280, 208), (304, 232), (304, 296) and (200, 336) are the passages of the brief: open, though the preview closes two of them, (280, 208) and (304, 296), with a line. The ends at (210, 183) and (200, 278) have no passage in the brief and are closed on the game map: dead ends.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0d36db4cc15acf52732437b0859841dce408e7ae",
+    "frame.json": "f25a6367e5f012ff131ae35121c6310a2fcc32b1",
+    "walkable.geojson": "1a284fcabc89446459f16342679607b6546734bc"
+   },
+   "outputs": {
+    "trim.json": "b559c65ef43d22ef46abad2000302693ada04211"
+   }
+  }
+ ]
+}

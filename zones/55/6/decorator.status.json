@@ -1,0 +1,225 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8ce6c328ad7f89f5776d80425e5519a8331bf238",
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bf2a48363f9fa3677228fc68ee9671d6db1d654e",
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ad63712578d9d8409329e20e068264aa845f8931",
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "water-in-lagoon",
+   "text": "The water of the lagoon, the pond north of it and the sea are drawn as one shape up to the shore lines. water.webp has square gaps in the deep water of the lagoon and the south; the texture shows water there and so does the game map, so the water goes on over them.",
+   "applies_to": {
+    "box": [
+     810,
+     810,
+     1216,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-ends",
+   "text": "In the south-west and the east the shore goes on over maps 55/2 and 55/5. The game map ends its coast lines there and lets the water fade, so past them the water has no line. The islands of those maps south of here are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     760,
+     1020,
+     1400,
+     1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-south",
+   "text": "coast-south in decor.svg goes on from the end of wall-47 at (826, 1184) and follows the data of the zone to (796, 1210), where the coast goes on over map 55/2. compose draws it paler than the wall, so the tone changes where the two meet.",
+   "applies_to": {
+    "box": [
+     790,
+     1180,
+     830,
+     1215
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lagoon-rocks",
+   "text": "Five flat rocks stand 0.7 to 1.9 yalm high in the shallow north-west corner of the lagoon. The game map leaves them out; they are drawn from the texture, with pale lines because nobody walks there.",
+   "applies_to": {
+    "box": [
+     832,
+     960,
+     885,
+     1025
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "The game map prints no names and the brief lists no exits, so labels.json is empty on purpose.",
+   "applies_to": {
+    "box": [
+     540,
+     700,
+     1290,
+     1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scaffold-left-out",
+   "text": "The broken scaffold between the two rocks is not drawn: the way under it is so narrow that its beams looked like a barrier. The game map does not show it either.",
+   "applies_to": {
+    "box": [
+     1000,
+     1100,
+     1036,
+     1118
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8ce6c328ad7f89f5776d80425e5519a8331bf238",
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   },
+   "outputs": {
+    "decor.svg": "f81a71de7031198cea36a534c38ec828d683b3d0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bf2a48363f9fa3677228fc68ee9671d6db1d654e",
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   },
+   "outputs": {
+    "decor.svg": "a8f25aaf160483d1a1bb83e1d2b0f8fd2fdf59a7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ad63712578d9d8409329e20e068264aa845f8931",
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   },
+   "outputs": {
+    "decor.svg": "1d0282a2cb1e8a742ec0cfa8c9472e663ac29f1b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

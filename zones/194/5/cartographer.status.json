@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "415c7a19648a56b15c524eafd4ba54b70d8624cf",
+    "features.geojson": "57398a960a74f1532f4fbcab150ac7bffd279b7e",
+    "frame.json": "9ab76c270a41cfa78ed4d41ffc55847d714614ed",
+    "trim.json": "c5a9f817b52f167b5166844a4cea9666f5d6a1d8",
+    "walkable.geojson": "122fba1048c33f9f60ea10882fb23a4bdbc329b0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-wing-not-on-game-map",
+   "text": "The round tower, the square chamber and their corridor are walkable floor that the game map leaves out. They are drawn on purpose, as floor with walls and not as rooms: the game lists no room here.",
+   "applies_to": {
+    "box": [
+     714,
+     970,
+     859,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-machine-landmark",
+   "text": "A stone dome about 3 yalm high with six pedestals stands in the middle of the round tower, at about 736,992. The drawing has plain floor there; it needs a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     724,
+     974,
+     748,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5e5-gap",
+   "text": "Door _5e5 looks like masonry in the game, but it is a door, so the wall is open there. The door is 7 px wide in a corridor of 12 px; the wall ends come 2 px in on each side.",
+   "applies_to": {
+    "box": [
+     852,
+     984,
+     864,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "laid-floor-in-halls",
+   "text": "The three long halls have laid floor along their built wall and earth on the other side. The light strip with an uneven edge follows that border, simplified; it is no step and has no line.",
+   "applies_to": {
+    "box": [
+     857,
+     840,
+     1132,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-drop-at-west-passage",
+   "text": "The drops report names a drop of 1.9 yalm across the way to map 14, near 738,798. In the 3D views the ground runs through without a step, so no line is drawn. The other drops it names are the foot of the dome in the tower and a slope of earth at 872,1005.",
+   "applies_to": {
+    "box": [
+     728,
+     788,
+     746,
+     812
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-passage-strip",
+   "text": "The traced line across the mouth to map 1 is only where the data ends and is left out. Beyond it lies a square chamber of map 1; only a short strip as wide as the mouth is drawn.",
+   "applies_to": {
+    "box": [
+     1104,
+     788,
+     1152,
+     812
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "415c7a19648a56b15c524eafd4ba54b70d8624cf",
+    "features.geojson": "57398a960a74f1532f4fbcab150ac7bffd279b7e",
+    "frame.json": "9ab76c270a41cfa78ed4d41ffc55847d714614ed",
+    "trim.json": "c5a9f817b52f167b5166844a4cea9666f5d6a1d8",
+    "walkable.geojson": "122fba1048c33f9f60ea10882fb23a4bdbc329b0"
+   },
+   "outputs": {
+    "drawing.svg": "5e96bcc000a87299ecf53adc762dcb08e331b44c"
+   }
+  }
+ ]
+}

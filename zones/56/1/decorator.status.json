@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3ca48be70533c5870056d144f8d8ed59744b3783",
+    "edges.geojson": "d4813263ebcea72f43421e0b017adc1a9996fb94",
+    "features.geojson": "3378891040aa4ce78da6fbe09df45f03589534de",
+    "frame.json": "85d52d7e9d9e90edf378d388e753e76e99a1f992",
+    "trim.json": "d0c8e3864572519d2b71f08f76967271b6c312fa",
+    "walkable.geojson": "54af6c5a2aaf65bc8a468baa79576b50af9149ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name on this map but the title, and the brief lists no exits, so labels.json is empty on purpose. The four passages lead to maps 2 and 3 of this zone and get no label (E-04).",
+   "applies_to": {
+    "box": [
+     736,
+     768,
+     1312,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-only",
+   "text": "The decor is only the four flights up to the decks, three treads each, 4 px apart, as the flights are about 11 px long. The game map shows no water, landmark or decoration. The hall gates, hoist beams, crates and the short steps to the cells under the decks are left out on purpose: the game map does not draw them, and the decks cover the cells.",
+   "applies_to": {
+    "box": [
+     736,
+     768,
+     1312,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3ca48be70533c5870056d144f8d8ed59744b3783",
+    "edges.geojson": "d4813263ebcea72f43421e0b017adc1a9996fb94",
+    "features.geojson": "3378891040aa4ce78da6fbe09df45f03589534de",
+    "frame.json": "85d52d7e9d9e90edf378d388e753e76e99a1f992",
+    "trim.json": "d0c8e3864572519d2b71f08f76967271b6c312fa",
+    "walkable.geojson": "54af6c5a2aaf65bc8a468baa79576b50af9149ec"
+   },
+   "outputs": {
+    "decor.svg": "fd695a6c0e1e9c6b9dd2fe59c93c07e1838e68f2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

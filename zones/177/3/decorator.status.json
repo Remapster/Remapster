@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2d26d08d05d0ec45a15f9cc1c1abffd67eaea442",
+    "edges.geojson": "66393fcfd0057b83d22d91443a4784f3fb286511",
+    "features.geojson": "fef6a34124911a028b44a9854de4838950fcf37a",
+    "frame.json": "979f3eab665a4cb48e1ef25cbbdbe0bc9da04cd8",
+    "trim.json": "9aae920963d0b027c8ef439894124b66e7d7553c",
+    "walkable.geojson": "dfe7c4a5ef5a681e3bd087b083bdbede1d460144"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2cf790da85eb47595c8368b202db6bab52cb3fc5",
+    "edges.geojson": "66393fcfd0057b83d22d91443a4784f3fb286511",
+    "features.geojson": "fef6a34124911a028b44a9854de4838950fcf37a",
+    "frame.json": "979f3eab665a4cb48e1ef25cbbdbe0bc9da04cd8",
+    "trim.json": "9aae920963d0b027c8ef439894124b66e7d7553c",
+    "walkable.geojson": "dfe7c4a5ef5a681e3bd087b083bdbede1d460144"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ramp-is-stairs",
+   "text": "The west ramp is one long flight of low steps, about 0.25 yalm each, from (830, 1024) up to the passage at (832, 1152), with no landing. The height map and the 3D view show the treads, so stairs are drawn over its whole length, fewer lines than steps. The game map shows none. The last treads lie on the floor past the passage and fade out with it.",
+   "applies_to": {
+    "box": [
+     744,
+     1000,
+     836,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-hall-pillars-drawn",
+   "text": "The eight round pillars of the great hall are drawn as small decorations: they stand free on the floor and people walk round them. The game map does not show them. The eighth, at (1260, 992), is missing from the cartographer's list but stands in the height map and the texture.",
+   "applies_to": {
+    "box": [
+     1160,
+     950,
+     1272,
+     1098
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names-on-this-map",
+   "text": "labels.json is empty on purpose: the game map prints only the zone's title, the map has no exit to another zone, and a passage gets no label (E-04). There is no water either.",
+   "applies_to": {
+    "box": [
+     740,
+     820,
+     1312,
+     1224
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-hall-low-rings",
+   "text": "The middle of the great hall lies about half a yalm lower, in three rings of under 0.2 yalm each. The game map does not show them and they are hardly seen in the game's 3D shapes, so no steps are drawn.",
+   "applies_to": {
+    "box": [
+     1180,
+     924,
+     1252,
+     1124
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2d26d08d05d0ec45a15f9cc1c1abffd67eaea442",
+    "edges.geojson": "66393fcfd0057b83d22d91443a4784f3fb286511",
+    "features.geojson": "fef6a34124911a028b44a9854de4838950fcf37a",
+    "frame.json": "979f3eab665a4cb48e1ef25cbbdbe0bc9da04cd8",
+    "trim.json": "9aae920963d0b027c8ef439894124b66e7d7553c",
+    "walkable.geojson": "dfe7c4a5ef5a681e3bd087b083bdbede1d460144"
+   },
+   "outputs": {
+    "decor.svg": "59ffd44dacb36b23dcb4fdd03f24edd9bfca7cd5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

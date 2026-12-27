@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "55c0cdf6190bde2a88dede51b694c6049d3df9d7",
+    "edges.geojson": "43e5cb31bcd8580b9c9daa58ee8192a29f839169",
+    "features.geojson": "c9a3aea40a2e85e968a1bc4cbcd6c00abb51f00a",
+    "frame.json": "9f8c7fbd072de6ff7062c8225f4e98ebb9fc68e7",
+    "trim.json": "c88ae35138e9ab554a1ac8d7fcb8840365136f10",
+    "walkable.geojson": "9b98fd4c4c22b6b90ffc6ee7125fd09348e0ca6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-arrows-scaled",
+   "text": "Known departure from a rule, for you to decide. The two one-way arrows are drawn at 42 % of the stencil's size (47 x 16.8 in place of 112 x 40), while L-06 wants a stencil in its own size. At full size E-09 cannot be kept here: the corridors are 12 px wide, so the tail starts outside the map's floor, the head runs through the far wall, and the light border fades the walls beside it. To go back to full size, set width 112, height 40 and x, y to the crossing point minus (44, 21); the crossing points are (1133,864) and (864,1235).",
+   "applies_to": {
+    "box": [
+     1112,
+     854,
+     1162,
+     874
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-arrows-scaled-south",
+   "text": "The second arrow drawn at 42 % of the stencil's size. See one-way-arrows-scaled.",
+   "applies_to": {
+    "box": [
+     854,
+     1208,
+     874,
+     1254
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names-no-water",
+   "text": "The game map prints no name inside the citadel and shows no water, no gold building and no landmark symbol, and the brief names none. So the only label is the exit's, and the decor is stairs and the two one-way arrows.",
+   "applies_to": {
+    "box": [
+     750,
+     570,
+     1210,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "55c0cdf6190bde2a88dede51b694c6049d3df9d7",
+    "edges.geojson": "43e5cb31bcd8580b9c9daa58ee8192a29f839169",
+    "features.geojson": "c9a3aea40a2e85e968a1bc4cbcd6c00abb51f00a",
+    "frame.json": "9f8c7fbd072de6ff7062c8225f4e98ebb9fc68e7",
+    "trim.json": "c88ae35138e9ab554a1ac8d7fcb8840365136f10",
+    "walkable.geojson": "9b98fd4c4c22b6b90ffc6ee7125fd09348e0ca6a"
+   },
+   "outputs": {
+    "decor.svg": "f89af11b115e18f0ce10989632dd5bd6d39e9023",
+    "labels.json": "7f7d94f380473fde6eca8e563bc5d044c12129ee"
+   }
+  }
+ ]
+}

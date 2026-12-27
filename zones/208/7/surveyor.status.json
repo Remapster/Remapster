@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (corridors 0.996, cave 0.988; all floor 0.993); marked not floor, in none of these shares: 342 m.u.² of reached floor: corridors.ops[1] 209 (the ledge that runs along the walls about 6 yalms up, and the tops of the door frames: nobody gets up there); cave.ops[1] 14.3 (bulges in the rock sides of the shaft between hall and cave: people fall past them); cave.ops[2] 118.7 (tops of the boulders that stand in the cave); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "232115ee7d97c1fd6c55cdcb97da5aca464593b4",
+    "frame.json": "28a337bf74bd05789206328288bd289f547f528a",
+    "walkable.geojson": "380570af46c64fc7b471738c3f2e2103c10b611b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hole-in-hall",
+   "text": "The hall's floor has a broken hole, about x 281 to 293, y 246 to 259 (map units), from the hall at +0.5 yalm down to the cave at -21. Take its rim from the corridors picture (texture): the wall lines there give only a piece of the west rim and a small ring inside the shaft, where the picture turns black, which is no edge. The south wall and the north wall run on past it. The black in it is painted darkness: a surface at about -8 yalms, with the cave's own closed ceiling at -10 under it. It is no water, and the data has no floor on it, so people seem to fall through it to the cave. It is the only link between hall and cave in this map's data, and the height makes it one way, down.",
+   "applies_to": {
+    "box": [
+     280,
+     244,
+     297,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-under-hall",
+   "text": "The cave's south end lies under the hall. Its walls are in the cave trim; south of y 245.6 they run under the hall's floor and wall, a little wider than the hole. The hall's east rim hangs over the cave by up to 4 map units (piece P4 of the brief): it is plain hall floor, not a bridge or a bar across the cave.",
+   "applies_to": {
+    "box": [
+     280,
+     244,
+     297,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-in-corridors",
+   "text": "In the corridors trim the cave north of y 245.6 is seen with its ceiling on. The three short wall lines there are stray; use the cave trim for all of the cave.",
+   "applies_to": {
+    "box": [
+     280,
+     148,
+     424,
+     245
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "Two ends are open besides the passage in the west: the hall's east end at x 336 and the cave's end at x 410 to 421, y 176. The zone has no geometry beyond either, so they are cut ends of the data, not walls. The game map also leaves the hall's east end open, but stops at about x 312. The exit to the Western Altepa Desert has its zone line inside the cave at (386, 158); the cave's floor goes on past it to y 176.",
+   "applies_to": {
+    "box": [
+     330,
+     148,
+     424,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-not-on-game-map",
+   "text": "The game map draws only the square corridor, the way with the doors and the hall. The cave and the hole are floor it leaves out. The trims remove no shape that the game map draws.",
+   "applies_to": {
+    "box": [
+     280,
+     148,
+     424,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks",
+   "text": "The dark lumps in the cave are boulders, some with small red glowing spots; two stand free in the chamber at (304.5, 199.5) and (304, 211), the others at the walls. Their tops are cut open in the picture, so the pale middle of the one at (304, 211) is no hollow. In the square corridor the lumps at (192, 217), (153, 224), (160, 295) and (224, 295) are rubble at the wall. The floor runs on under all of them.",
+   "applies_to": {
+    "box": [
+     150,
+     148,
+     424,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledges",
+   "text": "Most level 1 pieces of the brief at 5.7 to 6.7 yalms are the narrow ledge high on the corridor walls, not floor: draw nothing for them. The pieces at -8 to -3.4 in the shaft are bulges of its rock, and those in the cave are boulder tops.",
+   "applies_to": {
+    "box": [
+     144,
+     216,
+     340,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "232115ee7d97c1fd6c55cdcb97da5aca464593b4",
+    "frame.json": "28a337bf74bd05789206328288bd289f547f528a",
+    "walkable.geojson": "380570af46c64fc7b471738c3f2e2103c10b611b"
+   },
+   "outputs": {
+    "trim.json": "f816f07d77dabaa885c88aad6f45274497095a3b"
+   }
+  }
+ ]
+}

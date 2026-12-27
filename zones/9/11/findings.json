@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/11",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -49,6 +49,22 @@
     "reviewer:north-rooms-only": "followed"
    },
    "summary": "The map now holds only the two north rooms and their three corridors, each up to its warp, as note north-rooms-only asks. It fits the measured floor, the walls join, the doorways are open, and nothing of the hall, the wings, the south rooms or the glacier label is left."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:28Z",
+   "reviewed": {
+    "decor.svg": "f35060161fd00749d7fee368ebe6c38520a0d373",
+    "drawing.svg": "9197f0f0a25fe8995a1e0a0578bfbfa9f2c117cc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "78d93ff6f085bfc08aa5dbc64183b8cb700ad866"
+   },
+   "coverage": {
+    "H-7": "Both rooms, the wide opening between them and the three narrow doorways sit on the measured floor; the walls join. Each doorway is 10 px in the data and shows about 7 px clear between the wall ends, still plainly open. No hole, pit, stairs or water in the data, and no name on the game map here. The south corridor is open at its warp; its two walls end square (see the new finding).",
+    "I-7": "Both east corridors have straight sides on the measured floor, the pilasters are rightly left out, and both are open at their warps. The loop east of x 1136 is left out by north-rooms-only. The four walls end square (see the new finding)."
+   },
+   "summary": "The map holds the two north rooms and their three corridors up to the warps, as north-rooms-only asks, and it fits the measured floor. The walls are built and straight and join at every corner, the floor is laid floor in one tone, and the three doorways and three passages are open. The one blemish is that the corridor walls are cut off square at the warps."
   }
  ],
  "findings": [
@@ -86,6 +102,41 @@
      "by": "reviewer",
      "status": "withdrawn",
      "text": "Note north-rooms-only takes the glacier passage and its label off this map. Both are gone from the drawing and labels.json, so no exit or link is needed here."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-7/b1",
+   "box": [
+    1106,
+    848,
+    1140,
+    944
+   ],
+   "ids": [
+    "wall-tb6b83",
+    "wall-t3940b",
+    "wall-tf79d1",
+    "wall-t9d8cd",
+    "wall-t592e2",
+    "wall-t8217f"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "the corridor walls are cut off square at the warps",
+   "text": "The six walls along the three corridors end in the open at the warps, at x 1136 and at y 928, at full width with a square end, about 1.5 px past the floor. W-10 wants a wall line that ends in the open to taper to a point over its last 28 px, never cut off square. No line or door stands at these ends, and no way past them is drawn that would fade the walls (E-02), because north-rooms-only ends the map at the warps. Right would be the six ends tapering, with the corridors as open as now. Also in: H-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

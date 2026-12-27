@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
+      "drawing.svg": "9c3f54808c0e588e02ec0b4d90ceaf78e5da3e3a",
+      "labels.json": "e6c4d6ea8ad8c67e972a26af6309a5d886b54ea3",
+      "map.svg": "5a9dd50a9295c715fc2bea2ad25888e2c2bcba09"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "D-4/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two passages break off square where they meet the way past the stairs"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "E-8/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The exit's name reads as the name of the lone round room"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "D-12/b1",
+       "severity": "high",
+       "category": "correctness",
+       "title": "The top of the stairs shuts the corridor under it"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
+      "drawing.svg": "cdba308605017d95a1f3ad0a52749bce3c8ca80d",
+      "labels.json": "155391540908f8de21d78305ce2afa4167d115c0",
+      "map.svg": "b1b9979c7c1a22b59472f5a865f3ebb7f3780627"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "F-4/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Six exit stairs open onto the floor far below them"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
+      "drawing.svg": "9e6b292efa0ed1d5083e9f4e89378c25379a93c6",
+      "labels.json": "155391540908f8de21d78305ce2afa4167d115c0",
+      "map.svg": "991d671f7f5b3e0f8ff4a6c4ecd5698eea0c20f1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "C-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The shadow under the western and eastern stairs has nearly gone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+      "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+      "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+     },
+     "cartographer": {
+      "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+      "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+      "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+      "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+      "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+     },
+     "decorator": {
+      "drawing.svg": "9e6b292efa0ed1d5083e9f4e89378c25379a93c6",
+      "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+      "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+      "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+      "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+      "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r2: no open medium+"
+  }
+ ]
+}

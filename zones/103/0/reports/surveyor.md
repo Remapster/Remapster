@@ -12,7 +12,13 @@ A single cut over the whole map also passed the cover, but it removed the outpos
 
 ## Result
 
-The cover passes: 99.99 % of the target is visible, and no patch of floor is listed as missing. The tracing settings are the defaults.
+The cover passes: 99.99 % of the target is visible. Two patches nobody reaches are listed as not shown: see below. The tracing settings are the defaults.
+
+## This run (regeneration ticket on water names and the sea)
+
+- `trim.json` is unchanged: nothing hides the sea or the floor. The cover and the wall preview were run again, and the cover passes.
+- New in the handoff: `sea-data-end-south` and `sea-data-end-west`. They say where the sea bed stops in the data, so that its straight ends are not taken for a shore. The names and the drawn sea belong to other roles.
+- The cover now lists two patches no picture shows, 43.6 square map units at about 332,249 and 333,254. Nobody reaches them. They are parts of the cliff blocks that lie under the grass hill, and the game map draws nothing there, so they stay hidden.
 
 ## Remarks and findings
 
@@ -24,3 +30,4 @@ None on this map.
 - What the two short tunnels are for: the data lists no exit in them.
 - The cliff east of Siren Sands has no line in the wall preview. I did not try other tracing settings for it.
 - The strips of sand behind the cliffs are taken for leftovers of the terrain, again by eye.
+- How far the sea off the west beach goes on past the data: the game map leaves the whole beach out.

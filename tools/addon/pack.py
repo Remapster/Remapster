@@ -166,7 +166,7 @@ def map_data(atlas, m, svg, composed, kinds):
 def drawn_part(m, data):
     """[left, top, right, bottom] of what a map shows: its floor, the names and the exits, in map units."""
     if m.floor().is_empty:
-        raise Stop(f'{m.key}: its walkable.geojson has no floor')
+        raise Stop(f'{m.key}: its map.svg has no floor')
     left, top, right, bottom = m.floor().bounds
     places = [(p['x'], p['y']) for p in [*data['exits'], *(line for a in data['labels'] for line in a['lines'])]]
     xs, ys = zip((left, top), (right, bottom), *places)

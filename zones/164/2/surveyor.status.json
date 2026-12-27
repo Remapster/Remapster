@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (citadel 0.991; all floor 0.991); marked not floor, in none of these shares: 4303.1 m.u.² of reached floor: citadel.ops[0] 512 (flat collision slab 3 yalms under the halls: a square block, nothing drawn on it on any map of the zone); citadel.ops[1] 256 (flat collision slab 3 yalms under the halls: a square block, nothing drawn on it on any map of the zone); citadel.ops[2] 2304 (flat collision slab 3 yalms under the halls: a square block, nothing drawn on it on any map of the zone); citadel.ops[3] 512 (flat collision slab 3 yalms under the halls: a square block, nothing drawn on it on any map of the zone); citadel.ops[4] 224.4 (tops of the corridor and hall ceilings, one storey over the real floor); citadel.ops[5] 9.1 (tops of the corridor and hall ceilings, one storey over the real floor); citadel.ops[6] 23 (tops of the corridor and hall ceilings, one storey over the real floor); citadel.ops[7] 22.8 (tops of the corridor and hall ceilings, one storey over the real floor); citadel.ops[8] 146.8 (tops of the door arches, inside the wall over the doorways, and of high crate stacks and wardrobes; the real floor is about one storey lower); citadel.ops[9] 19.6 (tops of the door arches, inside the wall over the doorways, and of high crate stacks and wardrobes; the real floor is about one storey lower); citadel.ops[10] 1.2 (tops of the door arches, inside the wall over the doorways, and of high crate stacks and wardrobes; the real floor is about one storey lower); citadel.ops[11] 3.5 (tops of the two gate portals (doors _4ki and _4k9) and their niches, high over the floor at 0); citadel.ops[12] 2.9 (upper side of the cave's rock ceiling over the wooden stage at -5); citadel.ops[13] 369.7 (furniture and stores: crates, barrels, sacks, shelves, wardrobes, weapon racks, beds, tables, bottles, papers; one stands beside them, not on them); citadel.ops[14] 15 (roofs of the two open huts in the cave); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "slab-under-halls",
+   "text": "walkable.floor-L0 has large square blocks at -3 yalm under the halls, with straight edges at x 176, 208, 224, 240, 256. They are a collision slab with nothing drawn on it, marked not floor. The real floor of these halls is at 0 (floor-L1). Draw no floor and no wall from the blocks; the brief's 'floor' passages to 164/1 at -3 yalm, (736,1088) and (853,896) px, are only this slab's edge.",
+   "applies_to": {
+    "box": [
+     176,
+     192,
+     256,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-floor",
+   "text": "The map has one real floor nearly everywhere. The brief's upper pieces at 7 and 13 yalm are corridor ceilings, those at 3.6 to 6 are tops of door arches, those at 0.7 to 4.4 are furniture: none is a bridge, whatever 'crosses the floor' says. The only raised floor over other floor is the platform in the cave (remark cave-platform).",
+   "applies_to": {
+    "box": [
+     176,
+     144,
+     320,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-platform",
+   "text": "A wooden platform on posts at -2.7 yalm, with a ladder, over cave floor at about -6.2. It leads to the gate _mkg and the dark way south-east behind it. It hides about 6 map units squared of cave floor, which goes on under it.",
+   "applies_to": {
+    "box": [
+     290,
+     258,
+     299,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "huts-and-stages",
+   "text": "Two open huts stand in the caves, at (268,240) and (292,251); their roofs are removed. What shows is their low wooden stage with a ramp: floor. The stages at (255,216) and (255,280) carry stacks of crates. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     250,
+     212,
+     297,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-doorways",
+   "text": "Six doorways open off the corridors at (220,234), (217,252), (247,244), (243,262), (236,294) and (260,298) with no room behind them in the data. The one looked at in 3D, (217,252), has a shut door. The game map draws rooms behind the inner ones. No floor exists there, so none can show.",
+   "applies_to": {
+    "box": [
+     214,
+     230,
+     262,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "more-than-game-map",
+   "text": "The data has floor the game map does not draw: the corridors north of y 192, the way to the exit at the top, the corridor at x 280, the hall at (314,200), and the halls at (232,214) and (232,282). All show in the trim.",
+   "applies_to": {
+    "box": [
+     224,
+     144,
+     320,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-without-side-lines",
+   "text": "The traced wall lines have gaps along several stair flights, though their walls are there: (264,205), (284,232), (274,296) and (280,291). The side walls run straight on.",
+   "applies_to": {
+    "box": [
+     260,
+     198,
+     298,
+     298
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "clutter-lines",
+   "text": "Short hooks and small boxes in the traced lines inside rooms and at (200,289), (205,297) and (210,297) are crates, shelves and beds, no walls.",
+   "applies_to": {
+    "box": [
+     188,
+     192,
+     320,
+     304
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-from-view",
+   "text": "The trim removes ceilings, door arches, the hut roofs, and what hangs from the ceilings: lamps and the iron racks in the corridors, which have no walkable floor. The game map draws none of these, so no shape it draws is lost.",
+   "applies_to": {
+    "box": [
+     176,
+     144,
+     320,
+     304
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-corridor-ends",
+   "text": "The three arms of the cross-shaped corridor end at a wall with crates and boards before it, west at x 188, north at y 268, east at x 212. Seen in 3D they are dead ends, no passages: close them.",
+   "applies_to": {
+    "box": [
+     187,
+     267,
+     213,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   },
+   "outputs": {
+    "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d"
+   }
+  }
+ ]
+}

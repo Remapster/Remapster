@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "tower", "why": "the halls, corridors and stairs of the Rose Tower: one storey, climbing to the exit",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "ceilings over the halls and corridors"},
+    {"op": "notfloor", "box": [244, 239.9, 290.5, 330], "h": [3.7, 5.9], "why": "cornice, column tops and lamps on the walls, 4 to 6 yalms over the floor; nobody can get there. The stairs begin east of this box"},
+    {"op": "notfloor", "box": [253, 252.5, 259, 259.5], "h": [5.6, 6.9], "why": "top of the stone dome in the round hall"},
+    {"op": "notfloor", "box": [275.9, 246.3, 290.5, 261.8], "h": [13.7, 15.7], "why": "the same cornice, column tops and lamps in the upper corridor, floor at 10"},
+    {"op": "notfloor", "box": [283.6, 261.8, 290.5, 266.2], "h": [18.8, 21.7], "why": "the same cornice and a lamp at the head of the stairs, floor at 16"}]}]}

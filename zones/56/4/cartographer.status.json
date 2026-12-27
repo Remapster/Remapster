@@ -1,0 +1,234 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spurs-and-bridge",
+   "text": "Two rock spurs at about 15 yalm stand over the cavern floor (1 to 10 yalm) and are joined by a rope bridge at about 13 yalm. Their edges are ledges. The spurs and the bridge are open to each other and to their tunnels: no line is missing there. The floor runs on under the bridge.",
+   "applies_to": {
+    "box": [
+     1023,
+     966,
+     1153,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollows",
+   "text": "Four sunken hollows with dark water at about -1 yalm: west, east, and a small one on each side of the bridge. The floor is cut out along the rim, a drop of 1 to 3 yalm drawn as a ledge, so the water can fill it up to the line; no second edge is needed. The game map draws the same four shapes. They are water, not holes or pits, so they carry no mark.",
+   "applies_to": {
+    "box": [
+     1000,
+     1000,
+     1176,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "The closed line south of the bridge is a rock pillar over 20 yalm high, not water and not a pit: leave it the paper colour. The game map does not draw it; people have to walk round it.",
+   "applies_to": {
+    "box": [
+     1075,
+     1030,
+     1098,
+     1051
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-columns",
+   "text": "The small closed lines in the tunnels are rock columns from floor to roof, 13 to 176 square yalm. The game map leaves them out; they are drawn because the floor ends there. Boulders that only stand on the floor are left out, as on the game map.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-chambers",
+   "text": "In four chambers, near (864,1118), (992,1118), (930,1060) and (1248,985), the floor climbs from about 8 to 16 yalm round a rock hump. The ledge starts at the wall and ends free on purpose, where the slope can be walked.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storehouse-stairs",
+   "text": "Each of the three south chambers has two storehouse decks at about 19 yalm, over storerooms that open to the aisle. A stairway climbs to five of the six decks from the aisle outward: treads run north to south in x 842-857 and x 872-886, y 1305-1311 in the west chamber; the middle one is the same 64 px east and 64 south, the east one 128 east and 64 south. The sixth, the west deck of the east chamber, has no stairway: its edge is closed on purpose and it gets no treads. Where there are stairs, the deck line stops short of the outer wall. The game map draws none of this.",
+   "applies_to": {
+    "box": [
+     838,
+     1301,
+     1019,
+     1400
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-open",
+   "text": "Four ways lead to other maps: 56/3 at (832,1120), (864,1024) and (1088,800), and 56/8 at (1056,1344). The game map closes the rock there; the data has them open, so they are drawn open with a short way beyond.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inner-door",
+   "text": "The two short walls at (1051,1094) and (1061,1094) are the sides of the door _jk2, 8 px wide in a tunnel of 12 px. They are short on purpose.",
+   "applies_to": {
+    "box": [
+     1048,
+     1090,
+     1064,
+     1098
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   },
+   "outputs": {
+    "drawing.svg": "115758046da23729be32610e03aab81f86664fbc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   },
+   "outputs": {
+    "drawing.svg": "82b3b69adacef9dbc0c0d6bb380a6fabaae58d2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   },
+   "outputs": {
+    "drawing.svg": "a7298bd3fc7f78c0df15cd9a453206afc5ea43ea"
+   }
+  }
+ ]
+}

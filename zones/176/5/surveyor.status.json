@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.985; all floor 0.985); marked not floor, in none of these shares: 3.8 m.u.² of reached floor: cave.ops[0] 3.8 (seaweed and shells hanging from the ceiling, up to 11 yalms over the pools: ornaments, no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools-are-walked",
+   "text": "The west half of both caverns is a pool (brief.md, Water). The walkable data leaves the water out, so its green floor breaks up into strips there. The way from the north passage (256, 160) into the north cavern, and the whole way to the southwest passage (192, 288), lead through this water, so the ways must read as connected. The ground under the pools lies only about 0.5 to 1 yalm below the dry ground beside it. The game map draws plain ground there.",
+   "applies_to": {
+    "box": [
+     186,
+     158,
+     290,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-lines-at-pools",
+   "text": "The wall lines follow the walkable floor, so at the pools they are not the cave's wall everywhere. A line runs straight across the way at about (256 to 264, 181), where the north passage meets the pool: there is no wall. The west walls of both caverns have gaps in their line. In the southwest tunnel the inner of the two lines on each side is the edge of the bank along the water, the outer one is the wall. Take the cave's wall from the texture and height pictures.",
+   "applies_to": {
+    "box": [
+     186,
+     158,
+     290,
+     342
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-shafts",
+   "text": "The narrow spikes round the west ends of both caverns, six in the north and three in the south, are small holes high in the rock wall, about 2 to 10 yalms over the pool, with a sloping bottom. I saw no way up to them, and the game map does not draw them. They count as walkable in the data, so the trim shows them and I did not mark them as no floor. I would close the cave's wall across their mouths. The two wider stubs at (281, 173) and (250, 338) are low hollows at the pool's edge that slope down under the rock, behind a rope fence in the north one.",
+   "applies_to": {
+    "box": [
+     218,
+     158,
+     285,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-door",
+   "text": "At (288, 224) a rock door closes the tunnel; it is door _4w9 of the brief. The trim takes away its lintel, so the way shows through, and the wall lines run past it without a narrowing. Its jambs still show in the texture picture. The game map draws no door there.",
+   "applies_to": {
+    "box": [
+     283,
+     221,
+     293,
+     227
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southwest-tunnel",
+   "text": "The tunnel from the south cavern to the passage to 176/4 is not on the game map, which closes the cavern in the west. The data has it, and brief.md lists the passage, so the trim shows it.",
+   "applies_to": {
+    "box": [
+     186,
+     287,
+     230,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes the ceiling, the lintel of the rock door, and the seaweed and shells that hang from the ceiling over the pools. The game map draws none of them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   },
+   "outputs": {
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567"
+   }
+  }
+ ]
+}

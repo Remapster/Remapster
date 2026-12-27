@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the two halls with their corridors to Caedarva Mire",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "notfloor", "box": [234, 248, 264, 309], "why": "tops of the sea rocks outside the hall windows, which nobody can reach"},
+    {"op": "drop", "ids": ["0:15", "0:32", "0:3715", "0:3716", "0:3899", "0:3900", "0:3902"], "why": "sea rocks outside the hall windows; the game map draws none of them"},
+    {"op": "notfloor", "box": [200, 164, 248, 247], "h": [5.9, 20], "why": "north-west hall: cornices, capitals and arch tops high on the walls; the floor lies at -4.5 to 4.4"},
+    {"op": "notfloor", "box": [266, 264, 348, 312], "h": [5.9, 20], "why": "south-east hall: cornices, capitals and arch tops high on the walls; the floor lies at -4.5 to 4.4"},
+    {"op": "cut", "above": 2.5, "why": "ceilings, arches, door heads and pillar tops over the halls and corridors"}]}]}

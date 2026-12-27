@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5aa01c64b6a9cbcdcc560c52bf365c608cbce66c",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bfd121de8016bdaee4739c0ed0dd67137d501063",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "The label list is empty on purpose: the game map prints no name but the title, and the map has no exit to another zone.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crater-arrows",
+   "text": "Three one-way arrows in the crater, which the game map does not have (E-09): two from the ring ledge at -20 down to the crater floor, one from the mouth of the lower tunnel at -40. The drop is the same all round the ring; two arrows stand for it, where the ledge is wide enough for the tail. The arrow of the tunnel mouth runs to the southwest, so that its tail lies on the small terrace and not on the ring, and its head clear of the lava.",
+   "applies_to": {
+    "box": [
+     866,
+     870,
+     1184,
+     1182
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pool",
+   "text": "F003: the lava in the middle of the crater is a gold shape with a brown outline, as the game map draws it. Its edge follows the drop in the height map (-72 yalm), which fits the game map's shape closely. People can walk there; the crater floor runs on under it.",
+   "applies_to": {
+    "box": [
+     974,
+     973,
+     1073,
+     1077
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5aa01c64b6a9cbcdcc560c52bf365c608cbce66c",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "decor.svg": "80c6efdf14ed9f9c9fd08887be61eb4d13872a27",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bfd121de8016bdaee4739c0ed0dd67137d501063",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "decor.svg": "1122e72088995b01e25ebc97bcf1bd1cba369a3e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

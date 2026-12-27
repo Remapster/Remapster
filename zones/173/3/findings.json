@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "173/3",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -59,6 +59,40 @@
     "I-9": "way on south-west open, fades out"
    },
    "summary": "Both findings are put right: the two rock columns stand in the tunnels as small closed outlines with the way open round them, and no floor shows between the pit fills and their edges. The changed cells hold nothing new, and the map reads well."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:18Z",
+   "reviewed": {
+    "decor.svg": "af43889a95af9e742d2d504f9e8a060ae7d59e93",
+    "drawing.svg": "526f6e296720019e569cbcc1e7c158e6a4d82402",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b546de514a375ee7db3c02005123433c4a2e9bc2"
+   },
+   "coverage": {
+    "I-7": "upper tunnel, natural walls joined, floor even; clean",
+    "J-7": "ledge-1 and ledge-2 are closed outlines filled to the line, tunnel walls end on them, way open between them, no red arrow; column wall-15 stays",
+    "I-8": "bend of the lower tunnel, walls continuous, way open; clean",
+    "J-8": "ledge-3 and ledge-4 are closed outlines filled to the line, way open between them, no red arrow; column wall-16 with ledge-5 ending on it",
+    "E-9": "south-west wall continuous, pool-w2 inside it with its edge; clean",
+    "F-9": "south way open, walls joined, pool-w5 fine",
+    "F-10": "passage floor-3 runs on and fades, open; its sides are dashed, the other three passages have solid ones",
+    "K-6": "north-east chamber closed, three pools at the wall, the clam stands free (door _4t1, no wall wanted there); clean",
+    "K-7": "way from the chamber to the upper tunnel open, walls joined; clean",
+    "G-7": "middle chamber wall joined, pool-m1 clear of it; clean",
+    "H-7": "ways to the upper tunnel and the south branch open; clean",
+    "G-8": "way between west and middle chamber open; three pools end at the wall with no gap; clean",
+    "H-8": "south branch, both walls continuous, way open; clean",
+    "K-8": "ledge-5 and ledge-6 are real shelf fronts with open, tapered ends on purpose (handoff shelves); the way between them open",
+    "L-8": "east passage open, runs on with solid sides and fades; clean",
+    "E-8": "west chamber wall closed, pool-w1 clear of it; clean",
+    "F-8": "north wall joined, pool-w3 and pool-w4 fine",
+    "G-9": "west chamber east wall closed, pool-w6 fine",
+    "H-9": "south passage open, runs on with solid sides and fades; clean",
+    "I-9": "south passage of the lower tunnel open, solid sides, fades; clean"
+   },
+   "summary": "The four pits are as W-11, W-12 and ticket #350 want them: one closed line each, the cave wall included, filled right up to the line, with no other fill, edge or red arrow. They carry data-pit instead of the ticket's data-hole, and that is right: nobody can walk on from their bottoms. All ways are open; two blemishes remain, one passage drawn unlike the other three and the colour of the pools."
   }
  ],
  "findings": [
@@ -164,6 +198,78 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "no pale strip shows beside any of the four fills at zoom 5 and closer; the outline in the wall's colour merges with the ledge and wall lines, so the overlap decor-check reports is fine"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-10/b1",
+   "box": [
+    750,
+    1216,
+    788,
+    1256
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "South-west passage has dashed sides, the other three solid ones",
+   "text": "The sides of the way past the passage at (768,1216) are dashed, while those of floor-4, floor-5 and floor-6 are solid. All four are the same cave tunnel going on into another map, and the game map draws this one openly, with solid sides, like the others. Dashes say that something covers the way (E-02, L-05). compose chose them by itself (data-covered=\"yes\" in map.svg). Right: solid sides that fade out, as at the other three: set data-covered=\"no\" on floor-3 in the drawing.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "G-7/d4",
+   "box": [
+    660,
+    718,
+    1456,
+    1130
+   ],
+   "ids": [
+    "pool-w1",
+    "pool-w2",
+    "pool-w3",
+    "pool-w4",
+    "pool-w5",
+    "pool-w6",
+    "pool-w7",
+    "pool-m1",
+    "pool-m2",
+    "pool-m3",
+    "pool-n1",
+    "pool-n2",
+    "pool-n3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The cave pools have the river colour, not the pond colour",
+   "text": "The thirteen small standing pools in the three chambers use rm-f-water, the colour of sea, lakes and rivers. S-03 gives ponds and springs the greener rm-f-pond, and these are shallow pools a few yalms wide with no stream. Right: class rm-f-pond on these thirteen shapes; their outlines and edges stay as they are. Also in: E-8, F-8, E-9, F-9, G-8, G-9, K-6.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

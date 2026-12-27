@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6e612ba56b3aaca2c645bdbcf814f3b0523fa07e",
+    "edges.geojson": "b0f06ba82fbd992ac964128597532e53b2727aa9",
+    "features.geojson": "faa1afe71d3da1e43bd2db4b156bdfb9d7cca2e5",
+    "frame.json": "f5c8f259a8f2d0ac4fe810fa91f6c0ea77ce81ac",
+    "trim.json": "9b9aa63082f81839065611c1485617b9a743722a",
+    "walkable.geojson": "2474d1d6917be3f2ff858b554257ca39e04eb8f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-arrow-south",
+   "text": "The exit arrow and name stand south of the end of the drawn way, as on the game map. The zone line z4v2 lies earlier, at (1278, 1184), and faces east, but the way goes on past it and turns south, so the generated arrow to the east started beside the road.",
+   "applies_to": {
+    "box": [
+     1160,
+     1170,
+     1500,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-differs",
+   "text": "The brief lists no difference from the original 195/17, so the stairs are left as they came. The stone blocks in the two chambers at I-7 are not drawn: neither the game map nor the original's decor has them.",
+   "applies_to": {
+    "box": [
+     1100,
+     890,
+     1140,
+     964
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6e612ba56b3aaca2c645bdbcf814f3b0523fa07e",
+    "edges.geojson": "b0f06ba82fbd992ac964128597532e53b2727aa9",
+    "features.geojson": "faa1afe71d3da1e43bd2db4b156bdfb9d7cca2e5",
+    "frame.json": "f5c8f259a8f2d0ac4fe810fa91f6c0ea77ce81ac",
+    "trim.json": "9b9aa63082f81839065611c1485617b9a743722a",
+    "walkable.geojson": "2474d1d6917be3f2ff858b554257ca39e04eb8f1"
+   },
+   "outputs": {
+    "decor.svg": "b97f93215890363ebca1fefab84821fcf3e348cc",
+    "labels.json": "e1f80650319d26f05c6f6e1ca4d0e257fbf4e4cf"
+   }
+  }
+ ]
+}

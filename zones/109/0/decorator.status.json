@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1853c549f38901d7691e3af5f65625af75abaf7a",
+    "edges.geojson": "2f7dad2a61c8d076fcf244693c7f4b06c04cff70",
+    "features.geojson": "8ea223b0580c677636cc9f55dd00ea9d40e671fb",
+    "frame.json": "fb1584dc9052517720e193f1df0718c5c42f3ab0",
+    "trim.json": "b3b032623970eb6ed373d1d229d089e9c5744ae0",
+    "walkable.geojson": "044d127bce3809291b5f4798718d32e5841920d2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5447568196027975d2f6d3c88c25e9eeb2bfd017",
+    "edges.geojson": "2f7dad2a61c8d076fcf244693c7f4b06c04cff70",
+    "features.geojson": "8ea223b0580c677636cc9f55dd00ea9d40e671fb",
+    "frame.json": "fb1584dc9052517720e193f1df0718c5c42f3ab0",
+    "trim.json": "b3b032623970eb6ed373d1d229d089e9c5744ae0",
+    "walkable.geojson": "044d127bce3809291b5f4798718d32e5841920d2"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "outpost-dot",
+   "text": "The leader of Outpost ends on no drawn floor because the house is an outline with paper inside that nobody enters (R-02). The dot stands in its middle, as the red mark of the game map does.",
+   "applies_to": {
+    "box": [
+     1396,
+     719,
+     1417,
+     740
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "roads-end-open",
+   "text": "The three roads end in the open, as on the game map and in the texture. Between them the game has narrow wooden boardwalks near (645, 1278), (828, 1267), (1155, 968) and (1341, 1063). The game map does not draw them, so they are left out.",
+   "applies_to": {
+    "box": [
+     620,
+     1040,
+     1365,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-without-name",
+   "text": "The pool south of the outpost has no name on the game map. Aughtmarsh is printed east of it, beside the narrow way in the east, where there is no water. It is a region label, and so are the other four names, which the game map prints in the same lettering.",
+   "applies_to": {
+    "box": [
+     1355,
+     750,
+     1700,
+     840
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1853c549f38901d7691e3af5f65625af75abaf7a",
+    "edges.geojson": "2f7dad2a61c8d076fcf244693c7f4b06c04cff70",
+    "features.geojson": "8ea223b0580c677636cc9f55dd00ea9d40e671fb",
+    "frame.json": "fb1584dc9052517720e193f1df0718c5c42f3ab0",
+    "trim.json": "b3b032623970eb6ed373d1d229d089e9c5744ae0",
+    "walkable.geojson": "044d127bce3809291b5f4798718d32e5841920d2"
+   },
+   "outputs": {
+    "decor.svg": "b77b199920c769ccf08589e8b0f758a2dc5a4ed6",
+    "labels.json": "aa02dcbb3c1dcf757b54d9a35395c8edcd8a226b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "format": "remapster-findings/2",
+ "map": "162/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:38Z",
+   "reviewed": {
+    "decor.svg": "94e67ee893c69d97f80ef20d9d37a8f74e6205a8",
+    "drawing.svg": "284c79795008a3d4b0300718dd34d5cc09722814",
+    "labels.json": "1d9e6cef8b332b7be7489e2a750c3b710c6f2d95",
+    "map.svg": "edc94166da72242e6356c180a1be8c7402c891c3"
+   },
+   "coverage": {
+    "H-6": "north hall's north-west corner closed and on the data; the sealed end to the west is pale, the hall wall runs across it",
+    "I-6": "north hall's north-east corner closed; the sealed end to the north is pale, no opening in the hall wall",
+    "H-7": "north corridor open at both ends, terrace edge has its line and shadow, hidden door open to its chamber, platform outline on the data; the 1.6 yalm drops the tool lists in the halls are candle stands and pedestals, no ledges",
+    "I-7": "north hall opens to the east chamber at its true width, passage to map 3 open and fading, no label by E-04",
+    "G-7": "north terrace closed all round as on the game map, porch steps at the right place, door to the Throne Room open and the way beyond fades, arrow starts at its end; the short drops listed on the terrace are the pillars round the platform",
+    "G-8": "south terrace closed, corners meet, platform outline on the data; the sealed end to the south is pale behind an unbroken wall",
+    "H-8": "south corridor open at both ends, terrace edge has its line and shadow, south hall's west side on the data",
+    "I-8": "south hall's east side closed and on the data, opening to the east chamber clear; the sealed end to the east is pale",
+    "H-9": "only the open end of the sealed south stub reaches in; nothing else is drawn, and the data has nothing"
+   },
+   "summary": "The map matches the data and the game map: halls, corridors, terraces, both doors and the passage are in place, and every way people walk is open. The hidden chamber and six sealed corridor ends are added to what the game map shows. Only a blemish at the open ends of the sealed corridors is left, and that one is for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-6/b3",
+   "box": [
+    1110,
+    764,
+    1130,
+    792
+   ],
+   "ids": [
+    "wall-ta0a5a",
+    "wall-t123e5",
+    "wall-t6b77c",
+    "wall-tdcaac",
+    "wall-t71549",
+    "wall-tad7bc",
+    "wall-t91b92",
+    "wall-t924d5",
+    "wall-tb1eb5",
+    "wall-tf7ffe",
+    "wall-tb1408",
+    "wall-t20baa"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the pale lines of the sealed corridor ends are cut off square",
+   "text": "The twelve pale lines of the six sealed corridor ends stop in the open with a square end, about 1.5 px past their floor. By W-10 a wall line that ends in the open tapers to a point. The lines are only 22 px long, shorter than the 28 px of the usual taper, which may be why they have none. Right would be a shorter taper that ends level with the floor; the end at the hall wall keeps its full width. Also in: H-6, G-7, G-8, H-8, I-8, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

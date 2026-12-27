@@ -1,0 +1,43 @@
+leaders: NOT OK, 4 of 8: guild.alchemists ends 26.3 px off room 567's data floor: `svgq room` gives a point on it; auction-house ends 32.5 px off room 568's data floor: `svgq room` gives a point on it; temple.walahra ends 14.5 px off room 562's data floor: `svgq room` gives a point on it, crosses 2 lines: floor-75, temple-ring (floor-75: its own room's outline) (one line may be crossed: its own room's outline, or the street edge); teahouse.shararat ends 7.4 px off room 565's data floor: `svgq room` gives a point on it
+guild.alchemists  "Alchemists' Guild"  straight, 240 px, 1 bends, from 832,664
+    end: floor floor-71; door door._1ec 258.2 px away; room outline floor-71
+    ends 26.3 px off room 567's data floor: `svgq room` gives a point on it
+    crosses 1 line: floor-71 (floor-71: its own room's outline)
+    crossing interiors floor-71 at 806,638
+auction-house  "Auction House"  straight, 134.2 px, 0 bends, from 663,813
+    end: floor floor-72; door door._1ee 271.4 px away; room outline floor-72
+    ends 32.5 px off room 568's data floor: `svgq room` gives a point on it
+    crosses 1 line: floor-72 (floor-72: its own room's outline)
+    crossing interiors floor-72 at 631,813
+temple.walahra  "Walahra / Temple"  straight, 231.4 px, 1 bends, from 1344,953
+    end: floor floor-75; door door._1e3 55 px away; room outline floor-75
+    ends 14.5 px off room 562's data floor: `svgq room` gives a point on it
+    crosses 2 lines: floor-75, temple-ring (floor-75: its own room's outline) (one line may be crossed: its own room's outline, or the street edge)
+    crossing decorations temple-ring at 1347.8,938.5
+    crossing interiors floor-75 at 1357.8,900
+chamber.passage  "Chamber of / Passage"  straight, 239 px, 1 bends, from 1494,932
+    end: floor floor-76; door door._1e4 87 px away; room outline floor-76
+    ends on room 560's data floor
+    crosses 1 line: floor-76 (floor-76: its own room's outline)
+    crossing interiors floor-76 at 1533,879.7
+commissions-agency  "Commissions Agency"  straight, 156.5 px, 1 bends, from 1508,1211
+    end: floor floor-77; door door._1e5 70.4 px away; room outline floor-77
+    ends on room 561's data floor
+    crosses 1 line: floor-77 (floor-77: its own room's outline)
+    crossing interiors floor-77 at 1536,1225.3
+teahouse.shararat  "Shararat / Teahouse"  straight, 384 px, 1 bends, from 1316,1512
+    end: floor floor-73; door door._1e9 80.5 px away; room outline floor-73
+    ends 7.4 px off room 565's data floor: `svgq room` gives a point on it
+    crosses 1 line: floor-73 (floor-73: its own room's outline)
+    also crosses the water's edge, which is fine: coast.south-east
+    crossing interiors floor-73 at 1349,1545
+    crossing decorations coast.south-east at 1423,1619
+way.colosseum  "The Colosseum"  straight, 208.2 px, 1 bends, from 1525,1343
+    end: floor floor-74; door door._1e6 85.7 px away
+    crosses 1 line: floor-74
+    crossing interiors floor-74 at 1545,1363
+way.pit  "The Pit"  straight, 415.2 px, 0 bends, from 1344,1524
+    end: floor floor-73; door door._1e9 89.8 px away
+    crosses 1 line: floor-73
+    crossing interiors floor-73 at 1395,1524
+8 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)

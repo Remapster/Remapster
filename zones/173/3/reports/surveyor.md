@@ -8,10 +8,15 @@
 
 Cover: 99.75% of the layer, 99.56% of all floor. No tracing settings changed. The preview traces the outline cleanly, except the north and east wall of the north-east chamber (see handoff).
 
-There were no notes and no findings.
+## This run (ticket #350, holes and pits)
+
+The trim is unchanged: the four pits show whole in it, and the ticket asks for other lines and fills, which are the cartographer's and the decorator's. Cover and wall preview were run again: the cover passes with the same figures. The handoff on the pits now says that all four open into the cave wall, and where each opening lies.
+
+There was no feedback and no open finding for the surveyor.
 
 ## Unsure
 
 - That nobody can enter the burrows is judged from heights and 3D views, not from play. They take about 136 square map units out of the count (the boxes also hold wall ledges).
 - The blue domed thing at (348,187) is taken to be door `_4t1` from its place only.
 - The pools are shallow; whether one can wade in them is not known. They show in the picture either way.
+- The corners of the pits in the handoff are read off the picture, to about half a map unit.

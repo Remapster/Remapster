@@ -33,7 +33,6 @@ class Pack(unittest.TestCase):
         self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=[label('exit', 440, 400, 8)])
         self.repo.text(kinds.TABLE, KINDS)
         self.repo.text(f'{kinds.ICONS}/boat.svg', SVG)
-        self.repo.text('zones/7/1/map.svg', '<svg/>')
         self.repo.put(paper.TOKENS, TOKENS)
         os.makedirs(os.path.join(self.repo.root, paper.P.FOLDER))
         # Of the colour of the paper on the right half, and half as dark on the left
@@ -78,7 +77,7 @@ class Pack(unittest.TestCase):
         self.repo.put('zones/world.json', {'regions': [], 'other': [{'zone': 7, 'name': 'Z', 'theme': 'past'}, {'zone': 8, 'name': 'Y', 'theme': 'past'}]})
         with self.assertRaisesRegex(Stop, 'the theme of its zone is past'):
             self.build()
-        self.repo.text('zones/7/1/map.svg', '<svg><rm:mapgen map="7/1" theme="past"/></svg>')
+        self.repo.text('zones/7/1/map.svg', square(0, 0, 100, 100, theme='past'))
         with self.assertRaisesRegex(Stop, '9/1: the theme of its zone is default'):
             self.build()
         self.repo.zone(9)
@@ -118,7 +117,7 @@ class Pack(unittest.TestCase):
         self.compose([{**text('agent:exit'), 'lines': lines}])
         box = json.loads(self.build()['index.json'])['zones']['9']['maps']['1']['box']
         self.assertEqual(box, [0, 25, 110, 130.6])
-        self.repo.drawn(7, 1, {'features': []}, off=(-3, 4), labels=[label('exit', 440, 400, 8)])
+        self.repo.drawn(7, 1, '<svg/>', off=(-3, 4), labels=[label('exit', 440, 400, 8)])
         with self.assertRaisesRegex(Stop, 'no floor'):
             self.build()
 

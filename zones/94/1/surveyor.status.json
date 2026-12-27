@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (street 0.999, upper 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "upper-trim",
+   "text": "The upper trim is there for the few floors that lie over others: the way over the Optistery's arch, the Aurastery's bridge, the stairs of the Timbre Timbers Tavern, the gallery of the Acolyte Hostel's east house, and the flat roof by the south-east plaza. Everywhere else take the street trim: the upper one still shows most roofs and tents.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blacktea-river",
+   "text": "South of y 346 the Blacktea River runs in a tunnel under a hill. The street trim shows the hill, the upper trim the river. The game map draws the river open there, down to about y 430; this map's data ends at y 392.",
+   "applies_to": {
+    "box": [
+     304,
+     346,
+     346,
+     393
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hostel-east-house",
+   "text": "The street trim cuts the roof of the east house of the Acolyte Hostel, as three small rooms with doors (_2m5, _2m6, _2m7) lie inside it. The white patch beside them is where the data has nothing under the roof. The upper trim shows the whole house. The game map fills both houses with gold.",
+   "applies_to": {
+    "box": [
+     366,
+     128,
+     381,
+     155
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tavern-roofs",
+   "text": "The street trim cuts the roofs of the two round houses of the Timbre Timbers Tavern and the Rarab Tail Hostelry, as they hang over the deck and its stairs; their wall rings stay and give the outline. No floor people walk on lies inside. The upper trim shows the roofs. The game map fills them with gold.",
+   "applies_to": {
+    "box": [
+     166,
+     296,
+     204,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gold-houses",
+   "text": "The flat roofs of the Optistery and the Aurastery are walkable by outer stairs, and show in both trims. The game map fills these buildings with gold. The data has floor under those roofs that nobody reaches (heights 5 and 0), which no trim shows.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arch-towers",
+   "text": "Taken away in the street trim: the Optistery's tower and arch, as the street from Odin's Gate runs through under them. The Optistery's tower is cut in the upper trim too, to show the way over the arch. The tower's top has floor nobody reaches.",
+   "applies_to": {
+    "box": [
+     196,
+     226,
+     220,
+     256
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tents",
+   "text": "Four round green tents stand on the streets: three on Huntsman's Court, one before the Acolyte Hostel. The street trim cuts their tops; the rings of short strokes are their feet. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plaza-room",
+   "text": "East of the south-east plaza a low room lies under a flat roof (doors _2m3, _2m4). The street trim shows its floor, the upper trim the roof. The two dark squares inside are low platforms, 0.5 yalm over the floor, no holes. The data counts the roof as reached; I found no way up in the pictures.",
+   "applies_to": {
+    "box": [
+     243,
+     296,
+     257,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-ornaments",
+   "text": "Level 1 pieces that are only the tops of walls and gates: the gate over the road east (351, 275 to 353, 285), the gate before the Residential Area (363, 338 to 373, 340), the parapets of the Optistery's tower and roofs, and the wall top west of the Acolyte Hostel (329, 145 to 349, 152). No walkways.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ground-behind",
+   "text": "The grass round the lakes and behind the houses counts as floor in the data, with straight edges where the data ends. The game map leaves it out: it is the land behind the town. The strip of water and grass at the far west (80 to 135, 232 to 328) is the same.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees",
+   "text": "All trees of the wood are taken away in both trims. The star shapes in the lakes and small rings on the grass are what is left of trunks and roots.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "road-east",
+   "text": "The road east runs through a stone arch with a door (_2m1) at (352, 280) and on to the edge of the data at (432, 312). The game map draws only its first part, to about (400, 295). The data counts the ground behind the door as reached; the brief names no exit or passage at its end.",
+   "applies_to": {
+    "box": [
+     350,
+     270,
+     432,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   },
+   "outputs": {
+    "trim.json": "67187581fc2419b11581b0c369b454d8063f9706"
+   }
+  }
+ ]
+}

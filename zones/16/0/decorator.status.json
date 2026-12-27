@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "767c448f1001c32726ef482511da46345afd7c05",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spire-landmark",
+   "text": "The Spire of Holla and its platform are drawn as a landmark on paper colour, not as floor: nobody walks there on this map. The game map shows it as a dark blot, not gold. Shape and position are from the texture and height maps.",
+   "applies_to": {
+    "box": [
+     1308,
+     776,
+     1572,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow-in-way",
+   "text": "The exit arrow is short and lies in the drawn way, not past its end: the Spire stands right there and would lie under the arrow. The label is moved to the right of the Spire for the same reason, without a leader.",
+   "applies_to": {
+    "box": [
+     1420,
+     990,
+     1830,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-end-structures",
+   "text": "The small round signs with four arms are the structures in the middle of the three gate ends. The game map does not show them; they are added because they explain these dead ends.",
+   "applies_to": {
+    "box": [
+     1048,
+     1272,
+     1064,
+     1288
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "767c448f1001c32726ef482511da46345afd7c05",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   },
+   "outputs": {
+    "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+    "labels.json": "20027774b412bd5eec9aba61f8f79a1a915d27ef"
+   }
+  }
+ ]
+}

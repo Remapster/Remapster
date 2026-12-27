@@ -1,0 +1,64 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "keep",
+   "why": "the whole map: one storey of halls and corridors",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245.5,
+      190,
+      290,
+      274
+     ],
+     "h": [
+      69.4,
+      84
+     ],
+     "why": "wall mouldings about 4 yalms up, and candle stands and pedestals: the floor east of the terraces lies at 67.2 to 68.3 everywhere"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229,
+      213,
+      245.5,
+      251
+     ],
+     "h": [
+      75.5,
+      84
+     ],
+     "why": "wall mouldings 4 yalms and more above the two terraces, whose floor is at 72"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      212,
+      228.5,
+      229.4,
+      235.5
+     ],
+     "h": [
+      71.4,
+      84
+     ],
+     "why": "wall mouldings over the porch and the way to the Throne Room, whose floor is at 70"
+    }
+   ]
+  }
+ ]
+}

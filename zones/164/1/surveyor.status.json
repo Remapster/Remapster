@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (corridors 0.993; all floor 0.993); marked not floor, in none of these shares: 5324.4 m.u.² of reached floor: corridors.ops[1] 4875.9 (an invisible sheet 3 yalms under the corridors, in blocks of 16 map units: the game draws nothing on it); corridors.ops[2] 47.2 (cargo platforms hanging on ropes under the ceiling, north corridor); corridors.ops[3] 4.7 (cargo platform hanging on ropes over the low west end of the north corridor (floor -6)); corridors.ops[4] 364.2 (the floor here is flat at 0: what is higher is hanging cargo platforms, crates, tables and shelves); corridors.ops[5] 36.4 (tables, shelves, crates, platforms and the lintels of the doorways in the three north store rooms and their corridor, floor 0); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "slab-no-floor",
+   "text": "walkable.geojson and the brief count a flat sheet at -3 yalms as level 0 under the whole south half, in blocks of 16 map units. It is an invisible sheet: the game draws nothing there, and the real corridors run 3 yalms above it. Draw no floor there. The brief's two passages to 164/2 at height -3.0 (px 1056,1216 and 1173,1024) come from this sheet too: no opening there.",
+   "applies_to": {
+    "box": [
+     207,
+     223,
+     305,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "The brief's upper pieces are no bridges and no upper floor: those at 7 yalms (P9, P12 to P19, P23 to P26, P29, P30) and P28 at 1 yalm over the -6 floor are cargo platforms hanging on ropes under the ceiling; the small ones at 2 to 4 yalms are crates, tables and shelves. All are marked as not floor; the trim cuts the platforms away. Draw no bars and no dashed walls for them. P1 is the ordinary corridor floor at 0.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-ways-at-g7",
+   "text": "The way from the exit turns south at map units (232,232), at height 3 to 5. The north corridor's west end (232,224) lies at -6 and goes on south as map 164/4, under that corner. The two do not join on this map: leave (232,224) open as the passage to 164/4 and keep the corner's north wall closed. The game map draws them in one line, with a pale patch between.",
+   "applies_to": {
+    "box": [
+     228,
+     214,
+     236,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-differs",
+   "text": "The game map shows a block of 12 equal rooms at (224,256) to (272,272), stubs at the west ends of the two cross corridors, and ends the north corridor at 276. The data has no such block: 7 store rooms at other places there, a west corridor joining the two stubs, and in the north-east a longer corridor with 3 store rooms and a door to 164/2. The three pillared halls are not on the game map at all. My trim removes none of the shapes the game map draws; the data never had the missing rooms.",
+   "applies_to": {
+    "box": [
+     207,
+     191,
+     315,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-doorways",
+   "text": "Short niches of about 1 map unit in the corridor walls are doorways with no room behind them: (218,260), (231,260), (234,260), (231,268), (246,260), (250,268), (262,268), (266,260), (266,268), (300,202). Close them. The doorways with a store room behind are open.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "halls-behind-doors",
+   "text": "The three halls with four pillars, at (232,298), (264,298) and (298,248), lie behind the doors _mk6, _mk7 and _mk8. The game keeps no separate rooms on this map, so extract rooms lists none. The white squares in the halls are pillars. Lines inside the halls and store rooms are crates, tables and shelves.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "line-gaps",
+   "text": "The traced walls have gaps on the stairs, where the floor climbs: (244 to 252, 214 to 218), (232,232 to 240), (264,224 to 240), (265 to 270,230 to 234), (224 to 230,230). The walls run on there without a break, straight between the ends of the lines.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-stub",
+   "text": "The stub south of the gate hall ends in a real wall at v 291, with crates on its west side. The gate at the hall's east end (288,280), door _4k0, is the passage to 164/2.",
+   "applies_to": {
+    "box": [
+     277,
+     276,
+     289,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   },
+   "outputs": {
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef"
+   }
+  }
+ ]
+}

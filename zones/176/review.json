@@ -1,0 +1,412 @@
+{
+ "format": "remapster-findings/2",
+ "map": "176",
+ "next_id": 10,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:34Z",
+   "reviewed": {
+    "176/1": "eeabd6b9c97a2509720f56358c5ef54ea446bcf5",
+    "176/2": "f48348613dbdecc4d55c1aa19b687a79cf1dbde8",
+    "176/3": "89e76fe316322c2eab6efce1b734d0af1db6db04",
+    "176/4": "ce56cb72f6e3b57dbc35c37839f2033588617f53",
+    "176/5": "755ac06a362edc8bc93052b8848ee10b1129c9cc"
+   },
+   "summary": "The five maps fit together: all eight passages lie where the other map says and are open on both, no floor is drawn twice beyond the strips, and none that a passage needs is missing. The main fault is that maps 3, 4 and 5 mark their one-way drops with red arrows while maps 1 and 2 leave four such drops unmarked. The rest is one kind of thing drawn in two ways: mounds, a deck's edge, a doorway, small niches and one passage.",
+   "taken": 1,
+   "sent": {
+    "176/1": 2,
+    "176/2": 2,
+    "176/4": 2,
+    "176/5": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:46Z",
+   "reviewed": {
+    "176/1": "31c2d6853adb8c6d924f05a3711052285a1a1445",
+    "176/2": "9a8fe19f8d8fe88326c2186b4680d79d75c88554",
+    "176/3": "89e76fe316322c2eab6efce1b734d0af1db6db04",
+    "176/4": "d8aa2955ec5c86b5c4c44dde660f0c1cd9ff1f76",
+    "176/5": "e446f35aa7088d1aeffd27932469503e72c2b5c3"
+   },
+   "summary": "All nine findings are fixed, and the five maps now read as drawn by one hand: drops, mounds, deck edges, doors and passages look the same on each. The passages are still open and in line on both sides. Nothing new.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "176/2",
+   "role": "decorator",
+   "cell": "G-5",
+   "box": [
+    866,
+    600,
+    930,
+    676
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-8",
+    "ledge-9"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three one-way drops have no red arrow, unlike those on maps 3, 4 and 5",
+   "text": "On maps 3, 4 and 5 the drops across a way have a red arrow (E-09), for example drop.west on 176/3 and drop-nw on 176/4. Map 2 has three drops of the same kind, each about 10 yalms by the heightmap, with only the line. A player who comes from the other maps reads them as a wall or as a way open both ways. Each needs a rm-one-way across its line, tail on the high floor and head on the low floor: ledge-1 near (898, 636), from the south-east (-20) down to the north-west (-30); ledge-8 near (1022, 1026), from the south-west (-10) down to the north-east (-20); ledge-9 near (1150, 1404), from the north-east (-10) down to the south-west (-20). Also in: H-8, I-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "drop-north, drop-middle and drop-south cross the three ledges, tail on the high floor and head on the low one, in the same style as on maps 3, 4 and 5"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "176/1",
+   "role": "decorator",
+   "cell": "M-10",
+   "box": [
+    1636,
+    1280,
+    1694,
+    1352
+   ],
+   "ids": [
+    "ledge-t1027a"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drop beside the passages to map 2 has no red arrow",
+   "text": "At ledge-t1027a the floor that comes in from map 2 (-10) ends about 10 yalms above the ring to the south-west (-20), by the heightmap and in 3D. It is the same kind of drop that has a red arrow on maps 3, 4 and 5 (E-09). Without it a player from the ring thinks this is the way to map 2, but that is reached from below only through the door at (1856, 1824). Put one rm-one-way across the line near (1661, 1315), tail on the north-east side, head on the floor of the ring, clear of the ring's inner wall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "drop.map2-ledge crosses the ledge from the upper way to the floor of the ring, and its head is clear of the walls"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "176/2",
+   "role": "cartographer",
+   "cell": "H-3",
+   "box": [
+    984,
+    360,
+    1086,
+    490
+   ],
+   "ids": [
+    "wall-t40067",
+    "wall-ta5844",
+    "wall-tb1a45",
+    "wall-t453f6",
+    "wall-t95680",
+    "wall-t2dfc8",
+    "wall-td56ec",
+    "wall-t93759"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The mounds of the north chamber have wall outlines; map 4 draws the same mounds as circles",
+   "text": "The chamber behind the door on map 2 and the hall behind the door on 176/4 (G-11, H-11) hold the same mossy mounds with jars and chests on top, as the texture and the 3D view show. Map 4 draws each as one light brown circle with paper inside; map 2 draws heavy wall outlines, some round two mounds at once. One thing has one drawing in a zone (Z-01). Map 4's way is the simpler one: take out these eight outlines and leave plain floor there; the decorator draws the circles (a finding of its own). Keep the chamber's outer wall, wall-t73c4f, whole.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the eight outlines are gone, the floor is plain and the outer wall is whole"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "176/2",
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    984,
+    360,
+    1086,
+    490
+   ],
+   "ids": [
+    "jar-1",
+    "jar-2",
+    "jar-3",
+    "jar-4",
+    "jar-5",
+    "jar-6",
+    "jar-7",
+    "jar-8",
+    "jar-9",
+    "jar-10",
+    "jar-11",
+    "jar-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Draw the mounds of the north chamber as on map 4",
+   "text": "The twelve jar circles are 4 px wide and stand inside wall outlines, while 176/4 draws the same mounds as one circle each, mound-1 to mound-11: rm-f-paper with rm-s-decoration, radius 6 to 7. In place of each jar circle, draw one such circle at the mound's own size, at the same spot. The cartographer is asked to take out the wall outlines round them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "twelve circles with paper inside stand at the mounds, drawn as on map 4"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "176/1",
+   "role": "decorator",
+   "cell": "N-14",
+   "box": [
+    1698,
+    1720,
+    1768,
+    1802
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Bare mounds that map 4 draws are missing here",
+   "text": "The south-east chamber has three low mossy mounds, near (1757, 1731), (1708, 1761) and (1722, 1790), and the east ring two more near (1529, 1448) and (1556, 1446), in the texture. The matching cavern of 176/4 has the same three and draws them: mound-13 to mound-15, circles of radius 6, rm-f-paper with rm-s-decoration. Draw these five the same way, so that both caverns show the same detail. Also in: M-14, L-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the five mounds are drawn as on map 4; a sixth of the same kind was added in the west caves, near (755, 799)"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "176/1",
+   "role": "cartographer",
+   "cell": "C-6",
+   "box": [
+    388,
+    684,
+    438,
+    780
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The edge of the plank deck has no line; map 3 has one on the same deck",
+   "text": "The plank deck lies about 1.1 yalms above the rock beside it by the heightmap. On 176/3 the same kind of deck, about 1.4 yalms high, has a built line along its edge (ledge-16). Here only the colour changes, so the edge does not read as a drop (W-05). Draw one rm-s-wall_built along the deck's edge, from the wall at (433, 691) by (409, 691) and (409, 750) to (391, 750), and on to where the stairs begin at about (391, 768). Leave the stairs open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "a built line follows the deck edge from the east wall to the stairs, as on map 3, and the stairs are open"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "176/5",
+   "role": "cartographer",
+   "cell": "I-5",
+   "box": [
+    1116,
+    682,
+    1140,
+    708
+   ],
+   "ids": [
+    "wall-ta77b8",
+    "wall-t74260"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two small niches are drawn that maps 1 and 4 leave out",
+   "text": "The nubs at (1128, 695) and (998, 1352) look like short side ways. In 3D the second is a low, roped-off hole at the foot of the wall that nobody walks into. 176/4 has the same holes near (1545, 920) and (1434, 1032), and 176/1 near (1800, 1722) and (1689, 1832); both run the wall straight past them. Do the same here at both spots. Also in: H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "both niches are gone and the wall runs on past them, as on maps 1 and 4"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "176/5",
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1130,
+    884,
+    1176,
+    908
+   ],
+   "ids": [
+    "wall-tefec8",
+    "wall-t78e15"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The doorway is drawn as bumps in the rock, on the other maps as two short jambs",
+   "text": "The door _4w9 stands at (1152, 896). On maps 1 to 3 a door in a tunnel is two short straight lines from the walls, such as wall-2 and wall-3 on 176/2, so a player knows it at once. Here the rock wall itself pinches in with rounded bumps, which reads as a narrow place and not as a door. Run both walls past it and draw the two short lines at y 896, with the same opening as now.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "two short straight lines stand at the door and both walls run past it, as on the other maps"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "176/4",
+   "role": "cartographer",
+   "cell": "M-4",
+   "box": [
+    1640,
+    520,
+    1712,
+    580
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The passage to map 1 has dashed sides, all other passages solid ones",
+   "text": "The way out to map 1 at (1663, 576) fades out with dashed sides. Its other side on 176/1, at (1151, 1760), is solid, and so is every other passage of the zone, all of them cave tunnels under the same rock. Dashes mean that something lies over the way (L-05), so this one reads as a different kind of passage. Set data-covered=\"no\" on floor-2, as 176/1 does on its floor-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the sides of the way to map 1 are solid and fade out, as on map 1"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "176/1",
+  "176/2",
+  "176/3",
+  "176/4",
+  "176/5"
+ ]
+}

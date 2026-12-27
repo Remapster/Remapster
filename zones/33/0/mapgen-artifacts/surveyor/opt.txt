@@ -1,0 +1,561 @@
+trim: scratch/option-notfloor.json
+Floor no picture shows: 68 places of 20 m.u.² or more, 28055.9 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+45 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1039,1456 px (box [423, 1031, 1625, 1720]): 10454.9 m.u.², height -0 to 0.9, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 648,842 px (box [456, 581, 844, 1081]): 3062.8 m.u.², height -0 to 0.7, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1040,659 px (box [743, 487, 1273, 813]): 2576.8 m.u.², height -0 to 1, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1358,728 px (box [1286, 583, 1433, 856]): 1062.2 m.u.², height -0 to 1, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1445,960 px (box [1382, 871, 1529, 1048]): 747.4 m.u.², height -0 to 0.7, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1036,539 px (box [936, 448, 1144, 601]): 713 m.u.², height -0 to 0.7, under it other floor at -3.9; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1387,1198 px (box [1319, 1064, 1433, 1305]): 688.8 m.u.², height -0 to 1, under it other floor at -3.9; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1481,733 px (box [1416, 648, 1530, 825]): 457 m.u.², height -0, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1331,1190 px (box [1312, 1152, 1360, 1240]): 150.8 m.u.², height -0, under it nothing; the data says players reach it; nothing is drawn there even untrimmed, so no trim can show it
+  at 1011,1709 px (box [960, 1678, 1088, 1728]): 117.2 m.u.², height -0, under it nothing; the data says players reach it
+  and 35 smaller, 5117.7 m.u.² in all
+23 that nobody reaches, 2907.3 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1335,1467 px (box [1242, 1370, 1414, 1600]): 440.9 m.u.², height -0 to 1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 778,1472 px (box [660, 1399, 870, 1561]): 396.5 m.u.², height -0, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 525,1293 px (box [416, 1204, 617, 1324]): 309.6 m.u.², height -0 to 1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 752,886 px (box [660, 806, 812, 1024]): 236 m.u.², height -0 to 1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1615,1270 px (box [1555, 1152, 1632, 1376]): 227.3 m.u.², height -0 to 1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 672,1303 px (box [631, 1223, 736, 1389]): 187.9 m.u.², height -0 to 1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1492,1425 px (box [1466, 1370, 1516, 1485]): 123.2 m.u.², height -0, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1230,1676 px (box [1152, 1620, 1280, 1696]): 120 m.u.², height -0 to 1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 524,1427 px (box [512, 1363, 557, 1472]): 96 m.u.², height -0, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1217,1519 px (box [1190, 1492, 1241, 1545]): 85.6 m.u.², height -0, under it nothing; something is drawn over it (a cave, a room, or trees)
+  smaller, place in px and m.u.²: 648,1501 77.2; 1283,1413 75.2; 694,777 73.1; 785,1626 58; 1203,768 56.3; 459,1140 54.8; 1561,1122 49; 1504,1296 42.9; 732,1350 36.3; 1452,1532 21.3; 708,1581 21.2
+  and 2 more, which are smaller still, marked as not floor or not drawn at all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+sea | 45044.7 | 0.0 | 0.9813 | 0.0187 | 0.0000 | 0.0000 | 1847.1
+under-causeway | 93.6 | 0.0 | 0.9891 | 0.0109 | 0.0000 | 0.0000 | 1847.3
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 45044.7 m.u.² (bare 0.0 left out), visible in a layer 0.9820, in no trim's target 0.0000; by bake {'main': 0.982}; unreached floor visible in a trim 0.1898
+
+sea: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:738 nr_d_02_hil_h 36.3 [248.0, 424.0, 256.0, 432.0] floor [-0.0, 2.0] surface [2.0, 5.0]
+  0:739 nr_d_01_hil_h 28.5 [256.0, 424.0, 264.0, 432.0] floor [-0.0, 2.0] surface [2.0, 5.0]
+  0:116 nr_d_02_hil_h 27.8 [264.0, 416.3, 272.0, 424.0] floor [-0.0, 2.0] surface [3.7, 5.0]
+  0:928 nr_d_01_hil_h 21.9 [240.0, 416.0, 248.0, 424.0] floor [-0.0, 2.0] surface [2.0, 5.0]
+  0:3834 gat_way_b_h 9.2 [255.4, 368.0, 256.6, 376.0] floor [-0.0, -0.0] surface [4.1, 10.0]
+  0:3822 gat_main_h 6.3 [254.6, 364.0, 257.3, 368.0] floor [-0.0, -0.0] surface [10.0, 10.0]
+  0:3818 gat_main_h 6.2 [254.6, 360.0, 257.3, 364.0] floor [-0.0, 7.3] surface [10.0, 10.0]
+  0:159 nr_d_01_hil_s3_h 3.6 [156.9, 280.2, 160.0, 288.0] floor [-0.0, 2.0] surface [3.9, 5.7]
+  0:213 nr_d_01_hil_h 3.4 [376.8, 256.0, 382.5, 263.3] floor [-0.0, -0.0] surface [2.0, 5.0]
+  0:485 nr_d_02_hil_h 3.4 [217.6, 184.3, 222.5, 190.5] floor [-0.0, 2.0] surface [3.7, 5.0]
+  0:684 nr_d_02_hil_h 3.4 [273.6, 184.3, 278.5, 190.5] floor [-0.0, 2.0] surface [3.7, 5.0]
+  0:1198 nr_d_02_hil_h 3.4 [377.6, 200.3, 382.5, 206.5] floor [-0.0, 2.0] surface [3.7, 5.0]
+  0:397 nr_d_01_hil_h 3.3 [304.0, 337.5, 311.3, 343.2] floor [-0.0, 0.8] surface [2.0, 5.0]
+  0:517 nr_d_01_hil_h 3.3 [208.0, 129.5, 215.3, 135.2] floor [-0.0, -0.0] surface [2.0, 5.0]
+  0:519 nr_d_02_hil_h 3.3 [304.3, 121.5, 310.5, 126.3] floor [-0.0, 2.0] surface [2.0, 5.0]
+
+under-causeway: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:7302 pacth_a 0.7 [255.3, 367.8, 256.7, 368.2] floor [-0.0, -0.0] surface [7.4, 10.6]
+  0:7303 pacth_b 0.2 [255.3, 375.8, 256.7, 376.2] floor [-0.0, -0.0] surface [2.1, 4.7]
+  0:3970 brk_sml_02 0.0 [256.4, 367.4, 256.5, 367.5] floor [-0.0, -0.0] surface [10.1, 10.1]
+  0:4067 brk_sml_01 0.0 [255.0, 363.1, 255.1, 363.2] floor [-0.0, -0.0] surface [10.0, 10.0]
+  0:7304 patch_c 0.0 [255.3, 367.8, 255.3, 367.8] floor [-0.0, -0.0] surface [10.7, 10.7]
+  0:7305 patch_c 0.0 [256.6, 367.8, 256.7, 367.8] floor [-0.0, -0.0] surface [10.7, 10.7]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  sea.ops[2] | box [318.5, 136.0, 320.75, 200.0] h [-4.2, 2.4] | 90.5 | water floor buried under a solid bank
+  sea.ops[3] | box [359.25, 272.0, 361.5, 328.5] h [-4.2, 2.4] | 85.4 | water floor buried under a solid bank
+  sea.ops[4] | box [331.25, 307.0, 340.75, 313.5] h [-4.2, 2.4] | 61.6 | water floor buried under a solid bank
+  sea.ops[5] | box [347.25, 323.25, 354.25, 333.0] h [-4.2, 2.4] | 57.7 | water floor buried under a solid bank
+  sea.ops[6] | box [350.5, 144.0, 353.5, 169.0] h [-4.2, 2.4] | 49.6 | water floor buried under a solid bank
+  sea.ops[7] | box [135.25, 237.75, 141.5, 252.25] h [-4.2, 2.4] | 45.1 | water floor buried under a solid bank
+  sea.ops[8] | box [248.0, 123.25, 253.0, 132.75] h [-4.2, 2.4] | 47.5 | water floor buried under a solid bank
+  sea.ops[9] | box [163.25, 288.0, 173.0, 292.75] h [-4.2, 2.4] | 46.2 | water floor buried under a solid bank
+  sea.ops[10] | box [179.25, 144.0, 189.0, 148.75] h [-4.2, 2.4] | 46.3 | water floor buried under a solid bank
+  sea.ops[11] | box [275.25, 152.0, 285.0, 156.75] h [-4.2, 2.4] | 46.3 | water floor buried under a solid bank
+  sea.ops[12] | box [222.5, 178.5, 228.25, 192.25] h [-4.2, 2.4] | 43.8 | water floor buried under a solid bank
+  sea.ops[13] | box [230.5, 378.25, 233.5, 393.0] h [-4.2, 2.4] | 44.2 | water floor buried under a solid bank
+  sea.ops[14] | box [280.25, 374.5, 293.5, 377.75] h [-4.2, 2.4] | 43.0 | water floor buried under a solid bank
+  sea.ops[15] | box [112.0, 232.0, 113.5, 260.25] h [-4.2, 2.4] | 42.3 | water floor buried under a solid bank
+  sea.ops[16] | box [344.0, 237.5, 345.5, 265.5] h [-4.2, 2.4] | 41.9 | water floor buried under a solid bank
+  sea.ops[17] | box [211.5, 190.5, 222.5, 197.5] h [-4.2, 2.4] | 41.0 | water floor buried under a solid bank
+  sea.ops[18] | box [221.5, 368.0, 249.0, 369.5] h [-4.2, 2.4] | 41.2 | water floor buried under a solid bank
+  sea.ops[19] | box [358.5, 184.0, 361.5, 202.5] h [-4.2, 2.4] | 39.7 | water floor buried under a solid bank
+  sea.ops[20] | box [262.75, 395.0, 268.75, 401.5] h [-4.2, 2.4] | 39.0 | water floor buried under a solid bank
+  sea.ops[21] | box [327.75, 327.25, 360.5, 329.25] h [-4.2, 2.4] | 49.4 | water floor buried under a solid bank
+  sea.ops[22] | box [143.25, 263.25, 160.0, 265.5] h [-4.2, 2.4] | 37.6 | water floor buried under a solid bank
+  sea.ops[23] | box [355.25, 286.25, 367.75, 292.75] h [-4.2, 2.4] | 44.3 | water floor buried under a solid bank
+  sea.ops[24] | box [190.5, 159.25, 192.75, 178.5] h [-4.2, 2.4] | 35.4 | water floor buried under a solid bank
+  sea.ops[25] | box [355.25, 272.0, 365.0, 276.75] h [-4.2, 2.4] | 46.3 | water floor buried under a solid bank
+  sea.ops[26] | box [311.25, 158.5, 318.5, 177.5] h [-4.2, 2.4] | 33.8 | water floor buried under a solid bank
+  sea.ops[27] | box [141.0, 224.0, 164.25, 225.5] h [-4.2, 2.4] | 34.8 | water floor buried under a solid bank
+  sea.ops[28] | box [183.5, 155.0, 188.75, 161.5] h [-4.2, 2.4] | 34.1 | water floor buried under a solid bank
+  sea.ops[29] | box [370.5, 251.75, 377.0, 257.5] h [-4.2, 2.4] | 33.1 | water floor buried under a solid bank
+  sea.ops[30] | box [328.0, 144.0, 350.5, 145.5] h [-4.2, 2.4] | 33.8 | water floor buried under a solid bank
+  sea.ops[31] | box [258.5, 123.75, 265.0, 129.5] h [-4.2, 2.4] | 33.1 | water floor buried under a solid bank
+  sea.ops[32] | box [338.5, 171.75, 345.0, 177.5] h [-4.2, 2.4] | 33.1 | water floor buried under a solid bank
+  sea.ops[33] | box [344.0, 283.75, 349.5, 289.75] h [-4.2, 2.4] | 32.9 | water floor buried under a solid bank
+  sea.ops[34] | box [139.0, 267.25, 145.5, 273.0] h [-4.2, 2.4] | 32.4 | water floor buried under a solid bank
+  sea.ops[35] | box [163.0, 211.25, 169.5, 217.0] h [-4.2, 2.4] | 32.4 | water floor buried under a solid bank
+  sea.ops[36] | box [240.0, 151.25, 273.0, 152.75] h [-4.2, 2.4] | 30.7 | water floor buried under a solid bank
+  sea.ops[37] | box [245.5, 182.5, 265.25, 185.0] h [-4.2, 2.4] | 30.9 | water floor buried under a solid bank
+  sea.ops[38] | box [219.75, 168.0, 225.5, 173.5] h [-4.2, 2.4] | 31.6 | water floor buried under a solid bank
+  sea.ops[39] | box [135.75, 190.5, 154.5, 193.0] h [-4.2, 2.4] | 30.3 | water floor buried under a solid bank
+  sea.ops[40] | box [168.0, 219.0, 172.75, 225.5] h [-4.2, 2.4] | 30.9 | water floor buried under a solid bank
+  sea.ops[41] | box [224.0, 160.0, 244.25, 161.5] h [-4.2, 2.4] | 30.4 | water floor buried under a solid bank
+  sea.ops[42] | box [158.5, 261.5, 160.0, 283.5] h [-4.2, 2.4] | 33.0 | water floor buried under a solid bank
+  sea.ops[43] | box [339.75, 288.0, 345.5, 293.5] h [-4.2, 2.4] | 31.4 | water floor buried under a solid bank
+  sea.ops[44] | box [262.25, 128.0, 268.25, 133.5] h [-4.2, 2.4] | 32.9 | water floor buried under a solid bank
+  sea.ops[45] | box [251.5, 160.0, 256.75, 165.5] h [-4.2, 2.4] | 28.8 | water floor buried under a solid bank
+  sea.ops[46] | box [280.0, 360.0, 298.5, 361.5] h [-4.2, 2.4] | 27.7 | water floor buried under a solid bank
+  sea.ops[47] | box [328.0, 310.5, 329.5, 337.5] h [-4.2, 2.4] | 28.6 | water floor buried under a solid bank
+  sea.ops[48] | box [136.0, 175.75, 137.5, 202.5] h [-4.2, 2.4] | 27.9 | water floor buried under a solid bank
+  sea.ops[49] | box [342.5, 191.5, 345.5, 200.25] h [-4.2, 2.4] | 26.2 | water floor buried under a solid bank
+  sea.ops[50] | box [233.5, 387.75, 237.5, 394.25] h [-4.2, 2.4] | 26.0 | water floor buried under a solid bank
+  sea.ops[51] | box [113.5, 245.75, 117.5, 252.25] h [-4.2, 2.4] | 26.0 | water floor buried under a solid bank
+  sea.ops[52] | box [232.0, 128.0, 254.25, 129.5] h [-4.2, 2.4] | 33.4 | water floor buried under a solid bank
+  sea.ops[53] | box [310.5, 120.0, 313.0, 136.25] h [-4.2, 2.4] | 24.6 | water floor buried under a solid bank
+  sea.ops[54] | box [206.5, 184.0, 209.5, 192.25] h [-4.2, 2.4] | 24.7 | water floor buried under a solid bank
+  sea.ops[55] | box [280.0, 182.25, 281.5, 377.5] h [-4.2, 2.4] | 29.1 | water floor buried under a solid bank
+  sea.ops[56] | box [160.0, 163.0, 164.75, 169.0] h [-4.2, 2.4] | 23.7 | water floor buried under a solid bank
+  sea.ops[57] | box [368.0, 206.5, 384.0, 208.25] h [-4.2, 2.4] | 24.0 | water floor buried under a solid bank
+  sea.ops[58] | box [264.0, 190.5, 280.0, 192.0] h [-4.2, 2.4] | 24.0 | water floor buried under a solid bank
+  sea.ops[59] | box [272.0, 120.0, 288.0, 121.5] h [-4.2, 2.4] | 24.0 | water floor buried under a solid bank
+  sea.ops[60] | box [352.0, 216.0, 368.0, 217.5] h [-4.2, 2.4] | 24.0 | water floor buried under a solid bank
+  sea.ops[61] | box [208.0, 128.0, 224.0, 129.5] h [-4.2, 2.4] | 24.0 | water floor buried under a solid bank
+  sea.ops[62] | box [328.0, 143.75, 329.5, 161.25] h [-4.2, 2.4] | 26.0 | water floor buried under a solid bank
+  sea.ops[63] | box [315.0, 155.25, 323.25, 164.75] h [-4.2, 2.4] | 39.3 | water floor buried under a solid bank
+  sea.ops[64] | box [144.0, 168.0, 149.0, 172.75] h [-4.2, 2.4] | 23.7 | water floor buried under a solid bank
+  sea.ops[65] | box [296.0, 120.0, 301.0, 124.75] h [-4.2, 2.4] | 23.7 | water floor buried under a solid bank
+  sea.ops[66] | box [296.0, 344.0, 301.0, 348.75] h [-4.2, 2.4] | 23.7 | water floor buried under a solid bank
+  sea.ops[67] | box [379.25, 232.0, 384.0, 237.0] h [-4.2, 2.4] | 23.7 | water floor buried under a solid bank
+  sea.ops[68] | box [363.25, 160.0, 368.0, 165.0] h [-4.2, 2.4] | 23.7 | water floor buried under a solid bank
+  sea.ops[69] | box [160.0, 144.0, 165.0, 148.75] h [-4.2, 2.4] | 23.7 | water floor buried under a solid bank
+  sea.ops[70] | box [368.0, 254.5, 373.0, 260.75] h [-4.2, 2.4] | 31.2 | water floor buried under a solid bank
+  sea.ops[71] | box [200.0, 136.0, 205.0, 140.75] h [-4.2, 2.4] | 23.7 | water floor buried under a solid bank
+  sea.ops[72] | box [230.5, 369.5, 236.25, 373.5] h [-4.2, 2.4] | 23.0 | water floor buried under a solid bank
+  sea.ops[73] | box [186.5, 171.75, 190.5, 177.5] h [-4.2, 2.4] | 23.0 | water floor buried under a solid bank
+  sea.ops[74] | box [147.75, 225.5, 153.5, 229.5] h [-4.2, 2.4] | 23.0 | water floor buried under a solid bank
+  sea.ops[75] | box [310.5, 198.75, 318.5, 208.0] h [-4.2, 2.4] | 21.9 | water floor buried under a solid bank
+  sea.ops[76] | box [214.75, 406.75, 223.75, 416.0] h [-4.2, 2.4] | 21.3 | water floor buried under a solid bank
+  sea.ops[77] | box [137.5, 200.0, 152.25, 201.5] h [-4.2, 2.4] | 22.1 | water floor buried under a solid bank
+  sea.ops[78] | box [113.5, 232.0, 128.0, 233.5] h [-4.2, 2.4] | 21.8 | water floor buried under a solid bank
+  sea.ops[79] | box [286.5, 121.5, 288.0, 136.0] h [-4.2, 2.4] | 21.8 | water floor buried under a solid bank
+  sea.ops[80] | box [283.75, 377.75, 289.5, 381.5] h [-4.2, 2.4] | 21.5 | water floor buried under a solid bank
+  sea.ops[81] | box [345.5, 243.0, 348.75, 249.5] h [-4.2, 2.4] | 21.1 | water floor buried under a solid bank
+  sea.ops[82] | box [267.75, 147.25, 273.0, 153.5] h [-4.2, 2.4] | 28.0 | water floor buried under a solid bank
+  sea.ops[83] | box [336.25, 263.75, 337.5, 280.0] h [-4.2, 2.4] | 20.1 | water floor buried under a solid bank
+  sea.ops[84] | box [320.75, 179.0, 324.75, 184.5] h [-4.2, 2.4] | 20.0 | water floor buried under a solid bank
+  sea.ops[85] | box [182.5, 148.75, 185.5, 156.25] h [-4.2, 2.4] | 22.5 | water floor buried under a solid bank
+  sea.ops[86] | box [247.25, 178.5, 252.25, 182.5] h [-4.2, 2.4] | 19.9 | water floor buried under a solid bank
+  sea.ops[87] | box [136.0, 229.5, 137.5, 257.25] h [-4.2, 2.4] | 29.7 | water floor buried under a solid bank
+  sea.ops[88] | box [165.0, 144.0, 200.75, 144.75] h [-4.2, 2.4] | 26.8 | water floor buried under a solid bank
+  sea.ops[89] | box [329.25, 322.5, 332.25, 338.0] h [-4.2, 2.4] | 22.8 | water floor buried under a solid bank
+  sea.ops[90] | box [243.75, 129.5, 250.5, 133.5] h [-4.2, 2.4] | 27.1 | water floor buried under a solid bank
+  sea.ops[91] | box [358.5, 282.75, 364.5, 300.25] h [-4.2, 2.4] | 50.0 | water floor buried under a solid bank
+  sea.ops[92] | box [147.0, 187.25, 152.75, 190.5] h [-4.2, 2.4] | 18.6 | water floor buried under a solid bank
+  sea.ops[93] | box [187.25, 158.25, 191.75, 165.0] h [-4.2, 2.4] | 30.3 | water floor buried under a solid bank
+  sea.ops[94] | box [222.5, 402.0, 225.5, 409.0] h [-4.2, 2.4] | 19.5 | water floor buried under a solid bank
+  sea.ops[95] | box [329.5, 309.75, 333.0, 316.75] h [-4.2, 2.4] | 24.5 | water floor buried under a solid bank
+  sea.ops[96] | box [248.0, 112.0, 249.5, 133.75] h [-4.2, 2.4] | 32.6 | water floor buried under a solid bank
+  sea.ops[97] | box [219.75, 129.5, 224.0, 133.5] h [-4.2, 2.4] | 17.0 | water floor buried under a solid bank
+  sea.ops[98] | box [127.75, 270.5, 139.0, 272.0] h [-4.2, 2.4] | 16.6 | water floor buried under a solid bank
+  sea.ops[99] | box [315.25, 171.75, 321.5, 181.0] h [-4.2, 2.4] | 37.6 | water floor buried under a solid bank
+  sea.ops[100] | box [350.5, 319.5, 353.5, 336.25] h [-4.2, 2.4] | 38.3 | water floor buried under a solid bank
+  sea.ops[101] | box [273.0, 152.0, 304.75, 152.75] h [-4.2, 2.4] | 23.8 | water floor buried under a solid bank
+  sea.ops[102] | box [355.5, 184.0, 358.5, 189.5] h [-4.2, 2.4] | 16.5 | water floor buried under a solid bank
+  sea.ops[103] | box [379.0, 203.25, 384.0, 206.5] h [-4.2, 2.4] | 16.2 | water floor buried under a solid bank
+  sea.ops[104] | box [224.0, 161.5, 229.0, 164.75] h [-4.2, 2.4] | 16.2 | water floor buried under a solid bank
+  sea.ops[105] | box [275.0, 187.25, 280.0, 190.5] h [-4.2, 2.4] | 16.2 | water floor buried under a solid bank
+  sea.ops[106] | box [315.25, 136.0, 318.5, 141.0] h [-4.2, 2.4] | 16.2 | water floor buried under a solid bank
+  sea.ops[107] | box [272.0, 121.5, 277.0, 124.75] h [-4.2, 2.4] | 16.2 | water floor buried under a solid bank
+  sea.ops[108] | box [232.0, 129.5, 237.0, 132.75] h [-4.2, 2.4] | 16.2 | water floor buried under a solid bank
+  sea.ops[109] | box [307.25, 120.0, 310.5, 125.0] h [-4.2, 2.4] | 16.2 | water floor buried under a solid bank
+  sea.ops[110] | box [352.0, 217.5, 357.0, 220.75] h [-4.2, 2.4] | 16.2 | water floor buried under a solid bank
+  sea.ops[111] | box [296.0, 167.75, 297.5, 178.5] h [-4.2, 2.4] | 16.1 | water floor buried under a solid bank
+  sea.ops[112] | box [368.0, 286.5, 369.5, 297.25] h [-4.2, 2.4] | 16.1 | water floor buried under a solid bank
+  sea.ops[113] | box [263.25, 360.0, 268.25, 369.5] h [-4.2, 2.4] | 13.8 | water floor buried under a solid bank
+  sea.ops[114] | box [304.0, 336.0, 314.5, 337.5] h [-4.2, 2.4] | 15.7 | water floor buried under a solid bank
+  sea.ops[115] | box [166.75, 222.5, 177.0, 225.5] h [-4.2, 2.4] | 28.9 | water floor buried under a solid bank
+  sea.ops[116] | box [328.25, 189.0, 329.5, 201.25] h [-4.2, 2.4] | 15.3 | water floor buried under a solid bank
+  sea.ops[117] | box [335.75, 278.5, 345.25, 281.25] h [-4.2, 2.4] | 15.6 | water floor buried under a solid bank
+  sea.ops[118] | box [377.25, 256.0, 384.0, 258.25] h [-4.2, 2.4] | 15.2 | water floor buried under a solid bank
+  sea.ops[119] | box [141.5, 238.5, 144.75, 248.75] h [-4.2, 2.4] | 13.4 | water floor buried under a solid bank
+  sea.ops[120] | box [350.25, 160.0, 363.25, 161.5] h [-4.2, 2.4] | 19.4 | water floor buried under a solid bank
+  sea.ops[121] | box [358.5, 255.25, 367.75, 260.25] h [-4.2, 2.4] | 13.4 | water floor buried under a solid bank
+  sea.ops[122] | box [343.0, 166.5, 350.5, 170.25] h [-4.2, 2.4] | 13.5 | water floor buried under a solid bank
+  sea.ops[123] | box [382.75, 264.0, 392.0, 265.5] h [-4.2, 2.4] | 13.9 | water floor buried under a solid bank
+  sea.ops[124] | box [304.0, 143.0, 305.5, 152.5] h [-4.2, 2.4] | 14.2 | water floor buried under a solid bank
+  sea.ops[125] | box [200.0, 174.5, 208.5, 177.0] h [-4.2, 2.4] | 13.2 | water floor buried under a solid bank
+  sea.ops[126] | box [197.5, 184.0, 206.5, 185.5] h [-4.2, 2.4] | 13.5 | water floor buried under a solid bank
+  sea.ops[127] | box [358.5, 302.75, 359.5, 329.75] h [-4.2, 2.4] | 18.9 | water floor buried under a solid bank
+  sea.ops[128] | box [361.5, 190.5, 369.25, 193.0] h [-4.2, 2.4] | 12.9 | water floor buried under a solid bank
+  sea.ops[129] | box [263.0, 112.0, 265.0, 134.25] h [-4.2, 2.4] | 28.5 | water floor buried under a solid bank
+  sea.ops[130] | box [270.5, 142.75, 276.5, 147.25] h [-4.2, 2.4] | 12.4 | water floor buried under a solid bank
+  sea.ops[131] | box [310.25, 160.25, 325.5, 164.25] h [-4.2, 2.4] | 29.0 | water floor buried under a solid bank
+  sea.ops[132] | box [336.0, 327.0, 338.25, 334.75] h [-4.2, 2.4] | 17.4 | water floor buried under a solid bank
+  sea.ops[133] | box [240.0, 150.5, 257.25, 151.25] h [-4.2, 2.4] | 12.9 | water floor buried under a solid bank
+  sea.ops[134] | box [367.5, 168.0, 376.0, 169.5] h [-4.2, 2.4] | 12.7 | water floor buried under a solid bank
+  sea.ops[135] | box [270.5, 415.5, 280.0, 420.0] h [-4.2, 2.4] | 11.0 | water floor buried under a solid bank
+  sea.ops[136] | box [281.5, 371.0, 284.75, 378.25] h [-4.2, 2.4] | 23.5 | water floor buried under a solid bank
+  sea.ops[137] | box [207.5, 189.75, 214.75, 193.5] h [-4.2, 2.4] | 27.1 | water floor buried under a solid bank
+  sea.ops[138] | box [208.0, 127.75, 210.25, 134.75] h [-4.2, 2.4] | 15.3 | water floor buried under a solid bank
+  sea.ops[139] | box [304.0, 335.75, 306.25, 342.75] h [-4.2, 2.4] | 15.3 | water floor buried under a solid bank
+  sea.ops[140] | box [344.0, 224.0, 352.25, 225.5] h [-4.2, 2.4] | 12.4 | water floor buried under a solid bank
+  sea.ops[141] | box [286.5, 167.25, 295.75, 170.5] h [-4.2, 2.4] | 10.8 | water floor buried under a solid bank
+  sea.ops[142] | box [137.5, 186.5, 140.25, 200.0] h [-4.2, 2.4] | 15.2 | water floor buried under a solid bank
+  sea.ops[143] | box [336.0, 264.0, 346.5, 265.5] h [-4.2, 2.4] | 15.7 | water floor buried under a solid bank
+  sea.ops[144] | box [351.5, 272.0, 369.0, 273.5] h [-4.2, 2.4] | 26.2 | water floor buried under a solid bank
+  sea.ops[145] | box [152.0, 190.0, 153.5, 200.5] h [-4.2, 2.4] | 15.7 | water floor buried under a solid bank
+  sea.ops[146] | box [296.25, 343.75, 297.25, 360.0] h [-4.2, 2.4] | 16.1 | water floor buried under a solid bank
+  sea.ops[147] | box [329.5, 145.5, 333.0, 148.75] h [-4.2, 2.4] | 11.4 | water floor buried under a solid bank
+  sea.ops[148] | box [155.25, 265.5, 158.5, 269.0] h [-4.2, 2.4] | 11.4 | water floor buried under a solid bank
+  sea.ops[149] | box [219.0, 187.25, 222.5, 190.5] h [-4.2, 2.4] | 11.4 | water floor buried under a solid bank
+  sea.ops[150] | box [347.25, 145.5, 350.5, 149.0] h [-4.2, 2.4] | 11.4 | water floor buried under a solid bank
+  sea.ops[151] | box [113.5, 233.5, 117.0, 236.75] h [-4.2, 2.4] | 11.4 | water floor buried under a solid bank
+  sea.ops[152] | box [150.5, 183.75, 153.5, 188.25] h [-4.2, 2.4] | 13.5 | water floor buried under a solid bank
+  sea.ops[153] | box [232.0, 132.75, 233.5, 140.25] h [-4.2, 2.4] | 11.2 | water floor buried under a solid bank
+  sea.ops[154] | box [278.5, 156.75, 281.5, 160.5] h [-4.2, 2.4] | 11.2 | water floor buried under a solid bank
+  sea.ops[155] | box [351.25, 207.25, 354.25, 217.0] h [-4.2, 2.4] | 10.7 | water floor buried under a solid bank
+  sea.ops[156] | box [248.25, 359.75, 249.5, 369.25] h [-4.2, 2.4] | 11.6 | water floor buried under a solid bank
+  sea.ops[157] | box [142.25, 264.25, 146.25, 270.75] h [-4.2, 2.4] | 25.9 | water floor buried under a solid bank
+  sea.ops[158] | box [325.5, 336.0, 337.0, 337.5] h [-4.2, 2.4] | 17.2 | water floor buried under a solid bank
+  sea.ops[159] | box [149.0, 168.0, 156.25, 169.5] h [-4.2, 2.4] | 10.8 | water floor buried under a solid bank
+  sea.ops[160] | box [382.5, 179.75, 384.25, 186.5] h [-4.2, 2.4] | 10.2 | water floor buried under a solid bank
+  sea.ops[161] | box [266.5, 398.25, 271.0, 402.25] h [-4.2, 2.4] | 18.0 | water floor buried under a solid bank
+  sea.ops[162] | box [166.25, 209.0, 170.25, 213.5] h [-4.2, 2.4] | 18.0 | water floor buried under a solid bank
+  sea.ops[163] | box [348.75, 246.5, 352.25, 249.5] h [-4.2, 2.4] | 10.5 | water floor buried under a solid bank
+  sea.ops[164] | box [351.75, 318.5, 360.25, 329.5] h [-4.2, 2.4] | 29.8 | water floor buried under a solid bank
+  sea.ops[165] | box [157.5, 288.0, 174.25, 289.5] h [-4.2, 2.4] | 25.1 | water floor buried under a solid bank
+  sea.ops[166] | box [139.75, 214.5, 146.5, 216.25] h [-4.2, 2.4] | 10.1 | water floor buried under a solid bank
+  sea.ops[167] | box [246.5, 175.5, 249.5, 180.25] h [-4.2, 2.4] | 14.2 | water floor buried under a solid bank
+  sea.ops[168] | box [158.75, 166.25, 167.75, 170.75] h [-4.2, 2.4] | 17.0 | water floor buried under a solid bank
+  sea.ops[169] | box [368.0, 299.75, 369.5, 306.5] h [-4.2, 2.4] | 10.1 | water floor buried under a solid bank
+  sea.ops[170] | box [137.5, 176.0, 144.25, 177.5] h [-4.2, 2.4] | 10.1 | water floor buried under a solid bank
+  sea.ops[171] | box [133.5, 280.0, 140.25, 281.5] h [-4.2, 2.4] | 10.1 | water floor buried under a solid bank
+  sea.ops[172] | box [128.0, 263.75, 129.5, 270.5] h [-4.2, 2.4] | 10.1 | water floor buried under a solid bank
+  sea.ops[173] | box [246.75, 160.0, 258.75, 161.5] h [-4.2, 2.4] | 17.9 | water floor buried under a solid bank
+  sea.ops[174] | box [222.25, 182.5, 234.5, 184.0] h [-4.2, 2.4] | 18.3 | water floor buried under a solid bank
+  sea.ops[175] | box [214.75, 163.5, 217.0, 169.5] h [-4.2, 2.4] | 9.0 | water floor buried under a solid bank
+  sea.ops[176] | box [254.75, 163.75, 257.5, 168.5] h [-4.2, 2.4] | 13.0 | water floor buried under a solid bank
+  sea.ops[177] | box [382.5, 258.25, 385.0, 265.0] h [-4.2, 2.4] | 11.1 | water floor buried under a solid bank
+  sea.ops[178] | box [301.0, 120.0, 307.25, 121.5] h [-4.2, 2.4] | 9.4 | water floor buried under a solid bank
+  sea.ops[179] | box [117.5, 246.5, 120.5, 249.5] h [-4.2, 2.4] | 9.0 | water floor buried under a solid bank
+  sea.ops[180] | box [183.5, 174.5, 186.5, 177.5] h [-4.2, 2.4] | 9.0 | water floor buried under a solid bank
+  sea.ops[181] | box [296.0, 119.75, 297.5, 130.5] h [-4.2, 2.4] | 15.8 | water floor buried under a solid bank
+  sea.ops[182] | box [278.5, 183.5, 288.0, 187.25] h [-4.2, 2.4] | 9.8 | water floor buried under a solid bank
+  sea.ops[183] | box [382.5, 197.5, 384.25, 203.25] h [-4.2, 2.4] | 8.7 | water floor buried under a solid bank
+  sea.ops[184] | box [174.75, 144.75, 196.25, 145.5] h [-4.2, 2.4] | 16.1 | water floor buried under a solid bank
+  sea.ops[185] | box [213.75, 413.5, 226.25, 416.0] h [-4.2, 2.4] | 11.4 | water floor buried under a solid bank
+  sea.ops[186] | box [264.0, 183.0, 265.5, 190.5] h [-4.2, 2.4] | 11.2 | water floor buried under a solid bank
+  sea.ops[187] | box [160.0, 157.25, 161.5, 163.0] h [-4.2, 2.4] | 8.6 | water floor buried under a solid bank
+  sea.ops[188] | box [382.5, 237.0, 384.25, 242.5] h [-4.2, 2.4] | 8.2 | water floor buried under a solid bank
+  sea.ops[189] | box [336.25, 174.5, 343.25, 177.75] h [-4.2, 2.4] | 22.8 | water floor buried under a solid bank
+  sea.ops[190] | box [368.0, 260.75, 368.75, 272.0] h [-4.2, 2.4] | 8.4 | water floor buried under a solid bank
+  sea.ops[191] | box [310.5, 158.75, 321.5, 169.25] h [-4.2, 2.4] | 39.8 | water floor buried under a solid bank
+  sea.ops[192] | box [334.75, 288.0, 350.0, 289.5] h [-4.2, 2.4] | 22.9 | water floor buried under a solid bank
+  sea.ops[193] | box [157.5, 214.5, 163.0, 216.0] h [-4.2, 2.4] | 8.2 | water floor buried under a solid bank
+  sea.ops[194] | box [357.0, 174.5, 361.25, 177.0] h [-4.2, 2.4] | 7.7 | water floor buried under a solid bank
+  sea.ops[195] | box [375.25, 224.0, 377.0, 232.75] h [-4.2, 2.4] | 7.3 | water floor buried under a solid bank
+  sea.ops[196] | box [374.5, 247.5, 378.25, 251.75] h [-4.2, 2.4] | 7.5 | water floor buried under a solid bank
+  sea.ops[197] | box [349.75, 161.25, 354.25, 166.75] h [-4.2, 2.4] | 24.7 | water floor buried under a solid bank
+  sea.ops[198] | box [237.25, 414.5, 241.25, 417.0] h [-4.2, 2.4] | 7.2 | water floor buried under a solid bank
+  sea.ops[199] | box [299.75, 142.5, 305.25, 145.0] h [-4.2, 2.4] | 9.5 | water floor buried under a solid bank
+  sea.ops[200] | box [297.25, 152.75, 303.25, 154.0] h [-4.2, 2.4] | 7.7 | water floor buried under a solid bank
+  sea.ops[201] | box [222.5, 133.5, 224.0, 138.5] h [-4.2, 2.4] | 7.5 | water floor buried under a solid bank
+  sea.ops[202] | box [339.75, 326.5, 347.25, 329.5] h [-4.2, 2.4] | 22.5 | water floor buried under a solid bank
+  sea.ops[203] | box [134.5, 243.75, 145.75, 248.0] h [-4.2, 2.4] | 13.8 | water floor buried under a solid bank
+  sea.ops[204] | box [360.0, 179.75, 361.75, 184.0] h [-4.2, 2.4] | 7.3 | water floor buried under a solid bank
+  sea.ops[205] | box [324.75, 182.5, 328.5, 185.25] h [-4.2, 2.4] | 6.3 | water floor buried under a solid bank
+  sea.ops[206] | box [353.75, 286.75, 371.0, 289.0] h [-4.2, 2.4] | 30.9 | water floor buried under a solid bank
+  sea.ops[207] | box [147.75, 262.25, 155.0, 263.25] h [-4.2, 2.4] | 7.1 | water floor buried under a solid bank
+  sea.ops[208] | box [257.75, 128.0, 272.25, 129.5] h [-4.2, 2.4] | 21.7 | water floor buried under a solid bank
+  sea.ops[209] | box [160.0, 143.75, 161.5, 153.25] h [-4.2, 2.4] | 13.9 | water floor buried under a solid bank
+  sea.ops[210] | box [273.0, 152.75, 292.25, 153.5] h [-4.2, 2.4] | 14.4 | water floor buried under a solid bank
+  sea.ops[211] | box [352.0, 206.5, 353.5, 224.5] h [-4.2, 2.4] | 15.2 | water floor buried under a solid bank
+  sea.ops[212] | box [344.0, 281.25, 346.25, 290.75] h [-4.2, 2.4] | 21.3 | water floor buried under a solid bank
+  sea.ops[213] | box [168.0, 207.75, 169.5, 226.5] h [-4.2, 2.4] | 28.1 | water floor buried under a solid bank
+  sea.ops[214] | box [259.75, 150.5, 303.75, 151.75] h [-4.2, 2.4] | 15.3 | water floor buried under a solid bank
+  sea.ops[215] | box [351.5, 184.0, 355.5, 185.5] h [-4.2, 2.4] | 6.0 | water floor buried under a solid bank
+  sea.ops[216] | box [205.0, 136.0, 209.0, 137.5] h [-4.2, 2.4] | 6.0 | water floor buried under a solid bank
+  sea.ops[217] | box [301.0, 344.0, 305.0, 345.5] h [-4.2, 2.4] | 6.0 | water floor buried under a solid bank
+  sea.ops[218] | box [224.0, 164.75, 225.5, 174.25] h [-4.2, 2.4] | 14.3 | water floor buried under a solid bank
+  sea.ops[219] | box [272.0, 119.75, 273.5, 128.5] h [-4.2, 2.4] | 12.8 | water floor buried under a solid bank
+  sea.ops[220] | box [200.0, 135.75, 201.75, 143.75] h [-4.2, 2.4] | 13.6 | water floor buried under a solid bank
+  sea.ops[221] | box [281.25, 181.75, 282.25, 366.75] h [-4.2, 2.4] | 9.0 | water floor buried under a solid bank
+  sea.ops[222] | box [229.25, 387.25, 237.0, 390.25] h [-4.2, 2.4] | 23.2 | water floor buried under a solid bank
+  sea.ops[223] | box [336.0, 263.75, 338.25, 270.75] h [-4.2, 2.4] | 15.3 | water floor buried under a solid bank
+  sea.ops[224] | box [240.0, 416.5, 241.75, 420.0] h [-4.2, 2.4] | 6.0 | water floor buried under a solid bank
+  sea.ops[225] | box [144.0, 172.75, 145.5, 176.5] h [-4.2, 2.4] | 5.6 | water floor buried under a solid bank
+  sea.ops[226] | box [342.0, 193.25, 346.0, 198.75] h [-4.2, 2.4] | 22.4 | water floor buried under a solid bank
+  sea.ops[227] | box [224.0, 409.0, 226.0, 411.75] h [-4.2, 2.4] | 5.5 | water floor buried under a solid bank
+  sea.ops[228] | box [165.0, 144.75, 172.25, 145.5] h [-4.2, 2.4] | 5.4 | water floor buried under a solid bank
+  sea.ops[229] | box [366.5, 165.0, 369.0, 168.25] h [-4.2, 2.4] | 5.1 | water floor buried under a solid bank
+  sea.ops[230] | box [350.5, 181.0, 353.0, 184.25] h [-4.2, 2.4] | 5.1 | water floor buried under a solid bank
+  sea.ops[231] | box [350.5, 269.0, 353.0, 272.25] h [-4.2, 2.4] | 5.1 | water floor buried under a solid bank
+  sea.ops[232] | box [144.5, 275.75, 145.75, 280.0] h [-4.2, 2.4] | 5.2 | water floor buried under a solid bank
+  sea.ops[233] | box [168.5, 171.75, 169.75, 176.0] h [-4.2, 2.4] | 5.2 | water floor buried under a solid bank
+  sea.ops[234] | box [208.5, 179.75, 209.75, 184.0] h [-4.2, 2.4] | 5.2 | water floor buried under a solid bank
+  sea.ops[235] | box [249.5, 113.25, 250.5, 118.5] h [-4.2, 2.4] | 5.1 | water floor buried under a solid bank
+  sea.ops[236] | box [311.5, 136.0, 315.25, 137.5] h [-4.2, 2.4] | 5.6 | water floor buried under a solid bank
+  sea.ops[237] | box [291.5, 166.25, 296.25, 169.0] h [-4.2, 2.4] | 8.4 | water floor buried under a solid bank
+  sea.ops[238] | box [135.75, 213.0, 137.5, 216.0] h [-4.2, 2.4] | 4.6 | water floor buried under a solid bank
+  sea.ops[239] | box [296.0, 141.5, 297.5, 153.5] h [-4.2, 2.4] | 6.1 | water floor buried under a solid bank
+  sea.ops[240] | box [217.5, 168.0, 219.75, 170.25] h [-4.2, 2.4] | 5.1 | water floor buried under a solid bank
+  sea.ops[241] | box [163.75, 292.75, 170.5, 293.5] h [-4.2, 2.4] | 5.2 | water floor buried under a solid bank
+  sea.ops[242] | box [125.5, 262.5, 128.5, 265.0] h [-4.2, 2.4] | 4.9 | water floor buried under a solid bank
+  sea.ops[243] | box [262.5, 398.5, 273.25, 400.5] h [-4.2, 2.4] | 21.5 | water floor buried under a solid bank
+  sea.ops[244] | box [134.25, 245.0, 135.25, 252.25] h [-4.2, 2.4] | 7.1 | water floor buried under a solid bank
+  sea.ops[245] | box [333.5, 306.25, 340.0, 307.0] h [-4.2, 2.4] | 4.7 | water floor buried under a solid bank
+  sea.ops[246] | box [349.75, 322.0, 363.0, 324.5] h [-4.2, 2.4] | 13.1 | water floor buried under a solid bank
+  sea.ops[247] | box [376.25, 232.0, 379.25, 233.75] h [-4.2, 2.4] | 5.2 | water floor buried under a solid bank
+  sea.ops[248] | box [363.75, 254.25, 368.0, 257.0] h [-4.2, 2.4] | 7.3 | water floor buried under a solid bank
+  sea.ops[249] | box [357.5, 262.5, 367.75, 271.75] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[250] | box [323.25, 160.0, 329.0, 161.5] h [-4.2, 2.4] | 8.6 | water floor buried under a solid bank
+  sea.ops[251] | box [334.75, 176.0, 346.5, 177.5] h [-4.2, 2.4] | 17.6 | water floor buried under a solid bank
+  sea.ops[252] | box [309.0, 163.5, 322.25, 166.0] h [-4.2, 2.4] | 13.1 | water floor buried under a solid bank
+  sea.ops[253] | box [277.5, 376.0, 294.0, 377.5] h [-4.2, 2.4] | 24.7 | water floor buried under a solid bank
+  sea.ops[254] | box [135.0, 253.25, 137.0, 257.5] h [-4.2, 2.4] | 8.4 | water floor buried under a solid bank
+  sea.ops[255] | box [261.75, 121.25, 263.0, 132.25] h [-4.2, 2.4] | 13.7 | water floor buried under a solid bank
+  sea.ops[256] | box [358.5, 276.75, 359.25, 282.75] h [-4.2, 2.4] | 4.5 | water floor buried under a solid bank
+  sea.ops[257] | box [345.5, 242.25, 346.25, 254.75] h [-4.2, 2.4] | 9.4 | water floor buried under a solid bank
+  sea.ops[258] | box [271.75, 414.5, 276.25, 415.5] h [-4.2, 2.4] | 4.5 | water floor buried under a solid bank
+  sea.ops[259] | box [201.25, 184.5, 209.75, 186.25] h [-4.2, 2.4] | 14.8 | water floor buried under a solid bank
+  sea.ops[260] | box [329.75, 309.5, 341.75, 313.5] h [-4.2, 2.4] | 48.1 | water floor buried under a solid bank
+  sea.ops[261] | box [157.5, 286.5, 161.0, 288.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[262] | box [270.5, 368.0, 272.25, 370.5] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[263] | box [165.0, 176.0, 168.5, 177.25] h [-4.2, 2.4] | 4.4 | water floor buried under a solid bank
+  sea.ops[264] | box [339.5, 171.25, 342.0, 179.0] h [-4.2, 2.4] | 19.3 | water floor buried under a solid bank
+  sea.ops[265] | box [357.75, 313.25, 358.5, 330.0] h [-4.2, 2.4] | 6.5 | water floor buried under a solid bank
+  sea.ops[266] | box [262.25, 360.0, 263.25, 364.25] h [-4.2, 2.4] | 4.1 | water floor buried under a solid bank
+  sea.ops[267] | box [368.75, 267.75, 369.75, 272.0] h [-4.2, 2.4] | 4.1 | water floor buried under a solid bank
+  sea.ops[268] | box [317.75, 193.25, 318.5, 198.75] h [-4.2, 2.4] | 4.1 | water floor buried under a solid bank
+  sea.ops[269] | box [358.25, 189.75, 366.75, 190.5] h [-4.2, 2.4] | 6.3 | water floor buried under a solid bank
+  sea.ops[270] | box [342.25, 168.25, 344.0, 171.75] h [-4.2, 2.4] | 6.0 | water floor buried under a solid bank
+  sea.ops[271] | box [142.75, 278.25, 144.5, 281.25] h [-4.2, 2.4] | 3.1 | water floor buried under a solid bank
+  sea.ops[272] | box [137.5, 175.75, 138.25, 182.75] h [-4.2, 2.4] | 5.1 | water floor buried under a solid bank
+  sea.ops[273] | box [336.0, 277.75, 342.75, 278.5] h [-4.2, 2.4] | 5.0 | water floor buried under a solid bank
+  sea.ops[274] | box [219.25, 170.25, 226.5, 173.0] h [-4.2, 2.4] | 19.9 | water floor buried under a solid bank
+  sea.ops[275] | box [232.0, 142.5, 234.75, 144.0] h [-4.2, 2.4] | 4.1 | water floor buried under a solid bank
+  sea.ops[276] | box [111.75, 262.5, 114.5, 264.0] h [-4.2, 2.4] | 3.8 | water floor buried under a solid bank
+  sea.ops[277] | box [263.0, 393.75, 266.25, 395.0] h [-4.2, 2.4] | 4.0 | water floor buried under a solid bank
+  sea.ops[278] | box [214.5, 190.25, 216.0, 200.0] h [-4.2, 2.4] | 14.6 | water floor buried under a solid bank
+  sea.ops[279] | box [230.75, 390.0, 238.25, 393.5] h [-4.2, 2.4] | 26.3 | water floor buried under a solid bank
+  sea.ops[280] | box [265.5, 189.75, 270.75, 190.5] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[281] | box [281.25, 121.5, 286.5, 122.25] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[282] | box [129.5, 269.75, 134.75, 270.5] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[283] | box [332.25, 326.25, 335.75, 335.75] h [-4.2, 2.4] | 6.1 | water floor buried under a solid bank
+  sea.ops[284] | box [166.5, 206.75, 168.5, 209.0] h [-4.2, 2.4] | 4.5 | water floor buried under a solid bank
+  sea.ops[285] | box [376.25, 246.25, 379.0, 248.0] h [-4.2, 2.4] | 4.8 | water floor buried under a solid bank
+  sea.ops[286] | box [278.5, 141.5, 280.0, 144.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[287] | box [309.0, 131.5, 310.5, 134.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[288] | box [235.5, 161.5, 238.0, 163.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[289] | box [291.5, 361.5, 294.0, 363.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[290] | box [329.5, 154.0, 331.0, 156.5] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[291] | box [329.5, 194.0, 331.0, 196.5] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[292] | box [231.0, 377.75, 234.0, 382.75] h [-4.2, 2.4] | 15.0 | water floor buried under a solid bank
+  sea.ops[293] | box [258.0, 181.0, 260.5, 182.5] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[294] | box [243.5, 369.5, 246.0, 371.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[295] | box [249.5, 362.0, 251.0, 364.5] h [-4.2, 2.4] | 3.6 | water floor buried under a solid bank
+  sea.ops[296] | box [262.0, 112.25, 263.0, 116.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[297] | box [309.0, 203.5, 310.5, 206.0] h [-4.2, 2.4] | 3.6 | water floor buried under a solid bank
+  sea.ops[298] | box [305.5, 146.0, 307.0, 148.5] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[299] | box [357.0, 195.5, 358.5, 198.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[300] | box [349.25, 155.25, 350.5, 158.25] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[301] | box [157.0, 275.5, 158.5, 278.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[302] | box [296.0, 343.75, 297.5, 356.0] h [-4.2, 2.4] | 18.1 | water floor buried under a solid bank
+  sea.ops[303] | box [250.0, 149.0, 252.5, 150.5] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[304] | box [147.5, 201.5, 150.0, 203.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[305] | box [339.5, 145.5, 342.0, 147.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[306] | box [357.0, 307.5, 358.5, 310.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[307] | box [317.0, 187.5, 318.5, 190.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[308] | box [213.5, 160.0, 216.0, 161.5] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[309] | box [297.5, 170.0, 299.0, 172.5] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[310] | box [253.0, 125.5, 253.75, 132.0] h [-4.2, 2.4] | 4.8 | water floor buried under a solid bank
+  sea.ops[311] | box [317.0, 147.5, 318.5, 150.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[312] | box [295.0, 359.0, 299.25, 361.0] h [-4.2, 2.4] | 7.4 | water floor buried under a solid bank
+  sea.ops[313] | box [350.5, 207.5, 351.25, 212.25] h [-4.2, 2.4] | 3.5 | water floor buried under a solid bank
+  sea.ops[314] | box [266.5, 147.75, 267.75, 150.5] h [-4.2, 2.4] | 3.4 | water floor buried under a solid bank
+  sea.ops[315] | box [310.25, 167.5, 311.25, 172.25] h [-4.2, 2.4] | 4.6 | water floor buried under a solid bank
+  sea.ops[316] | box [133.25, 240.0, 145.5, 241.25] h [-4.2, 2.4] | 5.4 | water floor buried under a solid bank
+  sea.ops[317] | box [368.75, 260.75, 369.5, 265.25] h [-4.2, 2.4] | 3.3 | water floor buried under a solid bank
+  sea.ops[318] | box [331.5, 337.5, 334.0, 339.0] h [-4.2, 2.4] | 3.7 | water floor buried under a solid bank
+  sea.ops[319] | box [208.0, 175.25, 208.75, 181.5] h [-4.2, 2.4] | 4.7 | water floor buried under a solid bank
+  sea.ops[320] | box [192.75, 159.75, 193.5, 164.25] h [-4.2, 2.4] | 3.3 | water floor buried under a solid bank
+  sea.ops[321] | box [374.5, 227.75, 375.25, 232.25] h [-4.2, 2.4] | 3.3 | water floor buried under a solid bank
+  sea.ops[322] | box [225.5, 402.5, 226.5, 405.75] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[323] | box [168.0, 167.5, 169.0, 170.75] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[324] | box [286.0, 379.75, 289.75, 382.25] h [-4.2, 2.4] | 9.3 | water floor buried under a solid bank
+  sea.ops[325] | box [342.0, 291.75, 345.75, 294.25] h [-4.2, 2.4] | 9.3 | water floor buried under a solid bank
+  sea.ops[326] | box [359.25, 254.5, 361.25, 262.5] h [-4.2, 2.4] | 7.9 | water floor buried under a solid bank
+  sea.ops[327] | box [334.75, 334.25, 337.5, 337.25] h [-4.2, 2.4] | 6.1 | water floor buried under a solid bank
+  sea.ops[328] | box [349.5, 214.5, 356.25, 216.25] h [-4.2, 2.4] | 5.0 | water floor buried under a solid bank
+  sea.ops[329] | box [346.5, 323.75, 362.0, 326.75] h [-4.2, 2.4] | 22.7 | water floor buried under a solid bank
+  sea.ops[330] | box [357.5, 285.5, 365.75, 294.25] h [-4.2, 2.4] | 36.1 | water floor buried under a solid bank
+  sea.ops[331] | box [240.0, 149.75, 242.5, 161.75] h [-4.2, 2.4] | 10.1 | water floor buried under a solid bank
+  sea.ops[332] | box [192.75, 166.5, 194.75, 168.25] h [-4.2, 2.4] | 2.9 | water floor buried under a solid bank
+  sea.ops[333] | box [343.5, 190.75, 345.25, 201.25] h [-4.2, 2.4] | 18.4 | water floor buried under a solid bank
+  sea.ops[334] | box [381.5, 176.0, 383.5, 177.5] h [-4.2, 2.4] | 3.0 | water floor buried under a solid bank
+  sea.ops[335] | box [230.0, 385.25, 234.25, 391.25] h [-4.2, 2.4] | 25.6 | water floor buried under a solid bank
+  sea.ops[336] | box [144.0, 262.5, 144.75, 276.5] h [-4.2, 2.4] | 10.5 | water floor buried under a solid bank
+  sea.ops[337] | box [145.75, 225.5, 154.5, 226.5] h [-4.2, 2.4] | 8.7 | water floor buried under a solid bank
+  sea.ops[338] | box [229.5, 369.5, 238.25, 370.5] h [-4.2, 2.4] | 8.7 | water floor buried under a solid bank
+  sea.ops[339] | box [278.5, 413.5, 280.0, 415.5] h [-4.2, 2.4] | 3.0 | water floor buried under a solid bank
+  sea.ops[340] | box [286.5, 181.5, 288.0, 183.5] h [-4.2, 2.4] | 3.0 | water floor buried under a solid bank
+  sea.ops[341] | box [343.0, 263.0, 347.25, 264.75] h [-4.2, 2.4] | 6.4 | water floor buried under a solid bank
+  sea.ops[342] | box [264.0, 152.75, 265.5, 154.75] h [-4.2, 2.4] | 2.9 | water floor buried under a solid bank
+  sea.ops[343] | box [275.5, 156.75, 282.5, 157.5] h [-4.2, 2.4] | 5.2 | water floor buried under a solid bank
+  sea.ops[344] | box [328.0, 183.25, 328.75, 188.5] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[345] | box [135.25, 237.25, 138.5, 253.75] h [-4.2, 2.4] | 31.7 | water floor buried under a solid bank
+  sea.ops[346] | box [221.75, 181.5, 230.25, 182.75] h [-4.2, 2.4] | 10.5 | water floor buried under a solid bank
+  sea.ops[347] | box [138.25, 268.75, 139.75, 282.25] h [-4.2, 2.4] | 8.2 | water floor buried under a solid bank
+  sea.ops[348] | box [179.75, 148.75, 186.5, 149.5] h [-4.2, 2.4] | 5.0 | water floor buried under a solid bank
+  sea.ops[349] | box [267.5, 397.5, 270.0, 403.0] h [-4.2, 2.4] | 13.7 | water floor buried under a solid bank
+  sea.ops[350] | box [355.75, 276.75, 362.5, 277.5] h [-4.2, 2.4] | 5.0 | water floor buried under a solid bank
+  sea.ops[351] | box [315.75, 178.5, 324.25, 181.5] h [-4.2, 2.4] | 25.5 | water floor buried under a solid bank
+  sea.ops[352] | box [207.0, 135.0, 209.5, 137.25] h [-4.2, 2.4] | 4.7 | water floor buried under a solid bank
+  sea.ops[353] | box [368.0, 191.0, 369.5, 194.5] h [-4.2, 2.4] | 5.2 | water floor buried under a solid bank
+  sea.ops[354] | box [303.0, 343.0, 305.5, 345.25] h [-4.2, 2.4] | 4.6 | water floor buried under a solid bank
+  sea.ops[355] | box [138.75, 237.5, 142.5, 249.75] h [-4.2, 2.4] | 15.8 | water floor buried under a solid bank
+  sea.ops[356] | box [342.75, 286.25, 350.25, 289.25] h [-4.2, 2.4] | 20.4 | water floor buried under a solid bank
+  sea.ops[357] | box [160.5, 156.25, 162.25, 158.5] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[358] | box [353.0, 206.0, 355.0, 208.0] h [-4.2, 2.4] | 4.0 | water floor buried under a solid bank
+  sea.ops[359] | box [257.75, 125.75, 259.75, 130.0] h [-4.2, 2.4] | 8.4 | water floor buried under a solid bank
+  sea.ops[360] | box [337.5, 289.5, 348.25, 290.25] h [-4.2, 2.4] | 8.0 | water floor buried under a solid bank
+  sea.ops[361] | box [371.0, 251.25, 373.75, 259.25] h [-4.2, 2.4] | 21.9 | water floor buried under a solid bank
+  sea.ops[362] | box [368.0, 286.25, 368.75, 307.25] h [-4.2, 2.4] | 15.7 | water floor buried under a solid bank
+  sea.ops[363] | box [222.0, 169.25, 226.0, 174.25] h [-4.2, 2.4] | 20.0 | water floor buried under a solid bank
+  sea.ops[364] | box [348.75, 330.75, 354.5, 333.75] h [-4.2, 2.4] | 17.1 | water floor buried under a solid bank
+  sea.ops[365] | box [354.5, 286.5, 355.25, 292.25] h [-4.2, 2.4] | 4.3 | water floor buried under a solid bank
+  sea.ops[366] | box [132.75, 280.0, 144.75, 280.75] h [-4.2, 2.4] | 9.0 | water floor buried under a solid bank
+  sea.ops[367] | box [311.0, 198.5, 329.75, 199.75] h [-4.2, 2.4] | 13.5 | water floor buried under a solid bank
+  sea.ops[368] | box [267.0, 419.25, 270.5, 420.0] h [-4.2, 2.4] | 2.6 | water floor buried under a solid bank
+  sea.ops[369] | box [373.5, 224.0, 375.25, 225.5] h [-4.2, 2.4] | 2.6 | water floor buried under a solid bank
+  sea.ops[370] | box [361.5, 282.25, 363.0, 313.0] h [-4.2, 2.4] | 10.1 | water floor buried under a solid bank
+  sea.ops[371] | box [183.25, 154.5, 188.25, 160.75] h [-4.2, 2.4] | 31.2 | water floor buried under a solid bank
+  sea.ops[372] | box [165.75, 210.0, 171.0, 212.5] h [-4.2, 2.4] | 13.1 | water floor buried under a solid bank
+  sea.ops[373] | box [346.0, 194.0, 347.0, 196.5] h [-4.2, 2.4] | 2.5 | water floor buried under a solid bank
+  sea.ops[374] | box [352.0, 169.0, 353.25, 171.0] h [-4.2, 2.4] | 2.5 | water floor buried under a solid bank
+  sea.ops[375] | box [167.25, 220.75, 169.0, 227.25] h [-4.2, 2.4] | 9.0 | water floor buried under a solid bank
+  sea.ops[376] | box [341.0, 195.5, 342.0, 198.0] h [-4.2, 2.4] | 2.5 | water floor buried under a solid bank
+  sea.ops[377] | box [344.0, 223.75, 346.5, 226.25] h [-4.2, 2.4] | 5.7 | water floor buried under a solid bank
+  sea.ops[378] | box [340.5, 325.75, 342.5, 330.0] h [-4.2, 2.4] | 8.5 | water floor buried under a solid bank
+  sea.ops[379] | box [299.5, 154.0, 302.0, 155.0] h [-4.2, 2.4] | 2.5 | water floor buried under a solid bank
+  sea.ops[380] | box [150.0, 229.5, 153.25, 230.25] h [-4.2, 2.4] | 2.5 | water floor buried under a solid bank
+  sea.ops[381] | box [287.0, 166.5, 289.25, 171.25] h [-4.2, 2.4] | 6.5 | water floor buried under a solid bank
+  sea.ops[382] | box [230.75, 373.5, 234.0, 374.25] h [-4.2, 2.4] | 2.5 | water floor buried under a solid bank
+  sea.ops[383] | box [198.75, 141.5, 200.25, 145.5] h [-4.2, 2.4] | 3.0 | water floor buried under a solid bank
+  sea.ops[384] | box [223.0, 177.75, 226.25, 178.5] h [-4.2, 2.4] | 2.4 | water floor buried under a solid bank
+  sea.ops[385] | box [156.25, 168.0, 169.5, 168.75] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[386] | box [328.5, 188.25, 330.25, 190.5] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[387] | box [283.25, 373.5, 285.75, 381.0] h [-4.2, 2.4] | 18.7 | water floor buried under a solid bank
+  sea.ops[388] | box [314.25, 156.75, 315.25, 178.5] h [-4.2, 2.4] | 5.7 | water floor buried under a solid bank
+  sea.ops[389] | box [262.5, 368.0, 270.5, 368.75] h [-4.2, 2.4] | 6.0 | water floor buried under a solid bank
+  sea.ops[390] | box [279.75, 182.5, 284.25, 183.5] h [-4.2, 2.4] | 4.5 | water floor buried under a solid bank
+  sea.ops[391] | box [261.25, 129.5, 270.75, 130.25] h [-4.2, 2.4] | 7.1 | water floor buried under a solid bank
+  sea.ops[392] | box [331.75, 306.5, 333.5, 316.25] h [-4.2, 2.4] | 17.0 | water floor buried under a solid bank
+  sea.ops[393] | box [166.0, 293.5, 169.0, 294.25] h [-4.2, 2.4] | 2.2 | water floor buried under a solid bank
+  sea.ops[394] | box [244.25, 160.0, 259.25, 160.75] h [-4.2, 2.4] | 11.2 | water floor buried under a solid bank
+  sea.ops[395] | box [217.5, 405.75, 219.75, 406.75] h [-4.2, 2.4] | 2.2 | water floor buried under a solid bank
+  sea.ops[396] | box [161.75, 289.5, 173.75, 290.5] h [-4.2, 2.4] | 11.9 | water floor buried under a solid bank
+  sea.ops[397] | box [383.25, 177.5, 384.0, 187.25] h [-4.2, 2.4] | 7.3 | water floor buried under a solid bank
+  sea.ops[398] | box [213.75, 409.25, 214.75, 411.5] h [-4.2, 2.4] | 2.2 | water floor buried under a solid bank
+  sea.ops[399] | box [164.25, 224.0, 177.5, 224.75] h [-4.2, 2.4] | 9.9 | water floor buried under a solid bank
+  sea.ops[400] | box [288.0, 374.25, 292.0, 378.25] h [-4.2, 2.4] | 15.9 | water floor buried under a solid bank
+  sea.ops[401] | box [262.5, 394.5, 268.25, 401.0] h [-4.2, 2.4] | 37.4 | water floor buried under a solid bank
+  sea.ops[402] | box [137.5, 215.25, 147.25, 216.0] h [-4.2, 2.4] | 7.3 | water floor buried under a solid bank
+  sea.ops[403] | box [189.5, 170.25, 190.5, 178.25] h [-4.2, 2.4] | 8.0 | water floor buried under a solid bank
+  sea.ops[404] | box [148.5, 261.75, 150.25, 266.25] h [-4.2, 2.4] | 7.8 | water floor buried under a solid bank
+  sea.ops[405] | box [351.5, 318.75, 353.5, 337.25] h [-4.2, 2.4] | 25.1 | water floor buried under a solid bank
+  sea.ops[406] | box [172.5, 222.25, 174.75, 226.25] h [-4.2, 2.4] | 8.9 | water floor buried under a solid bank
+  sea.ops[407] | box [269.5, 146.0, 270.75, 154.25] h [-4.2, 2.4] | 10.2 | water floor buried under a solid bank
+  sea.ops[408] | box [360.0, 177.0, 360.75, 179.75] h [-4.2, 2.4] | 2.1 | water floor buried under a solid bank
+  sea.ops[409] | box [212.75, 415.0, 227.25, 416.0] h [-4.2, 2.4] | 6.5 | water floor buried under a solid bank
+  sea.ops[410] | box [241.75, 129.5, 243.75, 130.5] h [-4.2, 2.4] | 2.0 | water floor buried under a solid bank
+  sea.ops[411] | box [224.25, 401.75, 225.25, 413.5] h [-4.2, 2.4] | 11.8 | water floor buried under a solid bank
+  sea.ops[412] | box [246.0, 133.5, 249.0, 134.25] h [-4.2, 2.4] | 2.2 | water floor buried under a solid bank
+  sea.ops[413] | box [355.0, 185.5, 362.0, 187.5] h [-4.2, 2.4] | 13.9 | water floor buried under a solid bank
+  sea.ops[414] | box [352.25, 246.5, 353.25, 248.5] h [-4.2, 2.4] | 2.0 | water floor buried under a solid bank
+  sea.ops[415] | box [150.5, 182.75, 152.5, 183.75] h [-4.2, 2.4] | 2.0 | water floor buried under a solid bank
+  sea.ops[416] | box [162.5, 211.75, 170.0, 214.75] h [-4.2, 2.4] | 22.7 | water floor buried under a solid bank
+  sea.ops[417] | box [151.75, 196.75, 154.25, 198.75] h [-4.2, 2.4] | 4.6 | water floor buried under a solid bank
+  sea.ops[418] | box [221.5, 405.25, 226.0, 406.75] h [-4.2, 2.4] | 6.7 | water floor buried under a solid bank
+  sea.ops[419] | box [159.25, 260.75, 159.75, 289.75] h [-4.2, 2.4] | 14.4 | water floor buried under a solid bank
+  sea.ops[420] | box [154.25, 262.5, 156.25, 266.5] h [-4.2, 2.4] | 7.9 | water floor buried under a solid bank
+  sea.ops[421] | box [114.75, 245.5, 118.5, 249.75] h [-4.2, 2.4] | 15.8 | water floor buried under a solid bank
+  sea.ops[422] | box [186.25, 161.25, 194.25, 162.5] h [-4.2, 2.4] | 10.0 | water floor buried under a solid bank
+  sea.ops[423] | box [181.75, 153.5, 185.75, 155.75] h [-4.2, 2.4] | 8.9 | water floor buried under a solid bank
+  sea.ops[424] | box [187.75, 158.5, 192.5, 165.5] h [-4.2, 2.4] | 33.2 | water floor buried under a solid bank
+  sea.ops[425] | box [125.5, 233.5, 128.0, 234.25] h [-4.2, 2.4] | 1.9 | water floor buried under a solid bank
+  sea.ops[426] | box [285.75, 133.5, 286.5, 136.0] h [-4.2, 2.4] | 1.9 | water floor buried under a solid bank
+  sea.ops[427] | box [368.0, 205.75, 370.5, 206.5] h [-4.2, 2.4] | 1.9 | water floor buried under a solid bank
+  sea.ops[428] | box [334.0, 305.75, 337.75, 306.25] h [-4.2, 2.4] | 1.8 | water floor buried under a solid bank
+  sea.ops[429] | box [211.25, 189.25, 213.25, 197.0] h [-4.2, 2.4] | 15.4 | water floor buried under a solid bank
+  sea.ops[430] | box [296.0, 357.5, 298.25, 359.0] h [-4.2, 2.4] | 3.4 | water floor buried under a solid bank
+  sea.ops[431] | box [241.25, 367.75, 244.25, 370.0] h [-4.2, 2.4] | 6.3 | water floor buried under a solid bank
+  sea.ops[432] | box [200.0, 173.75, 202.5, 174.5] h [-4.2, 2.4] | 1.9 | water floor buried under a solid bank
+  sea.ops[433] | box [373.5, 169.5, 376.0, 170.25] h [-4.2, 2.4] | 1.9 | water floor buried under a solid bank
+  sea.ops[434] | box [365.5, 217.5, 368.0, 218.25] h [-4.2, 2.4] | 1.9 | water floor buried under a solid bank
+  sea.ops[435] | box [389.5, 265.5, 392.0, 266.25] h [-4.2, 2.4] | 1.9 | water floor buried under a solid bank
+  sea.ops[436] | box [348.75, 245.75, 350.0, 250.25] h [-4.2, 2.4] | 5.6 | water floor buried under a solid bank
+  sea.ops[437] | box [247.0, 365.75, 249.75, 367.75] h [-4.2, 2.4] | 3.6 | water floor buried under a solid bank
+  sea.ops[438] | box [357.75, 281.5, 361.75, 283.75] h [-4.2, 2.4] | 8.9 | water floor buried under a solid bank
+  sea.ops[439] | box [349.0, 163.0, 354.75, 164.5] h [-4.2, 2.4] | 8.6 | water floor buried under a solid bank
+  sea.ops[440] | box [168.0, 173.25, 169.5, 176.5] h [-4.2, 2.4] | 4.8 | water floor buried under a solid bank
+  sea.ops[441] | box [244.25, 149.75, 246.75, 150.5] h [-4.2, 2.4] | 1.8 | water floor buried under a solid bank
+  sea.ops[442] | box [111.75, 260.75, 112.75, 262.5] h [-4.2, 2.4] | 1.4 | water floor buried under a solid bank
+  sea.ops[443] | box [113.5, 245.5, 114.5, 253.75] h [-4.2, 2.4] | 8.2 | water floor buried under a solid bank
+  sea.ops[444] | box [312.5, 198.25, 315.0, 337.0] h [-4.2, 2.4] | 6.9 | water floor buried under a solid bank
+  sea.ops[445] | box [328.0, 195.75, 330.0, 198.75] h [-4.2, 2.4] | 6.2 | water floor buried under a solid bank
+  sea.ops[446] | box [178.25, 145.5, 189.75, 146.5] h [-4.2, 2.4] | 11.4 | water floor buried under a solid bank
+  sea.ops[447] | box [145.25, 201.5, 151.25, 202.0] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[448] | box [219.25, 129.5, 219.75, 133.0] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[449] | box [146.5, 187.75, 151.75, 199.75] h [-4.2, 2.4] | 22.3 | water floor buried under a solid bank
+  sea.ops[450] | box [135.75, 189.5, 141.75, 190.5] h [-4.2, 2.4] | 5.8 | water floor buried under a solid bank
+  sea.ops[451] | box [252.25, 179.0, 252.75, 182.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[452] | box [249.5, 121.75, 250.5, 133.75] h [-4.2, 2.4] | 12.2 | water floor buried under a solid bank
+  sea.ops[453] | box [318.0, 185.25, 318.5, 191.25] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[454] | box [274.25, 153.5, 285.75, 154.5] h [-4.2, 2.4] | 11.5 | water floor buried under a solid bank
+  sea.ops[455] | box [185.5, 174.25, 187.5, 178.25] h [-4.2, 2.4] | 8.0 | water floor buried under a solid bank
+  sea.ops[456] | box [336.0, 273.75, 338.25, 275.5] h [-4.2, 2.4] | 3.9 | water floor buried under a solid bank
+  sea.ops[457] | box [248.75, 150.0, 254.75, 150.5] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[458] | box [354.25, 273.5, 365.75, 274.5] h [-4.2, 2.4] | 11.4 | water floor buried under a solid bank
+  sea.ops[459] | box [318.0, 145.25, 318.5, 151.25] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[460] | box [297.5, 168.75, 298.0, 174.75] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[461] | box [329.5, 152.75, 330.0, 158.75] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[462] | box [233.25, 161.5, 239.25, 162.0] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[463] | box [337.25, 145.5, 343.25, 146.0] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[464] | box [289.25, 361.5, 295.25, 362.0] h [-4.2, 2.4] | 3.2 | water floor buried under a solid bank
+  sea.ops[465] | box [310.5, 174.75, 311.25, 177.0] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[466] | box [385.25, 265.5, 387.5, 266.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[467] | box [232.0, 140.25, 232.75, 142.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[468] | box [294.75, 152.75, 304.25, 153.5] h [-4.2, 2.4] | 7.1 | water floor buried under a solid bank
+  sea.ops[469] | box [156.25, 225.5, 158.5, 226.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[470] | box [286.25, 125.5, 297.75, 127.75] h [-4.2, 2.4] | 7.8 | water floor buried under a solid bank
+  sea.ops[471] | box [225.5, 369.5, 227.75, 370.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[472] | box [345.5, 257.25, 346.25, 259.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[473] | box [369.5, 300.25, 370.25, 302.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[474] | box [285.75, 129.25, 286.5, 131.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[475] | box [361.5, 316.5, 362.25, 318.75] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[476] | box [279.0, 375.0, 294.25, 377.25] h [-4.2, 2.4] | 33.4 | water floor buried under a solid bank
+  sea.ops[477] | box [140.5, 201.5, 142.75, 202.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[478] | box [348.5, 225.5, 350.75, 226.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[479] | box [147.25, 226.5, 153.75, 228.75] h [-4.2, 2.4] | 14.5 | water floor buried under a solid bank
+  sea.ops[480] | box [369.25, 169.5, 371.5, 170.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[481] | box [169.5, 145.5, 171.75, 146.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[482] | box [361.25, 217.5, 363.5, 218.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[483] | box [328.5, 187.5, 329.25, 203.0] h [-4.2, 2.4] | 11.6 | water floor buried under a solid bank
+  sea.ops[484] | box [193.5, 145.5, 195.75, 146.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[485] | box [260.25, 149.75, 262.5, 150.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[486] | box [297.5, 143.25, 299.75, 144.0] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[487] | box [215.25, 161.5, 223.75, 167.75] h [-4.2, 2.4] | 4.7 | water floor buried under a solid bank
+  sea.ops[488] | box [289.5, 153.5, 291.75, 154.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[489] | box [321.5, 172.25, 322.25, 174.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[490] | box [346.25, 324.75, 354.5, 330.5] h [-4.2, 2.4] | 39.3 | water floor buried under a solid bank
+  sea.ops[491] | box [121.25, 233.5, 123.5, 234.25] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[492] | box [204.5, 173.75, 206.75, 174.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[493] | box [369.5, 292.5, 370.25, 294.75] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[494] | box [230.25, 370.5, 236.75, 372.75] h [-4.2, 2.4] | 14.5 | water floor buried under a solid bank
+  sea.ops[495] | box [372.5, 205.75, 374.75, 206.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[496] | box [297.5, 353.25, 298.25, 355.5] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[497] | box [357.75, 297.5, 358.5, 299.75] h [-4.2, 2.4] | 1.7 | water floor buried under a solid bank
+  sea.ops[498] | box [310.0, 201.25, 310.5, 207.0] h [-4.2, 2.4] | 3.0 | water floor buried under a solid bank
+  sea.ops[499] | box [271.75, 142.25, 275.0, 142.75] h [-4.2, 2.4] | 1.5 | water floor buried under a solid bank
+  sea.ops[500] | box [255.5, 163.25, 257.0, 169.5] h [-4.2, 2.4] | 9.3 | water floor buried under a solid bank
+  sea.ops[501] | box [310.0, 129.25, 310.5, 135.0] h [-4.2, 2.4] | 3.1 | water floor buried under a solid bank
+passed (each layer and all floor at least 0.98): True

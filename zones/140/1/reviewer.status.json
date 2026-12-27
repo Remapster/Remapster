@@ -1,0 +1,168 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "5d7299fa28c5b0670201387b6cde2b6045a2e9d8",
+      "drawing.svg": "0e322a6d49f5a65d1fb6917e3d4c5bbef7c3a32e",
+      "labels.json": "ce018aadad80be372f951089f4b54c036ba90fa1",
+      "map.svg": "50f7cfbc44cbc547e40738178fbf9c49f07e7ba9"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-7/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-t5b9c7 is a loose hook at the rock spur"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-8/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The first piece of wall-14 is a light water edge beside walked floor"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-8/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The plateau's tongue at its south-east corner is not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-8/a1",
+       "severity": "high",
+       "category": "missing",
+       "title": "The ledge wall-t072fc stops short and opens a way that is a drop"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Four tents stand on lines"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "G-9/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The three rocks look like built shapes"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "D-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The river's bank lines are cut off square at its three ends"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8402b737892e701df45501272b41e26b81de114d",
+      "drawing.svg": "b6b0be671f118dbfa269c03bc69b4fd2e67dcc3b",
+      "labels.json": "ce018aadad80be372f951089f4b54c036ba90fa1",
+      "map.svg": "a3aa025560e11c5a8a8f22a357e76275ddc7a1a6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "D-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The river's bank lines are cut off square at its three ends"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+      "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+      "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+     },
+     "cartographer": {
+      "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+      "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+      "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+      "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+      "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+     },
+     "decorator": {
+      "drawing.svg": "b6b0be671f118dbfa269c03bc69b4fd2e67dcc3b",
+      "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+      "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+      "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+      "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+      "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

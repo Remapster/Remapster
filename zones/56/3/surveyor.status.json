@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (main 0.980, lower 0.987; all floor 0.981); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "main is the whole map with its upper floors: terraces, two rope bridges, store decks. lower counts only at the five decks and under the two bridges; the rest of its picture is cut off at odd slants and is not to be drawn from. Take everything else from main.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "store-decks",
+   "text": "The three south rooms have five wooden decks at about 19.2 yalm, each with a flight of steps up from the ground at about 15.3 and a low store floor (16.3) under it with barrels and crates. The deck is upper floor, the store under it is in lower. The game map draws only the outline of the rooms. The trim lower removes decks, steps and grilles.",
+   "applies_to": {
+    "box": [
+     249,
+     309,
+     287,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-west",
+   "text": "A rope bridge from terrace to terrace, 13 yalm up, over the cave floor and a small pit. The game map draws it. It is in main and removed in lower. What lower shows beside it under the terrace heads (x 214 to 219 and x 229 to 234) lies inside what looks like solid rock: draw no way there.",
+   "applies_to": {
+    "box": [
+     213,
+     253,
+     235,
+     259
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-east",
+   "text": "The same rope bridge in the east hall. The game map draws it. It is in main and removed in lower. Under the terrace heads (x 278 to 283 and x 293 to 298) lies what looks like solid rock: draw no way there.",
+   "applies_to": {
+    "box": [
+     277,
+     237,
+     299,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terraces-west",
+   "text": "Two terraces at about 13 to 16 yalm stand over the hall floor, one from the north way (box 208 240 223 259), one from the south way (box 225 253 240 272). Their cliffs are drawn on the game map but have almost no wall line in the preview, and no tracing setting tried brought them. Draw them from the heightmap: they part the hall into a high and a low way.",
+   "applies_to": {
+    "box": [
+     208,
+     240,
+     240,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terraces-east",
+   "text": "As in the west hall: terraces from the north way (box 288 224 304 243) and from the south way (box 272 237 288 256), cliffs on the game map, almost no wall line. Draw them from the heightmap.",
+   "applies_to": {
+    "box": [
+     272,
+     224,
+     304,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-mounds",
+   "text": "Large standing rocks in the halls, at (267, 245), (287, 232), (207, 263) and (241, 250). The data has floor running on inside them; that is what the cover still lists as hidden in main. They are kept: things standing on the floor, no way through or under them. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits",
+   "text": "The four large pits and the small ones under the bridges are sunk ground with flat square tiles of water at the bottom. The square edges are the data's, not a shore. The game map fills the whole pit with one darker tone.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-room-line",
+   "text": "The preview of main joins the south walls of the west and the middle store room with one line across the rock between them. There is no floor there: cut it.",
+   "applies_to": {
+    "box": [
+     253,
+     315,
+     259,
+     319
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+   },
+   "outputs": {
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced"
+   }
+  }
+ ]
+}

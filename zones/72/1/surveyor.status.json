@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 1.000; all floor 0.999); marked not floor, in none of these shares: 207.6 m.u.² of reached floor: halls.ops[2] 196.1 (cornices, arch mouldings, wall tops and ceiling frames 8 to 18 yalms up; no stairs or door leads there); halls.ops[3] 2.7 (tops of the door frames); halls.ops[4] 8.9 (tops of the short pillars round the pools); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-door-frames",
+   "text": "The small stubs in the outer walls of the three chambers are door frames filled by a closed door leaf; the brief lists no door there and there is no floor behind them. Close the chamber's wall across them. In map units they are at (208,224), (224,240), (288,240) and (296,248); the narrower stubs on the other sides, as at (200,232), are half pillars in a plain wall, no doors.",
+   "applies_to": {
+    "box": [
+     199,
+     222,
+     298,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-stair-hall",
+   "text": "Behind the door at (256,240) lies a stair hall the game map does not draw: a flight climbs north from 0 to 4 yalms (v 235 to 229) to a landing before a closed door at (256,224). The data counts it as floor people reach, so the trim shows it. The game map ends the way in a round end at the first door.",
+   "applies_to": {
+    "box": [
+     252,
+     223,
+     260,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-terrace-drop",
+   "text": "The floor south of the main hall lies 4.5 yalms lower. The line along v 279 and round the pool at (256,281) is a real drop with a sheer face, not a step. I found no stairs down to it. The data counts the lower floor as reached.",
+   "applies_to": {
+    "box": [
+     240,
+     278,
+     272,
+     295
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-arcade",
+   "text": "Six piers of an open arcade stand along the south arc; the trim cuts the arches above them. The walkable floor ends in this arc, at about v 294, and so does the game map. The balcony outside it (to v 298) and its grey outer ledge (to v 301) have no walkable floor.",
+   "applies_to": {
+    "box": [
+     233,
+     284,
+     280,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The thin rings at (249,281.5) and (263,281.5), and the half rings at (243,280) and (270,280), are tall round pillars cut open, not teleporters or holes. The four round discs in the middle of the main hall are bases of pillars.",
+   "applies_to": {
+    "box": [
+     241,
+     257,
+     271,
+     283
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "The three blue discs at (245.5,274.5), (266.5,274.5) and (256,281) are shallow round basins on low stepped bases (0.5 to 1 yalm), with short pillars at the corners. The two in the hall's corners are where the brief has the teleporters. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     242,
+     271,
+     270,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outside-scenery",
+   "text": "The two dark pillars south of the arc and the small reddish rings and spots round v 320 are scenery outside the building, the pillars far below the floor. The game map draws none of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     215,
+     292,
+     290,
+     341
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-ledges",
+   "text": "The brief's upper-level pieces (levels 1 and 2) are cornices, arch mouldings, ceiling frames, door frame tops and pillar tops; the pieces it marks as crossing the floor are such cornices, no bridges. No stairs or door leads to them, so they are marked as no floor. The game map draws none of them. Draw no upper level.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape the game map draws: only ceilings, roofs, lintels, arches and the upper parts of walls and pillars.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc"
+   }
+  }
+ ]
+}

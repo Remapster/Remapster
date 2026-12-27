@@ -1,0 +1,185 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (hall 0.991, upper 1.000; all floor 0.989); marked not floor, in none of these shares: 72.8 m.u.² of reached floor: hall.ops[1] 47.7 (shoulders of the rock wall over the mouths of the two north corridors, 5 to 8 yalm over the floor (160), no way up); hall.ops[2] 25.1 (the same wall shoulders at the south-west corridor, no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "se-chamber",
+   "text": "The south-east chamber is not on the game map. The data has it on this map: one turn of stairs that comes from 158/1 at 160 on the west side of its north edge, climbs by west, south and east to 172, and leaves to 158/3 on the east side of the same edge. No floor joins it to the hall. The step between its two ends at u 304, v 290 to 299 is a drop of 12 yalm.",
+   "applies_to": {
+    "box": [
+     289,
+     289,
+     320,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ne-stairs",
+   "text": "The north-east stairs start at 160 on the chamber's west side and climb by north and east to 172 in the south, where they go on to 158/3. Their last turn lies over the chamber's own floor (159.4 to 160). The hall trim shows that floor and the outer part of the stairs, the upper trim the whole stairs but for the first steps at u 290 to 300, v 205 to 208, under a strip of ceiling there; the hall trim shows those. The white crescent in the hall trim is where the cut meets the stairs' inner edge, no hole in the floor.",
+   "applies_to": {
+    "box": [
+     289,
+     193,
+     319,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sw-stairs",
+   "text": "The south-west stairs go down from the chamber (160) by north to 156 on the west side, where the data is cut: the way goes on to 158/1. The straight edge at v 304, u 194 to 203 is that cut, not a wall. The loose strips south-west of it are the foot of the wall round the part that belongs to 158/1.",
+   "applies_to": {
+    "box": [
+     193,
+     289,
+     223,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceiling-rims",
+   "text": "The four squares at 175.4 (brief: P4 to P7, crosses the floor) are no bridges. They are rims round four round holes in the hall's ceiling and part of the floor above, which is on 158/3. The upper trim shows them because the data counts them as floor. Under them the hall's floor runs on, open and without walls, so bars or dashed walls there would mislead.",
+   "applies_to": {
+    "box": [
+     243,
+     243,
+     269,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-trim-lines",
+   "text": "In the upper trim only the north-east stairs and the four ceiling rims matter. The rest of its picture is ceiling, and the wall lines there are stray.",
+   "applies_to": {
+    "box": [
+     193,
+     193,
+     320,
+     320
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "Eight thin pillars stand in the hall. The cut takes their upper part; only the foot rings show. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     234,
+     236,
+     276,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-shoulders",
+   "text": "Pieces P17, P18, P27 to P30 and the smaller ones beside them at the corridor mouths are bulges of the rock wall 5 to 8 yalm over the floor, marked as no floor. They are no upper level to draw.",
+   "applies_to": {
+    "box": [
+     211,
+     215,
+     296,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-outline",
+   "text": "The large pale outline round the floor on the game map (about u 122 to 389, v 122 to 389) has no geometry in this map's data, so no trim shows it and no wall line follows it.",
+   "applies_to": {
+    "box": [
+     122,
+     122,
+     389,
+     389
+    ]
+   },
+   "for": [
+    "decorator",
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   },
+   "outputs": {
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0"
+   }
+  }
+ ]
+}

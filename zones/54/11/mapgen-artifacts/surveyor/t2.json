@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "reef", "why": "the reef, its caves and tunnels, and the wrecks people walk over",
+   "target": [{"source": "main"}, {"source": "sub"}],
+   "ops": [{"op": "cut", "above": 3, "why": "cave ceilings, cliffs and rigging over the ways"},
+           {"op": "notfloor", "box": [155, 120, 360, 385], "h": [22, 80], "why": "cliff tops, rock pillars and cave roofs, 22 yalms and more up, over any way people walk"}]}]}

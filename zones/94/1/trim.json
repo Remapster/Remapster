@@ -1,0 +1,115 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the streets, bridges, courts and the ground floors of the buildings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, tents and upper floors over the streets"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_win_w04l",
+      "_win_k04l",
+      "_win_w05l"
+     ],
+     "why": "the trees and bushes of the wood: their crowns and leaves hide ground"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:34",
+      "0:36",
+      "0:37",
+      "0:39",
+      "0:71"
+     ],
+     "why": "hills and cliffs beside the way from Odin's Gate, west of the Acolyte Hostel and over the Blacktea River: they hide no walkable floor, and cut open they leave holes"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:197",
+      "0:1065"
+     ],
+     "why": "the roof of the west house of the Acolyte Hostel: no walkable floor under it, and the game map draws the house"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:189",
+      "0:1370",
+      "0:1373",
+      "0:1418"
+     ],
+     "why": "the wreck of the western house of the Culinarians' Guild in the water: no walkable floor under it, and the game map draws the house"
+    }
+   ]
+  },
+  {
+   "name": "upper",
+   "why": "floor that lies over other floor: the way over the Optistery's arch, the Aurastery's bridge, the stairs of the Timbre Timbers Tavern, the gallery of the Acolyte Hostel and the flat roof by the south-east plaza; also the Blacktea River where it runs on under the hill",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_win_w04l",
+      "_win_k04l",
+      "_win_w05l",
+      "_win_w01m",
+      "_win_w02m"
+     ],
+     "why": "the trees and bushes of the wood"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      196,
+      226,
+      220,
+      256
+     ],
+     "why": "the tower over the Optistery's arch"
+    },
+    {
+     "op": "cut",
+     "h": 3,
+     "box": [
+      304,
+      346,
+      346,
+      393
+     ],
+     "why": "the hill over the Blacktea River, which the game map draws open; the street trim shows the hill"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "wi_treelo1",
+      "wi_treelo2",
+      "wi_treelo3",
+      "wi_treelo4"
+     ],
+     "why": "the great tree far outside the map in the east"
+    }
+   ]
+  }
+ ]
+}

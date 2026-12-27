@@ -1,0 +1,679 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177",
+ "next_id": 14,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:43Z",
+   "reviewed": {
+    "177/5": "92bbbe2b22180f6bd2dd6f8340f8e9e3176d6e30",
+    "177/6": "ccea75cb829f840a924c09e30dece9773e94b4df",
+    "177/9": "5de9620fa895a06fc343fabd95d5bda15dec895b"
+   },
+   "summary": "The three finished maps do not touch each other: each meets only map 1, which is not finished, and each is open where passages.json puts that passage. Titles and stairs agree, and no floor is on two maps. They are not drawn by one hand, though: 177/9 has laid floor and straight built walls where 177/5 and 177/6 have natural ground and uneven walls, over the same rock in the game. The round tiled floors and the small rooms also differ from map to map.",
+   "taken": 1,
+   "sent": {
+    "177/5": 2,
+    "177/9": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:48Z",
+   "reviewed": {
+    "177/5": "2b58ac96b954c53f91b8a8c37a92561b7b2587db",
+    "177/6": "ccea75cb829f840a924c09e30dece9773e94b4df",
+    "177/9": "a860071640c56b1d95363d34d226d7975cecddc2"
+   },
+   "summary": "177/5, 177/6 and 177/9 now look drawn by one hand: natural ground and uneven walls, a round laid floor in each tiled hall, and small rooms as soft crosses. The three findings are fixed and there is no new one. Each map is open where it meets map 1, which is not finished.",
+   "taken": 2,
+   "end": "no open medium+"
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:43Z",
+   "reviewed": {
+    "177/1": "991d671f7f5b3e0f8ff4a6c4ecd5698eea0c20f1",
+    "177/2": "e61ab21cc3e5f75eab9c583bb28161f61e30fb88",
+    "177/3": "5780311b5ac2d662fcbfc6ed4d32174a636dc338",
+    "177/4": "31b63bab5111870f8e9dc4a1f5cccc4fc92f7458",
+    "177/5": "2b58ac96b954c53f91b8a8c37a92561b7b2587db",
+    "177/6": "ccea75cb829f840a924c09e30dece9773e94b4df",
+    "177/7": "3ff2ce350a7bdfab13181d7c44f41bcc77d179c9",
+    "177/8": "29b9efcc0e006feeeb16769ab504949656366d65",
+    "177/9": "a860071640c56b1d95363d34d226d7975cecddc2"
+   },
+   "summary": "All eight passages meet: both sides are open and lie where the other map says, and no floor belongs to two maps. Titles and the names of the exits agree. The maps are not drawn by one hand: 177/5, 177/6 and 177/9 show natural ground, the other six a built palace. With all nine maps to see, built is right, so my earlier finding F001 was wrong. The rest is small: the shape of the small rooms, two passages that do not fade out and four doorways that are too wide.",
+   "taken": 3,
+   "sent": {
+    "177/3": 2,
+    "177/4": 2,
+    "177/5": 3,
+    "177/6": 2,
+    "177/7": 2,
+    "177/8": 2,
+    "177/9": 3
+   }
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-27T12:50Z",
+   "reviewed": {
+    "177/1": "991d671f7f5b3e0f8ff4a6c4ecd5698eea0c20f1",
+    "177/2": "e61ab21cc3e5f75eab9c583bb28161f61e30fb88",
+    "177/3": "c2fec42f4e3c617e7496840c25288a0c14509e92",
+    "177/4": "e7fc62a8fbbebdfbc9bb27893dec5f24603e17a4",
+    "177/5": "fe6bf6e52ace14accfc2a15c131c827573981f45",
+    "177/6": "05cd14efc54bfdab250ae2c42292328d6b618142",
+    "177/7": "d74d1bf24e6e958b5f06d33aed80359779119ea8",
+    "177/8": "9b47b3be4056f07849931c51c0c7daf38d79cc91",
+    "177/9": "5de9620fa895a06fc343fabd95d5bda15dec895b"
+   },
+   "summary": "All nine maps now look drawn by one hand: laid floor, straight built walls, round halls and small rooms as crosses. The passages are open on both sides and lie where the other map says. All ten findings are fixed and there is no new one.",
+   "taken": 4,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "177/9",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    838,
+    711,
+    1210,
+    1296
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "wall-17",
+    "wall-18",
+    "wall-19",
+    "wall-20",
+    "wall-21"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "177/9 is drawn as built, its ground is the same rock as on 177/5 and 177/6",
+   "text": "All floor here is rm-f-floor_built and every wall rm-s-wall_built, straight with sharp corners. 177/5 and 177/6 have rm-f-floor_field and rm-s-wall for the same kind of corridors, halls and stairs. The texturemap shows the same mottled grey stone on all three, and mg view (177/9 at 1040,1024 and 960,1280; 177/6 at 1152,960; 177/5 at 896,1088) shows bare, uneven rock walls and no tiles in the corridors and on the stairs. So W-01 and F-01 ask for natural here, and Z-01 for one hand. Right: the floor as rm-f-floor_field, the short way past the passage (floor-2) too, and the walls as rm-s-wall, following the traced lines as simply as 177/6 does, small rooms included. The one laid floor is the round tiled middle of the north-east hall, centre about (1152, 768), radius about 35 px: keep that as rm-f-floor_built, as floor-3 on 177/6. The hall's door at (1152, 832) can then narrow at the rock neck, as at the same door on 177/6 (896, 1088), in place of the two short straight pieces at the ends of wall-9 and wall-11. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All floor of 177/9 is natural ground and all 21 walls are uneven, as on 177/5 and 177/6. Only the tiled middle of the north-east hall is laid floor. The hall's door narrows at the rock neck, the small rooms and the passage are open, and the stair lines meet the walls."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "177/5",
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1117,
+    861,
+    1315,
+    1187
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tiled middles of two halls are missing on 177/5",
+   "text": "The north-east hall and the east hall have a round floor of six-sided tiles in the middle, clear on the texturemap: centres about (1152, 896) and (1280, 1152), radius about 35 px. Here both are plain natural ground. 177/6 draws the same tiled middle in its south-west hall as laid floor (floor-3 there, radius 35). F-01: laid floor has its own colour, and one map can have both. Right: a disc of rm-f-floor_built in each of the two halls, cut out of the natural floor as on 177/6, with no wall line round it. The west hall at (960, 960) has no tiles and stays as it is. Also in: J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both eastern halls of 177/5 have a round laid floor at (1152, 896) and (1280, 1152), on the tiles of the texturemap, in the size and colour of the one on 177/6, with no line round it."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "177/5",
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    971,
+    971,
+    1211,
+    1211
+   ],
+   "ids": [
+    "wall-t9dba5",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four small rooms are circles here and crosses on 177/6 and 177/9",
+   "text": "The small rooms at (1190, 992), (1190, 1056), (992, 1190) and (1056, 1190) are drawn as circles. In the traced walls they are crosses with four short, blunt arms, the same shape as the small rooms of 177/6 and 177/9, which are drawn as crosses. Z-01 wants one style for one kind of thing, and the shape is that of the data, though the game map simplifies it to a circle. Right: the cross with soft corners, as at (858, 992) on 177/6, with the openings to the corridor as they are. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four small rooms of 177/5 are crosses with short arms and soft corners, along the traced walls and like those of 177/6 and 177/9. Their openings are still there."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "177/5",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    875,
+    747,
+    1337,
+    1211
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "wall-t80a06",
+    "wall-tb6e3f",
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "wall-t9dba5",
+    "wall-tc102a"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "177/5 is drawn as natural ground, the other six maps of the palace as built",
+   "text": "Floor and walls here are natural (rm-f-floor_field, rm-s-wall). My earlier finding F001 asked for the opposite on 177/9 and was wrong: I had seen only the bare corridors of three maps then. All nine maps have the same worn stone, but it is a building. mg view shows bands of six-sided tiles and moulded pillars round the oval halls (177/7 at 896,896, yaw 90), tile bands and ornament on the walls (177/1 at 1024,416, yaw 90) and carved doors (177/3 at 1152,896, yaw 270). The corridors repeat one ribbed piece, and the game map draws them straight. So the ground is laid stone (W-01, W-02, F-01), and 177/1, 177/2, 177/3, 177/4, 177/7 and 177/8 are drawn so. Z-01 wants one hand. Right: all floor as rm-f-floor_built, the short way past the passage too, and all walls as rm-s-wall_built: long straight corridors with cut corners, the halls as smooth rounds without the half columns, the small rooms as straight-edged crosses, as on 177/2. The tiled middles then have the same colour as the floor round them and need no shape of their own. The two hall doors at (1152, 960) and (1216, 1152) are 18 px wide, with a short wall on each side, as at (832, 1152) on 177/2. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All floor of 177/5 is laid floor and all walls are built: straight corridors, round halls, straight-edged crosses, as on the other maps. Both hall doors have a short wall on each side, the passage is open and the stair lines meet the walls. No duplicate: F002 was about two missing discs and F003 about the shape of the small rooms, this one is about built or natural for the whole map."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "177/6",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    837,
+    751,
+    1211,
+    1305
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3",
+    "wall-tb7da6",
+    "wall-te8125",
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "177/6 is drawn as natural ground, the other six maps of the palace as built",
+   "text": "Floor and walls here are natural (rm-f-floor_field, rm-s-wall). My earlier finding F001 asked for the opposite on 177/9 and was wrong: I had seen only the bare corridors of three maps then. All nine maps have the same worn stone, but it is a building. mg view shows bands of six-sided tiles and moulded pillars round the oval halls (177/7 at 896,896, yaw 90), tile bands and ornament on the walls (177/1 at 1024,416, yaw 90) and carved doors (177/3 at 1152,896, yaw 270). The corridors repeat one ribbed piece, and the game map draws them straight. So the ground is laid stone (W-01, W-02, F-01), and 177/1, 177/2, 177/3, 177/4, 177/7 and 177/8 are drawn so. Z-01 wants one hand. Right: all floor as rm-f-floor_built, the short way past the passage too, and all walls as rm-s-wall_built: long straight corridors with cut corners, the halls as smooth rounds without the half columns, the small rooms as straight-edged crosses, as on 177/2. The tiled middles then have the same colour as the floor round them and need no shape of their own. The hall door at (896, 1088) is 18 px wide, with a short wall on each side, as at (832, 1152) on 177/2. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All floor of 177/6 is laid floor and all walls are built, with straight corridors, round halls and straight-edged crosses. The hall door has its two short walls, the passage is open and the stair lines meet the walls."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "177/9",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    837,
+    711,
+    1211,
+    1299
+   ],
+   "ids": [
+    "floor-1",
+    "wall-3",
+    "wall-5",
+    "wall-7",
+    "wall-9",
+    "wall-11",
+    "wall-13",
+    "wall-15",
+    "wall-19",
+    "wall-21",
+    "wall-8",
+    "wall-18",
+    "floor-3",
+    "wall-10",
+    "wall-2",
+    "wall-16",
+    "wall-20",
+    "wall-4",
+    "wall-6",
+    "wall-12",
+    "wall-14",
+    "floor-2",
+    "wall-1",
+    "wall-17"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "177/9 is drawn as natural ground, the other six maps of the palace as built",
+   "text": "Floor and walls here are natural (rm-f-floor_field, rm-s-wall). My earlier finding F001 asked for the opposite on 177/9 and was wrong: I had seen only the bare corridors of three maps then. All nine maps have the same worn stone, but it is a building. mg view shows bands of six-sided tiles and moulded pillars round the oval halls (177/7 at 896,896, yaw 90), tile bands and ornament on the walls (177/1 at 1024,416, yaw 90) and carved doors (177/3 at 1152,896, yaw 270). The corridors repeat one ribbed piece, and the game map draws them straight. So the ground is laid stone (W-01, W-02, F-01), and 177/1, 177/2, 177/3, 177/4, 177/7 and 177/8 are drawn so. Z-01 wants one hand. Right: all floor as rm-f-floor_built, the short way past the passage too, and all walls as rm-s-wall_built: long straight corridors with cut corners, the halls as smooth rounds without the half columns, the small rooms as straight-edged crosses, as on 177/2. The tiled middles then have the same colour as the floor round them and need no shape of their own. The hall door at (1152, 832) is 18 px wide, with a short wall on each side, as at (832, 1152) on 177/2. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "177/9 has laid floor and built walls again and matches the other eight maps. The hall door, the small rooms and the passage are open and the stair lines meet the walls. No duplicate: F001 asked for the opposite, natural ground, and was my mistake. It stays closed and must not be opened again."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "177/3",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    972,
+    839,
+    1076,
+    1209
+   ],
+   "ids": [
+    "wall-7",
+    "wall-9",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The small rooms of 177/3 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (992, 854), (1056, 854), (992, 1190) and (1056, 1190) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four small rooms of 177/3 are straight-edged crosses after the traced walls, like those of 177/2, and their openings to the corridor are still there."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "177/4",
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    843,
+    1165,
+    1077,
+    1211
+   ],
+   "ids": [
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "wall-17",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The small rooms of 177/4 are rounds, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (864, 1190), (928, 1190), (992, 1190) and (1056, 1190) are drawn as rounds. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four small rooms of 177/4 are straight-edged crosses after the traced walls, like those of 177/2, and their openings to the corridor are still there. The ends of the arms come to a slight point, as in the data."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "177/7",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    838,
+    908,
+    1210,
+    1210
+   ],
+   "ids": [
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-29",
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-33",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The small rooms of 177/7 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (992, 936), (1056, 936), (992, 1190), (1056, 1190), (856, 992), (856, 1056), (1190, 992) and (1190, 1056) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The eight small rooms of 177/7 are straight-edged crosses after the traced walls, like those of 177/2, and their openings to the corridor are still there."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "177/8",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    838,
+    908,
+    1210,
+    1210
+   ],
+   "ids": [
+    "wall-4",
+    "wall-5",
+    "wall-7",
+    "wall-9",
+    "wall-10",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The small rooms of 177/8 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (992, 936), (1056, 936), (992, 1190), (1056, 1190), (856, 992), (856, 1056), (1190, 992) and (1190, 1056) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The eight small rooms of 177/8 are straight-edged crosses after the traced walls, like those of 177/2, and their openings to the corridor are still there. The ends of the arms come to a slight point, as in the data."
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "177/7",
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    1131,
+    810,
+    1173,
+    846
+   ],
+   "ids": [
+    "floor-2",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The way to 177/1 ends square and does not fade out",
+   "text": "Both walls of the stairs stop square at y 832, and a pale patch of floor without sides lies past them. On 177/2 to 177/6 and 177/9 the walls run on and fade out with the floor (E-02, E-03). The oval hall below leaves no room for 32 px. Right: as on 177/3, where the hall is as close: let floor-2 begin inside the stairs, about 20 px before the edge, so that its floor and both walls fade out together before the hall. Do not touch the hall's wall.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The floor and both walls now fade out together past the edge, before the oval hall, as on 177/3. The hall's wall is whole."
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "177/8",
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    875,
+    810,
+    917,
+    848
+   ],
+   "ids": [
+    "floor-2",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The way to 177/1 ends square and does not fade out",
+   "text": "Both walls of the stairs stop square at y 832, and a pale patch of floor without sides lies past them. On 177/2 to 177/6 and 177/9 the walls run on and fade out with the floor (E-02, E-03). The oval hall below leaves no room for 32 px. Right: as on 177/3, where the hall is as close: let floor-2 begin inside the stairs, about 20 px before the edge, so that its floor and both walls fade out together before the hall. Do not touch the hall's wall.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The floor and both walls now fade out together past the edge, before the oval hall, as on 177/3. The hall's wall is whole."
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "177/8",
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    948,
+    870,
+    1100,
+    1178
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-10",
+    "wall-11",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "Four doorways of the oval halls are as wide as the corridor",
+   "text": "At (960, 896), (1088, 896), (960, 1152) and (1088, 1152) the corridor runs into the oval hall at its full width, 29 px. The texturemap shows a doorway between posts there, about 12 px wide, and 177/7, which has the same four halls, draws it so. R-06: a doorway has its true width, also where the game map draws it as wide as the corridor. Right: a narrow neck at each of the four, as at (960, 896) on 177/7. The doorways to the north-south corridors on this map are already narrowed. Also in: I-7, H-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four doorways are necks about 12 px wide now, as on 177/7. The 20 px necks to the north-south corridors can stay: they already read as doorways."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "177/1",
+  "177/2",
+  "177/3",
+  "177/4",
+  "177/5",
+  "177/6",
+  "177/7",
+  "177/8",
+  "177/9"
+ ]
+}

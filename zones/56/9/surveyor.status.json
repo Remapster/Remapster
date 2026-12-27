@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.987, under-decks 0.985; all floor 0.985); marked not floor, in none of these shares: 33.1 m.u.² of reached floor: caves.ops[1] 16.7 (tops of rock columns (35 to 36) and ledges over the tunnel mouths (30 to 33), 15 yalms over any way: nobody gets there); caves.ops[2] 16.3 (tops at 22 of three tall rocks standing on ground at 3 to 5: nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "`caves` is the map as people see it, with the two rope bridges and the storehouse decks. `under-decks` is the same map without them, for the floor and lines below. Take only that from it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-banks",
+   "text": "Both big halls have two heights: ground at 4 to 8 with water at -1 in its pools, and high banks at about 15 where the tunnels come in. The wall lines show only bits of the edges of these banks; the game map draws them as walls. See `mg extract view --trim caves --kind depth`. In the west hall the banks are, in map units, about: west (194-210, 273-286), north-east (206-222, 257-270), north of the east pool (226-239, 274-290), south (209-223, 286-303). In the north-east hall: west (290-300, 225-239) and east (308-318, 225-239).",
+   "applies_to": {
+    "box": [
+     193,
+     209,
+     320,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridges",
+   "text": "Two rope bridges at 13.1 over the low ground join the high banks: one north to south at x 208, y 267 to 277, one west to east at y 288, x 219 to 229. The game map draws both. The data has a trap door in the middle of each (_jkk at 208, 272 and _jkl at 224, 288): plain bridge floor.",
+   "applies_to": {
+    "box": [
+     204,
+     260,
+     235,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storehouse",
+   "text": "In the storehouse two wooden decks at 19.2 (x 178-181.5 and 186.5-190, y 259-264) lie over floor at 15.4 to 16.9 behind bars. One stairway on the south side of each leads up (y 264-266). The small shapes on and under them are crates, chests and barrels, no walls. The game map shows the hall only.",
+   "applies_to": {
+    "box": [
+     177,
+     257,
+     191,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Dark bars across the way are gates, no walls: an open one at (184, 272), closed ones, doors _jk8 at (190.5, 280) and _jk9 at (216, 305.5). Keep the way open at all three. The small rings beside them are gaps behind the gate frames. The gate frame at (256, 264), door _1kv, is an opening too.",
+   "applies_to": {
+    "box": [
+     182,
+     262,
+     258,
+     308
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-ends",
+   "text": "The tunnels go on to other maps at (184, 223), (232, 223) and (352, 248). The preview draws a line across the end at some of them: it is the end of the data; leave it open.",
+   "applies_to": {
+    "box": [
+     180,
+     220,
+     353,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks",
+   "text": "Rings on the floor of the halls, as at (212, 254), (301, 218), (247, 287), (203, 291) and (308, 243), are standing rocks and columns, cut about 3 yalms over the ground. Low wrecks and planks in the pools are clutter.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed from the picture: the cave ceilings, with the bushes on the rock high in the halls. No floor is lost. The game map draws none of them. The halls get smaller by the slope of their rock walls: the edge is now the foot of the wall.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   },
+   "outputs": {
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5"
+   }
+  }
+ ]
+}

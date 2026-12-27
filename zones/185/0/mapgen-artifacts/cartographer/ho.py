@@ -1,41 +1,42 @@
 import json
-R=["decorator","reviewer"]
-def e(i,t,b,f=R,**k): return dict(id=i,**({"for":f} if f else {}),text=t,applies_to={"box":b},**k)
-H=[
-e("no-exits","The map has no exit: all four of the original are gone, so the whole town counts as one island. Place no exit labels, arrows or Residential Area label.",[244,540,1720,1425],meant=True),
-e("rooms-gone","The 16 house interiors of the original are gone here: their doors are shut and the data has no floor behind them. Their outlines are removed and the street wall runs on across each door. Leave out room names, leaders and counters that pointed into them; the porch at a door is still there.",[172,650,1725,1130]),
-e("westgate-shut","The way out of Westgate is closed with a wall where the walkable floor ends. The tunnel behind it stays, with paler lines, as the game map draws it and nobody can reach it. The first pieces of its sides are at half opacity; the dashed rest is drawn by compose at its usual strength.",[740,1240,820,1306],meant=True),
-e("eastgate-shut","The same as westgate-shut, mirrored.",[1484,1240,1564,1306],meant=True),
-e("north-gate-shut","The way north out of Victory Square is closed with a wall at y 928; the walkable floor ends at y 934. The way behind it stays with paler lines, as at Westgate.",[1134,860,1170,932],meant=True),
-e("residential-shut","The exit to the Residential Area is gone. The wall runs across the opening, where the walkable floor ends within 5 px, and the short strip past it is removed. The game map and the data show a street beyond; nobody reaches it and the original leaves it out too.",[1650,540,1700,590]),
-e("guild-stairs","The Tanners' Guild is gone, but the stairwell from the street up to the walkway is still there and walkable. Its back wall is new ground of the event and closes where the guild's door was. The flight goes from the space at (550, 1015) down-left to (512, 1025) and back up to (535, 995).",[500,985,570,1042]),
-e("tavern-front","The tavern's room is gone; a wall on its front closes the balcony at the back. The balcony stays.",[1405,690,1490,775]),
-e("stable-unchanged","The table lists new ground at (1100, 1388) and (1048, 1344). The first is the dark inside of the stable, behind a shut door: the game map fills that building with gold, so it has no outline (R-06). The second is a small niche at the wall, too small to draw. Both stay as in the original.",[1045,1340,1180,1475]),
-e("walkways-cut-off","Not sure: the walkways at these houses had no stairs of their own that I could find, only the doors of rooms that are now gone: (667, 1041), (499, 847), (757, 781), (1434, 866) and the tavern balcony (1424, 708). Players may not reach them any more. The brief does not list them as unreached, so their lines keep full strength (F-03 not applied).",[499,708,1484,1062],["reviewer"]),
-]
-json.dump(H,open('out/handoff.json','w'),indent=1)
+h=json.load(open('out/handoff.json')); d={e['id']:e for e in h}
+d['no-exits']['text']="The map has no exit: all four of the original are gone. Place no exit labels, arrows or Residential Area label."
+d['westgate-shut'].update(text="The way out of Westgate is closed and ends at the wall where the walkable floor ends, from (800, 1244) to (817, 1261). The tunnel behind it is left out: no floor, no pale or dashed sides (E-11). The game map still shows its mouth. Decorator: leave out any stairs, names or marks behind the wall.",applies_to={"box":[676,1240,820,1308]})
+d['eastgate-shut'].update(text="The same as westgate-shut, mirrored: the wall runs from (1504, 1244) to (1487, 1261), and nothing is drawn behind it (E-11).",applies_to={"box":[1484,1240,1628,1308]})
+d['north-gate-shut'].update(text="The way north out of Victory Square is closed with a wall at y 928; the walkable floor ends at y 934. Nothing is drawn behind it (E-11). The raised ground on both sides of the gate, y 934 to 960, lies in the open on the square's side and stays. Decorator: leave out any stairs or names north of the wall.",applies_to={"box":[1100,760,1204,962]})
+for i in ('westgate-shut','eastgate-shut','north-gate-shut','no-exits'): d[i].pop('meant',None)
+d['residential-shut']['text']="The exit to the Residential Area is gone. The wall runs across the opening; the walkable floor ends within about 10 px of it. The game map and the data show a street beyond; nobody reaches it, so it is left out (E-11)."
+d['guild-stairs']['text']+=" The edge of the upper landing (8.85 yalm) now runs on from (540, 1018) to (554, 1026), for F001. The small closed corner south-west of it, round (546, 1027), is the lower hall at 1 yalm, which goes on under the landing: it is meant, and is no room."
+d['walkways-cut-off']['text']="Not sure: the walkways at these houses had no stairs of their own that I could find, only the doors of rooms that are now gone: (667, 1041), (499, 847), (757, 781), (1434, 866) and the tavern balcony (1424, 708). Players may not reach them any more. They hang over the open street, on this side of every closing, so I did not apply E-11 and left them as drawn, as the surveyor's note walkways-without-stairs asks. The reviewer or the editors decide."
+json.dump(h,open('out/handoff.json','w'),indent=2,ensure_ascii=False)
+json.dump([{"id":"F001","reply":"fixed","text":"The landing's edge now runs on from (540, 1018) in one straight line to (554, 1026), where it ends on wall-46. mg view gives 1 yalm for the floor south-west of it and 8.85 for the landing. The flights, wall-46 and floor-41 are as they were.","changed":["wall-16"]}],open('out/replies.json','w'),indent=2)
 open('out/report.md','w').write("""# Cartographer, r0, map 185/0
 
-No feedback and no findings. The drawing is the original's (230/0); only the places in the brief's table and the exits are changed.
+For the ticket #350 (E-11) and the finding F001. No feedback. The rest of the drawing is as it was.
 
 ## Changed
 
-| table row | what I did |
+| where | what I did |
 |---|---|
-| 1 (Tanners' Guild) | Room removed. The stairwell from the street to the walkway stays; its back wall is closed, on the event's own wall line. |
-| 2, 4 to 16, 18 (houses, manor, tavern) | Rooms removed. The street wall runs on across each door. The tavern has a new wall along its front. |
-| 19, 21 (Westgate, Eastgate) and 20 (north) | A wall across the way where the walkable floor ends. The way behind stays, its side walls at half opacity. |
-| 22 (Residential Area) | A wall across the opening; the short strip past it is removed. |
+| Westgate, F-10 | The tunnel behind the closed gate is gone: its floor and the two paler walls. The wall across the gate stays and joins the walls beside it. |
+| Eastgate, L-10 | The same, mirrored. |
+| Victory Square, I-7 | The way north is gone behind the wall at y 928: its floor, the piece of the square's floor that reached into it, and the two paler walls. |
+| Stairwell, D-8 (F001) | The edge of the upper landing runs on from (540, 1018) to wall-46 at (554, 1026). |
 
-## Left as it was
+No line on the map is paler now, and no floor lies past an exit.
 
-- Row 3: the inside of the stable, behind a shut door. The game map fills the building with gold (R-06).
-- Row 17: a niche too small to draw.
+## Looked at and left
+
+- Residential Area, M-4: the wall already closes the opening and nothing is drawn behind it. The walkable floor reaches up to about 10 px past the wall, uneven like a rough edge; the wall stays on the line of the original.
+- The raised ground on both sides of the north gate: nobody walks there, but it lies in the open on the square's side.
+- The houses: their rooms were taken out in the last run.
 
 ## Not sure
 
-- Five walkways seem to have been reached only through houses that are gone. The brief does not call them unreached, so their lines are not paler. If the reviewer agrees that nobody gets there, they need `data-unreached`.
-- compose draws the dashed sides of the three closed ways at its usual strength, so they look darker than the half-opacity pieces beside them. I found no way to change that from the drawing: longer side walls of my own were drawn over with the same dashes.
-- `svgq reach` counts the town and the three ways as islands, as there is no exit. `handoff.json` marks them as meant.
-- The 12 loose ends lint names were there in the original.
+- Four walkways, at (667, 1041), (499, 847), (757, 781) and (1434, 866), and the tavern balcony at (1424, 708) seem to have been reached only through houses that are shut here. They hang over the open street, so I did not count them as land behind a closing. If the editors see it otherwise, they go too.
+- `svgq finish` lists 26 drops beside walked floor with no line that the original does not have. I looked at the list, not at each spot. The ticket asks to leave the rest, so I drew none.
+
+## For compose
+
+F002 is about the dashes behind the closed gates. Those dashes are gone with the floor they ran along.
 """)

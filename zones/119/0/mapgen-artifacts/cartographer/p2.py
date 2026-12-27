@@ -1,0 +1,5 @@
+s=open('scratch/build.py').read()
+s=s.replace("box(700,1521,840,1562)","Polygon([(700,1521),(840,1521),(840,1608),(700,1468)])",1).replace("box(700,1500,840,1562)","Polygon([(700,1521),(840,1521),(840,1608),(700,1468)])")
+s=s.replace("box(1517,462,1660,535)","Polygon([(1517,401),(1651,535),(1517,535)])")
+s=s.replace("B=unary_union(list(cut.values()))","B=unary_union(list(cut.values())+[box(700,1521,840,1610),box(1517,430,1660,535)])")
+open('scratch/build.py','w').write(s)

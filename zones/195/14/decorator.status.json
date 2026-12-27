@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "42f0fed6098891c37979ab9c2e694b6ee607172d",
+    "edges.geojson": "6b5a20ba1fbe21c9166c3670d9db7a88039654b5",
+    "features.geojson": "cfb25b8e1419fea25ae7934237d8e1b629653786",
+    "frame.json": "b636e584c6ee7c56347b7096d46b94e6aefa2175",
+    "trim.json": "0fb644b2d51c66c2747dcb782cebed5baed26b1b",
+    "walkable.geojson": "7cb171bcf8c8c5d2ee01cc1d2be74100c8bfe868"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine-drawn",
+   "text": "The small shape in the middle of the round chamber is the tall stone machine, which nobody walks on. The game map does not draw it. It is drawn on purpose as a decoration (L-03), from its foot in the texture map and the height map, a little simplified.",
+   "applies_to": {
+    "box": [
+     1362,
+     1621,
+     1385,
+     1643
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name here, the brief lists no exits, and a passage to another map of the zone gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     1344,
+     1580,
+     1528,
+     1664
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "42f0fed6098891c37979ab9c2e694b6ee607172d",
+    "edges.geojson": "6b5a20ba1fbe21c9166c3670d9db7a88039654b5",
+    "features.geojson": "cfb25b8e1419fea25ae7934237d8e1b629653786",
+    "frame.json": "b636e584c6ee7c56347b7096d46b94e6aefa2175",
+    "trim.json": "0fb644b2d51c66c2747dcb782cebed5baed26b1b",
+    "walkable.geojson": "7cb171bcf8c8c5d2ee01cc1d2be74100c8bfe868"
+   },
+   "outputs": {
+    "decor.svg": "eec514e91e3d913ceefba0fb3c671e42465a6bd1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

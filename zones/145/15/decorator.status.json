@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,28 @@
     "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
     "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ec7f31fb8c200d35c14e4e841a69b9a64546b09a",
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names-on-game-map",
-   "text": "labels.json is empty on purpose. The game map names nothing here but the zone, in its title banner, which is not built yet; the brief lists no exits, and a passage never says which map it leads to.",
    "applies_to": {
     "box": [
      704,
@@ -47,6 +63,8 @@
      1104
     ]
    },
+   "id": "no-names-on-game-map",
+   "text": "labels.json is empty on purpose. The game map names nothing here but the zone, in its title banner, which is not built yet; the brief lists no exits, and a passage never says which map it leads to.",
    "for": [
     "reviewer"
    ],
@@ -55,8 +73,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "chamber-decor-moved-in",
-   "text": "The baskets and pots of the west chamber stand 1 to 4 px further in than in the texture map, and the rock at (931, 854) 3 px further south, so that they keep clear of the uneven wall line. One pot between the baskets and the small baskets are left out: too small to read. The game map draws none of these; they show why nobody walks there.",
    "applies_to": {
     "box": [
      780,
@@ -65,12 +81,50 @@
      860
     ]
    },
+   "id": "chamber-decor-moved-in",
+   "text": "The baskets and pots of the west chamber stand 1 to 5 px further in than in the texture map, and the rock at (931, 854) 3 px further south, so that they keep clear of the uneven wall line. The baskets are a little smaller than they are, so that a gap shows between them. One pot between the baskets and the small baskets are left out: too small to read. The game map draws none of these; they show why nobody walks there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slopes-no-stairs",
+   "text": "No stairs on purpose (F-08). The height map climbs about 9 yalm in three passages, but the texture shows no lines across the climb: they are ramps and stay plain floor.",
+   "applies_to": {
+    "box": [
+     768,
+     920,
+     1216,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bend-ledges-no-arrow",
+   "text": "The two short ledges in the bends have no red arrow (E-09) on purpose: they end in the open, and people walk round them both ways, so neither is a one-way drop.",
+   "applies_to": {
+    "box": [
+     924,
+     898,
+     1060,
+     922
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -88,6 +142,23 @@
    },
    "outputs": {
     "decor.svg": "81bb1ad9b848239b090882a28a4d9ab71f3a162f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ec7f31fb8c200d35c14e4e841a69b9a64546b09a",
+    "edges.geojson": "4f70ca573e3a3c3e89f9afa8787af8710377f98c",
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "trim.json": "530c270d3fdd79615f418b7633b1b6b314346d78",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   },
+   "outputs": {
+    "decor.svg": "3d7ce26e7895a24193f90b8c524e5f95d58af58d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+    "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+    "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+    "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+    "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "separate-caves",
+   "text": "The map is three caves that do not join on this map: northwest (exit z464), central (z466 and z468) and east (z460 and z462). svgq reach therefore calls z460, z462 and z464 not reachable from the others. That is so in the data and on the game map.",
+   "applies_to": {
+    "box": [
+     656,
+     656,
+     1412,
+     1392
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tube-northeast",
+   "meant": true,
+   "text": "The northeast half of the broken tube. Its line is closed at the nose, where a broken piece blocks the mouth, and the floor inside is drawn as floor nobody walks. No path reaches it in the data.",
+   "applies_to": {
+    "box": [
+     710,
+     768,
+     746,
+     804
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tube-southwest",
+   "text": "Two free lines from the west rock wall are the sides of the southwest half of the broken tube. It is open at its east end and people can walk in. The way between the north and south of the chamber is the break between the two halves. The game map leaves this blank; a landmark could make clear that both halves are one tube.",
+   "applies_to": {
+    "box": [
+     664,
+     798,
+     706,
+     838
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crystals",
+   "text": "A clump of tall green crystals on black ground, about 12 px wide round (702,752), which people walk round. The black ground itself is walkable, no water and no hole. I left plain floor.",
+   "applies_to": {
+    "box": [
+     694,
+     745,
+     710,
+     759
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-one-way",
+   "text": "ledge-t47cac is a drop of about 5 yalm from the west and south side down to the northeast side, with no way back up. It parts the way from z462 (high side) from the way to z460 (low side), so it wants the one-way arrow of E-09.",
+   "applies_to": {
+    "box": [
+     1238,
+     778,
+     1272,
+     820
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stalagmites",
+   "text": "The 11 small closed outlines in the east hall are stalagmites, rock pillars 8 to 17 yalm high, so the floor is cut out there and they have no hole mark. The brief lists most of them as floor nobody walks; I followed the surveyor's note on what they are.",
+   "applies_to": {
+    "box": [
+     1250,
+     866,
+     1374,
+     994
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "altar",
+   "text": "An altar on a low step stands in the east end chamber round (1134,1000). I left plain floor and no line.",
+   "applies_to": {
+    "box": [
+     1126,
+     992,
+     1142,
+     1008
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways",
+   "text": "Each exit's zone line lies before the last bend of its tunnel. The floor past it is on context and follows the bend to the end of the data, as the game map draws it, so the drawn way ends round the corner from the exit point.",
+   "applies_to": {
+    "box": [
+     888,
+     656,
+     1412,
+     1392
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+    "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+    "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+    "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+    "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+   },
+   "outputs": {
+    "drawing.svg": "68f65b6815859f4468d6222c1b27c1c017276236"
+   }
+  }
+ ]
+}

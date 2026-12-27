@@ -1,0 +1,135 @@
+{
+ "format": "remapster-findings/2",
+ "map": "208/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:35Z",
+   "reviewed": {
+    "decor.svg": "7035049703c1e01bcd803e5a20ebaa8d68cadfb5",
+    "drawing.svg": "6c90c673fe1ab493b701376d8ecb5730f41314ff",
+    "labels.json": "f333312f56e7e431970e32ed238c1ce6556e313a",
+    "map.svg": "72ae715dcbdd20a01cbade231beff3cdfa834053"
+   },
+   "coverage": {
+    "I-5": "the corridor runs on past the exit and fades out, dashed under rock; both walls straight and joined",
+    "J-5": "the corridor turns south with clean corners, as on the game map",
+    "I-6": "door _5sh is open at its true width, corridor joins the hall",
+    "J-6": "door _5s9 open, the hall's shoulders meet the corridor, the plate lies in the middle",
+    "H-6": "hall corner clean, plate at its place in the texture",
+    "G-7": "corridor straight, pilaster notches left out as W-07 asks",
+    "H-7": "door _5sa open at its true width; the slanted corridor joins the hall, corners closed",
+    "K-6": "hall corner square and closed; the pedestals inside are small and rightly without lines",
+    "L-6": "hall corner closed, nothing missing",
+    "K-7": "hall corner closed, plain floor",
+    "L-7": "door _5sg open at its true width, the slanted corridor joins it as in the height map",
+    "E-7": "the tunnel's bend follows the rock, lines uneven, darker edge along the walls as F-01 has it",
+    "F-7": "tunnel mouth meets the chamber's wall on both sides, door _5si open; the sand in the chamber lies inside built walls, laid floor is fine",
+    "E-8": "tunnel walls run past the rocks and roots as on the game map, no gap",
+    "I-7": "hall corner closed",
+    "J-7": "long arm of the cross hall straight on both sides; cracks and one rubble heap at the wall need no line",
+    "I-8": "west arm straight, both walls reach the crossing; rubble left out rightly",
+    "J-8": "the crossing is open on all four sides, corners sharp",
+    "D-8": "the tunnel runs on past the exit and fades, its sides dashed under rock; the arrow starts at its open end and touches nothing",
+    "H-8": "west end of the cross hall closed, door _5sb open under the plate, corridor starts clean",
+    "H-9": "door _5sj open into the southwest hall, slanted corridor as in the height map",
+    "K-8": "east arm straight, rubble and cracks at the walls rightly without lines",
+    "L-8": "east end closed, door _5s7 open over the plate",
+    "K-9": "hall corner closed, pedestals left out as small things",
+    "L-9": "hall corner closed, nothing missing",
+    "I-9": "hall corner closed",
+    "I-10": "hall corner closed, plate at its place in the height map",
+    "J-9": "south arm straight on both sides, cracks need no line",
+    "J-10": "south end closed, door _5s8 open beside the plate",
+    "H-10": "door _5sc open, corridor slants southwest as in the data",
+    "G-11": "south chamber closed but for door _5sk, which is open at its true width",
+    "H-11": "corridor corner closed; the rubble at its outer wall needs no line",
+    "K-10": "door _5sf open, corridor joins the hall as in the height map",
+    "L-10": "hall corner closed, nothing missing"
+   },
+   "summary": "The map shows the whole cave: tunnel, corridors, halls and chambers have the shapes of the data and the composition of the game map. Both exits and all 12 doors are open, walls join, labels are clear. Nothing to change."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:01Z",
+   "reviewed": {
+    "decor.svg": "7035049703c1e01bcd803e5a20ebaa8d68cadfb5",
+    "drawing.svg": "5154479f3626e62cbe3d0d1f606e7e423c62a723",
+    "labels.json": "f333312f56e7e431970e32ed238c1ce6556e313a",
+    "map.svg": "eb3d81e03ea2ff87d51b7aac68ccce52b41d3c35"
+   },
+   "coverage": {
+    "I-5": "both walls run on solid past the exit and fade with the floor, no seam (F001)",
+    "J-5": "unchanged, corners clean",
+    "I-6": "unchanged, door _5sh open",
+    "J-6": "unchanged, door _5s9 open, plate in place",
+    "D-8": "both tunnel walls run on solid past the exit and fade with the ground, no seam (F001)",
+    "E-7": "the wall line shifted by a hair when compose redrew it; still on the rock, no gap",
+    "E-8": "wall line redrawn by a hair, bend and walls whole",
+    "F-7": "the tunnel's walls still meet the chamber on both sides, door _5si open",
+    "G-7": "unchanged, corridor straight",
+    "H-6": "unchanged, hall corner clean, plate in place"
+   },
+   "summary": "The walls past both exits now run on solid and fade out. Nothing else changed but a hair's shift in the tunnel's wall lines. The map is whole and clear, with nothing left to change."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered=\"no\" is set on floor-4 and floor-2. The walls past both exits now go on solid and fade out, as on the other maps of the zone.",
+     "changed": [
+      "floor-4",
+      "floor-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At both exits (I-5 and D-8) the walls go on solid past the exit and fade out with the floor, with no dashes and no seam."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-5",
+   "box": [
+    1092,
+    622,
+    1140,
+    658
+   ],
+   "ids": [
+    "floor-4",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways past the exits are dashed",
+   "text": "Past the exits the walls are drawn solid and fading on maps 1, 4, 6, 7 and 8, and dashed here, though the ways are of the same kind: roofed corridors and tunnels that run on, with nothing more over them than over the rest of the map. The game map draws the ways on in solid lines too, where it shows them. One zone has one style for this (Z-01, E-02). Right: data-covered=\"no\" on floor-4 and floor-2. Also in: D-8.",
+   "status": "fixed"
+  }
+ ]
+}

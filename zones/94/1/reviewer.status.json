@@ -1,0 +1,232 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b2bf6f3940ee56a1518f944593b7928bf659a632",
+      "drawing.svg": "f7b818d291967f73b058f85aefda14dda34c357c",
+      "labels.json": "bd66d202d25763e5114dc2078c44e6b13c3b2cf5",
+      "map.svg": "ccfd58ea634860f4b259169b11a2a627a2c05b10"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "L-11/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The arch closes the way to the Residential Area"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The Optistery's leader runs along the street's edge"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "L-11/d1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The gate wall lacks its outermost east tower"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-11/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The front terrace has lost its two bays"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "028c7419dd8dfa2d252f4abfc4d2f35d78e728b8",
+      "drawing.svg": "76dcc1a68882984bc41fd99d2f937e1643f31772",
+      "labels.json": "f3c8ff86530c52a5c70dce843c18548784026a9b",
+      "map.svg": "60c65ed18a2e8ef4bf0a1e4dcc73aead1d54a9c9"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     },
+     "cartographer": {
+      "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     },
+     "decorator": {
+      "drawing.svg": "76dcc1a68882984bc41fd99d2f937e1643f31772",
+      "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "95da9d9fe46135011acc3f6f73e81b9299b34937",
+      "drawing.svg": "a059f4929813d165ee4c6a2519c28c0fdfcfee6a",
+      "labels.json": "f3c8ff86530c52a5c70dce843c18548784026a9b",
+      "map.svg": "be686d814a05da539354f0a1b1cd90decdb53bdd"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "data",
+       "cell": "K-14",
+       "severity": "low",
+       "category": "design",
+       "title": "The name Blacktea River stands far from the river"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "K-11/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "A sliver of ground shows inside the westernmost gate tower"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     },
+     "cartographer": {
+      "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     },
+     "decorator": {
+      "drawing.svg": "a059f4929813d165ee4c6a2519c28c0fdfcfee6a",
+      "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}
