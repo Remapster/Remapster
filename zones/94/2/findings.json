@@ -155,6 +155,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The beds have no line along the wall any more: the green reaches the wall's inner edge, and the thin brown edge is a line of its own on the west and south side only, with its ends at the wall. decor-check lists both beds because the green runs half a px under the wall's inner edge on purpose, so that no gap shows.",
+     "changed": [
+      "garden.lakeside",
+      "garden.lakeside-edge",
+      "garden.rhinostery",
+      "garden.rhinostery-edge"
+     ]
     }
    ]
   },
@@ -185,6 +198,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader goes straight up from the dot at x 1264 and bends at y 745, 16 px from the bed. Label and dot stand where they were.",
+     "changed": [
+      "building.rhinostery"
+     ]
     }
    ]
   },
@@ -203,6 +226,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "water.pond is rm-f-water now, the colour of the Blacktea River. Its shape and id are unchanged.",
+     "changed": [
+      "water.pond"
      ]
     }
    ],
@@ -238,6 +271,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Four eight-sided towers, 18 px wide, rm-f-paper rm-s-building, stand at the four places given. The walls and their openings are unchanged. They are drawn whole: where they reach past the street's edge, the texture and height maps show the tower itself, not floor people walk on.",
+     "changed": [
+      "west-gate-north",
+      "west-gate-south",
+      "south-gate-west",
+      "south-gate-east"
      ]
     }
    ],
