@@ -1,6 +1,10 @@
-# Cartographer's report, 55/7 Ilrusi Atoll, r0
+# Cartographer's report, 55/7 Ilrusi Atoll, r1
 
-No remarks and no findings in this round.
+## This round
+- F002, fixed: the east mouth is the 13 px gap between the two rocks, and the coast follows their west foot.
+- F001, fixed: two ledges at the wreck's stern platform, open at the stairs between them.
+
+The rest is as in r0.
 
 ## Drawn
 - The coast and the cliffs as natural walls, the caves with their rock pillars, the islets, seven plank bridges, and the wreck with its gangway as built floor. The 13 great rocks are closed rings drawn from the texture, not from the square traced lines.
@@ -16,3 +20,4 @@ No remarks and no findings in this round.
 - The passages. The game map closes all of them; the brief lists walkable ways, so they are open (E-01). If they are shut during the Assault, they should be closed.
 - The line of the coast west of x 682: it is from the game map only.
 - Whether the small rock at (1040,1023) is the ring the game map has at about (1023,995).
+- The third rock in the east mouth: taken for the closing rock of door _1jr from the 3D view, not from a named object.
