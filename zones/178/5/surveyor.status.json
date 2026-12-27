@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.992; all floor 0.992); marked not floor, in none of these shares: 226.8 m.u.² of reached floor: halls.ops[1] 226.8 (tops of rock knobs on the walls, of the four gate arches and of the arms of the warp devices, 4 to 8 yalms over the floor; the highest floor people walk on, the warp platforms, is at 101.5); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6b62054175b2438170224c5ff544937ce7a52327",
+    "frame.json": "f67825a3fafab21b87bede509a4f1b3017c6fd5d",
+    "walkable.geojson": "8d6af3e68e684bac695c2d9b6187a4270f39d8dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "One trim, halls, shows everything: two mirrored halls, each with a corridor to a round chamber in the north and one in the south. All floor people walk on is one storey, 99.4 to 101.5 yalms. The upper-level pieces P28 to P866 in the brief are tops of rock knobs, gate arches and warp device arms: no bridge or balcony, draw none of them as floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corner-pools",
+   "text": "The eight dark arms at the corners of the halls are basins about 3 yalms under the hall floor. The data flags them as water, although the brief's table says the game map shows none; the game map does fill all eight with grey-green inside an outline. I take them for pools. The small floor pieces at their outer ends (96.4 to 96.9 yalms) lie at the bottom behind a honeycomb grille: draw no walkway there. The traced lines are missing along parts of the outer arms, mostly the north-west ones: take the outline from the texture and height pictures.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platforms",
+   "text": "In each north chamber stands a round platform, 2 yalms high, with a ramp towards the corridor (from the west in the west chamber, from the east in the east one). The mesh is called zil_warp. The game map draws it, and it stays in the trim. The small arms round it are ornaments.",
+   "applies_to": {
+    "box": [
+     226,
+     193,
+     286,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-arches",
+   "text": "Gate arches (be_gate01) cross the four corridors at (208, 224), (304, 224), (208, 320) and (304, 320) in map units. The trim cuts their upper part; what is left are two small feet at the sides. The way through is open: no wall across it. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "Four pillars stand in each hall, about 2 map units wide, at (197, 261), (219, 261), (197, 283), (219, 283) and 96 further east in the other hall. The cut opens them, so they show only as faint rings with floor inside, and no wall line is traced round them. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-way-out",
+   "text": "The data has no exit and no floor joining the two halls or leaving this map. The walls of all four round chambers are closed except at their corridor.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6b62054175b2438170224c5ff544937ce7a52327",
+    "frame.json": "f67825a3fafab21b87bede509a4f1b3017c6fd5d",
+    "walkable.geojson": "8d6af3e68e684bac695c2d9b6187a4270f39d8dc"
+   },
+   "outputs": {
+    "trim.json": "700f24272deca8211859d9f023d06a9c237ede99"
+   }
+  }
+ ]
+}
