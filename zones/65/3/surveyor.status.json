@@ -1,0 +1,271 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (camp 0.995, under-bridges 0.995; all floor 0.995); marked not floor, in none of these shares: 303.8 m.u.² of reached floor: camp.ops[2] 111.7 (west court: tops of the court wall and the closed stilt houses, 7 yalm or more over the terraces, no way up); camp.ops[3] 144.6 (east court: tops of the court wall, the closed stilt houses and the hilltop in the middle, no way up); camp.ops[4] 47.5 (skin canopies on a pole, stall awnings and the tops of two jar cages); under-bridges.ops[4] 111.7 (west court: tops of the court wall and the closed stilt houses, 7 yalm or more over the terraces, no way up); under-bridges.ops[5] 144.6 (east court: tops of the court wall, the closed stilt houses and the hilltop in the middle, no way up); under-bridges.ops[6] 47.5 (skin canopies on a pole, stall awnings and the tops of two jar cages); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "camp shows the map with its bridges. A wall line both trims share stands in the preview of only one, so look at the lines of both: most of those round the west cave are in under-bridges. under-bridges shows the same map without them: use it only for the ground, banks and terrace edges below a bridge.",
+   "applies_to": {
+    "box": [
+     149,
+     197,
+     363,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridges",
+   "text": "Plank bridges and a platform on posts in the east court, about 8 yalm over the ground: from the terrace at (287,247) west to (280,247), then south to the platform at (280,256), which ends there; and from the terrace at (289,249) south to the shelf of the hill at (289,259). Ground and stream run on below.",
+   "applies_to": {
+    "box": [
+     278,
+     246,
+     290,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-trunks",
+   "text": "17 short trunk bridges, about 3 by 1 map units, cross the gaps between the terraces along the court walls. They are floor. Below them is lower ground of the court; the one at (193,263) crosses the end of the stream. The brief lists only some of them as upper level.",
+   "applies_to": {
+    "box": [
+     189,
+     229,
+     307,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-head-slivers",
+   "text": "In under-bridges, white slivers at (286.5,247.5), (289,259) and (192.5,263) and the lines round them come from the trim, not from the ground: take those spots from camp.",
+   "applies_to": {
+    "box": [
+     191,
+     246,
+     290,
+     265
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stilt-houses",
+   "text": "Four stilt houses, at (224,225), (224,254), (266,248) and (288,286), are cut away 4 yalm over the terrace. Their wings hang 8 yalm over the terrace and hide floor; their upper floors and roofs are marked as not floor. The double doors looked shut in the 3D views and the brief lists no door there. The floor the picture shows behind the front wall is the ground inside the house. The game map draws no house, only the bulge of the court's outline.",
+   "applies_to": {
+    "box": [
+     213,
+     222,
+     298,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hilltop",
+   "text": "The white hole in the hill of the east court is its top, about 9 yalm over the shelf round it, with no way up: rock, not a pit. The shelf round it is floor, reached by the bridge.",
+   "applies_to": {
+    "box": [
+     283,
+     258,
+     295,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-tops",
+   "text": "The bulges along the court walls at height -2 are ledges about 7 yalm over the terraces with no way up. They are marked as not floor and cut away.",
+   "applies_to": {
+    "box": [
+     186,
+     222,
+     312,
+     290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stream",
+   "text": "The dark winding strips in both courts are stream beds at about -19, 1 to 2 yalm under the ground. The brief flags them as water, but `extract water` finds none from above and the 3D view shows dark, leafy mud. The game map draws nothing there. The data gives them no reached floor. Whether they are drawn as water is open.",
+   "applies_to": {
+    "box": [
+     192,
+     232,
+     293,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canopies",
+   "text": "Removed: five skin canopies on poles and four stall awnings, with ground below. Two large jar cages stay at (278,240): objects on the ground, their tops no floor. The thin rings on the ground are cut tree trunks.",
+   "applies_to": {
+    "box": [
+     217,
+     232,
+     285,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-cave",
+   "text": "The cave west of the west court, with two side chambers, is behind door _1t2 at (184,248). The data says people reach it, the game map leaves it out. The disc at (159,248) is a low dais with steps up from the east, about 2 yalm high.",
+   "applies_to": {
+    "box": [
+     149,
+     226,
+     190,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "other-extra-ways",
+   "text": "The game map also leaves out the chamber at (256,264) with its tunnel, and the short dead end at (216,264). Both are floor in the data.",
+   "applies_to": {
+    "box": [
+     250,
+     258,
+     270,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-ledges",
+   "text": "Inside the caves, look at the curved ledge across the chamber at (336,280) and the step across the tunnel at (304,290): both look like changes of height within the way, not its side walls. I did not check their height in the data.",
+   "applies_to": {
+    "box": [
+     302,
+     276,
+     341,
+     292
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tile-seams",
+   "text": "Black bars and black notches across the tunnels, as at (184,248), (320,272) and (336,272), are seams between the cave's pieces, not walls. The way runs through.",
+   "applies_to": {
+    "box": [
+     149,
+     197,
+     363,
+     300
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20"
+   }
+  }
+ ]
+}
