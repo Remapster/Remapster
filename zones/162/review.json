@@ -18,6 +18,19 @@
    "sent": {
     "162/3": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:11Z",
+   "reviewed": {
+    "162/1": "656daab0d78942237c6fdbe941648c06d254b619",
+    "162/2": "9f2b6a784d1cea28e46f54eca80cb0ce182cb47e",
+    "162/3": "6b6244885926b20f4c2f85d12d89c786d69a9b4c",
+    "162/4": "edc94166da72242e6356c180a1be8c7402c891c3"
+   },
+   "summary": "The four maps fit together. Map 3 now draws the five daises and the nine sealed corridor ends as map 4 does, and its passages to maps 2 and 4 are still open and in line. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -34,7 +47,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The five daises of the main hall are not drawn, map 4 draws the same ones",
@@ -46,6 +59,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Five circles stand on the five daises of the height map, with the class and radius of the three on map 4, clear of every ledge and wall."
     }
    ]
   },
@@ -82,7 +102,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The nine sealed corridor ends are not drawn, map 4 draws its six",
@@ -94,6 +114,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All nine ends show their floor and two paler side walls, as the six on map 4 do, and the halls' own walls run closed in front of them."
     }
    ]
   }
