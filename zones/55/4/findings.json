@@ -41,6 +41,35 @@
     "J-10": "south-east islet and its bridge open, coast follows the data, clean"
    },
    "summary": "The map follows the data and the game map closely: ways, gates, bridges and shores are clean and join well. The gangplank from the south ship to map 55/3 is missing, so that passage is shut, and the west tunnel is drawn as open ground though it runs under rock."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:51Z",
+   "reviewed": {
+    "decor.svg": "f5e38a435f8d5156c2dd2c64fb6543424395307a",
+    "drawing.svg": "1a5a84ef23199795007e96c6f15eece4531e6d3b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "929f78cd0d79ba8de027a9066d507f18ac398054"
+   },
+   "coverage": {
+    "G-6": "coast fades out north, wall-77 closes the beach at the spur as wall-2 did, clean",
+    "H-6": "passage to 55/8 open and fading, nothing new here",
+    "F-7": "coast now wall-77 on the same course, west boulder and gate unchanged, clean",
+    "G-7": "north mouth of the covered way is open, its dashes meet wall-77 and wall-20, clean",
+    "F-8": "islets, bridges and gate _jj4 as before, all open",
+    "G-8": "south mouth of the covered way is open, dashes meet wall-2 and wall-20; gate _jj6 open",
+    "H-7": "tunnel, ledges wall-27 and wall-28 and the unreached beach as before, clean",
+    "H-8": "chamber, halls and inlet as before, walls join and ways are open",
+    "F-9": "west ship as before, both ends open, stern line with its gap at the stairs",
+    "G-9": "islet, bridge and beach as before, clean",
+    "G-10": "tip of the beach only, open water around it, clean",
+    "H-9": "gate _jj7 and shore as before, all open, clean",
+    "I-9": "both ways beside the ridge as before, open, clean",
+    "H-10": "gangplank to 55/3 open at the bow, joins wall-69 and wall-80 and fades south; the rest as before",
+    "I-10": "gate _jj8, gangplank and south shore as before, clean"
+   },
+   "summary": "Both findings are fixed: the gangplank to map 55/3 is open and fades south, and the west tunnel is a covered way. The map is clean, follows the data and the game map, and every way is open."
   }
  ],
  "findings": [
@@ -60,7 +89,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-69 closes the gangplank from the south ship to map 55/3 at door _1j6",
@@ -84,6 +113,13 @@
       "wall-80",
       "floor-22"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the bow is open at door _1j6 between wall-69 and wall-80, and the plank goes on south over the water and fades out"
     }
    ]
   },
@@ -104,7 +140,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west tunnel is drawn as open ground, not as a covered way",
@@ -132,6 +168,13 @@
       "wall-78",
       "wall-79"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the tunnel has the colour of the land, two dashed sides and open mouths, and the walls outside meet the dashes"
     }
    ]
   }
