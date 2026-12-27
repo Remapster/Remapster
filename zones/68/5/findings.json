@@ -1,0 +1,65 @@
+{
+ "format": "remapster-findings/2",
+ "map": "68/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:37Z",
+   "reviewed": {
+    "decor.svg": "db4965b59821220c9c10949fdd42a201746cf177",
+    "drawing.svg": "bafb2d0ae6b010c09f98b60bebcfb7d7566e24a3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "30fb1a177df030f4f0eeb9b5732c93abf95bd326"
+   },
+   "coverage": {
+    "F-7": "north ramp open and fading, the cavern's north-west wall follows the ground, pillar wall-1 closed; clean; the flagged drops here are trunks and plants",
+    "G-7": "ramp's east side and the north-east wall join; pillar wall-2 clean",
+    "F-8": "ruin sits right, but its paper fill stops short of the cave wall; west passage open. Drops flagged here are the ruin's roots and low platform, the mound and trunks: rightly without a line",
+    "G-8": "east wall and east ramp mouth join, pillars wall-4 to wall-6 closed; the flagged drops are trunks and the foot of the cave wall, no ledges",
+    "F-9": "the south-west passage is open and fades; 3D of the whole zone shows the way into the next cavern there",
+    "G-9": "south wall of the west cavern joins the passage and the east wall; clean; the flagged drops are a trunk and the foot of the wall",
+    "H-8": "west ramp of the east cavern is open and fades, both sides join the cavern wall; clean",
+    "I-8": "north wall joins, pillars wall-7, 10, 11 and 12 are closed; clean; the flagged drop at (1214, 1050) is the foot of the cave wall",
+    "H-9": "only the cavern's south-west wall at the cell's edge; clean",
+    "I-9": "south ramp open past the data's end, pillars wall-8 and wall-9 closed; clean",
+    "J-8": "both passages run into one junction, as 3D of the whole zone shows; it fades out there and the rock between has one closed outline; clean",
+    "J-9": "tunnel joins, its south end is closed: 3D shows a dead end behind roots; clean"
+   },
+   "summary": "Both caverns, the east tunnel and all eight passages are drawn true to the data, and every spot can be reached. The lines join and the map reads as drawn by hand. Only a small blemish is left, at the back of the ruin."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "F-8/c1",
+   "box": [
+    758,
+    970,
+    770,
+    1014
+   ],
+   "ids": [
+    "ruin-fill"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ruin's paper fill stops short of the cave wall",
+   "text": "Inside the ruin a thin strip of the darker floor shows between ruin-fill and the cave wall wall-t3aa40, about 1 to 2 px wide: at the upper left corner near (765, 973), along x 760 to 762 from y 978 to 997, and near (767, 1010). The back edge of ruin-fill runs inside the wall line instead of along it. Right is paper up to the wall: let the back edge follow the wall's own points (766, 970), (759, 977), (759, 998), (767, 1014). The outline ruin and the line ruin-inner are right as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
