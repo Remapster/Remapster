@@ -1009,6 +1009,9 @@ fn packs_that_cannot_be_chosen() {
     let long = "x".repeat(17 << 10);
     let many: Vec<_> = (0..17).map(|n| (format!("p{n}/minimap/theme.toml"), String::new())).collect();
     let many: Vec<_> = many.iter().map(|(file, text)| (file.as_str(), text.as_str())).collect();
+    let pictures: Vec<_> = (0..25).map(|n| format!("moon/pictures/{n}.jpg")).collect();
+    let mut pictures: Vec<_> = pictures.iter().map(|file| (file.as_str(), "")).collect();
+    pictures.push(("moon/minimap/theme.toml", ""));
     let cases: &[(&[(&str, &str)], &str)] = &[
         (
             &[("moon/theme.toml", "base = \"sun\""), ("moon/minimap/theme.toml", "")],
@@ -1027,6 +1030,7 @@ fn packs_that_cannot_be_chosen() {
         (&[("moon/theme.toml", &long), ("moon/minimap/theme.toml", "")], "more than 16 KB"),
         (&[], "There is no theme pack in it"),
         (&many, "more than 16 theme packs"),
+        (&pictures, "more than 24 files in its folders pictures"),
     ];
     std::thread::scope(|s| {
         for (n, (files, says)) in cases.iter().enumerate() {

@@ -180,7 +180,7 @@ With one of these files and no `map.toml`, only those zones change. What the fil
 
 Our maps lie on old paper with stains and creases. It is one picture, which makes their colours lighter and darker, so in `moss` they go along with your green. You can have a picture of your own instead, or none:
 
-1. Make the folder `moss/moss/pictures`, and put a JPEG of exactly 1024 by 1024 pixels into it, such as `bark.jpg`. It can have up to 2 MB.
+1. Make the folder `moss/moss/pictures`, and put a JPEG of exactly 1024 by 1024 pixels into it, such as `bark.jpg`. It can have up to 2 MB. A package can have 24 of them.
 2. Put this at the end of `moss/moss/map.toml`:
 
    ```toml

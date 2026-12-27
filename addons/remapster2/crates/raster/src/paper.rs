@@ -23,6 +23,9 @@ const ONE: u32 = 1 << 12;
 const STEP: u32 = ONE << 8;
 /// Of the file of a picture.
 pub const LIMIT: usize = 2 << 20;
+/// Of a progressive one, the times that it goes over all of its pixels. The usual programs make about 10 of it. A file of 2 KB can ask for
+/// as many as the decoder allows, and with its 100 that took two seconds.
+const SCANS: usize = 20;
 
 pub struct Paper {
     /// Blue, green, red and 255, as `Pixels`.
@@ -153,9 +156,13 @@ impl Paper {
     }
 }
 
-/// The colours of a picture, red first. What is as large as it should not be is never unpacked.
+/// The colours of a picture, red first. What is as large as it should not be is never unpacked. Strict, or half a file would be a picture
+/// whose other half is grey.
 fn decoded(file: &[u8]) -> Result<Vec<u8>, String> {
-    let options = DecoderOptions::default().jpeg_set_out_colorspace(ColorSpace::RGB);
+    let options = DecoderOptions::default()
+        .jpeg_set_out_colorspace(ColorSpace::RGB)
+        .jpeg_set_max_scans(SCANS)
+        .set_strict_mode(true);
     let mut decoder = JpegDecoder::new_with_options(ZCursor::new(file), options);
     decoder.decode_headers().map_err(|_| "it is no JPEG, or damaged")?;
     match decoder.dimensions() {
@@ -163,7 +170,7 @@ fn decoded(file: &[u8]) -> Result<Vec<u8>, String> {
         Some((w, h)) => return Err(format!("it has {w} by {h}")),
         None => return Err("it is damaged".into()),
     }
-    let rgb = decoder.decode().map_err(|_| "it is damaged")?;
+    let rgb = decoder.decode().map_err(|_| "it is damaged, or saved in a way that is not usual")?;
     if rgb.len() == SIDE * SIDE * 3 { Ok(rgb) } else { Err("it has other colours than red, green and blue".into()) }
 }
 
@@ -270,6 +277,31 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// A small file can ask for the work of a hundred pictures, and a program that is not done leaves half of one.
+    #[test]
+    fn a_picture_that_takes_long_or_is_not_whole_is_refused() {
+        let good = include_bytes!("../../../tests/themes/looks/night/pictures/mist.jpg");
+        assert!(check(good).is_ok());
+        for end in [good.len() / 2, good.len() - 2] {
+            assert!(check(&good[..end]).is_err(), "cut at {end}");
+        }
+        // Progressive, and each of its scans has four bytes for all pixels: the decoder takes zeros for the rest.
+        let table = |class: u8| [&[0xFF, 0xC4, 0, 20, class][..], &[1], &[0; 15], &[class >> 4]].concat();
+        let scan = |of: &[u8], first: u8, last: u8| {
+            let parts: Vec<u8> = of.iter().flat_map(|n| [*n, 0]).collect();
+            [&[0xFF, 0xDA, 0, 6 + parts.len() as u8, of.len() as u8][..], &parts, &[first, last, 0], &[0; 4]].concat()
+        };
+        let of = |scans: usize| {
+            let mut file = [&[0xFF, 0xD8, 0xFF, 0xDB, 0, 67, 0][..], &[1; 64]].concat();
+            file.extend([0xFF, 0xC2, 0, 17, 8, 4, 0, 4, 0, 3, 1, 0x11, 0, 2, 0x11, 0, 3, 0x11, 0]);
+            file.extend([table(0), table(0x10), scan(&[1, 2, 3], 0, 0)].concat());
+            (1..scans).for_each(|n| file.extend(scan(&[1 + (n % 3) as u8], 1, 63)));
+            file.extend([0xFF, 0xD9]);
+            file
+        };
+        assert!(check(&of(SCANS)).is_ok() && check(&of(SCANS + 1)).is_err());
     }
 
     #[test]

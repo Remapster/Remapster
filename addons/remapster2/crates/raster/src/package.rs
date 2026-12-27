@@ -22,6 +22,8 @@ use std::{
 
 /// The packs of a package.
 const PACKS: usize = 16;
+/// The pictures over the maps in all of them. Each is unpacked once before a theme is worn, which can take a moment.
+const PICTURES: usize = 24;
 const ABOUT: usize = 4 << 10;
 /// Any other text. Our longest one has 6 KB. In a text made to do harm two bytes can take 600 in memory, and it is read for each widget.
 pub const TEXT: usize = 16 << 10;
@@ -268,6 +270,9 @@ impl Package {
         let (mut wrong, mut broken) = (Vec::new(), Vec::new());
         if folders.len() > PACKS {
             return Err(at("", format!("There are more than {PACKS} theme packs in it.")));
+        }
+        if open.files.keys().filter(|key| kind(key) == Some(Kind::Picture)).count() > PICTURES {
+            return Err(at("", format!("There are more than {PICTURES} files in its folders pictures.")));
         }
         if open.files.contains_key("theme.toml") {
             wrong.extend(at(
