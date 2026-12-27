@@ -1,0 +1,191 @@
+{
+ "format": "remapster-findings/2",
+ "map": "153/3",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:53Z",
+   "reviewed": {
+    "decor.svg": "5e6d8d54ac588d7c135e265284bc59d0a6e5d0fd",
+    "drawing.svg": "615d1ffc2301a5f2469305911ab1cab7c3c60f34",
+    "labels.json": "d1c70c017c810fba4a383404f776bb409d6ec18a",
+    "map.svg": "0565ae63d57f3da29f7aa586e536db6b0a272455"
+   },
+   "coverage": {
+    "F-3": "the way north to map 4 runs on, open, and fades; clean",
+    "F-4": "the way north opens into the chamber, walls join and follow the data",
+    "G-4": "chamber's north wall follows the data; ledge-t9922f closes a real shelf up to 8 yalm over the floor, meant and right by W-05",
+    "H-4": "north-east bend of the chamber, one clean wall",
+    "F-5": "west wall simple and true to the data; boulder mounds rightly left out",
+    "F-6": "west wall follows the data and the game map, clean",
+    "G-5": "stream and hillock match the 3D picture; the hillock's bank goes on past the west end of ledge-tf06ad along the water (finding); its south-east side is a gentle rise, rightly open",
+    "G-6": "stream's south end is right; tiny pale sliver inside ledge-8 (finding for compose); the raised shelf is meant",
+    "H-5": "pool and the open mouth of the way east match the data; the thin line across the mouth is the shore, not a wall",
+    "I-5": "the way east to map 2 runs on and fades, open; a rock slope without steps, so no stairs is right",
+    "H-6": "south-east bend of the chamber, clean",
+    "F-7": "west wall right; ledge-tfa5e9 marks a real shelf nobody gets up to, meant and right by W-05",
+    "G-7": "east wall right; ledge-tb0ebe marks the third shelf, same reason",
+    "F-8": "both ways south leave the chamber open; walls match the data",
+    "G-8": "the way to the middle chamber is open and as wide as in the data",
+    "H-8": "middle chamber's north-east bend, clean",
+    "I-8": "the hairpin matches data and game map; it climbs from -8 to 20 yalm (tone checked with J-8)",
+    "J-7": "the way to map 2 in the north-east is open, runs on and fades",
+    "J-8": "walls follow data and game map; floor 28 yalm over the chambers has exactly their tone (finding on the tone)",
+    "E-9": "north-west bend of the west chamber, clean",
+    "D-10": "rock face over the pond lies high and unreached: half-strong lines, full cliff line, right by F-03",
+    "E-10": "walls straight at the water, north shore with a thin edge, island; all as in the texture",
+    "F-9": "the tunnel opens into the west chamber, walls match the data",
+    "G-9": "west wall right; ledge-7 marks the fourth shelf, same reason",
+    "F-10": "wall stands at the water; the rock strip above it is out of reach and rightly left out; the root hole at 780,1345 is barred",
+    "G-10": "chamber's south-west corner and the tunnel mouth are open, clean",
+    "H-9": "chamber's east wall and the tunnel mouth match data and game map",
+    "I-9": "tunnels and their fork match the data, clean",
+    "H-10": "tunnel south of the rock island is open and right",
+    "I-10": "east bank is a real drop of 3.5 yalm in 3D; ledge and one-way arrow are right, the head lies clear on the lower floor",
+    "J-9": "blind south end matches data and game map; same missing tone as J-8",
+    "J-10": "the bend of the south-east tunnel is right and open",
+    "D-11": "south half of the high rock face, pale outline and full cliff line, right",
+    "E-11": "south shore, island and the wall at the water match the texture",
+    "E-12": "south-west bend of the chamber, clean",
+    "F-11": "east wall at the water right; blind tunnel end closed as in 3D, no way through to the pond",
+    "G-11": "west bank is a real drop in 3D (3.7 yalm); ledge and arrow right, head on the lower floor and clear of walls",
+    "F-12": "chamber opens into the south tunnel, walls match",
+    "G-12": "tunnel runs on round the corner, open and right",
+    "H-11": "tunnel south matches data and game map",
+    "I-11": "south-east tunnel's bend is right and open",
+    "H-12": "small end chamber as on the game map, clean",
+    "J-11": "south-east chamber, its ways and the open mouth of the blind side tunnel are right (the ridge there in the height map is roof); a steep bank inside that tunnel has no line (finding)",
+    "J-12": "tunnel to the exit is open, walls match the data",
+    "K-12": "way past the exit runs on and fades; arrow starts at its end, points south, name stands clear below it"
+   },
+   "summary": "The map shows the game map's chambers and tunnels in their true shape, plus the west chamber, the three ways to other maps and the exit the game map leaves out. All ways are open, walls join, and both one-way banks are real. What is left are small line faults and a height tone that is missing in the north-east."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-5/b4",
+   "box": [
+    880,
+    664,
+    912,
+    684
+   ],
+   "ids": [
+    "ledge-tf06ad"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The hillock's ledge stops before its bank does",
+   "text": "ledge-tf06ad ends at 882,674, but the bank goes on along the water to about 908,680: at x 890 the ground falls from -6.8 to -9.2 yalm between y 675 and 679, at x 910 from -6.8 to -8.9 between y 673 and 679. In 3D it is the same rock face as on the west side. From about x 920 on the ground slopes gently, so it is right that the rest of the south side is open. Right would be the ledge carried on along the shore, over 882,674 to 903,680, ending there on the shore line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "J-11/d3",
+   "box": [
+    1328,
+    1418,
+    1343,
+    1430
+   ],
+   "ids": [
+    "wall-tc1143",
+    "wall-t50f98"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Steep bank in the blind side tunnel has no line",
+   "text": "In the side tunnel the floor rises from -8.4 to -6.05 yalm between y 1421 and 1426 (at x 1336), about 2.4 yalm up in 1.6 yalm of way. In 3D, seen from 1336,1405 to the south, it is a rock face with the tunnel's end above it. The walkable data runs over it, so please check it: if people cannot walk up, it wants a ledge from wall to wall at about y 1423 (W-05); if they can, say so in the reply and leave it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "J-8/c2",
+   "box": [
+    1093,
+    966,
+    1325,
+    1195
+   ],
+   "ids": [
+    "tone.L0.b0",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No height tone on the north-east tunnels, 28 yalm up",
+   "text": "The tunnels in the north-east climb from -8.5 to about 20 yalm, yet their floor has exactly the colour of the chambers below (#eac883 at both). By mg tone one step is 15 yalm, so they should be at least one shade lighter, and the climb through I-8 should go from shade to shade (H-01, H-02). The small rock top floor-4 in D-10, at about the same height, does have the lighter tone. In map.svg all of floor-1 lies in the one tone shape tone.L0.b0, so it seems that the whole joined floor gets the tone of its main height. If so, other heights set with mg tone would not help. Also in: I-8, J-7, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "G-6/c3",
+   "box": [
+    896,
+    780,
+    904,
+    787
+   ],
+   "ids": [
+    "ledge-8",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Pale sliver between floor and ledge-8",
+   "text": "On the inner side of ledge-8, at about 900,784, a sliver of bare paper some 5 px long shows between the line and the floor: the drawn line bends away from the floor's edge there. The floor should reach the line all along (W-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
