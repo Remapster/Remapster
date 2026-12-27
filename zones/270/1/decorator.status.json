@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "482625c2c41152ee2b2e4084c077bea98e1c14c2",
+    "edges.geojson": "9edef328cde4b1390601daed2a733657e26acea3",
+    "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+    "frame.json": "809a226e9b8b5701e3de454f8058fb1742a31b2c",
+    "trim.json": "2037fd2816ea44f2209ffeba81e16c21e544389a",
+    "walkable.geojson": "e1c5a46b7420a4830dde81f6c34f5c769827e38b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "yorcia-label",
+   "text": "The label Yorcia Weald covers one short piece of a wall, wall-t7d3e2, near (1172, 995). It is known. The nearest spot clear of every wall is about 390 px away, past several tunnels. In the rock pocket below the road's end one line crosses this one wall; two lines cross three.",
+   "applies_to": {
+    "box": [
+     1128,
+     940,
+     1364,
+     1022
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-water",
+   "text": "The river is filled as water although the game map shows it as plain ground, as the surveyor and the cartographer ask. It has no name in any source, so it has no label. The strands over it are roots, no bridge, and are left out.",
+   "applies_to": {
+    "box": [
+     1148,
+     848,
+     1212,
+     942
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs-no-arrows",
+   "text": "The slopes between the heights -30, -20 and -10 are bare rock with no treads in the texture: ramps, so no stairs are drawn. The five cliffs have climbing markers and people climb them, so none has a one-way arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lines-across-tunnels",
+   "text": "The game map draws a thin line across four tunnels, near (800, 483), (992, 1060), (1248, 1058) and (1118, 931). They stand at doors or barriers of the data (_pi5, _7ij, _pig, _7il). No door symbols are drawn, so they are left out and the ways are open.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "root-nest-plain",
+   "text": "The nest of woven roots in the dead end is left as plain floor: the game map does not mark or name it, and L-09 leaves roots out.",
+   "applies_to": {
+    "box": [
+     644,
+     1128,
+     692,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "yorcia-by-boat",
+   "meant": true,
+   "text": "The river cuts the way to Yorcia Weald on purpose. People get over it at the watercraft marker (1182, 901).",
+   "applies_to": {
+    "box": [
+     1148,
+     848,
+     1254,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "482625c2c41152ee2b2e4084c077bea98e1c14c2",
+    "edges.geojson": "9edef328cde4b1390601daed2a733657e26acea3",
+    "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+    "frame.json": "809a226e9b8b5701e3de454f8058fb1742a31b2c",
+    "trim.json": "2037fd2816ea44f2209ffeba81e16c21e544389a",
+    "walkable.geojson": "e1c5a46b7420a4830dde81f6c34f5c769827e38b"
+   },
+   "outputs": {
+    "decor.svg": "804573777fb36ae944caec3d368202aa0e237b7b",
+    "labels.json": "aa1e024be0fd23bb5015011378f7cb64f2bdd635"
+   }
+  }
+ ]
+}
