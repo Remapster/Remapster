@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/4",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -84,6 +84,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1004,
+    999,
+    1107,
+    1103
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The 5 large pillars are not drawn",
+   "text": "In the hall stand 5 round stone pillars, 8 to 10 px wide, from floor to roof (mg view shows them; the height map has a ring at each). They are the same pillars that 68/3, 68/5 and 68/7 draw as small closed outlines, so the halls look like two kinds of place (Z-01), and with about 20 square yalms or more each they are over the limit of W-08. Right: a closed rm-s-wall outline of about 8 to 10 px, with the floor taken out, as on 68/7, at (1010,1016), (1081,1005), (1101,1025), (1025,1063), (1038,1097). The thin posts of about 4 px stay out. Also in: H-9, I-8.",
+   "status": "open"
   }
  ]
 }
