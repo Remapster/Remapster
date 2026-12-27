@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (upper-deck 1.000, main-deck 1.000; all floor 1.000); marked not floor, in none of these shares: 6161.9 m.u.² of reached floor: upper-deck.ops[0] 5232.6 (wheelhouse-roof: the roof of the wheelhouse is not floor, no stair or ladder leads up); upper-deck.ops[2] 698.9 (the tarpaulin over the crates on the bow, at 9.7: canopy and crate tops are not floor; it stays in the picture); upper-deck.ops[3] 230.4 (a crate and two barrels in the wheelhouse, tops at 12.2 to 12.4: not floor; they stay in the picture); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "f10a2fb30cac30b02d0f31bfa96e6ea565a26375",
+    "surveyor.feedback.json": "fa7c9678babc5ffb43ffa4831f99a887d22f53ab",
+    "walkable.geojson": "9428561fa416d77bd54d400479b4b35ba203a193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wheelhouse-roof-removed",
+   "text": "Remark wheelhouse-roof: the roof of the wheelhouse (15.4 to 17.4) is marked as not floor and cut away in the upper-deck trim. The inside of the wheelhouse at 11.2 shows now, level with the upper deck round it. Draw no floor and no edges for the roof: pieces P2, P3, P4 and P16 of the brief are that roof. The wheelhouse opens at _644 and _645.",
+   "applies_to": {
+    "box": [
+     228,
+     290.4,
+     284.1,
+     397.6
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cabin-under-upper-deck",
+   "text": "The cabin at 7.2 shows only in the main-deck trim; take its walls from there. It lies under the upper deck (11.2), which the upper-deck trim shows. The door is _640, north. In its middle a stairway goes down to 4.1, on to the Lower Deck. The white squares on both sides of the foot of that stairway are holes in this map's data, not floor.",
+   "applies_to": {
+    "box": [
+     208,
+     294,
+     305,
+     430
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-stairs-two-trims",
+   "text": "Two flights lead from the main deck (7.2) to the upper deck (11.2), left and right of the wheelhouse. The main-deck trim cuts their top steps off, and the white ground south of them is that cut, not a gap. Take the whole flights from the upper-deck trim.",
+   "applies_to": {
+    "box": [
+     205,
+     293,
+     307,
+     335
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hull-ledge-no-floor",
+   "text": "The band round the stern, outside the rail of the upper deck, is the hull lower down (about 4.8). Nobody walks there. The edge of the upper deck is the rail inside it, not the outermost traced line. The wall preview follows the hull and has the rail only in part.",
+   "applies_to": {
+    "box": [
+     189,
+     285,
+     324,
+     448
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bow-tarpaulin",
+   "text": "The pale rectangle on the bow is a tarpaulin over crates, top at 9.7. It is marked as not floor and stays in the picture; the deck goes on round it. The two round things beside it are chimneys.",
+   "applies_to": {
+    "box": [
+     236,
+     93,
+     276,
+     121
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-deck-lines",
+   "text": "In the wall preview, long lines run north to south over the open main deck near x 211 and x 302 (map units). The deck is flat at 7.2 there: no wall stands on them.",
+   "applies_to": {
+    "box": [
+     204,
+     127,
+     309,
+     280
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sails-removed",
+   "text": "Both trims remove the mast, the sails and their ropes over the upper deck (16.2 to 37.7): no floor on them, and they hide the deck. This map has no game map to compare with.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boarding-door-below",
+   "text": "The passage to the Lower Deck at px (824, 770) is a boarding door in the port side of the hull, at 2.2, under the edge of the main deck. No trim shows it, and nobody reaches it from the main deck. Leave the rail of the main deck closed there.",
+   "applies_to": {
+    "box": [
+     187,
+     183,
+     208,
+     201
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "f10a2fb30cac30b02d0f31bfa96e6ea565a26375",
+    "surveyor.feedback.json": "fa7c9678babc5ffb43ffa4831f99a887d22f53ab",
+    "walkable.geojson": "9428561fa416d77bd54d400479b4b35ba203a193"
+   },
+   "outputs": {
+    "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab"
+   }
+  }
+ ]
+}
