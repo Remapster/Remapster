@@ -1,0 +1,104 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56/2",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:53Z",
+   "reviewed": {
+    "decor.svg": "3c61be8eeb0396331c8731d0262b07811ed6031b",
+    "drawing.svg": "7547462f4c2e99571199bce48a52cc59be30c066",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "90cd3308ba6721aa29d99a73f152a26124e10825"
+   },
+   "coverage": {
+    "I-5": "tunnel and pillar wall-4 follow the data, both ways round it open; clean",
+    "J-5": "both bends as in the data and on the game map; clean",
+    "I-6": "cave with three pillars, gate _jk1 left open (handoff gates), dead end closed as on the game map; clean",
+    "J-6": "tunnel runs on past door _1k1 to map 56/1 and fades; clean",
+    "H-6": "north hall: both lofts with their ledges, gaps and stairs where the height map has them; tunnel bend as in the data; clean",
+    "H-7": "lofts and stairs as in the data, the loft without stairs is closed (handoff loft-no-stairs-west); floor of west hall 2 darker than its neighbours (finding for compose)",
+    "I-7": "lofts and stairs as in the data, the loft without stairs is closed (handoff loft-no-stairs-east); floor of east hall 1 darker than its neighbours (finding for compose)",
+    "G-8": "tunnel and its closed north end as in the data and on the game map (handoff dead-ends); clean",
+    "H-8": "west hall 3 with both lofts and stairs, way through rock door _1k6 open, three pillars with floor all round; clean",
+    "I-8": "east hall 3 with both lofts and stairs; pillar wall-29 with floor all round; way north to map 56/3 by door _1k7 runs on and fades; clean",
+    "G-10": "bends, three pillars and floor as in the data; clean",
+    "H-9": "the way round the north-east of pillar wall-30 is nearly shut by wall-30 and wall-28 (finding); gate _1kx left open (handoff gates), mounds in the cave are gentle; the rest is clean",
+    "I-9": "three pillars and passage to map 56/3 by door _1k8, gate _1kz open (handoff gates); the two boulders in the south cave are left out as the brief says under Not floor; clean",
+    "H-10": "tunnel bend and closed end at 976,1310 as in the data and on the game map; clean",
+    "I-10": "passage to map 56/5 by door _1kd runs on and fades; clean",
+    "F-11": "south cave outline as in the data and on the game map; clean",
+    "F-12": "south cave outline as in the data; clean",
+    "G-11": "outcrop ledge-27 and the drop south of it stand where the height map has them, way down round the north and west open, gate _jk3 open (handoffs outcrop, gates); no arrow at the drop is fine, as the data does not prove a way down; clean",
+    "G-12": "passage to map 56/6 by rock door _1kh is open and runs on dashed under rock; clean"
+   },
+   "summary": "The map follows the data and the game map closely: every tunnel, cave, hall and passage is there, the ways are open and the lofts with their stairs read well. One way round a pillar in H-9 is drawn nearly shut and should be put right. The floor of two storage halls is a little darker than that of the other five."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-9/b1",
+   "box": [
+    1002,
+    1106,
+    1020,
+    1124
+   ],
+   "ids": [
+    "wall-30",
+    "wall-28"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way north-east round pillar wall-30 is nearly shut",
+   "text": "Between wall-30 and wall-28 only 4 px are left from line to line near 1010,1115, so about 1 px of floor shows between the strokes and the way looks closed. In the walkable floor and the height map (tunnels) it is 7 to 8 px wide there, as wide as the rest of the way round this pillar. Both lines cut a corner: wall-30 goes straight from 1006,1114 to 1012,1120, where the pillar's edge runs down to about 1006,1118 and only then east to 1011,1121; wall-28 passes 1012,1114, where the outer edge is at about 1013,1112 and then 1016,1115. Right is: both lines on these edges, with clear floor between them all the way round. The other pillars are fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/b3",
+   "box": [
+    968,
+    900,
+    1018,
+    956
+   ],
+   "ids": [
+    "ledge-9",
+    "ledge-18"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two storage halls have a darker floor than the other five",
+   "text": "The floor in the middle of west hall 2 (about 990,928: 223,187,118) and of east hall 1 (about 1122,864: 223,186,117) is darker than at the same spot of the other five halls (230,196,126), though all lie at 15.3 yalm and all lofts at 19.3. The darker tone reaches across the whole hall. These are the two halls with a loft without stairs, whose ledge (ledge-9, ledge-18) is one line round the loft; the other lofts have two lines with a gap at the stairs. It looks as if the shadow at the foot of the drop (H-06) comes out stronger or wider there. Right is: the same shadow in all seven halls. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
