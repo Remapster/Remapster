@@ -1,0 +1,309 @@
+{
+ "format": "remapster-findings/2",
+ "map": "54/1",
+ "next_id": 9,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:39Z",
+   "reviewed": {
+    "decor.svg": "68441271ddca7883066a909eb9cda70188085af4",
+    "drawing.svg": "619fac7bd37f4c696431f671206ab3f453f20be7",
+    "labels.json": "ae0a923ab6a99f4f0cc16fbd3fea1d9b4e3e5143",
+    "map.svg": "8eb136f8a593a9844b016e9a78d80abe37b60b08"
+   },
+   "coverage": {
+    "H-3": "Strip with pale lines, open where the data ends; the loose ends at x 1088 are that open end. Clean.",
+    "I-3": "Paper only, the strip ends at the cell's edge with the data. Clean.",
+    "H-4": "Strip goes on, both sides lined, pale as nobody reaches it. Sea up to its line. Clean.",
+    "F-4": "Head of the north-west islet matches the game map; the small rock wall-23 is checked on the heights. Sea clean.",
+    "G-4": "Tip of the pale strip, shore lined. Clean.",
+    "F-5": "Islet with its peak as one outline, as the game map has it. Clean.",
+    "G-5": "Rock pillar and the sheer rock between strip and shore are closed outlines; ledge-47 ends on the terrace, where the height evens out.",
+    "H-5": "Shore the game map leaves out, but the data has it; both edges lined, joins the tunnel mouth. Clean.",
+    "I-5": "Tunnel, chamber and the three rocks in it as in the texture; door _ji9 open to the south. Clean.",
+    "H-6": "ledge-48 stands on a 3 to 4 yalm drop and ends at the boulder, with the slope beside it open. Pale islet, deck of the wreck over its edge. Clean.",
+    "I-6": "Tunnel and shore follow data and game map, no wall across. Clean.",
+    "J-5": "Cave with its six pillars, outline follows the texture; the doorway _ji9 is narrow but open. Clean.",
+    "J-6": "Chamber and tunnel are right. The way past exit z1i2 bends away south and its arrow does not start at its end: finding.",
+    "I-12": "The way past exit z1i0 curls back east, away from its arrow: named in the finding at J-6.",
+    "E-6": "Shore and the rock pillar at its corner as on the game map. Clean.",
+    "F-6": "North shore, both feet of the arch and the ridge. The gap in the ridge at (729, 832) is a passage under the rock at 8.5 yalm, so it is right that the ridge has two parts.",
+    "F-7": "South shore of the ridge and the small rock wall-29, which stands on the heights. Clean.",
+    "G-6": "Plank way at (834, 728) is narrow but open; the wreck is open at both gangways; ledge-49 stands on the drop from the terrace. The deck steps have stairs and no ledge, plain as on the game map: fine.",
+    "G-7": "Shore and the east side of the ridge follow the data. Clean.",
+    "E-7": "The sea stops in a straight hard edge where the west wreck fades out, and a short drop beside the terrace has no line: two findings.",
+    "E-8": "South side of the way to map 54/10 and the coast follow the game map. Clean.",
+    "F-8": "Two rock pillars in the water, coast on the west bank as the game map has it. The way at (761, 1026) is shallow water, so no floor is right.",
+    "I-7": "Shore and the arch foot wall-61 are right; the rock on islet-b has no outline: finding.",
+    "J-7": "Shore round the small bay, dead-end tunnel as in the texture. Clean.",
+    "I-8": "Both chambers climb round a boulder whose outline stays open: finding. Doors _1ih and _1ig are open.",
+    "J-8": "The way past door _1ih to map 54/4, dashed under rock and fading. The points at y 986 and 1089 that reach lists are the door's posts, not ways.",
+    "G-8": "The plank ways at (833, 958) and (896, 1014) are narrow but open; rock pillar and shore are right. Clean.",
+    "H-8": "Shore, the rock block and the corridor beside it follow the data. Clean.",
+    "G-9": "Pale islet with its rock, two pillars in the water. Clean.",
+    "H-9": "ledge-42 closes a shelf people can walk onto: finding. ledge-43 stands on the drop round the high terrace, the rest is clean.",
+    "I-9": "ledge-40 and ledge-41 stand on the high drops round the upper terrace; the way to map 54/4 at (1152, 1184) is open and fades. Clean.",
+    "J-9": "The way past door _1ie, dashed and fading. The posts beside it need no floor. Clean.",
+    "I-10": "Shore and bays follow data and game map; ledge-46 judged with H-11. Clean.",
+    "J-10": "Third gate chamber, with the same open boulder at ledge-53: named in the finding at I-8. Door _1ie is open.",
+    "F-10": "West bank and the way on to map 54/10 at (810, 1321), which fades. Reach's spot at (832, 1220) is shallow water. Clean.",
+    "G-10": "Shore and the rock in the middle follow data and game map. Clean.",
+    "F-11": "South-west shore, reached from map 54/10 only; the creek's banks are drawn paler as nobody walks there. The ways at (768, 1348) and (799, 1344) lie in water or on the rock ridge. Clean.",
+    "G-11": "South end of the shore, small bay lined. Clean.",
+    "H-10": "The plank way at (952, 1238) is narrow but open; the south wreck is open at both gangways, its deck steps have stairs. The gap at ledge-46 is a finding.",
+    "H-11": "ledge-44 stops short, so the cliff below the south wreck looks like a way up: finding. ledge-45 and the cave with its four rocks are right.",
+    "I-11": "Tunnel to exit z1i0 as on the game map. Clean."
+   },
+   "summary": "The map follows the game map and the data well: all ways, both exits and all four doors are open, and shores, tunnels, wrecks and labels are clean. Wrong are mostly ledges: one is missing below the south wreck, so that a cliff looks like a way up, one closes a shelf people can walk onto, and three boulders stand open. The ways past both exits bend away from their arrows, and the sea has a hard edge at the west wreck."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-6/d4",
+   "box": [
+    1283,
+    784,
+    1330,
+    850
+   ],
+   "ids": [
+    "floor-78",
+    "floor-77"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways past both exits to Caedarva Mire bend away from their arrows",
+   "text": "floor-78 goes on past exit z1i2 round a bend and fades out going south at about (1312, 846), while the arrow points east from (1344, 800), beside the bend. So the arrow does not start where the drawn road ends (E-05), and the tunnel seems to lead south. The game map draws only a short straight piece, which fades out at about x 1302, and its arrow goes on in the same line (E-02: the way past is drawn as far as the game map draws it). Right: end floor-78 after the straight piece at y 794 to 806, open to the east, between about x 1302 and 1318. The same at exit z1i0: floor-77 curls round to the east and fades at about (1140, 1504), while the arrow points south from (1120, 1530). There the game map fades going straight south at about y 1476; end floor-77 straight south at x 1114 to 1126, between about y 1485 and 1510. The decorator's arrows then start at those ends. Also in: I-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "E-7/b4",
+   "box": [
+    600,
+    916,
+    662,
+    956
+   ],
+   "ids": [
+    "water.sea",
+    "coast.west"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sea ends in a straight hard edge where the west wreck fades out",
+   "text": "floor-79, the wreck to map 54/10, fades out to the west, but water.sea is cut out along its outline: from (609, 953) straight up to (612, 920) and along to (652, 944). Where the floor is gone, bare paper stays, a sharp light triangle in the sea that shows even on the whole map. On the game map the water goes on round the wreck. Right: let water.sea run on under floor-79, down to the wreck's south side, so that the fading deck passes softly into water with no straight edge. coast.west ends blunt at (609, 952): carry it on to the south side of the way at about (613, 955), so that the shore has no gap there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "E-7/c4",
+   "box": [
+    658,
+    942,
+    680,
+    952
+   ],
+   "ids": [
+    "ledge-50"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The west part of the drop below the high terrace has no line",
+   "text": "The high terrace at the start of the way west lies at about 10 yalm. North of it, between about x 661 and 672, the ground falls from 8.6 to 10 yalm down to 3.5 to 4.8 within 4 px at y 944 to 950, which nobody walks up (W-05). ledge-50 draws only the drop further north and east. Farther east, at about x 676 to 684, the ground rises gently and is the way up. Right: a short natural ledge from the shore at about (661, 950) to about (672, 946), with the way up beside it open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-8/d2",
+   "box": [
+    1183,
+    984,
+    1199,
+    1000
+   ],
+   "ids": [
+    "ledge-51",
+    "ledge-52",
+    "ledge-53"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The boulder in the three gate chambers is drawn as a box with one side open",
+   "text": "In each chamber the ledge hooks round a boulder and then ends free, so it looks like a broken box with floor inside. In 3D and on the heights it is solid rock that nobody walks: at I-8/d2 it stands 2 to 3 yalm over the upper floor on every side, also on the open north side (15.2 yalm at (1194, 984), 18.2 at (1194, 988)). Right: end the boulder as a closed outline, with no floor inside, and let the ledge run from the wall to it. ledge-51: close from (1197, 987) to (1191, 985). ledge-52: close from (1190, 1057) to (1181, 1062). ledge-53: close from (1254, 1246) to (1242, 1240). Also in: J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "I-7/d2",
+   "box": [
+    1138,
+    866,
+    1160,
+    892
+   ],
+   "ids": [
+    "floor-69",
+    "wall-t6e51c"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock pillar on the east end of islet-b is drawn as floor",
+   "text": "At (1140 to 1156, 870 to 888) a sheer rock stands 20 to 23 yalm high on the edge of the islet, whose ground is at 1 to 2 yalm. The map shows plain floor there. The other islets have their rock as a closed outline (wall-24, for one), and so do the pillars in the water. A smaller rock, the west foot of the arch, stands on the same islet at about (1114 to 1129, 866 to 882). Right: a closed natural outline round each, pale like the islet and with no floor inside.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "H-9/d4",
+   "box": [
+    1070,
+    1180,
+    1084,
+    1212
+   ],
+   "ids": [
+    "ledge-42"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-42 closes a shelf that people can walk onto",
+   "text": "The low shelf west of the ramp is shut off by ledge-42 from end to end. Between y 1190 and 1196 the ground rises evenly from 6.9 yalm at (1070, 1192) over 7.9 at x 1076 and 9.0 at x 1079 to 9.8 at x 1082, with no step over 0.5 yalm per px, so people walk up and down there. The walkable floor in the data is one piece across it too. The drop is real only north of it (6.7 to 9.4 yalm at y 1184) and south of it (5.6 to 8.6 at y 1201). Right: two short ledges, from (1081, 1177) to about (1077, 1188) and from about (1076, 1198) to (1079, 1210), open between them. Reach then no longer lists the shelf as an island.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "H-11/c1",
+   "box": [
+    1028,
+    1348,
+    1056,
+    1374
+   ],
+   "ids": [
+    "ledge-44"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-44 stops short, and the cliff below the south wreck looks like a way up",
+   "text": "ledge-44 ends free at (1040, 1360), and up to the shore line at about (1033, 1352) the floor is open. So the map shows a way from the west shore up to the south wreck's gangway and the cave to Caedarva Mire. There is none: the low ground in that corner lies at 1 to 7 yalm, the terrace north of it at 9 to 10 (3.3 yalm at (1038, 1356), 9.8 at (1038, 1354)) and the one east of it at 14 (6.0 at (1044, 1360), 14.0 at (1048, 1360)). In 3D both are sheer rock, and the game map closes the corner with a line. Right: carry the ledge on from (1044, 1370) along the foot of the cliff, by about (1048, 1361) and (1050, 1353), then west by about (1042, 1353) to the shore line at about (1033, 1352), and end it on that line. The terraces stay joined to each other east of it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "I-10/a4",
+   "box": [
+    1100,
+    1300,
+    1112,
+    1316
+   ],
+   "ids": [
+    "ledge-46"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-46 ends just short of the shore line",
+   "text": "The east side of the high terrace drops from 10 yalm to 2 all the way up to the water (10.0 yalm at (1102, 1310), 1.7 at (1108, 1310)), but ledge-46 ends free at (1108, 1312), about 8 px short of the shore line, and looks as if people could walk round its end. Right: carry it on north to the shore line at about (1104, 1304) and end it there. Its west end at (1090, 1319) is right: the ramp comes up there. Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

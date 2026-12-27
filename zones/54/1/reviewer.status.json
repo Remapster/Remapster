@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "68441271ddca7883066a909eb9cda70188085af4",
+      "drawing.svg": "619fac7bd37f4c696431f671206ab3f453f20be7",
+      "labels.json": "ae0a923ab6a99f4f0cc16fbd3fea1d9b4e3e5143",
+      "map.svg": "8eb136f8a593a9844b016e9a78d80abe37b60b08"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-6/d4",
+       "severity": "medium",
+       "category": "design",
+       "title": "The ways past both exits to Caedarva Mire bend away from their arrows"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "E-7/b4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The sea ends in a straight hard edge where the west wreck fades out"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "E-7/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The west part of the drop below the high terrace has no line"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "I-8/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The boulder in the three gate chambers is drawn as a box with one side open"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "I-7/d2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The rock pillar on the east end of islet-b is drawn as floor"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "H-9/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "ledge-42 closes a shelf that people can walk onto"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "H-11/c1",
+       "severity": "high",
+       "category": "missing",
+       "title": "ledge-44 stops short, and the cliff below the south wreck looks like a way up"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "I-10/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "ledge-46 ends just short of the shore line"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, 4 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
