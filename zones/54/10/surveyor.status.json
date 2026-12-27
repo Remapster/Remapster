@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (reef 0.986, decks 0.987; all floor 0.986); marked not floor, in none of these shares: 795.1 m.u.² of reached floor: reef.ops[0] 795.1 (tops of rocks, rock arches and trees: the highest way on this map is at 19.1, so nobody walks up here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "Draw the ground from the reef trim: it has all the natural walls and shores, the caves and the main decks of the wrecks. Take from the decks trim only what lies over other floor: the upper decks of the three wrecks, the plank bridges between the rocks and the footbridge. Its other lines repeat the ground or are pieces of slope.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-arches",
+   "text": "Arches of rock cross the way at four places, near map units (214,186), (247,199), (153,331) and (248,302). The way runs on under them. Their tops at 32 to 39.6 yalms are marked as not floor and both trims cut the arches away. The data calls these tops reached, but the highest way joined to the map is at 19.1.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wrecks",
+   "text": "Three wrecked ships are ways on this map, as on the game map: their decks are floor, not ships at a quay. Main deck about 7 to 9 yalms, upper deck of the two western ones about 9.7 to 12.4. Sails and masts are cut away. The eastern wreck is broken open at its north-west end: the reef trim shows the hold there, the decks trim the deck over it (6.9 to 9 yalms).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "footbridge",
+   "text": "A footbridge of planks runs north to south from ledge to ledge at about 13.1 to 13.6 yalms, over the ground at 0 to 2. It is only whole in the decks trim. The narrow strips at 17.5 yalms and up beside it are taken to be its frame and are no floor to draw.",
+   "applies_to": {
+    "box": [
+     221,
+     309,
+     228,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollow-rocks",
+   "text": "Rocks that show as a ring or a white hole, such as at (237,208), (254,290), (143,322) and in the middle of the western island at (175,240), are solid rocks cut open by the trims. Nobody walks inside them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tent-577",
+   "text": "Room 577 shows 90% of its floor in the reef trim. A tent and stacked crates stand in it and hide the rest; the floor goes on under them. The outline of the cave is whole.",
+   "applies_to": {
+    "box": [
+     226,
+     149,
+     238,
+     159
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-hall",
+   "text": "The pale green shapes in the north hall are the wide feet of stone pillars, cut off above. They stand on the hall's floor and are not walls of the hall.",
+   "applies_to": {
+    "box": [
+     260,
+     132,
+     284,
+     156
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed from the reef trim though the game map draws the way there: the plank bridges between the rocks and the upper decks, because floor or sea bed that the data counts as floor lies under them. The decks trim shows them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   },
+   "outputs": {
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66"
+   }
+  }
+ ]
+}
