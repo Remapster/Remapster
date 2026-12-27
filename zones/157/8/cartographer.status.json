@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-tops",
+   "meant": true,
+   "text": "The line across the top of this stair is meant. The stair ends here about 12 yalm above the floor beside it, and below its end stands a wall. The way goes on up to map 157/9, over the floor south of the line, so no way past the passage is drawn: it would lie on that floor. People enter the stair from the open side of the ring. The game map has its one cross line at the south instead.",
+   "applies_to": {
+    "box": [
+     1155,
+     770,
+     1277,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-tops-southeast",
+   "meant": true,
+   "text": "As stair-tops: the line across at y 1216 is the top of the stair to map 157/9. The foot is at x 1216, between y 1235 and 1273, open to the west.",
+   "applies_to": {
+    "box": [
+     1155,
+     1156,
+     1277,
+     1276
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-tops-southwest",
+   "meant": true,
+   "text": "As stair-tops, turned round: the line at x 832 is the top of the stair to map 157/9. The foot is at y 1216, between x 851 and 889, open to the south.",
+   "applies_to": {
+    "box": [
+     772,
+     1156,
+     892,
+     1276
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-to-draw",
+   "text": "Four spiral stairs are plain floor in the drawing, each a ring of three quarters round its centre, radius 19 to 57 px. Northeast (1216,832) and southeast (1216,1216): up from the south by east and north to the west. Southwest (832,1216): up from the east by north and west to the south. Northwest (832,832): down to map 157/7, from the south by west to the north. The floor inside the three rings that go up is level floor, not stairs.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northwest-stair",
+   "text": "The stair down to map 157/7. The round middle has no floor on this map; a rim of almost 2 yalm stands round it, so nobody drops in, and it is not marked as a hole. North of y 832 the way belongs to map 157/7 and fades out.",
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     853,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-room-hole",
+   "text": "The small dark circle is a real hole in the grating, about 4 yalm wide, with floor of map 157/7 below. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1014,
+     1270,
+     1034,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "About 18 thin pillars, 4 yalm wide at the foot, stand in the hall. They are left out, as on the game map. svgq drops lists them.",
+   "applies_to": {
+    "box": [
+     746,
+     746,
+     1302,
+     1174
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "smooth-outline",
+   "text": "Bays are drawn as plain arcs along the foot of the wall. The small half-round posts between them, about 2 yalm, are left out. The middle block has slightly bowed sides, as in the data; the game map has a square. The corridor has its true width, wider than on the game map.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   },
+   "outputs": {
+    "drawing.svg": "2cda31aba9d80a9ce9504bab1b3f6846ff4e9688"
+   }
+  }
+ ]
+}
