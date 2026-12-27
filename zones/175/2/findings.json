@@ -1,0 +1,63 @@
+{
+ "format": "remapster-findings/2",
+ "map": "175/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:36Z",
+   "reviewed": {
+    "decor.svg": "ca66b8c15596be7ca46f5c1833eaf80fedbb5b02",
+    "drawing.svg": "57b81d7a1dcd726830f05b82d421489abe1dacc1",
+    "labels.json": "65bf1bca146c2a2246fc1b5615e1f4bca9ce97a9",
+    "map.svg": "9afe92f0516e9cd73f533b3dc06ef6911e5e74da"
+   },
+   "coverage": {
+    "S1": "exit at D-4: open, fades out, arrow points east on from the way; clean",
+    "S2": "exit at G-7: open, fades out, arrow points west on from the way; clean",
+    "S3": "exit at N-6: open, fades out, arrow points north on from the way; clean",
+    "S4": "exit at C-9: open, fades out, arrow points east, name clear of the wall; clean",
+    "S5": "exit at F-9: open, fades out, arrow points south on from the way; the drop listed at (720, 1190) is the cut end of the way past the exit, no ledge needed",
+    "S6": "exit at J-8: open, fades out, arrow points north on from the way; clean",
+    "whole": "same as the original but for the names and title; each name is the nearest to its arrow. The way west at L-13 is still open though rock closes it: raised. The island at L-12 and L-13 is right to stay: mg view looking up shows a shaft over each arm of the spiral, and open tombs on the floor above, so people fall in. The five exits reach lists are walled off on the original too. The drop at (228, 1056) is a 1.1 yalm bump in the cave floor, no ledge. Doors, labels and leaders are fine."
+   },
+   "summary": "The map matches its approved original, and its six exits, arrows and names are clean. One way is wrong: at L-13 the original leads on to the west, but here rock closes that way, and the map still shows it open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "L-13/a2",
+   "box": [
+    1436,
+    1618,
+    1492,
+    1646
+   ],
+   "ids": [
+    "floor-13",
+    "floor-15",
+    "wall-t305a0",
+    "wall-tde76e"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way west at L-13 is drawn open, but rock closes it",
+   "text": "The map shows a way leading west out of the chamber and fading out like a passage. On the original it leads to another map (195/14); here the brief lists no exit or passage there. mg view of the whole zone, from (1505, 1632) at yaw 270 and from (1477, 1632) at yaw 90, shows rock right across the way at about x 1487, and the game map draws the chamber closed. A player would look for a way on that is not there. Right (E-01, E-11): one natural wall across the way at about x 1487, from wall-t305a0 at about (1488, 1624) to wall-tde76e at about (1487, 1641), so that the chamber is closed. Nothing is left west of it: take out floor-13, cut floor-15 back to the new wall, and end wall-t305a0 and wall-tde76e at it instead of at x 1472. The rest of these shapes stays as it is, as do the chamber, the way north and the spiral at L-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
