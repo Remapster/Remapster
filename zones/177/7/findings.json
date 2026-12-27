@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "177/7",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -65,6 +65,86 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F009",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    838,
+    908,
+    1210,
+    1210
+   ],
+   "ids": [
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-29",
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-33",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The small rooms of 177/7 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (992, 936), (1056, 936), (992, 1190), (1056, 1190), (856, 992), (856, 1056), (1190, 992) and (1190, 1056) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F011",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    1131,
+    810,
+    1173,
+    846
+   ],
+   "ids": [
+    "floor-2",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way to 177/1 ends square and does not fade out",
+   "text": "Both walls of the stairs stop square at y 832, and a pale patch of floor without sides lies past them. On 177/2 to 177/6 and 177/9 the walls run on and fade out with the floor (E-02, E-03). The oval hall below leaves no room for 32 px. Right: as on 177/3, where the hall is as close: let floor-2 begin inside the stairs, about 20 px before the edge, so that its floor and both walls fade out together before the hall. Do not touch the hall's wall.",
+   "status": "open"
   }
  ]
 }
