@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/5",
- "next_id": 1,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -20,5 +20,150 @@
    "summary": "The map shows the spiral stairs of the tower as one ring round the shaft, with the way out to the east at the foot, inside the faint tower outline of the game map. Walls, floor and steps fit the data, and both drawn landmarks of the game map are there. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    970,
+    966,
+    1124,
+    1078
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3",
+    "wall-tb3560"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The ramp and its foot passage are drawn as natural ground with uneven walls",
+   "text": "The ring and the passage are natural floor with uneven walls, while the shaft in the middle is built. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1004,
+    1004,
+    1044,
+    1044
+   ],
+   "ids": [
+    "floor-2",
+    "wall-t69881"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The open shaft inside the ramp is drawn as floor",
+   "text": "The middle of the ramp is an open shaft with a low rim, and the walked floor at its foot lies at -19 yalm, far below the upper turns. 158/6 shows the same shaft of the same kind of ramp as a hole (its wall-8, data-hole), and 158/2 and 158/3 fill theirs too. Here it is a patch of darker floor in a closed wall. Right (W-11): take floor-2 out and mark the closed outline data-hole=\"1\", as on 158/6.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    970,
+    1076,
+    1076
+   ],
+   "ids": [
+    "stairs-spiral"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Step lines on a smooth ramp",
+   "text": "The ring has step lines all round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out stairs-spiral.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    970,
+    966,
+    1124,
+    1078
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ramp is far lighter than the same ramp on the other maps",
+   "text": "The ring and passage are nearly white here, while 158/4 and 158/6 show the same kind of ramp, over much the same heights, in the plain floor colour. A player takes it for another kind of place. Right: set the heights of the map so that the ring has the plain tone (./mg tone 158/5 shows them). Look at it after the shaft is a hole, which may settle it.",
+   "status": "open"
+  }
+ ]
 }
