@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "161/2",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -156,6 +156,42 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-5",
+   "box": [
+    1154,
+    678,
+    1182,
+    1310
+   ],
+   "ids": [
+    "castle-wall-n",
+    "castle-wall-s"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The castle's outer wall is drawn otherwise than on 161/1",
+   "text": "The long north-south wall at the passage is on both maps. On 161/1 (wall-2 and wall-3 there) it is a built wall, 3 px, and its far ends taper to a point. Here it is a landmark outline, 2.5 px, cut off square at y 682 and y 1306. The game map lets both ends fade out here as well. One thing has one drawing on all maps of a zone (Z-01), and a wall line that ends in the open tapers. Right would be the same line as on 161/1, with tapered ends; its length may stay, as each game map has its own.",
+   "status": "open"
   }
  ]
 }
