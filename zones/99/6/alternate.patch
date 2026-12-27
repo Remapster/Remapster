@@ -1,10 +1,19 @@
 alternate 99/6 of 151/6, layout 1
-drawing.svg   from b9c1b9b6e0971273ade2ef2f9ca6cba4b52177be gives ccb044b4a059d0752140da985f18fe5943151b12
-decor.svg     from ad77bca116078cb696e45bf1cf93cd42103e728d gives a592f30004c735fb6b95e2c5473314a84fe19125
-labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
+drawing.svg   from 1cae68e53f1ac1aecde1f7efda944b1978b91e01 gives 3d55c522df580038bf4274f662f05efd120311a4
+decor.svg     from 4e13050f1578d54f1d6f21c7a9edbc72811d1a4e gives a00f724f1210d9990ea13612a4c21bc30505bcf2
+labels.json   from b6eeaac480bbbdf5ee3078cc94e062e77d0c2126
 --- 151/6/drawing.svg
 +++ 99/6/drawing.svg
-@@ -58,8 +58,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+@@ -12,7 +12,7 @@ <style id="rm-tokens">
+ </style>
+ </defs>
+ <g id="garden" data-name="Garden">
+-<path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="evenodd" d="
++<path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="evenodd" d="
+ M1068,1082
+ L1068,1068
+ Q1069,1060 1076,1058
+@@ -60,8 +60,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1098,963
  L1103,971
  L1103,984
@@ -15,11 +24,13 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
  L1098,1008
  L1100,1013
  L1096,1020
-@@ -94,17 +94,26 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+@@ -95,18 +95,27 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1015,966
  Z
  "/>
- <path id="floor-7" data-layer="floor-L0" class="rm-f-floor_built" d="
+-<path id="floor-7" data-layer="floor-L0" class="rm-f-paper" d="
 -M936,922
++<path id="floor-7" data-layer="floor-L0" class="rm-f-floor_built" d="
 +M960,922
  L966,922
  L974,923
@@ -45,21 +56,20 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
  L1103,984
  L1103,971
  L1098,963
-@@ -149,7 +158,7 @@ <path id="wall-2" data-layer="walls" class="rm-s-water_edge" d="
+@@ -151,7 +160,7 @@ <path id="wall-2" data-layer="walls" class="rm-s-water_edge" d="
  L1096,1020
  L1100,1013
  L1098,1008
 -L1098,996
 +L1098,997
  "/>
- <path id="wall-tabb0e" data-layer="walls" class="rm-s-wall_built" d="
+ <path id="wall-tabb0e" data-layer="walls" class="rm-s-wall" d="
  M966,1031
-@@ -157,8 +166,13 @@ <path id="wall-tabb0e" data-layer="walls" class="rm-s-wall_built" d="
+@@ -159,17 +168,34 @@ <path id="wall-tabb0e" data-layer="walls" class="rm-s-wall" d="
  L986,1082
  L1068,1082
  "/>
--<path id="wall-tdd034" data-layer="walls" class="rm-s-wall_built" d="M936,922 L966,922"/>
--<path id="wall-t44888" data-layer="walls" class="rm-s-wall_built" d="M936,934 L966,934"/>
+-<path id="wall-tdd034" data-layer="walls" class="rm-s-trail" d="M936,922 L966,922"/>
 +<path id="wall-tdd034" data-layer="walls" class="rm-s-wall_built" d="
 +M966,922
 +L960,922
@@ -67,36 +77,44 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
 +L966,934
 +"/>
 +<path id="wall-11" data-layer="walls-hidden" class="rm-s-water_edge" d="M1102,987 L1098,997"/>
- <path id="wall-3" data-layer="walls-hidden" class="rm-s-wall_built" d="M979,924 L1005,929"/>
- <path id="wall-4" data-layer="walls-hidden" class="rm-s-wall_built" d="M980,936 L992,943"/>
- <path id="wall-9" data-layer="walls-hidden" class="rm-s-wall_built" d="M966,934 L977,935"/>
-@@ -166,11 +180,13 @@ <path id="wall-tf3baf" data-layer="walls-hidden" class="rm-s-wall_built" d="
- M1114,902
- L1113,910
- L1108,918
-+L1105,928
+ <path id="wall-3" data-layer="walls-hidden" class="rm-s-trail" d="
+ M966,922
+ L979,924
+ L1005,929
  "/>
- <path id="wall-5" data-layer="walls-hidden" class="rm-s-wall_built" d="
- M1127,902
- L1125,915
- L1122,922
+-<path id="wall-t44888" data-layer="walls" class="rm-s-trail" d="M936,934 L966,934"/>
+ <path id="wall-4" data-layer="walls-hidden" class="rm-s-trail" d="
+ M966,934
+ L980,936
+ L992,943
++"/>
++<path id="wall-tf3baf" data-layer="walls-hidden" class="rm-s-wall_built" d="
++M1114,902
++L1113,910
++L1108,918
++L1105,928
++"/>
++<path id="wall-5" data-layer="walls-hidden" class="rm-s-wall_built" d="
++M1127,902
++L1125,915
++L1122,922
 +L1111,937
  "/>
- <path id="wall-t28436" data-layer="walls-hidden" class="rm-s-wall_built" d="
+ <path id="wall-t28436" data-layer="walls-hidden" class="rm-s-trail" d="
  M1146,1050
-@@ -185,9 +201,8 @@ <path id="wall-6" data-layer="walls-hidden" class="rm-s-wall_built" d="
+@@ -185,9 +211,8 @@ <path id="wall-6" data-layer="walls-hidden" class="rm-s-trail" d="
  </g>
  <g id="island" data-name="Island">
  <path id="floor-2" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="evenodd" d="
 -M1079,988
--L1110,988
--L1110,996
+-L1106,988
+-L1106,996
 +M1077,976
 +L1079,988
  L1079,996
  L1077,1008
  L1070,1014
-@@ -198,19 +213,18 @@ <path id="floor-2" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+@@ -198,19 +223,18 @@ <path id="floor-2" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
  L1037,973
  L1044,969
  L1070,970
@@ -112,7 +130,7 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
 -L1049,989
 -Z
 -"/>
--<path id="ledge-t2655f" data-layer="walls" class="rm-s-wall" d="
+-<path id="ledge-t2655f" data-layer="walls" class="rm-s-wall_built" d="
 +Z
 +M1050,978
 +L1062,978
@@ -128,7 +146,7 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
  M1079,996
  L1077,1008
  L1070,1014
-@@ -223,18 +237,77 @@ <path id="ledge-t2655f" data-layer="walls" class="rm-s-wall" d="
+@@ -223,18 +247,77 @@ <path id="ledge-t2655f" data-layer="walls" class="rm-s-wall_built" d="
  L1070,970
  L1077,976
  L1079,988
@@ -218,15 +236,16 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
  Z
  "/>
  </g>
-@@ -246,11 +319,16 @@ <path id="floor-3" data-layer="floor-L1" class="rm-f-floor_built" d="
+@@ -245,11 +328,18 @@ <path id="floor-3" data-layer="floor-L1" class="rm-f-floor_built" d="
+ L974,1026
  Q979,1023 979,1017
  Q979,1011 974,1008
- L966,1006
--L966,1003
+-L966,1004
 -L974,1001
 -Q979,998 979,992
 -Q979,986 974,983
--L966,981
+-L966,980
++L966,1006
 +L966,998
 +L877,998
 +L870,1005
@@ -237,22 +256,32 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
 +L870,979
 +L877,986
 +L966,986
- L966,978
++L966,978
  L974,976
  Q979,973 979,967
-@@ -269,11 +347,6 @@ <path id="floor-3" data-layer="floor-L1" class="rm-f-floor_built" d="
+ Q979,961 974,958
+@@ -267,26 +357,26 @@ <path id="floor-3" data-layer="floor-L1" class="rm-f-floor_built" d="
  L983,889
  L987,897
  L991,902
--L994,902
 -L997,910
 -Q1000,915 1006,915
 -Q1012,915 1015,910
--L1017,902
- L1020,902
+-L1019,902
++L1020,902
  L1022,910
  Q1025,915 1031,915
-@@ -289,10 +362,11 @@ <path id="floor-3" data-layer="floor-L1" class="rm-f-floor_built" d="
+ Q1037,915 1040,910
+-L1044,902
++L1042,902
++L1045,902
+ L1047,910
+ Q1050,915 1056,915
+ Q1062,915 1065,910
+-L1069,902
++L1067,902
++L1070,902
+ L1072,910
  Q1075,915 1082,915
  Q1088,915 1091,910
  L1094,902
@@ -268,24 +297,30 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
  L1139,902
  L1144,898
  L1150,898
-@@ -311,16 +385,6 @@ <path id="floor-3" data-layer="floor-L1" class="rm-f-floor_built" d="
+@@ -299,19 +389,12 @@ <path id="floor-3" data-layer="floor-L1" class="rm-f-floor_built" d="
+ L1138,932
+ Q1133,935 1133,941
+ Q1133,948 1138,951
+-L1146,955
++L1146,953
++L1146,956
+ L1138,958
  Q1133,961 1133,967
  Q1133,973 1138,976
- L1146,978
--L1146,981
+-L1146,980
 -L1138,983
 -Q1133,986 1133,992
 -Q1133,998 1138,1001
--L1146,1003
--L1146,1006
+-L1146,1005
 -L1138,1008
 -Q1133,1011 1133,1017
 -Q1133,1023 1138,1026
 -L1146,1029
++L1146,978
  L1146,1050
  L1152,1050
  L1152,1062
-@@ -371,7 +435,27 @@ <path id="floor-3" data-layer="floor-L1" class="rm-f-floor_built" d="
+@@ -362,7 +445,27 @@ <path id="floor-3" data-layer="floor-L1" class="rm-f-floor_built" d="
  Q985,1031 979,1031
  Z
  "/>
@@ -314,7 +349,7 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
  <path id="wall-t22b13" data-layer="walls" class="rm-s-wall_built" d="
  M1127,896
  L1127,902
-@@ -411,7 +495,9 @@ <path id="ledge-tfb2bf" data-layer="walls" class="rm-s-wall_built" d="
+@@ -402,7 +505,9 @@ <path id="ledge-tfb2bf" data-layer="walls" class="rm-s-wall_built" d="
  L1122,1036
  L1126,1031
  Q1114,1018 1126,1005
@@ -325,68 +360,68 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
  Q1114,966 1126,954
  L1122,949
  L1121,943
-@@ -446,6 +532,7 @@ <path id="wall-tba533" data-layer="walls" class="rm-s-wall_built" d="
+@@ -437,6 +542,7 @@ <path id="wall-tba533" data-layer="walls" class="rm-s-wall_built" d="
  L991,902
  L1114,902
  L1114,896
 +L1127,896
  "/>
  <path id="wall-t1f6eb" data-layer="walls" class="rm-s-wall_built" d="
- M967,943
-@@ -461,13 +548,6 @@ <path id="wall-te8c90" data-layer="walls" class="rm-s-wall_built" d="
+ M966,943
+@@ -452,13 +558,6 @@ <path id="wall-te8c90" data-layer="walls" class="rm-s-wall_built" d="
  Q979,961 974,958
- L968,956
+ L966,955
  "/>
 -<path id="wall-t0bec8" data-layer="walls" class="rm-s-wall_built" d="
--M968,1003
+-M966,1004
 -L974,1001
 -Q979,998 979,992
 -Q979,986 974,983
--L968,981
+-L966,980
 -"/>
  <path id="wall-tb51c6" data-layer="walls" class="rm-s-wall_built" d="
- M968,1028
+ M966,1029
  L974,1026
-@@ -475,13 +555,6 @@ <path id="wall-tb51c6" data-layer="walls" class="rm-s-wall_built" d="
+@@ -466,13 +565,6 @@ <path id="wall-tb51c6" data-layer="walls" class="rm-s-wall_built" d="
  Q979,1011 974,1008
- L968,1006
+ L966,1004
  "/>
 -<path id="wall-t81a5e" data-layer="walls" class="rm-s-wall_built" d="
--M995,904
+-M991,902
 -L997,910
 -Q1000,915 1006,915
 -Q1012,915 1015,910
--L1017,904
+-L1019,902
 -"/>
  <path id="wall-7" data-layer="walls" class="rm-s-wall_built" d="
- M1020,904
+ M1019,902
  L1022,910
-@@ -517,20 +590,6 @@ <path id="wall-8" data-layer="walls" class="rm-s-wall_built" d="
+@@ -508,20 +600,6 @@ <path id="wall-8" data-layer="walls" class="rm-s-wall_built" d="
  Q1133,973 1138,976
- L1144,978
+ L1146,980
  "/>
 -<path id="wall-tb78a4" data-layer="walls" class="rm-s-wall_built" d="
--M1144,981
+-M1146,980
 -L1138,983
 -Q1133,986 1133,992
 -Q1133,998 1138,1001
--L1144,1003
+-L1146,1005
 -"/>
 -<path id="wall-t8c0a3" data-layer="walls" class="rm-s-wall_built" d="
--M1144,1006
+-M1146,1005
 -L1138,1008
 -Q1133,1011 1133,1017
 -Q1133,1023 1138,1026
--L1144,1028
+-L1146,1029
 -"/>
  <path id="wall-t8d1a8" data-layer="walls" class="rm-s-wall_built" d="
  M1121,1082
  L1117,1074
-@@ -540,33 +599,6 @@ <path id="wall-t8d1a8" data-layer="walls" class="rm-s-wall_built" d="
+@@ -531,33 +609,6 @@ <path id="wall-t8d1a8" data-layer="walls" class="rm-s-wall_built" d="
  "/>
  </g>
  <g id="exits" data-name="Ways out">
--<path id="floor-4" data-layer="context" class="rm-f-floor_built" d="
+-<path id="floor-4" data-layer="context" class="rm-f-paper" data-covered="yes" d="
 -M936,922
 -L883,922
 -L870,909
@@ -401,7 +436,7 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
 -L936,934
 -Z
 -"/>
--<path id="floor-5" data-layer="context" class="rm-f-floor_built" d="
+-<path id="floor-5" data-layer="context" class="rm-f-floor_built" data-covered="yes" d="
 -M1114,896
 -L1114,884
 -L1118,874
@@ -413,7 +448,7 @@ labels.json   from 82742df0caba27b982780cbfc4b0c100ab1a4d75
 -L1127,896
 -Z
 -"/>
- <path id="floor-6" data-layer="context" class="rm-f-floor_built" d="
+ <path id="floor-6" data-layer="context" class="rm-f-floor_built" data-covered="yes" d="
  M1152,1050
  L1198,1050
 --- 151/6/decor.svg
