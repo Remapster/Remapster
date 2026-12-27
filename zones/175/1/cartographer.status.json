@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "969d61b785ab82ea59f4f4f22eb82f345b53e3e3",
+    "features.geojson": "8566306f3c36f742b3614bea8e33a16f277dc4eb",
+    "frame.json": "fe75f36be47ca72481fad31d03688cc3c7379d3a",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "7f78249c72ae3a958c7cd1409b48de34f74c275b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "pending": [
@@ -36,6 +53,97 @@
    "outputs": {
     "drawing.svg": "20d252941cc8b71efdd9ae43bf6085eee72094dd"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "969d61b785ab82ea59f4f4f22eb82f345b53e3e3",
+    "features.geojson": "8566306f3c36f742b3614bea8e33a16f277dc4eb",
+    "frame.json": "fe75f36be47ca72481fad31d03688cc3c7379d3a",
+    "trim.json": "b5d3892be591e51466f4b1dbb4dd106f810fae63",
+    "walkable.geojson": "7f78249c72ae3a958c7cd1409b48de34f74c275b"
+   },
+   "outputs": {
+    "drawing.svg": "7f3a535f8640874116b03bab0dd7d5232c35e6a1"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "coffin-floor",
+   "text": "F001, difference 1: a closed coffin stands in the middle of this chamber, about 5 by 8 px, long side north to south. Its lid is the trap door _mv7. The floor is plain here on purpose (R-07); the original has an open hole. The dark spot in the texture and the low value in the height map are the inside of the coffin. A small landmark of the coffin may go here.",
+   "applies_to": {
+    "box": [
+     924,
+     988,
+     932,
+     996
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "altars",
+   "text": "Differences 2 to 5: the new objects are an altar with candles against the end wall of each of the four halls. They are furniture and change no floor or wall, so the drawing stays as in the original.",
+   "applies_to": {
+    "box": [
+     700,
+     764,
+     1156,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "differences-6-7",
+   "text": "Differences 6 and 7 have no object name in the brief. Each box takes in or touches an open pit (wall-104, wall-103). Texture, height map and mg view show both pits open here, where the drawing has them, and nothing else new that is big enough to draw. I left both places as in the original.",
+   "applies_to": {
+    "box": [
+     724,
+     788,
+     960,
+     976
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "kerbs-round-lights",
+   "text": "The drops check lists drops of 1.5 yalm in the four crossing chambers, here and at (1056, 864), (800, 1120) and (1056, 1120). They are the kerbs of small beds with a lamp, beside a few steps in the middle; at this scale they are a few px long. The approved original draws none either, and the brief's table does not name them, so they have no line.",
+   "applies_to": {
+    "box": [
+     792,
+     856,
+     808,
+     872
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ]
 }
