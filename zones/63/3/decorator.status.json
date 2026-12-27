@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "43d3f5527fb12c2b8583b6f713d6bc89c721e5ec",
+    "edges.geojson": "26782f5f92cdb60a184c0e234d6120876337ae84",
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "trim.json": "e30011861256b8d3ca7cd7f77835b91cfb2b21c4",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "The decor and the labels are empty on purpose. The game map draws only the cave's outline here: no landmark, no water, no name inside the frame but the title. The brief lists no exit to another zone, and a passage gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     680,
+     690,
+     1260,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-climb-is-a-ramp",
+   "text": "The floor climbs about 10 yalms round this bend. The texture has no lines across it and the 3D view shows smooth rock, so it is a ramp and stays plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     1025,
+     1285,
+     1066,
+     1322
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits-left-out",
+   "text": "The pits in the four ring chambers, at (992, 1176), (1060, 736), (1188, 868) and (740, 1120), are left as plain floor. The game map has none, by the surveyor's note people can stand over them, and a pit gets no fill or edge from the decorator. Whether they should show as landmarks is for the editors; if so, all four alike, and like any on the zone's other maps (Z-01).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "43d3f5527fb12c2b8583b6f713d6bc89c721e5ec",
+    "edges.geojson": "26782f5f92cdb60a184c0e234d6120876337ae84",
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "trim.json": "e30011861256b8d3ca7cd7f77835b91cfb2b21c4",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   },
+   "outputs": {
+    "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
