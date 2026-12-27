@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7bd299d4fa55d1a84e940ade4290f90bdc098cd6",
+    "edges.geojson": "ef3a437799035a6396dda1d04fb55fdd0253b58a",
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "trim.json": "63d9e3b76e8909e978ba903a9f1cc9e846b28f03",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "stones-added",
-   "text": "The small squares and circles in the halls are the stacked standing stones, at their true places and about their true size; the four small circles south of the gate are lantern posts, and the double circle in the southeast chamber is the lantern tower. The game map shows none of them: they are added to help the player find the way.",
+   "text": "The small squares and circles in the halls are the stacked standing stones, at their true places and about their true size; the four small circles south of the gate are lantern posts, and the circle in the middle of the southeast chamber is the lantern tower. The game map shows none of them: they are added to help the player find the way.",
    "applies_to": {
     "box": [
      600,
@@ -129,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "f2e5d77e13a4512514593d928eee6b156f91cf32",
+    "labels.json": "e1e9aa9f09ac3f445ecfd118bc32e3a1cf20100d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7bd299d4fa55d1a84e940ade4290f90bdc098cd6",
+    "edges.geojson": "ef3a437799035a6396dda1d04fb55fdd0253b58a",
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "trim.json": "63d9e3b76e8909e978ba903a9f1cc9e846b28f03",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   },
+   "outputs": {
+    "decor.svg": "44d54739e79504d33996be88cd1d3205585c104c",
     "labels.json": "e1e9aa9f09ac3f445ecfd118bc32e3a1cf20100d"
    }
   }

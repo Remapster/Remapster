@@ -17,3 +17,7 @@ There were no remarks and no findings.
 - The standing stones are not on the game map. They can go if the editors want the halls as plain as there.
 - The exit arrow stands some 160 px from the zone line, past the chamber nobody reaches.
 - The floor's open end at y 448 has a hard edge (in the handoff, for the cartographer).
+
+## Round r1
+- F002: the south arrow moved a little along its ledge and turned a little to the east, clear of the walls and the stone.
+- F003: the lantern tower is one circle of radius 7, the same drawing as on 160/1.
