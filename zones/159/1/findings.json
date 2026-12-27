@@ -1,0 +1,84 @@
+{
+ "format": "remapster-findings/2",
+ "map": "159/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:44Z",
+   "reviewed": {
+    "decor.svg": "110afb14e2e07e9cb378eee20b962a0597e607c9",
+    "drawing.svg": "b11b27851c6a8b47894e9b482c9dbe584d91f6e7",
+    "labels.json": "7a683762d62a3ded42eae8147e92c88f18053837",
+    "map.svg": "8db979c3377923be795d0cc94350bf68479bbea2"
+   },
+   "coverage": {
+    "J-3": "the way past the exit fades out open, arrow west starts at its end",
+    "K-3": "stairs round the corner, walls join on both sides",
+    "K-4": "corridor steps east and back, walls closed at every corner",
+    "F-5": "the way past the exit fades out open under dashes, arrow north starts past its end",
+    "F-6": "corridor bends east, both walls meet at the corner",
+    "G-6": "stairs round the corner with a rounded outer wall, joins the corridor below",
+    "K-5": "two side chambers, each outline open only at its door",
+    "J-6": "wide hall, open to the corridor south, corners closed",
+    "K-6": "hall's east end, open to the K corridor, corners closed",
+    "I-6": "the way past the exit fades out open, arrow north clear of it",
+    "H-7": "corridor corner closed on both sides",
+    "I-7": "stairs round the corner with a rounded outer wall, walls join",
+    "F-7": "room at the end of the corridor, open at its door only",
+    "G-7": "crossing with its bulge west, all three ways open",
+    "F-8": "west half of the eight-sided hall, steps, plinths and pillars in paper colour",
+    "G-8": "east half of the eight-sided hall, open to the corridor north",
+    "J-7": "crossing with its bulge east; the doorway north has the door's true width",
+    "J-8": "wide hall's east end, open to the corridor north, corners closed",
+    "H-8": "two side chambers west of the corridor, open only at their doors",
+    "I-8": "wide hall's west end, open to the corridor south, corners closed",
+    "H-9": "crossing of corridor and wide hall, open north and south",
+    "I-9": "wide hall's east end, open north, corners closed",
+    "F-9": "pond round the island and bridge, in pond colour with a thin shore; the drops listed here are roots and plants",
+    "G-9": "no floor here, only paper and the hall's south wall at the top edge",
+    "H-10": "two side chambers west of the corridor, open only at their doors",
+    "H-11": "corridor corner to the west closed on both sides",
+    "F-10": "raised way between two arms of the pond; thin edge ends at the bank, the leftover 1.1 yalm step beside the way is only 2 yalm long, too small to raise",
+    "D-11": "the passage west fades out open, walls go on",
+    "E-11": "stairs up, then the drop with its ledge; the one-way arrow points the right way, but its head touches the north wall",
+    "F-11": "square hall round its small room, open on all four sides that lead on; arrow head just inside",
+    "G-11": "two side chambers north of the corridor, open only at their doors"
+   },
+   "summary": "The map is complete and clean: every way of the game map is there, with the garden and the northern part it leaves out. All exits, the passage and all 12 doors are open, and walls join at every corner. The only fault is a blemish: the one-way arrow in the west passage touches the wall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "E-11/d2",
+   "box": [
+    690,
+    1392,
+    724,
+    1424
+   ],
+   "ids": [
+    "drop-west"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way arrow's head touches the north wall",
+   "text": "The upper wing of drop-west ends on the inner edge of the passage's north wall at about (698, 1396), and its light border pales a piece of that wall. Below the lower wing there are about 2 px of floor. E-09 wants room around the head. Right: the same stencil in its own size, about 1 px farther south, so that both wings stand clear of the walls; the tail stays west of ledge-1 and the head east of it. Also in: F-11, where the tip ends.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "110afb14e2e07e9cb378eee20b962a0597e607c9",
+      "drawing.svg": "b11b27851c6a8b47894e9b482c9dbe584d91f6e7",
+      "labels.json": "7a683762d62a3ded42eae8147e92c88f18053837",
+      "map.svg": "8db979c3377923be795d0cc94350bf68479bbea2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "E-11/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The one-way arrow's head touches the north wall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+      "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+      "walkable.geojson": "7baff332f56853ce19c0ec5d7d46b403835edfae"
+     },
+     "cartographer": {
+      "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+      "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+      "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+      "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+      "walkable.geojson": "7baff332f56853ce19c0ec5d7d46b403835edfae"
+     },
+     "decorator": {
+      "drawing.svg": "b11b27851c6a8b47894e9b482c9dbe584d91f6e7",
+      "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+      "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+      "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+      "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+      "walkable.geojson": "7baff332f56853ce19c0ec5d7d46b403835edfae"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
