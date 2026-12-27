@@ -1,8 +1,8 @@
-# Zone review r1, zone 158
+# Zone review r2, zone 158
 
-10 findings fixed, 6 withdrawn, 2 new: 1 medium (158/6), 1 low (158/3).
+F017 and F018 are fixed, nothing new, nothing open. Neither was a duplicate: they are about step lines, F014 and F015 about the tower outline and F016 about the shape of the platform.
 
-**My mistake in r0.** I took the ramps for smooth and asked for their step lines to go. The roles showed that they have low steps of about 0.25 yalm. I looked again from eye height and measured 158/4, 158/5 and 158/6, and they are right. The lines stay, and 158/6 needs them too.
+In r0 I wrongly took the low steps of the ramps for smooth ground; those findings were withdrawn in r1. All stairs now have their lines on all six maps.
 
 ## What I am unsure of
 

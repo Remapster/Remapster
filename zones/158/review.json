@@ -44,6 +44,21 @@
     "158/3": 3,
     "158/6": 3
    }
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-27T12:31Z",
+   "reviewed": {
+    "158/1": "6522fa7b8a2d32861974442b6e6360e4919a41ff",
+    "158/2": "c4c29032a99224a06e31d12c5da52788e66b3762",
+    "158/3": "170a013073ad6c1d4dbbf00a999f5d03ba508227",
+    "158/4": "ad2a429d375ced7eadd7754bf41b7bfe88503b49",
+    "158/5": "ebcab5383e5d999d12bd1a3cac8ca84111b4b471",
+    "158/6": "9ec8828ad9092911a7ea176b1e677de44739261d"
+   },
+   "summary": "The six maps look like one hand and fit where they meet. The turning stairs of 158/6 and the short flight on 158/3 now have their step lines, as on the other maps. Nothing is open.",
+   "taken": 3
   }
  ],
  "findings": [
@@ -721,7 +736,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The turning stairs have no step lines",
@@ -733,6 +748,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Step lines run round the whole ring from the shaft to the outer wall, like those on 158/4 and 158/5, and the way into the corridor is open. No duplicate of F015, which is about the tower outline; that one is still fixed."
     }
    ]
   },
@@ -752,7 +774,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The short flight up to the platform has no step lines",
@@ -764,6 +786,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Four step lines cross the way up between the side walls, as on 158/1, and the way is open. No duplicate: F014 is about the tower outline and F016 about the shape of the platform; both are still fixed."
     }
    ]
   }
