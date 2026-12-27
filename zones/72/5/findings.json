@@ -106,7 +106,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Can people step off the three hall ledges? If so, a one-way arrow is missing",
@@ -125,6 +125,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "The three arrows are drawn now (F002), so nothing is missing if people can step off. That itself is still not confirmed: the data shows a low rim and no railing, but only a try in the game settles it. If people cannot step off, one-way-north, one-way-east and one-way-south go. For the editors."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-27T20:14Z",
+     "text": "Tried in the game on 2026-12-27: nobody can drop here, the client's own collision stops people at the edge, and no other way down was found. The arrows are taken out.",
+     "status": "withdrawn"
     }
    ]
   },
@@ -163,6 +169,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Each hall has one arrow across the straight part of its ledge, tail on the hall and head in the low court, clear of walls, columns and platform. The anchor 14 px back from the edge is right: the court is too shallow for the head otherwise."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-27T20:14Z",
+     "text": "In the game nobody can drop here: the client's own collision stops people at the edge (tried on 2026-12-27). So no arrow belongs here, and it is taken out. The ledge stays.",
+     "status": "withdrawn"
     }
    ],
    "role": "decorator",
@@ -182,7 +194,7 @@
    "category": "missing",
    "title": "No one-way arrow at the drop into the low court",
    "text": "At the end of each of the three halls (north, east and south) the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing out of the hall, one arrow in each, in its own size, with its tail on the hall and its head on the court, clear of the platforms. Also in: H-6, H-11.",
-   "status": "fixed"
+   "status": "withdrawn"
   },
   {
    "id": "F003",

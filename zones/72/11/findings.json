@@ -64,7 +64,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Can people drop from the balcony into the lower hall?",
@@ -83,6 +83,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still not settled by the data. The map now shows a red arrow (F002), as the zone review says 72/6, 72/9 and 72/10 do at the same drop. If the editors know that people cannot drop down, the arrow one-way-court goes and the lower hall's walls get half opacity (F-03)."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-27T20:14Z",
+     "text": "Tried in the game on 2026-12-27: nobody can drop here, the client's own collision stops people at the edge, and no other way down was found. The arrows are taken out.",
+     "status": "withdrawn"
     }
    ]
   },
@@ -119,6 +125,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The arrow crosses the ledge east of the balcony, tail on the hall and head on the lower hall, clear of both platforms. It is a tight fit, about 3 px from the north wall and the east column, but it touches no line, and at its own size there is no roomier place. The anchor south of the ledge is a good reason for that."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-27T20:14Z",
+     "text": "In the game nobody can drop here: the client's own collision stops people at the edge (tried on 2026-12-27). So no arrow belongs here, and it is taken out. The ledge stays.",
+     "status": "withdrawn"
     }
    ],
    "role": "decorator",
@@ -136,7 +148,7 @@
    "category": "missing",
    "title": "No one-way arrow at the drop into the low court",
    "text": "At the north side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing up, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
-   "status": "fixed"
+   "status": "withdrawn"
   },
   {
    "id": "F003",
