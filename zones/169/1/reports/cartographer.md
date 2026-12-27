@@ -1,4 +1,9 @@
-# Cartographer's report, 169/1 Toraimarai Canal, r1
+# Cartographer's report, 169/1 Toraimarai Canal, r2
+
+## Round r2
+
+- F011, fixed: the pillars of the two round chambers are no longer drawn as walls, and the floor is plain there. The decorator draws them as circles, as on map 169/2.
+- The rest of the drawing is as in r1.
 
 ## Round r1
 
