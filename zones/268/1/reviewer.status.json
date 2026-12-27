@@ -1,0 +1,55 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8942ee697ce2d871e4d688a3476b49def4a30eaf",
+      "drawing.svg": "6538373e05c94c4c10abb62e2fe38442ce3beeeb",
+      "labels.json": "d5864d98ce9c74920287600d331819a813d036e1",
+      "map.svg": "ac064a99a2defa889afd9d822e56a4378dd6805e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-9/a3",
+       "severity": "medium",
+       "category": "design",
+       "title": "Two-headed red arrows at the two climbing walls"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  }
+ ]
+}
