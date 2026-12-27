@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7638c688f086a96ae877c50163447b5c595c4c54",
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -95,24 +113,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
-  },
-  {
-   "id": "deck-edges",
-   "text": "On all three wrecks the raised decks end in a drop of about 3.5 yalm down to the mid deck, beside the flights of stairs. The floorplan has no ledge there. The stairs are drawn; whether the edges are wanted is yours to decide.",
-   "applies_to": {
-    "box": [
-     900,
-     700,
-     1105,
-     1340
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -147,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "8fdda1e98923390153c31edfe03a496edf2e1f25",
+    "labels.json": "bbf00daafc281834c52dcd71f521d0d9745b9444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7638c688f086a96ae877c50163447b5c595c4c54",
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   },
+   "outputs": {
+    "decor.svg": "7738e180778e3e7d0096f6d87e01502569e23f42",
     "labels.json": "bbf00daafc281834c52dcd71f521d0d9745b9444"
    }
   }
