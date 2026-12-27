@@ -58,6 +58,40 @@
     "I-10": "unchanged; passage to map 56/5 runs on and fades; clean"
    },
    "summary": "The map follows the data and the game map closely, and every way is open. The way round pillar wall-30 in H-9 is now as wide as in the data. Only the darker floor of two storage halls is left, a blemish for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:10Z",
+   "reviewed": {
+    "decor.svg": "3c61be8eeb0396331c8731d0262b07811ed6031b",
+    "drawing.svg": "13a19eae5dd4cc894d9d5862b6a86411fc400474",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "231b6f8910c0dc41a3c52d570c491603ac33fe6e"
+   },
+   "coverage": {
+    "I-5": "tunnel and pillar wall-4 as before; clean",
+    "H-6": "north hall, lofts and tunnel bend as before; clean",
+    "I-6": "door _jk1 now a doorway 8 px wide between wall-45 and wall-46 (F004); both join the tunnel sides; pillars clean",
+    "J-5": "bends as before; clean",
+    "J-6": "sides of the way past to map 56/1 (floor-2) are dashed now and fade out (F003); clean",
+    "H-7": "halls and lofts as before; F002 is still so, west hall 2 has the darker floor; the rest is clean",
+    "G-8": "tunnel and closed end as before; clean",
+    "H-8": "hall, rock door _1k6 and pillars as before; the tunnel sides down to door _1kx moved about 1 px and still join; clean",
+    "I-7": "east halls as before, hall 1 still has the darker floor (F002); sides of the way past to map 56/3 (floor-26) are dashed now (F003); clean",
+    "I-8": "hall 3 and pillar wall-29 as before; the passage north joins its dashed sides without a gap; clean",
+    "J-8": "nothing is drawn here and nothing is missing: no floor in the data either",
+    "H-9": "door _1kx now a doorway 8 px wide between wall-47 and wall-48 (F004), both join the tunnel sides; the way round pillar wall-30 stays open; clean",
+    "G-10": "bends and pillars as before; clean",
+    "H-10": "bend and closed end as before; clean",
+    "I-9": "door _1kz now a doorway 8 px wide between wall-49 and wall-50 (F004); sides of the way past to map 56/3 (floor-27) are dashed (F003); pillars as before; clean",
+    "I-10": "sides of the way past to map 56/5 (floor-28) are dashed and fade out (F003); clean",
+    "F-11": "south cave as before; clean",
+    "F-12": "south cave as before; clean",
+    "G-11": "door _jk3 now a doorway 8 px wide between wall-51 and wall-52 (F004), both join the tunnel sides; outcrop and drop as before; clean",
+    "G-12": "passage to map 56/6 as before, dashed; clean"
+   },
+   "summary": "The map follows the data and the game map closely, and every way is open. The four inner doors are doorways of their true width now, and all five passages run on with dashed sides. Only the darker floor of two storage halls is left, a blemish for compose."
   }
  ],
  "findings": [
@@ -146,6 +180,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The drawing of the halls has not changed: the floor of west hall 2 is still darker than that of the halls north and south of it, and east hall 1 is unchanged. It is for compose and does not hold the map up."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again: west hall 2 and east hall 1 still have a darker floor than the halls beside them, and nothing in their drawing changed. It is for compose and does not hold the map up."
     }
    ]
   },
@@ -178,6 +219,13 @@
       "floor-27",
       "floor-28"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ways past at floor-2, floor-26, floor-27 and floor-28 have dashed sides now, as floor-30 has; they join the solid walls without a gap and fade out."
     }
    ],
    "role": "cartographer",
@@ -198,7 +246,7 @@
    "category": "design",
    "title": "Four passages have solid sides, on the other maps dashed ones",
    "text": "Each of these passages is a tunnel with a door and rock over it, and the map on the other side shows its sides dashed. Here they are solid, so one passage looks open on one map and covered on the other (E-02, Z-01). Put data-covered=\"yes\" on the floor of the way past: floor-2 (to 56/1), floor-26 and floor-27 (to 56/3) and floor-28 (to 56/5). floor-30 (to 56/6) is dashed already.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -242,6 +290,13 @@
       "floor-3",
       "floor-25"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "_jk1, _jk3, _1kx and _1kz each have a short built wall from both sides that joins the tunnel's side, with 8 px from line end to line end. lint calls the eight walls stubs because they are 3 px long; the tunnel leaves no more room, and they read as doorways."
     }
    ],
    "role": "cartographer",
@@ -256,7 +311,7 @@
    "category": "correctness",
    "title": "Inner doors are drawn as wide as the tunnel",
    "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _1kx at 992,1088, _1kz at 1120,1088, _jk1 at 1120,768, _jk3 at 896,1376.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

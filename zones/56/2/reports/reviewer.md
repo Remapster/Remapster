@@ -1,10 +1,12 @@
-# Review r1 of map 56/2 (Periqia)
+# Review r0 after the zone review, map 56/2 (Periqia)
 
-F001 (the way round pillar wall-30 in H-9) is fixed. F002 (two storage halls darker than the other five) stays open for compose, low. Nothing new.
+F003 (dashed sides at four passages) and F004 (four inner doors at their true width) are fixed. F002 (two storage halls darker than the other five) stays open for compose, low. Nothing new.
 
 ## Unsure
 
-- **Boulders in the south-east cave (I-9)**: two boulders, at about 1107,1192 and 1130,1176, stand 5 to 6 yalm high and are about as big as the small pillars drawn elsewhere. The brief lists them under "Not floor" and says to draw no outline, and the game map leaves them out, so I raised nothing. An editor may want them.
-- **Drop in the south cave (G-11)**: I could not tell from the data whether people can go down it. If they can, it needs the one-way arrow (E-09), which hardly fits there.
-- **The cause of the darker halls** is my guess from the two ledges; I measured only the colours.
-- **Low floor in the south** (7 to 10 yalm against 15.7) has the plain colour. The heights of this map are too close together for a tone, so I took it as meant.
+- **Width of the four doorways**: they measure 8 px from line end to line end, as the doors' size asks. The ends of the lines are square and reach 1.5 px farther, so about 5 px of floor shows. I took it as right, as mg measures doors the same way.
+- **Gates of the seven storage halls**: they stay as wide as their tunnel, as the brief lists no door there. The height map shows gate posts there too, so the halls look open where the four inner doors look narrow.
+- **Other maps of the zone**: my data shows this map only. That the dashed sides match the maps beyond is from the zone review's words.
+- **Boulders in the south-east cave (I-9)**: two boulders, 5 to 6 yalm high, are left out as the brief says, though pillars of about the same size are drawn.
+- **Drop in the south cave (G-11)**: the data does not show whether people can go down it. If they can, it needs the one-way arrow (E-09), which hardly fits there.
+- **The cause of the darker halls (F002)** is my guess from the ledges; I measured only the colours.
