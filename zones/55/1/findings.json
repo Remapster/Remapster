@@ -1,0 +1,169 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/1",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:41Z",
+   "reviewed": {
+    "decor.svg": "18d4ef955d37bcbe49dedf9d4ec3757a06a01b17",
+    "drawing.svg": "53b309bc7ae541a6f88daae24c957bddde84579b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4c5c10ef9af67764a30e3c8c95a93c2625aba864"
+   },
+   "coverage": {
+    "G-5": "only the coast line fading out north and the sea; no floor in the data here",
+    "H-5": "cave with its three rocks as in the data, open north to 55/9 and fading",
+    "G-6": "north beach and coast match; the cut-off ledge at c1/d1 is rightly land only, wall-22 fades out as coast",
+    "H-6": "winding tunnel and beach follow the data, bridge starts at b4, coast goes on faint to the east",
+    "I-5": "cave passage east to 55/2 open and fading, as in the data",
+    "I-6": "only the faint end of the coast line wall-t83b03 at a4, then paper; no walked floor in the data",
+    "G-7": "island and its two plank bridges as in the data; bridge box _1j1 at c2 is not blocked, the line across is only the hidden bank under the bridge",
+    "H-7": "round island, bridges and joined rock point as on the game map; the island rock is missing (low); the wreck is rightly left out",
+    "G-8": "cave chamber and both gate boulders follow the data; _1jx is open, its box only runs into the rocks",
+    "H-8": "tunnel and south beach follow the data, bay and gangway start at d4",
+    "I-7": "beach point, cave mouth wall and gate boulder match the data; the wreck at a1-b2 is rightly left out",
+    "I-8": "east gate _1jz open between its boulders; the face of the north ramp at d4 has no line (finding under I-9)",
+    "J-8": "boulder on the shore and the bow of the ship as in the data, rest sea",
+    "F-10": "west end closed by the cliff rocks as in the data; the coast bends south with the data where the game map runs on west, fine",
+    "G-9": "beach end, island and two plank bridges match the data, all open; the island rock is missing (low)",
+    "G-10": "south beach and its inland wall follow the data and the game map",
+    "H-9": "middle rocks rightly close west from east, islands and plank bridges are open as in the data",
+    "I-9": "ledges on the stern deck stop short of the hull and the ramp faces have no line (two findings); hull and shore are right",
+    "H-10": "south gate _1jy open, its box only runs into the rocks; bay and beach follow the data",
+    "I-10": "inland wall and beach follow the data, small nooks rightly left out",
+    "J-9": "only the side of the ship and open sea, as in the data",
+    "J-10": "beach, narrow way south and the cave behind it follow the data",
+    "K-10": "beach and coast follow the data, but the passage south looks closed by two boulders (finding)",
+    "J-11": "south end of the cave follows the data; its few rocks are small and not on the game map, fine to leave out"
+   },
+   "summary": "The map reads well: beaches, caves, islands, plank bridges and the three gates follow the data and the look of the game map. What misleads is at the ship, where the side decks look open to the stern and the steep ramp faces have no line, and at the south-east passage, which two boulders seem to close. Two island rocks are missing, a small thing."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/d2",
+   "box": [
+    1170,
+    1118,
+    1212,
+    1166
+   ],
+   "ids": [
+    "ledge-tf1f29",
+    "wall-38"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The side decks of the ship look open to the stern deck",
+   "text": "ledge-tf1f29 ends loose at (1182,1146) and wall-38 at (1197,1147), each about 10 px short of the hull. So the map shows a way from the main deck along both sides, round the ends of the lines, onto the raised stern deck and to the gangway. In the data there is none: the side decks lie at 6.9 yalm, the stern deck at 9.7 to 11, and both side decks end at a parapet (west near (1177,1142), east near (1201,1149)); `mg view 55 1 --at 1178,1132 --yaw 190` shows the west one. The only way up is the stairs at (1190,1125). Right: each line runs on from its loose end and ends on the hull line on its own side, at the end of the side deck.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-9/d3",
+   "box": [
+    1172,
+    1040,
+    1206,
+    1200
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The steep sides of the two rock ramps to the ship have no line",
+   "text": "The rocks that carry the gangways are climbed from one side only; their other sides are rock faces far over 1 yalm (W-05), and the map shows flat beach there. South ramp: at (1175,1174) the ground jumps from 4.3 to 9.1 yalm; the face goes on round the south at (1180,1182), 5.2 to 8.4. People climb it from the south-east, near (1196,1190) to (1196,1180), without a step. North ramp, in I-8/d4: at (1188,1061) it jumps from 3.4 to 9.3; this face runs along the south-west side, about from (1180,1055) to (1196,1064). People climb it from the north-west, near (1186,1040) to (1186,1054). `mg view 55 1 --at 1166,1182 --yaw 80` and `--at 1176,1064 --yaw 50` show both faces. Right: a natural ledge along each face, joined to the shore beside the gangway, and open on the side people climb.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "K-10/a3",
+   "box": [
+    1354,
+    1262,
+    1396,
+    1318
+   ],
+   "ids": [
+    "floor-22"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The passage to 55/2 is open where two boulders seem to close the beach",
+   "text": "The map lets the beach run on south to 55/2. In 3D, two boulders side by side fill the whole width there, about (1366,1278) and (1383,1277): they touch each other, the west one touches the cliff and the east one the rock at the water. I found no gap from either side. See `mg view 55 1 --of zone --at 1376,1277 --yaw 0 --pitch -90 --height 28`, `--at 1372,1256 --yaw 180 --pitch -8 --height 8` and `--at 1374,1300 --yaw 0 --pitch -8 --height 8`. This map's own texture and height map do not show them, only the zone view does. The floor under them is no proof: under the middle rocks (H-9/a1) the data has floor inside solid rock too. The game map closes the beach here as well. What I could not find out: whether these boulders are the door _1j2 that the brief lists here, and so can open. Please check that first. If they are fixed rock: close the beach along their north foot, from the cliff to the shore, and take out floor-22; the decorator's coast-southeast then starts at the new wall. If they are the door: leave it open and say so in the handoff southeast-passage, which now says the beach runs on past them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "H-7/b2",
+   "box": [
+    986,
+    852,
+    1006,
+    870
+   ],
+   "ids": [
+    "floor-3",
+    "floor-7"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock in the middle of each round island is not drawn",
+   "text": "Each of the two round islands has one rock that people must walk round: here at about (989,856) to (1003,868), 8 to 9 yalm high on ground at about 4. Also in: G-9/d4, about (925,1176) to (938,1187), up to 9.3 yalm on ground at about 4. Each covers far more than 9 square yalm, and its sides are drops over 1 yalm (W-05). The smaller rocks in the north cave are drawn. The game map shows neither rock, so this is a small thing. Right: one closed natural outline round each, with no floor inside, as for the cave's rocks.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
