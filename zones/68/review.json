@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68",
- "next_id": 17,
+ "next_id": 18,
  "rounds": [
   {
    "loop": 1,
@@ -27,6 +27,22 @@
     "68/6": 2,
     "68/7": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:23Z",
+   "reviewed": {
+    "68/1": "a76e34112f42928628f50ce19422450f9959e99d",
+    "68/2": "0494aa20af901dcbf99961f48444db60d82901ec",
+    "68/3": "db0cde592fb74d664602bfeeba11482efbc1cbc3",
+    "68/4": "b072172e3f158ec36a3d78c642f9bb9406f22714",
+    "68/5": "469b5a1078529e78c46f9199825498869ca0102c",
+    "68/6": "620897620aa625a57d58632202e0d94f464b4294",
+    "68/7": "26d732b51dac4d5935ae79dfa99d887ba57fe15a"
+   },
+   "summary": "All 16 findings are fixed. The seven maps now draw the one-way drops, pillars, raised banks, ponds and red arrows alike, and all eleven passages are still open and in line on both maps. One small difference is left: 68/4 draws a second line on its raised bank, where the other maps draw one.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -46,7 +62,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three drops between the halls have no ledge",
@@ -58,6 +74,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three drops have a ledge from wall to wall, at the same sills as on 68/2 and 68/3."
     }
    ]
   },
@@ -74,7 +97,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The three one-way drops need red arrows",
@@ -86,6 +109,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each of the three new ledges has a red arrow from the higher floor down to the lower, like those on 68/2 and 68/3. They are 10 % smaller, which does not show from map to map."
     }
    ]
   },
@@ -105,7 +135,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The drop into the round north-east hall has no ledge",
@@ -117,6 +147,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "A ledge closes the neck between the large hall and the round hall from wall to wall."
     }
    ]
   },
@@ -133,7 +170,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drop into the round hall needs a red arrow",
@@ -145,6 +182,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The red arrow crosses the new ledge from the large hall down into the round one, with its head on open floor."
     }
    ]
   },
@@ -164,7 +208,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The 6 large pillars are not drawn",
@@ -176,6 +220,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six pillars stand as small closed outlines, like those on 68/5 and 68/7."
     }
    ]
   },
@@ -195,7 +246,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The 10 large pillars are not drawn",
@@ -207,6 +258,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All ten pillars stand as small closed outlines, like those on 68/5 and 68/7; the red arrow at the round hall keeps clear of them."
     }
    ]
   },
@@ -226,7 +284,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The 5 large pillars are not drawn",
@@ -238,6 +296,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five pillars stand as small closed outlines, like those on 68/5 and 68/7."
     }
    ]
   },
@@ -257,7 +322,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised bank has no line, 68/4 draws the same one",
@@ -269,6 +334,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One line runs along the foot of the bank and ends open where the ground rises gently."
     }
    ]
   },
@@ -288,7 +360,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised bank has no line, 68/4 draws the same one",
@@ -300,6 +372,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks have one line along the foot, open where the ground rises gently."
     }
    ]
   },
@@ -319,7 +398,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised bank has no line, 68/4 draws the same one",
@@ -331,6 +410,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks beside the shrine have one line along the foot, open where the ground rises gently."
     }
    ]
   },
@@ -350,7 +436,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised bank has no line, 68/4 draws the same one",
@@ -362,6 +448,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One line runs along the foot of the bank, from the cave wall to its gentle side."
     }
    ]
   },
@@ -381,7 +474,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised bank has no line, 68/4 draws the same one",
@@ -393,6 +486,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks have one line along the foot, open where the ground rises gently."
     }
    ]
   },
@@ -412,7 +512,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pond has a full wall line toward the floor",
@@ -424,6 +524,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The edge toward the floor is now the thin water edge, as on 68/2 and 68/6."
     }
    ]
   },
@@ -443,7 +550,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pond has a full wall line toward the floor",
@@ -455,6 +562,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The edge toward the floor is now the thin water edge, as on 68/2 and 68/6."
     }
    ]
   },
@@ -478,7 +592,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pillars look heavier than on the other maps",
@@ -490,6 +604,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The five pillars are round, with a thin line and an open middle, as on 68/5 and 68/7."
     }
    ]
   },
@@ -509,7 +630,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The red arrow is half the size of those on the other maps",
@@ -518,6 +639,44 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The arrow has the full size of those on 68/2 and 68/3. Its wings lie over the walls of the narrow way, as on those maps."
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "68/4",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1049,
+    1048,
+    1074,
+    1068
+   ],
+   "ids": [
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The raised bank has a second line, the other maps draw one",
+   "text": "ledge-2 draws the upper step of the raised bank, inside ledge-1. The same banks on 68/1, 68/2, 68/3, 68/5 and 68/7 have that upper step too, and there only the outer foot has a line, as a second one so close would crowd the corner (Z-01). Right: take out ledge-2 and keep ledge-1.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
