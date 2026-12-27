@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ccdb918e1e65558a4f061f2b5370a7880985227a",
+    "edges.geojson": "3b4226cd5a722ba59f9768d0db868adcba592a2f",
+    "features.geojson": "b56d3a8fd5e244adf7f6a91d6658984f63b4b079",
+    "frame.json": "3ed52941cfe584c21ac07bad68cf2a8f52083268",
+    "trim.json": "47297462b1a79a39e31d9f4232ce2410a6b21904",
+    "walkable.geojson": "d8e831338c343c851138b6aec2b0df649f1f00de"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exit, and the three ways out are passages to 54/11, which get no label (E-04). There is no water in the data or on the game map.",
+   "applies_to": {
+    "box": [
+     960,
+     920,
+     1190,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crate-stack",
+   "text": "The one decoration is the stack of crates on pallets in the middle of the south-west cave, floor that nobody walks (floor.0.4063a9c2). The game map leaves it out. Two pallets are drawn as one outline, because apart they would be blots of 5 px.",
+   "applies_to": {
+    "box": [
+     984,
+     1058,
+     1000,
+     1075
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "goods-left-out",
+   "text": "Left out as too small to read: the loose crates and barrels along the cave walls and on the decks, the single pallet at (1005, 1045), and the steps of about 2 px at the six cell doors. The ramps are smooth slopes in the height map, so they have no stair lines.",
+   "applies_to": {
+    "box": [
+     966,
+     964,
+     1012,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "The deck edges are drops of about 4 yalm, but nothing in the data says that people jump down there, and each deck has its ramp. A red arrow is 112 px long, three times as long as the cave is high, so none is drawn.",
+   "applies_to": {
+    "box": [
+     972,
+     964,
+     1001,
+     1048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ccdb918e1e65558a4f061f2b5370a7880985227a",
+    "edges.geojson": "3b4226cd5a722ba59f9768d0db868adcba592a2f",
+    "features.geojson": "b56d3a8fd5e244adf7f6a91d6658984f63b4b079",
+    "frame.json": "3ed52941cfe584c21ac07bad68cf2a8f52083268",
+    "trim.json": "47297462b1a79a39e31d9f4232ce2410a6b21904",
+    "walkable.geojson": "d8e831338c343c851138b6aec2b0df649f1f00de"
+   },
+   "outputs": {
+    "decor.svg": "1169d71ca2d32bc2dd978538fd1f39bee22c714a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
