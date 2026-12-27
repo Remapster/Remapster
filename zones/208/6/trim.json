@@ -1,0 +1,87 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the caves the game map draws, with the sand pit in the west cave whole, the exit hall, and the north-west tunnel as far as the pit",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      152,
+      212,
+      174,
+      236
+     ],
+     "h": [
+      -23,
+      -7.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof over caves, tunnels and the hall"
+    }
+   ]
+  },
+  {
+   "name": "tunnel",
+   "why": "the lower tunnel from the foot of the sand pit to the north-west exit; its end lies under the pit",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      108,
+      118,
+      150,
+      200
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      150,
+      184,
+      174,
+      236
+     ],
+     "h": [
+      -23,
+      -7.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the tunnel's roof, and the sand pit over its end"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:321",
+      "0:311"
+     ],
+     "why": "floor of the sand pit and the west cave around it, which lie over the tunnel end; the caves trim shows them"
+    }
+   ]
+  }
+ ]
+}
