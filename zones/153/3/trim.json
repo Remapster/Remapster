@@ -1,0 +1,65 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole map: chambers and tunnels on one storey, under the rock and wood of the tree",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roof and branches over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1068"
+     ],
+     "why": "a flat stone set in the cave wall about 12 yalm over the floor of the middle chamber"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1068"
+     ],
+     "why": "the same stone: nobody can get up to it"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:160"
+     ],
+     "box": [
+      331.5,
+      355.5,
+      336,
+      363.5
+     ],
+     "h": [
+      -3.6,
+      0.5
+     ],
+     "why": "low roof of the blind side tunnel by the south-east chamber; it is under 3 yalm high, so the cut leaves it"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_bo_w04[cd]_h"
+     ],
+     "box": [
+      126,
+      318,
+      146,
+      354
+     ],
+     "why": "branches hanging over the west end of the pond"
+    }
+   ]
+  }
+ ]
+}

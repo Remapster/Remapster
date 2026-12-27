@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.985; all floor 0.985); marked not floor, in none of these shares: 13.6 m.u.² of reached floor: cave.ops[2] 13.6 (the same stone: nobody can get up to it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "game-map-lacks-parts",
+   "text": "The game map draws only part of this floor. It leaves out the west chamber with its pond and island, the tunnels to it, the way north to map 4, the way east to map 2 at the stream, and the south-east tunnels with the exit to the Cloister of Storms. All of it is in the data and shows in the cave trim: draw it. The trim removes nothing the game map draws.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ponds",
+   "text": "The dark brown areas in the texture are flagged as water in the data (brief.md, Water), and look like still, dark water in 3D. The game map shows no water there. mg extract water finds no water surface, so the shores get few or no lines in the wall preview: take them from the edge of the dark area in the texture. Boxes: stream and pool 209 146 259 205, west pond 127 312 197 360.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "over-the-water",
+   "text": "The way east to map 2 (floor from 258 155 to 272 163, climbing from -8 to 5 yalm) touches the other floor only across the pool, and the island in the west pond (153 324 to 184 348) only across the pond. The data has no floor in the water. I did not find out whether players can wade it. The way east is a passage in the brief, so keep its mouth open to the pool.",
+   "applies_to": {
+    "box": [
+     208,
+     146,
+     273,
+     206
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-fall-top",
+   "text": "The dark rock at the west end of the pond is the top of a high, dark rock face, about 28 yalm over the water: the floor at 19 yalm there has no way up. It may be the head of a waterfall, but no falling water shows in the 3D pictures. If drawn, it is floor nobody reaches (F-03), with a cliff down to the pond.",
+   "applies_to": {
+    "box": [
+     117,
+     322,
+     134,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-tunnel-end",
+   "text": "The tunnel from the east ends here in a closed, rounded wall. The walkable floor data runs on through it into the west chamber, but that is a shelf of the chamber wall, about 8 yalm over its floor, and the shapes of the two do not join. Keep the wall closed at u 199 to 200.",
+   "applies_to": {
+    "box": [
+     195,
+     346,
+     204,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "root-hole",
+   "text": "A small dark hole behind roots on the east shore of the west pond. The roots bar it and the data has no reached floor in it: no way on.",
+   "applies_to": {
+    "box": [
+     193,
+     330,
+     205,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-stone",
+   "text": "Piece P22 of the brief, said to cross the floor, is no bridge: it is a flat stone set in the cave wall, about 12 yalm up. The trim removes it. The other small level 1 and 2 pieces are the tops of roots, rocks and wall folds, not ways: draw no bars for them.",
+   "applies_to": {
+    "box": [
+     218,
+     292,
+     223,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "The small round bumps and grey patches in the chambers are boulders and mossy lumps standing on the floor. They hide a few square yalm of floor each; the floor runs on under them.",
+   "applies_to": {
+    "box": [
+     184,
+     122,
+     240,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-tunnel",
+   "text": "A low blind side tunnel turns south from the south-east chamber. Its roof is removed so that its floor shows; it ends at about v 363. The dark scraps round the chamber (at 316 358, 330 355 and 328 345) are backs of its rock, not floor to follow.",
+   "applies_to": {
+    "box": [
+     312,
+     340,
+     336,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   },
+   "outputs": {
+    "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b"
+   }
+  }
+ ]
+}
