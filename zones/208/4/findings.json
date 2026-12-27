@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "208/4",
- "next_id": 4,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -206,6 +206,117 @@
      "text": "The faint band is still there at x 1066 from wall to wall, seen at zoom 16. The same floors meet at the exit lines in F-4 and D-4, where nothing changed."
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1010,
+    882,
+    1422,
+    1166
+   ],
+   "ids": [
+    "disc-1",
+    "disc-2",
+    "disc-3",
+    "disc-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The floor plates have no inner ring",
+   "text": "The round plates in front of the doors are the same thing on maps 3, 4, 5 and 7, with the same texture. Maps 3, 5 and 7 draw two rings, radius 12 and 5; map 4 draws only the outer one (Z-01). Right: a second circle of radius 5 at the centre of each of the four. Also in: K-7, K-8, I-9.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-7",
+   "box": [
+    746,
+    882,
+    797,
+    939
+   ],
+   "ids": [
+    "wall-t3d805",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The broken hole has a built, straight edge",
+   "text": "The hole in the west hall is broken out of the floor, with a ragged edge. Map 7 has the same hole in the same kind of hall and draws it with a natural line (wall-1, rm-s-wall). Here it is rm-s-wall_built, with hard corners (Z-01). Right: the same outline as rm-s-wall, still closed and with its hole mark.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "E-7",
+   "box": [
+    572,
+    880,
+    612,
+    941
+   ],
+   "ids": [
+    "floor-5",
+    "wall-t0edea",
+    "wall-t1189a"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The west end of the hall is cut off square",
+   "text": "The hall ends here at the edge of the data, at x 576: floor and walls stop square. Map 7 has the same end in its hall at (1344, 1011) and lets it fade out, as the game maps of both do. Right: the last 32 px or so of the floor in context, as floor-7 on map 7 has it, so that compose fades floor and walls (E-01, Z-01).",
+   "status": "open"
   }
  ]
 }
