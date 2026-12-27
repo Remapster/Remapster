@@ -6,6 +6,9 @@ No remarks were given.
 - F001, fixed: the bow of the south ship is open at the gangplank to 55/3 (door _1j6), with a short way past it.
 - F002, fixed: the tunnel round the west gate is a covered way.
 
+## Round r2
+- F003, fixed: the strip north to 55/8 has dashed sides, as on that map.
+
 ## Drawn
 - Beaches, caves and islands as natural ground; the three ships and the plank bridges as laid floor.
 - Shores follow the ground 0.3 yalm above the water, simplified. The lines were drawn new along the traced ones, so they do not carry the traced ids.
