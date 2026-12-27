@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "645ac5258b9c756de83c1b6fe3e5fb673a2c8805",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline-from-game-map",
+   "text": "The large, faint, lobed outline round the ramp is traced from the game map, as its composition asks. The data has no wall or floor there, so it lies over nothing in the texture and height maps. It is a pale decoration line, neither a wall nor an edge people meet.",
+   "applies_to": {
+    "feature": "tower-outline"
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "There are no labels on purpose. The game map prints only the title, which mapgen adds. The two zone lines on the stairs stay inside this zone and exits.json is empty; nothing on a map says where a passage leads (E-04).",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-fewer-lines-than-steps",
+   "text": "The way round the shaft is a spiral staircase: the top turn's height map has 64 steps of 0.25 yalm, and the risers show in 3D (north: mg view 158/4 --at 1000,985 --yaw 90 --pitch -5 --height 103.2 --fov 70; west: --at 990,1024 --yaw 0 --height 101.2 --fov 60 --filter detail). The 36 stair lines stand for them, 10 degrees apart, about 6 px halfway across the ring, evenly across the seam in the south. With fewer lines compose may put more between them, which crowds the shaft; with 36 it adds none. F003 asks to take them out, F001 asked for them: the reviewer decides. If they stay, 158/6 should be checked for the same steps, so that the two maps agree (Z-01).",
+   "applies_to": {
+    "box": [
+     974,
+     973,
+     1076,
+     1074
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   },
+   "outputs": {
+    "decor.svg": "427bae0dc2799d7f9b883b823c03540784cbd77b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   },
+   "outputs": {
+    "decor.svg": "81af5472781ba2dd8ca25f1318fab8afc948af79",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "645ac5258b9c756de83c1b6fe3e5fb673a2c8805",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   },
+   "outputs": {
+    "decor.svg": "c09d43edf850abb1e8d69caaf0b737fb9faf8c96",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

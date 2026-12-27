@@ -1,0 +1,291 @@
+{
+ "format": "remapster-findings/2",
+ "map": "158/5",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:55Z",
+   "reviewed": {
+    "decor.svg": "9fd7beb488d0d7c98b6bf7fd495a7ecf961e5dbc",
+    "drawing.svg": "9fb07634cb14a69a47c62a34bb78d029938947e1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "925a366fbaf6f0908158d2316d09f6c42ab07dc6"
+   },
+   "coverage": {
+    "H-8": "Outer wall follows the edge of the walked floor and joins all round; the shaft line is closed, as the turns above have a parapet all the way round. The steps are real: the 3D view shows treads against the wall, and the heights jump about every 5 to 6 degrees. The drops listed here are fine: those of trim top belong to the floor at 143 yalm, which is not drawn; the 7.1 yalm one is the end of the top landing, where a line would cross the turn below; the 1.1 to 1.2 yalm ones at (1072, 1020) are the mouth of the foot passage, where a line would close the way.",
+    "I-8": "The foot passage is open, its walls go on from the ring without a gap and fade out over about 36 px, as E-02 asks. The 3D view shows an open arch there and nothing behind it. No label is right as long as no file says where it leads."
+   },
+   "summary": "The map shows the spiral stairs of the tower as one ring round the shaft, with the way out to the east at the foot, inside the faint tower outline of the game map. Walls, floor and steps fit the data, and both drawn landmarks of the game map are there. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:17Z",
+   "reviewed": {
+    "decor.svg": "8bc97442623d7bc0e76a0c6b77f82a608707040a",
+    "drawing.svg": "fe6ac245b5257513217a00f1b415843e1294b736",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ebcab5383e5d999d12bd1a3cac8ca84111b4b471"
+   },
+   "coverage": {
+    "H-8": "Built ring, filled shaft and step lines are right; the outer circle shows slight corners when zoomed in. The two step lines that end free in the east belong to the turns above the passage mouth. The drops listed are fine: trim top is not drawn, the 6.9 yalm one is the end of the top landing, where a line would cross the turn below, and those at (1072, 1020) are the mouth of the foot passage.",
+    "I-8": "The foot passage has straight built sides that join the ring, is open, and fades out past x 1088 in the same floor colour."
+   },
+   "summary": "The spiral stairs are now a clean built ring in the plain floor colour round a filled shaft, with the foot passage open to the east, and read as on the game map. The step lines are right: the ramp has real steps. Only a blemish is left: the outer circle comes out with slight corners."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The ring and the passage are laid floor with built walls now. The outer wall is one clean circle line of 53 px radius, within about 4 px of the traced line, and the shaft a circle of 19 px. The passage sides are straight.",
+     "changed": [
+      "floor-1",
+      "floor-3",
+      "wall-tb3560",
+      "wall-tb3560.1",
+      "wall-tb3560.2",
+      "wall-t69881"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Ring and passage are laid floor with built walls: a clean circle, straight passage sides, joined at both corners. It stays within a few px of the traced line."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    970,
+    966,
+    1124,
+    1078
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3",
+    "wall-tb3560"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The ramp and its foot passage are drawn as natural ground with uneven walls",
+   "text": "The ring and the passage are natural floor with uneven walls, while the shaft in the middle is built. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-2 is gone, floor-1 has a hole there, and the closed outline has data-hole=\"1\". What this no longer shows: at the foot, people walk into the middle from the east. That is in the handoff.",
+     "changed": [
+      "floor-2",
+      "floor-1",
+      "wall-t69881"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 is gone, and the shaft is filled right up to its closed line, with no strip of floor between. That people can walk into the middle at the foot cannot be shown in the same drawing; the handoff shaft-hole says so."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1004,
+    1004,
+    1044,
+    1044
+   ],
+   "ids": [
+    "floor-2",
+    "wall-t69881"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The open shaft inside the ramp is drawn as floor",
+   "text": "The middle of the ramp is an open shaft with a low rim, and the walked floor at its foot lies at -19 yalm, far below the upper turns. 158/6 shows the same shaft of the same kind of ramp as a hole (its wall-8, data-hole), and 158/2 and 158/3 fill theirs too. Here it is a patch of darker floor in a closed wall. Right (W-11): take floor-2 out and mark the closed outline data-hole=\"1\", as on 158/6.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "refused",
+     "text": "The ramp of 158/5 has real steps, so F-08 asks for the lines. To see them: ./mg view 158 5 --at 1052,1052 --yaw 235 --height 47.6 --pitch -8 --fov 60 --filter detail. The risers stand out one behind the other and end in a sawtooth at the outer wall. From above or steeply down they vanish, as treads and risers share one texture. The heights agree: 42 px from the centre, the floor of turn-5 is level at 48.24 yalm from 94 to 98 degrees, 48.54 at 100 to 102, 48.74 at 104 to 108, 49.04 at 110 to 112. That is a riser of 0.2 to 0.3 yalm about every 6 degrees, some 60 a turn. Measured every 10 degrees or as an average they look like an even slope, and each riser is under the 1 yalm that the steps picture marks. The texture has lines across the climb too. The game map draws no steps, but F-08 goes by texture and heights. On 158/6 you are right that the maps should agree, but I could not settle from here whether its ramp has steps: look at it from as low; if it has, it lacks the lines. What I changed: the lines now fit the new round walls.",
+     "changed": [
+      "stairs-spiral"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "The finding is wrong for this map: the ramp has real steps. From low over the floor (mg view at 1052,1052, yaw 235, height 47.6, pitch -8; also at 1024,1066, yaw 270, height 33.2) level treads and upright risers stand one behind the other and end in a sawtooth at the outer wall, without a filter too. The heights of turn-5 rise in level stretches of about 5 to 6 degrees, some 65 a turn, about 0.25 yalm each. So F-08 asks for the lines, and stairs-spiral stays. The cartographer's handoff one-ring, which calls it an even ramp, is wrong in this. Whether the ramp of 158/6 has steps and lacks its lines is a question for the zone review."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    970,
+    1076,
+    1076
+   ],
+   "ids": [
+    "stairs-spiral"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Step lines on a smooth ramp",
+   "text": "The ring has step lines all round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out stairs-spiral.",
+   "status": "withdrawn"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The heights I had set in r0 made the ring pale. I took them out: with the map's own heights the ring and the passage have the plain floor colour, #f1daa4 in the preview. The hole alone did not settle it.",
+     "changed": [
+      "floor-1",
+      "floor-3"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ring and the passage have the plain floor colour now, no longer nearly white."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    970,
+    966,
+    1124,
+    1078
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ramp is far lighter than the same ramp on the other maps",
+   "text": "The ring and passage are nearly white here, while 158/4 and 158/6 show the same kind of ramp, over much the same heights, in the plain floor colour. A player takes it for another kind of place. Right: set the heights of the map so that the ring has the plain tone (./mg tone 158/5 shows them). Look at it after the shaft is a hole, which may settle it.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "H-8",
+   "box": [
+    969,
+    969,
+    1077,
+    1079
+   ],
+   "ids": [
+    "wall-tb3560"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The outer circle of the ring is drawn with corners",
+   "text": "drawing.svg has wall-tb3560 as arcs of 53 px radius, but the finished map draws it as short straight pieces of about 10 px, with a corner at each, seen from zoom 3 on. The closed circle of the shaft beside it, wall-t69881, keeps its arcs and is smooth. Right: the open line is as round as the closed one, with more points or with the arcs kept.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
