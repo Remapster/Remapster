@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "a84d880bcea2cd3fc10db7a99ed34b10c0191816",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "north-ledge",
-   "text": "The line along y 932 and round the platform of the northern basin is a ledge, a sheer drop of about 4.4 yalms. The game map does not draw it. No stairs or ramp were found. Whether players can jump down there, and get back up, is not known: check before adding a red arrow.",
+   "text": "The line along y 932 and round the platform of the northern basin is a ledge, a sheer drop of about 4.4 yalms that the game map does not draw. No stairs or ramp lead back up in the data, so it needs the one-way arrow F003 asks for.",
    "applies_to": {
     "box": [
      960,
@@ -120,7 +137,7 @@
   },
   {
    "id": "narrow-doorways",
-   "text": "The doorways between halls, bends and chambers have their true width of about 4 yalms (R-06, dungeon page) and the true depth of the wall. The game map draws them as wide as the corridors.",
+   "text": "Each doorway between halls, bends and chambers is a gap in one wall line, 8 px between line ends (about 4 yalms of clear way, R-06). In the data the wall is about 5 px thick: the chambers keep their true size, and the corridors and bends run on up to 5 px to meet them (F007).",
    "applies_to": {
     "box": [
      800,
@@ -154,6 +171,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "court-columns",
+   "text": "The two columns on the low floor are walls in the drawing now, wall-tde62f and wall-t62f72 (F006). F001 asks the decorator for the same two columns: do not draw them a second time.",
+   "applies_to": {
+    "box": [
+     991,
+     917,
+     1057,
+     927
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -170,6 +206,21 @@
    },
    "outputs": {
     "drawing.svg": "f4045c6fc3dd026aaeff57f577685017af0f325e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "a84d880bcea2cd3fc10db7a99ed34b10c0191816",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   },
+   "outputs": {
+    "drawing.svg": "de0fe7b1f1516bd40dc949b42befaf6032a347b7"
    }
   }
  ]

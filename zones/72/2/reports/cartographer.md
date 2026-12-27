@@ -1,13 +1,13 @@
-# Report, map 72/2, round r0
+# Report, map 72/2, round r1
 
-There were no remarks and no findings.
+- F006: fixed. The two columns in the low north end are drawn as closed outlines. The decorator has a finding for the same columns (F001); the handoff tells them not to draw a second pair.
+- F007: fixed. All nine doorways are a gap in one wall line, as wide as before. The chambers keep their true size; corridors and bends are up to 5 px longer than in the data to meet them.
 
-- Drew the great hall with its corridors, three chambers, two bends west, the northwest bend and the middle corridor, from the traced lines, ruled straight.
-- Left out on purpose: column nooks and shallow wall niches (W-07), the pillars in the low north end, and everything outside the arches.
+Still so from r0:
+- Left out on purpose: column nooks and shallow wall niches (W-07), and everything outside the arches.
 - Differs from the game map: a ledge at the north drop, true doorway widths, and the south stairs behind the south door.
 - No shading heights were set.
 
 Unsure:
-- Whether players can jump down to the low north end, or get back up. It is drawn as normal floor; if nobody gets there, its lines should be paler (F-03).
 - Whether players can open the south door. The data has walkable floor behind it, so the corridor is drawn at full strength.
-- The walls between halls are about 5 px thick, so their two lines stand close together.
+- The other maps of the zone are not in this folder, so the match with them (Z-01) goes by the text of the findings only.
