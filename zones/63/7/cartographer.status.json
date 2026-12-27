@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8bf1c695a38b9a8df1a3b1284a99edf2001746c6",
+    "features.geojson": "93bf80ec89252b732270a48c26be237abbb401fc",
+    "frame.json": "eca457e32a86b09c48ed32bf19763938c5367b1a",
+    "trim.json": "56b1cd23496b73243c99fcef10cd11e39eba3888",
+    "walkable.geojson": "f3c2ca12429ee14fd99f32d2b1045801ac6edbce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -63,7 +80,7 @@
   },
   {
    "id": "pool-north",
-   "text": "Small lava pool about 3 yalm under the chamber floor, drawn as a pit. The game map does not show it.",
+   "text": "Small lava pool about 3 yalm under the chamber floor. Its closed line wall-t93e1e has no pit mark and the floor is cut out inside, so it is empty until the decorator fills it with ochre lava (rm-f-canopy) up to the line (F003), as on 63/2 and 63/4. The game map does not show the pool.",
    "applies_to": {
     "box": [
      1103,
@@ -82,7 +99,7 @@
   },
   {
    "id": "pool-south",
-   "text": "Small lava pool about 3 yalm under the chamber floor, drawn as a pit. The game map does not show it.",
+   "text": "Small lava pool about 3 yalm under the chamber floor. Its closed line wall-t3f3cf has no pit mark and the floor is cut out inside, so it is empty until the decorator fills it with ochre lava (rm-f-canopy) up to the line (F003), as on 63/2 and 63/4. The game map does not show the pool.",
    "applies_to": {
     "box": [
      984,
@@ -150,6 +167,21 @@
    },
    "outputs": {
     "drawing.svg": "1cde8b9fcf979de4f8f776bfa61b8264f4be5d3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8bf1c695a38b9a8df1a3b1284a99edf2001746c6",
+    "features.geojson": "93bf80ec89252b732270a48c26be237abbb401fc",
+    "frame.json": "eca457e32a86b09c48ed32bf19763938c5367b1a",
+    "trim.json": "56b1cd23496b73243c99fcef10cd11e39eba3888",
+    "walkable.geojson": "f3c2ca12429ee14fd99f32d2b1045801ac6edbce"
+   },
+   "outputs": {
+    "drawing.svg": "ad97bd70890f53f1b48813b5f9e1e72761f4daba"
    }
   }
  ]
