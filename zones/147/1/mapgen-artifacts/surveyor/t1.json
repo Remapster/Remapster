@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+ {"name": "surface", "why": "the open ground, the mud ways, the bridges and the huts", "target": [{"source": "main", "h": [-1.6, 40]}],
+  "ops": [{"op": "drop", "names": ["_be_w*"], "why": "trees, reeds and grass: they stand on the floor and hide it"}]},
+ {"name": "burrows", "why": "the 16 rooms under the ground, their ways in, and the four stairways down to map 15", "target": [{"source": "main", "h": [-15, -1.6]}],
+  "ops": [{"op": "cut", "above": 3, "why": "the ground over the rooms and stairways"}]}]}
