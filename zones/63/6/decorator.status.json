@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "84914ec631bc23465507ebf1683f85da4bf125a2",
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. Apart from the title, the game map prints no name here, and beyond the walls it draws only the eight lava pools, which the floorplan has as pits (compose fills them). There is no water, no zone exit and no room, and passages get no label (E-04).",
+   "applies_to": {
+    "box": [
+     590,
+     660,
+     1330,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The tunnels go down about 4 yalms to the chasm ledges at six mouths, near 825,948, 884,930, 1164,930, 1222,1006, 930,1098 and 978,1158. The texture has no lines across them and the heights change evenly: ramps, so plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     800,
+     900,
+     1240,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "84914ec631bc23465507ebf1683f85da4bf125a2",
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   },
+   "outputs": {
+    "decor.svg": "dbb1a91dab922d6987daa387a9d4fbd2244c717c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
