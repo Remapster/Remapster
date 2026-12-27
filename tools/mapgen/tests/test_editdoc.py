@@ -395,6 +395,14 @@ class PartsTwoAndThree(Repo):
             E.save(self.b, state, base)
         self.assertEqual(e.exception.files, ['reviewer.feedback.json', 'decor.svg'])
 
+    def test_a_remark_that_both_changed_is_named_with_its_role(self):
+        (state, base), (now, _) = self.state(), self.state()
+        state['remarks'][2]['text'], now['remarks'][2]['text'] = 'Mine.', 'Theirs.'
+        got, both = E.rebase(state, base['state'], now)
+        self.assertEqual((got['remarks'][2]['text'], both), ('Mine.', ['decorator:gate']))
+        state['remarks'].append({'id': '_1', 'role': 'surveyor', 'by': 'Spalose', 'text': 'New.', 'pin': [500, 500], 'drawings': []})
+        self.assertEqual([r['role'] for r in E.rebase(state, base['state'], now)[0]['remarks']], ['surveyor', *['cartographer'] * 2, *['decorator'] * 2])
+
     def test_a_pull_loses_no_shape_and_no_remark(self):
         state, base = self.state()
         items = state['decor']['items']

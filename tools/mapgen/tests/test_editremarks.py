@@ -95,6 +95,30 @@ class RemarksTests(unittest.TestCase):
         self.assertEqual((got['units'], got['applies_to'], got['pin']), ('map', {'box': [1, 2, 3, 4], 'h': [5, 7]}, [8, 12]))
         self.assertEqual(LY.px_entry(got, person=True)['drawings'], got['drawings'])
 
+    def test_the_place_is_always_that_of_the_pin_and_the_drawings(self):
+        self.add()
+        state = self.state()
+        old = copy.deepcopy(state['remarks'][-1])
+        state['remarks'][-1].update(text='Another word.', _more={})
+        new = self.save(state)['cartographer.feedback.json'][-1]
+        self.assertEqual((new['units'], new['applies_to']), ('px', {'box': [900, 860, 1080, 940], 'cell': 'H-7'}))
+        state = self.state()
+        state['remarks'][-1].update(pin=[100, 100], drawings=[])
+        self.save(state)
+        state = self.state()
+        state['remarks'][-1] = {**old, '_more': state['remarks'][-1]['_more']}           # an undo, beside a box of later
+        self.assertEqual(self.save(state)['cartographer.feedback.json'][-1]['applies_to']['box'], [900, 860, 1080, 940])
+        state = self.state()
+        state['remarks'][0].update(pin=[500, 500])
+        was = self.state()['remarks'][0]
+        self.save(state)
+        state = self.state()
+        state['remarks'][0] = was                                                         # an undo of the pin: the box of before is there again
+        self.assertEqual(self.save(state)['cartographer.feedback.json'][0]['applies_to'], OLD['applies_to'])
+        state = self.state()
+        state['remarks'][-1].update(pin=None, drawings=[])
+        self.assertNotIn('applies_to', self.save(state)['cartographer.feedback.json'][-1])
+
     def test_ids_are_unique_over_the_roles_and_a_remark_can_change_its_role(self):
         self.add()
         self.assertEqual(self.add(role='decorator')['decorator.feedback.json'][0]['id'], 'gap-in-the-wall-close-2')
@@ -119,11 +143,37 @@ class RemarksTests(unittest.TestCase):
                 self.add(**bad)
         self.assertEqual(self.state()['remarks'][0]['id'], 'westgate')
 
-    def test_a_line_by_hand_keeps_the_points_that_it_needs(self):
-        line = {'shape': 'line', 'points': [[100 + i / 3, 200 + (i % 2) / 5] for i in range(90)] + [[129.7, 300]]}
+    def test_a_remark_that_nobody_touched_stops_nothing(self):
+        self.put('decorator', [{'id': 'x', 'kind': 'draw', 'text': '', 'why': 'as in the art'}])
+        self.assertEqual(set(self.add()), {'cartographer.feedback.json'})
+        state = self.state()
+        state['remarks'][-1]['text'] = 'Now it says something.'
+        with self.assertRaisesRegex(editdoc.Wrong, '^Remark 3: it does not say who'):
+            self.save(state)
+
+    def test_a_file_of_a_wrong_form_is_named_and_left_alone(self):
+        path = os.path.join(self.b.zone, 'decorator.feedback.json')
+        own = {'id': 'x', 'by': 'Akaden', 'kind': 'draw', 'why': 'w'}
+        for bad in ('[]', '{', '{"remarks": null}', '{"remarks": [3]}', *(json.dumps({'remarks': rows}) for rows in (
+                [{**own, 'text': None}], [{'text': 'No id'}], [own, own], [{**own, 'pin': [1]}], [{**own, 'drawings': None}], [{**own, 'applies_to': {'box': 'x'}}]))):
+            with self.subTest(bad):
+                with open(path, 'w', encoding='utf-8') as fh:
+                    fh.write(bad)
+                self.assertEqual([r['id'] for r in self.state()['remarks']][:1], ['westgate'])
+                self.assertEqual({r['role'] for r in self.state()['remarks']}, {'cartographer'})
+                self.assertRegex(' '.join(R.problems(self.data())), '^decorator.feedback.json cannot be read')
+                self.assertEqual(set(self.save({'remarks': [{**self.state()['remarks'][0], 'text': bad}]})), {'cartographer.feedback.json'})
+                with self.assertRaisesRegex(editdoc.Wrong, '^Remark 2: the file decorator.feedback.json is left alone'):
+                    self.add(role='decorator')
+                with open(path, encoding='utf-8') as fh:
+                    self.assertEqual(fh.read(), bad)
+        self.assertEqual(R.problems({**self.data(), 'decorator.feedback.json': None}), [])
+
+    def test_a_drawing_is_kept_as_it_was_drawn(self):
+        line = {'shape': 'line', 'points': [[100, 200], [110.04, 200.2], [129.7, 300]]}
         box = {'shape': 'rectangle', 'box': [300, 280, 100, 200]}
         got = self.add(drawings=[line, box], pin=None)['cartographer.feedback.json'][-1]
-        self.assertEqual(len(got['drawings'][0]['points']), 3)
+        self.assertEqual(got['drawings'][0]['points'], [[100, 200], [110, 200.2], [129.7, 300]])
         self.assertEqual((got['drawings'][1]['box'], got['applies_to']), ([100, 200, 300, 280], {'box': [100, 200, 300, 300], 'cell': 'B-2'}))
         self.assertNotIn('pin', got)
 

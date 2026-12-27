@@ -69,7 +69,7 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | `GET /api/map/230/0` | | Doc |
 | `PUT /api/draft/230/0` | `{"state": State, "base": Base, "by": "<window>", "n": 12, "over": "<rev>" or null}` | `{"saved": "<time>"}`; 409 with `{"error": ..., "other": true, "rev": "<rev>"}` when another window wrote the draft since |
 | `DELETE /api/draft/230/0` | | `{}`: moved to `drafts/old/`, not deleted |
-| `POST /api/rebase/230/0` | `{"state": State, "base": Base}` | `{"doc": Doc, "state": State, "both": ["shop.gems"]}`: the person's changes on the files as they are now. `both`: what both changed; the person's stays |
+| `POST /api/rebase/230/0` | `{"state": State, "base": Base}` | `{"doc": Doc, "state": State, "both": ["shop.gems"]}`: the person's changes on the files as they are now. `both`: what both changed; the person's stays. A remark is `<role>:<id>` there |
 | `POST /api/draw/230/0` | `{"labels": [entry], "title": {}, "compass": {}}`, each optional | `{"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn}` |
 | `POST /api/save/230/0` | `{"state": State, "base": Base, "compose": true}` | `{"doc": Doc, "job": "7"}`; 409 with `{"error": ..., "files": ["labels.json"]}` when a file is not as in `base.files` |
 | `POST /api/compose/230/0` | | `{"job": "8"}` |
@@ -150,7 +150,7 @@ In the file such a remark is
 
 `box` goes round the pin and all drawings, `cell` is the cell of the pin. `drawings` are px in every file and every sandbox, never scaled. A remark that came another way (`mg feedback add`) shows with its box as its place, or without one, and stays as it is but for what a person changes.
 
-A new remark's `id` starts with `_` (`_1`, `_2`, ...) until the save gives it one from its first words. `by` is needed: ask once and keep it. `at` may be absent. `pin` may be null. `drawings` may be empty. `box` (px or null) is only told: the place of a remark that has no pin. The save thins out a line drawn by hand to what is needed within 1 px, and rounds to 0.1 px. A pin alone has a box of 32 px. The box of an `exclude`, `floor` or `review` remark is what the tools act on, and stays. The file of a role whose last remark went stays, with an empty list.
+A new remark's `id` starts with `_` (`_1`, `_2`, ...) until the save gives it one from its first words. `by` is needed: ask once and keep it. `at` may be absent. `pin` may be null. `drawings` may be empty. `box` (px or null) is only told: the place of a remark that has no pin. The page thins out a line drawn by hand, to within 1 px of the screen and of the map; the save rounds to 0.1 px. A remark that nobody touched is never checked, so a faulty one stops no save. A file of a wrong form shows no remarks, is named in `problems`, and is never written. A pin alone has a box of 32 px. The box of an `exclude`, `floor` or `review` remark is what the tools act on, and stays. The file of a role whose last remark went stays, with an empty list.
 
 ## Part 3: stencils and shapes
 
@@ -171,5 +171,5 @@ A new remark's `id` starts with `_` (`_1`, `_2`, ...) until the save gives it on
 - compose still decides what may be drawn. `editdecor.check(item)` refuses anything else: another class, an inline style, a script, a picture.
 - `inside` is null for all but a `g`. A moved `g` gets `transform="translate(x y)"`, and nothing else; the save puts the way into its shapes, so the new Doc has no transform. A shape has none either: move its points. A `use` may have translate, rotate and scale; `translate(2X 0) scale(-1 1)` mirrors one whose middle is at X. A wood is its outline, with `data-tree`.
 - The page gives a new or pasted item its id (letters, digits, `. _ - :`), one that no item, removed item or label has. The save refuses one of drawing.svg.
-- `area: null` on a new item: the save puts it in the area of the drawing whose pieces are nearest. The order counts within an area. The areas are drawn in the order of the file, so to bring an item before one of another area, give it that one's `area` and place it next to it in `items`.
+- `area: null` on a new item: the save puts it in the area of the drawing whose pieces are nearest, or in a later one when it lies on something there. The order counts within an area. The areas are drawn in the order of the file, so to bring an item before one of another area, give it that one's `area` and place it next to it in `items`.
 - A removed item goes from `items` to `removed`; an item that is in neither counts as removed, so none is lost. One that was never saved can just go.

@@ -5,8 +5,10 @@ per role; the state has all their remarks in one list. A remark that nobody chan
 a box round them in `applies_to`, and the cell, so that a role, the brief and the reviewer's cells find it like any other remark.
 
 Everything on the map is in px of the 2048 px map. A remark says so (`units`), and layout.px_entry then leaves it as it is.
-A role's file that loses its last remark stays, with an empty list: `mg feedback` and the run take it as no feedback.
+A role's file that loses its last remark stays, with an empty list: `mg feedback` and the run take it as no feedback. A file of a
+wrong form shows no remarks, is named in `problems`, and is never written.
 """
+import json
 import math
 import re
 import unicodedata
@@ -19,14 +21,49 @@ files, keys = tuple(f'{r}.feedback.json' for r in N.NOTE_ROLES), ('remarks',)
 OWN = ('id', 'by', 'at', 'text', 'pin', 'drawings')          # what the page edits; `_more` has the rest as it is
 KIND, WHY = 'draw', 'by hand in the map editor'
 ROUND_PIN = 16                              # px: the box of a pin alone, to each side; a box without a size touches no cell
-SIMPLE = 1                                  # px: how far a line drawn by hand may leave its points out
+
+
+def _read(name, data):
+    """(a role's document, None), or (None, what is wrong with its form): then nothing of it is used and nothing written."""
+    if not data:
+        return {'format': N.NOTES_FORMAT, 'role': name.partition('.')[0], 'remarks': []}, None
+    try:
+        doc = json.loads(data)
+    except ValueError as e:
+        return None, str(e)
+    rows = doc.get('remarks', []) if isinstance(doc, dict) else None
+    if not isinstance(rows, list):
+        return None, 'it has no list of remarks'
+    seen = set()
+    for i, n in enumerate(rows, 1):
+        if not isinstance(n, dict) or not isinstance(n.get('id'), str) or not n['id'] or n['id'] in seen:
+            return None, f'its remark {i} has no id of its own'
+        seen.add(n['id'])
+        try:
+            fits = isinstance(n.get('text', ''), str) and _placed(n) and (not units_box(n) or len(units_box(n)) == 4 and all(map(_number, units_box(n))))
+        except (AttributeError, TypeError, ValueError):
+            fits = False
+        if not fits:
+            return None, f'its remark {i} ({n["id"]}) has a text or a place that is none'
+    return doc, None
+
+
+def problems(data):
+    """A sentence for each file of a wrong form."""
+    return [f'{name} cannot be read: {wrong}. Its remarks do not show here, and the file is left as it is.' for name in files
+            for wrong in [_read(name, data[name])[1]] if wrong]
+
+
+def in_order(remarks):
+    """The remarks in the order of the roles, as a save writes them; within a role as they are."""
+    return sorted(remarks, key=lambda r: N.NOTE_ROLES.index(r['role']) if r.get('role') in N.NOTE_ROLES else len(N.NOTE_ROLES))
 
 
 def load(bundle, data):
     """{'remarks': [Remark]} of all roles, in the order of the roles and of their files. `box`: its place in px where it has no pin."""
     out = []
     for role, name in zip(N.NOTE_ROLES, files):
-        for n in editdoc.parsed(name, data[name]).get('remarks', []) if data[name] else []:
+        for n in (_read(name, data[name])[0] or {}).get('remarks', []):
             box = units_box(n)
             out.append({'id': n.get('id'), 'role': role, 'by': n.get('by'), 'at': n.get('at'), 'text': n.get('text', ''), 'pin': n.get('pin'),
                         'drawings': n.get('drawings', []), 'box': px_box(box) if box else None, '_more': {k: v for k, v in n.items() if k not in OWN}})
@@ -38,18 +75,19 @@ def save(bundle, data, state):
     if 'remarks' not in state:
         return {}
     was = {(r['role'], r['id']): r for r in load(bundle, data)['remarks']}
-    docs = {role: editdoc.parsed(name, data[name]) if data[name] else {'format': N.NOTES_FORMAT, 'role': role, 'remarks': []}
-            for role, name in zip(N.NOTE_ROLES, files)}
-    old = {(role, n.get('id')): n for role, doc in docs.items() for n in doc.get('remarks', [])}
+    docs = {role: _read(name, data[name])[0] for role, name in zip(N.NOTE_ROLES, files)}
+    old = {(role, n['id']): n for role, doc in docs.items() if doc for n in doc.get('remarks', [])}
     ids, rows = {r.get('id') for r in state['remarks']}, {role: [] for role in N.NOTE_ROLES}
     for number, r in enumerate(state['remarks'], 1):
-        wrong = check(r)
-        if wrong:
-            raise editdoc.Wrong(f'Remark {number}: {wrong[0]}')
-        key = (r['role'], r.get('id'))
-        if key in was and _same(r, was[key]):
+        key = (r.get('role'), r.get('id'))
+        if key in was and _same(r, was[key]):                # nobody touched it, so what is wrong with it stops nobody
             rows[r['role']].append(old[key])
             continue
+        wrong = check(r)
+        if not wrong and docs[r['role']] is None:
+            wrong = [f'the file {r["role"]}.feedback.json is left alone, since it cannot be read. Correct the file first, or say it to somebody else.']
+        if wrong:
+            raise editdoc.Wrong(f'Remark {number}: {wrong[0]}')
         if not r.get('id') or r['id'].startswith('_'):       # new: the page's own name for it until now
             r = {**r, 'id': new_id(r['text'], ids)}
             ids.add(r['id'])
@@ -61,6 +99,8 @@ def save(bundle, data, state):
         rows[r['role']].append(editdoc.as_was(old.get(key, {}), new))
     out = {}
     for role, name in zip(N.NOTE_ROLES, files):
+        if docs[role] is None:
+            continue
         doc = {**docs[role], 'remarks': rows[role]}
         if data[name] is None:
             if rows[role]:
@@ -90,7 +130,9 @@ def _entry(r, was):
     """The remark as its file has it. `was`: the same one before, None for a new one."""
     more = dict(r.get('_more') or {})
     pin, drawings = _tidy(r.get('pin')), [_drawing(d) for d in r.get('drawings') or []]
-    if (pin, drawings) != ((was or {}).get('pin'), (was or {}).get('drawings', [])):
+    old = was or {}
+    had = (old.get('pin') or old.get('drawings')) and more.get('applies_to') == (old.get('_more') or {}).get('applies_to')      # a box worked out from them
+    if pin or drawings or had:
         _place(more, pin, drawings)
     out = {'id': r['id'], 'by': r['by'], 'at': r.get('at') or N.today(), 'kind': more.pop('kind', KIND), 'text': r['text'].strip(),
            'why': more.pop('why', WHY), **more}
@@ -138,11 +180,8 @@ def _tidy(v):
 
 
 def _drawing(d):
-    """A drawing as the file has it: a line drawn by hand with only the points that it needs, a rectangle from its top left corner."""
+    """A drawing as the file has it, a rectangle from its top left corner."""
     d = {k: v if k == 'shape' else _tidy(v) for k, v in d.items()}
-    if d['shape'] == 'line' and len(d['points']) > 2:
-        from shapely import LineString
-        d['points'] = _tidy(list(LineString(d['points']).simplify(SIMPLE).coords))
     if d['shape'] == 'rectangle':
         x0, y0, x1, y1 = d['box']
         d['box'] = [min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)]
@@ -173,8 +212,16 @@ def check(r):
         out.append('it does not say who wrote it.')
     if r.get('pin') is not None and not _point(r['pin']):
         out.append('its pin is not on the map.')
-    for d in r.get('drawings') or []:
-        want = SHAPES.get(d.get('shape')) if isinstance(d, dict) else None
-        if not want or set(d) != {'shape', *want} or not all(ok(d[k]) for k, ok in want.items()):
-            out.append(f'a drawing is not a {", ".join(list(SHAPES)[:-1])} or line that can be read.')
+    if not all(map(_drawn, r.get('drawings') or [])):
+        out.append(f'a drawing is not a {", ".join(list(SHAPES)[:-1])} or line that can be read.')
     return out
+
+
+def _drawn(d):
+    want = SHAPES.get(d.get('shape')) if isinstance(d, dict) else None
+    return bool(want) and set(d) == {'shape', *want} and all(ok(d[k]) for k, ok in want.items())
+
+
+def _placed(n):
+    """Whether the pin and the drawings of a remark in a file can be shown."""
+    return (n.get('pin') is None or _point(n['pin'])) and isinstance(n.get('drawings', []), list) and all(map(_drawn, n.get('drawings', [])))

@@ -133,6 +133,13 @@ class DecorTests(unittest.TestCase):
         self.save(lambda items, _: items.insert(1, {**copy.deepcopy(POND), 'id': 'pond.2', 'area': 'docks'}))
         self.assertEqual(self.drawn()['water'], ['water.docks', 'pond.2', 'pond.1'])
 
+    def test_a_new_item_stays_over_what_it_lies_on(self):
+        pond = lambda name, x: {**copy.deepcopy(POND), 'id': name, 'attrs': {**POND['attrs'], 'd': f'M{x},1100 L{x + 700},1100 L{x + 700},1200 Z'}}
+        self.save(lambda items, _: items.extend([pond('pond.hill', 1300), pond('pond.docks', 700)]))
+        now = {i['id']: i['area'] for i in self.state()['decor']['items']}
+        self.assertEqual((now['pond.hill'], now['pond.docks']), ('hill', 'hill'))
+        self.assertEqual(self.drawn()['water'], ['water.docks', 'pond.hill', 'pond.docks'])
+
     def test_the_order_moves_lines_and_changes_none(self):
         got = self.save(lambda items, _: items.insert(1, items.pop(2)))
         self.assertEqual(sorted(x[2:] for x in got if x[0] == '-'), sorted(x[2:] for x in got if x[0] == '+'))
