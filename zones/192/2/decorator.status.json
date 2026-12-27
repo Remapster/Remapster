@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4e44664f809c4ddb5430f184d7002ecd059f3cfb",
+    "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+    "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+    "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+    "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+    "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "dwelling-gallery",
+   "text": "The drops inside the dwelling are not only furniture and hangings. mg view shows a sunken floor at about 0 yalm, roughly x 842 to 862 and y 1045 to 1066, and round it a gallery of rock at about 4 to 4.5 yalm that is walkable in the data. Stone steps in the north-west join the two, from about (846,1048) up to (841,1042). The floorplan draws both as one floor with no ledge. Please check whether the edge of the gallery needs a ledge, open at the steps. Over the way in from door _5ca, about x 862 to 869, the height map shows the gallery height, so it seems to run over the way there. The steps are drawn in the decor.",
+   "applies_to": {
+    "box": [
+     830,
+     1032,
+     880,
+     1078
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-is-stairs",
+   "text": "The corridor from the hall to the caves is handed on as a slope. mg view shows real stone steps between about x 648 and 698, so stairs are drawn there. The game map shows none.",
+   "applies_to": {
+    "box": [
+     644,
+     1304,
+     702,
+     1320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dome-landmark",
+   "text": "The closed stone dome in the round chamber is drawn as a landmark, paper inside, with the round opening in its top. The game map leaves out the whole chamber. The six small figures at the foot of the dome and the low steps round the chamber, each under 1 yalm, are left out as too small.",
+   "applies_to": {
+    "box": [
+     470,
+     1494,
+     490,
+     1514
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no name inside the map, there is no exit to another zone, and passages carry no name (E-04). Its title reads HORUTOTO RUINS with the subtitle ~Beetle's Burrow~ under it, printed at about (1024, 382). The title is made by mapgen, and the preview shows none, so please check whether the subtitle should appear with it.",
+   "applies_to": {
+    "box": [
+     560,
+     200,
+     1490,
+     400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4e44664f809c4ddb5430f184d7002ecd059f3cfb",
+    "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+    "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+    "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+    "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+    "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+   },
+   "outputs": {
+    "decor.svg": "88ade04b4e5bde1dc47fd956ecc9844a77edd178",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
