@@ -21,3 +21,9 @@ No remarks and no findings were open.
 - Whether the lake should end at x 1870, as on the game map, or go on to the edge of the map.
 - Whether the smaller standing stones of Skyrend are wanted.
 - Whether the hut can be entered. The game map neither draws nor names it, so it has no label.
+
+# r1
+
+- F003: fixed. hill-3 stands 9 px farther west, so its foot no longer touches the wall. It overlaps the right peak of mountain-18 a little more, as in the other ranges.
+- The changed floorplan asked for nothing else of mine. The ponds stay as they were and their edges now show whole, the stream runs under the new deck, and no label touches a changed line.
+- The second hut, under the north wall of the south field, has no name on the game map, so it has no label.
