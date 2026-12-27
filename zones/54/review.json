@@ -72,6 +72,26 @@
    "sent": {
     "54/2": 4
    }
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-27T14:20Z",
+   "reviewed": {
+    "54/1": "bc3b9c1b223313629fb4b4b60a928f60f3360c39",
+    "54/10": "42fd56a45ea634bd022ee756492aaf9b6d7ad8ca",
+    "54/11": "455ec0e37ec12c1afcb19113f9a799ffa5b8bc5f",
+    "54/2": "050ea4ad30d59a95a130df0be057fb1a2bcde496",
+    "54/3": "526de1468220d9cd4823b2f518bc8f5d6bead1b0",
+    "54/4": "23e48cd686666d462a4172727e3475dbe87cb427",
+    "54/5": "3e04773f7ee50e7b09c9fd3bfb6832c24c49e3a4",
+    "54/6": "d14667085a625a7662f41a9705930170e915cdf6",
+    "54/7": "e3030f5f1ade3654b1609a8646638e0f03689106",
+    "54/8": "c93c7998b3668aaea9e2393cce1f4c1469800946",
+    "54/9": "473bca1c4dd7f345b3e3ea1f5a6bcb432bcd4204"
+   },
+   "summary": "Both open findings are fixed on 54/2. Its coast and sea now fade out where the data ends, in the north as in the south, and no tunnel of another map lies in the sea. The shore of 54/3 and the passage to 54/6 are unchanged. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -473,7 +493,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The northern coast is assumed too, yet runs at full strength to both edges of the map",
@@ -485,6 +505,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "coast.north-west fades out at about (742, 560) and coast.north-east at about (1412, 598), and the sea fades with them. The coast beside the reef has not moved, and the tunnels of 54/1 and 54/3 lie on paper. No duplicate of F009: that one was about pale lines, this one about where the coast ends, and the lines that are left keep their full strength."
     }
    ]
   },
@@ -505,7 +532,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The coast between maps 54/3 and 54/2 leaves two tunnels of other maps in the sea",
@@ -517,6 +544,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The assumed line between the headland and the reef is gone. With the floors of the other maps laid over it, the tunnels of 54/3 and 54/9 lie clear of the sea. That the north side of the headland ends at x 400 is fine, as no data shows water there. Headland, cove and south point still follow 54/3. No duplicate of F008, which was about the cove, nor of F009."
     }
    ]
   }

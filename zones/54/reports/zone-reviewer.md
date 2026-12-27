@@ -1,13 +1,13 @@
-# Zone review of 54, r0
+# Zone review of 54, r1
 
-All eleven maps were looked at whole beside the game map, and the passages from both sides. Only 54/2 has changed. There are two new findings, both on 54/2 for the decorator: one medium, one low. No finding was open.
+Only 54/2 has changed. I looked at it whole beside the game map, closer at the changed coast, beside 54/3, and with the floors of all other maps laid over it. F010 and F011 are fixed. Nothing is new and nothing is open.
 
-The south of 54/2 is as the remark assumed-coast asks: coast and sea fade out below about y 1300 in the south-west and y 1500 in the south, and the shore that follows 54/3 is kept.
+F010 and F011 are no duplicates of F008 and F009. F009 was about pale lines and F008 about the cove of 54/3; both stay fixed.
 
 ## What I am unsure of
 
-- **The northern coast of 54/2 (medium).** The remark names only the south. I took its reason to hold for the north as well, as no data and no other map shows that coast. The severity follows the remark, which calls the same fault medium. If the editors left the north out on purpose, the finding can be withdrawn.
-- **My earlier finding F009** asked for full strength on these same coast lines. That was right for coast the data shows; I did not check then how far the data goes.
-- **The tunnels in the sea (low).** They lie under the ground, and I judged by the plan and a view from above. How the land really runs there, no data says.
-- **Solid and dashed sides of passages** still differ between some maps, such as 54/1 and 54/4, 54/2 and 54/6, 54/5 and 54/10. All are open and in line, so I raised nothing.
+- **The northern coast of 54/2.** The remark assumed-coast names only the south. The north now fades out for the same reason. If the editors want the long coast back, it was a choice of mine to ask for this.
+- **Two waters on 54/2.** The sea is now in two parts with paper between them, in the west and round the reef. No data shows what lies there, so paper is the honest answer, but it looks different from before.
+- **A faint edge in the water** at about (634, 1040-1078) on 54/2, where the sea ends at the tip of coast.reef-west. It shows only zoomed in, so I raised nothing.
+- **Solid and dashed sides of passages** still differ between some maps, such as 54/2 and 54/6. All are open and in line.
 - **Dead ends** on 54/5, 54/6, 54/9 and 54/10 are closed on the game map too. A warp there would not be in passages.json.
