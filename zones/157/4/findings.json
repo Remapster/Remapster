@@ -40,6 +40,46 @@
     "J-10": "southeast bend, walls join; clean"
    },
    "summary": "The map is clean and reads like the game map: six halls, their corridors, three platforms and the winding stair are all there, joined and open where people walk. No faults found. The top of the stair to 157/5 ends at a line, which is right for the low floor below it."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:30Z",
+   "reviewed": {
+    "decor.svg": "75cca314c2e652d53dca11755e0ac8bafac1acaf",
+    "drawing.svg": "843a898059fbdf18c08153ec87cc11088a486ac8",
+    "labels.json": "8050112ad084300aacfa11c13f511d738d28ccc7",
+    "map.svg": "1a01477663bb26958e08166dfcbba3537dec1b19"
+   },
+   "coverage": {
+    "H-3": "Fourth Floor stands under the title where the game map prints it, between two grid lines, clear of every line",
+    "H-4": "tower outline now thin, light brown and faint, unbroken, same position",
+    "F-6": "northwest hall as before, round wall closed; clean",
+    "G-6": "platform and its four treads as before; free ends are the sides of the steps",
+    "F-7": "hall mouth open to the corridor south; clean",
+    "G-7": "hall wall and corridor corner joined; clean",
+    "H-6": "north hall closed but for its corridor; clean",
+    "I-6": "stair treads between ring and outer wall as before; clean",
+    "H-7": "junction open three ways; clean",
+    "I-7": "lower part of the stair and the corridor bend; clean",
+    "J-6": "top of the stair; ledge-1 stands on the 12 yalm drop, in 3D a solid wall seen from the low floor; right",
+    "J-7": "low floor and corridor mouth open; free end of the ring wall at 1216,851 is as in the data",
+    "F-8": "corridor bend joined, even width; clean",
+    "G-8": "junction open three ways; clean",
+    "F-9": "north part of the southwest hall, wall closed; clean",
+    "G-9": "hall mouth open to the northeast; clean",
+    "I-8": "junction west of the east hall, open; clean",
+    "J-8": "east hall open on three sides, platform open at its steps; clean",
+    "I-9": "corridor crossing, corners joined; clean",
+    "J-9": "corridor open where the lattice gate stood; clean",
+    "F-10": "southwest platform open at its steps, like the other two; clean",
+    "G-10": "hall mouth open to the corridor east; clean",
+    "H-9": "corridor bend, open where the lattice gate stood; clean",
+    "H-10": "south hall open on three sides, wall closed in the south; clean",
+    "I-10": "straight corridor, even width; clean",
+    "J-10": "southeast bend joined; clean"
+   },
+   "summary": "Both findings of the zone review are fixed: Fourth Floor stands under the title, and the tower outline has the lighter style asked for. Nothing else on the map changed. Halls, corridors, platforms and the winding stair are clean, and every way is open."
   }
  ],
  "findings": [
@@ -69,6 +109,13 @@
      "changed": [
       "floor-name"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Fourth Floor is there as a place label, centred at 1024, 422 as on the game map, without the tildes, 48 px clear of the tower outline"
     }
    ],
    "role": "decorator",
@@ -83,7 +130,7 @@
    "category": "missing",
    "title": "The name Fourth Floor is missing",
    "text": "The game map prints ~Fourth Floor~ under the title, and labels.json of this map is empty. Maps 157/5 and 157/7 have theirs (Fifth Floor, Seventh Floor), so a player who changes maps loses the name of the floor (N-03, Z-01). Right: the label \"Fourth Floor\", type place, centred at x 1024, y about 422, without the tildes, as on 157/5 and 157/7.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -111,6 +158,13 @@
      "changed": [
       "tower-outline"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tower-outline has rm-s-decoration in decor.svg and the matching class in map.svg, data-unreached kept, and its path is the same as before"
     }
    ],
    "role": "decorator",
@@ -128,7 +182,7 @@
    "category": "design",
    "title": "The tower's outline is darker than on the other maps",
    "text": "It has the class rm-s-building; 157/5, 157/6, 157/7 and 157/9 draw the same line as rm-s-decoration with data-unreached (Z-01). Right: rm-s-decoration, data-unreached kept. Its position is right.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
