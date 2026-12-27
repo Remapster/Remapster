@@ -61,6 +61,162 @@
     ],
     "outputs": "34642a0b5789ce3b"
    }
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-27",
+   "what": "accepted by Bev with 2 errors (surveyor-failure-4): The two oval halls in the west, 13.9 % of the target. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. Of the other floor 99.8 % shows.; took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fef6a34124911a028b44a9854de4838950fcf37a",
+    "frame.json": "979f3eab665a4cb48e1ef25cbbdbe0bc9da04cd8",
+    "walkable.geojson": "dfe7c4a5ef5a681e3bd087b083bdbede1d460144"
+   },
+   "accepted": {
+    "stage": "surveyor",
+    "failure": "surveyor-failure-4",
+    "loop": 1,
+    "by": "Bev",
+    "at": "2026-12-27",
+    "why": "The two oval halls in the west, 13.9 % of the target. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. Of the other floor 99.8 % shows.",
+    "errors": [
+     "cover: trim palace shows 0.860 of its floor (goal 0.98)",
+     "cover: all trims show 0.855 of the floor (goal 0.98)"
+    ]
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "accepted": [
+  {
+   "stage": "surveyor",
+   "failure": "surveyor-failure-4",
+   "loop": 1,
+   "by": "Bev",
+   "at": "2026-12-27",
+   "why": "The two oval halls in the west, 13.9 % of the target. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. Of the other floor 99.8 % shows.",
+   "errors": [
+    "cover: trim palace shows 0.860 of its floor (goal 0.98)",
+    "cover: all trims show 0.855 of the floor (goal 0.98)"
+   ]
+  }
+ ],
+ "handoff": [
+  {
+   "id": "oval-halls-no-visual-floor",
+   "applies_to": {
+    "box": [
+     213,
+     208,
+     235,
+     240
+    ]
+   },
+   "text": "North oval hall: the middle of its floor (about 336 square map units, height -16.1) is missing in every picture. The data has walkable floor there, but no drawn mesh lies at floor height, in this map or in the whole zone, so no trim can show it. The game map draws it as plain floor. Draw it as one laid floor from walkable.geojson, not as a pit. The cover fails for this and the south hall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-halls-no-visual-floor-south",
+   "applies_to": {
+    "box": [
+     213,
+     272,
+     235,
+     304
+    ]
+   },
+   "text": "South oval hall: the same as oval-halls-no-visual-floor, again about 336 square map units.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-halls-false-lines",
+   "applies_to": {
+    "box": [
+     207,
+     206,
+     241,
+     306
+    ]
+   },
+   "text": "In both oval halls the traced lines round the small half-round floors at the north and south ends follow the edge of the missing mesh, not a wall, and most of the oval has no line. Take the oval from the floor data and the thin grey ring. The grey bars that stick out east and west (be_room_waku01) are pillars that reach down below the floor: no ways, no walls.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-end-is-passage",
+   "applies_to": {
+    "box": [
+     186,
+     276,
+     214,
+     294
+    ]
+   },
+   "text": "The west ramp climbs from -16 to about 0 at its east end (208, 288). There it is cut by the data: the passage to map 1. It does not open into the south oval hall beside it, whose floor is 16 yalm lower. A traced line runs from the ramp's north wall on to the hall: it joins two things that do not meet.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-stray-strokes",
+   "applies_to": {
+    "box": [
+     186,
+     249,
+     209,
+     294
+    ]
+   },
+   "text": "Short strokes at the outer corners of the west ramp come from the sloping floor and leaning wall, not from real edges. The outer wall is missing at the north-west corner; the floor's edge shows where it runs.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-ceilings",
+   "text": "Removed: ceilings, vaults, the upper part of the walls and the gate lintels. The game map draws none of them as shapes of their own.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fef6a34124911a028b44a9854de4838950fcf37a",
+    "frame.json": "979f3eab665a4cb48e1ef25cbbdbe0bc9da04cd8",
+    "walkable.geojson": "dfe7c4a5ef5a681e3bd087b083bdbede1d460144"
+   },
+   "outputs": {
+    "trim.json": "9aae920963d0b027c8ef439894124b66e7d7553c"
+   }
   }
  ]
 }
