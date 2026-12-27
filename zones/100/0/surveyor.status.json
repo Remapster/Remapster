@@ -1,0 +1,234 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 0.995, inside 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trees-removed",
+   "text": "Both trims remove all trees and the dead branches in and round the pond (meshes _ron_w01 to _ron_w11b), since the crowns hid 40% of the floor. The game map draws tree stencils: take their places from the game map, or from `mg extract view 100/0 --trim none`. The bushes and undergrowth (_ron_k*) are left and show as dark specks: no walls.",
+   "applies_to": {
+    "box": [
+     160,
+     120,
+     385,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "knightwell-is-water",
+   "text": "The dark shape in the field trim is the pond Knightwell, height about 6.7 to 8.5. The game map draws it green with that name. brief.md says 'no water: plain ground' for two of its parts: that is wrong, all of it is one pond.",
+   "applies_to": {
+    "box": [
+     225,
+     329,
+     255,
+     343
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-arm-inside",
+   "text": "The wall arm of San d'Oria is hollow. A stepped hall (height 65 to 72) lies in it, with doors at its east end; the data says players reach it, and exit z2sa to Northern San d'Oria is at that end (276.5, 164). The game map shows only a closed wall. The field trim shows the wall from above, the trim inside shows the hall.",
+   "applies_to": {
+    "box": [
+     257,
+     161,
+     279,
+     167
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "city-gates",
+   "text": "Two ways to San d'Oria (west gate: Northern, z2s2; south gate: Southern, z2s0) run on under the gates at height 62: west gate to (287.6, 172), south gate to (296, 191). In field their roofs lie over them; the trim inside shows the floor. Both are exits, so the wall is open there.",
+   "applies_to": {
+    "box": [
+     272,
+     168,
+     298,
+     199
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-arch",
+   "text": "An open arch goes through the south arm of the city wall at about (308, 220), height 50. It leads to the ground east of the wall and the exit to East Ronfaure at (310, 220). Field shows the wall top over it, inside shows the way.",
+   "applies_to": {
+    "box": [
+     305,
+     216,
+     311,
+     224
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-caves",
+   "text": "Two cave mouths go in under the rock: (164 to 172, 244) to Bostaunieux Oubliette, height 38 to 41, and (163 to 166, 120 to 125) to Ghelsba Outpost, height 64 to 67. Field shows rock over them, inside shows their floor. Inside cuts away rock in a box round each cave: the straight white edges there are the cut, not walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-towers",
+   "text": "Small square stone towers at (187.8, 192) and (300.2, 348), which the game map draws as small dark squares. Each has a room on the ground floor (about 2.4 m.u. square), which only the trim inside shows. The data says players reach part of it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outpost-house",
+   "text": "The Outpost is one house (guard_house) at (220, 292) with a plank fence and a wooden watchtower. The house has no floor people reach: a building, no room. Its roof hides no walkable floor.",
+   "applies_to": {
+    "box": [
+     217,
+     287,
+     224,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-walls",
+   "text": "The thin brown lines in the south and at (364, 309) and (381, 309) are ruined field walls of rough stone, about 8 yalms high (kabe_*). They block the way, with gaps between the pieces. The game map draws the long one at y 356 only.",
+   "applies_to": {
+    "box": [
+     200,
+     315,
+     385,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-beyond-game-map",
+   "text": "The data has reached floor south of the game map's south edge (x 205 to 328, y 362 to 408), and east of the city wall (x 312 to 352, y 200 to 245). The game map leaves both out or only hints at them. Both trims show them; where the terrain ends in straight steps, the data ends.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "behind-city-wall",
+   "text": "The grass at x 288 to 302, y 160 to 184 with a wall along its east side lies inside the city, beyond the gates. Nobody reaches it from this map; the game map draws only the city wall there.",
+   "applies_to": {
+    "box": [
+     287,
+     159,
+     303,
+     185
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inside-cut-edges",
+   "text": "In the trim inside only the eight buildings and caves differ from field. Take every other wall from field; the short strokes on the open ground of inside are leftovers of the tracing.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-hill-lines",
+   "text": "The low hillocks and the ends of the ridges get broken, dash-like lines in the preview: their slopes are partly walkable. Other tracing settings (shortest_line_yalm 14, waist_yalm 0.5 and 2) lost cliff edges or gave no cleaner lines, so the defaults stay. Join or drop these by the floor beside them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   },
+   "outputs": {
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da"
+   }
+  }
+ ]
+}
