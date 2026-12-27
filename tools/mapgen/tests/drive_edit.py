@@ -110,11 +110,11 @@ class Browser:
     def mouse(self, kind, p, button='left', clicks=1, mods=0, **more):
         self.call('Input.dispatchMouseEvent', type=f'mouse{kind}', x=p[0], y=p[1], button='none' if kind == 'Moved' and not more.get('buttons') else button, clickCount=clicks if kind != 'Moved' else 0, modifiers=mods, **more)
 
-    def click(self, p, clicks=1, mods=0):
+    def click(self, p, clicks=1, mods=0, button='left'):
         self.mouse('Moved', p, mods=mods)
         for n in range(1, clicks + 1):
-            self.mouse('Pressed', p, clicks=n, mods=mods, buttons=1)
-            self.mouse('Released', p, clicks=n, mods=mods)
+            self.mouse('Pressed', p, button, clicks=n, mods=mods, buttons={'left': 1, 'middle': 4}[button])
+            self.mouse('Released', p, button, clicks=n, mods=mods)
 
     def drag(self, a, b, mods=0, button='left', steps=8, hold=None):
         bit = {'left': 1, 'middle': 4}[button]
@@ -158,11 +158,32 @@ def until(test, what, seconds=10):
     raise AssertionError(f'{what}: not within {seconds} s')
 
 
+class Server:
+    """`mg edit` in a checkout, on one port, so that a page that is open finds it again."""
+
+    def __init__(self, repo):
+        with socket.socket() as s:
+            s.bind(('127.0.0.1', 0))
+            self.port = s.getsockname()[1]
+        self.repo, self.url = repo, f'http://127.0.0.1:{self.port}/'
+        self.start()
+
+    def start(self):
+        self.p = subprocess.Popen([sys.executable, '-m', 'tools.mapgen', 'edit', '--no-browser', '--port', str(self.port)], cwd=self.repo, stdout=subprocess.PIPE, encoding='utf-8')
+        while self.url not in (line := self.p.stdout.readline()):
+            if not line:
+                raise SystemExit('The server ended before it said its address')
+
+    def stop(self):
+        self.p.terminate()
+        self.p.wait(10)
+
+
 class Drive:
     """What a person does in the editor, and what is looked at after it."""
 
-    def __init__(self, repo, url, shots):
-        self.repo, self.url, self.shots, self.n, self.b = repo, url, shots, 0, Browser()
+    def __init__(self, repo, server, shots):
+        self.repo, self.server, self.shots, self.n, self.b = repo, server, shots, 0, Browser()
         self.js = self.b.js
 
     def ok(self, what, test):
@@ -226,7 +247,7 @@ class Drive:
 
     def run(self):
         b, js = self.b, self.js
-        b.call('Page.navigate', url=self.url)
+        b.call('Page.navigate', url=self.server.url)
         self.wait("typeof START !== 'undefined' && START.maps.length > 0 && !!document.querySelector('#empty input')", 'the start page')
         self.shot('start')
         b.type('230')
@@ -248,8 +269,19 @@ class Drive:
         self.save()
         self.compose()
         self.behind()
+        self.typed()
+        self.answers()
+        self.snapping()
+        self.several()
+        self.arrow()
+        self.title()
+        self.fields()
+        self.leaving()
+        self.stopped()
+        self.broken()
         self.sizes()
-        b.errors = [e for e in b.errors if not (' 409 ' in e and '/api/save/' in e)]         # the question of `behind` begins with one
+        # the question of `behind` begins with a 409, and the server was away for a while
+        b.errors = [e for e in b.errors if not (' 409 ' in e and ('/api/save/' in e or '/api/draft/' in e) or 'ERR_CONNECTION_REFUSED' in e)]
         self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
 
     def move(self, i):
@@ -258,7 +290,7 @@ class Drive:
         b.click(p)
         self.ok('a click selects', js('tab.sel') == [f'label:{i}'])
         z = js('tab.view.z')
-        b.drag(p, [p[0] + 60, p[1] + 30], hold=lambda: self.shot('dragging'))
+        b.drag(p, [p[0] + 60, p[1] + 30], mods=CTRL, hold=lambda: self.shot('dragging'))
         self.quiet()
         now = self.label(i)
         moved = [now['anchor']['map'][k] - was['anchor']['map'][k] for k in (0, 1)]
@@ -370,7 +402,7 @@ class Drive:
         self.quiet()
         self.ok('a new node', len(self.label(i)['leader']['points']) == 1)
         p = self.handle('mid', 1)
-        b.drag(p, [p[0] - 30, p[1] - 4])
+        b.drag(p, [p[0] - 30, p[1] - 4], mods=CTRL)
         self.quiet()
         self.ok('another node', len(self.label(i)['leader']['points']) == 2)
         self.shot('nodes')
@@ -379,7 +411,7 @@ class Drive:
         b.click(self.handle('node', 0))
         b.key('Delete')
         self.ok('and Delete too', self.label(i)['leader']['points'] == [])
-        for words in ('With a corner', 'A ring', 'The right side'):
+        for words in ('With a corner', 'A ring', 'At its right side'):
             self.button(words)
         self.quiet()
         self.ok('shape, start and side', {k: v for k, v in self.label(i)['leader'].items() if k != 'points'} == {'shape': 'elbow', 'start': 'ring', 'attach': 'right'})
@@ -533,6 +565,394 @@ class Drive:
         self.wait('!tab.saving && !tab.dirty', 'saved')
         self.ok('both are in the file', self.saved('230/0', 'place.westgate')['anchor'] == mine['anchor'] and 'Guard Dog' in self.saved('230/0', 'place.watchdog-alley')['label']['text'])
 
+    def field(self, name):
+        """Click into a field of the panel."""
+        self.b.click(self.wait(f"""(() => {{ const r = document.querySelector('#panel [aria-label="{name}"]')?.getBoundingClientRect(); return r && [r.left + 20, r.top + 9]; }})()""", f'the field {name}'))
+
+    def tab_at(self, n):
+        return self.js(f"(() => {{ const r = document.querySelectorAll('.tab')[{n}].getBoundingClientRect(); return [r.left + 50, r.top + 15]; }})()")
+
+    def draft(self, key):
+        path = os.path.join(self.repo, 'build/edit/drafts', key.replace('/', '-') + '.json')
+        if not os.path.exists(path):
+            return None
+        with open(path, encoding='utf-8') as fh:
+            return json.load(fh)
+
+    def typed(self):
+        """What is typed counts, wherever one goes next."""
+        b, js = self.b, self.js
+        i = 'place.manor'
+        b.click(self.middle(i))
+        self.field('Text')
+        b.type('Half ')
+        self.ok('typing in the panel is a change at once', js('tab.dirty') and not js("$('save').disabled"))
+        until(lambda: any('Half' in str(e['label']['text']) for e in (self.draft('230/0') or {'state': {'labels': []}})['state']['labels']), 'typing is in the draft before the field is left', 3)
+        b.click(self.tab_at(0), button='middle')
+        self.wait("!!document.querySelector('dialog[open]')", 'closing the tab asks, with the field still open')
+        self.button('Cancel')
+        self.ok('the text is still there', 'Half' in self.label(i)['label']['text'])
+        b.click(self.middle(i))
+        self.field('Size in %')
+        b.key('a', CTRL)
+        b.type('130')
+        n = js('tabs.findIndex(t => t !== tab)')
+        b.click(self.tab_at(n))
+        self.wait("tab.map !== '230/0'", 'another tab')
+        self.ok('a number typed before the tab is changed stays with its map', js("(t => !t.before && entry(t, 'place.manor').look.size)(tabs.find(t => t.map === '230/0'))") == 1.3 and not js('tab.dirty') and not js('tab.before'))
+        b.click(self.tab_at(1 - n))
+        self.wait("tab.map === '230/0'", 'and back')
+        self.quiet()
+        b.click(self.middle(i))
+        self.field('Size in %')
+        b.key('a', CTRL)
+        b.type('110')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('Ctrl+S in a field saves its number', self.saved('230/0', i)['look']['size'] == 1.1)
+        self.field('Turned by, in degrees')
+        b.key('a', CTRL)
+        b.type('5')
+        p = js("(() => { const r = $('save').getBoundingClientRect(); return [r.left + 9, r.top + 9]; })()")
+        b.click(p)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('one click on Save, right out of a field', self.saved('230/0', i)['label'].get('rotate') == 5)
+        self.field('Text')
+        b.type('x')
+        b.key('Escape')
+        for _ in range(3):
+            b.key('z', CTRL)
+        self.quiet()
+        p = js("(() => { const r = document.querySelector('#panel input[aria-label=\"Glow\"]').getBoundingClientRect(); return [r.left, r.top + r.height / 2, r.width]; })()")
+        b.drag([p[0] + p[2] * .5, p[1]], [p[0] + p[2] * .3, p[1]])
+        self.quiet()
+        e = self.label(i)
+        b.key('ArrowRight')
+        self.ok('after a slider the arrow keys move the label', self.label(i)['look'] == e['look'] and self.label(i)['label']['offset'] != e['label']['offset'])
+
+    def answers(self):
+        """Nothing is lost while an answer is on its way, or when the files change during a compose, or another window writes."""
+        b, js = self.b, self.js
+        path = os.path.join(self.repo, 'zones/230/0/labels.json')
+
+        def other(a, z):
+            with open(path, encoding='utf-8') as fh:
+                text = fh.read()
+            assert a in text
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(text.replace(a, z))
+        self.saving()
+        b.click(self.middle('place.manor'))
+        b.key('ArrowLeft')
+        js("window.slow = fetch; window.fetch = async (u, o) => { if (/rebase/.test(u)) await wait(1200); return slow(u, o); }")
+        other('Guard Dog', 'Watchdog')
+        b.key('s', CTRL)
+        self.button('Put my changes on the new files')
+        self.wait("document.querySelector('dialog[open]')?.textContent.includes('One moment')", 'nothing can be changed until the answer is there')
+        was = js('JSON.stringify(tab.state)')
+        b.key('Escape')
+        b.key('ArrowLeft')
+        self.ok('no key does anything meanwhile', js('JSON.stringify(tab.state)') == was)
+        self.wait("!document.querySelector('dialog[open]')", 'then it goes on')
+        js('window.fetch = slow')
+        self.ok('on the new files', 'Watchdog' in self.label('place.watchdog-alley')['label']['text'])
+        b.key('s', CTRL | SHIFT)
+        self.wait('!!tab.job', 'compose begins')
+        other('Watchdog', 'Guard Dog')
+        b.click(self.middle('place.manor'))
+        b.key('ArrowLeft', SHIFT)
+        mine = self.label('place.manor')
+        self.wait("!!document.querySelector('dialog[open]')", 'files that changed during a compose: a question', 60)
+        self.button('Put my changes on the new files')
+        self.wait("!document.querySelector('dialog[open]') && /Guard Dog/.test(entry(tab, 'place.watchdog-alley').label.text)", 'the new files')
+        self.ok('both are there', 'Guard Dog' in self.label('place.watchdog-alley')['label']['text'] and self.label('place.manor')['label'] == mine['label'])
+        self.wait('!tab.touched && !tab.keeping && tab.hasDraft', 'the draft')
+        js("""call('GET', '/api/map/230/0').then(d => call('PUT', '/api/draft/230/0', {state: d.draft.state, base: d.draft.base, by: 'other', n: 1, over: d.draft.rev}))""")
+        b.key('ArrowLeft')
+        self.wait("document.querySelector('dialog[open]')?.textContent.includes('another window')", 'another window wrote the draft: a question')
+        self.shot('other-window')
+        self.button('Go on here')
+        self.wait('!tab.touched && !tab.keeping', 'the draft is this window\'s again')
+        self.ok('with what this window has', self.draft('230/0')['by'] == js('WINDOW') and self.label('place.manor') in self.draft('230/0')['state']['labels'])
+        self.saving()
+
+    # ---- the second half: snapping, several at once, arrows, title and compass, and what goes wrong
+
+    def box(self, i):
+        return self.js(f"boxNow(tab, 'label:{i}')")
+
+    def undone(self, n):
+        """Undo until there are `n` steps again."""
+        while self.js('tab.undo.length') > n:
+            self.b.key('z', CTRL)
+        self.quiet()
+
+    def snapping(self):
+        b, js = self.b, self.js
+        b.key('0')
+        b.key('Escape')
+        n, i = js('tab.undo.length'), 'place.squire-alley'
+        z, box, other = js('tab.view.z'), self.box(i), self.box('place.lion-square')
+        p = self.middle(i)
+        b.drag(p, [p[0] + (other[0] - box[0]) * z + .4, p[1] + 30], hold=lambda: (self.ok('guide lines', js('gesture.lines.length') > 0), self.shot('snapping')))
+        self.quiet()
+        edges = lambda v: (v[0], (v[0] + v[2]) / 2, v[2])
+        self.ok('it stops where an edge or the middle meets one of another label', min(abs(p - q) for p, q in zip(edges(self.box(i)), edges(other))) < .1)
+        self.undone(n)
+        b.key('s')
+        b.drag(p, [p[0] + round((other[0] - box[0]) * z) + 3, p[1] + 30])
+        self.quiet()
+        self.ok('S: snapping is off', not js('snaps') and min(abs(p - q) for p, q in zip(edges(self.box(i)), edges(other))) > 2)
+        self.undone(n)
+        b.key('s')
+        b.click(self.middle(i))
+        js('tab.view = {z: 1, x: -900, y: -600}, paintView()')
+        p = self.at('[1024, 1024]')
+        c = self.middle(i)
+        b.drag(c, p)
+        self.quiet()
+        g = self.box(i)
+        self.ok(f'the middle of the map: {g}', abs(g[0] + g[2] - 2048) < .2 and abs(g[1] + g[3] - 2048) < .2)
+        self.undone(n)
+        b.key('0')
+
+    def several(self):
+        b, js = self.b, self.js
+        b.key('Escape')
+        n = js('tab.undo.length')
+        three = ['place.lion-square', 'place.squire-alley', 'place.cavalry-way']
+        three = [i for i in three if self.label(i)] or three
+        a = js(f"round({json.dumps(three)}.map(i => boxNow(tab, 'label:' + i)))")
+        b.drag(self.at(f'[{a[0] - 12}, {a[1] - 12}]'), self.at(f'[{a[2] + 8}, {a[3] + 8}]'), hold=lambda: self.shot('frame'))
+        got = js('tab.sel')
+        self.ok(f'a frame selects {got}', {f'label:{i}' for i in three} <= set(got))
+        for key in [k for k in got if k[6:] not in three]:
+            b.click(self.middle(key[6:]), mods=SHIFT)
+        self.ok('Shift+click takes one out', sorted(js('tab.sel')) == sorted(f'label:{i}' for i in three))
+        self.shot('several')
+        self.button('Left edges in one line')
+        self.quiet()
+        x = [self.box(i)[0] for i in three]
+        self.ok('left edges in one line', max(x) - min(x) < .1)
+        self.button('The same space between them, from top to bottom')
+        self.quiet()
+        rows = sorted((self.box(i) for i in three), key=lambda v: v[1] + v[3])
+        gaps = [q[1] - p[3] for p, q in zip(rows, rows[1:])]
+        self.ok(f'the same space between them: {gaps}', max(gaps) - min(gaps) < .1)
+        self.ok('one step each', js('tab.undo.length') == n + 2)
+        was = [self.middle(i) for i in three]
+        b.drag(was[0], [was[0][0] - 40, was[0][1] + 25], mods=CTRL)
+        self.quiet()
+        now = [self.middle(i) for i in three]
+        self.ok('they move together', all(abs(q[0] - p[0] + 40) < 2 and abs(q[1] - p[1] - 25) < 2 for p, q in zip(was, now)))
+        b.key('Delete')
+        self.ok('and go together', not any(self.label(i) for i in three))
+        self.undone(n)
+        self.ok('undo brings all back', all(self.label(i) for i in three))
+
+    def arrow(self):
+        b, js = self.b, self.js
+        b.key('Escape')
+        n = js('tab.undo.length')
+        e = next(e for e in js('tab.state.labels') if e.get('arrow') and e.get('style') != 'label.exit.residential')
+        i = e['id']
+        b.click(self.middle(i))
+        for _ in range(3):
+            b.wheel(self.middle(i), -240)
+        self.shot('arrow')
+        a, t = self.handle('start'), self.middle(i)
+        b.drag(self.handle('tip'), [a[0] + 260, a[1] - 260], mods=SHIFT)
+        self.quiet()
+        now = self.label(i)
+        self.ok(f'the tip turns and lengthens the arrow: {now["arrow"]}', now['arrow']['angle'] == 315 and now['arrow']['gap'] == e['arrow']['gap'] and now['arrow']['length'] != e['arrow']['length'])
+        end = now['arrow']['gap'] + now['arrow']['length']
+        p = self.handle('tail')
+        b.drag(p, [p[0] + 20, p[1] - 20])
+        self.quiet()
+        now = self.label(i)
+        self.ok('the tail changes the gap, the tip stays', now['arrow']['gap'] > e['arrow']['gap'] and abs(now['arrow']['gap'] + now['arrow']['length'] - end) < .1)
+        p = self.handle('start')
+        b.drag(p, [p[0] - 40, p[1] + 10], mods=CTRL)
+        self.quiet()
+        d = self.middle(i)
+        self.ok('the arrow moves, the text stays', self.label(i)['anchor'] != e['anchor'] and abs(t[0] - d[0]) < 1.5 and abs(t[1] - d[1]) < 1.5)
+        self.shot('arrow-changed')
+        self.undone(n)
+        b.key('0')
+
+    def title(self):
+        b, js = self.b, self.js
+        b.key('Escape')
+        for k in ('title', 'compass'):
+            spot = lambda: self.at(f"centre(KINDS.{k}.geom(tab))")
+            p, at = spot(), js(f'KINDS.{k}.geom(tab).at')
+            b.click(p)
+            self.ok(f'the {k} is selected', js('tab.sel') == [f'{k}:'])
+            if k == 'compass':
+                b.drag(p, [p[0] - 60, p[1] - 25], hold=lambda: self.shot('compass-snaps'))
+                self.quiet()
+                here = js('tab.state.compass.at')
+                self.ok(f'the compass stops at a crossing of the grid: {here}', here != at and all((v - 64) % 128 == 0 for v in here))
+                b.key('z', CTRL)
+                self.quiet()
+            b.drag(p, [p[0] - 30, p[1] - 14 if k == 'compass' else p[1] + 20], mods=CTRL)
+            self.quiet()
+            self.ok(f'the {k} moves freely with Ctrl', abs((at[0] - js(f'tab.state.{k}.at[0]')) * js('tab.view.z') - 30) < 2)
+            h = self.at(f"KINDS.{k}.handles(tab)[2].p")
+            b.drag(h, [h[0] - 25, h[1] - 12])
+            self.quiet()
+            self.ok(f'and gets smaller: {js(f"tab.state.{k}.size")}', .5 < js(f'tab.state.{k}.size') < 1)
+        self.shot('title-compass')
+        b.click(self.at('centre(KINDS.title.geom(tab))'))
+        for name, text in (('Name', 'Sandy'), ('Line below', 'The lower town')):
+            b.click(self.wait(f"(() => {{ const r = document.querySelector('#panel input[aria-label=\"{name}\"]')?.getBoundingClientRect(); return r && [r.left + 20, r.top + 8]; }})()", f'the field {name}'))
+            self.ok(f'the automatic text is the hint of {name}', js('document.activeElement.placeholder') == {'Name': "Southern San d'Oria", 'Line below': 'none'}[name])
+            b.type(text)
+            b.key('Enter')
+        self.quiet()
+        self.ok('the texts of the banner', js("/Sandy/i.test(drawn.get(tab.state.title).svg) && /The lower town/.test(drawn.get(tab.state.title).svg)"))
+        self.shot('title-texts')
+        want = js('({title: tab.state.title, compass: tab.state.compass})')
+        self.saving()
+        for k in want:
+            self.ok(f'{k}.json has it by hand', self.file('230/0', f'{k}.json')['by_hand'] == want[k])
+        with open(os.path.join(self.repo, 'zones/230/0/compass.json'), encoding='utf-8') as fh:
+            rose = fh.read()
+        b.click(self.at('centre(KINDS.title.geom(tab))'))
+        b.key('ArrowDown', SHIFT)
+        b.key('s', CTRL | SHIFT)
+        self.wait('!tab.saving && !tab.job && tab.compare', 'saved and composed', 60)
+        with open(os.path.join(self.repo, 'zones/230/0/compass.json'), encoding='utf-8') as fh:
+            self.ok('a banner that moves leaves compass.json as it was, after the compose too', fh.read() == rose)
+        diff = js('''(async () => { const px = async url => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = 1024;
+            const x = c.getContext('2d'); x.drawImage(i, 0, 0, 1024, 1024); return x; };
+            const whole = await px(tab.doc.pics.whole), page = await px(tab.result.after), before = await px(tab.result.before), out = {};
+            for (const k of ['title', 'compass']) { const b = tab.shown[k].d.box.map(v => Math.round(v / 2)), of = x => x.getImageData(b[0], b[1], b[2] - b[0], b[3] - b[1]).data;
+              const far = (p, q) => p.reduce((n, v, i) => n + Math.abs(v - q[i]), 0) / p.length; out[k] = [far(of(page), of(before)), far(of(page), of(whole))]; }
+            return out; })()''')
+        self.ok(f'the composed picture: another banner, the same compass: {diff}', diff['title'][0] > 4 * diff['compass'][0] and diff['title'][1] < 3)
+        self.shot('title-composed')
+        b.key('Escape')
+        self.quiet()
+        b.click(self.at('centre(KINDS.title.geom(tab))'))
+        self.button('Hide it')
+        self.quiet()
+        self.ok('the title is hidden', js("tab.state.title.hidden && !KINDS.title.geom(tab) && !tab.stage.nodes.get('=title').innerHTML"))
+        b.click(self.at('centre(KINDS.compass.geom(tab))'))
+        self.button('Automatic again')
+        self.quiet()
+        self.ok('the compass is where it was', js('KINDS.compass.geom(tab).at') == self.file('230/0', 'compass.json')['generated']['at'])
+        self.saving()
+        self.ok('both are so in the files', self.file('230/0', 'title.json')['by_hand'].get('hidden') is True and self.file('230/0', 'compass.json')['by_hand'] == {})
+        b.key('Escape')
+        self.shot('title-hidden')
+        self.button('Put it on the map')
+        self.quiet()
+        self.ok('the title is back', js('!!KINDS.title.geom(tab)'))
+        self.button('Automatic again')
+        self.quiet()
+        self.ok('all automatic', js('KINDS.title.geom(tab).at') == self.file('230/0', 'title.json')['generated']['at'])
+        self.saving()
+
+    def saving(self):
+        self.b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+
+    def fields(self):
+        b, js = self.b, self.js
+        i = 'place.manor'
+        b.click(self.middle(i))
+        self.quiet()
+        e, n = self.label(i), js('tab.undo.length')
+        b.click(js("(() => { const r = document.querySelector('#panel textarea').getBoundingClientRect(); return [r.left + 30, r.top + 12]; })()"))
+        for k in ('ArrowLeft', 'ArrowDown', 'ArrowRight'):
+            b.key(k)
+        b.type('x')
+        for k in ('Delete', 's', 't', 'v'):
+            b.key(k)
+        now = self.label(i)
+        self.ok('keys in a field go to the field', now['anchor'] == e['anchor'] and now['label']['offset'] == e['label']['offset'] and now['label']['text'] != e['label']['text'] and js('snaps') and js('tool') == 'select')
+        b.key('Escape')
+        self.quiet()
+        self.ok('one step for all that was typed', js('tab.undo.length') == n + 1)
+        b.key('z', CTRL)
+        self.ok('and undone', self.label(i) == e)
+        self.button('Opacity in')
+        b.key('a', CTRL)
+        b.type('40')
+        b.key('Enter')
+        self.quiet()
+        self.ok('a number typed', self.label(i)['look']['opacity'] == .4)
+        b.key('z', CTRL)
+
+    def leaving(self):
+        """A page that is closed right after a change; and one whose files changed while it was away."""
+        b, js = self.b, self.js
+        i = 'place.manor'
+        b.click(self.middle(i))
+        b.key('ArrowRight', SHIFT)
+        want = self.label(i)
+        b.call('Page.navigate', url='about:blank')
+        path = os.path.join(self.repo, 'build/edit/drafts/230-0.json')
+        until(lambda: os.path.exists(path) and any(e == want for e in json.load(open(path, encoding='utf-8'))['state']['labels']), 'the draft of a change right before the page is closed', 5)
+        self.ok('a change right before the page is closed is in the draft', True)
+        file = os.path.join(self.repo, 'zones/230/0/labels.json')
+        with open(file, encoding='utf-8') as fh:
+            text = fh.read()
+        with open(file, 'w', encoding='utf-8') as fh:
+            fh.write(text.replace('Guard Dog', 'Watchdog'))
+        b.call('Page.navigate', url=self.server.url)
+        self.wait("typeof tab !== 'undefined' && !!tab?.state && !!document.querySelector('dialog[open]')", 'the files changed while the page was away: a question', 20)
+        self.shot('behind-at-start')
+        self.button('Keep looking at my changes as they are')
+        self.quiet()
+        self.ok('the draft is shown', self.label(i) == want and 'Guard Dog' in self.label('place.watchdog-alley')['label']['text'])
+        b.key('s', CTRL)
+        self.wait("!!document.querySelector('dialog[open]')", 'saving asks again')
+        self.button('Drop my changes and take the new files')
+        self.wait('!tab.dirty', 'the files as they are')
+        self.quiet()
+        self.ok('the new files', self.label(i) != want and 'Watchdog' in self.label('place.watchdog-alley')['label']['text'])
+        old = os.path.join(self.repo, 'build/edit/drafts/old')
+        self.ok('the dropped draft is kept', any(want in json.load(open(os.path.join(old, f), encoding='utf-8'))['state']['labels'] for f in os.listdir(old)))
+
+    def stopped(self):
+        b, js = self.b, self.js
+        i = 'place.manor'
+        self.server.stop()
+        b.click(self.middle(i))
+        b.key('ArrowLeft', SHIFT)
+        want = self.label(i)
+        self.wait("!!away && $('notes').textContent.includes('not running')", 'the page says that the editor does not run')
+        self.shot('stopped')
+        b.key('s', CTRL)
+        self.wait('!tab.saving', 'saving gives up')
+        self.ok('the change is still there', js('tab.dirty') and self.label(i) == want)
+        self.server.start()
+        self.wait('!away && !tab.touched && !tab.keeping', 'the draft is kept once the editor runs again', 20)
+        self.quiet()
+        self.saving()
+        self.ok('and it can be saved', {k: v for k, v in self.saved('230/0', i).items() if k != 'by_hand'} == {k: v for k, v in want.items() if k != 'by_hand'})
+
+    def broken(self):
+        b, js = self.b, self.js
+        path = os.path.join(self.repo, 'zones/230/0/drawing.svg')
+        with open(path, encoding='utf-8') as fh:
+            text = fh.read()
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text[:len(text) // 2])
+        try:
+            b.click(self.middle('place.manor'))
+            b.key('ArrowRight')
+            b.key('s', CTRL | SHIFT)
+            self.wait("!tab.saving && !tab.job && !!document.querySelector('.note.bad')", 'a compose that fails says so', 60)
+        finally:
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(text)
+        self.shot('broken')
+        self.ok('the labels are saved', not js('tab.dirty') and 'could not be composed' in js("$('notes').textContent"))
+        self.button('Close this message')
+
     def sizes(self):
         self.b.size(2560, 1440)
         self.b.key('0')
@@ -574,16 +994,9 @@ def main(what=Drive, doc=__doc__):
     for n in os.listdir(shots):
         if re.fullmatch(r'\d\d-.*\.png', n):
             os.remove(os.path.join(shots, n))
-    server = subprocess.Popen([sys.executable, '-m', 'tools.mapgen', 'edit', '--no-browser', '--port', '0'], cwd=repo, stdout=subprocess.PIPE, encoding='utf-8')
-    drive = None
+    server, drive = Server(repo), None
     try:
-        url = None
-        while not url:
-            line = server.stdout.readline()
-            if not line:
-                raise SystemExit('The server ended before it said its address')
-            url = (re.search(r'http://127\.0\.0\.1:\d+/', line) or [None])[0]
-        drive = what(repo, url, shots)
+        drive = what(repo, server, shots)
         drive.run()
         print(f'All steps passed in {time.time() - T0:.0f} s. {drive.n} screenshots in {shots}')
     finally:
@@ -591,8 +1004,7 @@ def main(what=Drive, doc=__doc__):
             if sys.exc_info()[0]:
                 print('\n'.join(drive.b.errors))
             drive.b.close()
-        server.terminate()
-        server.wait(10)
+        server.stop()
     if a.reset:
         reset()
 

@@ -15,7 +15,7 @@ from .drive_edit import ALT, CTRL, SHIFT, Drive
 class Parts(Drive):
     def run(self):
         b, js = self.b, self.js
-        b.call('Page.navigate', url=self.url)
+        b.call('Page.navigate', url=self.server.url)
         self.wait("typeof START !== 'undefined' && START.maps.length > 0 && !!document.querySelector('#empty input')", 'the start page')
         b.type('230')
         b.key('Enter')
