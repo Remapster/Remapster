@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "115758046da23729be32610e03aab81f86664fbc",
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "east-chamber-west-deck",
+   "text": "The west deck of the east chamber has no stairway. Texture (both trims), height map (15 yalm, not 19) and the 3D view show chamber floor with crates and barrels at x 973-985, y 1368-1376; the brief and storehouse-stairs say all six decks have one. floor-11 covers that spot, and ledge-21 and ledge-22 leave the deck open there. The deck's edge should run from the wall along y 1368 to x 973, down x 973 to y 1376, then east to x 983 and on as ledge-22, closed, with the floor outside it at chamber level. No treads are drawn there on purpose.",
+   "applies_to": {
+    "box": [
+     964,
+     1365,
+     987,
+     1378
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "The game map prints no name except the zone's title, and the map has no exit to another zone, so labels.json is empty on purpose. The four passages carry no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "The four dark shapes of the game map are the pools at -1 yalm. They have the pond colour and fill the hollow up to the cartographer's rim, which is their edge. The water flag inside the rock pillar south of the bridge is not water that shows, so it is left dry.",
+   "applies_to": {
+    "box": [
+     1000,
+     1000,
+     1176,
+     1052
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "115758046da23729be32610e03aab81f86664fbc",
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   },
+   "outputs": {
+    "decor.svg": "09f1097cf272e706c0cceacb62e3407edd5d0326",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
