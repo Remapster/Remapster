@@ -1,0 +1,82 @@
+{
+ "format": "remapster-findings/2",
+ "map": "54/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:25Z",
+   "reviewed": {
+    "decor.svg": "e9af8082c5b0e0a56b888c8ee7afecca3c86455e",
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414",
+    "map.svg": "a96554bc5218a09e5e4ab5f17f434a3025dad034"
+   },
+   "coverage": {
+    "G-5": "north-west end closed by its rock, paler tip beyond it and the stack at (892, 684) match the heights",
+    "H-5": "shore and cliff follow the data and the game map; passage to 54/6 is open and fades out",
+    "G-6": "open sea; wreck.north-west-1 and -2 stand for the broken masts seen there in 3D",
+    "H-6": "west islet, its rock, the boulder and the plank bridge match the data; the path is open past them",
+    "I-6": "east arm of the path follows the heights and the game map, end closed at its rock",
+    "J-6": "assumed coast and sea only, no floor in the data",
+    "I-7": "end rock and the paler east tip are right; the low rocks in the sea near (1150, 890) are not path and rightly left out",
+    "J-7": "wreck.east-1 and -2 lie where the 3D view has the wreck, simplified; else open sea",
+    "G-7": "stack and stone loop sit on the data, sea inside the loop; end of the wreck as in 3D",
+    "H-7": "neck, junction and north point of the inner rock match the heights and the game map",
+    "G-8": "west side of the loop is clean, both walls follow the data",
+    "H-8": "chambers, their ledge and the narrow way at door _jia are right; the ledge is open to the north where the ground slopes",
+    "E-8": "sea and the assumed coast, which meets the west tip without a gap",
+    "F-8": "rock at the west tip closed, tip paler (F-03) and open where the data ends",
+    "E-9": "land outside the data, bare paper",
+    "F-9": "west shore paler, as it cannot be reached; outline follows the heights; low rocks in the sea left out",
+    "I-8": "both sides of the loop follow the heights; the bend of the inner tunnel is open",
+    "J-8": "open sea and the upper half of the east stone loop, as the game map has it",
+    "I-9": "tunnel mouth on the loop open, rock at (1208, 1145) closed as on the game map",
+    "J-9": "east stone loop and rock edge join the shore, rest is sea",
+    "G-9": "point of the loop's shore is right; wreck.west-1 and -2 lie at the timber in the data",
+    "F-10": "west end closed at its rock, cliff and shore follow the data; the paler part behind is kept apart",
+    "G-10": "path to the fork and the start of the south-west tunnel match the heights and the game map",
+    "H-9": "south side of the loop, pillar and narrow neck to the south path match the heights and the game map; paler islet is right",
+    "H-10": "path down to the fork is open and true to the data; the timber at (1074, 1300) is not on the game map and may be left out",
+    "G-11": "exit to Talacca Cove open and fading; its piece past the exit curls back east, away from the arrow",
+    "H-11": "south arm of the path follows the data and the game map; paler islet is right",
+    "G-12": "exit name clear of the coast; the coast here is assumed",
+    "H-12": "south end closed at its rock, paler tip open where the data ends, sea beyond"
+   },
+   "summary": "The path, its loop, the inner caves and the closed ends follow the data and the game map, and every way is open. One blemish: the piece past the exit to Talacca Cove curls back east, away from its arrow."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-11/b3",
+   "box": [
+    844,
+    1380,
+    882,
+    1424
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "floor-3 runs past the exit farther than the game map and curls back east",
+   "text": "Past the zone line at (864, 1380) the game map draws the tunnel only down to about y 1398, where it fades while heading south-west. floor-3 goes on round the bend to (880, 1408), so the way seems to lead east, while the arrow to Talacca Cove starts at about (846, 1435) and points south-west. E-02: the way past an exit is drawn as far as the game map draws it, and at least 32 px. Right: let floor-3 end open on the bend, facing south-west to south at about (852, 1412), without the part east of there. The arrow then carries on from its end (E-05).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
