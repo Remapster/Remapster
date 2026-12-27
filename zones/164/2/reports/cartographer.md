@@ -13,5 +13,8 @@ No remarks and no findings were open.
 **More than the game map.** The corridors in the north, the east corridor and its hall, and the two square halls.
 
 **Unsure**
-- Where the dark tunnel behind the gate _mkg leads. It is drawn as a short covered way.
 - The map ends at the zone line (1184,640); the corridor's last 64 px in the data are drawn as the way past the exit.
+
+# Round r1
+
+- F001, fixed: the tunnel behind the gate _mkg is a closed stub, floor of this map to the end of the data, with natural walls joined across its end. Nothing else was changed.

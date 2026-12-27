@@ -19,18 +19,35 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "gate-tunnel",
-   "text": "Behind the gate _mkg at the platform an unlit rock tunnel runs south-east. The data ends after about 8 yalm and the brief names no exit or passage there. It is drawn as a short way past the map's edge, covered, with no name known.",
+   "text": "Behind the gate _mkg at the platform a short unlit rock tunnel runs south-east and ends at the wall, as on maps 164/3 and 164/4. It is floor of this map and leads nowhere: no exit, no passage, no name or arrow (F001).",
    "applies_to": {
     "box": [
      1178,
      1048,
-     1214,
-     1086
+     1198,
+     1070
     ]
    },
    "meant": true,
@@ -188,6 +205,21 @@
    },
    "outputs": {
     "drawing.svg": "0de3bfef767a2c912968bd63a70150db7c332a81"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   },
+   "outputs": {
+    "drawing.svg": "3d6d79ef44b80397408f12dff3b732ff2ab6af64"
    }
   }
  ]
