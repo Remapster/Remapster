@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8f4998f4baf738b24ffdc04838e8015c182a6d22",
+      "drawing.svg": "f50c115b388cf3bc4297cd2449c46283e94ad1d6",
+      "labels.json": "7f8c81a2e09247537e8604daf4997f7a1d7e860a",
+      "map.svg": "b796580bcbe18d984d5bccd99f716e881ccf1f6a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-6/b1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The ledge is open above two tunnel mouths, so a cliff looks like a ramp"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "J-6/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The sides of the tunnel to the east field break off for 9 and 17 px"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Exit z05c has no arrow"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "L-8/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Sharp spikes in three field edges"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "G-9/d3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The arrow of exit z05a stands at a dead end, not at the exit"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "G-9/b1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The way past exit z05a cannot be seen"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "F-9/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The tone of the snow falls changes along a hard, stepped edge"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "F-9/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader's dot stands close beside the ridge's edge"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "H-10/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The mountains north of the south tunnel are left out for a name"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, 4 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
