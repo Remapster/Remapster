@@ -177,6 +177,34 @@
     "I-14": "east edge of the south camp whole, clean"
    },
    "summary": "The map is now in the style of today: uneven walls that join, natural floor with its darker edge, filled holes and pit, red arrows at the two one-way drops, ponds with thin edges, clear exit names. One thing sends it back: the two gate huts are drawn closed and filled with paper across the only ways to Balga's Dais and to the south camps, though people walk through both. The only other fault is a 1 px blemish at the west pond."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-27T07:44Z",
+   "reviewed": {
+    "decor.svg": "a5be7f46e3cfe7faaf3864dac61acb6728dffeed",
+    "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90",
+    "labels.json": "6a364f22c094b866951d9586029c57d016c8fd2d",
+    "map.svg": "a88971db19b1946cb4c120d56ae7de8a1ee50e10"
+   },
+   "coverage": {
+    "E-11": "unchanged: camp and its ways open, walls whole",
+    "F-11": "unchanged, both ways open",
+    "E-12": "the pond's thin edge now ends inside the wall, nothing shows outside",
+    "F-12": "unchanged: exit way fades open, arrow and name clear",
+    "G-11": "unchanged: tower huts straight with paper inside, ways open",
+    "H-11": "unchanged, way down open",
+    "G-12": "the gate hut is open at both doorways and shows its floor; the way to Balga's Dais reads as open",
+    "H-12": "unchanged, camp corner whole",
+    "I-11": "unchanged, high side of the camp open",
+    "J-11": "unchanged: ledge-2 with its red arrow, tower hut straight",
+    "I-12": "the east gate hut is open at both doorways and shows its floor; the way south reads as open",
+    "J-12": "unchanged, arrow head clear on the low side",
+    "H-13": "unchanged, both south camps joined by an open way",
+    "I-13": "unchanged, walls whole"
+   },
+   "summary": "The map is ready. Both findings are fixed: the two gate huts are open at their doorways and show the floor, so the ways to Balga's Dais and to the south camps read as open, and the west pond's edge ends inside the wall. Nothing new came up."
   }
  ],
  "findings": [
@@ -352,7 +380,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The two gate huts close ways people walk and hide the floor in them",
@@ -377,6 +405,13 @@
       "gate-hut-west-fill",
       "gate-hut-east-fill"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both huts are open at their two doorways and have no fill: the floor runs through from the camp to the way south at (920,1496) and (1190,1494), at the places the height map and the walkable floor show. reach reports no closed way there any more."
     }
    ]
   },
@@ -395,7 +430,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The edge of the west pond pokes through the wall",
@@ -417,6 +452,13 @@
      "changed": [
       "pond-den-west-edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 the edge ends inside the wall line and nothing shows on the far side."
     }
    ]
   }
