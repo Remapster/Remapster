@@ -1,0 +1,82 @@
+{
+ "format": "remapster-findings/2",
+ "map": "167/16",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:15Z",
+   "reviewed": {
+    "decor.svg": "6994f60ecfeb7b194bf7b3c4292df5c016e98c9a",
+    "drawing.svg": "041f1241a102b0a4e2f394f7e1e8f32e5da1753e",
+    "labels.json": "4301bd9ad88e0d88dc9cfb9235919c2fdb011d63",
+    "map.svg": "6b0b1eccfdfde7155e50072c47d344b7eec476e6"
+   },
+   "coverage": {
+    "I-6": "north square room and its corridor closed and in place, as the game map; the 1 yalm sunken middle left out with reason",
+    "H-7": "wide hall and the way south open; two pairs of pits against the walls with the footbridge open between them",
+    "I-7": "corridor from the north room opens into the hall's east end, corners join",
+    "G-7": "west end of the wide hall closed, the way south open, corners join",
+    "F-8": "west end of the second hall and the corridor south from it open and in place",
+    "G-8": "hall with one pair of pits and its footbridge open; the corridor corner in the south-east joins",
+    "J-7": "oval chamber in place, both basins pits with the walkway open between them, mouth to the south corridor open with two stair lines",
+    "K-7": "both mouths of the short corridor open, chamber outlines join at the nubs the game map has too",
+    "J-8": "both corridor bends join and keep their width",
+    "L-7": "east half of the east chamber, plain floor in one closed outline, true to data and game map",
+    "H-8": "junctions and square room open where the data and game map have it; the narrow gutters under 3 px wide rightly left out; trap floors _mn0, _mn1, _mn2 plain floor (R-07)",
+    "I-8": "corridors join; the east square room is open to its corridor only; trap floors _mn3 to _mn6 plain floor (R-07)",
+    "H-9": "side corridor and chamber mouth open, two stair lines in the mouth; trap floors _mn9, _mna plain floor (R-07)",
+    "I-9": "dead end closed as on the game map, the corridor corner below it joins; trap floors _mn7, _mn8, _mnh to _mnk plain floor (R-07)",
+    "D-9": "entrance stairs drawn across the climb on both legs, walls join at the corner",
+    "E-9": "corridor from the crossing room to the stairs, both bends join",
+    "D-10": "stairs climb round the corner, walls closed on the outside",
+    "E-10": "way to West Ronfaure open and fading at the end of the data, arrow starts just past it as on the game map",
+    "F-9": "crossing room: three pits at its walls, all four ways open; the way south and its bends join",
+    "G-9": "stairs down to the next map drawn across the climb, the way open and fading at the cut; trap floors _mnb, _mnc plain floor (R-07)",
+    "F-10": "corridor corner joins; the arrow head lies on bare paper, clear of the wall",
+    "G-10": "long corridor and the junction going north open; trap floors _mnp to _mns plain floor (R-07)",
+    "J-9": "both junctions and the bends of the corridors open and joined; trap floors _mnl, _mnm plain floor (R-07)",
+    "J-10": "south-east chamber with its basin as a pit, one mouth in the north-east, open, with two stair lines",
+    "H-10": "round chamber's two south mouths open with two stair lines each, the junction below open",
+    "I-10": "corridor bend joins, floor runs through; trap floors _mnn, _mno plain floor (R-07)",
+    "H-11": "corridor bend towards the south room joins",
+    "I-11": "south square room open to its corridor and closed elsewhere, as the game map; the floor sunken by 1 yalm left out with reason"
+   },
+   "summary": "The map is clean and complete: every corridor, chamber and square room of the game map is there at its true place, all ways are open, and the exit and the passage to the next map fade out as they should. The basins and pits read clearly as pits. One blemish: the two stairways climb and descend a long way, but the floor keeps one tone from bottom to top."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "E-10/a2",
+   "box": [
+    536,
+    1176,
+    676,
+    1256
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor's tone does not show the climb of the two stairways",
+   "text": "The entrance stairs climb from 0 yalm at (600, 1184) to 16 at (575, 1248), and the way to West Ronfaure stays at that height, yet its floor has the same colour (#f1daa4) as the main floor at 0. The stairs down to the next map, box (836, 1114) to (870, 1152), end at -8 in the same colour too, so nothing tells which stairs go up and which go down. H-01 asks for lighter high floor and darker low floor, H-02 for a long climb that goes from shade to shade. mg tone shows no heights set: a step of tone is 15 yalm. Right would be the high way at the exit a little lighter and the foot of the stairs down a little darker, with the main floor at 0 left plain. Try the lowest and highest height with mg tone, for example -8 and 16; if the tool's minimum span does not allow a difference, say so and leave it. Also in: D-9, D-10, G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
