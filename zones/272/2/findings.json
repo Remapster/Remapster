@@ -1,0 +1,71 @@
+{
+ "format": "remapster-findings/2",
+ "map": "272/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:22Z",
+   "reviewed": {
+    "decor.svg": "26f6e3adfed4dea3f950c160b4650a41e7e954b6",
+    "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6e4d119a69a43127a2cf40279348852a1af8a0e6"
+   },
+   "coverage": {
+    "G-6": "north dead end closed all round, its neck open to the hall, walls join; a crystal stands in it, see the finding at G-10",
+    "H-6": "tunnel open, both walls whole",
+    "G-7": "hall and tunnel open, walls whole, no line across the way",
+    "H-7": "both tunnels open, walls whole",
+    "I-6": "bend of the tunnel open, both walls whole",
+    "I-7": "crossing open; pond-1 filled to its walls and to the shore line wall-1, which meets both walls",
+    "J-7": "east dead end closed, as on the game map",
+    "F-7": "ramp near d2 is plain floor, as it has no steps; both walls whole, west hall open",
+    "F-8": "tunnel open from the west hall to the middle hall, walls whole",
+    "G-8": "middle hall and the tunnel to the south-west open; walls follow the cave's edge",
+    "F-9": "fork of the three ways open, walls whole",
+    "G-9": "ramp from the north is plain floor, tunnel opens into the south hall, walls whole",
+    "H-8": "ways out of the middle hall open; pond-2 filled to its walls and wall-2, no gap; the ramp in the tunnel is plain floor",
+    "I-8": "tunnel open, walls whole",
+    "H-9": "pond-3 filled to its walls and wall-3; hall wall whole; the 3 yalm rock step near (1031,1194) lies at the foot of the wall, too small for a line",
+    "I-9": "way south and way east open, walls whole",
+    "J-9": "east dead end closed as on the game map; pond-4 filled to its walls and wall-4; the marker at (1227,1168) lies on floor just beside the shore",
+    "F-10": "south-west tunnel's end closed, as on the game map",
+    "G-10": "dead end near (864,1308) closed, rock all round it in 3D, so the wall is right; the crystal in it and the marker zone_to are raised for data; other walls whole",
+    "H-10": "pond-5 filled to its walls and wall-5; the way to the south-west and the way east open, walls whole",
+    "I-10": "pond-6 filled to its walls and wall-6; corner of the tunnel open, walls whole"
+   },
+   "summary": "The map shows the whole cave as the game map has it: three heights, five closed dead ends and six ponds, with every way open and every wall joined. No fault in the drawing found. One question on the data: two dead ends hold a crystal that may be a way out."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "G-10/a3",
+   "box": [
+    842,
+    1290,
+    885,
+    1328
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A possible way out at the crystal in the south-west dead end is not in the exits",
+   "text": "A small group of crystals stands on the floor at (858,1309). The marker zone_to, with target zone 276 in features.geojson, is 9 px from it at (866,1314), but exits.json is empty and the brief lists no exit. A similar group stands in the north dead end at (925,727), cell G-6; the other three dead ends have none in the texture. Behind both the 3D view shows unbroken rock, so if they lead anywhere it is by the crystal and not through the wall. Please check in the game whether they are ways out and where they lead. If so, enter them in the data with their targets. The walls there are right as drawn: keep them closed, also if the exit is confirmed, unless a real opening is found.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
