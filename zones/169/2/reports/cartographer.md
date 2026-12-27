@@ -1,7 +1,8 @@
-# Toraimarai Canal, 169/2, round r2
+# Toraimarai Canal, 169/2, round r3
 
 ## This round
-- F004: the sunken floors of the two round halls are floor again, not pits. The kerbs are open at their four gaps, and the ways under the walkways are covered lines.
+- F006: the west tunnels and the round room east of the west hall have lines at full strength. Map 1 leads into them by an open way.
+- F008, partly: the three heights are those of map 1, so the deep tunnels and canal beds are a shade darker. The west tunnels stay plain, most likely as the walkable data leaves them out. The middle hall is no longer lighter than the walkways.
 - No remarks.
 
 ## What is drawn
@@ -17,6 +18,6 @@
 - The edges of the warp pads and the fixtures in the basins; they are in the handoff.
 
 ## Unsure
-- Whether players can get to the west tunnels and the basin east of the west hall. The data says no, so their lines are at half strength.
+- Whether the walkable data can be made to include the west tunnels, so that they get their darker tone.
 - Whether players get past the roots at the four kerb gaps of the round halls. The ground lets them through, but the walkable data stops there.
 - The big halls hold many lines in little space. If it looks crowded, the lines along the channel could go first.

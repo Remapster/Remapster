@@ -53,6 +53,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -332,44 +349,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "unreached-tunnels",
-   "text": "The data finds no path here, so the lines are at half strength. The game map does not draw these tunnels, nor the other deep ones.",
-   "applies_to": {
-    "box": [
-     461,
-     1050,
-     776,
-     1267
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "unreached-basin",
-   "text": "As in unreached-tunnels.",
-   "applies_to": {
-    "box": [
-     888,
-     1229,
-     947,
-     1267
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "crossing-ways-on",
    "text": "The ways on of two passages to map 1 cross here, one at -15.9 and one at -21.5. Both fade out where they meet.",
    "applies_to": {
@@ -604,6 +583,62 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "west-tunnels",
+   "text": "These tunnels and the round room east of the west hall are open: the canal bed runs level at -21.5 from map 1 through an arch into them, and on through the channel of the west hall. Their lines have full strength. The game map does not draw them, nor the other deep ones.",
+   "applies_to": {
+    "box": [
+     461,
+     1050,
+     776,
+     1267
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-tunnels-tone",
+   "text": "The west tunnels, box (461, 1050) to (776, 1267), and the round room, box (888, 1229) to (947, 1267), keep the plain tone though they lie at -21.5 like the darker north and south tunnels. The likely cause is that walkable.geojson has no floor in them, as the search never enters by the passage at (576, 1056). Please let it start there too; the drawing cannot set this.",
+   "applies_to": {
+    "box": [
+     461,
+     1050,
+     776,
+     1267
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "height-tones",
+   "text": "The three heights are those of map 1. The middle hall at 8 yalms now has the plain tone, not a lighter one: with a scale of at least 120 yalms no main floor from -12.5 to -14.5 gave a lighter hall, and from -14 down the tunnels lose their darker tone.",
+   "applies_to": {
+    "box": [
+     923,
+     1051,
+     997,
+     1125
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -650,6 +685,21 @@
    },
    "outputs": {
     "drawing.svg": "f7da5972aaf6f82e8bf2199ecad3ef74f0a87463"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+   },
+   "outputs": {
+    "drawing.svg": "92ab0e875074c549cb4ffc1f990067c5e740d232"
    }
   }
  ]

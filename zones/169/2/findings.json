@@ -396,6 +396,18 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right, and I have nothing that shows the way is shut. In the 3D view of the zone the canal bed runs level through an open arch at (576, 1056), by the same kind of arch into the channel of the west hall at (776, 1248), and on to the round room. data-unreached is off all three walls, so they have full strength. No other line had it.",
+     "changed": [
+      "wall-110",
+      "wall-111",
+      "wall-112"
+     ]
     }
    ],
    "role": "cartographer",
@@ -471,6 +483,13 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "Map 1's three heights are set here (-42.5, -12.5, 77.5). The north and south tunnels, their round rooms and the canal beds are now a shade darker than the walkways at -16, also at the way at (832, 800). Two things remain. The west tunnels and the round room of F006 keep the plain tone, at the way at (576, 1056) too. The likely cause is that walkable.geojson has no floor there; I cannot change that in the drawing, see the handoff west-tunnels-tone. And the middle hall at 8 yalms is now plain, where it was a little lighter before. I tried main floors down to -14.5: the hall stays plain, and from -14 on the tunnels lose their shade. The parts of the north-west round hall at -20 are a shade darker too."
     }
    ],
    "role": "cartographer",
