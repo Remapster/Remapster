@@ -37,6 +37,7 @@ pub struct Folders {
 }
 
 pub struct Core {
+    pub command: &'static str,
     art: Arc<ArtRequest>,
     missing: Vec<TileKey>,
     received: u64,
@@ -75,6 +76,7 @@ fn key(n: u32) -> TileKey {
 impl Core {
     pub fn new() -> Core {
         let mut core = Core {
+            command: "",
             art: Arc::default(),
             missing: vec![],
             received: 0,

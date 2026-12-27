@@ -8,6 +8,7 @@ use rm_core::{
     work::{Art, ArtRequest, Done, Files, Keep, Wanted},
 };
 use rm_raster::{Folders, Worker, zip};
+use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
 use std::{fs, path::PathBuf, sync::Arc, time::Duration};
 
 /// A folder for the settings and one for the themes, to write in.
@@ -18,6 +19,9 @@ impl Here {
         let here = Self(std::env::temp_dir().join(format!("remapster2-themes-{name}-{}", std::process::id())));
         let _ = fs::remove_dir_all(&here.0);
         fs::create_dir_all(here.0.join("settings")).unwrap();
+        fs::create_dir_all(here.0.join("maps")).unwrap();
+        let index = format!(r#"{{"format":{},"names":{{}},"zones":{{}}}}"#, rm_core::pack::FORMAT);
+        fs::write(here.0.join("maps/index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
         here
     }
 

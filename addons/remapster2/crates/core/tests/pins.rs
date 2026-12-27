@@ -236,6 +236,24 @@ fn the_typing_ends_with_everything_that_closes_the_window() {
     }
 }
 
+/// Whoever adds a pin writes its name at once. The game would open its chat with the first letter, and say the rest to everybody.
+#[test]
+fn a_new_pin_waits_for_its_name() {
+    let mut p = Player::new(vec![pin(OTHER, "Old")], true);
+    p.add(EMPTY);
+    assert!(p.g.core.types() && p.hits.typing);
+    p.write("Test pin");
+    p.g.core.typed(Typed::Enter);
+    p.frame();
+    assert!(!p.g.core.types() && p.is_open() && p.hits.escapes(), "the keys are the game's again");
+    assert_eq!(p.file()[1].name, "Test pin");
+    // One that is there already is most often opened for something else.
+    p.press(Action::PinDone);
+    let edit = p.menu(OTHER)[0];
+    p.press(edit);
+    assert!(p.is_open() && !p.g.core.types());
+}
+
 #[test]
 fn the_name_has_an_end() {
     let mut p = Player::new(vec![], true);

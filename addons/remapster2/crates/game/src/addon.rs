@@ -61,6 +61,11 @@ static HEARD: AtomicU32 = AtomicU32::new(0);
 /// If it does not come for so long and in so many frames, the addon was stopped without a word. It comes with every frame, also while
 /// the game loads. The game itself can stand still for longer, such as while somebody drags its window.
 const SILENT: (Duration, u32) = (Duration::from_secs(3), 30);
+/// Goes up with each Present that comes through our hook.
+static PRESENTED: AtomicU32 = AtomicU32::new(0);
+/// The launcher's side was here for so long and in so many frames with the player in the world, and no Present came: another addon has
+/// put back the function that it found at its own start, and ours is out for good.
+const REMOVED: (Duration, u32) = (Duration::from_secs(5), 100);
 static LAUNCHER: Mutex<Option<Launcher>> = Mutex::new(None);
 static DRAWING: Mutex<Option<Drawing>> = Mutex::new(None);
 
@@ -164,6 +169,10 @@ struct Launcher {
     visible: bool,
     /// The last widescan, whoever made it. It counts for the next session too.
     scanned: Option<Instant>,
+    /// What `PRESENTED` was when it last went up, when that was, and the frames since then.
+    presented: (u32, Instant, u32),
+    /// Chat has said that our hook is out.
+    told_removed: bool,
 }
 
 /// The launcher's side of a session.
@@ -205,6 +214,8 @@ pub fn load(folders: Folders, launcher: report::Launcher) {
             place: Default::default(),
             visible: false,
             scanned: None,
+            presented: (0, Instant::now(), 0),
+            told_removed: false,
         });
     }
 }
@@ -239,6 +250,7 @@ pub fn state(snapshot: Snapshot) {
     if l.visible {
         l.place = (snapshot.zone, snapshot.at);
     }
+    l.look_for_hook();
     l.snapshots = l.snapshots.wrapping_add(1);
     if let Some(link) = &mut l.link {
         link.shared.snapshot.put(&mut Snapshot { number: l.snapshots, ..snapshot });
@@ -398,10 +410,16 @@ pub fn command(line: &str) {
             Line::Launcher.say(format!("Button {n} of a gamepad without XInput closes the full map."));
         }
         Command::Pad(_) | Command::Help => {
-            command::HELP.into_iter().for_each(|line| Line::Launcher.say(line));
+            // The chat shows the last lines, so what most people look for comes at the end.
             if PAD_BACK.load(Relaxed) != 0 {
                 Line::Launcher.say(command::PAD_HELP);
             }
+            command::HELP.into_iter().for_each(|line| Line::Launcher.say(line));
+        }
+        Command::Unknown => {
+            // Not longer than chat has room for.
+            let line: String = line.trim().chars().take(60).collect();
+            Line::Launcher.say(format!("There is no command \"{line}\". {} lists all of them.", report::command()));
         }
     }
 }
@@ -422,6 +440,25 @@ fn act(action: Action) {
 }
 
 impl Launcher {
+    /// Nobody hears anything from our hooks when they are out, and no command helps then.
+    fn look_for_hook(&mut self) {
+        let (last, since, frames) = self.presented;
+        let now = PRESENTED.load(Relaxed);
+        // The first one ever may be long in coming, and the game draws nothing while its window is away.
+        if now != last || now == 0 || !self.visible || win::is_minimized(WINDOW.load(Relaxed)) {
+            self.presented = (now, Instant::now(), 0);
+            return;
+        }
+        self.presented.2 = frames.saturating_add(1);
+        if frames > REMOVED.1 && since.elapsed() > REMOVED.0 && !std::mem::replace(&mut self.told_removed, true) {
+            Line::Launcher
+                .say("Another addon has removed the map from the game's drawing. Restart the game to get it back.");
+            report::log(
+                "the hook of Present is out: nothing came through it, and the launcher's side still runs".into(),
+            );
+        }
+    }
+
     fn start(&mut self) {
         if let Err(why) = self.new_session() {
             turn_off();
@@ -456,6 +493,7 @@ impl Launcher {
             seen: 0,
         });
         let mut core = Core::new();
+        core.command = report::command();
         if let Some(then) = self.scanned {
             core.scanned(then.elapsed().as_secs_f64());
         }
@@ -648,6 +686,7 @@ pub fn draw(d: Device, place: Place) {
 
 /// The end of the game's frame, also when the map is off.
 pub fn present(d: Device) {
+    PRESENTED.fetch_add(1, Relaxed);
     keys::tidy();
     let mut drawing = own(&DRAWING);
     let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
@@ -667,10 +706,9 @@ pub fn present(d: Device) {
         }
         while let Some(action) = session.actions.receive() {
             session.core.act(action);
-            if let Some(line) = session.core.says() {
-                Line::Drawing.say(line);
-            }
+            session.say();
         }
+        session.say(); // what the last frame has
         session.pass_orders();
         session.look_around(d);
         if s.drawn {
@@ -752,6 +790,12 @@ impl Drawing {
 }
 
 impl Session {
+    fn say(&mut self) {
+        if let Some(line) = self.core.says() {
+            Line::Drawing.say(line);
+        }
+    }
+
     /// Gives the core a new list of characters when it is time for one. See `crowd` for why this belongs at the end of the frame.
     fn look_around(&mut self, d: Device) {
         let start = Instant::now();

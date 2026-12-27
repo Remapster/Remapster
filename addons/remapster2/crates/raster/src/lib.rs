@@ -53,6 +53,8 @@ pub struct Worker {
     pins: PinFile,
     /// Pictures and papers that somebody was told about: there are none.
     missing: BTreeSet<String>,
+    /// Chat has said that files of the maps are damaged.
+    told_damaged: bool,
     out: VecDeque<Done>,
     index: Option<Arc<Index>>,
     /// The version of the art that was drawn last.
@@ -85,6 +87,7 @@ impl Worker {
             pins: PinFile::new(folders.settings.clone()),
             folders,
             missing: BTreeSet::new(),
+            told_damaged: false,
             out: VecDeque::new(),
             index: None,
             art: PerWidget::default(),
@@ -117,7 +120,10 @@ impl Worker {
             return Some(done);
         }
         let Some(index) = self.index.clone() else {
-            let index = Arc::new(guarded(|| pack::index(&self.folders.maps)).unwrap_or_default());
+            let index = Arc::new(guarded(|| pack::index(&self.folders.maps)).unwrap_or_else(|why| {
+                self.damaged("index", &why);
+                Index::default()
+            }));
             self.index = Some(index.clone());
             return Some(Done::Index(index));
         };
@@ -142,7 +148,11 @@ impl Worker {
         if wanted.data != self.data {
             self.data = wanted.data;
             if let Some(map) = wanted.data {
-                let read = file(&index, map).map(|file| guarded(|| pack::data(&self.folders.maps, file)));
+                let read = |file| guarded(|| pack::data(&self.folders.maps, file)).map_err(|why| (file, why));
+                let read = file(&index, map).map(read);
+                if let Some(Err((file, why))) = &read {
+                    self.damaged(file, why);
+                }
                 return Some(Done::Data(map, Arc::new(read.and_then(Result::ok).unwrap_or_default())));
             }
         }
@@ -253,7 +263,13 @@ impl Worker {
                 }
                 Ok(tree)
             });
-            let Ok(tree) = read else { return Some(self.bad(map)) };
+            let tree = match read {
+                Ok(tree) => tree,
+                Err(why) => {
+                    self.damaged(file, &why);
+                    return Some(self.bad(map));
+                }
+            };
             self.map = Some((file.into(), tree));
         }
         self.good.insert(map, true);
@@ -280,6 +296,19 @@ impl Worker {
             self.paper = Some((tone.into(), read.ok()));
         }
         self.paper.as_ref()?.1.as_ref()
+    }
+
+    /// A file of the map pack cannot be used, most often as somebody unpacked only a part of the zip or into the wrong folder. Without
+    /// this it looks like a zone that has no map yet. Chat hears of it once, and the log of each file.
+    fn damaged(&mut self, file: &str, why: &str) {
+        if !std::mem::replace(&mut self.told_damaged, true) {
+            let says = "Files of the maps are missing, damaged or of another version. Close the game and unpack the whole zip of the \
+                        addon again.";
+            self.out.push_back(Done::Say(says.into()));
+        }
+        // Players send us the log, and their name may be in the folder.
+        let why = why.replace(&self.folders.maps.display().to_string(), "maps");
+        self.out.push_back(Done::Log(format!("The file \"{file}\" of the maps cannot be used: {why}")));
     }
 
     fn bad(&mut self, map: MapId) -> Done {

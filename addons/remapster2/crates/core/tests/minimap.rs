@@ -463,3 +463,58 @@ fn the_map_itself_comes_before_what_lies_on_it() {
     let map = first(|t| matches!(t, Tex::Tile(_)));
     assert!(map < first(|t| *t == Tex::Labels) && map < first(|t| matches!(t, Tex::Paper(_))), "{came:?}");
 }
+
+/// What a new player hears. `zone`: where they stand. `None`: nothing in two seconds.
+fn greeting(look: &str, zone: u16, first_start: bool, pack: Option<Done>) -> Option<String> {
+    let mut game = Game::new(look);
+    game.core = Core::new();
+    game.core.command = "/rmap";
+    let Done::Files(mut read) = files(look) else { unreachable!() };
+    read.first_start = first_start;
+    game.core.done(Done::Files(read));
+    let now = Snapshot { zone, ..snapshot(1, 0.0, 0.0, 0.0) };
+    game.frame(&Snapshot { visible: false, ..now });
+    assert_eq!(game.core.says(), None);
+    (0..60).for_each(|_| _ = game.frame(&now));
+    assert_eq!(game.core.says(), None, "nobody knows yet whether there is a map");
+    game.core.done(pack.unwrap_or_else(index));
+    (0..60).for_each(|_| _ = game.frame(&now));
+    let said = game.core.says();
+    (0..60).for_each(|_| _ = game.frame(&now));
+    assert_eq!(game.core.says(), None, "once");
+    said
+}
+
+#[test]
+fn a_new_player_hears_once_how_to_go_on() {
+    let said = greeting(PAPER, 9, true, None).unwrap();
+    assert!(said.starts_with("Alt+M opens the full map") && said.contains(" /rmap lists"), "{said}");
+    let said = greeting(CHALK, 9, true, None).unwrap();
+    assert!(said.starts_with("F9 opens"), "the player's own key: {said}");
+    let said = greeting(PAPER, 11, true, None).unwrap();
+    assert!(said.starts_with("This zone has no map yet. Alt+M"), "{said}");
+    let broken = Done::Index(Default::default());
+    assert!(greeting(PAPER, 9, true, Some(broken)).unwrap().starts_with("Alt+M"), "chat has another line for that");
+    assert_eq!(greeting(PAPER, 11, false, None), None);
+}
+
+/// The names of the buttons are the only place on the screen that can tell it.
+#[test]
+fn the_button_for_the_full_map_names_the_key() {
+    for (look, key) in [(PAPER, "Alt+M"), (CHALK, "F9")] {
+        let mut game = Game::new(look);
+        game.settle(&snapshot(1, 0.0, 0.0, 0.0));
+        let texts: Vec<_> = game
+            .wanted
+            .art
+            .iter()
+            .flat_map(|(_, art)| &art.items)
+            .filter_map(|art| match art {
+                Art::Text { text, .. } => Some(text.clone()),
+                _ => None,
+            })
+            .collect();
+        assert!(texts.contains(&format!("Full map ({key})")), "{key}");
+        assert!(texts.contains(&"Full map".to_string()), "in the settings it is only the name");
+    }
+}

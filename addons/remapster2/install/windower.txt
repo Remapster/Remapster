@@ -12,7 +12,8 @@ INSTALL
 4. If the old Remapster runs, turn it off first:  //lua unload remapster
    If your scripts\init.txt has a line that loads it, take that line out.
 5. Type into the chat:  //lua load remapster2
-   The minimap appears at the top right.
+   The minimap appears at the top right. If it does not, this zone has no map yet: try a city such
+   as Port Bastok.
 
 To load it at each start, open scripts\init.txt in your Windower folder with a text editor and add
 this line at the end:  lua load remapster2

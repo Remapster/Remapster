@@ -117,9 +117,11 @@ fn state() -> Option<Snapshot> {
     // SAFETY: a name of the game's, which ends with a zero and lives longer than this call.
     let name = if name.is_null() { c"" } else { unsafe { CStr::from_ptr(name) } };
     const CUTSCENE: u32 = 4;
+    let status = call!(entity, 87, fn(u32) -> u32, me); // GetStatus
     Some(Snapshot {
-        visible: known && call!(entity, 87, fn(u32) -> u32, me) != CUTSCENE, // GetStatus
-        zone: call!(party, 24, fn(u32) -> u16, 0),                           // GetMemberZone
+        visible: known && status != CUTSCENE,
+        fallen: matches!(status, 2 | 3), // the second one while somebody fights them
+        zone: call!(party, 24, fn(u32) -> u16, 0), // GetMemberZone
         // SAFETY: this is Present, on the game's own thread, and the player is in the world.
         map: unsafe { client::current_map(east, down, north) },
         at,

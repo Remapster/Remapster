@@ -40,6 +40,7 @@ static const auto target_object = in_game<target_t**>("target_object");
 static IDirect3DDevice8 *real, *dev;
 static struct { void** table; IDirect3DDevice8* real; } front;
 static void* front_table[97];
+static void* games_present; // as it was before anybody changed the table
 
 // Every method of the device in front puts the real device in place of itself and jumps on.
 static void make_front() {
@@ -50,6 +51,7 @@ static void make_front() {
         *(int*)(code + sizeof body) = i * 4;
         front_table[i] = code;
     }
+    games_present = front_table[15];
     front = {front_table, real};
     dev = (IDirect3DDevice8*)&front;
 }
@@ -1890,6 +1892,28 @@ static HRESULT(__stdcall* next)(IDirect3DDevice8*, const RECT*, const RECT*, HWN
 static int seen = 0;
 static HRESULT __stdcall foreign(IDirect3DDevice8* d, const RECT* a, const RECT* b, HWND w, const RGNDATA* r) { ++seen; return next(d, a, b, w, r); }
 
+// An addon that was there before us goes, and puts back the Present that it found. Ours never runs again, and no reload helps. The
+// other places of the table are still ours. Ashita calls us itself.
+static void test_removed() {
+    void* ours = front_table[15];
+    const auto stand = [](double time) { for (const double start = seconds(); seconds() - start < time;) frame(), Sleep(5); };
+    const auto told = [] { int n = 0; for (auto& line : launcher->chat) n += line.find("Another addon has removed") != std::string::npos; return n; };
+    launcher->chat.clear();
+    front_table[15] = games_present;
+    state.visible = false;
+    stand(5.5);
+    CHECK(told() == 0, "no Present comes while nobody is in the world: not a word");
+    state.visible = true;
+    stand(4);
+    CHECK(told() == 0, "nor for a moment");
+    stand(2.5);
+    CHECK(told() == 1 && launcher->logged("the hook of Present is out"), "another addon took our Present out: chat says it");
+    stand(1);
+    CHECK(told() == 1, "once");
+    front_table[15] = ours;
+    CHECK(map_comes(), "with it the map is back");
+}
+
 static void test_unload() {
     next = (decltype(next))front_table[15]; // another addon hooks Present after us
     front_table[15] = (void*)foreign;
@@ -2039,6 +2063,7 @@ int main(int argc, char** argv) {
     test_damaged_lists();
     test_memory();
     for (int entry = Load; entry <= Typing; ++entry) for (UINT kind = 0; kind < 3; ++kind) if (entry != Pad || !windower) test_panic(Entry(entry), kind);
+    if (windower) test_removed();
     test_unload();
     for (int i = 0; i < 400; ++i) frame();
     launcher->chat.clear();

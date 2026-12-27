@@ -119,6 +119,8 @@ pub struct Files {
     pub own: Option<(Name, Settings)>,
     /// How often each of the two was read from its file.
     pub read: [u32; 2],
+    /// There was no file of ours at all: a new player.
+    pub first_start: bool,
 }
 
 /// The theme of a widget.

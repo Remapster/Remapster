@@ -217,7 +217,8 @@ fn no_two_names_overlap_on_made_up_maps() {
     };
     let words = ["Lift", "Southern San d'Oria", "Residential", "Area", "Sea of Shumeyo", "To the Pit", "Gygax", "Moat"];
     let mut pack = Pack { worker: worker("no such folder".into()), index: Arc::default(), version: 0 };
-    let _ = next(&mut pack.worker, &Wanted::default());
+    // The index, and that there is none.
+    while pack.worker.step(&Wanted::default(), &mut Vec::new).is_some() {}
     let (mut hidden, mut all) = (0, 0);
     for n in 0..12 {
         let mut data = MapData::default();

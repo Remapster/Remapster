@@ -6,6 +6,7 @@ _addon.version = '0.2.0' -- a package has the commit behind it, as the DLL
 _addon.commands = { 'rmap' }
 
 local CUTSCENE = 4 -- a character's status
+local FALLEN = { [2] = true, [3] = true } -- the second one while somebody fights them
 local RETRY = 1 -- seconds between two tries to start
 
 local function say(line)
@@ -73,7 +74,8 @@ windower.register_event('prerender', function()
     local me = info.logged_in and not zoning and windower.ffxi.get_mob_by_target('me')
     if me then
         native.state(me.status ~= CUTSCENE, info.zone, windower.ffxi.get_map_data() or -1, me.x, me.y, me.z, me.facing,
-            info.menu_open, me.name, info.time, info.day, info.moon, info.moon_phase, info.weather)
+            info.menu_open, me.name, info.time, info.day, info.moon, info.moon_phase, info.weather,
+            FALLEN[me.status] or false)
     else
         native.state(false)
     end
