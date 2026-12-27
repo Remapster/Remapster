@@ -1,0 +1,68 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:no-sea"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c448bba4a0da0613a198f23c2bb1659e65d22ba5",
+      "drawing.svg": "0467d22a5314bfb151d688d41a30527cbb04475f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "26fc4ee7b4b9fd60e2c5cd4556506be513566f30"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-13/b2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The machine's pit is drawn as floor"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-13/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The ways past the two stair tops fade only in their northern half"
+      }
+     ],
+     "remarks": {
+      "decorator:no-sea": "eafa548d5a13"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}

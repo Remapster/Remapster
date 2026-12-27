@@ -1,0 +1,121 @@
+{
+ "format": "remapster-findings/2",
+ "map": "220/101",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T22:57Z",
+   "reviewed": {
+    "decor.svg": "c448bba4a0da0613a198f23c2bb1659e65d22ba5",
+    "drawing.svg": "0467d22a5314bfb151d688d41a30527cbb04475f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "26fc4ee7b4b9fd60e2c5cd4556506be513566f30"
+   },
+   "coverage": {
+    "F-6": "the northern way fades out west to the Main Deck, open, sides dashed under the deck above",
+    "G-6": "both walls of the northern way straight on the data; no line at the sliding door, as it should be",
+    "G-7": "north-west corner of the hold joins; crates stand where the texture has them",
+    "H-6": "east end of the northern way closed and squared, the 6 px jogs of the data rightly left out",
+    "H-7": "way into the hold open at door _643, both corners join",
+    "I-7": "north-east corner clean; doors _64x and _64y are the crates drawn here, so the hull is rightly closed",
+    "G-8": "two stacks of crates as in the texture, with the gap between them; door _64v is crates, no opening is right",
+    "F-9": "hull steps out to the west on the data, corner joined",
+    "G-9": "south-west crates follow the step of the hull; door _64w is crates, the hull is rightly closed",
+    "H-8": "post in the middle of the hold on its place in the data; floor plain and even",
+    "I-8": "barrel rack on the outline of the data, hull straight behind it; the frames of the hull rightly left out",
+    "H-9": "second post on its place; door _640 belongs to the Main Deck, no opening is right",
+    "I-9": "south rack follows the step of the hull",
+    "J-9": "east side of the hull straight, corner joined, the rack ends short of it",
+    "J-10": "hull goes on straight and steps in at the way south, corners joined",
+    "F-10": "hull straight and joined to its step",
+    "G-10": "way south open at door _641, both sides joined",
+    "F-11": "only the hull line at the edge of the cell, straight",
+    "G-11": "west cabin open and even; counter in the paper colour on its place; door _644 belongs to the Main Deck",
+    "H-10": "wall block between hold and shop on the data and closed; counters end under it without crossing",
+    "I-10": "way south open at door _642, corners joined",
+    "H-11": "the shop: counters on both sides close it from the cabins, floor behind them drawn as floor; south wall straight",
+    "I-11": "east cabin open and even, counter on its place; door _645 belongs to the Main Deck",
+    "J-11": "only the hull line at the edge of the cell, straight",
+    "J-12": "hull straight, then bends in with the stern as the data does",
+    "F-12": "only the hull line at the edge of the cell, straight",
+    "G-12": "hull bends in with the stern on the data; post and flight on their places, lines thin and faint",
+    "G-13": "roped-off engine space paler as it should be; the 36 px gap at 902,1630 is the rope, no missing wall",
+    "H-12": "west and east flight side by side; the floor past their upper ends fades only in this northern half, see the finding for compose",
+    "H-13": "half-faded ends of the two ways and an open machine pit left in floor colour, see both findings; machine and pipes as in the texture",
+    "I-12": "hull bends in on the data, post and flight on their places",
+    "I-13": "mirrors the west side; the 36 px gap at 1147,1630 is the rope, no missing wall"
+   },
+   "remarks": {
+    "decorator:no-sea": "followed: no sea, waves or shore, the paper round the ship is plain"
+   },
+   "summary": "The lower deck is right in shape: hull, hold, cabins, shop, passages and stairs sit on the data, every way is open, and the crates, racks and counters explain where nobody walks. Two spots at the stern are not right: the machine's pit has the colour of floor, and the short ways past the two stair tops fade only in part."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-13/b2",
+   "box": [
+    974,
+    1630,
+    1076,
+    1706
+   ],
+   "ids": [
+    "ledge-t783b8",
+    "ledge-1",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The machine's pit is drawn as floor",
+   "text": "Between ledge-t783b8 and ledge-1 the ground drops from 2.1 to 0.2 yalm into an open pit with grates at its bottom (measure at 985,1656 and 1045,1656; the texture shows the grates). Nobody walks at the bottom, on this map or another, yet it has the same light floor colour as the boards beside it, so it reads as level floor between two thin walls. W-12 asks for a pit here: one closed wall line round it, 974,1630 to 1076,1630 to 1076,1706 to 974,1706, with data-pit=\"1\" and still data-unreached=\"1\", in place of the two ledges, and the same shape taken out of floor-1. compose then fills it. The hull (wall-2), the stairs' wall (wall-t87139) and the decorator's machine and pipes stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-13/b1",
+   "box": [
+    981,
+    1560,
+    1069,
+    1630
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways past the two stair tops fade only in their northern half",
+   "text": "floor-3 and floor-4 are the short ways past the upper ends of the two flights. North of about y 1603 each fades out before its open end; south of it neither fades, and both stop with a hard edge at x 1017 and x 1033. That leaves an L-shaped patch of paper with a step in it. The fade masks in rm-way-fade show the same: from about y 1606 down they are fully white. On both ways a faint, slanting darker patch also lies on flat floor, at about 985 to 1005, 1595 to 1628 and mirrored on the east side; it comes from context.shade.1 and context.shade.2, not from the shadow at a drop. Right would be one even fade across the whole width of each way, 1560 to 1630, and one even tone. Also in: H-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
