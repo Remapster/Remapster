@@ -1,0 +1,38 @@
+trim: scratch/s8.9.json
+Floor no picture shows: 9 places of 20 m.u.² or more, 453.2 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+9 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 987,1235 px (box [908, 1164, 1076, 1254]): 107.3 m.u.², height -4 to -2.7, under it nothing; the data says players reach it
+  at 987,749 px (box [909, 730, 1075, 820]): 107.2 m.u.², height -4 to -2.7, under it nothing; the data says players reach it
+  at 870,1046 px (box [858, 980, 919, 1139]): 51.4 m.u.², height 0 to 1.3, under it nothing; the data says players reach it
+  at 1114,939 px (box [1064, 844, 1126, 1004]): 51.4 m.u.², height 0 to 1.3, under it nothing; the data says players reach it
+  at 967,870 px (box [909, 844, 1004, 920]): 35.7 m.u.², height 0 to 1.3, under it nothing; the data says players reach it
+  at 1018,1114 px (box [980, 1064, 1075, 1139]): 35.1 m.u.², height 0 to 1.3, under it nothing; the data says players reach it
+  at 888,931 px (box [858, 846, 922, 981]): 22.8 m.u.², height 3.6 to 5.3, under it nothing; the data says players reach it
+  at 1105,1051 px (box [1063, 1003, 1126, 1138]): 22.3 m.u.², height 3.6 to 5.3, under it nothing; the data says players reach it
+  at 897,922 px (box [867, 852, 980, 925]): 20 m.u.², height 3.7 to 5.3, under it nothing; the data says players reach it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+castle | 5281.0 | 33.8 | 0.8544 | 0.1456 | 0.0000 | 0.0000 | 145.4
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 5247.1 m.u.² (bare 33.8 left out), visible in a layer 0.8544, in no trim's target 0.0000; by bake {'main': 0.8544}; unreached floor visible in a trim 0.7235
+
+castle: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:68 c_05 27.3 [240.1, 308.8, 255.9, 313.6] floor [-4.0, 2.7] surface [5.0, 5.0]
+  0:67 c_05 26.3 [240.1, 182.4, 255.9, 187.1] floor [-4.0, 2.7] surface [5.0, 5.0]
+  0:53 c_01a 20.1 [262.4, 291.6, 268.4, 303.9] floor [-4.0, 2.9] surface [4.3, 5.0]
+  0:42 c_01a 20.0 [227.6, 192.1, 233.6, 204.4] floor [-4.0, 2.7] surface [4.3, 5.0]
+  0:54 c_01b 20.0 [256.1, 278.4, 270.1, 286.1] floor [-4.0, 6.7] surface [-0.1, 9.0]
+  0:45 c_01a 19.8 [262.4, 192.1, 268.4, 204.4] floor [-4.0, 2.7] surface [4.3, 5.0]
+  0:43 c_01b 19.7 [225.8, 209.8, 239.9, 217.6] floor [-4.0, 6.9] surface [-0.1, 9.0]
+  0:49 c_01a 19.7 [227.6, 291.6, 233.6, 303.9] floor [-4.0, 2.9] surface [4.3, 5.0]
+  0:46 c_01b 19.6 [273.8, 209.8, 281.6, 223.9] floor [-4.0, 6.9] surface [-0.1, 9.0]
+  0:50 c_01b 19.5 [214.4, 272.1, 222.2, 286.1] floor [-4.0, 6.7] surface [-0.1, 9.0]
+  0:66 c_02a 18.5 [256.1, 308.8, 265.6, 313.6] floor [-4.0, 2.7] surface [5.0, 5.0]
+  0:65 c_02a 18.4 [230.4, 304.1, 235.2, 313.6] floor [-4.0, 2.7] surface [5.0, 5.0]
+  0:60 c_02a 17.8 [260.8, 182.4, 265.6, 191.9] floor [-4.0, 2.7] surface [5.0, 5.0]
+  0:258 c_03 17.7 [278.4, 224.1, 281.6, 239.9] floor [0.0, 6.7] surface [9.0, 9.0]
+  0:61 c_02a 17.6 [230.4, 182.4, 239.9, 187.1] floor [-4.0, 2.7] surface [5.0, 5.0]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  castle.ops[0] | box [176, 176, 320, 320] h [8.5, 30] | 201.0 | tops of ceiling ribs, door lintels, the rotundas' upper rim (24) and an object above the corridor ceiling (20): the highest real floor is 8.05
+passed (each layer and all floor at least 0.98): False
