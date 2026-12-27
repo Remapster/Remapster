@@ -449,18 +449,20 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
     let headings = (0..Cell::GRID as u8).map(|n| heading(Cell::letter(n).into(), &wide));
     let headings = headings.chain((0..Cell::GRID as u8).map(|n| heading(Cell::number(n).to_string(), &beside)));
     let clock = "0123456789:".chars().map(|c| position(c.into()));
-    let digits = (0..10).map(|n| only(on_fullmap, text(n.to_string(), sizes.numbers, &normal)));
+    let digits = (0..10).map(|n| only(on_fullmap, text(n.to_string(), sizes.numbers, &beside)));
     let all_words = words;
     let words = |size: f32, menu: bool| {
-        let (text, normal) = (&text, &normal);
+        // "Name" is the only one that lies on ink: in the empty field of a pin.
+        let (text, normal, on_ink) = (&text, &normal, theme.style(sizes.weight, Tint::OnInk));
         Word::ALL.into_iter().map(move |(_, word)| {
             let written = if menu { words.get(word).into() } else { words.note(word) };
-            only(says(widget, word)[usize::from(menu)], text(written, size, normal))
+            let style = if word == Word::Name { &on_ink } else { normal };
+            only(says(widget, word)[usize::from(menu)], text(written, size, style))
         })
     };
     // The names of characters have nothing beyond ASCII.
     let letters =
-        ASCII.chain(LATIN).map(|c| only(on_fullmap || c.is_ascii(), text(c.to_string(), sizes.menu, &normal)));
+        ASCII.chain(LATIN).map(|c| only(on_fullmap || c.is_ascii(), text(c.to_string(), sizes.menu, &beside)));
     let directions = Word::ALL[Word::N as usize..=Word::NW as usize].iter().enumerate().map(|(n, (_, word))| {
         let size = if n % 2 == 0 { theme.bar.letters } else { theme.bar.between };
         let style = theme.style(sizes.strong, if n == 0 { Tint::Arrow } else { Tint::Text });
@@ -698,10 +700,10 @@ impl Pictures<'_> {
         self.texts(&[DIRECTIONS + n], middle, size, color);
     }
 
-    pub fn number(&mut self, n: u8, middle: [f32; 2], size: f32) {
+    pub fn number(&mut self, n: u8, middle: [f32; 2], size: f32, color: Argb) {
         let digits = [n / 100, n / 10 % 10, n % 10].map(|d| DIGITS + usize::from(d));
         let first = if n > 99 { 0 } else { 1 + usize::from(n < 10) };
-        self.texts(&digits[first..], middle, size, WHITE);
+        self.texts(&digits[first..], middle, size, color);
     }
 
     /// The time of day, such as "7:05".

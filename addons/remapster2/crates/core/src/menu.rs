@@ -179,6 +179,7 @@ impl Menu {
         mouse: Option<[f32; 2]>,
         hits: &mut Hits,
     ) {
+        let ink = theme.colour(Tint::Text).premultiplied();
         let (gold, second, text) =
             (theme.colour(Tint::Gold).premultiplied(), theme.text.size.second, theme.text.size.menu);
         let (rule_strength, theme) = (theme.window.rule, &theme.menu);
@@ -220,14 +221,14 @@ impl Menu {
             *y += line;
         };
         if titled {
-            p.write(&self.title, [all.x + beside, y + middle + base], WHITE);
+            p.write(&self.title, [all.x + beside, y + middle + base], ink);
             y += high;
         }
         if self.details {
             let start = [all.x + beside, y + middle + base];
             if let Thing::Marker(layer) = self.thing {
                 let end = p.entry(Word::of_layer(layer), start, faint(WHITE, second));
-                p.write(&self.position, [end + beside, start[1]], faint(WHITE, second));
+                p.write(&self.position, [end + beside, start[1]], faint(ink, second));
             }
         }
         if lines[0] {
@@ -251,7 +252,7 @@ impl Menu {
             let right = all.x + all.w - pad;
             if row.word == Word::Copy {
                 let start = right - p.written(&self.position);
-                p.write(&self.position, [start, y + middle + base], faint(look, second));
+                p.write(&self.position, [start, y + middle + base], faint(ink, second));
             } else if row.on {
                 p.icon(Icon::Check, [(right - icon / 2.0).round(), y + middle], 0.0, look);
             }

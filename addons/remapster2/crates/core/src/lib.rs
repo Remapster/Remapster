@@ -1512,7 +1512,7 @@ impl Core {
                     if let Some((name, at)) = self.pins.tip(on, mouse) {
                         let (half, width) = (theme.sizes.pins * window.scale / 2.0, p.written(name));
                         let start = say_box(&mut p, theme, window.scale, half, at, width);
-                        p.write(name, start, WHITE);
+                        p.write(name, start, theme.colour(Tint::Text).premultiplied());
                     }
                 }
                 (None, None) => self.names.labels.draw_tip(list, view, window.map, mouse),
@@ -1738,11 +1738,12 @@ fn say_who(p: &mut Pictures, theme: &Theme, scale: f32, dot: f32, tip: Tip) {
         return;
     }
     let ([start, base], quiet) = (say_box(p, theme, scale, dot, tip.at, all), faint(WHITE, 0.8));
-    p.write(name, [start, base], WHITE);
+    let ink = theme.colour(Tint::Text).premultiplied();
+    p.write(name, [start, base], ink);
     if !level.is_empty() {
         let start = start + named + gap(name, level);
         p.entry(Word::Level, [start, base], quiet);
-        p.write(level, [start + word, base], quiet);
+        p.write(level, [start + word, base], faint(ink, 0.8));
     }
 }
 

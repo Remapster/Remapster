@@ -422,7 +422,8 @@ impl Rows<'_, '_> {
             Value::Text(text) => text,
             Value::Number(n) => written(n, &mut digits),
         };
-        self.p.write(text, [middle - self.p.written(text) / 2.0, y + self.base], WHITE);
+        let color = self.theme.colour(Tint::Text).premultiplied();
+        self.p.write(text, [middle - self.p.written(text) / 2.0, y + self.base], color);
     }
 }
 

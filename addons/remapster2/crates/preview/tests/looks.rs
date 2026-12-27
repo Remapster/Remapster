@@ -40,7 +40,7 @@ const TONE: &str = r##""themes": { "past": { "paper": "#edd08e", "tint": [[0.6, 
 const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
 /// Each with what the preview tool gets. What begins with "old" has the tone, and what begins with "test" the look for tests.
-const LOOKS: [(&str, &str); 11] = [
+const LOOKS: [(&str, &str); 13] = [
     ("old-full", "--full --crowd 9 --eye 6,43"),
     ("paper", "--crowd 9 --mouse 100,100 --eye 6,43 --camera 300"),
     (
@@ -58,6 +58,9 @@ const LOOKS: [(&str, &str); 11] = [
     ),
     ("test", "--at 754 --weather 12 --crowd 9 --eye 6,43"),
     ("test-full", "--full --crowd 9 --menu 520,330"),
+    // What is written on ink: the name in the window of a pin, the seconds of the widescan, and the note at a marker.
+    ("test-full-pin", "--full --pins 6 --pin-at 459,240 --type Meet"),
+    ("test-full-notes", "--full --pins 6 --scan 0.2 --mouse 416,190"),
 ];
 
 fn pixels(file: &Path) -> (u32, u32, Vec<u8>) {

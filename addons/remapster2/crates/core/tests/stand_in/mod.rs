@@ -419,11 +419,14 @@ pub fn of_full(wanted: &Wanted) -> (&ArtRequest, Tex) {
 
 /// The letters and numbers beside the cells of the full map, in the same way.
 pub fn headings(list: &DrawList, wanted: &Wanted) -> Vec<(String, [f32; 2])> {
+    let (request, tex) = of_full(wanted);
+    // They are the first ones that get their colour when they are drawn. The numbers of the maps and the letters of names do too.
+    let white = |art: &&Art| matches!(art, Art::Text { style, .. } if style.contains("fill-white"));
+    let ruler: Vec<_> = request.items.iter().filter(white).take(2 * Cell::GRID).collect();
     let name = |art: &Art| match art {
-        Art::Text { text, style, .. } if style.contains("fill-white") => Some(text.clone()),
+        Art::Text { text, .. } if ruler.iter().any(|one| std::ptr::eq(*one, art)) => Some(text.clone()),
         _ => None,
     };
-    let (request, tex) = of_full(wanted);
     pictures(list, request, tex).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
 }
 
