@@ -34,6 +34,31 @@
     "I-11": "The south-east corner of the hall is closed, nothing else here."
    },
    "summary": "The map is clean and close to the game map: every way is open, the walls follow the rock, and the exit and both passages are right. One rock pillar in the south hall has no outline though two like it have one. The rest are small blemishes in what compose adds."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:11Z",
+   "reviewed": {
+    "decor.svg": "a22a348e32851988acca2e2e3031438bf24301c8",
+    "drawing.svg": "1dc95a9b22ac3f04464f5f78d694890dde4768f7",
+    "labels.json": "a6e1ab7a661802335fab5d1900b1650c5308eccc",
+    "map.svg": "464b30cb7f42492a919abc239f66366eb3379179"
+   },
+   "coverage": {
+    "H-10": "The third pillar now has its outline, wall-3, right on the rock; floor open all round it, nothing else moved.",
+    "I-10": "Pillar wall-1 and the east wall as before, clean.",
+    "H-11": "Pillar wall-2, the south wall and the label as before, clean.",
+    "I-11": "The corner of the hall is closed, as before.",
+    "G-9": "The corner of the small chamber as before, clean.",
+    "G-10": "The way out to La Theine Plateau is open and fades, the arrow below it as before.",
+    "H-9": "The fork is open both ways, walls unchanged.",
+    "I-9": "The bend is open at full width, unchanged.",
+    "H-5": "Unchanged: the way is open and fades out; the faint seam at y 641 (F002) and the ragged tone edge between the bends (F004) are still there.",
+    "I-6": "North hall and the east opening unchanged and clean.",
+    "I-7": "Hall and east way unchanged, walls whole; the single stair line at y 833 (F003) and the ragged tone edge near x 1215 (F004) are still there."
+   },
+   "summary": "The third rock pillar of the south hall now has its outline, and nothing else moved. Every way is open, the walls follow the rock, and the exit and both passages are right. Only three low blemishes in what compose adds are left."
   }
  ],
  "findings": [
@@ -53,7 +78,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The third rock pillar of the south hall has no outline",
@@ -76,6 +101,13 @@
       "wall-3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 is one closed natural outline right on the rock at (1045, 1327), its inside is out of the floor, and the floor is open all round it."
     }
    ]
   },
@@ -107,6 +139,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The straight tone edge at y 641 and the darker strip at x 1280 to 1281 are still in map.svg. It is for compose, no role can mend it."
     }
    ]
   },
@@ -138,6 +177,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "stairs-d.half0 and stairs-h.half1 are still in map.svg and not in decor.svg. It is for compose."
     }
    ]
   },
@@ -165,6 +211,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The shade still ends in a cut corner near (1029, 678) with a lighter strip at the north wall, and the same near (1210, 865). It is for compose."
     }
    ]
   }

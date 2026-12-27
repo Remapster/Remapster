@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -65,8 +65,74 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a22a348e32851988acca2e2e3031438bf24301c8",
+      "drawing.svg": "1dc95a9b22ac3f04464f5f78d694890dde4768f7",
+      "labels.json": "a6e1ab7a661802335fab5d1900b1650c5308eccc",
+      "map.svg": "464b30cb7f42492a919abc239f66366eb3379179"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-5/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A seam crosses the floor at both passages"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Two stair lines on slopes without steps"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "H-5/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Edges of the height tone do not reach the walls"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ed6f891d53dccdfc58e324db72c9d3ffb08c34c3",
+      "frame.json": "dedc6c542f78314a9efcbc0b96cc2d0c04467baf",
+      "walkable.geojson": "7bc25c8492849f0b56b65698e773eca1d26ae362"
+     },
+     "cartographer": {
+      "edges.geojson": "6db5ccbeda7cc4ab29d435281de1814d45f18bfb",
+      "features.geojson": "ed6f891d53dccdfc58e324db72c9d3ffb08c34c3",
+      "frame.json": "dedc6c542f78314a9efcbc0b96cc2d0c04467baf",
+      "trim.json": "61fbe31dc4880527869c7a23bd4c665c76d4f1d6",
+      "walkable.geojson": "7bc25c8492849f0b56b65698e773eca1d26ae362"
+     },
+     "decorator": {
+      "drawing.svg": "1dc95a9b22ac3f04464f5f78d694890dde4768f7",
+      "edges.geojson": "6db5ccbeda7cc4ab29d435281de1814d45f18bfb",
+      "features.geojson": "ed6f891d53dccdfc58e324db72c9d3ffb08c34c3",
+      "frame.json": "dedc6c542f78314a9efcbc0b96cc2d0c04467baf",
+      "trim.json": "61fbe31dc4880527869c7a23bd4c665c76d4f1d6",
+      "walkable.geojson": "7bc25c8492849f0b56b65698e773eca1d26ae362"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -79,6 +145,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
