@@ -25,12 +25,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f01c818db1862aa1e40fa3c4cb2047c30bd78433",
+    "drawing.svg": "65a0e74da447c647b5a63270bece6cc4cedcfc75",
+    "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+    "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+    "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "crag-over-walls",
-   "text": "The Crag of Mea is drawn upright, as the game map draws it. It is stretched north so that its spire, horns and feet cover the outline of its real foot. It therefore lies on those walls on purpose, and hides a few px of the floor under its overhanging edge.",
    "applies_to": {
     "box": [
      1096,
@@ -39,6 +56,8 @@
      796
     ]
    },
+   "id": "crag-over-walls",
+   "text": "The Crag of Mea is drawn upright, as the game map draws it. It is stretched north so that its spire, horns and feet cover the outline of its real foot. It therefore lies on those walls on purpose, and hides a few px of the floor under its overhanging edge.",
    "for": [
     "reviewer"
    ],
@@ -47,14 +66,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "road-in-channel",
-   "text": "The pale road of the game map is drawn in its whole length, except on the four land bridges. Between the ledges of the channel the finished map shows the darker tone of the low floor instead of the light band, and only the open stretches read as a road.",
+   "id": "arrows-as-feedback",
+   "text": "The remark labels-as-before gives the place of the four exits and of Crag of Mea, with their arrows and the leader. So on purpose: the arrow to Meriphataud Mountains starts at (847, 368), about 45 px west of the open end of its way at (890, 352); the arrow to the Maze of Shakhrami points east from the bend of the covered way, while the way's open end is north at (1424, 544); the arrow to Buburimu Peninsula starts about 10 px south of its way's end; the leader of Crag of Mea has no dot and ends in the open middle of the crag, which is no floor.",
    "applies_to": {
     "box": [
-     836,
-     580,
-     1212,
-     1144
+     830,
+     280,
+     1540,
+     1040
     ]
    },
    "for": [
@@ -62,25 +81,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "tunnel-arrow",
-   "text": "The arrow to the Maze of Shakrami points north, because the covered way turns north past the exit and ends there. The direction in the brief is east.",
-   "applies_to": {
-    "box": [
-     1340,
-     340,
-     1520,
-     600
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -117,6 +118,24 @@
    "outputs": {
     "decor.svg": "96be04435e58d2b6bfc5c3cf33286494ea9d7686",
     "labels.json": "bcc51bd6e8e7a762e4bdd7af0bfe7d04fe2c0131"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f01c818db1862aa1e40fa3c4cb2047c30bd78433",
+    "drawing.svg": "65a0e74da447c647b5a63270bece6cc4cedcfc75",
+    "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+    "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+    "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+   },
+   "outputs": {
+    "decor.svg": "96acd64021d5a815744b77aceffc2ba47df7db9b",
+    "labels.json": "d069d61b65d30ec214b63b11bb6fd5d919f505da"
    }
   }
  ]

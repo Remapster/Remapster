@@ -1,15 +1,17 @@
 # Report, 117/0 Tahrongi Canyon, r0
 
-No feedback and no open findings this round.
+## Feedback
 
-- **Crag of Mea**: drawn as on the game map, in the paper colour because the game map does not fill it with gold. It is stretched north to fit its real foot, and has the leader of the game map.
-- **Road**: the pale road and its branch to the east, traced from the texture, with gaps at the four land bridges.
-- **Mountains**: stencils inside the rocks the game map fills with ridges, fewer than it draws. The two notes of the earlier run (mountains that touch, the arrow to the Maze of Shakrami) were kept in mind.
-- **Labels**: four exits, Crag of Mea, Ahropahgo Pass. The pass is wrapped in two lines, as one line crosses walls.
-- **Left out**: trees and the large skeletons. The texture shows them, the game map does not. The map has no water and I found no stairs.
+- **labels-as-before**: done. The four exits and Crag of Mea have the positions, line widths, arrows and leader the remark gives, and Crag of Mea is a region now. Ahropahgo Pass is where it was. The ids and the spelling are those of today. The label check finds all six clear.
 
-Unsure of:
+## Findings
 
-- Between the ledges of the channel the road hardly shows in the preview.
-- The Crag is a view from the south on a map seen from above, taller than on the game map.
-- The arrow to the Maze of Shakrami points north, along the end of its way; the exit itself faces east.
+- **F004**: fixed. The five mountains have about 3 px of clear paper round their feet. The two in the narrow northwest rock are 10 % smaller than the stencil, mirrored, and stand at different heights. pass-north-10 moved 2 px to make room.
+
+The rest of the decor is unchanged.
+
+## Unsure of
+
+- With the places of the remark, two arrows do not start at the open end of their way: to Meriphataud Mountains about 45 px west of it, to the Maze of Shakhrami beside the bend. The arrow to Buburimu Peninsula starts about 10 px south of its way's end. I followed the remark.
+- A few mountains that F004 does not name also stand close to a wall: the left foot of rock-mid-3 touches it at (1051, 945), and rock-southwest-1, -2, -5 and pass-north-1 have 1 px or so. I left them.
+- The pale road now shows between the ledges of the channel in the preview, so the old handoff on it is gone. F003 is for compose and I did not touch it.
