@@ -70,6 +70,52 @@
     "K-14": "end of the same way; no exit in the data, so no name or arrow is right"
    },
    "summary": "The map follows the game map and the data closely: every way, exit, crossing and drop is right, and the rock bridge over the middle hall is well found. Two things keep it from being finished: the wall cuts through the pool at the end of the north shaft, and the shaft in the south-east is drawn as a dry pit although it holds water. The rest are small blemishes at the red arrows and the exit ends."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:50Z",
+   "reviewed": {
+    "decor.svg": "d53f79d10eb9e955ade9ed49a38b3ac6fafdea3f",
+    "drawing.svg": "19a16933eae8069d8315385d150b6e164c3da8cb",
+    "labels.json": "0089caf01f284b4100149ebd8dfadea21b8e5aee",
+    "map.svg": "93fcd9bff3e2408e69e35a63804ec574cbe1aeee"
+   },
+   "coverage": {
+    "H-4": "unchanged, clean",
+    "I-4": "unchanged; faint hook at the end of the south side as before",
+    "H-5": "the pool shows whole with its edge, wall round it, cave as wide as the texture",
+    "I-5": "unchanged; ledge and arrow right, walls still pale under the arrow's border",
+    "G-5": "unchanged, clean",
+    "G-6": "unchanged, clean",
+    "H-6": "ledge and arrow right; the border still pales the walls and the ledge",
+    "F-6": "unchanged, clean",
+    "F-7": "unchanged; ledge and arrow right",
+    "G-7": "unchanged, clean",
+    "I-6": "unchanged, clean",
+    "H-7": "unchanged; the north gate is plain tunnel as wide as the gate, no wall across",
+    "I-7": "unchanged; hall, bridge and ledges right",
+    "D-7": "unchanged, clean",
+    "E-7": "one-way-w1 lies in its tunnel now from tail to tip and still points down",
+    "D-8": "one-way-w3 starts in the way from the chamber; clean",
+    "E-8": "arrows w3, w4 and w5 keep to floor and cross their ledges the right way",
+    "F-8": "tail of one-way-w4 lies in the dead end; clean",
+    "E-9": "unchanged, clean",
+    "F-9": "unchanged, clean",
+    "G-8": "unchanged, clean",
+    "G-9": "unchanged, clean",
+    "K-9": "unchanged; the pale hook at the end of the south side is still there",
+    "J-10": "unchanged; arrow and end of the Cirdas way clear of each other, small hook as before",
+    "H-10": "unchanged, clean",
+    "I-10": "unchanged, clean",
+    "H-11": "unchanged, clean",
+    "I-11": "tunnel ends at the shore line of the shaft, water beyond it; joins right",
+    "H-12": "unchanged, clean",
+    "I-12": "unchanged, clean",
+    "J-11": "the shaft is a green pond inside its shore line, filled right up to it; no pit fill left",
+    "J-12": "unchanged, clean"
+   },
+   "summary": "The pool of the north shaft now shows whole inside its cave, the shaft in the south-east is a green pond, and the four arrows of the west maze keep to their tunnels. Nothing new was found. Two small blemishes are left, both for compose: the arrows' light border over the walls, and the hooks at the ends of the exits."
   }
  ],
  "findings": [
@@ -89,7 +135,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cave wall cuts through the pool at the end of the north shaft",
@@ -112,6 +158,13 @@
       "wall-2",
       "floor-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wall runs round the pool with a strip of floor between, the pool shows whole with its edge, and the cave is as wide as in the texture."
     }
    ]
   },
@@ -133,7 +186,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four red arrows of the west maze start or end on rock, outside their tunnel",
@@ -158,6 +211,13 @@
       "one-way-w4",
       "one-way-w5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Tail, middle line and tip of one-way-w1, w3, w4 and w5 lie on floor, and each still crosses its ledge from high to low. The wings touch the walls, which the narrow tunnels make unavoidable."
     }
    ]
   },
@@ -195,6 +255,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: walls and ledges under the light border of all eight arrows are still at about half their strength."
     }
    ]
   },
@@ -229,6 +296,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: at Yorcia Weald the pale hook still stands across the open end from (1398,1152), and the smaller ones at Cirdas Caverns and Kamihr Drifts are there too."
     }
    ]
   },
@@ -247,7 +321,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shaft in the south-east holds water, it is no dry pit",
@@ -269,6 +343,13 @@
      "changed": [
       "wall-92"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The pit mark is gone, wall-92 is a closed shore line with no floor inside, and it still closes the end of the tunnel."
     }
    ]
   },
@@ -287,7 +368,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The green water of the shaft is not drawn",
@@ -309,6 +390,13 @@
      "changed": [
       "water.shaft"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shaft is filled as a pond in the green of the north pool, up to its line all the way round, with no name."
     }
    ]
   }
