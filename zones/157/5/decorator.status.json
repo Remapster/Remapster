@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f652bda8a43cafe705f75961c3c0671ac4c1dcfe",
+    "edges.geojson": "240a14cb265df1ad3536e61714225e49dedcdbc5",
+    "features.geojson": "3934297a92ab52b83e6ad8c7fe7fc51b73b8ecfa",
+    "frame.json": "34e264c594ac0eb329045043cf8b598878a55ef6",
+    "trim.json": "0bc21428194ef9b7772c0f7eff43090a96b160ba",
+    "walkable.geojson": "2eeffe462ed0a0b6323aa7111bdfc30aced9850f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outer-wall",
+   "text": "The large scalloped ring is the outer wall of the tower as the game map draws it. The data has no such wall, also not in the geometry of the whole zone. It is centred on (1024, 1024), the middle of the floorplan, about 6 px right of and below the ring in the lined-up game map, and pale because nobody can reach it.",
+   "applies_to": {
+    "feature": "tower-outer-wall"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arms-as-water",
+   "text": "The three arms are filled as water: the game map paints them grey-green and the data flags them as water. The texture shows dark stone and no water surface. If the reviewer prefers pits, the cartographer marks the three closed lines data-pit and the three water shapes go.",
+   "applies_to": {
+    "box": [
+     736,
+     992,
+     1312,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-as-treads",
+   "text": "The game map draws single dark lines at the top of the spiral, at y 1216 and at x 960 and 1088. They are the ends of the flights, so they are drawn as the first and last tread, faint like the others (F-08).",
+   "applies_to": {
+    "box": [
+     872,
+     772,
+     1278,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spiral-north-half",
+   "text": "The treads north of y 832 follow the curl of the game map: the data of this map stops there, and those steps belong to map 157/4. Their number and spacing are not measured.",
+   "applies_to": {
+    "box": [
+     1216,
+     776,
+     1274,
+     832
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fifth-floor-name",
+   "text": "Fifth Floor is the only name on the game map besides the title. It stands where the game map prints it. If the title banner added later has this line or covers it, the label can go.",
+   "applies_to": {
+    "box": [
+     900,
+     390,
+     1148,
+     444
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f652bda8a43cafe705f75961c3c0671ac4c1dcfe",
+    "edges.geojson": "240a14cb265df1ad3536e61714225e49dedcdbc5",
+    "features.geojson": "3934297a92ab52b83e6ad8c7fe7fc51b73b8ecfa",
+    "frame.json": "34e264c594ac0eb329045043cf8b598878a55ef6",
+    "trim.json": "0bc21428194ef9b7772c0f7eff43090a96b160ba",
+    "walkable.geojson": "2eeffe462ed0a0b6323aa7111bdfc30aced9850f"
+   },
+   "outputs": {
+    "decor.svg": "f6ea12769cd6ec31459c7dec76c0b40b07b20e76",
+    "labels.json": "35377c123690715173bb39e088b696ab5f41b477"
+   }
+  }
+ ]
+}
