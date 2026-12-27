@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools-as-floor",
+   "text": "The floor is one piece and runs on over the walked pools (west half of both caverns, the southwest tunnel, the bend at H-8, the puddles), because the game map draws plain ground there and people walk through them. Water drawn under this floor would be hidden. If the pools are to show as water, the cartographer has to cut them out of floor-1 first: send it back for that.",
+   "applies_to": {
+    "box": [
+     744,
+     632,
+     1200,
+     1345
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ledges",
+   "text": "Four ledges the game map does not show: drops of about 1.1 to 1.9 yalm on the way down to the south cavern. Each stops short of one wall on purpose: there the height map shows a slope without a step, and the walkable floor is continuous. They are no stairs and do not close the way.",
+   "applies_to": {
+    "box": [
+     1005,
+     1070,
+     1085,
+     1142
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-door",
+   "text": "The tunnel narrows on purpose at door _4w9: rock jambs with an opening of about 5 yalm. The game map draws no door there.",
+   "applies_to": {
+    "box": [
+     1132,
+     888,
+     1174,
+     905
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southwest-tunnel",
+   "text": "The tunnel to 176/4 is not on the game map, which closes the cavern in the west. It is in the data and drawn on purpose. The low banks along its water have no line.",
+   "applies_to": {
+    "box": [
+     744,
+     1108,
+     910,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-shafts",
+   "text": "The narrow holes high in the rock round the west ends of both caverns are left out and the wall runs across their mouths. The two low hollows at (1128, 695) and (999, 1352) are kept as nooks.",
+   "applies_to": {
+    "box": [
+     872,
+     680,
+     1140,
+     1364
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   },
+   "outputs": {
+    "drawing.svg": "6d12078c76f9ca56a4ddb8e55dc9629de5c8a6f7"
+   }
+  }
+ ]
+}
