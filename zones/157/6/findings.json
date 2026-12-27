@@ -41,6 +41,47 @@
     "J-10": "the warp platform stands on its place in the heights, as in the other two rooms; the drop the tool lists beside it is a crystal and not floor"
    },
    "summary": "The map is the game map made better: the same rooms, corridors and hall in the same places, with the true shape of the core and the true width of the doorways. Every way is open, the walls join, and the stairs, the three warp platforms, the faint tower outline and the name Sixth Floor are all there. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:31Z",
+   "reviewed": {
+    "decor.svg": "f5c6a4aabd8981cae39ebdc499fc18e2671f1b49",
+    "drawing.svg": "28c5ee13b1d40bbaec213fa8bb7734ee805b0cf9",
+    "labels.json": "7e5da0045058654688777ea814e3fc0bac35d06d",
+    "map.svg": "850651080b4d55a36809c8c7edfdf7be93971b7d"
+   },
+   "coverage": {
+    "H-3": "Sixth Floor now has the size and strength of a place and is centred at x 1024, clear of the grid lines and of the outline",
+    "H-4": "the top of the tower outline has its highest point at x 1024; faint and whole",
+    "F-6": "the corridor bend is as before, both walls whole and parallel",
+    "G-6": "the corridor runs straight on, unchanged",
+    "F-7": "the corridor runs straight south, nothing across it",
+    "G-7": "the northwest bow of the hall is unchanged and clean",
+    "H-6": "both corridors now run straight into the round wall without jogs; the lines share their corners and the doorways are open",
+    "H-7": "the short corridor meets the hall straight on both sides, corners closed, way open",
+    "I-6": "west half of the closed northeast room, unchanged and whole",
+    "I-7": "the northeast room and the hall bow are unchanged; the room is closed in the data too",
+    "J-6": "the warp platform and its faint steps are unchanged; the free ends lint lists are the open foot of the steps",
+    "J-7": "the rest of the northeast room, wall whole, the soft shadow is that of the platform",
+    "I-8": "the corridor leaves the hall straight, without jogs, corners closed and the way open",
+    "J-8": "the east room is round, open to the west and the south at full corridor width, all corners closed",
+    "F-8": "the west room takes both corridors straight in, north and south, corners closed and ways open",
+    "G-8": "the west bow of the hall is unchanged; the small pipe feet need no line",
+    "F-9": "the corridor starts straight from the west room and bends into the southwest room, open there",
+    "G-9": "unchanged, both round walls clean",
+    "H-8": "the bowed core is unchanged and fits the data",
+    "H-9": "the south passage now has straight sides from the hall, 34 px wide, and every tread reaches both walls; the thin pillars at its arch are narrow enough to be left out",
+    "I-9": "the southeast bow and the top of the southeast room are unchanged",
+    "F-10": "the platform and its steps are unchanged, free ends meant",
+    "G-10": "the rest of the southwest room, unchanged and whole",
+    "H-10": "the passage runs on south without a seam or a line across and fades out",
+    "J-9": "the corridor from the east room starts straight and bends into the southeast room, open there",
+    "I-10": "southwest part of the southeast room, unchanged and whole",
+    "J-10": "the warp platform is unchanged; the drop listed beside it is a crystal and not floor"
+   },
+   "summary": "The three findings from the zone review are put right: the floor name has the size of a place, the corridors run straight into the rooms and the hall, and the tower outline is centred on the tower. Nothing else changed for the worse: every way is open, the walls join and the south stairs fill the wider passage. No new fault found."
   }
  ],
  "findings": [
@@ -70,6 +111,13 @@
      "changed": [
       "sixth-floor"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Sixth Floor has the type place and is centred at x 1024, clear of the grid lines and 56 px from the tower outline"
     }
    ],
    "role": "decorator",
@@ -87,7 +135,7 @@
    "category": "design",
    "title": "Sixth Floor is smaller and paler than the other floor names",
    "text": "The label has the type region (32 px, 60 %) and stands at x 1015. Fifth Floor on 157/5 and Seventh Floor on 157/7 have the type place (36 px, 75 %) and stand at x 1024. The three names are the same kind of thing (Z-01). Right: type place, centred at x 1024.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -145,6 +193,13 @@
       "floor-15",
       "floor-16"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the jogs are gone at every doorway named and at the south passage; the corridor walls run straight and share their corners with the round walls, 28 px wide, 34 at the south passage, and all ways are open"
     }
    ],
    "role": "cartographer",
@@ -170,7 +225,7 @@
    "category": "design",
    "title": "Doorways are pinched on this map only",
    "text": "Each doorway between a corridor and a round chamber or the hall has a small jog on both sides and is 20 px wide. The walkable floor is about 26 px wide there (x 1011 to 1037 at y 824 to 834), and the corridor about 32. 157/4, 157/5, 157/7 and 157/9 have the same doorways, some at the same place, and draw the corridor straight in, 26 to 28 px wide, as the game map does (R-06 of the dungeon page, W-07, Z-01). Right: the corridor walls run straight to the chamber, without the jogs. Also in: F-6, H-8, I-8, J-8, F-7, F-8, H-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -198,6 +253,13 @@
      "changed": [
       "tower-outline"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the outline runs from 492 to 1556 both ways, so its centre is (1024, 1024), that of the core and the hall"
     }
    ],
    "role": "decorator",
@@ -215,7 +277,7 @@
    "category": "correctness",
    "title": "The tower's outline lies off centre",
    "text": "Its centre is at about (1013,1016), while the tower's centre, by the pillar and the round chambers, is (1024,1024), where 157/4, 157/5 and 157/8 have the outline. It seems traced from the game map without the shift that lines the game map up with the data. The line jumps when a player changes maps (Z-01). Right: move it 11 px east and 8 px south.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
