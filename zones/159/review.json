@@ -1,0 +1,124 @@
+{
+ "format": "remapster-findings/2",
+ "map": "159",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:57Z",
+   "reviewed": {
+    "159/1": "8db979c3377923be795d0cc94350bf68479bbea2",
+    "159/2": "9a03df6420d653a9ef4b8590ba151bbd774df068",
+    "159/3": "a0e89da6934ec7dec7bcaecebd021d1511d04ac5",
+    "159/4": "7401d07445b5b3498a80a899c8b9a19362f0e337"
+   },
+   "summary": "The four maps fit together: the three passages between 159/1, 159/2 and 159/4 are open at the same places on both sides, names are spelled alike, and walls, stairs and one-way arrows look as if one hand drew them. One cave exit on 159/2 has no arrow and seems to join its neighbour, the garden on 159/3 is drawn otherwise than its two twins, and the exits of 159/1 are dashed where the other maps have solid sides.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "159/2",
+   "role": "decorator",
+   "cell": "J-7",
+   "box": [
+    1262,
+    838,
+    1430,
+    960
+   ],
+   "ids": [
+    "exit.zone_line:z4fc"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cave at J-7 leaves the zone with no arrow and seems to join the cave at K-7",
+   "text": "Two caves lead to Den of Rancor here: the one of the long hall (fades out near 1332,900) and the one of the north-eastern stairs (fades out near 1420,945). They share one label, which E-05 allows, but only the second has an arrow. The open end of the first points at the side of the second, about 25 px away, so a player reads one cave that joins the long hall to the north-eastern stairs. In the data they are two separate ways out (z4fg and z4fc in exits.json); every other exit on the zone's maps has its arrow. Right: an arrow from the end of each cave towards the one name, as the sheet of E-05 shows, clear of the walls and of the other cave. If a label can hold one arrow only, give the J-7 cave an exit label of its own, with its arrow.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "159/3",
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1107,
+    973,
+    1197,
+    1062
+   ],
+   "ids": [
+    "floor-37",
+    "floor-38"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The garden has patches of natural ground that the same garden on 159/1 and 159/2 does not have",
+   "text": "The zone has three gardens of one kind: a paved terrace and walkway with a pond round it (159/1 F-9 to F-10, 159/2 G-8, 159/3 I-8). The texture shows the same moss over the paving in all three. 159/1 and 159/2 draw plain laid floor; only 159/3 lays floor-37 and floor-38 in the natural tone on it, with stepped edges, and they read as lower floor or a second path. One kind of thing has one drawing (Z-01), and the ground is laid stone with moss on it (F-01). Right: laid floor over the whole garden, as on the other two maps. The pond and its edge stay, and so do ledge-1 and ledge-2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "159/1",
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    1139,
+    777,
+    1165,
+    817
+   ],
+   "ids": [
+    "floor-17",
+    "floor-18",
+    "floor-19"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways out to Yhoator Jungle have dashed sides here and solid ones on 159/2 and 159/3",
+   "text": "The way past each of the three exits has dashed sides on this map. The same built corridors to the same zone are solid and fade out on 159/2 (H-5) and 159/3 (E-7), where their floors have data-covered=\"no\"; floor-17, floor-18 and floor-19 have no such mark, so compose judged them covered. Nothing sets these corridors apart from those on the other maps. Right: solid sides that fade out, with data-covered=\"no\" on the three floors. Also in: F-5, J-3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "159/1",
+  "159/2",
+  "159/3",
+  "159/4"
+ ]
+}
