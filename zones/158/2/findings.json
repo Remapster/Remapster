@@ -1,0 +1,157 @@
+{
+ "format": "remapster-findings/2",
+ "map": "158/2",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:53Z",
+   "reviewed": {
+    "decor.svg": "e09e1e70151592264f11b155cd9a2d496b8dc1fc",
+    "drawing.svg": "1a7e30174ec78b14ea144e0af5d6c8b723fba427",
+    "labels.json": "4f283270dba45d865f3a070a21899eae041675cb",
+    "map.svg": "a601c8b04e8625ad124d907cfe2bff36b7c52891"
+   },
+   "coverage": {
+    "F-6": "north-west chamber's outline is round and follows the data, pilasters left out as on the game map; clean",
+    "G-6": "the chamber's east half, closed and even; clean",
+    "F-7": "the chamber's south-west side, clean",
+    "G-7": "the mouth to the corridor is open, both corridor walls meet the chamber and the hall at shared points; clean",
+    "I-6": "stairs climb from the west by the north, treads even and faint; the foot at y 832 is open, as the floor is 160 on both sides. The free end of ledge-1 is cut square",
+    "J-6": "stairs run on evenly round the inner rim, outer wall whole; clean",
+    "I-7": "the corridor and its mouth are open; the shadow west of the 12 yalm drop lies on the lower floor, as it should",
+    "J-7": "stairs end at the drop at x 1216, the line reaches the outer wall; clean",
+    "H-7": "the hall's north lobe follows the data and the game map within about 1.5 yalm, corners sharp and joined; clean",
+    "H-8": "open floor. The four rims at 175.4 that drops lists belong to the ceiling (handoff ceiling-rims): right to leave out; the thin pillars likewise",
+    "I-8": "the hall's east lobe, joined at both corners; clean",
+    "G-8": "the hall's west lobe, joined at both corners; clean",
+    "G-9": "the south-west corridor is open at both ends, its walls meet the hall and the chamber; clean",
+    "H-9": "the hall's south lobe, whole; clean",
+    "F-9": "stairs go down to the cut at y 1216, which is open; treads faint and even. The well is open with floor of 158/1 below in the 3D view, so the hole mark is right",
+    "F-10": "the way to 158/1 is open, runs on and fades; a thin strip of paper stays between its floor and ledge-2",
+    "G-10": "chamber floor, its outer wall and the ledge meet; clean",
+    "I-9": "the hall's south-east lobe is whole. The 12 yalm drop in the south-east chamber has its line and its shadow on the low side; the chamber is closed on purpose (handoff se-chamber), and the data has no floor from it to the hall",
+    "J-9": "stairs reach the drop at 172, treads even; clean",
+    "I-10": "stairs start at y 1216 as in the data; well closed and filled; clean",
+    "J-10": "stairs and outer wall go round without a gap; clean"
+   },
+   "summary": "The hall, its three corridors and the four chambers are where the data and the game map have them, every way is open, and the stairs, wells and the name read well. The main fault is the kind of ground: floor and walls are drawn as laid stone, while the game shows rock all through. Two small blemishes are left at the stairs."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/a1",
+   "box": [
+    772,
+    772,
+    1276,
+    1276
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "ledge-1",
+    "ledge-2",
+    "ledge-3"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock floor and rock walls are drawn as laid floor and built walls",
+   "text": "All floors are rm-f-floor_built and all walls rm-s-wall_built, but the ground here is rock. The texture (hall trim, for instance x 880 to 1010, y 880 to 1010) is mottled stone with no tile, joint or paving, and the 3D view from (1024, 1090) and (832, 832) shows lumpy rock walls and pillars that swell at the foot, with no brick. The surveyor calls it rock wall too. By W-01, W-02 and F-01 the ground at each place decides, whatever the map's type. Right looks like this: the listed floors as natural ground (rm-f-floor_field) and the listed walls and ledges as natural lines (rm-s-wall), with the shapes, openings and hole marks as they are now, since they fit the data and the game map. If you know a place with laid stone, keep that place built and say where. Also in: every other drawn cell.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-7/d1",
+   "box": [
+    1190,
+    822,
+    1204,
+    840
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The free end of ledge-1 is cut off square",
+   "text": "The inner rim of the north-east stairs starts in the open at (1197, 832), where the stairs rise from the chamber floor. The line has its full width there and a square end; W-10 wants a line that ends in the open to taper to a point. The place of the end is right. Perhaps the lowest tread, stairs.ne-1, counts as a line it meets.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-10/d1",
+   "box": [
+    815,
+    1234,
+    830,
+    1262
+   ],
+   "ids": [
+    "floor-3",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor of the way to 158/1 stops short of ledge-2",
+   "text": "Between the straight east side of floor-3, from (825, 1235) to (822, 1271), and the curved ledge-2 stays a narrow wedge of paper, widest just under the well at about (826, 1238). Farther down, at about y 1250, a pale sliver stands along the line. In the 3D view of the zone the lower stairs run right up to the foot of this drop. Right is a floor edge that lies on ledge-2 or under it, so that no paper shows between them while the way fades out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
