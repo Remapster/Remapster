@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/6",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -76,6 +76,44 @@
     "G-11": "way past the stern still ends hard on the water; reach's spots there are sea bed and driftwood"
    },
    "summary": "The rock on the islet is drawn, and the south-west beach and its coast are one clean line. The changes broke nothing around them. What is left is low: a rock in the west cave that is not drawn, and two ways that end in a hard edge on the water."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:17Z",
+   "reviewed": {
+    "decor.svg": "1d0282a2cb1e8a742ec0cfa8c9472e663ac29f1b",
+    "drawing.svg": "ad63712578d9d8409329e20e068264aa845f8931",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3f9728fc39a1cb6f304d8d9255acf29717478d5d"
+   },
+   "coverage": {
+    "F-8": "caves, pillars and the beach wall as before and right",
+    "G-8": "as before: rock on the islet closed, lagoon rocks and boulders right",
+    "F-9": "the boulder is one closed outline and the strip south is gone, so reach's spots at c2 to d3 are meant; the coast jumps from dark to pale at (826, 1184)",
+    "G-9": "west shore and plank bridge as before and right",
+    "G-10": "shore and inner rocks as before and right",
+    "H-10": "plank and bow are clear, the hatch is gone",
+    "G-11": "stern without side lines; the way on still ends hard on the water",
+    "H-11": "hull, stairs and one line across at the stern deck, open at the stairs; hatches gone",
+    "D-8": "way to 55/9 has dashed sides now and fades out",
+    "E-7": "the high rock is a closed outline with floor all round it",
+    "E-8": "dead end, cave and ledge-3 as before and right",
+    "I-7": "beach wall and tunnel bend as before and right",
+    "I-8": "cave, beach and shore as before and right",
+    "J-8": "way to 55/7 has dashed sides now and fades out; boulder and pale coast as before",
+    "F-6": "way to 55/9 open, dashed sides fade out",
+    "G-6": "T-shaped tunnel as before and right",
+    "F-7": "cave wall and shore as before and right",
+    "G-7": "as before: caves and pillars right, beach pinched shut below the terrace where the cliff meets the water",
+    "H-6": "lagoon arm, beach and tunnel as before and right",
+    "I-6": "way to 55/10 open, dashed sides fade out",
+    "H-7": "shores and the terrace's ledge as before and right",
+    "H-8": "open lagoon as before",
+    "H-9": "way under the scaffold open, walls as before and right",
+    "I-9": "three plank bridges open; the way east still ends hard on the water; reach's spots at c1 and d1 are sea bed"
+   },
+   "summary": "All five findings for the cartographer and the decorator are fixed: the cave rock, the closed boulder in the south-west, the simpler wreck and the dashed tunnel sides. Nothing round them broke. What is left is low and for compose: two ways that end in a hard edge on the water, and a jump in tone on the south-west coast."
   }
  ],
  "findings": [
@@ -259,6 +297,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Not changed: the pale square ends still stand on the water past the stern at (943, 1432) and past the east bridge at (1200, 1119)."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: pale square ends still stand on the water past the stern at (943, 1432) and past the east bridge at (1200, 1119)."
     }
    ]
   },
@@ -277,7 +322,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "A high rock in the west cave is not drawn",
@@ -300,6 +345,13 @@
       "wall-46",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-46 is a closed line round the rock with paper inside and floor all round it."
     }
    ]
   },
@@ -333,6 +385,13 @@
       "wall-41",
       "wall-47"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The floor patch and its strip are gone; the boulder is one closed outline, x 774 to 814 and y 1135 to 1165, and the coast goes on from it. The 3D view of the whole zone shows steep rock there. I cannot see the drawing of 55/2, so whether the two outlines have the same shape is for the zone review."
     }
    ],
    "role": "cartographer",
@@ -352,7 +411,7 @@
    "category": "wrong",
    "title": "Floor runs open to 55/2 where 55/2 has a closed rock",
    "text": "floor-7 and its strip floor-15 look like a passage south, with full dark walls that fade out. The same spot on 55/2 (its px 1028 to 1070, 619 to 653) is a closed rock, 10 to 15 yalms high in its height map. On this map wall-40 and wall-41 also shut the patch off from the floor to the north, so no way leads in or out. Right: no open strip here. Draw the rock as 55/2 does, closed, at x 772 to 814, y 1131 to 1165, with the coast going on from it.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -381,6 +440,13 @@
       "ledge-6",
       "ledge-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The lines along the sides are gone. ledge-7 is one line across at the stern deck, from the mast to the hull, open at the stairs. Whether it sits in the same place on the other maps is for the zone review."
     }
    ],
    "role": "cartographer",
@@ -399,7 +465,7 @@
    "category": "design",
    "title": "The wreck has extra lines along its stern deck",
    "text": "The wreck is the same ship as on 55/4, 55/5, 55/7 and 55/9, which draw its hull, the stairs and one line across at the stern deck. Here ledge-6 and the long part of ledge-7 also run along the sides, like a cabin. One drawing for one landmark: leave the line across, open at the stairs, and take out the lines named here that run along the sides.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F008",
@@ -428,6 +494,13 @@
       "wreck.hatch-1",
       "wreck.hatch-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both hatches are gone; the stairs are left, and the decks read clearly."
     }
    ],
    "role": "decorator",
@@ -446,7 +519,7 @@
    "category": "design",
    "title": "Hatches on this wreck only",
    "text": "wreck.hatch-1 and wreck.hatch-2 are drawn on this wreck, but on none of the same ships on the other maps, which have the same gratings in the texture. One drawing for one landmark: leave these two out.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F009",
@@ -475,6 +548,13 @@
       "floor-11",
       "floor-12"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both strips, to 55/7 and to 55/9, have dashed sides that fade out."
     }
    ],
    "role": "cartographer",
@@ -493,7 +573,38 @@
    "category": "design",
    "title": "Tunnel passages solid here, dashed on the other map",
    "text": "The strips east to 55/7 and west to 55/9 (at 559,991) have solid sides; 55/7 and 55/9 draw the same two tunnels with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F010",
+   "role": "compose",
+   "cell": "F-9/d4",
+   "box": [
+    794,
+    1155,
+    828,
+    1212
+   ],
+   "ids": [
+    "wall-47",
+    "coast-south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The south-west coast jumps from dark to pale",
+   "text": "wall-47 and coast-south are one coast line and meet at (826, 1184). wall-47 is drawn in full ink up to that point with a round end, and coast-south goes on from it at about half the strength, so the line looks broken in two. On the east side wall-42, the same kind of coast past the floor, is pale over its whole length. Right: one tone along the coast past the boulder, or a soft fade from dark to pale.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
