@@ -1,10 +1,10 @@
 # Review r0, 134/0 Dynamis - Beaucedine
 
-The map is its original with all ten exits closed. One low finding: the sides of the shut Fei'Yin hall are solid, dashed in the original.
+What lay behind the ten closings is gone, and the sea has its lettering. One medium finding: in the six towers the line at the grille is dashed with a gap, where E-11 asks for a wall. F001 is fixed.
 
 Unsure of:
 
-- A paler rectangle, (1234, 526) to (1263, 586), shows round the Fei'Yin hall: floor-9 has an opening wider than the hall. The approved original has the same, so it is no finding. If it is to go, it should go on both maps.
-- The grilles in the tower stairs: I compared the northwest, south and east towers with the texture. The grille lies about 2 px on the tower's side of the drawn end line, not past it as the handoffs say. Too small to matter. The other three I judged by the map only.
-- The highest ground looks lilac beside the brown of the low ground, from the zone's own colours. F-09 leaves that to the editors.
-- lint's loose ends: wall-36 and wall-37 end at the edge of the data. The others are not on the list of changes. The drops without a line I left too, as none lies at a change that needs one.
+- The severity of that finding. The lines are only 6 px long, and the last review let them pass. I took medium because the ticket asks for each closed way to end at a wall, and all six look open close up.
+- The pale snow behind the Fei'Yin gate, (1170, 499) to (1322, 586). It lies behind a closing, but by the surveyor's handoff it had no way in on the original either, so I left it (F-03). If an editor wants it out, floor-9 and wall-5 go.
+- In the towers the texture shows the stairs widen about 2 px before the drawn end line. I could not see the grilles themselves in it and took their place from the surveyor's handoff.
+- The drops without a line: I did not check them one by one. The tool lists 54 beside walked floor that the original does not have, most of them round pillars and in the tower stairs. I saw no missing ledge at the changed spots.

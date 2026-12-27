@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,36 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #363",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b8d108b9a830d5aa7c0d92fc10561b22ce68f512",
+      "drawing.svg": "585842a7ba60967899871e649a9f58638385eb2e",
+      "labels.json": "6d615a9f18def095544cbf5345a44548bb181195",
+      "map.svg": "e90d73f49c0f7c9156b7c3b4ff2ad5eb2c3d4917"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-7/b3",
+       "severity": "medium",
+       "category": "design",
+       "title": "The stairs in the six towers end in a broken dashed line, not a wall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -104,6 +133,11 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 2 started: regeneration ticket #363; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "134/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -27,6 +27,31 @@
     "whole": "same walls, ledges, coast, towers and three ponds as the original; exits, arrows and their names are gone. The game map and the texture show no further way, road, water or building that differs. Its colours are the zone's own"
    },
    "summary": "The map matches its original, and all ten gone exits are closed: three ways by walls at the rockfalls, the Fei'Yin mouth by a straight wall, the six tower stairs by an end line. No exit label or arrow is left over. One low blemish: the shut hall to Fei'Yin has solid sides where the original has dashed ones."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:08Z",
+   "reviewed": {
+    "decor.svg": "b8d108b9a830d5aa7c0d92fc10561b22ce68f512",
+    "drawing.svg": "585842a7ba60967899871e649a9f58638385eb2e",
+    "labels.json": "6d615a9f18def095544cbf5345a44548bb181195",
+    "map.svg": "e90d73f49c0f7c9156b7c3b4ff2ad5eb2c3d4917"
+   },
+   "coverage": {
+    "S1": "The hall and its sides are gone and the wall runs solid through y 586. The snow behind the gate had no way in on the original either, so it is only what the land has anyway and stays, pale (F-03).",
+    "S2": "The way ends at wall-26, on the edge of the walkable floor; nothing is left west of it. The stairs of the northwest tower end in a broken dashed line, wall-30: raised.",
+    "S3": "Middle tower: the end line wall-32 is dashed with a gap: in the same finding. The rest is as on the original.",
+    "S4": "North tower: the end line wall-31 is dashed with a gap: in the same finding. The rest is as on the original.",
+    "S5": "East tower: the end line wall-34 is dashed with a gap: in the same finding. The rest is as on the original.",
+    "S6": "The name of the sea has type sea, one word per line, on open water and clear of walls and grid lines.",
+    "S7": "The way ends at wall-20, which follows the edge of the walkable floor and joins both sides; the tunnel behind is gone.",
+    "S8": "Southwest tower: the end line wall-33 is dashed with a gap: in the same finding. The rest is as on the original.",
+    "S9": "South tower: the end line wall-35 is dashed with a gap: in the same finding. The rest is as on the original.",
+    "S10": "The way ends at wall-23, on the edge of the walkable floor, joined to both sides; the tunnel behind is gone.",
+    "whole": "Beside the original only the ten exits, their names and arrows and what lay behind them are gone. Ways, ledges, towers, ponds, coast and sea are the same, and the game map and texture show no other difference. No exit label or building name is left."
+   },
+   "summary": "Everything behind the ten closings is gone: tunnels, the way west and the Fei'Yin hall. The three ways through rock and the Fei'Yin gate end at a solid wall, and the sea has its sea lettering. In the six towers the line at the grille is dashed with a gap in its middle, so those stairs do not read as closed."
   }
  ],
  "findings": [
@@ -46,7 +71,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sides of the shut Fei'Yin hall are solid, not dashed",
@@ -72,6 +97,48 @@
       "floor-8",
       "floor-9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-28, wall-29 and the hall's floor are gone, as E-11 asks, so no sides are left to dash. The wall at y 586 is solid from end to end."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-7/b3",
+   "box": [
+    745,
+    893,
+    759,
+    905
+   ],
+   "ids": [
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-33",
+    "wall-34",
+    "wall-35"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The stairs in the six towers end in a broken dashed line, not a wall",
+   "text": "wall-30 closes the stairs at the iron grille, but it is rm-s-trail and only 6 px long. On the finished map it shows as two faint corner bits with a gap of about 2 px in the middle, so the way looks open to the north. E-11 wants a wall at the end of the piece people can walk, and dashes mean only that something covers the line (L-05); a grille is no cover. Right: the same line, in the same place, as a solid built wall (rm-s-wall_built) that meets both sides. The dashed sides, the floor and the length of the covered way are right and stay. Also in: I-7 (wall-31, y 897), H-8 (wall-32, y 1057), G-9 (wall-33, x 865), I-8 and J-8 (wall-34, x 1217), H-10 (wall-35, y 1311).",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
