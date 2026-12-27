@@ -1,0 +1,161 @@
+{
+ "format": "remapster-findings/2",
+ "map": "161/2",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:35Z",
+   "reviewed": {
+    "decor.svg": "133d5bdf1d28bad7c04576d9bbc7b0f062d2cedb",
+    "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7",
+    "labels.json": "dc088f01c88232880f88cbd137596db07b297818",
+    "map.svg": "e8be0d6ed7c82ea80136b306f514859fbc9d6e01"
+   },
+   "coverage": {
+    "G-6": "tower ring, ledge, the two flights and the shaft agree with the heights and the game map",
+    "G-7": "shaft, west hall flight and the way to the middle room are right; the corner at 935,886 is clean up close",
+    "H-6": "north way with treads runs on past the cut and fades, walls join the ring; its tone is the same from 20 down to -4, see the finding in G-8",
+    "H-7": "underpass with its narrow bridge as on the game map; side room open to the lower walk; ledge ends at the middle room's flight are meant",
+    "I-6": "tower ring, both flights and the shaft mirror G-6; castle wall runs down the east side, its north end is cut off square (finding)",
+    "I-7": "ring, ledges and underpass with its bridge are right; castle wall bends towards the ways east",
+    "E-8": "arrow starts just past the end of the way and points west to the name of the Keep",
+    "F-8": "way to the Keep with treads across the climb, open at its end, walls fade; same tone from 24 to 48 yalm, see the finding in G-8",
+    "G-8": "three floors cross in the west hall and read well, faint lines for the way below; the hall's climb has no tone (finding)",
+    "H-8": "both bridges of the middle room and the way east are right; south side room open to the ring",
+    "G-9": "mirrors G-7 and G-6: shaft, flights, ledges are right",
+    "H-9": "south underpass, bridge and south way with treads are right",
+    "I-8": "raised crossing and three open ways east are right; faint seam and a pale strip at the side ways (findings)",
+    "I-9": "tower ring, flights and shaft are right; castle wall runs on south",
+    "H-10": "south way with treads runs on past the cut, open, and fades"
+   },
+   "summary": "The map shows the castle's ring, towers, middle room and all ways as the data and the game map have them: every way is open, every drop has its line, the one exit has its name and arrow. What is left is in the finish: the long climbs have no height tone, and there are small marks at the two side ways east and square ends on the castle wall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-8/b1",
+   "box": [
+    750,
+    749,
+    998,
+    1235
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The long climbs have no height tone",
+   "text": "The floor goes from -4 to 55 yalm, but all of floor-1 has one tone: the plain floor colour #f1daa4, apart from the shadows at drops. The west hall's middle climbs from 24 to 42, the way to the Keep from 24 to 48, and the ways north and south go down from 20 to -4. One step of tone is 15 yalm, so each should change by at least one shade along its length (H-02). In map.svg tone.L0.b0 covers the whole of level 0 as one area; only the small bridge floor-7 at 42 is lighter, though the hall it carries on is as high. As it is, a player cannot see which way the flights climb. Right: the upper west hall and the way to the Keep lighter, the low ends of the north and south ways darker, going shade by shade. The cause seems to be that connected floor counts as one area; I did not test whether splitting floor-1 or setting other heights would help. Also in: F-8, G-7, G-9, H-6, H-9, H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-8/c1",
+   "box": [
+    1149,
+    966,
+    1153,
+    1018
+   ],
+   "ids": [
+    "floor-1",
+    "floor-14",
+    "floor-15"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Faint upright seam across both side ways east",
+   "text": "A darker band about 1.5 px wide stands at x 1151 across both side ways, y 967 to 978 and y 1006 to 1017, where floor-1 meets floor-14 and floor-15. No line is drawn there. It looks like the shading of both laid over each other. The floor should go on without a seam (E-02), as it does at the way between them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "I-8/d1",
+   "box": [
+    1198,
+    976,
+    1207,
+    981
+   ],
+   "ids": [
+    "floor-14"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Pale strip and hard edge at the end of the north side way",
+   "text": "Past the end of the north side way a pale strip about 1 px high lies on the paper at x 1201 to 1206, y 977 to 978. The wall just west of it keeps a dark, sharp upper edge up to x 1201 while the rest of it fades. The south side way does not have this. Right: the wall and floor fade out to nothing, as at the south one.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "I-6/c1",
+   "box": [
+    1155,
+    680,
+    1161,
+    700
+   ],
+   "ids": [
+    "castle-wall-n",
+    "castle-wall-s"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Open ends of the castle wall are cut off square",
+   "text": "castle-wall-n ends at (1158,682) and castle-wall-s at (1158,1306) in the open, both cut off square; map.svg gives them stroke-linecap butt and no taper. A wall line that ends in the open tapers to a point (W-10), and the game map lets this line fade out at both ends. The place and course of the wall are right. The south end lies in I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
