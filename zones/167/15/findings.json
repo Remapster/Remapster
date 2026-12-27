@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "167/15",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -33,5 +33,42 @@
    "summary": "The map has the layout of the game map at the data's true positions: one hall, three corridors, 19 cells and the trap door room. All ways are open, the walls join, and the exit to Chateau d'Oraguille is open and named. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    1008,
+    778,
+    1040,
+    790
+   ],
+   "ids": [
+    "wall-te9dbd",
+    "wall-td3508"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The gate wall before the stairs to Chateau d'Oraguille is not drawn",
+   "text": "At y 784 the same gate wall stands across the hall as at y 1007, where wall-19 and wall-20 draw it: the texturemap shows a white bar from each side, and mg view --at 1024,800 --yaw 0 shows the wall with an open gate. Right: two short built wall lines at y 784, from x 1011 to 1017 and from x 1037 to 1030, open between, as at y 1007.",
+   "status": "open"
+  }
+ ]
 }
