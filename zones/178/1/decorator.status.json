@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "724b103acc63b6d29b0a7d1bcbee73fe883a59b0",
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -94,6 +112,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "basins-water",
+   "text": "The two basins beside the southern great halls are filled as water for F002, to match the zone's other maps. The game map of this map does not tint them blue.",
+   "applies_to": {
+    "box": [
+     784,
+     1352,
+     824,
+     1390
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -111,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "2a595fa15b7d2a584976d172123ce6ccb150bdb6",
+    "labels.json": "10323a457e3356f40c9f717104f414fcfaa38309"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "724b103acc63b6d29b0a7d1bcbee73fe883a59b0",
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   },
+   "outputs": {
+    "decor.svg": "37cee92daff197ec0cf77a7a4dbb35f6615fadf3",
     "labels.json": "10323a457e3356f40c9f717104f414fcfaa38309"
    }
   }
