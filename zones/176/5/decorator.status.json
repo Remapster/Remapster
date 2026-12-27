@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "08e0c7a6e4fffc18dca92719fe9c4563edf4dea9",
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -42,8 +60,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-decor-no-labels",
-   "text": "decor.svg and labels.json are empty on purpose. Beside the cave's outline the game map has only the title and the compass, which mapgen adds. It prints no place name and shows no landmark, and the brief lists no exit to another zone. The two passages get no label (E-04).",
+   "id": "no-labels-no-landmarks",
+   "text": "labels.json is empty on purpose, and decor.svg holds only the one-way arrow. Beside the cave's outline the game map has only the title and the compass, which mapgen adds. It prints no place name and shows no landmark, and the brief lists no exit to another zone. The two passages get no label (E-04).",
    "applies_to": {
     "box": [
      704,
@@ -60,14 +78,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ledges-no-stairs-no-arrows",
-   "text": "The four ledges on the way down to the south cavern are single rock steps in the texture, with no treads between them, so no stairs are drawn (F-08). They have no one-way arrow: by the cartographer's handoff tunnel-ledges each has a slope beside it on continuous floor, so the way works in both directions.",
+   "id": "one-arrow-for-the-steps",
+   "text": "One red arrow, oneway.tunnel, stands for all four ledges on the way down to the south cavern. It crosses ledge-3 and ledge-4, as two arrows do not fit in the tunnel. It is the stencil in its own size, turned and mirrored, so that its bow follows the bend. The game map does not show it. No stairs: each ledge is a single rock step without treads (F-08).",
    "applies_to": {
     "box": [
      1005,
      1070,
      1085,
-     1142
+     1200
     ]
    },
    "for": [
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "3605fc973cb32a938143cab6d65554b25af85526",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "08e0c7a6e4fffc18dca92719fe9c4563edf4dea9",
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   },
+   "outputs": {
+    "decor.svg": "188ca57059d28f9ca9b0a4f38fee0dd12921c6b3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
