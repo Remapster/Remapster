@@ -28,6 +28,26 @@
     "54/10": 2,
     "54/11": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:33Z",
+   "reviewed": {
+    "54/1": "bc3b9c1b223313629fb4b4b60a928f60f3360c39",
+    "54/10": "42fd56a45ea634bd022ee756492aaf9b6d7ad8ca",
+    "54/11": "455ec0e37ec12c1afcb19113f9a799ffa5b8bc5f",
+    "54/2": "0dfa7821d082a3dc5c38fa63bb7a18ab31e10815",
+    "54/3": "526de1468220d9cd4823b2f518bc8f5d6bead1b0",
+    "54/4": "23e48cd686666d462a4172727e3475dbe87cb427",
+    "54/5": "3e04773f7ee50e7b09c9fd3bfb6832c24c49e3a4",
+    "54/6": "d14667085a625a7662f41a9705930170e915cdf6",
+    "54/7": "e3030f5f1ade3654b1609a8646638e0f03689106",
+    "54/8": "c93c7998b3668aaea9e2393cce1f4c1469800946",
+    "54/9": "473bca1c4dd7f345b3e3ea1f5a6bcb432bcd4204"
+   },
+   "summary": "All nine findings are fixed on the maps. The reefs nobody reaches, the wrecks and the coast now look the same on every map, and the passages are still open and in line on both sides. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -47,7 +67,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south-west reef is drawn as if people could reach it",
@@ -59,6 +79,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The walls of the south-west reef are pale, and so are the sides of its way west, as on 54/10. The way stays open and the reached shore keeps its full lines."
     }
    ]
   },
@@ -81,7 +108,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south-east reef is drawn as if people could reach it",
@@ -93,6 +120,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The whole outline of the south-east reef and the sides of its way north are pale, as on 54/10. The rock between keeps its full line."
     }
    ]
   },
@@ -117,7 +151,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The wrecks lack the edges of their raised decks",
@@ -129,6 +163,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three wrecks have built edges along their raised decks, open at the stairs and planks, and look like those of 54/10."
     }
    ]
   },
@@ -162,7 +203,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The wrecks have hatches, masts and bowsprits that those of the other maps lack",
@@ -174,6 +215,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Hatches, masts and bowsprits are gone from the three wrecks. They now show hull, deck edges and stairs, as on 54/1 and 54/10."
     }
    ]
   },
@@ -197,7 +245,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised bow decks of the wrecks have no edge",
@@ -209,6 +257,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The bow deck of each wreck has its edge, open at the stairs and at the planks."
     }
    ]
   },
@@ -232,7 +287,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Ways into the tunnels have solid sides here and dashed ones on the other map",
@@ -244,6 +299,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five ways have dashed sides and are open. At the three passages to 54/8 and at (1146, 1376) both maps now look alike."
     }
    ]
   },
@@ -267,7 +329,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The coast is pale here and strong on the maps beside it",
@@ -279,6 +341,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The five coast lines are as strong as those of 54/1 and 54/11. Only the pieces beside reef nobody reaches are pale."
     }
    ]
   },
@@ -299,7 +368,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south-west coast runs over the cove of map 54/3",
@@ -311,6 +380,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Laid beside 54/3, the coast follows its headland, cove and south point, and the place of the jetty is water."
     }
    ]
   },
@@ -333,7 +409,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The coast is pale here and strong on maps 54/1 and 54/11",
@@ -345,6 +421,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four coast lines have full strength, as on the other maps. The reef nobody reaches is still pale."
     }
    ]
   }

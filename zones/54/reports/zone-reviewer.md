@@ -1,12 +1,11 @@
-# Zone review of 54, r0
+# Zone review of 54, r1
 
-All eleven maps were looked at whole beside the game map, and every passage in passages.json from both sides. The passages line up and are open. The new findings are four medium and five low.
+I looked at the four changed maps (54/1, 54/2, 54/10, 54/11) whole, and at every passage from both sides again. All nine findings are fixed. There are no new ones.
 
 ## What I am unsure of
 
-- **Reefs nobody can reach (54/1, 54/11).** The heights and the 3D view show rock of 15 yalms and more between them and the rest. I judged by the geometry; I did not walk it in the game.
-- **Wrecks.** I asked for the plain drawing of 54/1 and 54/10, because the game map draws plain outlines. If the editors like the hatches and masts of 54/11 better, the other two maps should get them instead.
-- **Strength of the coast (54/2, 54/10).** The style guide says that coast looks like a natural wall also where nobody can walk, and that parts nobody can reach are pale. I read the first as the rule for the coast. An editor may see it the other way; then 54/1 and 54/11 would change.
-- **Dashed or solid sides of passages.** Many pairs differ from one map to the other, also between 54/1 and 54/4, 54/5 and 54/10, 54/6 and 54/10. Where one side leads out to the open reef that can be right. I saw rock over the way only at one spot of 54/11, so the finding is low and for that map alone.
-- **The coasts of 54/2.** They lie outside this map's own data and the game map. I checked only the south-west one, against 54/3.
-- **Dead ends** on 54/5, 54/6, 54/9 and 54/10 are closed on the game map too. If one of them is a warp, passages.json does not list it.
+- **Wrecks.** They are plain on all maps now, as on the game map. If the editors like hatches and masts better, all three maps should get them.
+- **Strength of the coast.** I read the style guide as: coast is strong also where nobody can walk. An editor may see it the other way.
+- **The coasts of 54/2.** Only the part beside 54/3 is checked against data. The rest lies outside this map's data and the game map, and south of about y 1300 the west coast is assumed. The decorator says that two tunnels of other maps, at about (430-500, 880-980) and (535-620, 970-1040), lie under what is sea here. No player goes wrong by it, so I did not raise it.
+- **Dashed or solid sides of passages.** Some pairs still differ, between 54/1 and 54/4, 54/2 and 54/6, 54/3 and 54/9, 54/5 and 54/10, 54/6 and 54/10, and at (992, 970) of 54/7 towards 54/11. I did not check all of them for rock over the way. All are open and in line.
+- **Reefs nobody can reach (54/1, 54/11).** Judged by the geometry, not walked in the game.
