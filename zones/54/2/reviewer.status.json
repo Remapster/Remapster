@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -142,7 +142,32 @@
    "new_remarks": [
     "decorator:assumed-coast"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c4e0f17ec92fb6ca5afd6572840dcad29bd4936e",
+      "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+      "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414",
+      "map.svg": "c74aa8643584bab67a90c52601be0154b2e80d5a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-11/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "floor-3 runs past the exit farther than the game map and curls back east"
+      }
+     ],
+     "remarks": {
+      "decorator:assumed-coast": "9874572ab5dd"
+     }
+    }
+   ],
    "redo": [
     "decorator",
     "compose"
@@ -150,7 +175,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:assumed-coast"
+    ],
+    "remarks": {
+     "decorator:assumed-coast": "9874572ab5dd"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+      "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+      "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+     },
+     "cartographer": {
+      "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+      "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+      "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+      "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+      "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4b1cda32808f9b0fc17dd0945072f73cf7b3007b",
+      "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+      "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+      "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+      "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+      "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+      "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -188,6 +246,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 3 started: feedback changed since the last loop; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
