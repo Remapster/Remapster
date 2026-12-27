@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -76,7 +76,38 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #423",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d3c1daf0af7ae4a9d305528a8d4d3021079ac40c",
+      "drawing.svg": "34c4c3903c1f5254f1d15154de3782600a89a3f4",
+      "labels.json": "64a62e2a8730d7630887feb6231ecfbaa580fee6",
+      "map.svg": "d854969bc69ecec452da634fd5fa9ad03cece2b9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "G-8/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The statue ring crowds the main arch into the hall"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "I-8/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The narrow door shows as wide as its corridor"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -89,7 +120,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+      "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+      "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+     },
+     "cartographer": {
+      "edges.geojson": "ec0b0db3ad5fb9643578264e036d12c3a77fd425",
+      "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+      "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+      "trim.json": "ee5ca2d8ee6d965a501284daf2661bff5f1ea413",
+      "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+     },
+     "decorator": {
+      "drawing.svg": "34c4c3903c1f5254f1d15154de3782600a89a3f4",
+      "edges.geojson": "ec0b0db3ad5fb9643578264e036d12c3a77fd425",
+      "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+      "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+      "trim.json": "ee5ca2d8ee6d965a501284daf2661bff5f1ea413",
+      "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -112,6 +171,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 2 started: regeneration ticket #423; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
