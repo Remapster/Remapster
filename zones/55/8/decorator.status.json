@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5aa5c18eecd62f367f31ba6dcbaf20a663543fe4",
+    "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+    "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+    "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+    "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+    "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stern-stairs-side",
+   "text": "The broken flight to the stern deck lies right of the mast, looking to the stern, on the north, east and west wrecks; only on the south wreck is it on the left. The brief says left for all four. The stairs are drawn where the texture and the 3D view show them. The floor needs no change.",
+   "applies_to": {
+    "box": [
+     1188,
+     870,
+     1196,
+     880
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-open-side",
+   "text": "No sea is drawn east and north of the north-east shore or south of the caves in the south: the data is empty there, but caves run under that ground and the game map shows no water. The coast goes on at half strength in its true shape, taken from the 3D view of the whole zone, a little past where the game map lets it fade.",
+   "applies_to": {
+    "box": [
+     1150,
+     540,
+     1400,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "other-maps-land",
+   "text": "In the zone's data, land of the neighbouring maps stands in the sea north-west, west and south-east of this map. The game map of this map shows open sea there, so that land is left out.",
+   "applies_to": {
+    "box": [
+     600,
+     480,
+     960,
+     880
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-arrows",
+   "text": "Four one-way arrows stand at the drops to the shores that the brief calls reachable only by dropping off a mound, and at the drop to the south shore. The other mound ledges have none: the arrow is 112 px long and does not fit there, or would touch another arrow. This includes the small shore west of the south mound. That people can really drop there is taken from the brief and the heights, not tried in the game.",
+   "applies_to": {
+    "box": [
+     840,
+     780,
+     1280,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "There are no labels: the game map prints only the title, and the map has no exits to other zones.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5aa5c18eecd62f367f31ba6dcbaf20a663543fe4",
+    "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+    "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+    "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+    "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+    "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+   },
+   "outputs": {
+    "decor.svg": "d2c14a810ff8eb007e8ceebd2f4ba281564bb70c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
