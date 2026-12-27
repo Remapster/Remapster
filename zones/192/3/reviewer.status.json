@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d54381330f5a7f9fc920b5ff180e1bc5dd5e7828",
+      "drawing.svg": "1af9a78964b9f555a476207c666a36d92d34c274",
+      "labels.json": "f50bd9ec0ddecfcd2e582d3fddcd5ae0560a3808",
+      "map.svg": "5d86bf79d529911eda1f5600154e3958f5055673"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The name Rose Tower is missing under the title"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-8/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A wall stands across both ways to 192/4 in 3D"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "da238f0205899c1236155b5abea0921d438d42e7",
+      "frame.json": "d1c68dc034cadf628b911df363c5278a722dd7d3",
+      "walkable.geojson": "b2b38c6127c8efe84dc3f02f78dddb65ca7711da"
+     },
+     "cartographer": {
+      "edges.geojson": "df404cafec370cadf06d58a3e754d0e43f47bdfd",
+      "features.geojson": "da238f0205899c1236155b5abea0921d438d42e7",
+      "frame.json": "d1c68dc034cadf628b911df363c5278a722dd7d3",
+      "trim.json": "c54fed1527f770b14439af5ae49898abbba9b215",
+      "walkable.geojson": "b2b38c6127c8efe84dc3f02f78dddb65ca7711da"
+     },
+     "decorator": {
+      "drawing.svg": "1af9a78964b9f555a476207c666a36d92d34c274",
+      "edges.geojson": "df404cafec370cadf06d58a3e754d0e43f47bdfd",
+      "features.geojson": "da238f0205899c1236155b5abea0921d438d42e7",
+      "frame.json": "d1c68dc034cadf628b911df363c5278a722dd7d3",
+      "trim.json": "c54fed1527f770b14439af5ae49898abbba9b215",
+      "walkable.geojson": "b2b38c6127c8efe84dc3f02f78dddb65ca7711da"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
