@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "169/1",
- "next_id": 11,
+ "next_id": 14,
  "rounds": [
   {
    "loop": 1,
@@ -498,6 +498,106 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F011",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1049,
+    1050,
+    1062,
+    1062
+   ],
+   "ids": [
+    "wall-t09938",
+    "wall-t7aa8c"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The pillars of two round rooms are octagons here and circles on map 2",
+   "text": "wall-t09938 (round room at 1056,1056) and wall-t7aa8c (round room at 672,1120) draw the pillar as an eight-sided wall. Map 169/2 draws the same pillar in seven round rooms as a circle of 6 px radius, a landmark by the decorator. In 3D it is the same round stone pillar on both maps. Z-01 asks for one drawing. Right: take out these two outlines and keep plain floor there, as the decorator draws the circles. Also in: E-9.",
+   "status": "open"
+  },
+  {
+   "id": "F012",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1049,
+    1050,
+    1062,
+    1062
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Draw the pillars of the two round rooms as on map 2",
+   "text": "Map 169/2 draws the pillar in the middle of its round rooms as a circle: rm-f-paper with rm-s-building, radius 6, on landmarks (pillar.north there). Here the cartographer's wall-t09938 and wall-t7aa8c are octagons, and there is a finding to take them out. Right: the same circle at (1056, 1056) and at (672, 1120). Also in: E-9.",
+   "status": "open"
+  },
+  {
+   "id": "F013",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    734,
+    1112,
+    802,
+    1128
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The hall's middle channel has no step lines, the same hall on map 2 has them",
+   "text": "The great hall here and the west hall of map 169/2 are the same building: the height maps show the same low, broad steps down to the bridge in the middle channel. Map 2 draws them (stair.west-hall-bed.1 to .4), this map draws none. Right: the same four lines across the channel, at x 755, 759, 777 and 781, from y 1112 to 1128. Map 2 also has two such lines at the lower end of each canal bed (stair.bed-west.1 and .2 and the like), and map 1 has none there: its height map shows the steps at the end of the west canal, at x 1069 and 1073. Look at the ends of the other canals too. Also in: H-9.",
+   "status": "open"
   }
  ]
 }
