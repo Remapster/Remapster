@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/15",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -80,6 +80,38 @@
     "H-9": "the two short ways south start at the openings and fade out evenly; south wall stays whole beside them"
    },
    "summary": "The hall now reads as it is: both side stairs lead to one walk along the south wall, over the pit, with two ways out to map 9/14. Walls join, every way is open and nothing is left to fix."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:46Z",
+   "reviewed": {
+    "decor.svg": "214885cd713de6b18cae94ba10d4f6a04e320eda",
+    "drawing.svg": "ce24f215793d594db5c32cc38f159ddb67d4208e",
+    "labels.json": "8518f865401f85eae02ffc17d1001163c0aee4fb",
+    "map.svg": "715152e86db774e38108a0601b117428297dd375"
+   },
+   "coverage": {
+    "F-6": "north-west room and corridor closed and joined, stairs thin and faint; clean",
+    "G-6": "both west rooms closed but for their ways east, walls straight and joined; clean",
+    "F-7": "stair flights run inside the walls, corridor open; door _i99 has its narrow gap; clean",
+    "G-7": "pits filled up to their lines, bridge to the lift stays floor, turned label clear of the walls with its leader to the platform; the way to 9/13 listed at (906, 914) is solid wall in the 3D view",
+    "H-6": "rooms joined by true-width necks and one narrow doorway, both ways south into the hall open; clean",
+    "I-6": "two narrow doorways as in the data, room and corridor south closed and joined; clean",
+    "H-7": "stage plain floor between two filled pits, lines all round, both north ways open; the drops listed here are piers down in the pit",
+    "I-7": "east lift bridge and corridor open to each other, pits filled to the line; leader crosses only the hall wall; the way to 9/13 listed at (1145, 927) is solid wall in the 3D view",
+    "J-6": "two rooms with their neck and the narrow doorway east, corridor walls join at both corners; clean",
+    "J-7": "corridor with two faint flights between closed side walls; clean",
+    "E-7": "bare paper; only the tip of the stair corridor's wall reaches in from E-8",
+    "E-8": "stair corridor darkens as it goes down; its open end is where the data stops, but both walls are cut off square",
+    "F-8": "crossing right: upper corridor solid, lower walls dashed; the upper floor changes tone at x 819 though it is level",
+    "I-8": "side stair, landing and walk are one floor along the pit's closed line; the east passage fades out with its walls",
+    "J-8": "corridor corner closed, flight faint, way west open; clean",
+    "G-8": "side stair, landing and pit line right; the west passage fades out before the hall, its floor a little lighter than the corridor it goes on from",
+    "H-8": "stage, pit and parapet closed; the four 1.2 yalm drops listed at the stage are the posts beside its stairs and need no line; both ways south open",
+    "H-9": "two short ways south fade out with their walls; clean"
+   },
+   "summary": "The map now follows the style guide of today: built walls joined and straight, the hall's pit filled to its line, lifts as plain platforms named Elevator, stairs faint, every way open. Rooms, corridors and hall match the data and the game map. Only two small blemishes are left, both for compose."
   }
  ],
  "findings": [
@@ -160,6 +192,69 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The walk is one floor from stair to stair, the parapet closes off the pit from x 933 to 1115, and the south wall opens at both passages with a short way that fades out. Nothing ends bare over the pit any more, and the hall's walls did not fade."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "F-8/d1",
+   "box": [
+    808,
+    979,
+    896,
+    1005
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The upper west corridor changes tone where it crosses the lower one",
+   "text": "The upper corridor is level at about -16 on both sides of x 819, but floor-3 and the way past it, floor-4, come out lighter (#f3e0b2) than floor-2 west of them (#f1daa4), with a straight seam at x 819. The mirrored east corridor, at the same height, is plain up to its fade. On flat floor the tone is even (H-01), and a long climb goes from shade to shade (H-02): floor-2 climbs from -48 to -16 and stays plain. Right is one tone across the seam, and the same tone at the same height in the east. The cartographer tried other tone heights and it did not change. Also in: G-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "E-8/d1",
+   "box": [
+    688,
+    955,
+    722,
+    990
+   ],
+   "ids": [
+    "wall-t063f7",
+    "wall-t09d01"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The stair corridor's walls are cut off square at its open end",
+   "text": "The corridor rightly ends open at y 960, where the data stops (F-04). Its two side walls end there at full width, cut off square. This is no door or opening in a wall, and nothing lies beyond, so by W-10 and the picture of F-04 both ends should taper to a point over their last 28 px. wall-t09d01 ends 6 px from wall-t5040c, which runs beside it and does not join it. Leave the end open and the floor as it is.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
