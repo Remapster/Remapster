@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/5",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -46,6 +46,28 @@
     "I-9": "unchanged: corridor turns and joins the walkway and the gallery, clear"
    },
    "summary": "The map is true to the data and follows the game's own map, and all three open findings are fixed: the round hall's lines join cleanly, the stairs from 9/6 reach the east gallery, and the lift is drawn and named. Only the faint floor at the head of those stairs is left, a low point for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:45Z",
+   "reviewed": {
+    "decor.svg": "03125b2cc404783e1f75362ffdcaac9a8a703c97",
+    "drawing.svg": "f4c8e91eb4aa99e492348fee6b402003d844b67e",
+    "labels.json": "4029e935ee9d0722eba47df85cfe36eacfedd4a7",
+    "map.svg": "1d3e030e019d1a2f2aa2058ba97534578b3c5e98"
+   },
+   "coverage": {
+    "G-7": "corridor to 9/6: walls and floor run on west and fade, end open, flight drawn faint; clean",
+    "H-7": "corridor turns south with full-width joins, true width; Elevator stands clear on bare paper; clean",
+    "G-8": "north-west room, stand with its flight and device, the hole filled up to its line with floor below in 3D, all ways open; _i9y is the device, no door; clean",
+    "H-8": "shaft filled as a pit, landing, causeway and ring light, mouth open; the leader crosses the platform and the hall's one closed line at clear angles, fine; the inner circle of the lift is one ring too many",
+    "G-9": "corridor from the west gallery to the south room, straight, joins and both ends right; clean",
+    "H-9": "south hole filled to its line, small drop hole at its true place and size, both rooms open at their doors; the way reach names at (1068, 1095) is a wall top; clean",
+    "I-8": "hole's line closes the lower flight of the stairs from 9/6; gallery and both rooms are right, the four drops listed in the north-east room lie inside a room and need no line",
+    "I-9": "corridor bend with its gap at the south gallery and gate _i96 open; clean"
+   },
+   "summary": "The map has what the ticket asks for: built walls that join, laid floor, a filled pit round the lift, four filled holes, the open and fading corridor to 9/6 and the name Elevator. One way is shut: the stairs from 9/6 beside the east gallery end at a closed line. The lift itself is drawn with one ring too many."
   }
  ],
  "findings": [
@@ -224,7 +246,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The floor at the head of the stairs is hardly visible",
@@ -232,6 +254,74 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-16 is now full floor in the gallery's own tone, with treads and no step in tone at x 1133; that its landing is closed is a new finding"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "I-8/a1",
+   "box": [
+    1095,
+    966,
+    1133,
+    1010
+   ],
+   "ids": [
+    "wall-te849f",
+    "floor-16"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "wall-te849f closes the stairs from 9/6 at their landing",
+   "text": "The stairs from 9/6 have two flights. One goes down west from the gallery along the north wall to a landing in the north-west corner, about x 1095 to 1108. The second goes on down south from that landing, along the west wall. In 3D (mg view with --of zone, at 1113,1050, height 8, yaw 0, pitch -45) the landing is open to it. On the map the top edge of wall-te849f runs from (1095, 980) to (1133, 980), so it crosses the head of the second flight, and floor-16 has a line on every side but the gallery's: the stairs lead into a closed box, and the passage to 9/6 looks shut (E-01, W-04). Right: no line between the landing and the second flight, about x 1095 to 1108 at y 980. The line at y 980 stays from about x 1108 to 1133, where the first flight has its parapet. One way to do it: let the stairs' floor turn south with the second flight, and take the hole's closed outline round its east side, so that the hole stays filled; then no line lies across the head of the flight. Measure how far down the flight is to be shown, and tell the decorator where its treads are. If compose cannot keep the hole closed with the way open at its lower end, say so in a handoff. The west wall at x 1095, the opening at the gallery (F002) and the rest of the hole are right.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "H-8/c3",
+   "box": [
+    1010,
+    1010,
+    1038,
+    1038
+   ],
+   "ids": [
+    "lift-platform"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The circle lift-platform is one ring too many",
+   "text": "The lift is now drawn as three rings inside each other: the edge of the stone ring, the lift's opening wall-tb7847 (radius 14) and lift-platform (radius 8). It reads as a target, not as a platform. The brief gives the lift a width of 8 yalms, about 13 px in radius, so the opening's line already shows its true size, and the smaller circle stands for nothing in the data. E-10 asks for a plain platform with the label. Right: leave out lift-platform; the disc inside wall-tb7847 is the platform, and the leader's dot stays in its middle. F003 asked for this circle before the opening had a line. If the circle has to stay to match the lift on 9/7 (Z-01), say so.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",

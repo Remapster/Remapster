@@ -1,9 +1,19 @@
-# Notes, second look at map 9/5 (after the zone review)
+# Review r0 of map 9/5 (Pso'Xja), regeneration ticket
 
-- F001, F002 and F003 are fixed.
-- One new low finding, for compose: the floor at the head of the stairs from 9/6 (I-8) is very faint.
-- The label Lift stands above the round hall, 65 px from the platform, without a leader. It reads as the hall's name; a person may prefer it closer to the platform.
-- The round hall differs from the game's map on purpose: the game fills the whole circle as floor, this map leaves the lift shaft open. The data supports it.
-- Not in the game's map, but in the data: the stairs to the east gallery, the two stands with their devices, the drop hole and its arrow.
-- Reports looked at and judged fine: door _i9y (the device on the west stand), the way to 9/6 at (1068, 1095) (solid wall in 3D), and the loose end at (1108, 980) (the stair's parapet).
-- The crops of map.svg show no title banner and no compass, which the game's map has. Taken for part of the frame; no finding raised.
+The map follows the style guide of today in walls, floors, passages, holes and pit, and label. Two findings are new; F004 is fixed.
+
+- Medium, cartographer: the stairs from 9/6 beside the east gallery end at a closed line. In 3D a second flight goes on down south from their landing.
+- Low, decorator: the lift has one ring too many.
+
+## Unsure
+
+- How the second flight can end open while the hole's outline stays closed. The cartographer reports that compose cut the outline open when the stairs' floor was in context. It may need a change in compose.
+- How far south the second flight runs: seen in 3D, not measured.
+- Whether the lift's inner circle should stay to match 9/7. F003 asked for it, before the lift's opening had a line. I cannot see 9/7's drawing from here.
+- The other maps with a lift may still say Lift where this one says Elevator (E-10, Z-01), by the decorator's handoff. That is for the zone review.
+
+## Looked at and judged fine
+
+- The south and west holes: 3D shows floor below them on the zone's other maps, so they are holes and not pits.
+- The leader of Elevator, reported for two lines: it crosses the lift's own circle and the hall's one closed line, at clear angles.
+- Door _i9y (the device on the north-west stand), the way at (1068, 1095) (a wall top), and four drops in the north-east room (inside a room, W-05).
