@@ -1,0 +1,108 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exits-opened",
+   "text": "The trim opens every roofed exit but one. In px: the city gate passage to Southern San d'Oria, (852, 736) to (880, 784); the arch in the city wall to West Ronfaure at (784, 880); the rock tunnel to King Ranperre's Tomb, (1325, 1455) to (1333, 1488); the rock tunnel to Ranguemont Pass, (1448, 448) to (1462, 470). Leave the wall open at each, also where a traced line still runs over it. The bare strips beside the two tunnels are rock cut away, not floor. Not opened: the arch in the ruined wall to King Ranperre's Tomb at (960, 1424), about 4 px wide. Its wall top still covers it and the traced line runs across: open the wall there. Cutting it made the tracer lose about 32 px of real wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "land-past-west-exits",
+   "text": "The data counts the ground west of the two West Ronfaure exits as reached, since its floor runs on through them. It lies past the zone lines: west of the city wall at px x 776, and west of the zone line at px (845, 1152). The trim shows it, but the game map draws none of it beyond the short ways out. It belongs to the way past an exit, not to this map's main floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-of-ruined-wall",
+   "text": "The long ruined wall runs along px y 1424, with the exit arch at px x 960. The game map draws this wall and also some land south of it, so the trim keeps that land. The data has more ground there than the game map draws, down to px y 1568.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "watchtowers",
+   "text": "Two watchtowers, at px (1200, 623) and (1328, 1423), are cut above their ground floor. The data counts that floor as reached and a ladder was seen inside the north one. The north tower's door faces south, the south tower's seems to face north. The game map draws each as a small dark square: keep them as buildings in these places.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees-removed",
+   "text": "The trim removes all the trees of the wood, which the game map draws as tree signs: their crowns hid over a third of the floor. The untrimmed view shows where the wood is dense.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-bridges",
+   "text": "Nothing on level 1 is a bridge. P3 at px (1325, 1456) is the hillside over the tunnel to King Ranperre's Tomb; the trim cuts a strip out of it. The narrow pieces at px (940, 1424) and (980, 1424) are the top of the ruined wall, the one at px (1168, 1303) lies on the river bank. Draw no floor-L1 for them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-crossings",
+   "text": "The river bed is nearly black in the texture. Trails cross it on small flat slabs, for instance at px (1008, 944) and (1132, 1168). They are floor of level 0, with water on both sides; walkable.floor-L0.png shows the other gaps in the river.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   },
+   "outputs": {
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877"
+   }
+  }
+ ]
+}
