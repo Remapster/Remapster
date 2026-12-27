@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/5",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -33,6 +33,31 @@
     "H-9": "ledge-2 and ledge-4 stop short of the wall though the step reaches it; walls and tunnel are right"
    },
    "summary": "A clear map with true shapes: both caverns, the tunnel between them, the door and the two passages are right and open. The ledges on the way down to the south cavern stop short of a wall where the step runs on, so the map shows ways round that are not there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:19Z",
+   "reviewed": {
+    "decor.svg": "188ca57059d28f9ca9b0a4f38fee0dd12921c6b3",
+    "drawing.svg": "08e0c7a6e4fffc18dca92719fe9c4563edf4dea9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "755ac06a362edc8bc93052b8848ee10b1129c9cc"
+   },
+   "coverage": {
+    "H-7": "bend unchanged, walls join; clean",
+    "I-7": "door opening unchanged and open; clean",
+    "H-8": "ledge-1 follows its step to the end now, but stops blunt just short of the wall (low)",
+    "I-8": "outer wall unchanged; clean",
+    "F-9": "shelf has its two ledges with the slope open between them, the passage stays open; clean",
+    "G-9": "north wall of the tunnel, ledge-ta100d.2 meets it cleanly to the west; clean",
+    "H-9": "ledges 2, 3 and 4 reach the walls; the arrow crosses two of them and its head lies on clear floor; lint's gap at ledge-3 is closed in the finished map",
+    "F-10": "unchanged; clean",
+    "G-10": "unchanged; clean",
+    "H-10": "unchanged, open to the tunnel; clean",
+    "I-10": "unchanged; clean"
+   },
+   "summary": "The way down to the south cavern now reads as it is: four steps from wall to wall and one red arrow down. Both caverns, the door and the two passages are right and open. One small blemish is left, a narrow gap at the end of ledge-1."
   }
  ],
  "findings": [
@@ -53,7 +78,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-2 and ledge-4 stop short of the wall, but the step runs on to it",
@@ -78,6 +103,13 @@
       "ledge-3",
       "ledge-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-2 ends on wall-t78e15 and ledge-4 on wall-tefec8, as the steps in the height map do; ledge-1 follows its step to the end. Lengthening ledge-3 is right too: at x 1030 the ground drops 1.7 yalm within 2 px. The small gap left at ledge-1 is a finding of its own."
     }
    ]
   },
@@ -93,7 +125,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow on the way down to the south cavern",
@@ -115,6 +147,13 @@
      "changed": [
       "oneway.tunnel"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One arrow points down the tunnel to the south, its tail above ledge-3, its head on clear floor below ledge-4. One for all four steps is enough here."
     }
    ]
   },
@@ -133,7 +172,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shelf in the bend of the southwest tunnel has no line at its edge",
@@ -156,6 +195,43 @@
       "ledge-ta100d.1",
       "ledge-ta100d.2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shelf has a ledge on its west and on its south side, on the steps of the height map, and the slope between them is open."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "H-8/d4",
+   "box": [
+    1064,
+    1074,
+    1080,
+    1092
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "ledge-1 ends blunt, a narrow gap short of the wall",
+   "text": "The east end of ledge-1 at (1071, 1084) stops 3.6 px from wall-tefec8. In the finished map it is a round, full-width end with a thin gap to the wall beside it, which is neither joined nor open (W-04, W-10). The end point came from my own text in F001, which was too exact: the slope left there is only 2 or 3 px wide, no way for anyone. Right: let ledge-1 end on wall-tefec8, for instance at a shared point near (1075, 1088).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
