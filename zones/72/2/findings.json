@@ -59,6 +59,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Fixed in the floorplan, not by me: the cartographer drew both columns for F006, as wall-tde62f and wall-t62f72. I added no circles, as they would lie on top of those. The two are therefore dark small outlines, not brown circles like the four columns of the hall."
     }
    ]
   },
@@ -77,6 +84,18 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The pond fill is gone; the three discs are plain rm-s-decoration rings, same place and size. The ids still end in -water.",
+     "changed": [
+      "basin-north-water",
+      "basin-west-water",
+      "basin-east-water"
      ]
     }
    ],
@@ -115,6 +134,16 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow is there, west of the balcony, in its own size, tail on the hall and head on the low court. It leans to the upper left (rotated by -122 degrees) and does not point straight up: straight up it would run over the western platform or the new column wall-tde62f. For the same reason its anchor (1004, 947) lies south of the edge; the shaft crosses the ledge at about x 992. By calculation it keeps about 2 px from every other line; only its soft border touches some.",
+     "changed": [
+      "one-way-north-ledge"
+     ]
     }
    ],
    "role": "decorator",
@@ -149,6 +178,18 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three squares have the rm-s-decoration outline and keep their paper fill.",
+     "changed": [
+      "basin-north",
+      "basin-west",
+      "basin-east"
      ]
     }
    ],
@@ -186,6 +227,21 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All six lines run from x 1014 to 1034.",
+     "changed": [
+      "stair-south-1",
+      "stair-south-2",
+      "stair-south-3",
+      "stair-south-4",
+      "stair-south-5",
+      "stair-south-6"
      ]
     }
    ],
