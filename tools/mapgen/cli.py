@@ -37,7 +37,8 @@ the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
 run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps the editors' feedback, the findings and the places of the labels,
 `stop <map>` ends a run's session on purpose, `doctor` says what this machine lacks for a run, `install [fonts] [rsvg] [recast]`
-downloads and installs what needs no administrator (docs/mapgen/INSTALL.md), and `config` shows mapgen's settings and who has the slots. Writes under the work root,
+downloads and installs what needs no administrator (docs/mapgen/INSTALL.md), and `config` shows mapgen's settings and who has the slots. `edit [<map> ...]` opens the map
+editor in the browser, for labels, title and compass (docs/mapgen/EDITOR.md, `edit -h`). Writes under the work root,
 zones/, plus the generated section of zones/<zone>/<id>/ornaments.json for maps with a settings
 file. The FFXI install comes from --client, $FFXI_DIR or local.settings.json (tools/mapgen/README.md).
 """
@@ -385,13 +386,16 @@ def main(argv=None):
     if argv[:1] == ['ui']:
         from . import ui
         return ui.main(argv[1:])
+    if argv[:1] == ['edit']:
+        from . import edit
+        return edit.main(argv[1:])
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
     p.add_argument('stage', metavar='command', choices=STAGES + ['setup', 'debrief', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'picture', 'feedback', 'stale', 'workdir',
-                                                'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
+                                                'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui', 'edit',
                                                 'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon', 'build', 'patch', 'alternates', 'q'],
-                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; compose-addon: see `compose-addon -h`; build, patch: an alternate\'s files, see `build -h`; alternates: see `alternates -h`; q: regeneration tickets, see `q -h`; trim: see `trim -h` (the '
+                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; edit: the map editor, see `edit -h`; compose-addon: see `compose-addon -h`; build, patch: an alternate\'s files, see `build -h`; alternates: see `alternates -h`; q: regeneration tickets, see `q -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='feedback: optionally `approve`, `pending` or `add` first; a map: <zone> (its one map) or <zone>/<the game\'s number>; <zone>_<n> is the map with Remapster number n (regress: '
                    f'default {",".join(REGRESS)})')

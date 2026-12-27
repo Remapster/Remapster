@@ -1,0 +1,374 @@
+"""The state of the map editor (`mg edit`): a map's files as one document, and back (docs/mapgen/EDITOR.md). No HTTP in it.
+
+    read(bundle)                   -> (state, files): what the page edits, and the hash of each file it came from
+    save(bundle, state, base)      writes the files of a state; Behind when one of them is no longer as the base has it
+    rebase(state, base, now)       a person's changes brought onto files that changed meanwhile
+
+The files are written so that git shows what a person changed and nothing else. labels.json has several layouts (the indent, sorted
+keys or not, a line end at the end): `rewrite` finds the one that gives the old file and keeps it. The page's JavaScript turns 15.0
+into 15, so a value that is equal keeps the form that the file has (`as_was`).
+
+PARTS says which file holds which keys of the state. A later part of the editor adds its own there, from a file of its own. A key
+that no part has goes through drafts and rebase as it is, and is not saved.
+
+Drafts are what a person changed and has not saved, one file per map in build/edit/drafts/. None is ever deleted when it is put away:
+the last OLD of each map are in drafts/old/.
+"""
+import copy
+import glob
+import hashlib
+import json
+import os
+import re
+import tempfile
+import time
+from types import SimpleNamespace
+
+from . import alternate, compass, osys, zonefile
+from . import title as T
+from .bundle import Bundle
+from .imgio import atomic_write, json_text
+
+FOLDER = 'build/edit'                       # of the checkout, whatever workDir says: two checkouts never share a draft
+OLD = 20                                    # drafts of a map that are kept after they were saved or dropped
+FROM = '_from'                              # on an entry that compose would draw by itself: where it is from
+MARK = 'by_hand'
+FORMATS = [{'indent': i, 'sort_keys': s, 'ensure_ascii': a} for a in (False, True) for s in (True, False) for i in (2, 1, 4, None)]
+
+
+class Wrong(Exception):
+    """What a person has to be told, as a sentence."""
+
+
+class Behind(Wrong):
+    """Files that are no longer as the changes began from them."""
+    def __init__(self, files):
+        super().__init__(f'{" and ".join(files)} changed since you began. Nothing was saved, and your changes are still there.')
+        self.files = files
+
+
+def folder(repo, *parts):
+    return os.path.join(repo, *FOLDER.split('/'), *parts)
+
+
+def flat(key):
+    """'230-0' of '230/0': a map's name in a file name."""
+    return key.replace('/', '-')
+
+
+def stamp():
+    return time.strftime('%Y-%m-%dT%H:%M:%S')
+
+
+# ---- files as they were ---------------------------------------------------------------------------------------------------
+
+def data_of(path):
+    """A file's bytes, None when it is not there."""
+    try:
+        with open(path, 'rb') as fh:
+            return fh.read()
+    except FileNotFoundError:
+        return None
+
+
+def sha(data):
+    return None if data is None else hashlib.sha256(data).hexdigest()[:16]
+
+
+def parsed(name, data):
+    try:
+        return json.loads(data)
+    except ValueError as e:
+        raise Wrong(f'{name} cannot be read: {e}') from None
+
+
+def as_was(old, new):
+    """`new` with every value that equals the old one in the old one's form (15.0 for 15), and the keys in the old order."""
+    if isinstance(old, dict) and isinstance(new, dict):
+        return {**{k: as_was(old[k], new[k]) for k in old if k in new}, **{k: v for k, v in new.items() if k not in old}}
+    if isinstance(old, list) and isinstance(new, list):
+        return [as_was(a, b) for a, b in zip(old, new)] + new[len(old):]
+    return old if type(old) is not bool and type(new) is not bool and old == new else new
+
+
+def rewrite(data, doc):
+    """The bytes of a changed document in the layout of the old file's bytes `data` (None: a new file). One that is laid out by hand
+    gets the layout of the tools when something in it changed."""
+    if data is None:
+        return json_text(doc).encode('utf-8')
+    old = json.loads(data)
+    if json.dumps(old) == json.dumps(doc):
+        return data
+    ends = data[len(data.rstrip()):]
+    for how in FORMATS:
+        if json.dumps(old, **how).encode('utf-8') + ends == data:
+            return json.dumps(doc, **how).encode('utf-8') + ends
+    return (json.dumps(doc, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+
+
+# ---- the parts of a state -------------------------------------------------------------------------------------------------
+
+def exits_of(bundle, labels):
+    """The exit labels that compose draws on a map by itself, beyond those of labels.json (a dict), each marked with FROM."""
+    from . import compose, sandbox
+    doc = sandbox.exits_doc(bundle, bundle.repo)
+    if not doc['exits']:
+        return []
+    got, added = compose.exit_labels(labels, sandbox._px_exits(doc, bundle.frame(), bundle.repo))
+    return [{**e, FROM: 'exits'} for e in got['labels'] if e.get('id') in added]
+
+
+class Labels:
+    """labels.json: `labels` and `removed`."""
+    files, keys = ('labels.json',), ('labels', 'removed')
+
+    @staticmethod
+    def load(bundle, data):
+        doc = parsed('labels.json', data['labels.json']) if data['labels.json'] else {}
+        labels, removed = doc.get('labels', []), doc.get('removed', [])
+        gone = {e.get('id') for e in removed}
+        return {'labels': labels + [e for e in exits_of(bundle, {'labels': labels}) if e['id'] not in gone], 'removed': removed}
+
+    @staticmethod
+    def save(bundle, data, state):
+        old = parsed('labels.json', data['labels.json']) if data['labels.json'] else {'labels': [], 'units': 'px'}
+        was, was_gone = ({e['id']: e for e in old.get(k, []) if 'id' in e} for k in ('labels', 'removed'))
+        mine = [e for e in state.get('labels', []) if FROM not in e]
+        gone = [{k: v for k, v in e.items() if k != FROM} for e in state.get('removed', [])]
+        _check(mine + gone)
+        labels = []
+        for e in mine:
+            before = was.get(e['id'])
+            if before is None or e != before:
+                e = as_was(before or was_gone.get(e['id'], {}), {**e, MARK: True})
+            labels.append(before if e == before else e)
+        doc = {**old, 'labels': labels, 'removed': [as_was(was_gone.get(e['id']) or was.get(e['id'], {}), e) for e in gone]}
+        if not gone:
+            del doc['removed']
+        return {'labels.json': rewrite(data['labels.json'], doc)}
+
+
+def _check(entries):
+    """Wrong when the entries cannot be a labels.json: every one needs an id of its own, a type and a place."""
+    seen = set()
+    for e in entries:
+        if not isinstance(e, dict) or not isinstance(e.get('id'), str) or not e['id'] or not isinstance(e.get('type'), str) or \
+                not isinstance(e.get('anchor'), dict) or not isinstance(e.get('label'), dict):
+            raise Wrong(f'A label is not complete: {json.dumps(e)[:120]}')
+        if e['id'] in seen:
+            raise Wrong(f'Two labels have the id {e["id"]}.')
+        seen.add(e['id'])
+
+
+class Ornament:
+    """title.json or compass.json: `by_hand` is the key of the state."""
+    def __init__(self, key, module):
+        self.key, self.read, self.keys, self.files = key, module.read, (key,), (module.FILE,)
+
+    def load(self, bundle, data):
+        data = data[self.files[0]]
+        return {} if data is None else {self.key: parsed(self.files[0], data).get('by_hand', {})}
+
+    def save(self, bundle, data, state):
+        name, hand = self.files[0], state.get(self.key)
+        if data[name] is None:
+            if hand:
+                raise Wrong(f'This map has no {name}, so its {self.key} cannot be changed.')
+            return {}
+        if hand is None:
+            return {}
+        doc = parsed(name, data[name])
+        new = rewrite(data[name], {**doc, 'by_hand': as_was(doc.get('by_hand', {}), hand)})
+        with tempfile.TemporaryDirectory() as tmp:     # compose's own reader says what is wrong with it, before it is there
+            with open(os.path.join(tmp, name), 'wb') as fh:
+                fh.write(new)
+            try:
+                self.read(SimpleNamespace(zone=tmp))
+            except SystemExit as e:
+                raise Wrong(str(e).replace(tmp + os.sep, '')) from None
+        return {name: new}
+
+
+# Each has `files`, `keys`, load(bundle, {file: its bytes or None}) -> its keys, and save(bundle, the same, state) -> {file: new bytes}
+PARTS = [Labels, Ornament('title', T), Ornament('compass', compass)]
+
+
+def _data(bundle):
+    return {n: data_of(os.path.join(bundle.zone, n)) for part in PARTS for n in part.files}
+
+
+def hashes(bundle):
+    return {n: sha(d) for n, d in _data(bundle).items()}
+
+
+def read(bundle):
+    """{"files": {name: hash or None}, "state": the state}: a Base (EDITOR.md) of the map's files as they are."""
+    data, state = _data(bundle), {}
+    for part in PARTS:
+        state.update(part.load(bundle, data))
+    return {'files': {n: sha(d) for n, d in data.items()}, 'state': state}
+
+
+def generated(bundle):
+    """{title, compass}: what the tools worked out for them, where there is a file."""
+    out = {}
+    for part in PARTS:
+        if isinstance(part, Ornament):
+            data = data_of(os.path.join(bundle.zone, part.files[0]))
+            if data:
+                out[part.key] = parsed(part.files[0], data).get('generated', {})
+    return out
+
+
+def behind(bundle, base):
+    """The files that are not as the base has them. One that the base does not name counts as it was not there."""
+    was = (base or {}).get('files') or {}
+    return [n for n, h in hashes(bundle).items() if h != was.get(n)]
+
+
+def lock(bundle):
+    """One save at a time of a map, of this server or another process."""
+    return osys.lock(folder(bundle.repo, 'locks', flat(bundle.map)))
+
+
+def save(bundle, state, base):
+    """Write the files that the state changes. Returns their names. Behind, with nothing written, when the files are not the base's."""
+    with lock(bundle):
+        late = behind(bundle, base)
+        if late:
+            raise Behind(late)
+        try:
+            alternate.ready(bundle)               # first: what it would stop at, it says before anything is written
+            data, new = _data(bundle), {}
+            for part in PARTS:
+                new.update(part.save(bundle, data, state))
+            new = {n: d for n, d in new.items() if d != data[n]}
+            for n, d in new.items():
+                atomic_write(os.path.join(bundle.zone, n), d)
+            alternate.ready(bundle)               # an alternate's drawing.svg and decor.svg are in git as its patch
+        except SystemExit as e:
+            raise Wrong(str(e)) from None
+        return list(new)
+
+
+# ---- a draft on changed files ----------------------------------------------------------------------------------------------
+
+def _plain(e):
+    """An entry without the marks that say who has it."""
+    return None if e is None else {k: v for k, v in e.items() if k not in (FROM, MARK)}
+
+
+def _placed(state):
+    """{id: (where, entry)} of the labels and the removed ones."""
+    return {e.get('id'): (k, e) for k in ('removed', 'labels') for e in state.get(k, [])}
+
+
+def _three(base, mine, now, same):
+    """(what counts of one thing that a person and the files may have changed, whether both did). None: it is not there."""
+    if same(mine, now) or same(mine, base):
+        return now, False
+    return mine, not same(now, base)
+
+
+def rebase(state, base, now):
+    """(the person's `state` on the state `now` of the files, [what both changed]). `base` is the state that the person began from.
+    What the person changed stays; what only the files changed is taken. A label counts as one thing, by its id."""
+    out, both = {}, []
+    was, mine, new = _placed(base), _placed(state), _placed(now)
+    same = lambda a, b: (a and a[0]) == (b and b[0]) and _plain(a and a[1]) == _plain(b and b[1])
+    lists = {'labels': [], 'removed': []}
+    for i in [*new, *(i for i in mine if i not in new), *(i for i in was if i not in new and i not in mine)]:
+        got, clash = _three(was.get(i), mine.get(i), new.get(i), same)
+        if clash:
+            both.append(i)
+        if got:
+            lists[got[0]].append(got[1])
+    lists['labels'].sort(key=lambda e: FROM in e)      # as the state has them: those of compose last
+    for k in dict.fromkeys([*now, *state, *base]):
+        if k in lists:
+            out[k] = lists[k]
+            continue
+        got, clash = _three(base.get(k), state.get(k), now.get(k), lambda a, b: a == b)
+        if clash:
+            both.append(k)
+        if got is not None:
+            out[k] = got
+    return copy.deepcopy(out), both
+
+
+# ---- drafts -----------------------------------------------------------------------------------------------------------------
+
+def _draft(bundle):
+    return folder(bundle.repo, 'drafts', flat(bundle.map) + '.json')
+
+
+def draft(bundle):
+    """The map's draft, None without one."""
+    data = data_of(_draft(bundle))
+    try:
+        return None if data is None else json.loads(data)
+    except ValueError:                            # not ours: it stays where it is, under another name
+        os.replace(_draft(bundle), _draft(bundle) + '.unreadable')
+        return None
+
+
+def keep_draft(bundle, state, base):
+    """Keep what a person changed. Returns the time."""
+    at = stamp()
+    atomic_write(_draft(bundle), json.dumps({'map': bundle.map, 'at': at, 'state': state, 'base': base}, ensure_ascii=False))
+    return at
+
+
+def put_away(bundle):
+    """Move the map's draft to drafts/old/, where the last OLD of each map are."""
+    if not os.path.exists(_draft(bundle)):
+        return
+    old = folder(bundle.repo, 'drafts', 'old')
+    os.makedirs(old, exist_ok=True)
+    osys.replace(_draft(bundle), os.path.join(old, f'{flat(bundle.map)}.{time.time_ns()}.json'))
+    for p in sorted(glob.glob(os.path.join(glob.escape(old), f'{flat(bundle.map)}.*.json')))[:-OLD]:
+        osys.remove(p)
+
+
+def drafts(repo='.'):
+    """[{map, at, behind}] of the maps with a draft, the newest first."""
+    out = []
+    for p in glob.glob(os.path.join(glob.escape(folder(repo, 'drafts')), '*.json')):
+        m = re.fullmatch(r'(\d+)-(\d+)\.json', os.path.basename(p))
+        b = Bundle(f'{m[1]}/{m[2]}', repo) if m else None
+        got = draft(b) if b else None
+        if got:
+            out.append({'map': b.map, 'at': got['at'], 'behind': behind(b, got['base'])})
+    return sorted(out, key=lambda d: d['at'], reverse=True)
+
+
+# ---- the maps -------------------------------------------------------------------------------------------------------------
+
+def maps(repo='.'):
+    """[Map] (EDITOR.md) of every map that can be edited: it has a drawing (its own, or the patch of an alternate) and a map.svg."""
+    from tools.zonedata import world_zones
+    from . import paper
+    world, out = world_zones(repo), []
+    zones = os.path.join(repo, zonefile.ZONES_DIR)
+    for zone in sorted((int(z) for z in os.listdir(zones) if z.isdigit())):
+        doc = zonefile.load(zone, repo)
+        for m in (doc or {}).get('maps', []):
+            try:
+                has = {e.name for e in os.scandir(os.path.join(zones, str(zone), str(m['id'])))}
+            except FileNotFoundError:
+                continue
+            if 'map.svg' not in has or not has & {'drawing.svg', alternate.PATCH}:
+                continue
+            out.append({'map': f'{zone}/{m["id"]}', 'zone': zone, 'id': m['id'], 'name': doc.get('name') or m.get('name') or f'Zone {zone}',
+                        'line': _line(doc, m), 'number': f'{zone}_{m["remapster"]}' if m.get('remapster') else None,
+                        'theme': world.get(zone, {}).get('theme', paper.DEFAULT),
+                        'alternate_of': zonefile.key_of(m[alternate.MARK], repo) if alternate.PATCH in has and m.get(alternate.MARK) else None})
+    return out
+
+
+def _line(doc, m):
+    """The line below the zone's name on the map's title, of a zone with several maps."""
+    if len(zonefile.to_draw(doc)) < 2:
+        return None
+    own = f' - {m["name"]}' if m.get('name') not in (None, doc.get('name')) else ''
+    return (f'Map #{m["remapster"]}' if m.get('remapster') else f'Map {m["id"]} of the game') + own

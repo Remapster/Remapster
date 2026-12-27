@@ -58,7 +58,7 @@ A new label gets the id `<type>.<slug of its text>`, with `-2`, `-3` when that i
 
 ## The calls
 
-Every call needs the header `X-Edit-Token`. The server writes the token into the page in place of `__TOKEN__`. A picture has it as `?t=`. `Host` must be 127.0.0.1 or localhost with the server's port; `Origin`, when there is one, the server's own. Bodies and answers are JSON. An error is `{"error": "<a sentence for a person>"}` with 4xx or 5xx. A map in a URL is `<zone>/<id>`.
+Every call needs the header `X-Edit-Token`. The server writes the token into the page in place of `__TOKEN__`. A picture and a font have it as `?t=`; the URLs of `pics`, `before` and `after` come with it, so the page adds nothing to them. `Host` must be 127.0.0.1 or localhost with the server's port; `Origin`, when there is one, the server's own. Bodies and answers are JSON. An error is `{"error": "<a sentence for a person>"}` with 4xx or 5xx. A map in a URL is `<zone>/<id>`.
 
 | call | body | answer |
 |---|---|---|
@@ -75,7 +75,9 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | `POST /api/compose/230/0` | | `{"job": "8"}` |
 | `GET /api/job/7` | | `{"map": "230/0", "state": "waits" or "runs" or "done" or "failed", "seconds": 5.1, "said": "<lines>", "before": "<url>", "after": "<url>"}` |
 | `GET /pic/230/0/<stamp>/<name>.png` | | a picture (below), cached for good |
-| `GET /asset/...` | | a font or a sheet of paper, from a fixed list |
+| `GET /asset/<name>?t=<token>` | | `CrimsonPro[wght].ttf`, `CrimsonPro-Italic[wght].ttf`, `UncialAntiqua-Regular.ttf` (in a CSS url the brackets as `%5B`, `%5D`), or a sheet of paper |
+
+The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` in the HTML, no `eval`. Styles may be inline.
 
 **Map**: `{"map": "230/0", "zone": 230, "id": 0, "name": "Southern San d'Oria", "line": "Map #1 - First Floor" or null, "number": "230_1", "theme": "default", "alternate_of": "104/0" or null}`. Only maps with a `drawing.svg` (or `alternate.patch`) and a `map.svg`.
 
