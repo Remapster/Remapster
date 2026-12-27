@@ -97,6 +97,7 @@ svg text { text-rendering: geometricPrecision; }        /* as wide at every zoom
 #panel p { margin: 0; }
 .row { display: flex; gap: 8px; align-items: center; min-width: 0; }
 .row > .grow { flex: 1; min-width: 0; }
+.row > .grow > input { width: 100%; }
 .slide { display: grid; grid-template-columns: 1fr auto auto; gap: 1px 7px; align-items: center; }
 .slide input[type=range] { grid-column: 1 / -1; }
 .num { width: 50px; text-align: right; padding: 2px 5px; font-variant-numeric: tabular-nums; }
@@ -995,7 +996,7 @@ function cursor() {
     else {
       const hd = gesture?.type === 'handle' ? gesture.hd : handleAt(mouse);
       hover = hd || gesture ? null : hitAt(toMap(mouse));
-      if (hd) { c = hd.cur || 'pointer'; tip = hd.tip; } else if (gesture?.type === 'move' || hover) { c = 'move'; tip = 'Drag to move. Double click to change the text'; }
+      if (hd) { c = hd.cur || 'pointer'; tip = hd.tip; } else if (gesture?.type === 'move' || hover) { c = 'move'; tip = (hover || tab.sel[0])?.startsWith('label:') ? 'Drag to move. Double click to change the text' : 'Drag to move. Click to change it at the right'; }
     }
   }
   $('view').style.cursor = c;

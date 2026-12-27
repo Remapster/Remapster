@@ -280,6 +280,7 @@ class Drive:
         self.leaving()
         self.older()
         self.stopped()
+        self.asked()
         self.broken()
         self.sizes()
         # the question of `behind` begins with a 409, and the server was away for a while
@@ -837,6 +838,7 @@ class Drive:
             b.key('Enter')
         self.quiet()
         self.ok('the texts of the banner', js("/Sandy/i.test(drawn.get(tab.state.title).svg) && /The lower town/.test(drawn.get(tab.state.title).svg)"))
+        self.ok('the panel is not wider than its place', js("$('panel').scrollWidth <= $('panel').clientWidth"))
         self.shot('title-texts')
         want = js('({title: tab.state.title, compass: tab.state.compass})')
         self.composing()
@@ -985,6 +987,20 @@ class Drive:
         self.quiet()
         self.saving()
         self.ok('and it can be saved', {k: v for k, v in self.saved('230/0', i).items() if k != 'by_hand'} == {k: v for k, v in want.items() if k != 'by_hand'})
+
+    def asked(self):
+        """`mg edit 104` while the editor runs and 104 is one of the tabs: its page shows that one."""
+        self.ok('230 is shown', self.js('tab.map') == '230/0' and self.js("tabs.some(t => t.map === '104/0')"))
+        subprocess.run([sys.executable, '-m', 'tools.mapgen', 'edit', '--no-browser', '104'], cwd=self.repo, check=True, stdout=subprocess.DEVNULL)
+        for key in ('104/0', '230/0'):
+            self.b.call('Page.reload')
+            time.sleep(.2)
+            self.wait(f"typeof tab !== 'undefined' && !!tab?.state && tab.map === '{key}'", f'{key} is shown', 20)
+            self.quiet()
+            if key == '104/0':
+                self.b.click(self.tab_at(self.js("tabs.findIndex(t => t.map === '230/0')")))
+                self.wait("tab.map === '230/0' && !!tab.state", 'back')
+        self.ok('the map that was asked for is shown, once', True)
 
     def broken(self):
         b, js = self.b, self.js
