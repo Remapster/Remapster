@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a14ea41330683ec483cd6bd4aa2a90a19407d560",
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "no-landmarks",
-   "text": "The game map shows no water, landmark or gold building here, and prints one name, that of the exit. So the decor is stairs only. Its block of 12 rooms is not in the data (rooms-differ), so it is left out here too.",
+   "text": "The game map shows no water, landmark or gold building here, and prints one name, that of the exit. So the decor is stairs and the pillars of the halls only. Its block of 12 rooms is not in the data (rooms-differ), so it is left out here too.",
    "applies_to": {
     "box": [
      830,
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "e4746e92eb018e9ff49a495084e78aa666e1882e",
+    "labels.json": "3d34195a2b57bc1c16422b8564ac4edf98583d49"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a14ea41330683ec483cd6bd4aa2a90a19407d560",
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   },
+   "outputs": {
+    "decor.svg": "9b1eed556f878225ef33bf962263186e511dabde",
     "labels.json": "3d34195a2b57bc1c16422b8564ac4edf98583d49"
    }
   }
