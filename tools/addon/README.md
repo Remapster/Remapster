@@ -60,4 +60,4 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 
 **Labels.** When two overlap, the higher priority stays: exit 6, region 5, area 4, building 3, water and sea 2, door 1. Exits are first because a click on them leads somewhere, then what covers more ground.
 
-**Frame.** Each `frame.json` must put its own `bounds` on the corners of the map. Every home point, survival guide and waypoint must be within 24 px of the drawn floor. The repository has no captured world positions of them; the tests compare the lifts of Pso'Xja, whose places come from the game, with the hand-placed markers.
+**Frame.** Each `frame.json` must put its own `bounds` on the corners of the map. Every home point, survival guide and waypoint must be within 24 px of the drawn floor, which is that of `map.svg`: the reached floor of `walkable.geojson` can go on far past the drawing, and leaves out drawn ground that no path in the data reaches. The repository has no captured world positions of them; the tests compare the lifts of Pso'Xja, whose places come from the game, with the hand-placed markers.
