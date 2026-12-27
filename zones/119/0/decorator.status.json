@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,47 +20,22 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "88c0ea3f713cc734b6d10ae23096514247684e98",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
   }
  ],
  "handoff": [
-  {
-   "id": "ledge-beside-spine",
-   "text": "The ledges ledge-tea00a (x 645 to 750) and ledge-t27b09 (x 1110 to 1260) follow real cliffs, but they lie only 0 to 4 px north of the upper edge of Drogaroga's Spine, so the two lines read as one doubled line. The Spine is drawn at its true place and nearly true width (about 13 px at the widest, 11 in the data). If it disturbs, let the ledge run under the bone there: moved 4 to 6 px south it would be covered.",
-   "applies_to": {
-    "box": [
-     640,
-     932,
-     1270,
-     1018
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "ledge-under-spine-road",
-   "text": "ledge-6 (x 819, y 955 to 979) is a road bank that the Spine crosses, so only two short ends of 4 and 12 px show above and below the bone. They could be left out.",
-   "applies_to": {
-    "box": [
-     812,
-     950,
-     826,
-     984
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "id": "road-width",
    "text": "The road is traced from the texture, where it is only 2 to 7 px wide. It is drawn 6.5 to 9 px wide, so that it still shows with its soft edges; the game map draws it about 10 px wide. The road-bank ledges lie on its edge, so decor-check names them: that is meant.",

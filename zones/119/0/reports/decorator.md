@@ -1,6 +1,9 @@
-# Decorator report, 119/0 Meriphataud Mountains, r0
+# Decorator report, 119/0 Meriphataud Mountains, r1
 
-No remarks and no findings came with this round.
+No remarks and no findings for the decorator came with r0 or r1.
+
+## Round r1
+The cartographer moved two ledges under Drogaroga's Spine and took out the road bank it crosses (F001, F003). In the preview the outline of the Spine is now one clean line, and the dark patch north of it (F002) no longer shows. Decor and labels did not need a change and are as in r0; the two handoffs about these ledges are taken out.
 
 ## Drawn
 - **Drogaroga's Spine**: one landmark from (596, 939) to (1425, 1010), traced from the texture, with a line at each joint, as the game map draws it as a chain. The road passes under it.
@@ -17,7 +20,6 @@ No remarks and no findings came with this round.
 - The exit arrows start at the ends of the drawn ways, and the names stand beside them as printed.
 
 ## Unsure
-- Two ledges run right along the upper edge of the Spine and look like a doubled line (handoff `ledge-beside-spine`).
 - Drogaroga's Spine has no leader, as on the game map. With Castle Oztroja just below it, a leader may be clearer.
 - The road is drawn wider than in the data, so that it can be seen.
 - The three castle towers are left out.
