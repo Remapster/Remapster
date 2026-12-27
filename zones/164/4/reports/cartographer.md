@@ -1,6 +1,6 @@
-# Report, map 164/4, round r0
+# Report, map 164/4, round r1
 
-There were no remarks and no findings.
+There were no remarks. F001 is fixed: the five door decks now include their side wings, and their lines end on the hall wall, so the hall no longer seems to run up to the iron doors. Nothing else in the drawing changed.
 
 ## Drawn
 - The three halls, the way between them and the southern tunnels as natural ground, along the edge of the data's floor.
@@ -13,7 +13,7 @@ There were no remarks and no findings.
 - Stages, decks and the passages behind the iron doors are not on the game map.
 
 ## Left out on purpose
-- Shacks, crates, shelves, fences, targets, the side wing of each deck, and one small rock in the tunnel at (946, 1054).
+- Shacks, crates, shelves, fences, targets, and one small rock in the tunnel at (946, 1054).
 - The low banks along the foot of the hall walls, 1 to 1.5 yalm: the walkable floor runs over them.
 
 ## Unsure

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3f3b68d64bb847ed1890e65e005c351914e51812",
+    "features.geojson": "cd4bc39e8c787c98cfed26f89e47f44e815be6b8",
+    "frame.json": "4f982d0ccbac038c5dba4fa0b6c10d9ab22752dd",
+    "trim.json": "a0ca7b0d6b3c78114a4c79897a0b34e9183c23dc",
+    "walkable.geojson": "23768d7a189f6f7a658b71ce71a33c79f5cdad13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,7 +79,7 @@
   },
   {
    "id": "door-decks",
-   "text": "The five wooden decks before the iron doors are upper floor (floor-L1) over walkable ground. The game map does not draw them. Each deck's line is open where it meets the rock shelf at the door. The small side wing with crates on each deck is left out, which svgq drops may name.",
+   "text": "The five wooden decks before the iron doors are upper floor (floor-L1) over walkable ground, about 3 yalm below. The game map does not draw them. Each deck's line takes in its small side wing with crates and ends on the hall wall at both ends; it is open only towards the door. The way up from the hall is a ladder on the deck's edge beside the wing, for the west deck near (809, 977). No gap marks it.",
    "applies_to": {
     "box": [
      786,
@@ -149,6 +166,21 @@
    },
    "outputs": {
     "drawing.svg": "3f470a39f523c15f625f48dbf970d5b3e1903eda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3f3b68d64bb847ed1890e65e005c351914e51812",
+    "features.geojson": "cd4bc39e8c787c98cfed26f89e47f44e815be6b8",
+    "frame.json": "4f982d0ccbac038c5dba4fa0b6c10d9ab22752dd",
+    "trim.json": "a0ca7b0d6b3c78114a4c79897a0b34e9183c23dc",
+    "walkable.geojson": "23768d7a189f6f7a658b71ce71a33c79f5cdad13"
+   },
+   "outputs": {
+    "drawing.svg": "f33d2c3ae5103c1197b39c70587e90b9adfe903a"
    }
   }
  ]
