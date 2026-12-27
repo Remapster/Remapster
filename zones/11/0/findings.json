@@ -72,6 +72,57 @@
     "I-13": "tunnel bend; clean"
    },
    "summary": "The map follows the game map and the walkable floor closely: every tunnel, ring walk, platform and exit is there, and all labels are clear. In the timber hall at K-10 two one-way drops have no red arrow. The rest are small blemishes in the lines."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:53Z",
+   "reviewed": {
+    "decor.svg": "a99013ac15089e7a3b6e23a91e13f50628da1f80",
+    "drawing.svg": "c6db6731d246006fbbc0266853457e50e6f38e6a",
+    "labels.json": "63e3768ed7cb9b9f797db1e6b12c4cd00cb07f1e",
+    "map.svg": "f616b910e992cab93d405b411e271dc0245b62fd"
+   },
+   "coverage": {
+    "J-10": "unchanged in the drawing; walks and cave outline clean",
+    "J-11": "wall-26 and the way into the tunnel are clean; the start of the dashed sides past exit z0be joins",
+    "K-10": "arrow drop-nw crosses ledge-2 and lands on the north-west deck; the ramp beside wall-31 is open now; the doors that doors lists lie under the upper floor or in the floor, as before",
+    "K-11": "arrow drop-sw crosses ledge-5 onto the south-west deck; walls join",
+    "K-9": "way past exit z0b8 fades as before, arrow clear; clean",
+    "L-9": "cave tip and label clean",
+    "L-10": "way past exit z0ba dashed and fading, joins the walls; clean",
+    "L-11": "way past exit z0bc dashed and fading, arrow starts at its end; clean",
+    "H-10": "unchanged; hub, platform and shore clean",
+    "H-11": "unchanged; platforms, arms and steps clean",
+    "I-10": "decks and flights clean",
+    "I-11": "the square step of wall-26 fits the deck, the steps end at the wall; clean",
+    "E-12": "cave outline, unchanged; clean",
+    "F-12": "cave outline, unchanged; clean",
+    "E-13": "way past exit z0b0 dashed and fading; clean",
+    "F-13": "wall-5 runs straight down beside the ramp, which is well open; clean",
+    "I-12": "way past exit z0bg dashed and fading; clean",
+    "J-12": "sides past exit z0be are dashed like the others now, arrow clear of them; clean",
+    "I-13": "tunnel bend; clean",
+    "D-3": "way past exit z0b4 fades, arrow starts at its end; clean",
+    "D-4": "dashed sides join the tunnel walls; clean",
+    "E-4": "tunnel and cave mouth clean",
+    "D-5": "unchanged; cave outline clean",
+    "E-5": "unchanged; ring walk clean",
+    "I-7": "unchanged; cave outline clean",
+    "I-8": "unchanged; ring walk and landing clean",
+    "J-8": "way past exit z0b6 dashed and fading, arrow clear; clean",
+    "I-9": "unchanged; walks and tunnel mouths clean",
+    "J-9": "unchanged; wall-102 ends in the open as on the game map",
+    "E-10": "unchanged; cave outline clean",
+    "F-10": "unchanged; platform and loop clean",
+    "E-11": "way past exit z0b2 dashed and fading; clean",
+    "F-11": "unchanged; tunnel bend clean",
+    "G-12": "unchanged; walk and cave outline clean",
+    "H-12": "unchanged; clean",
+    "G-13": "unchanged; fork and platform clean",
+    "H-13": "unchanged; walk into the east tunnel clean"
+   },
+   "summary": "All five findings are fixed: both one-way drops in the timber hall have their red arrow, and the walls and the way past exit z0be are put right. Nothing new was found. The map follows the game map and the walkable floor closely and is easy to read."
   }
  ],
  "findings": [
@@ -90,7 +141,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-26 makes a slanted wedge where the deck has a square step",
@@ -113,6 +164,13 @@
       "wall-26",
       "floor-25"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-26 steps square from 1213,1398 to 1217,1398, the point is gone and the steps end at the wall"
     }
    ]
   },
@@ -132,7 +190,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No red one-way arrows at the two drops from the Newton Movalpolos walks into the hall",
@@ -155,6 +213,13 @@
       "drop-nw",
       "drop-sw"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both arrows are there: drop-nw crosses ledge-2 to the west, drop-sw crosses ledge-5 to the south-west, tails on the upper decks and heads clear on the lower ones; smaller than the stencil's own size, which is fine here, as the whole one would not fit the hall"
     }
    ]
   },
@@ -173,7 +238,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ramp from the west walk to the south-west deck is nearly inked shut",
@@ -196,6 +261,13 @@
       "wall-31",
       "floor-21"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-31 runs straight at x 1399; about 6 px stay clear and the way reads as open"
     }
    ]
   },
@@ -214,7 +286,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-5 pinches the ramp south of the platform to a slanted wedge",
@@ -237,6 +309,13 @@
       "wall-5",
       "floor-47"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-5 runs straight down at x 807, the point is gone and about 7 px stay clear"
     }
    ]
   },
@@ -255,7 +334,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way past exit z0be has solid sides, the other ways past have dashed ones",
@@ -277,6 +356,13 @@
      "changed": [
       "floor-57"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides past exit z0be are dashed and fade like those of the other ways"
     }
    ]
   }

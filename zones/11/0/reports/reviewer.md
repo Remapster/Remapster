@@ -1,12 +1,12 @@
-# Review r0, map 11/0 Oldton Movalpolos
+# Review r1, map 11/0 Oldton Movalpolos
 
-The map is close to the game map and the data. One finding is medium (two one-way drops in the timber hall without a red arrow), four are low.
+All five findings of r0 are fixed, and nothing new was found.
 
-What I am unsure of:
+What I am unsure of, for the editors:
 
-- **The drops at K-10.** That people can only drop from the walks of exits z0b8 and z0bc comes from walkable.geojson and from the open edges with red posts in 3D. Nobody tested it in the game. The arrows also have little room there.
-- **The gratings _0b3 to _0b5.** They are plain floor (R-07), so the way to exit z0ba looks open. The game map leaves that part open with a line on each side, and the data has no walkable floor on them. An editor who knows the zone should say whether people cross them.
-- **The caves as pits.** Walkways cross the caves high over a deep drop, and W-12 fills a pit nobody can walk in with brown. I raised nothing: the game map leaves the caves as paper, and several outlines are open. An editor may want to decide it.
-- **The green cave.** The data has only a flagged plane 60 yalm down there. The pond colour follows the game map.
-- **Exit z0be.** I judged that it runs under rock from the texture, not from a view of the roof.
+- **Size of the one-way arrows at K-10.** They are drawn at 44 % and 34 % of the stencil's size, though a stencil normally keeps its own (L-06). The whole one would not fit the hall. They read well.
+- **The drops themselves.** They come from walkable.geojson and the open edges with red posts in 3D. Nobody tested them in the game.
+- **The gratings _0b3 to _0b5.** They are plain floor (R-07), so the way to exit z0ba looks open. The game map leaves that part open with a line on each side, and the data has no walkable floor on them. Someone who knows the zone should say whether people cross them.
+- **The caves as pits.** W-12 fills a pit nobody can walk in with brown. The caves are left as paper, as on the game map, and several outlines are open. An editor may want to decide it.
+- **The green cave.** The pond colour follows the game map; the data has only a flagged plane 60 yalm down.
 - **Stairs or ramps.** I accepted the decorator's split; I did not measure every ramp.
