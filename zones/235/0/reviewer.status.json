@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 4,
@@ -124,7 +124,42 @@
    "new_remarks": [
     "decorator:labels-balanced"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "54a5c39a32a9d7215f8761aabae33fa990a65969",
+      "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+      "labels.json": "5d7fbdd98e57f84ae504da263b39c07f386161cd",
+      "map.svg": "75cf05b1a323a8624db9e8efaf414366c9e50ff4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F053",
+       "role": "cartographer",
+       "cell": "F-10/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-tcfad3 shows as a second outline round the three round shops"
+      },
+      {
+       "id": "F055",
+       "role": "compose",
+       "cell": "I-5/d3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The harbour water fades to paper right beside two walls"
+      }
+     ],
+     "remarks": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "decorator:auction-counter": "6165a5dd6512",
+      "decorator:labels-balanced": "7943ddcbedb2"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -133,7 +168,45 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:auction-hall",
+     "decorator:auction-counter",
+     "decorator:labels-balanced"
+    ],
+    "remarks": {
+     "cartographer:auction-hall": "a26d63183df6",
+     "decorator:auction-counter": "6165a5dd6512",
+     "decorator:labels-balanced": "7943ddcbedb2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "58db7b2b664a73ea3e29c42b17c6ce5925a81827",
+      "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "07a56f4f3f941ac46891a4434c6edb96ba1585a0",
+      "drawing.svg": "72dcf4668b5a07c0a1b64abfffecee2090c7948b",
+      "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -156,6 +229,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 5 started: regeneration ticket #410; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 5 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
