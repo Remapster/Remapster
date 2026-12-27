@@ -1,12 +1,13 @@
-# Report: 164/4, round r1
+# Report: 164/4, round r2
 
-There was no feedback and no finding to answer.
+There was no feedback. One finding, F002, is answered in part.
 
-In r1 the cartographer redrew the five door decks with their side wings. No stairs of mine touch them, so the decor and the labels stay as they were in r0.
+In r2, F002 asked for the ladders of the door platforms. All five platforms have one in the game, and all five are now drawn. The rest is as in r0.
 
 ## Drawn
 - The built stairway in the north: four flights, faint lines 4 px apart, level at the corners and in the middle of the leg from east to west.
 - The wooden steps of the three stages, three lines each.
+- The ladder up to each of the five door platforms, beside the notch: two rails and two rungs.
 
 ## Left out
 - Labels: the game map prints no names here, and the map has no zone exit.
@@ -17,4 +18,4 @@ In r1 the cartographer redrew the five door decks with their side wings. No stai
 
 ## Unsure
 - Whether the editors want the hollows beside the mounds shown, as the game map does.
-- The five door decks are reached by a ladder, which is not drawn: there is no symbol for one. With the decks' new lines, nothing on the map shows the way up from the hall.
+- Whether the ladders match the one on 164/2 in style and size: that drawing is not in this sandbox.
