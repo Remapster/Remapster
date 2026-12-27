@@ -1,7 +1,7 @@
 //! What the map does, whatever it looks like: the keys, the layers, the zoom and so on. No theme can change it. It is the same for
 //! everybody until a player changes it in the settings.
 use crate::{
-    read::{Names, Section},
+    read::Names,
     state::{Chord, Key, Layer, Layers},
 };
 use toml::de::DeValue;
@@ -137,21 +137,6 @@ pub struct Shown {
 pub const FADED: std::ops::RangeInclusive<f32> = 0.1..=1.0;
 /// In pixels for a map unit, of which a map is 512 wide.
 pub const ZOOMS: std::ops::RangeInclusive<f32> = 0.1..=64.0;
-
-/// In a list of layers: the pins are off.
-pub const NO_PINS: &str = "no-pins";
-
-/// `to` is what shows. A list from before there were pins says nothing about them, and they show.
-pub fn layers(s: &mut Section, key: &'static str, to: &mut Layers) {
-    let names: Vec<_> = Layer::ALL.map(|l| (l.name(), Some(l))).into_iter().chain([(NO_PINS, None)]).collect();
-    let mut all = Vec::new();
-    let before = s.mistakes();
-    s.many(key, &names, &mut all);
-    if s.has(key) && s.mistakes() == before {
-        let pins = (!all.contains(&None)).then_some(Layer::Pins);
-        *to = all.into_iter().flatten().filter(|l| *l != Layer::Pins).chain(pins).collect();
-    }
-}
 
 /// Such as "alt+m"; "" is none.
 pub fn chord(value: &DeValue) -> Result<Option<Chord>, String> {

@@ -126,7 +126,7 @@ fn data(map: MapId) -> MapData {
 pub fn parts(text: &str, widget: Widget) -> (Settings, Theme) {
     let files: Vec<_> = text.split("\n# next file\n").collect();
     let (mut settings, mut theme) = (Settings::default(), Theme::ours(widget));
-    assert_eq!(settings.read(files[0]), (vec![], false));
+    assert_eq!(settings.read(files[0]), vec![]);
     assert_eq!(theme.read(files[1], None).0, []);
     assert_eq!(theme.read(files[2 + widget as usize], Some(widget)).0, []);
     (settings, theme)

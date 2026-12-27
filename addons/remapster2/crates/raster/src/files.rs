@@ -429,14 +429,14 @@ impl Files {
         };
         self.cannot_write = false; // whatever comes now is to be told
         let mut read = Settings::default();
-        let (mistakes, old) = read.read(&text);
-        if old && mistakes.is_empty() {
+        let mistakes = read.read(&text);
+        if mistakes.is_empty() && settings::old::names_a_look(&text) {
             self.move_old(path, &read);
         }
         if self.judge(path, &mistakes, before.is_none()) { read } else { before.unwrap_or_default() }
     }
 
-    /// A file of 0.2.0 that names a skin or a layout which we do not have: the player's own. It is written without them, after a copy.
+    /// A file of 0.2.0 (`settings::old`) that names a skin or a layout which we do not have: the player's own. It is written without them, after a copy.
     fn move_old(&mut self, path: &Path, settings: &Settings) {
         let copy = beside(path, " before themes");
         let kept = fs::copy(path, &copy).is_ok();
@@ -492,7 +492,7 @@ impl Files {
         // One that says the same may have comments in it that somebody wrote.
         let same = |old: &String| {
             let mut there = Settings::default();
-            there.read(old) == (vec![], false) && there == *settings
+            there.read(old).is_empty() && !settings::old::names_a_look(old) && there == *settings
         };
         if old.as_ref().is_some_and(same) || old.is_none() && *settings == Settings::default() {
             return true;

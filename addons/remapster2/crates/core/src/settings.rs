@@ -4,7 +4,7 @@
 //! size go for every theme, and so does whether a part shows, but only when a player switched it. Where parts are, and the shape,
 //! belongs to one theme, as each arranges them its own way.
 use crate::{
-    behaviour::{self, Behaviour, CONE_FROM, ConeFrom, NO_PINS, TURNINGS, Turning, ZONE_KINDS, ZOOMS},
+    behaviour::{self, Behaviour, CONE_FROM, ConeFrom, TURNINGS, Turning, ZONE_KINDS, ZOOMS},
     places::{self, EDGES, Edge, FAR, HEIGHTS, Part, Place, SHAPES, SIZES, Shape, Spot, WIDTHS},
     read::{Mistake, Names, Reader, find, listed},
     state::{Chord, Layer, Layers, Name},
@@ -13,6 +13,8 @@ use crate::{
 };
 use std::{collections::BTreeMap, fmt::Write};
 use toml::de::DeValue;
+
+pub mod old;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Settings {
@@ -95,10 +97,7 @@ impl Choice {
     /// "package/pack".
     pub fn read(text: &str) -> Option<Self> {
         let (package, pack) = text.split_once('/')?;
-        let read = Self::new(folder(package.trim())?, folder(pack.trim())?);
-        // As the first test versions with themes called it.
-        let old = Self::new(Name::new("remapster"), Name::new("paper"));
-        Some(if read == old { Self::default() } else { read })
+        Some(old::choice(Self::new(folder(package.trim())?, folder(pack.trim())?)))
     }
 
     pub fn is_ours(&self) -> bool {
@@ -251,9 +250,8 @@ impl Settings {
         }
     }
 
-    /// Takes over what is right. Also reads a file of 0.2.0, whose skin and layout say nothing any more: gives back whether it names
-    /// others than ours.
-    pub fn read(&mut self, text: &str) -> (Vec<Mistake>, bool) {
+    /// Takes over what is right.
+    pub fn read(&mut self, text: &str) -> Vec<Mistake> {
         fn some<T>(
             read: impl FnOnce(&DeValue) -> Result<T, String>,
         ) -> impl FnOnce(&DeValue) -> Result<Option<T>, String> {
@@ -266,21 +264,9 @@ impl Settings {
             let needs = || format!("one of these, in quotes: {}", listed(names));
             move |value| value.as_str().and_then(|v| find(names, v)).map(Some).ok_or_else(needs)
         }
-        // It was a switch: with the player, or north up.
-        fn turns(value: &DeValue) -> Result<Option<Turning>, String> {
-            let switch = value.as_bool().map(|with| Some(if with { Turning::You } else { Turning::North }));
-            switch.map_or_else(|| named(TURNINGS)(value), Ok)
-        }
-        fn shape(value: &DeValue) -> Result<Shape, String> {
-            let found = value.as_str().and_then(|v| find(SHAPES, v));
-            found.ok_or_else(|| format!("one of these, in quotes: {}", listed(SHAPES)))
-        }
-        let mut old = false;
         let mut r = Reader::new(text);
         r.top(|s| {
-            for (key, ours) in [("skin", "paper"), ("layout", "default")] {
-                s.old(key, |value| old |= value.as_str().is_none_or(|v| !v.trim().eq_ignore_ascii_case(ours)));
-            }
+            old::looks(s);
             s.value("open", &mut self.open, some(behaviour::chord));
             s.value("watched", &mut self.watched, some(names));
             s.value("tracking_continuity", &mut self.tracking_continuity, some(flag));
@@ -290,7 +276,6 @@ impl Settings {
                 s.value(widget.name(), to, some(|v| v.as_str().and_then(Choice::read).ok_or_else(|| THEME.into())));
             }
         });
-        // Of ours, from the time when there was one of each for all looks.
         let mut before = Moved::default();
         for (widget, stand) in self.stands.iter_mut().filter(|(w, _)| w.stays()) {
             r.section(widget.name(), |s| {
@@ -311,12 +296,14 @@ impl Settings {
                     s.value("by-distance", &mut self.by_distance, some(flag));
                 } else {
                     s.maybe("size", SIZES, 260.0, &mut stand.size);
-                    s.value("turns", &mut self.turns, turns);
+                    s.value("turns", &mut self.turns, |v| {
+                        old::turns(v).map(Some).map_or_else(|| named(TURNINGS)(v), Ok)
+                    });
                     s.value("locked", &mut self.locked, some(flag));
                     s.value("over-menus", &mut self.over, some(flag));
                     s.value("fades", &mut self.fades, some(flag));
                     s.maybe("faded", behaviour::FADED, 0.5, &mut self.faded);
-                    s.old("shape", |value| before.shape = shape(value).ok());
+                    old::minimap(s, &mut before);
                 }
             });
         }
@@ -347,27 +334,15 @@ impl Settings {
         });
         r.section("layers", |s| {
             for (key, to) in ["minimap", "full"].into_iter().zip(&mut self.layers) {
-                let mut shown = to.unwrap_or_default();
-                behaviour::layers(s, key, &mut shown);
+                let names = Layer::ALL.map(|l| (l.name(), Some(l))).into_iter().chain([(old::NO_PINS, None)]);
+                let (mut all, before) = (Vec::new(), s.mistakes());
+                s.many(key, &names.collect::<Vec<_>>(), &mut all);
                 if s.has(key) {
-                    *to = Some(shown);
+                    *to = Some(if s.mistakes() == before { old::layers(all) } else { to.unwrap_or_default() });
                 }
             }
         });
-        if r.has("widgets") {
-            r.section("widgets", |s| {
-                for (n, (name, _)) in Part::ALL.into_iter().enumerate() {
-                    s.old(name, |value| {
-                        let get = |key: &str| value.as_table().and_then(|t| t.get(key));
-                        before.at[n] = get("at").and_then(|v| places::place(v.get_ref()));
-                        self.shows[n] = get("show").and_then(|v| v.get_ref().as_bool()).or(self.shows[n]);
-                    });
-                }
-            });
-        }
-        if before != Moved::default() {
-            self.buttons.insert(Choice::default(), before);
-        }
+        old::widgets(&mut r, before, self);
         r.tables("buttons", TABLES, |name, s| {
             let of = Choice::read(name).ok_or(THEME)?;
             let mut moved = self.buttons.get(&of).copied().unwrap_or_default();
@@ -380,7 +355,7 @@ impl Settings {
             self.buttons.insert(of, moved);
             Ok(())
         });
-        (r.end().0, old)
+        r.end().0
     }
 
     /// The file, or nothing when there is nothing to keep.
@@ -457,7 +432,7 @@ impl Settings {
         for (key, layers) in ["minimap", "full"].into_iter().zip(self.layers) {
             lines.extend(layers.map(|layers| {
                 let on = Layer::ALL.into_iter().filter(|l| layers.has(*l)).map(Layer::name);
-                let all = on.chain((!layers.has(Layer::Pins)).then_some(NO_PINS));
+                let all = on.chain((!layers.has(Layer::Pins)).then_some(old::NO_PINS));
                 format!("{key} = [{}]", all.map(|name| format!("\"{name}\"")).collect::<Vec<_>>().join(", "))
             }));
         }
@@ -472,6 +447,11 @@ const HEAD: &str = "\
 ";
 
 const THEME: &str = "the names of a theme package and of a pack in it, such as \"paper/paper\"";
+
+fn shape(value: &DeValue) -> Result<Shape, String> {
+    let found = value.as_str().and_then(|v| find(SHAPES, v));
+    found.ok_or_else(|| format!("one of these, in quotes: {}", listed(SHAPES)))
+}
 
 fn section(out: &mut String, name: &str, lines: &mut Vec<String>) {
     if !lines.is_empty() {
@@ -558,22 +538,22 @@ mod tests {
         s
     }
 
-    fn read(text: &str) -> (Settings, Vec<Mistake>, bool) {
+    fn read(text: &str) -> (Settings, Vec<Mistake>) {
         let mut s = Settings::default();
-        let (mistakes, old) = s.read(text);
-        (s, mistakes, old)
+        let mistakes = s.read(text);
+        (s, mistakes)
     }
 
     #[test]
     fn what_is_written_is_read_again() {
         for one in [full(), Settings { open: Some(None), watched: Some(vec![]), ..Default::default() }] {
             let text = one.write().unwrap();
-            assert_eq!(read(&text), (one, vec![], false), "{text}");
+            assert_eq!(read(&text), (one, vec![]), "{text}");
         }
         assert_eq!(Settings::default().write(), None);
         // A name that is cut in the middle of a letter, and one that is no text.
         let watched = ["aaaaaaaaaaaaaaaaaaaaaaa\u{e4}", "\u{1}", "Lizzy"].map(Name::new).to_vec();
-        let (again, mistakes, _) = read(&Settings { watched: Some(watched), ..Default::default() }.write().unwrap());
+        let (again, mistakes) = read(&Settings { watched: Some(watched), ..Default::default() }.write().unwrap());
         assert_eq!(mistakes, []);
         assert_eq!(again.watched.unwrap(), ["aaaaaaaaaaaaaaaaaaaaaaa", "Lizzy"].map(Name::new));
     }
@@ -655,47 +635,6 @@ mod tests {
     }
 
     #[test]
-    fn a_file_of_0_2_0_keeps_all_that_there_still_is() {
-        let text = "skin = \"paper\"\nlayout = \"default\"\nopen = \"f5\"\n[minimap]\ncorner = \"left\"\noffset = [1, 2]\nsize = 200\n\
-                    shape = \"square\"\nfades = true\n[widgets]\nclock = { at = 90, show = true }\nlock = { show = false }\nfull = { at = \"top\" }\n";
-        let (s, mistakes, old) = read(text);
-        assert_eq!((mistakes, old), (vec![], false));
-        assert_eq!(
-            s.stands[Widget::Minimap],
-            Stand { place: Some((Edge { x: -1, y: 0 }, [1.0, 2.0])), size: Some(200.0), high: None }
-        );
-        let moved = s.buttons[&Choice::default()];
-        assert_eq!(
-            (s.buttons.len(), moved.shape, moved.at[Part::Clock as usize]),
-            (1, Some(Shape::Square), Some(Place::Rim(90.0)))
-        );
-        assert_eq!(moved.at.iter().flatten().count(), 2);
-        assert_eq!([Part::Clock, Part::Lock, Part::Full].map(|p| s.shows[p as usize]), [Some(true), Some(false), None]);
-        assert_eq!((s.fades, s.open.flatten().map(|k| k.key)), (Some(true), Some(Key::F(5))));
-        // Written new it has the new sections, and is the same.
-        let new = s.write().unwrap();
-        assert!(!new.contains("widgets") && !new.contains("skin"), "{new}");
-        assert_eq!(read(&new), (s, vec![], false));
-        // One with a look of its own is told of, and is no mistake.
-        for other in ["skin = \"chalk\"", "layout = \"corners\"", "skin = 5"] {
-            assert_eq!(read(other), (Settings::default(), vec![], true));
-        }
-    }
-
-    #[test]
-    fn the_old_switch_for_turning_keeps_its_meaning() {
-        for (text, turns) in [("true", Turning::You), ("false", Turning::North), ("\"camera\"", Turning::Camera)] {
-            let (s, mistakes, _) = read(&format!("[minimap]\nturns = {text}\n"));
-            assert_eq!((s.turns, mistakes), (Some(turns), vec![]));
-            assert_eq!(read(&s.write().unwrap()).0, s, "written in the new way");
-        }
-        // Who never touched it gets the new start.
-        let mut b = Behaviour::default();
-        read("[minimap]\nlocked = false\n").0.behave(&mut b);
-        assert_eq!(b.turns, Turning::North);
-    }
-
-    #[test]
     fn mistakes_are_told() {
         for (text, says) in [
             ("[themes]\nminimap = \"moonlight\"", "such as \"paper/paper\""),
@@ -716,7 +655,7 @@ mod tests {
             ("[zoom]\nmin = 5\nmax = 3", "has to be smaller"),
             ("[zoom]\ncity = 100", "a number from 0.1 to 64"),
         ] {
-            let (s, mistakes, _) = read(text);
+            let (s, mistakes) = read(text);
             assert!(mistakes.len() == 1 && mistakes[0].says.contains(says), "{text}: {mistakes:?}");
             assert!(s == Settings::default() || !s.buttons.is_empty(), "{text}: {s:?}");
         }
