@@ -54,6 +54,29 @@
     "I-9": "unchanged: both decks have real flights, the way to 56/7 is open and fades"
    },
    "summary": "The two decks without steps are closed now, and the rock in each round cave has a closed outline, so both open findings are fixed. All ways are open and nothing else changed. What is left is small and all at the four cave rocks: the shape of two, the floor colour inside them, and the shadow at the foot of their ledges."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:10Z",
+   "reviewed": {
+    "decor.svg": "da6a0a83df7fc72c3f2a75db8c4f97d1f3c9d3e9",
+    "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8d5c5fc522af20144b1a9a036ba13f1ed8df7643"
+   },
+   "coverage": {
+    "G-7": "unchanged and clean",
+    "G-8": "unchanged and clean; the west bank's arrow does not reach into its floor",
+    "H-7": "unchanged: the rock's floor colour (F004) and the missing shadow (F005) are still so",
+    "I-7": "unchanged: deck closed and right; the shape of the rock at ledge-12 is still wrong (F003)",
+    "I-8": "unchanged and clean",
+    "H-8": "both banks have their one-way arrow, tail on the bank and head on the low ground; the west one is tight between boulder and wall but touches no line except its ledge, and no other place on that bank gives more room",
+    "G-9": "unchanged: decks right; the shape of the rock at ledge-20 is still wrong (F003)",
+    "H-9": "unchanged: rim, south pit, rock heap and tunnel are right; the rock at ledge-15 still has floor inside (F004) and its ledge no shadow (F005)",
+    "I-9": "unchanged: decks with their flights and the way to 56/7 are right"
+   },
+   "summary": "Both banks of the arena have their one-way arrow now, and nothing else changed. All ways are open. What is left is low and all at the four rocks in the round caves: the shape of two, the floor colour inside them, and the missing shadow at the foot of their ledges."
   }
  ],
  "findings": [
@@ -195,6 +218,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not worked on yet: ledge-12 and ledge-20 are as they were, with the notch on the wrong side of the rock."
     }
    ]
   },
@@ -225,6 +255,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not a duplicate of F002: that one asked for the outline to be closed, and it is. This one is about the fill inside it. The colour there is still the floor's, #eac883 at ledge-7 and ledge-15, while the boulder and the heap show paper, #edd08e."
     }
    ]
   },
@@ -258,6 +295,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the ground at the foot of ledge-7 is #e5c17d, as in the last review, and no darker at the other three ledges."
     }
    ]
   },
@@ -288,6 +332,13 @@
       "one-way.west-bank",
       "one-way.east-bank"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both arrows cross the ledge where the height map falls from about 15 to 8 yalm, tail on the bank and head on the low ground. The west head is tight between boulder and wall, and its light border pales them a little, but I measured other places along ledge-1 and ledge-3 and none gives clearly more room."
     }
    ],
    "role": "decorator",
@@ -302,7 +353,7 @@
    "category": "missing",
    "title": "The one-way drops of the halls have no arrow",
    "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 8 to 11. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: west at 985,981 and east at 1062,1042. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

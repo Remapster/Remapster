@@ -1,10 +1,9 @@
-# Review r1 of 56/5 (Periqia)
+# Review r0 of 56/5 (Periqia), second loop
 
-F001 (decks) and F002 (open rocks) are fixed. Three new findings, all low, all at the four rocks in the round caves: two for the cartographer, one for compose.
+F006 (one-way arrows) is fixed. F003, F004 and F005 stay open, all low; no role has worked on them yet. Nothing new.
 
 ## Unsure
 
-- **Shape of two rocks.** The outlines of ledge-12 and ledge-20 were already off in r0. I missed it then and wrote that they were the same rock, turned. The points I give are read from the height map, to about 1 px.
-- **Shadow at the cave ledges.** I measured that it went away at ledge-7 and ledge-15 when the outlines were closed, and that ledge-12 and ledge-20 never had one. Why is a guess.
-- **Decks without steps.** Nothing in the data leads up to these two, so they are closed all round.
-- **Passages.** They are drawn open because the data has a way there, though the game map draws no opening and the surveyor saw rock in the 3D view. I did not check this in 3D.
+- **One-way arrows.** In the first loop I accepted that the banks had none, as nothing in the data proves that people can jump down. F006 asks for them because 56/3 and 56/9 have them at the same ledges. I see only this map, so I take that from the finding.
+- **West arrow.** Its head has about 3 px to the wall and the boulder. E-09 asks for room around the head; there is no clearly better place on that bank for an arrow of this size.
+- **F004 and F002.** They lie on the same spot but are two points: the open outline (done) and the floor colour inside it (open).
