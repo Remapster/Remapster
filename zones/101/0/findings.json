@@ -59,6 +59,53 @@
     "J-12": "tunnel to King Ranperre's Tomb fades out, arrow south starts past its end; the game map's river leader is not needed here, as the name stands farther north"
    },
    "summary": "The map is close to done: outline, river, trails, exits and names agree with the data and the game map, and every exit can be reached. One ruined wall shuts a gap people walk through beside the arch to King Ranperre's Tomb, and the two small mountain signs in the east tangle with the outlines of their rocks. The rest is small: one slanted wall leg, one mountain sign over its outline, and square ends on the ruined walls."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T06:53Z",
+   "reviewed": {
+    "decor.svg": "e691c5d5d0525950963486292447b709e1093e3c",
+    "drawing.svg": "615f2d0bdc44ad8a2db348f34b1e113e78297571",
+    "labels.json": "419cd0fb8483bbe5bc1d6635ea54873c6e293cd2",
+    "map.svg": "acf0356674e46604b12ca4368700be7a718e1fd1"
+   },
+   "coverage": {
+    "H-4": "unchanged, north cove closed, clean",
+    "G-5": "unchanged, city wall right",
+    "G-6": "unchanged, gate passage open",
+    "H-5": "hills.middle-1 and hills.middle-9 now lie inside the outline; river and trail as before",
+    "H-6": "mountain signs clear of wall-15, hills.middle-9 stands close over hills.middle-3",
+    "I-5": "hills.middle-10 lies inside the outline, watchtower and trails unchanged",
+    "J-5": "unchanged, coves right",
+    "I-6": "no sign crosses wall-15 any more, the rock wall-16 stands clear",
+    "J-6": "both small rocks read as rocks now that the signs are out",
+    "K-5": "unchanged, clean",
+    "K-6": "unchanged, clean",
+    "G-7": "unchanged, clean",
+    "H-7": "unchanged, slab and trail fork right",
+    "H-8": "unchanged, clean",
+    "I-7": "unchanged, river start and slab right",
+    "J-7": "south tip of wall-17 clean now that hills.east-2 is out",
+    "I-8": "unchanged, clean",
+    "J-8": "unchanged, clean",
+    "F-9": "unchanged, way west open",
+    "G-9": "unchanged, clean",
+    "G-10": "tree.34 moved 5 px west and still keeps clear of wall-42; ruins unchanged, square ends as in F005",
+    "H-9": "unchanged, clean",
+    "I-9": "short leg of wall-54 now lies on the ruin at y 1164, as in the heights; slab and trails unchanged",
+    "H-10": "wall-46 has its square corner, wall-55 lies on the ruin, trees clear of both",
+    "I-10": "wall-55 right; river, trail and leader unchanged",
+    "J-9": "unchanged, edge clean",
+    "J-10": "unchanged, the leader crosses the edge once",
+    "G-11": "unchanged, arch open at d3; square ends as in F005",
+    "H-11": "wall-47 stops short of the long wall, the way to the arch reads as open",
+    "G-12": "unchanged, pale land past the arch as the handoff says",
+    "H-12": "unchanged, clean",
+    "I-11": "unchanged, river end and rock ridge right",
+    "J-11": "unchanged, watchtower and tunnel right"
+   },
+   "summary": "All four findings for the roles are fixed: the way to the arch of King Ranperre's Tomb is open, wall-46 has its square corner, and the mountain signs keep inside their outline. Nothing new is wrong. Only the square ends of some ruined walls stay open, a low one for compose."
   }
  ],
  "findings": [
@@ -78,7 +125,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "two mountain signs tangle with the outlines of their small rocks",
@@ -101,6 +148,13 @@
       "hills.east-1",
       "hills.east-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both signs are gone and wall-16 and wall-17 stand as clean outlines. No stencil fits inside them, so the outline alone is right (W-06)."
     }
    ]
   },
@@ -119,7 +173,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the largest mountain sign runs over the outline of the middle mountains",
@@ -143,6 +197,13 @@
       "hills.middle-9",
       "hills.middle-10"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "hills.middle-1 is a narrow sign in the northern bulge, and hills.middle-9 and hills.middle-10 fill the sides. Every stroke of the group ends inside wall-15."
     }
    ]
   },
@@ -161,7 +222,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-46 turns off on a slant where the ruin has a square corner",
@@ -185,6 +246,13 @@
       "wall-54",
       "wall-55"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-46 turns at (992, 1276) at a right angle and its short leg lies level along y 1276, as in the heights. The moved legs of wall-54 and wall-55 lie on their ruins too."
     }
    ]
   },
@@ -203,7 +271,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-47 closes the gap people walk through beside the tomb arch",
@@ -225,6 +293,13 @@
      "changed": [
       "wall-47"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-47 ends at (966, 1415) and compose left the gap to wall-32 open, so the way along the long wall to the arch shows. Drawing it wider than the real 4 px is right, as at the river slabs."
     }
    ]
   },
@@ -268,6 +343,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Compose did not change: wall-tfba18, wall-ta6e2d, wall-41, wall-43 and wall-47 still have square free ends beside pointed ones. It is for the editors and does not hold the map."
     }
    ]
   }

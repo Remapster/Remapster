@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -73,8 +73,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e691c5d5d0525950963486292447b709e1093e3c",
+      "drawing.svg": "615f2d0bdc44ad8a2db348f34b1e113e78297571",
+      "labels.json": "419cd0fb8483bbe5bc1d6635ea54873c6e293cd2",
+      "map.svg": "acf0356674e46604b12ca4368700be7a718e1fd1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "free ends of the ruined walls are cut square, some pointed and some not"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+      "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+      "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+     },
+     "cartographer": {
+      "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+      "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+      "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+      "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+      "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+     },
+     "decorator": {
+      "drawing.svg": "615f2d0bdc44ad8a2db348f34b1e113e78297571",
+      "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+      "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+      "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+      "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+      "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -87,6 +137,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
