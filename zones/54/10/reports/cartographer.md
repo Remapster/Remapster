@@ -1,4 +1,12 @@
-# Report, map 54/10 (Arrapago Reef), round r0
+# Report, map 54/10 (Arrapago Reef)
+
+## Round r1
+- F003: a short ledge at each of the three high landings by the two western wrecks.
+- F004: the south-west rail of the eastern wreck moved about 4 px outward to its true line, clear of the steps.
+- F002: jambs at the doors _1ia and _1id, 8 px open between them.
+- brief.md changed only by my own handoff entries, now listed in it. Nothing else in the drawing was touched.
+
+## Round r0
 
 First drawing. There was no feedback and no finding to answer.
 
