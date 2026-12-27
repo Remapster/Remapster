@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "645ac5258b9c756de83c1b6fe3e5fb673a2c8805",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -75,7 +93,7 @@
   },
   {
    "id": "stairs-fewer-lines-than-steps",
-   "text": "The way round the shaft is a spiral staircase, not a ramp as my earlier handoff and no-line-at-the-seam said: the top turn's height map has 64 steps of 0.25 yalm. The 36 stair lines stand for them, 10 degrees apart, about 6 px halfway across the ring, and go on evenly across the seam in the south. With 34 lines or fewer compose puts more lines between them, which crowds the shaft; with 36 it adds none. The floor and walls need no change.",
+   "text": "The way round the shaft is a spiral staircase: the top turn's height map has 64 steps of 0.25 yalm, and the risers show in 3D (north: mg view 158/4 --at 1000,985 --yaw 90 --pitch -5 --height 103.2 --fov 70; west: --at 990,1024 --yaw 0 --height 101.2 --fov 60 --filter detail). The 36 stair lines stand for them, 10 degrees apart, about 6 px halfway across the ring, evenly across the seam in the south. With fewer lines compose may put more between them, which crowds the shaft; with 36 it adds none. F003 asks to take them out, F001 asked for them: the reviewer decides. If they stay, 158/6 should be checked for the same steps, so that the two maps agree (Z-01).",
    "applies_to": {
     "box": [
      974,
@@ -85,8 +103,7 @@
     ]
    },
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -125,6 +142,23 @@
    },
    "outputs": {
     "decor.svg": "81af5472781ba2dd8ca25f1318fab8afc948af79",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "645ac5258b9c756de83c1b6fe3e5fb673a2c8805",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   },
+   "outputs": {
+    "decor.svg": "c09d43edf850abb1e8d69caaf0b737fb9faf8c96",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
