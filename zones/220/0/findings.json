@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "220/0",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -78,6 +78,40 @@
     "decorator:no-sea": "followed"
    },
    "summary": "The map is clean and reads well: rail, both flights of stairs, wheelhouse and the dashed cabin match the heights and the texture. All three remarks are followed. One blemish that nobody sees on the finished map is left: the floor outline floor-1 crosses itself under the wheelhouse."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T23:09Z",
+   "reviewed": {
+    "decor.svg": "f852cb2a5890380d86390153a09961d0d8eef35e",
+    "drawing.svg": "4948bec541d7c591fdefdb239eb45bf60626d6d8",
+    "labels.json": "c189f02008f4a21dbdb670a7e8e21042ef1182d0",
+    "map.svg": "7625eae71b84417e0e7992f5807dd8334faad80d"
+   },
+   "coverage": {
+    "G-9": "unchanged and clean; floor-1 still crosses itself unseen",
+    "H-9": "unchanged; the crossing of floor-1 does not show",
+    "G-10": "unchanged; floor-1 still runs back to (923,1332) across the wheelhouse, unseen",
+    "H-10": "unchanged and clean, helm whole",
+    "F-11": "unchanged, rail straight",
+    "F-12": "unchanged, rail closed",
+    "G-11": "unchanged; door _644 open, cabin dashed",
+    "G-12": "west side flight shows as thin upright lines inside the dashed rail",
+    "H-11": "the wide flight down is in decor.svg but not on the finished map: only its dashed rail shows",
+    "H-12": "the wide flight is missing here too; the inner ends of the side flights show",
+    "I-11": "unchanged; door _645 open, cabin dashed",
+    "I-12": "east side flight shows, mirrors G-12; the wheelhouse corner over it stays readable",
+    "J-11": "unchanged, rail straight",
+    "J-12": "unchanged, rail closed",
+    "F-13": "unchanged, plain paper",
+    "G-13": "west side flight ends at the dashed rail, nothing pokes out; stern rail unchanged",
+    "J-13": "unchanged, plain paper",
+    "I-13": "east side flight ends at the dashed rail, mirrors G-13; stern rail unchanged",
+    "H-13": "landing plain between the two side flights, rail closed; Upper Deck still clear of every line",
+    "H-14": "unchanged, plain paper"
+   },
+   "summary": "The two side flights down to the Lower Deck show on the map now and sit cleanly inside the dashed rail. The wide flight that leads to them is drawn in decor.svg, but compose leaves it out of the finished map, so the way down is still shown only in part. Nothing else changed; floor-1 still crosses itself, unseen."
   }
  ],
  "findings": [
@@ -108,6 +142,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer did not run since; floor-1 still has the points (1025,1152), (923,1230), (935,1197), (957,1171), (986,1156), (923,1332) in that order. It still does not show on the finished map."
     }
    ]
   },
@@ -175,6 +216,13 @@
       "stair.cabin-east.1118",
       "stair.cabin-east.1124"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The decorator's part is done: all three flights are in decor.svg at the right place, the landing is plain, and both side flights show on the finished map. The wide flight does not show, because compose leaves it out. The decorator can do nothing more about that, so that part goes on as a new finding for compose, 'compose leaves out the wide flight in the cabin'."
     }
    ],
    "role": "decorator",
@@ -194,7 +242,57 @@
    "category": "missing",
    "title": "The stairs down to the Lower Deck are not drawn",
    "text": "The way to the Lower Deck (220/101) is the stairs in the cabin: a wide flight goes down south from about y 1432 to y 1563, between x 974 and 1076, to a landing at y 1563 to 1626. From there one flight goes down west and one east. The main deck heightmap shows the steps of the first flight, and so does mg view 220 0 --at 1025,1390 --yaw 180 --pitch -25 --height 9 --of zone. The map has only the dashed outline wall-t2e6bb there, which reads as one more room, so a player does not see where to go down. 220/101 does draw its two side flights, at x 913 to 978 and 1072 to 1137. The style guide has a flight drawn that leads in or out of a building, and this one leads out of the cabin to the other map. Right: thin stair lines inside the dashed outline, across the climb: level ones on the wide flight, upright ones on the two side flights (x 923 to 974 and 1076 to 1127, y 1563 to 1626), in the same place and style as on 220/101. The landing between them stays plain. The outline itself is the rope rail round the stairwell and can stay as it is.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-12/c1",
+   "box": [
+    974,
+    1432,
+    1076,
+    1563
+   ],
+   "ids": [
+    "stair.cabin.1435",
+    "stair.cabin.1441",
+    "stair.cabin.1447",
+    "stair.cabin.1453",
+    "stair.cabin.1459",
+    "stair.cabin.1465",
+    "stair.cabin.1471",
+    "stair.cabin.1477",
+    "stair.cabin.1483",
+    "stair.cabin.1489",
+    "stair.cabin.1495",
+    "stair.cabin.1501",
+    "stair.cabin.1507",
+    "stair.cabin.1513",
+    "stair.cabin.1519",
+    "stair.cabin.1525",
+    "stair.cabin.1531",
+    "stair.cabin.1537",
+    "stair.cabin.1543",
+    "stair.cabin.1549",
+    "stair.cabin.1555"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "compose leaves out the wide flight in the cabin",
+   "text": "decor.svg has 21 stair lines for the wide flight from the cabin down to the landing (stair.cabin.1435 to stair.cabin.1555), and map.svg has none of them. The two side flights beside the landing do show, so a player sees two short stairs that nothing leads to. The likely reason, inferred from the result, is the rule that no flight is drawn wholly inside a room (F-08): these lines lie wholly inside the outline of the wheelhouse, floor-6. But the wheelhouse is at 11.2, one storey above, and the flight belongs to the cabin at 7.2 and leads out of it to the Lower Deck (220/101). Right: the flight shows, thin and faint like the side flights, between the dashed rails of wall-t2e6bb. For the editors: may a flight under another level's room be drawn when it leads to another map? If not, F-08 needs a word on it. Also in: H-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
