@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.995, lofts 1.000; all floor 0.988); marked not floor, in none of these shares: 34.7 m.u.² of reached floor: tunnels.ops[4] 4.9 (the tops of the gate frames, with their cloths and ropes, over the hall doors); tunnels.ops[5] 25.5 (the lamp beams along the front of the lofts and the tops of their posts, 3.7 yalms over the loft floor); tunnels.ops[6] 4.3 (the tops of two boulders in the cave at 282, 296); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+    "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+    "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lofts-over-storage",
+   "text": "Each of the seven storage halls (one in the north, three west and three east of the long tunnel) has two wooden lofts, one along its north wall and one along its south wall, floor at 19.3 yalm. Below each is a ground storey at 16.3, open at the front between posts, with barred gates. The tunnels trim shows the ground storey, the lofts trim the lofts. The brief lists the lofts as pieces that cross the floor (P1 to P22): they are not bridges, but upper floors against the wall of the hall.",
+   "applies_to": {
+    "box": [
+     242,
+     176,
+     287,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loft-stairs",
+   "text": "A wooden flight of stairs leads from the hall floor (15.3) up to the loft (19.3), beside the loft on the side of the hall door. The tunnels trim cuts the flights at 18.7, so their top steps show only in the lofts trim. Two of the fourteen lofts have no stairs in the data: the northern one of the hall at 247, 232 and the southern one of the hall at 281, 216.",
+   "applies_to": {
+    "box": [
+     242,
+     176,
+     287,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-doors",
+   "text": "Doors _1k6 (264, 256) and _1kh (216, 384) are not gates but walls of rock across the tunnel, closed in the data as I saw them. The floor goes on behind _1k6. _1kh is at the passage to map 56/6. The spikes that stick out of the tunnel sides there are the edges of these rocks, not walls.",
+   "applies_to": {
+    "box": [
+     213,
+     254,
+     267,
+     386
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-cave-ledge",
+   "text": "The cave at 216, 343 has two heights: 15.6 in the east, at the gate, and down to about 7.5 at the mouth of the tunnel south. The way down is a slope round the north and west side. A rock outcrop at 216 to 219, 342 to 346 and a rock face from it south to 217, 350 part the two: the line there is a real drop.",
+   "applies_to": {
+    "box": [
+     209,
+     337,
+     223,
+     351
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-hidden",
+   "text": "What stays hidden in the tunnels trim (0.5 %) is floor under low rock at the tunnel sides, under single boulders and under the upper steps of the stairs. The floor goes on there.",
+   "applies_to": {
+    "box": [
+     198,
+     161,
+     320,
+     386
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove rock ceiling, lofts, lamp beams and gate tops. The game map draws none of these: it has only the outline of tunnels, caves and halls. It also leaves out the rock pillars, and the tunnel south of the cave at 208, 368; both are in the data and stay.",
+   "applies_to": {
+    "box": [
+     198,
+     161,
+     320,
+     386
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "46c8730ed03e78094def5988141c298dc62f377b",
+    "frame.json": "9d0b608a9f8a83f1bb9bc9cf3e0a121ce65e5397",
+    "walkable.geojson": "aba8f595aa5ffaca8c6f7d6e6129a821e9c5f9cb"
+   },
+   "outputs": {
+    "trim.json": "2a42380c981bae9b359012d8c15f75edb5c1e97b"
+   }
+  }
+ ]
+}
