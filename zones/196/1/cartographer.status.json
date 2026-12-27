@@ -1,0 +1,290 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+    "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+    "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+    "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+    "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-doors",
+   "text": "The three doors to map 196/15 (_5g2, _5g1, _5g0) stand at 40 yalm in the rock face under the edge of the north deck (60 yalm). The solid line over them is the edge of the deck, a drop of 20 yalm, and not a wall across the doors, so svgq doors calls them shut. The ways north run on under the deck, dashed. Each needs its passage arrow or link, placed in the bay south of the door.",
+   "applies_to": {
+    "box": [
+     944,
+     774,
+     1040,
+     816
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bay-mounds",
+   "text": "The rounded shapes between the mine bays are mounds 4 to 6 yalm high with steep sides, which the game map leaves out. The bays between them, each with rails, lead to the three doors. The two lines beside the middle bay were traced only south of v 826; they go on to the deck here, as the side steps up 1 to 2 yalm at its foot all the way.",
+   "applies_to": {
+    "box": [
+     933,
+     810,
+     1053,
+     856
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-mound",
+   "meant": true,
+   "text": "Top of the mound at the west wall. Nobody reaches it by walking.",
+   "applies_to": {
+    "box": [
+     932,
+     810,
+     949,
+     848
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-mound",
+   "meant": true,
+   "text": "Top of the mound at the east wall. Nobody reaches it by walking.",
+   "applies_to": {
+    "box": [
+     1035,
+     810,
+     1053,
+     848
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge",
+   "meant": true,
+   "text": "The wooden bridge at 51 to 52 yalm over the cavern floor at 40. It touches neither side platform, so it is closed at both ends. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     947,
+     862,
+     1033,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-platform",
+   "meant": true,
+   "text": "Side platform at 52 yalm, 12 over the cavern floor. The tunnel behind it is blocked by fallen rock and left out, as on the game map. The west platform is its mirror image.",
+   "applies_to": {
+    "box": [
+     1036,
+     855,
+     1055,
+     882
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-bank",
+   "meant": true,
+   "text": "Rock bank between the west terrace and the cavern wall, 44 to 53 yalm, over a drop to the cavern floor. Nobody walks up to it from the floor.",
+   "applies_to": {
+    "box": [
+     934,
+     903,
+     948,
+     929
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Four flights lead from the landing at 60 yalm to the cavern floor at 40, all running east and west, so their treads are north to south lines. From the top: x 989 to 1001, y 900 to 907, down to the east; x 986 to 1001, y 893 to 900, down to the west; x 977 to 992, y 886 to 893, down to the east; x 979 to 991, y 879 to 886, down to the west. Plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     976,
+     878,
+     1003,
+     908
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-tunnel",
+   "text": "Under the landing a short tunnel at 54 yalm joins the two halves of the south terrace; its sides are the dashed lines.",
+   "applies_to": {
+    "box": [
+     982,
+     908,
+     1002,
+     928
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "The floor ends at the shore of a pool at each end of the long tunnel, and the wall closes round the pool. The pools need their water: until it is there the ends look like bare paper. The water shapes in the data run on into flooded tunnel past the wall; cut them at the wall, x 728 in the west and x 1320 in the east, as on the game map.",
+   "applies_to": {
+    "box": [
+     728,
+     918,
+     1320,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-exits",
+   "text": "The data goes on past both zone lines, to forks that are cut off straight. Only a short way past each line is drawn: 32 px west of (1030, 1312) and 32 px south of (1120, 1153). The game map rounds the way to Oldton Movalpolos shut; it is an exit, so it is open here.",
+   "applies_to": {
+    "box": [
+     996,
+     1150,
+     1128,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-middle-mound",
+   "meant": true,
+   "text": "Top of a mound between two bays. Its sides are too steep to walk up.",
+   "applies_to": {
+    "box": [
+     958,
+     810,
+     988,
+     856
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-middle-mound",
+   "meant": true,
+   "text": "Top of a mound between two bays. Its sides are too steep to walk up.",
+   "applies_to": {
+    "box": [
+     996,
+     810,
+     1027,
+     856
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+    "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+    "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+    "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+    "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+   },
+   "outputs": {
+    "drawing.svg": "c1e1b29b52a56646d3b9b9e723aebf7a8273999a"
+   }
+  }
+ ]
+}
