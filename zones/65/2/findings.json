@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/2",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -225,6 +225,42 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-6/c2",
+   "box": [
+    1118,
+    724,
+    1172,
+    748
+   ],
+   "ids": [
+    "floor-1",
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The way out at the west side is cut off square, with no short piece past it",
+   "text": "The floor and both walls stop at x 1152 between y 730 and 742, in a straight edge. This is where the data ends and the way leads on. On 65/1 and 65/3 every such end has a short piece in `context` that fades out, as on 65/1 at (864, 736) and (928, 736). E-02 and E-03 ask for it. Right: a floor in `context` of at least 32 px going on west from (1152, 730) to (1152, 742), straight, as wide as the way. compose adds its walls and the fade. No name and no arrow (E-04).",
+   "status": "open"
   }
  ]
 }
