@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "006bc3fde18d2e761576fa0a512064f4d2347369",
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "green-cave-fill",
+   "text": "The green cave is filled as a pond (rm-f-pond): the game map fills it green and the data flags a plane 60 yalm down as water. brief.md says the game map shows no water there, but the picture is green. The fill follows the cartographer's cave wall, so it goes up to 14 px past the data's plane in the east. The round pillar in the middle stays plain, as on the game map.",
+   "applies_to": {
+    "box": [
+     920,
+     1228,
+     1104,
+     1456
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-or-ramps",
+   "text": "Most of this mine is boards laid across the walkway, on flat floor too, so boards alone do not prove stairs. Stairs are drawn only where the floor climbs steeply (about 3 to 4 yalm within 8 to 13 px) and boards, battens or rungs lie across the climb. Plain ramps are left where the boards run along the climb (x 774-784 y 1631-1639; x 797-807 y 1648-1657; x 1190-1200 y 1363-1372; x 1159-1174 y 1304-1318; in the hall x 1416-1424 y 1290-1300, x 1402-1408 y 1319-1328 and x 1420-1427 y 1322-1334) and on the long gentle arms of the green cave.",
+   "applies_to": {
+    "box": [
+     700,
+     1030,
+     1480,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shared-newton-label",
+   "text": "Exits z0ba and z0bc lie within 160 px and share one name (E-05). The entry exit.zone_line:z0bc has an empty text on purpose: it only carries the second arrow. Exits z0be and z0bg are 191 px apart, so each has its own name.",
+   "applies_to": {
+    "box": [
+     1460,
+     1260,
+     1880,
+     1480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "006bc3fde18d2e761576fa0a512064f4d2347369",
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   },
+   "outputs": {
+    "decor.svg": "60859dde446b6324c0434f6befd51507e3114f1f",
+    "labels.json": "63e3768ed7cb9b9f797db1e6b12c4cd00cb07f1e"
+   }
+  }
+ ]
+}
