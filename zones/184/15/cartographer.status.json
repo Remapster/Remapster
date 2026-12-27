@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3ad8c1594483b1f7ab903d515ca10fc9370e105f",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-top",
+   "text": "The top turn of the spiral stairs (floor-2, -7.75 to -4) lies over the way in from the corridor. It ends at y 1024 between x 1043 and 1077 in an open edge without a line, on purpose: the data is cut there and it looks like the way up to 184/1. The game map draws a slanting line near it. Below, people come in from the corridor at y 1024 to 1037 and climb clockwise from the south-east. The dashed line is the wall below the top turn.",
+   "applies_to": {
+    "box": [
+     968,
+     968,
+     1084,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end",
+   "text": "The corridor on row 7 stays open at x 576: the data ends there, with no exit or passage known. No label, no wall. The game map does not show this corridor or its branch at G-7; both are real floor.",
+   "applies_to": {
+    "box": [
+     560,
+     876,
+     600,
+     916
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-to-184-1",
+   "text": "Past the passage at (768, 1088) the context floor follows the bend of the game map to the west, up to x 704. It belongs to 184/1 and fades out.",
+   "applies_to": {
+    "box": [
+     696,
+     1000,
+     792,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-543",
+   "text": "svgq doors reports the gate _543 as walled through. Its box, 14 yalms, is wider than the corridor and stands in the rock on both sides; the corridor is open over its whole width.",
+   "applies_to": {
+    "box": [
+     1130,
+     785,
+     1180,
+     805
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "The three cells are floor with walls, not rooms: the game keeps no room apart on this map. Each opening is as wide as its door.",
+   "applies_to": {
+    "box": [
+     1470,
+     868,
+     1672,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Floor that climbs, left plain here. Steps show in the bends G-6 to H-6, I-7, F-9, H-9 and J-10, in the way from K-6 to K-7, in the short flights at F-7 (x 704 to 746) and I-8 (x 1088 to 1130), and round the spiral stairs at H-8.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plain-walls",
+   "text": "The rock walls bulge by about 1 yalm every few steps, and small pillars stand along the halls. Both are left out, as on the game map. The reports of low drops along the bends are the foot of the leaning rock wall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3ad8c1594483b1f7ab903d515ca10fc9370e105f",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+   },
+   "outputs": {
+    "drawing.svg": "385f7dc2defea3406f5e45a34f8ff6f322098fe4"
+   }
+  }
+ ]
+}
