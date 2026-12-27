@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "de50ea36735911a1ffbd00dc49a61d8841ccc212",
+    "features.geojson": "ad0f9fa3ec456a5b61b317d1abff5b3507b0d8d1",
+    "frame.json": "87025432ab443d4a74e51014b5805fadeb3478dd",
+    "trim.json": "f80c59d6a850cc36784a0ba5eed4700f8c9f6231",
+    "walkable.geojson": "5f2ae3374124979ee232aa199affb467e9149556"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "oval-doorways",
+   "text": "The oval room has a narrow doorway, about 3.5 yalm wide, in its north and south mouths: seen in 3D and in the texture. The walkable data and the game map show the mouths as wide as the corridor. Drawn at true width on purpose (R-06).",
+   "applies_to": {
+    "box": [
+     1130,
+     950,
+     1175,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-floor",
+   "text": "The texture is blank in the middle of the oval room, but people walk there and the game map fills it. Drawn as floor; it is no pit. The four tubes through its wall are left out, as on the game map. The west niche holds a false door: no way on.",
+   "applies_to": {
+    "box": [
+     1100,
+     958,
+     1200,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-and-chamber",
+   "text": "The four cells and the west chamber lie behind doors, but the data lists no rooms and the game map draws them like the corridor. They are floor with walls, open at the doors, and not in interiors (R-02).",
+   "applies_to": {
+    "box": [
+     760,
+     1120,
+     1080,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "Six round pillars stand in the main hall, in two rows of three. The game map draws none and the walkable floor runs on through them, so they are left out. The small pillars along the walls of hall and corridors are left out too: the walls are drawn straight past them (W-07).",
+   "applies_to": {
+    "box": [
+     770,
+     868,
+     1020,
+     1050
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-ledges",
+   "text": "The two small upper-level pieces at the inner bends of the ramp are ledges on its wall, not a bridge. No floor-L1 is drawn.",
+   "applies_to": {
+    "box": [
+     1216,
+     998,
+     1308,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-passage",
+   "text": "The south-west end of the ramp is the passage to 177/1: open on purpose, with 36 px of floor beyond it.",
+   "applies_to": {
+    "box": [
+     1180,
+     1130,
+     1220,
+     1174
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-steps",
+   "text": "The ramp climbs from -16 to about 0 yalm over shallow, worn steps from wall to wall: seen in 3D looking south from (1280, 1070), and as faint cross lines in the texture along the ramp. The drawing leaves plain floor there; the decorator decides on stairs (F-08). The game map draws none.",
+   "applies_to": {
+    "box": [
+     1216,
+     998,
+     1308,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "de50ea36735911a1ffbd00dc49a61d8841ccc212",
+    "features.geojson": "ad0f9fa3ec456a5b61b317d1abff5b3507b0d8d1",
+    "frame.json": "87025432ab443d4a74e51014b5805fadeb3478dd",
+    "trim.json": "f80c59d6a850cc36784a0ba5eed4700f8c9f6231",
+    "walkable.geojson": "5f2ae3374124979ee232aa199affb467e9149556"
+   },
+   "outputs": {
+    "drawing.svg": "91b7d066b9c7ceabaa48b2d669697f27bfa6868b"
+   }
+  }
+ ]
+}
