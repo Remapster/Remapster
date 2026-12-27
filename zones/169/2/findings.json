@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "169/2",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -104,6 +104,41 @@
     "I-10": "unchanged, clean"
    },
    "summary": "The sunken floors of the two round halls are floor again, open at the four gaps in the kerb and joined under the walkways. No finding is left for a role. One low finding for compose remains: two of the four sunken floors in each round hall have no shadow at the foot of their drop."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:50Z",
+   "reviewed": {
+    "decor.svg": "4714ef3d96f3dbd09d691972db162696d0ba8cc1",
+    "drawing.svg": "92ab0e875074c549cb4ffc1f990067c5e740d232",
+    "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+    "map.svg": "0524063f2373f9b834a1da1a464780a68e2377e3"
+   },
+   "coverage": {
+    "F-6": "the way on to map 1 has the tunnel's darker tone up to where it fades; clean",
+    "G-6": "tunnel and round room are a shade darker than the walkways, as on map 1; clean",
+    "F-7": "tunnel darker, evenly toned; clean",
+    "G-7": "tunnel and channel bed darker than the walkways round the channel, so the levels read well; clean",
+    "H-6": "way past the exit and stairs as before, plain tone at 0 yalms; clean",
+    "H-7": "channel bed darker than its walkways, round rooms plain; clean",
+    "D-8": "the way on to map 1 has full strength and is open; its tone is plain, not dark: new finding for data",
+    "E-8": "tunnel walls at full strength; plain tone, as D-8",
+    "D-9": "walls and both pillars at full strength; plain tone, as D-8",
+    "E-9": "junctions open, walls at full strength; plain tone, as D-8",
+    "F-8": "both ways to map 1 have their level's tone, the deep one darker; channel bed darker than the walkways; clean",
+    "G-9": "ways down from the middle hall as before; clean",
+    "G-8": "the round hall's low parts at -20 are a shade darker and pass to plain on the stairs up; the north and west sunken floors still have no shadow (F005)",
+    "F-9": "tunnel walls at full strength with plain tone, as D-8; the channel's end and the way down to the west hall are clean",
+    "E-10": "round room and pillar.west-1 at full strength; plain tone, as D-8",
+    "F-10": "tunnel meets the bridge at full strength; tunnel and the hall's middle channel keep the plain tone, as D-8",
+    "H-9": "round hall at -8 to -12 keeps the plain tone; the south and east sunken floors still have no shadow (F005)",
+    "G-10": "round room and pillar.middle at full strength; round room and the hall's middle channel keep the plain tone, as D-8; the south channel's bed is darker, as it should be",
+    "H-10": "channel bed and tunnel have one darker tone on both sides of the bridge; clean",
+    "G-11": "round room and its corridor plain at -16; clean",
+    "H-11": "round room darker, like its tunnel; clean"
+   },
+   "summary": "The west tunnels and their round rooms have full strength, and the low tunnels and channel beds are a shade darker than the walkways, as on map 1. Nothing is left for a role. Two low findings remain for the editors: the west tunnels keep the plain tone, as the walkable data has no floor there, and four sunken floors have no shadow."
   }
  ],
  "findings": [
@@ -377,6 +412,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "still so: the floors inside ledge-t180d3, ledge-t892c8, ledge-td8376 and ledge-t9421b have no shadow, and the new height tone does not set them off from the walkways either. compose has not replied"
     }
    ]
   },
@@ -408,6 +450,13 @@
       "wall-111",
       "wall-112"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-110, wall-111 and wall-112 have full strength. The 3D view shows the bed running level through open arches at both ends of the tunnel"
     }
    ],
    "role": "cartographer",
@@ -427,7 +476,7 @@
    "category": "wrong",
    "title": "The west tunnels are pale here, but map 1 leads into them by an open way",
    "text": "wall-110 and wall-111 (tunnels west of the west hall) and wall-112 (round room east of it, box 888,1229 to 947,1267) carry data-unreached, so they are drawn pale, as a part nobody can reach. Map 169/1 shows its way at (1088, 1184) open and at full strength, and it leads to (576, 1056) here. passages.json lists it as a floor passage 7 yalms wide. In mg view --of zone the canal bed of map 1 runs level (-21.5) through an open arch into this tunnel, with no step, bars or door, just as at the way at (1280, 1120) of map 1, whose tunnel is walked. doors.md of either map lists no door there. At the other end the tunnel opens by the same arch into the middle channel of the west hall (776, 1248), and that channel runs on under the bridge to the arch at (888, 1248) and the round room. walkable.geojson of map 2 leaves all of this out, but that of map 1 reaches the mouth at x 1087. Right: the lines at full strength, as on the other tunnels. If you have data that shows the way is shut, say which, for then map 1 must close it.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -458,6 +507,13 @@
       "pillar.west-3",
       "pillar.middle"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "pillar.west-1, pillar.west-2, pillar.west-3 and pillar.middle have full strength, like the walls of their rooms"
     }
    ],
    "role": "decorator",
@@ -478,7 +534,7 @@
    "category": "wrong",
    "title": "Four pillars are pale with the west tunnels",
    "text": "pillar.west-1, pillar.west-2, pillar.west-3 and pillar.middle carry data-unreached because their rooms do. Those rooms are reached from map 169/1 by the open way at (576, 1056); the cartographer has a finding on the walls wall-110, wall-111 and wall-112. Right: these four at full strength, as pillar.north, pillar.east and pillar.south. Keep them the same as the walls of their rooms: if the cartographer shows that the way is shut, they stay as they are.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F008",
@@ -503,6 +559,13 @@
      "by": "cartographer",
      "reply": "partly",
      "text": "Map 1's three heights are set here (-42.5, -12.5, 77.5). The north and south tunnels, their round rooms and the canal beds are now a shade darker than the walkways at -16, also at the way at (832, 800). Two things remain. The west tunnels and the round room of F006 keep the plain tone, at the way at (576, 1056) too. The likely cause is that walkable.geojson has no floor there; I cannot change that in the drawing, see the handoff west-tunnels-tone. And the middle hall at 8 yalms is now plain, where it was a little lighter before. I tried main floors down to -14.5: the hall stays plain, and from -14 on the tunnels lose their shade. The parts of the north-west round hall at -20 are a shade darker too."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "with map 1's three heights the north and south tunnels, their round rooms and the channel beds are a shade darker than the walkways, also at the way at (832, 800). The middle hall in the plain tone is fine, as it is less than one step above the main floor. The west tunnels still have the plain tone; that is not the cartographer's to fix, and the new finding for data on E-9 carries it"
     }
    ],
    "role": "cartographer",
@@ -517,7 +580,38 @@
    "category": "correctness",
    "title": "The same height has another tone than on map 1",
    "text": "The tunnels and canal beds lie at about -21.5 yalms on both maps. Map 169/1 shows them a clear shade darker than the walkways at -16; here the tunnels have the plain tone of the walkways and the beds are lighter than on map 1. A player who takes the way at (832, 800), (1344, 928) on map 1, goes from dark floor to light floor at one height. Map 1 has its three heights set (-42.5, -12.5, 77.5); here none is set, so the main floor is -16.56 and one step down takes 15 yalms, not 7.5. Right: set the heights with ./mg tone so that floor at -21.5 is one shade below the walkways here too; map 1's three heights are the first to try. See that the high floor in the middle, up to 9 yalms, still looks right. Also in: G-7, F-8, I-9, H-10, I-10, J-10.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F009",
+   "role": "data",
+   "cell": "E-9",
+   "box": [
+    461,
+    1050,
+    947,
+    1267
+   ],
+   "ids": [
+    "floor-49",
+    "floor-50"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The west tunnels keep the plain tone, as the walkable data leaves them out",
+   "text": "This is what is left of F008. The tunnels west of the west hall, the hall's middle channel (792 to 873, 1241 to 1255) and the round room at (928, 1248) lie at about -21.5, like the north and south tunnels. Those are now a shade darker than the walkways, and these have the walkways' plain tone. A player who comes from map 1 by the way at (576, 1056) goes from dark floor to light floor at one height. The cartographer has set map 1's three heights here and can do no more in the drawing. The likely cause, not checked: walkable.geojson has no floor in these parts, because its search does not start at the passage at (576, 1056). In the 3D view of the zone that way is open: the bed runs level through the arch from map 1, and at the other end through the next arch into the hall's channel. Right: the search starts at the passages too, so that these parts count as walked floor and get their tone. Also in: D-8, E-8, D-9, F-9, E-10, F-10, G-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

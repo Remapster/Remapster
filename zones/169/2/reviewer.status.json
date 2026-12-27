@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -148,7 +148,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "4714ef3d96f3dbd09d691972db162696d0ba8cc1",
+      "drawing.svg": "92ab0e875074c549cb4ffc1f990067c5e740d232",
+      "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+      "map.svg": "0524063f2373f9b834a1da1a464780a68e2377e3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "G-8/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Four sunken floors have no shadow at the foot of their drop"
+      },
+      {
+       "id": "F009",
+       "role": "data",
+       "cell": "E-9",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The west tunnels keep the plain tone, as the walkable data leaves them out"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -163,7 +194,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+      "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+      "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+     },
+     "cartographer": {
+      "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+      "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+      "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+      "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+      "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+     },
+     "decorator": {
+      "drawing.svg": "92ab0e875074c549cb4ffc1f990067c5e740d232",
+      "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+      "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+      "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+      "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+      "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -196,6 +255,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
