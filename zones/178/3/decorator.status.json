@@ -1,0 +1,103 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9db897d112bf393068f3f621aec0be431026808f",
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channels-as-water",
+   "text": "The four side channels are drawn as water. The data marks their beds as water, and the game map fills them with a grey unlike the halls. The brief's water table reads the same spots as plain ground or a filled shape. The water ends at the closed line of the floorplan; the short piece of bed past the honeycomb wall at each far end is left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     790,
+     807,
+     1258,
+     1241
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but its title, and the brief lists no exits.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lock-shrines",
+   "text": "The eight standing stones (brief: _4yw to _4yz, _my0 to _my3) are not drawn, as the game map does not show them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-waist",
+   "text": "The game map draws each of the four side channels with a narrow middle and two wider ends. The data agrees: blocks about 5 yalms over the bed stand along both sides of the middle, for example at (1208, 846) to (1224, 862) and (1225, 815) to (1245, 840), and water.webp has no water there. The floorplan's closed line runs straight past them, so the shape reads as a wedge. Suggestion: bring both sides in along the inner edge of the blocks, in a few plain points, the same mirrored at all four. The decorator's water fills the present line and will follow the new one.",
+   "applies_to": {
+    "box": [
+     790,
+     807,
+     1258,
+     1241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9db897d112bf393068f3f621aec0be431026808f",
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   },
+   "outputs": {
+    "decor.svg": "44052eca9476aff2a1944cde0edc0299048476f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
