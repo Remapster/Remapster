@@ -1,0 +1,75 @@
+{
+ "format": "remapster-findings/2",
+ "map": "160/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:01Z",
+   "reviewed": {
+    "decor.svg": "bf0a1c4abf1e2b61abac5f3d3e755a52ef52860a",
+    "drawing.svg": "a9d2376845caebfa558e576c1f44ce6cb3f745cd",
+    "labels.json": "8b025f64f30613cbd470f47d08b5198aead74ced",
+    "map.svg": "d96d62ba8739283995fc10a87c4caf0c0e866269"
+   },
+   "coverage": {
+    "E-7": "the way to Yhoator Jungle runs on past the zone line and fades, open, both walls join",
+    "F-7": "tunnel walls clean and joined, width as in the data",
+    "F-8": "only the south wall of the bend, clean",
+    "G-6": "only the north wall of the arm at its south edge, clean",
+    "H-6": "north wall of the dead-end arm, follows the data, clean",
+    "G-7": "west cave: all four ways open, walls join, small nook in the north-west left out as it should",
+    "H-7": "south wall and closed end of the dead-end arm, as in the data and on the game map",
+    "G-8": "tunnel south from the west cave, both walls clean",
+    "H-8": "wall-1 is a filled hole up to its line, floor runs on between it and wall-2, walls join",
+    "I-7": "north wall of the way to the wide cave, clean",
+    "J-7": "wide cave and its north nook as on the game map; the high tunnel past the zone line crosses here and is rightly left out",
+    "I-8": "both walls of the bend clean, way open",
+    "J-8": "way to 160/8 runs on dashed under the tunnel that lies over it, open and fading; inner wall joins",
+    "K-7": "east wall of the wide cave, clean, follows the data",
+    "K-8": "east wall down to the way to 160/8, clean",
+    "H-9": "wall-2 a filled hole closed against the wall, way past it open; spit of rock between the two ways as in the data",
+    "H-10": "way from 160/9 runs on past the edge and fades, open",
+    "I-9": "round cave with its pillar, all four ways open; the ledge across the south mouth is a real drop; the head of the one-way arrow is tight to the west wall",
+    "I-10": "east wall of the south way and the tail of the arrow on the high side, clean",
+    "J-9": "Temple of Uggalepih exit open at the zone line, a short piece past it fades; the way to 160/8 dashed and open; the two do not touch",
+    "K-9": "exit arrow starts beside the end of the drawn road and points away from the passage above it; the name is clear of everything",
+    "J-10": "south wall of the east tunnel, clean"
+   },
+   "summary": "The map is clear and true to the data: both exits and both passages are open, every wall joins, and the shape is the one of the game map with the south way and the two holes added. One small blemish: the head of the one-way arrow sits close to the wall of the round cave."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "I-9/a3",
+   "box": [
+    1100,
+    1140,
+    1132,
+    1172
+   ],
+   "ids": [
+    "one-way-south-ledge"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The head of the one-way arrow is tight to the cave's west wall",
+   "text": "The left wing of one-way-south-ledge ends about 6 px from wall-t16b4e, at (1108, 1159), and its light border touches the wall. E-09 wants room around the head. The arrow is right in place and direction; moved about 5 px to the south-east along ledge-1, its anchor still on the ledge, the wing comes clear of the wall. Keep the tail clear of wall-td88c0 and the head clear of lantern-pillar.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
