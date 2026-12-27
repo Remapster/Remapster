@@ -61,6 +61,54 @@
     "G-11": "The road fades out open at the data's edge; no exit there, so no label. Clean."
    },
    "summary": "The map reads well: the street, the pond, the bridges, the Rhinostery and the roads sit on the data's shapes, every name of the game map is there and every way is open. What differs from the game map (the broken bridge, the missing shop walkways, the west of the grove) has its reason in the data. Only blemishes are left: two gate openings, the islet's line, the edges of the two vegetable beds and one leader."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:18Z",
+   "reviewed": {
+    "decor.svg": "1a5b7aa160926832d209f874119c17461ba8c1b0",
+    "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+    "labels.json": "76ad348ffa218c8f97c772158cbe8aed8b1f4928",
+    "map.svg": "c707413ec6cb2bcc0474e7bbb0a2e4b7ac194109"
+   },
+   "coverage": {
+    "G-7": "Lake colour now that of the river, shops stand out well on it; clean.",
+    "H-7": "Water in the lake colour, bridge and shop unchanged and right; the islet's line is still at full strength (F002).",
+    "G-8": "The west gate's south tower stands on the data's, walls end inside it; the opening is still a little narrow (F001).",
+    "H-8": "The south gate's towers top the ends of the street's walls cleanly; its opening is still too narrow (F001). The vegetable bed's edge starts at the wall.",
+    "I-7": "Broken bridge end and islet unchanged on the lake colour; the islet's line is still at full strength (F002).",
+    "J-7": "The leader now goes straight up, 16 px from the vegetable bed; the bed's green reaches the wall with no second line.",
+    "I-8": "The vegetable bed meets wall-4 without a doubled line, its south edge ends on the wall; stone bridge open. Clean.",
+    "J-8": "Gold houses unchanged; the leader drops straight to its dot, clear of the bed. Clean.",
+    "E-7": "House and yard of the grove unchanged; clean.",
+    "F-7": "West shore unchanged, water in the lake colour; clean.",
+    "E-8": "Grove road unchanged; clean.",
+    "F-8": "The west gate's north tower stands on the data's octagon; road edge, gate wall and street edge all end on it without a gap.",
+    "H-9": "The south road's two edges end on the gate towers without a gap; label clear. The gate's opening is still too narrow (F001).",
+    "G-10": "South road unchanged; clean.",
+    "H-10": "The road's bend unchanged; clean.",
+    "F-6": "Label unchanged and clear; the lake's corner in its new colour stops at the shore line.",
+    "G-6": "Shore and Baren-Moren's leader unchanged; clean.",
+    "I-5": "The path's fading end unchanged; clean.",
+    "H-6": "Path and shore unchanged, new water colour even up to the bridge; clean.",
+    "I-6": "Bridge head and its torn end unchanged on the lake colour; clean.",
+    "J-6": "The leader's new bend stands free on paper and crosses the shore once, at a right angle; clean.",
+    "K-6": "Label Rhinostery where it was, clear; shore unchanged.",
+    "L-6": "River's end and the end of the label unchanged; the river and the lake now have one colour. Clean.",
+    "K-7": "Shore unchanged; the bed's green stays inside the wall at the west edge. Clean.",
+    "L-7": "Shore unchanged; clean.",
+    "K-8": "Plank walkway and platform stand out well on the lake colour; clean.",
+    "L-8": "East shore and platform unchanged; clean.",
+    "I-9": "Shore and street corner unchanged; clean.",
+    "J-9": "South house, stairs and lower terrace unchanged; the floor stays clearly lighter than the new water. Clean.",
+    "I-10": "South-west shore unchanged; clean.",
+    "J-10": "South shore unchanged; clean.",
+    "K-9": "East edge of the Rhinostery's ground and the shore unchanged; clean.",
+    "L-9": "South-east shore unchanged; clean.",
+    "K-10": "Shore unchanged, water even up to the line; clean."
+   },
+   "summary": "The decorator's four changes are right: the lake has the colour of the river, the gates have their towers, the vegetable beds meet the wall without a second line, and the Rhinostery's leader keeps clear of the bed. Nothing new is wrong. Two low findings for the cartographer stay open, as that role did not run: the narrow gate openings and the islet's line."
   }
  ],
  "findings": [
@@ -94,6 +142,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The walls are unchanged, as the cartographer did not run: about 6 px are clear at the south gate and 8 px at the west gate, where the piers leave about 10. The new towers do not touch the openings, so wall-7, wall-8, wall-1 and wall-2 can still be drawn back at their free ends."
     }
    ]
   },
@@ -124,6 +179,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-t28aa7 is unchanged, as the cartographer did not run: the islet's line is still at full strength."
     }
    ]
   },
@@ -143,7 +205,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The edges of the vegetable beds double the wall beside them",
@@ -168,6 +230,13 @@
       "garden.rhinostery",
       "garden.rhinostery-edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "On both beds the green reaches the wall and no brown line runs beside it; the thin edge is left on the west and south side and ends on the wall. The half px of green under the wall, which decor-check lists, does not show."
     }
    ]
   },
@@ -186,7 +255,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The Rhinostery's leader runs close beside the edge of the vegetable bed",
@@ -208,6 +277,13 @@
      "changed": [
       "building.rhinostery"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader rises straight from the dot at x 1264, 16 px from the bed, bends on free paper and crosses the shore and the edge of the ground at right angles."
     }
    ]
   },
@@ -237,6 +313,13 @@
      "changed": [
       "water.pond"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water.pond is rm-f-water and looks the same as the Blacktea River; shape and shore line are unchanged, and floor, shops and bridges stand out well on it."
     }
    ],
    "role": "decorator",
@@ -254,7 +337,7 @@
    "category": "design",
    "title": "The lake has the pond colour, those on 94/1 the lake colour",
    "text": "water.pond is rm-f-pond, a clear green. On 94/1 the west lake and the north-east lake are rm-f-water. In the texture all three are the same dark water between grass banks, and in 3D this one and the west lake look alike; this one is about 235 yalms wide, as large as the others: a lake, not a pond. S-03 gives lakes and rivers one colour, and Z-01 asks for one style for one kind of thing. Set water.pond to rm-f-water, as Blacktea River on this map has it already. Its shape is fine.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -285,6 +368,13 @@
       "south-gate-west",
       "south-gate-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Four eight-sided towers, 18 px wide with paper inside, stand on the octagons of the height map. The street's edges and gate walls end on them without a gap, and they cover no way and no opening. What decor-check lists there is meant."
     }
    ],
    "role": "decorator",
@@ -299,7 +389,7 @@
    "category": "design",
    "title": "The two gates have no towers, the same gates on 94/1 have them",
    "text": "The gate over the road west and the one over the road south are each a plain line with a gap. The game has the same gate on 94/1 over the road east: an arch in a wall between two eight-sided towers, and there both towers are drawn (east-gate-north, east-gate-south, rm-f-paper rm-s-building, 18 px wide). Z-01 asks for one style for one kind of thing. Draw the towers here in the same way, at about (819, 987) and (852, 1032) for the west gate and (1003, 1090) and (1059, 1090) for the south gate. Keep the openings in the walls as they are. Where a tower would cover floor people walk on, draw only the part that lies outside the road. Also in: H-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
