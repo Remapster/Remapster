@@ -1,16 +1,15 @@
-# Review r0 after the zone review, map 178/4
+# Review r0 after the second zone review, map 178/4
 
-No new findings. The 9 cells asked for were looked at; the notes further down are from the first review, where all 30 were.
+No new findings. All 30 cells were looked at again.
 
-- F001 accepted: the flights on the platforms have real steps in 3D, so their stair lines stay (F-08).
-- F002 fixed: both standing stones are gone, nothing is left behind.
+- F003 fixed: all 24 side chambers have eight sides, 36 px across, with their 12 px openings as before. Only the eight walls named in the finding and their floors changed.
 
-For the zone: F001 was raised so that all maps draw the platform alike (Z-01). If it is the same model on the other maps, those need the stair lines. I see only this map and cannot check it. I looked at the steps in 3D at H-7 only; the other three flights here I take to be the same.
+For the zone: I cannot see 178/1, so I cannot say whether the shape has the same proportions as the one at (948, 1104) there.
 
 What the tools flag, and why it is fine:
 
 - reach: two islands, north and south. The brief has no exits and the game map shows no way between them. Handoffs two-halves and two-halves-south are right.
-- doors: _my4 and _my5 have no line because they are the standing stones, not openings.
+- doors: _my4 and _my5 have no line because they are the standing stones, left out on purpose since F002, not openings.
 - lint: the 8 loose ends are the side walls of the dais stairs, which end in the open beside the stairs. Checked in 3D and in the heights at the dais at (1090, 896); the other three have the same shape.
 - drops: the 8.2 yalm ones and those from about -5 to -8 lie in the basins under the oval halls, below the floor people walk on. The 2.0 yalm ones by the daises are small ornaments on the edge.
 

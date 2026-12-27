@@ -69,6 +69,50 @@
     "G-11": "hall opens east, side chamber clean, unchanged"
    },
    "summary": "The map is complete and clean. The two standing stones are gone and left nothing behind. The stair lines on the four platforms stay, because the flights have real steps. No new findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T09:26Z",
+   "reviewed": {
+    "decor.svg": "668bff4a7e0edc29ee0e833865b9ac81cc266aab",
+    "drawing.svg": "0ef711a79c5f565a666bff601337d5e338418dd2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "aa13e9f2b8020a22d87bac29b56c2e29e509aaf5"
+   },
+   "coverage": {
+    "F-6": "oval hall unchanged, whole",
+    "G-6": "side chamber now has eight sides, opening still 12 px, floor and wall together; doorway to the oval hall unchanged",
+    "F-7": "bend unchanged, joined",
+    "G-7": "side chamber has eight sides and is open, corridor unchanged",
+    "H-6": "both side chambers have eight sides and stay open",
+    "I-6": "side chamber has eight sides and is open; corridor and round hall join as before",
+    "H-7": "side chamber has eight sides and is open; hall, dais and stairs unchanged",
+    "I-7": "round hall wall and dais ledge unchanged, whole",
+    "J-6": "round hall unchanged, whole; door _my5 is the standing stone that is left out on purpose, not an opening",
+    "J-7": "both side chambers have eight sides and open west to the way",
+    "F-8": "round hall and dais unchanged, whole",
+    "G-8": "side chamber has eight sides and is open; hall mouth and dais stairs unchanged",
+    "F-9": "oval hall unchanged, whole",
+    "G-9": "side chamber has eight sides and is open; doorway to the oval hall unchanged",
+    "H-8": "both side chambers have eight sides and are open",
+    "I-8": "side chamber has eight sides and is open; doorway to the oval hall unchanged",
+    "H-9": "both side chambers have eight sides and are open; junction unchanged",
+    "I-9": "side chamber has eight sides and is open; round hall mouth unchanged",
+    "J-8": "oval hall unchanged, whole",
+    "J-9": "round hall and dais unchanged, whole",
+    "F-10": "both side chambers have eight sides and open east to the way",
+    "G-10": "way and round hall unchanged",
+    "F-11": "round hall unchanged; door _my4 is the standing stone that is left out on purpose, not an opening",
+    "G-11": "side chamber has eight sides and is open; hall mouth unchanged",
+    "H-10": "side chamber has eight sides and is open; hall mouth and stairs unchanged",
+    "I-10": "side chamber has eight sides and is open; junction and bend unchanged",
+    "H-11": "both side chambers have eight sides and are open",
+    "I-11": "side chamber has eight sides and is open; doorway to the oval hall unchanged",
+    "J-10": "bend unchanged, joined",
+    "J-11": "oval hall unchanged, whole"
+   },
+   "summary": "The map is complete and clean. All 24 side chambers now have eight sides, which reads closer to the round rooms of the game map, and every opening kept its place and width. Nothing else changed. No new findings."
   }
  ],
  "findings": [
@@ -227,6 +271,13 @@
       "wall-21",
       "wall-24"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 24 side chambers have an outline with eight sides, 36 px across, the opening itself being the eighth and still 12 px wide. Walls and floor changed together, every one joins its corridor, and the outline follows the data's floor to within its small corners. 178/1 is not in this folder, so the match with (948, 1104) there is for the zone review."
     }
    ],
    "role": "cartographer",
@@ -251,7 +302,7 @@
    "category": "design",
    "title": "The small side rooms are crosses here and round on 178/1",
    "text": "The small room off a corridor is one model on this map and 178/1. The game map draws it round on both. 178/1 has a simple shape with eight sides; this map has a cross with twelve corners (Z-01, W-07). The floor in the texture is a cross with rounded corners, between the two. Right: the eight-sided outline of 178/1, for instance at (948, 1104) there, at this map's scale, with the opening as it is. It shows at all of the small rooms of this map.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
