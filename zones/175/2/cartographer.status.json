@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+    "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+    "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "pending": [
@@ -36,6 +53,63 @@
    "outputs": {
     "drawing.svg": "57b81d7a1dcd726830f05b82d421489abe1dacc1"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+    "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+    "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+   },
+   "outputs": {
+    "drawing.svg": "1ae78a0ed8f327e5d4d502e56e052ddb23cbfeb4"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "l13-west-closed",
+   "text": "The way west that the original has here (to 195/14) is closed by rock at about x 1487 (F001). The wall is drawn on purpose, though walkable.geojson, the texture map and the traced lines run on to x 1472, and the brief's table of differences lists nothing. No floor, name, arrow or link belongs west of the wall.",
+   "applies_to": {
+    "box": [
+     1436,
+     1618,
+     1492,
+     1646
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "l12-pocket",
+   "meant": true,
+   "text": "With the west closed at L-13, no drawn floor leads into this pocket: reach calls it an island. It stays. An open shaft is in the ceiling over the north end of the way at L-12 (mg view from (1500, 1481), yaw 90, pitch 60), with broken slabs on the floor under it, so people seem to fall in from above; they get out by dropping over ledge-5. The way to 175/3 beside it is walled off from it, as on the original.",
+   "applies_to": {
+    "box": [
+     1418,
+     1472,
+     1528,
+     1658
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ]
 }
