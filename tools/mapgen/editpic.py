@@ -341,6 +341,15 @@ def _svg(el):
     return re.sub(r' xmlns(:\w+)?="[^"]*"', '', etree.tostring(el, encoding='unicode', with_tail=False)) if el is not None else ''
 
 
+SPACES = re.compile(r'((?:<tspan dx="([\d.]+)"> </tspan>)+)<tspan dx="[\d.]+">')
+
+
+def _spaced(text):
+    """A sea's name (draw.letters) as rsvg-convert spaces it: a space alone in a <tspan> has no width there, but it has one in a browser.
+    The step to the letter after it says the same to both."""
+    return SPACES.sub(lambda m: f'<tspan dx="{float(m[2]) * (m[1].count("<tspan") + 1):g}">', text)
+
+
 def _px(*v):
     return [round(t * LY.PX, 2) for t in v]
 
@@ -360,7 +369,7 @@ def _label(lab, frame, tokens, theme, name, composed, tint):
     share = lay['own'].get('glow', 1)
     glow = tokens['halo']['strength'] * min(share, 1) if dark else min(tokens['shading']['label_glow']['opacity'] * share, 1)
     ends = [re.match(r'M(\S+?),(\S+)', e.get('d')).groups() for e in arrow] if arrow is not None else None       # its tail, its tip
-    return {'text': _svg(text), 'leader': _svg(part.get(f'{o["id"]}.leader')), 'arrow': _svg(arrow),
+    return {'text': _spaced(_svg(text)), 'leader': _svg(part.get(f'{o["id"]}.leader')), 'arrow': _svg(arrow),
             'says': D.resolve_text((o.get('label') or {}).get('text'), name), 'box': _px(*lay['box']), 'turn': lay['rotate'] or 0,
             'at': _px(lay['cx'], lay['cy']), 'anchor': _px(lay['x'], lay['y']), 'size': round(lay['size'] * LY.PX, 2),
             'glow': round(glow, 3), 'on_tint': dark, 'arrow_ends': ends and [_px(*map(float, p)) for p in ends]}
