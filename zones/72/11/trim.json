@@ -1,0 +1,6 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "hall", "why": "the hall, its lower north half and the corridor south to Mount Zhayolm, ceilings off",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "ceilings, arches, pillars and the door frames, whose tops are about 4 yalms over the corridor"},
+           {"op": "notfloor", "box": [230, 215, 285, 312], "h": [7.5, 18.5], "why": "wall cornices, ceiling lattice, capitals and arch tops; the highest floor is the corridor at 4 yalms"},
+           {"op": "notfloor", "box": [242.5, 242.5, 248.5, 248.5], "h": [1.5, 4.5], "why": "tops of the four posts round the teleporter"}]}]}
