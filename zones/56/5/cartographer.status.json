@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -100,7 +117,7 @@
   },
   {
    "id": "cave-ledges",
-   "text": "In each round cave a ledge with a rock at its end parts the high half from the low half. It ends open on purpose: on its far side the ground slopes from 16 to 12 yalm over about 18 yalm, measured in all four caves, so people should be able to walk round it both ways. It should get no one-way arrow. The other three caves are the same shape, turned.",
+   "text": "In each round cave a ledge parts the high half from the low half and ends in a solid rock, 18 to 19 yalm high, drawn closed, with the floor's colour inside. Between the rock and the cave's far wall the way is open on purpose: the ground slopes from 16 to 12 yalm over about 18 yalm, measured in all four caves, so people should be able to walk round it both ways. It should get no one-way arrow. The other three caves are the same shape, turned.",
    "for": [
     "decorator",
     "reviewer"
@@ -111,7 +128,7 @@
   },
   {
    "id": "storage-decks",
-   "text": "Seven timber decks (19.2 yalm) stand in four corner caves, on floor-L1. They lie along the cave's wall and do not run from wall to wall, whatever the brief's table says, so the cave's wall behind them stays solid. Each has one flight of steps, drawn as plain floor between two lines, open at its foot. Steps, in px: x 847-856 y 864-872; x 872-882 y 864-872; x 1166-1176 y 864-872; x 847-857 y 1176-1184; x 872-882 y 1176-1184; x 1176-1184 y 1167-1176; x 1176-1184 y 1192-1201. The barred stores under the decks are not drawn.",
+   "text": "Seven timber decks (19.2 yalm) stand in four corner caves, on floor-L1. They lie along the cave's wall and do not run from wall to wall, whatever the brief's table says, so the cave's wall behind them stays solid. Five have a flight of steps, drawn as plain floor between two lines, open at its foot: x 847-856 y 864-872; x 872-882 y 864-872; x 847-857 y 1176-1184; x 1176-1184 y 1167-1176; x 1176-1184 y 1192-1201. The deck in the north-east cave and the eastern one in the south-west cave have no steps in the data: their edge is closed all round, a drop of 4 yalm, and nothing in the data leads up. That is meant. The barred stores under the decks are not drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -123,6 +140,86 @@
   {
    "id": "rock-doors",
    "text": "The passages to 56/2, 56/3, 56/6 and 56/7 are open, with a short way beyond, since the data has a way there. The game map draws no opening at any of them, and rock shuts them in the 3D view. The straight 34 px beyond each is only a stub; its true course was not measured.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-rock-nw",
+   "meant": true,
+   "text": "The closed outline here is the solid rock at the end of the cave's ledge. Nobody needs to reach its top.",
+   "applies_to": {
+    "box": [
+     976,
+     856,
+     994,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-rock-ne",
+   "meant": true,
+   "text": "The closed outline here is the solid rock at the end of the cave's ledge. Nobody needs to reach its top.",
+   "applies_to": {
+    "box": [
+     1111,
+     923,
+     1127,
+     941
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-rock-se",
+   "meant": true,
+   "text": "The closed outline here is the solid rock at the end of the cave's ledge. Nobody needs to reach its top.",
+   "applies_to": {
+    "box": [
+     1054,
+     1176,
+     1072,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-rock-sw",
+   "meant": true,
+   "text": "The closed outline here is the solid rock at the end of the cave's ledge. Nobody needs to reach its top.",
+   "applies_to": {
+    "box": [
+     921,
+     1107,
+     937,
+     1125
+    ]
+   },
    "for": [
     "decorator",
     "reviewer"
@@ -146,6 +243,21 @@
    },
    "outputs": {
     "drawing.svg": "b7cdc8bac7cc41ef8462f10368670195185b0278"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   },
+   "outputs": {
+    "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87"
    }
   }
  ]
