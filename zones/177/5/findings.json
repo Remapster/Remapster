@@ -28,6 +28,32 @@
     "J-9": "round hall whole and in place, mouth open to the west; _mx5 'no line' is fine: the gate fills the corridor and has no frame"
    },
    "summary": "The map shows every way, hall and cell of the game map, in place and open where people walk. The stairway down from the passage reads as stairs, the walls join, and there is nothing to name. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:45Z",
+   "reviewed": {
+    "decor.svg": "1519243953905d57ac4540dd95e793ea0a55cd1b",
+    "drawing.svg": "faaf77916dffea67923657ab72a2756b82e3d845",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2b58ac96b954c53f91b8a8c37a92561b7b2587db"
+   },
+   "coverage": {
+    "G-6": "stairway's west bend as before: walls joined, stair lines wall to wall",
+    "H-6": "stairway's east bend as before, runs straight into the corridor",
+    "G-7": "passage to 177/1 open and fading out; hall's edge only shifted a hair, whole",
+    "H-7": "corridor and the way into the west hall open, walls joined",
+    "I-7": "disc of laid floor (floor-4) lies where the tiles are, even tone, no line round it; hall and its mouth whole",
+    "H-8": "unchanged: hall's south-east mouth and the corridor open, lines joined",
+    "I-8": "both cells are crosses with blunt arms as in the data, still open at _mx7 and _mx6; _mx8 'no line' is fine, the gate has no frame",
+    "G-8": "hall's south-west mouth and the corridor open and joined",
+    "G-9": "corridor bend open and joined, line only shifted a hair",
+    "H-9": "both cells are crosses as in the data, still open 12 px wide at _mx3 and _mx4",
+    "I-9": "junction and both corridors open, walls joined",
+    "J-9": "disc of laid floor (floor-5) lies where the tiles are, no line round it; hall whole, mouth open; _mx5 'no line' is fine, the gate has no frame"
+   },
+   "summary": "Both open findings are fixed: the tiled middles of the two eastern halls are laid floor, and the four small rooms are crosses as in the data. All ways are still open and the walls join. No new findings."
   }
  ],
  "findings": [
@@ -59,6 +85,13 @@
       "floor-4",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both eastern halls have a disc of laid floor, floor-4 and floor-5, which matches the edge of the tiles on the texture. It has no line round it, and the west hall is unchanged."
     }
    ],
    "role": "cartographer",
@@ -76,7 +109,7 @@
    "category": "missing",
    "title": "The tiled middles of two halls are missing on 177/5",
    "text": "The north-east hall and the east hall have a round floor of six-sided tiles in the middle, clear on the texturemap: centres about (1152, 896) and (1280, 1152), radius about 35 px. Here both are plain natural ground. 177/6 draws the same tiled middle in its south-west hall as laid floor (floor-3 there, radius 35). F-01: laid floor has its own colour, and one map can have both. Right: a disc of rm-f-floor_built in each of the two halls, cut out of the natural floor as on 177/6, with no wall line round it. The west hall at (960, 960) has no tiles and stays as it is. Also in: J-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -105,6 +138,13 @@
       "wall-t9dba5",
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four small rooms are crosses with short, blunt arms and soft corners, along the edge of the floor in the data. Their ways in are still open and 12 px wide. 177/6 and 177/9 cannot be seen from here, so the likeness to them is judged by the data only."
     }
    ],
    "role": "cartographer",
@@ -123,7 +163,7 @@
    "category": "design",
    "title": "The four small rooms are circles here and crosses on 177/6 and 177/9",
    "text": "The small rooms at (1190, 992), (1190, 1056), (992, 1190) and (1056, 1190) are drawn as circles. In the traced walls they are crosses with four short, blunt arms, the same shape as the small rooms of 177/6 and 177/9, which are drawn as crosses. Z-01 wants one style for one kind of thing, and the shape is that of the data, though the game map simplifies it to a circle. Right: the cross with soft corners, as at (858, 992) on 177/6, with the openings to the corridor as they are. Also in: H-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
