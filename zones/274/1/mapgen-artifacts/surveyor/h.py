@@ -1,0 +1,20 @@
+import json
+H=[]
+def a(i,f,t,b=None):
+  d={"id":i,"for":f,"text":t}
+  if b:d["applies_to"]={"box":b}
+  H.append(d)
+CR=["cartographer","reviewer"]; ALL=["cartographer","decorator","reviewer"]
+a("one-trim",CR,"One trim, halls, shows the whole map. No walkable floor lies over other floor, so nothing needs a second picture or a walls-hidden line. The level 1 and 2 pieces in the brief (P64 to P70) are ledges on the shaft's gate front, tops of door frames and tops of wall lamps, not bridges: draw none of them in floor-L1.")
+a("strips-behind-walls",CR,"The narrow L-shaped and straight pieces the brief lists as 'Floor behind a door' along the corridors look like strips of the floor slab that stick out about 0.7 to 1 map unit behind the corridor walls. Seen from (186, 62) in 3D the strip lies behind the wall, open to the void. I looked at one closely and judge the others by their same shape. They are no back passages or rooms: draw nothing in interiors for them. The corridor's wall is the thin pale line inside the slab, not the slab's edge: the walkway is about 3.2 map units wide, the slab about 4.6.")
+a("central-shaft",ALL,"The middle is an open shaft about 36 map units square; the data has no floor in it. The game map draws its square outline and the four ways that end in it. At the end of each way is a diamond platform at height 140 (mesh me1_elv01), level with the way. The game also has a moving door object of 15 by 13 yalm at the north one (_pmd), so that one is a lift; whether the other three move the data I saw does not say. Keep the four platforms and the outline of the shaft.",[261,197,299,235])
+a("gate-front",CR,"The ledges on the shaft's north wall (u 272 to 288, v 197 to 198.6, heights 114 to 139 and 141 to 167) are carved ornament, marked as not floor. The way itself, at 140, ends at the gate (_pmg) and goes on to the platform.",[272,197,288,199])
+a("corner-halls",CR,"Each of the four corner halls has two heights: an L-shaped floor at 190 on the outer side and a square at 180 on the inner side, where the diagonal corridor leaves. Slopes or stairs join them between square blocks (top about 189), which are drops on their inner side. The preview's lines there are real edges, but broken up. The box is the north-west hall; the other three mirror it.",[115,51,157,93])
+a("large-halls",CR,"The four large halls (north, south, west, east) have a raised part at about 178 that slopes down to 170 on the side towards the middle of the map. Two slanting walls and square piers stand beside the slope; the trim cuts them off 3 yalms over the floor, so their tops show as dark bars that run past the hall. The box is the west hall.",[110,193,158,239])
+a("wall-tops-outside",CR,"Dark tapering bars that stick out of the halls' corners are the cut tops of sloping walls outside the room. They are no floor and no way.")
+a("broken-floor",ALL,"Six octagonal chambers have a hole broken in the floor with roots growing out of it: (232, 105), (328, 88), (168, 264), (376, 264), (200, 312) and (360, 328). One walks round it. The game map does not draw them.")
+a("west-device",ALL,"The octagonal chamber at the far west has a small raised diamond platform with steps on its east side (mesh mei1_startup, about 191.5). The game map does not draw it.",[81,209,95,223])
+a("no-exits",ALL,"The brief lists no zone line. The chambers at the four outer corners and the far west are dead ends in this data; I found no opening that leads out. The lift in the middle may lead to another map of the zone: check with the brief's passages.")
+a("high-patches",["reviewer"],"The cover lists 12 patches at heights 186 and 216 that no picture shows. They lie over the ceilings of the long halls and corner halls, have nothing drawn on them even untrimmed, and nobody reaches them. The game map draws nothing there.")
+a("removed-shapes",["reviewer"],"The trim removes ceilings and upper walls only. I saw no shape of the game map that it takes away.")
+json.dump(H,open('out/handoff.json','w'),indent=1)
