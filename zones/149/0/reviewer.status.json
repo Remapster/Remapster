@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8f0ca9cf920fe0bd92076a68a6250df729385fa5",
+      "drawing.svg": "348d5578a0189d83ed454cb9233fa157923a80f6",
+      "labels.json": "5bd1cd8ce1636b98340c2b9041618ca53db796ff",
+      "map.svg": "c3881ae5aba772e1056d862648b01ab53bfc1ede"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-9/c2",
+       "severity": "high",
+       "category": "missing",
+       "title": "The palisade across the way west of the crossing is missing"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-9/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No one-way arrow over the palisade in F-9"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-7/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The solid huts in the camps are not drawn"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}

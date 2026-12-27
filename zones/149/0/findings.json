@@ -1,0 +1,152 @@
+{
+ "format": "remapster-findings/2",
+ "map": "149/0",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:00Z",
+   "reviewed": {
+    "decor.svg": "8f0ca9cf920fe0bd92076a68a6250df729385fa5",
+    "drawing.svg": "348d5578a0189d83ed454cb9233fa157923a80f6",
+    "labels.json": "5bd1cd8ce1636b98340c2b9041618ca53db796ff",
+    "map.svg": "c3881ae5aba772e1056d862648b01ab53bfc1ede"
+   },
+   "coverage": {
+    "F-5": "the arch of the north way is closed on both sides and matches the game map",
+    "E-6": "ways and corner join, no loose end, shape as on the game map",
+    "F-6": "camp and way round it are open where the game map has them, walls join",
+    "G-6": "ring way and camp mouth join, shape as on the game map",
+    "G-7": "bulb with exit z456 is open to the south, covered way starts at its mouth; leader of z456 passes",
+    "H-6": "river, north way and west end are fine; the water data stops at the shore line of river-bank-8, so the bank is right",
+    "H-7": "bridge has solid edges and the river runs under it; river-bank-5 agrees with the water data",
+    "I-6": "north pool way ends at the pool, its ledge joins both walls",
+    "J-6": "exit z450 open and fading, the arrow starts at its end",
+    "I-7": "way and camp mouth join, dead end closed",
+    "J-7": "way from Jugner Forest opens into the camp, walls join",
+    "D-7": "river ends at the barrier, name beside it and clear; river-bank-16 is fine",
+    "D-8": "west way slopes gently into the river (-2.7 to -3.8 yalm), so the thin shore line is right",
+    "E-7": "ways and their fork join, shape as on the game map",
+    "E-8": "gold well with its ledge on the floor side as on the game map; river-bank-2 and river-bank-9 agree with the water data",
+    "F-7": "camp edge joins and matches; its solid huts are missing, see the finding",
+    "F-8": "way reaches the bridge, bridge edges solid; river-bank-3 is fine",
+    "K-7": "exit z452 open, covered way dashed, arrow at its end; name stands above it, nearest to the tip",
+    "L-7": "way joins at the fork, both walls closed",
+    "K-8": "camp edge and way join; Devils Finger leader runs as on the game map",
+    "L-8": "way and fork join; leader crosses it as on the game map",
+    "G-8": "river and way are fine; the leader of z456 ends on its covered way",
+    "G-9": "north camp mouth and edge join; huts at its south end missing, see the finding",
+    "H-9": "south bank ways and camp mouths join, as on the game map",
+    "H-8": "ledges stand on real drops of 4 to 6 yalm; hilltop is closed but for the lift, the planks east of the abbey end on the hilltop; abbey gold, lift open at both ends",
+    "I-8": "bridge open with solid edges, cave mouth dips in from the terrace and is open; river-bank-11 and -19 fine",
+    "J-8": "pond and platform as on the game map; the gangway opens onto the way south of it",
+    "I-9": "covered way z45a dashed, dot on it; river walls join; its leader crosses the river and two walls, no nearer room",
+    "J-9": "way and bulb of z454 join, covered way starts at the mouth",
+    "D-9": "Maison de Beaulaurand: outline as on the game map, leader dot well inside",
+    "E-9": "ways and junction join, as on the game map",
+    "F-9": "the palisade across the way at the crossing is missing, and with it the one-way arrow; the walls join",
+    "E-10": "dead end closed; way round the south camp joins",
+    "F-10": "camp and ring way open as on the game map; huts missing, see finding",
+    "K-9": "camp and its mouths join; huts missing, see finding",
+    "L-9": "gold well at the end of its way as on the game map; ring way closed on both sides",
+    "K-10": "camp edge joins; huts missing, see finding",
+    "L-10": "ring way closed on both sides",
+    "G-10": "camp edge and south way join; huts missing, see finding",
+    "H-10": "gold well and ways as on the game map",
+    "H-11": "exit z458 open, covered way dashed, arrow at its end, name beside it",
+    "I-10": "ways and bridge join, edges solid; two leaders cross, 12 px and more apart",
+    "J-10": "ways, fork and river bank join; the way slopes gently into the river; end of z454 clear of the wall below",
+    "J-11": "south end of the river, its banks and the pool join and are closed"
+   },
+   "summary": "Walls, ways, river, exits and names follow the data and the game map well, and the map looks drawn by hand. One thing misleads: west of the crossing in F-9 a palisade closes the way from cliff to cliff, and the map shows it open. The solid huts in the camps are left out as well."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-9/c2",
+   "box": [
+    774,
+    1106,
+    790,
+    1136
+   ],
+   "ids": [
+    "wall-946",
+    "wall-t65635.1"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The palisade across the way west of the crossing is missing",
+   "text": "The map shows an open way from the crossing at (800,1110) west to Maison de Beaulaurand. In the game a palisade about 3 yalm high closes it from cliff to cliff. The height map has it at (779,1117), 0.2 to 3.2 yalm, and ./mg view 149 0 --at 805,1120 --yaw 268 shows it whole. walkable.geojson splits there: all floor west of it, 5636 yalm² in (479,1049) to (784,1314), is a piece of its own. A player coming from the crossing would walk into a closed end. Right: one built line (it is a fence of stakes, W-01) from wall-946 near (778,1110) by about (782,1121) to wall-t65635.1 near (783,1132), ending on both walls without a gap (W-04). W-08 has such a thing drawn when it changes how a player walks through the zone. The floor runs on under it on both sides. People can still cross it eastwards over a plank, which is the decorator's: see the finding on the one-way arrow at the same place. Please give reach a handoff for it, as the way is meant to be closed.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "F-9/c2",
+   "box": [
+    768,
+    1112,
+    802,
+    1130
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow over the palisade in F-9",
+   "text": "A plank leads up from the west over the palisade that closes the way at about (783,1122). It climbs evenly from 0.2 yalm at (750,1126) to 3.8 yalm at (785,1122), past the stakes, and ends there with a drop to 0 yalm. So people get from the Maison de Beaulaurand side to the crossing, but not back. E-09 asks for a red arrow there: the stencil rm-one-way on decorations, its anchor on the palisade's line at about (783,1122), pointing right (east), so not turned, or only a few degrees along the plank. It needs the line the cartographer is asked for at the same place; place it on that line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-7/d3",
+   "box": [
+    704,
+    744,
+    1490,
+    1258
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The solid huts in the camps are not drawn",
+   "text": "The handoffs huts and huts-trees call them raised floors on stilts with ground people walk on beneath. The ones in the camps are closed tents that stand on the ground: ./mg view 149 0 --at 760,880 --yaw 200 --pitch -5 shows two. walkable.geojson leaves a hole of 52 to 61 yalm² for each, far over the 9 of W-08, so people walk round them, and the map does not say so. W-03 has a beastmen fort straight at its huts. Right: a simple straight outline of four corners for each, about 10 by 16 px, turned as in the texture, with the floor left as it is. The middles, from the holes: north camp (714,815), (753,802), (785,778), (740,848), (796,879), (834,882), (756,904), (822,910); south camp (724,1201), (747,1227), (782,1218), (848,1246), (888,1234), (910,1216), two side by side in (798,1220) to (815,1257), two in (864,1181) to (891,1207); east camp (1333,1208), (1341,1229), (1380,1232), (1392,1189), (1424,1182), (1440,1170), (1479,1144). The game map draws none of them; if you refuse for that reason, say so, and I will judge it. Also in: F-6, G-7, F-9, F-10, G-9, G-10, J-9, J-10, K-9, K-10, L-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
