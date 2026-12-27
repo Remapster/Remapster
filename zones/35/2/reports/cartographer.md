@@ -1,6 +1,11 @@
-# The Garden of Ru'Hmet, map 35/2: cartographer, round r0
+# The Garden of Ru'Hmet, map 35/2: cartographer, rounds r0 and r1
 
-There was no feedback and there were no findings, so there is no `replies.json`.
+There is no feedback on this map.
+
+## Round r1
+- **F001, fixed:** the ramp and the round platform in the central shaft are floor now, and the pit runs round them.
+- **F003, partly:** the ramps in the ten hexagons have a line on each side. The lines stop about 5 px short of where the drop begins; longer ones were joined to the walls by compose and shut the floor beside the ramp.
+- **F004, refused:** `mg tone` does not take a range under 120 yalms. The closest setting changed no colour at the points I compared, so no heights are set.
 
 ## How it is drawn
 - The map repeats a few kinds of room. I measured each kind once and set it at its places, turned or mirrored (`scratch/build.py`). The lines are my own and carry no traced ids.
@@ -21,5 +26,5 @@ There was no feedback and there were no findings, so there is no `replies.json`.
 - `drops` still lists places with no line. I looked at the list and its positions, not at each place: the tallest are the columns of the middle hall and wall edges, and most of the rest lie in the hexagons.
 
 ## Unsure
-- **Hexagons at the ends of the towers.** The middle is about 2.7 yalms up and the outer floor about 1.8 yalms down, and I could not see clearly how they join. I drew plain hexagons, as the game map does. There may be a ledge round the middle.
-- **Shafts as pits.** The views of maps 0, 1 and 3 were empty there. The floor at the bottom of the long halls is paved, so if people do walk there on some map, these are holes and not pits.
+- **Hexagons at the ends of the towers.** The ring platform stands about 4.5 yalms over the lowest floor round it. Its edge has no ledge, only the sides of the ramp have.
+- **Shafts as pits.** The views of maps 0, 1 and 3 were empty under the long hall I looked at. The floor at the bottom of the long halls is paved, so if people do walk there on some map, these are holes and not pits.

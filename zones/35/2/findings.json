@@ -107,6 +107,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right, I misread the walkable data. The pit outline now runs up both sides of the ramp (x 1020 and 1028) and round the platform, and both are floor, open to the ring room at the south rim. The other shafts are as they were. The handoff open-shafts is corrected.",
+     "changed": [
+      "wall-148",
+      "floor-6"
+     ]
     }
    ]
   },
@@ -177,6 +188,35 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "Each of the ten hexagons has a line along both sides of its ramp, from the ring outward, open to the corridor. The lines are 6 px long and end about 5 px short of where the drop begins (x 901 in place of 906 in the west hexagon of the north tower). At full length compose joined them to the corridor's walls, as it does with any gap up to 6 px, and that shut the way to the floor beside the ramp.",
+     "changed": [
+      "ledge-125",
+      "ledge-126",
+      "ledge-127",
+      "ledge-128",
+      "ledge-129",
+      "ledge-130",
+      "ledge-131",
+      "ledge-132",
+      "ledge-133",
+      "ledge-134",
+      "ledge-135",
+      "ledge-136",
+      "ledge-137",
+      "ledge-138",
+      "ledge-139",
+      "ledge-140",
+      "ledge-141",
+      "ledge-142",
+      "ledge-143",
+      "ledge-144"
+     ]
     }
    ]
   },
@@ -207,6 +247,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "refused",
+     "text": "I tried it and cannot do it with mg tone. Set to -6, 0 and 6 it answers that the scale is at least 120 yalms from lowest to highest and 30 on each side of the main floor, and uses -60, 0 and 60. The closest setting for the low floor that keeps the main floor at 0 is -30, 0 and 90; at the points I compared on the main building it changed no colour. So I took the heights out again. A stronger tone needs another minimum in mapgen, which is for the coordinator or the editors. Without one, the ledges are what shows the storeys."
     }
    ]
   }

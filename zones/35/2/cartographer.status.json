@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -104,7 +121,7 @@
   },
   {
    "id": "open-shafts",
-   "text": "The brown shapes in the two long halls and in the six ring rooms (one in each tower, one in the main building) are open shafts, marked as pits. The ground lies 16 yalms down and the views of maps 0, 1 and 3 show no floor there. The small walkable patch in the middle of the central shaft joins nothing, so it is left out.",
+   "text": "The brown shapes in the two long halls and in the six ring rooms (one in each tower, one in the main building) are open shafts, marked as pits. The ground lies 16 yalms down and the views of maps 0, 1 and 3 show no floor there. In the shaft of the main building a ramp leads from the south rim up to a round platform; both are floor.",
    "applies_to": {
     "box": [
      996,
@@ -123,7 +140,7 @@
   },
   {
    "id": "central-structure",
-   "text": "A tall structure on three legs stands in the middle of the central shaft at (1024, 1088). It is not in the drawing; it may make a landmark.",
+   "text": "A tall structure stands on the round platform at (1024, 1088), with three legs over the shaft. The platform is floor, 1.75 yalms up, and people reach it by the ramp from the south, about x 1020 to 1028. A ring drawn there needs to be open at its south side.",
    "applies_to": {
     "box": [
      1006,
@@ -250,6 +267,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "hexagon-ramps",
+   "text": "In each of the ten hexagons at the tower ends a ramp rises from the corridor to a ring platform at 2.7 yalms, while the floor beside it falls to about -1.8. The two short lines are the drops at the sides of the ramp. They begin about 5 px further in than the drop itself, because compose joins a line to a wall within 6 px, and that would shut the way to the floor beside the ramp. The edge of the platform is a drop too; it has no line of mine, as the ring stands on it.",
+   "applies_to": {
+    "box": [
+     873,
+     556,
+     907,
+     596
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -266,6 +302,21 @@
    },
    "outputs": {
     "drawing.svg": "a31eaf67c961ad43627cc478a1e979fa670d1597"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   },
+   "outputs": {
+    "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b"
    }
   }
  ]
