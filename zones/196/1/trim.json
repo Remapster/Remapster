@@ -1,0 +1,106 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mines",
+   "why": "all tunnels, and the lowest floor at every spot of the great cavern",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock ceilings of the low tunnels, which bend inwards over the edge of the floor, and the bridge and landing over the cavern floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      192,
+      332,
+      292
+     ],
+     "h": [
+      62.7,
+      67.5
+     ],
+     "why": "rock shoulders and beams 3 to 6 yalm up the tunnel walls, shed roofs and lookout tops; the floor of these tunnels lies at 59 to 62"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      298.5,
+      274,
+      363
+     ],
+     "h": [
+      71,
+      75
+     ],
+     "why": "rock shoulders 3 to 6 yalm up the walls of the entrance tunnel; its floor lies at 68 to 70"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      244.7,
+      227.3,
+      250.9,
+      231.9
+     ],
+     "h": [
+      59,
+      62.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cavern-upper",
+   "why": "the upper floors of the great cavern: the wooden bridge with its two platforms, and the landing of the middle tunnel over the terrace way",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      232,
+      193,
+      264,
+      232.4
+     ],
+     "h": [
+      50,
+      62.2
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      244.7,
+      226.5,
+      251,
+      232.3
+     ],
+     "h": [
+      50,
+      59
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling of the cavern"
+    }
+   ]
+  }
+ ]
+}
