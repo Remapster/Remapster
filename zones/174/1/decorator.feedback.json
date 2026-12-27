@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "no-drop-terrace",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "H-7, the edge of the upper terrace, from about px (990, 972) over (1020, 960) to (1058, 999). The map shows a red one-way arrow, drop.terrace, to the north. In the game nobody can drop there. Remove the arrow and draw no other one here. The ledge line stays, without a gap. The lower way is still reached by the way round.",
+   "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. The client's own collision stopped the tester. 0 of 8 tries. The rope fence along the edge is a closed wall 3.5 yalms high in the collision, from one side of the tunnel to the other. The handoff terrace-drop-arrow says to take the arrow out in this case.",
+   "applies_to": {
+    "box": [
+     243.75,
+     233.75,
+     267.5,
+     251.25
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

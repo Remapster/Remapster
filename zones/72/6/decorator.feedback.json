@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "no-drop-west-hall",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "H-8, the ledge at about px (964, 1061). The map shows a red one-way arrow, drop-west-hall, from the entrance hall down into the west hall. In the game nobody can drop there. Remove the arrow and draw no other one here. The ledge line stays, without a gap. The west hall stays as it is drawn: nobody gets in. The teleporter sets people down on the round basin in the upper hall, at about px (955, 1024), and not in the west hall.",
+   "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. The client's own collision stopped the tester. An upright wall that nobody can see, about 4 yalms high, stands on the edge in the collision; neither the heights nor the 3D view show it. 0 of 7 places along the edge let the tester drop, and nobody climbs up either. The teleport was tried too.",
+   "applies_to": {
+    "box": [
+     231.25,
+     255.0,
+     262.5,
+     275.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
