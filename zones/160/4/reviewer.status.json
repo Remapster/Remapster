@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -84,7 +84,46 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f420e9c0809d5de8d38ba4e5e732e4395b407917",
+      "drawing.svg": "469f6f178f8a5312c43d7a523de4f5a2c4110a86",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "57a46baf51bdc160d58abdc5e632d71c8e94c8cd"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-9/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Corners of floor-5 show outside the wall at the east gate"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "J-8/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Faint seams across the floor at three passages"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Hard, angular tone edge in the tunnel"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -97,7 +136,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+      "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+      "walkable.geojson": "40d652da441722b135657161866c5d2c1d9fc6ba"
+     },
+     "cartographer": {
+      "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+      "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+      "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+      "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+      "walkable.geojson": "40d652da441722b135657161866c5d2c1d9fc6ba"
+     },
+     "decorator": {
+      "drawing.svg": "469f6f178f8a5312c43d7a523de4f5a2c4110a86",
+      "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+      "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+      "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+      "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+      "walkable.geojson": "40d652da441722b135657161866c5d2c1d9fc6ba"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -120,6 +187,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

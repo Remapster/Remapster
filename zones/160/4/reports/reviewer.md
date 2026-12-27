@@ -1,6 +1,6 @@
-# Review r0 of map 160/4, Den of Rancor
+# Review of map 160/4, Den of Rancor, after the zone review (loop 2, r0)
 
-All 16 cells were looked at. The map is right and readable; three low findings, all for `compose`.
+The 10 cells asked for were looked at. F004 is fixed: both lanterns stand at their places as on 160/2. F001, F002 and F003, all low and for `compose`, are unchanged and stay open. There is nothing new.
 
 ## Unsure
 
@@ -11,5 +11,5 @@ All 16 cells were looked at. The map is right and readable; three low findings, 
 ## What the tools flagged and why it is fine
 
 - Loose ends: ledge-1, ledge-2, ledge-3, ledge-4 and ledge-t8c133 end where their drop fades into a slope.
-- Doors _4g7 and _4g8 are at two lanterns, with no wall to open.
+- Doors _4g7 and _4g8 are the two lanterns, with no wall to open.
 - Drops without a line: the sides of pillars and lanterns, rock at the wall near (800,844), and the step named above.

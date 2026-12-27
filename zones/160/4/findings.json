@@ -32,6 +32,30 @@
     "J-10": "south wall of the east way follows the floor and stays open; a corner of floor-5 shows outside the wall at c1"
    },
    "summary": "The map is right and easy to read: every way is open, the walls follow the floor, and the ledges stand on real drops. Only three small blemishes in what compose adds are left. Nothing for the three roles."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:17Z",
+   "reviewed": {
+    "decor.svg": "f420e9c0809d5de8d38ba4e5e732e4395b407917",
+    "drawing.svg": "469f6f178f8a5312c43d7a523de4f5a2c4110a86",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "57a46baf51bdc160d58abdc5e632d71c8e94c8cd"
+   },
+   "coverage": {
+    "F-6": "lantern-1 stands at its place (823,810), clear of the wall, and leaves the way to the gate open; the rest is as before",
+    "G-6": "lantern-2 stands at its place (842,810), a pair with lantern-1; gate and walls as before",
+    "F-7": "unchanged and clean; the lanterns are smaller than the pillars, so the two do not mix up",
+    "G-7": "unchanged and clean: pillars and ledges as before",
+    "H-7": "unchanged and clean",
+    "H-8": "unchanged: the hard tone edge of F003 is still there",
+    "I-8": "walls clean; the seam of F002 at y 1024 is still there",
+    "J-8": "wall clean and the way north open; the seam of F002 at y 1024 is still there",
+    "J-9": "wall clean and the way east open; the floor corner of F001 and the seam of F002 are still there",
+    "J-10": "wall clean and the way east open; the floor corner of F001 and the seam of F002 are still there"
+   },
+   "summary": "The map is right and easy to read, and the two lanterns at the north gate are now drawn as on 160/2. Only the three small blemishes in what compose adds are left."
   }
  ],
  "findings": [
@@ -62,6 +86,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "floor-5 still shows a small corner outside the rounded wall on both sides of the gate; compose has not changed it"
     }
    ]
   },
@@ -95,6 +126,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint darker line still crosses the floor at y 1024 and at x 1280; nothing changed at y 1280 either"
     }
    ]
   },
@@ -125,6 +163,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The same angular edge is still there from (1069,972) to (1072,999); compose has not changed it"
     }
    ]
   },
@@ -155,6 +200,13 @@
       "lantern-1",
       "lantern-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both lanterns are drawn as circles of radius 3 at (823,810) and (842,810), in the paper colour with the decoration outline; they touch no wall and the way between them is free"
     }
    ],
    "role": "decorator",
@@ -169,7 +221,7 @@
    "category": "missing",
    "title": "The two lanterns at the gate are not drawn, as they are on 160/2",
    "text": "At the gate of 160/2 (E-5) the lanterns on their posts are drawn as small circles (lantern-1 to lantern-4). The same lanterns stand on both sides of this gate, at (823, 810) and (842, 810) (doors.md: _4g7, _4g8; the 3D view shows them), and are missing. One kind of thing has one style on all maps (Z-01). Draw both as on 160/2, circles of radius 3 with rm-f-paper rm-s-decoration.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
