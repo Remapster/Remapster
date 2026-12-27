@@ -17,3 +17,10 @@ No remarks and no findings were open. `out/drawing.svg` had no shapes at the sta
 - The south edge of the hull is ruled straight where the data has ragged ends, so a little floor there is not in the data.
 - The way past the west passage is drawn 48 px long, so past the end of the data (x 824): at 32 to 36 px compose drew no walls along it. compose dashes its sides, as the Main Deck lies over it.
 - `svgq finish` still names five doors (crates, or the Main Deck's), four gaps (the open stair foots and railing ends) and two small floor pieces (the ways past the stairs). I looked at each and left them.
+
+## Round r1
+
+- F001, fixed: the machine's pit is one closed line with `data-pit="1"` (W-12) in place of two ledges, and its floor is taken out.
+- Its north edge is at y 1632, 2 px south of what the finding gives. At 1630 the fade of the stair ways also cut a gap into the wall between stairs and pit.
+- F002 is compose's: the uneven fade past the stair tops is still there, and I left the ways as they were.
+- Unsure of: along the pit the hull's pale line and the pit's pale line lie on each other, so that stretch looks a little darker.

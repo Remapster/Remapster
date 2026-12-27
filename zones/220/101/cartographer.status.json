@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -101,7 +118,7 @@
   {
    "id": "engine-space",
    "meant": true,
-   "text": "Nobody reaches the engine space: ropes close it at y 1635, x 865 to 902 and x 1147 to 1184. Its lines are paler on purpose and no wall stands at the ropes. The two lines at x 974 and 1076 are drops of 1.9 yalm into the machine's pit. The hull's south edge is ruled straight over the notches where the data ends.",
+   "text": "Nobody reaches the engine space: ropes close it at y 1635, x 865 to 902 and x 1147 to 1184. Its lines are paler on purpose and no wall stands at the ropes. The machine stands in a pit 1.9 yalm deep, x 974 to 1076, y 1632 to 1706: nobody walks at its bottom, so it is drawn as a pit (W-12) and compose fills it. The hull's south edge is ruled straight over the notches where the data ends.",
    "applies_to": {
     "box": [
      857,
@@ -112,6 +129,24 @@
    },
    "for": [
     "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-north-edge",
+   "text": "The pit's north line is at y 1632, not 1630, and floor-1 keeps a strip 2 px high there, hidden under wall-t87139. With the pit up to y 1630, the fade of the two stair ways (F002, compose) also cut wall-t87139 open between about x 1010 and 1026. Once compose fades the ways without touching that wall, the edge can go to 1630.",
+   "applies_to": {
+    "box": [
+     974,
+     1626,
+     1076,
+     1636
+    ]
+   },
+   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -133,6 +168,21 @@
    },
    "outputs": {
     "drawing.svg": "0467d22a5314bfb151d688d41a30527cbb04475f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   },
+   "outputs": {
+    "drawing.svg": "f0e04a120b304134f29f7cc18b14ae2dcbea058d"
    }
   }
  ]
