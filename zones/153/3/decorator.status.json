@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "da01ca51e0483b46c29bd9955fa1a9d787f7dad2",
+    "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -112,6 +130,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "shore-bends",
+   "text": "F007: the shore lines are curves that stay within about 1 px of the floor's straight edge. A few bends stay tight for that reason, such as at 839,673 and 881,818. Only if the reviewer wants them rounder: round the edge of floor-1 and floor-3 along the water, and I follow it.",
+   "applies_to": {
+    "box": [
+     613,
+     583,
+     1038,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -129,6 +166,23 @@
    },
    "outputs": {
     "decor.svg": "5e6d8d54ac588d7c135e265284bc59d0a6e5d0fd",
+    "labels.json": "d1c70c017c810fba4a383404f776bb409d6ec18a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "da01ca51e0483b46c29bd9955fa1a9d787f7dad2",
+    "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   },
+   "outputs": {
+    "decor.svg": "c38b448eeaae5b92450375c637f53d26e5323bc6",
     "labels.json": "d1c70c017c810fba4a383404f776bb409d6ec18a"
    }
   }
