@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -83,82 +100,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wall-shelves",
-   "text": "Four shelves at the foot of the chamber walls, each closed by a ledge up to 4 yalm high. Nobody gets up there from the floor. This one is in the north.",
-   "applies_to": {
-    "box": [
-     842,
-     485,
-     894,
-     526
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "wall-shelf-west",
-   "text": "One of the four shelves, see wall-shelves.",
-   "applies_to": {
-    "box": [
-     738,
-     836,
-     783,
-     895
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "wall-shelf-east",
-   "text": "One of the four shelves, see wall-shelves.",
-   "applies_to": {
-    "box": [
-     881,
-     899,
-     913,
-     956
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "wall-shelf-middle",
-   "text": "One of the four shelves, see wall-shelves.",
-   "applies_to": {
-    "box": [
-     866,
-     1090,
-     911,
-     1153
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "pool-shelf",
    "text": "A small raised shelf between the south end of the stream and the wall. Its ledge is also the shore there.",
    "applies_to": {
@@ -206,7 +147,7 @@
      856,
      598,
      944,
-     678
+     684
     ]
    },
    "for": [
@@ -292,6 +233,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "side-tunnel-end",
+   "text": "The line across the blind side tunnel is meant: a steep bank, about 2.4 yalm high at its lowest spot, with the tunnel's end above it.",
+   "applies_to": {
+    "box": [
+     1328,
+     1418,
+     1343,
+     1452
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mounds",
+   "text": "Five round mounds stand at the walls, in G-4, F-5, F-7, G-7 and G-9. Each has a ledge along its steep side that ends in the open, where the ground can be walked. People get up there, so these need no one-way arrow.",
+   "applies_to": {
+    "box": [
+     738,
+     484,
+     948,
+     1194
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -308,6 +288,21 @@
    },
    "outputs": {
     "drawing.svg": "615d1ffc2301a5f2469305911ab1cab7c3c60f34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   },
+   "outputs": {
+    "drawing.svg": "da01ca51e0483b46c29bd9955fa1a9d787f7dad2"
    }
   }
  ]
