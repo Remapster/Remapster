@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "689356ea3f6007e7e4f165b6003ff679a33e423e",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "103e97349f224356a772aea9559ac345c6902800",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "1841d8e6607c968ba0549c872a528db6fb5133d8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -143,7 +160,7 @@
   },
   {
    "id": "shaft",
-   "text": "The shaft is drawn as a pit, along the rim of its dark inside; the rock ring round it is left out. The tunnel ends on a drop of about 20 yalms into it. The game map has a green disc here; plants grow in the shaft.",
+   "text": "The shaft holds water (F005): mg view from inside shows a level waterline at about -43, over a bed at -50. wall-92 is its shore, closed, with no floor inside and no pit mark. The tunnel ends on a drop of about 13 yalms to the water, so the line runs on across its mouth. The game map fills it with green.",
    "applies_to": {
     "box": [
      1200,
@@ -162,7 +179,7 @@
   },
   {
    "id": "small-pool",
-   "text": "The north shaft ends in a small cave with a pool at about (1012,592). The floor runs on under it.",
+   "text": "The north shaft ends in a small ice cave with a pool, a landmark of the game map (F001). The pool is cut out of the floor from (1008,586) to (1018,595), its edge has no line, and the cave wall runs round it with a narrow strip of floor between. In my preview, which has no water yet, compose's ground tone (ground.edge) still colours the hole; check in yours that it does not lie over the water.",
    "applies_to": {
     "box": [
      1000,
@@ -172,7 +189,8 @@
     ]
    },
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -230,6 +248,21 @@
    },
    "outputs": {
     "drawing.svg": "9c8dd7a81dfb7e5e99c9d860b73e4af1572259ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "689356ea3f6007e7e4f165b6003ff679a33e423e",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "103e97349f224356a772aea9559ac345c6902800",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "1841d8e6607c968ba0549c872a528db6fb5133d8"
+   },
+   "outputs": {
+    "drawing.svg": "19a16933eae8069d8315385d150b6e164c3da8cb"
    }
   }
  ]

@@ -1,4 +1,12 @@
-# Woh Gates, map 273/1, r0
+# Woh Gates, map 273/1
+
+## r1
+
+- **F001, fixed**: the wall of the small ice cave at the end of the north shaft runs round the pool, and the pool is cut out of the floor.
+- **F005, fixed**: the shaft in the south-east holds water. It is no longer marked as a pit; its line is the shore.
+- Nothing else changed. The brief only adds the handoffs of r0.
+
+## r0
 
 There were no findings and no feedback. The whole map is drawn: natural walls and floor in seven areas.
 
@@ -8,11 +16,12 @@ There were no findings and no feedback. The whole map is drawn: natural walls an
 - **Left out on purpose**: the traced strokes at (1139,662-685), (1025-1044,611-618), (452-470,1011-1037) and (1190-1216,1422-1456), which are rock and no walls of a walkway; the rock ring round the shaft; roots at the two gates.
 - **Closed lines opened**: at (1252,1184) and (888,1284), where the way goes on past the exit.
 
-## Unsure
+### Unsure
 
 - Whether people can jump down the drops at the middle hall and at the crossings.
 - The bridge's width and edges are read from a 3D view, not measured in the height map: within about 1 yalm.
 - Whether the south-east way leads anywhere. It has no exit in the data.
-- Whether the shaft should be a pit or have the game map's green.
 
 `svgq.py reach` finds every exit reachable. It lists two islands, the west chamber and the end chamber in G-11, as meant: both lie behind drops that work one way.
+
+Open after r1: in the preview compose's ground tone still colours the hole cut for the north pool. No water is there yet, so I could not see whether it would lie over it.
