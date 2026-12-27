@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/11",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -56,6 +56,116 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    961,
+    902,
+    1087,
+    990
+   ],
+   "ids": [
+    "ledge-t87428"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the north side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing up, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F022",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/b1",
+   "box": [
+    970,
+    943,
+    1036,
+    994
+   ],
+   "ids": [
+    "platform-teleporter",
+    "platform-balcony"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the corners are cut off and there is no fill. Right: a plain square with rm-f-paper.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F026",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1012,
+    1076,
+    1036,
+    1100
+   ],
+   "ids": [
+    "stair-corridor-1",
+    "stair-corridor-2",
+    "stair-corridor-3",
+    "stair-corridor-4",
+    "stair-corridor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The stair lines stop short of the walls",
+   "text": "The lines are 12 px long in a corridor of 24 px. The height map climbs across the whole width, and the same flight goes from side to side on 72/1, 72/4, 72/5, 72/6, 72/7, 72/8, 72/9, 72/10 and 72/12 (F-08, Z-01). Right: each line from wall to wall, x 1014 to 1034.",
+   "status": "open"
   }
  ]
 }
