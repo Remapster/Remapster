@@ -1,0 +1,219 @@
+{
+ "format": "remapster-findings/2",
+ "map": "44/2",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:39Z",
+   "reviewed": {
+    "decor.svg": "1a75184c458bb716388d9e3d5db07fe6dac47154",
+    "drawing.svg": "3bd3890b5c9378277dee57453ca5ca5d9daa94cb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5f454e3c82b05d4b3a897f4cbf279e44967909f4"
+   },
+   "coverage": {
+    "G-6": "only the coast line in d4, it follows the texture; clean",
+    "F-7": "coast in d4, nothing else in the data or on the game map; clean",
+    "G-7": "coast simple and closed, isles wall-64 and wall-65 at their places in the texture",
+    "H-6": "isle wall-61 right; the sea turns pale beside the coast at the mouth, raised",
+    "I-6": "coast wall-58 follows the texture; its open end is meant",
+    "H-7": "shore wall-47/48 on the walkable edge, jetty in place but its gate clogs the end, raised",
+    "I-7": "four isles as in the texture, coast clean",
+    "J-7": "only the coast in a4 and b4, clean",
+    "J-8": "coast wall-58 follows the texture in simple bends; the head of wall-57 is right",
+    "K-8": "coast in a3 and a4, clean",
+    "F-8": "coast and isle wall-68 as in the texture; palms stand on the land behind the coast; clean",
+    "G-8": "north-west joint floor-15 open with two dashed sides, clearing follows the walkable edge; palm crowns over the coast as on the game map",
+    "F-9": "west beach shore wall-49 on the walkable edge, joins the coast at both ends; clean",
+    "G-9": "joints floor-16, floor-17 and floor-5 open, no wall across a way; walls meet",
+    "H-8": "north beach, joints floor-1 and floor-2 open; the feet of the two northern mountains run through each other, raised",
+    "I-8": "joints floor-11 and floor-12 open, coast and beach meet at 1196,1050; clean",
+    "H-9": "mountains at the place of the data; the overlap of the northern ones and the foot of mountain.south at the wall raised",
+    "I-9": "east beach shore and joints floor-7, floor-8 right; palm.9 stands on a mountain's foot, raised with the mountains",
+    "E-9": "the west channel is open as on the game map; the sea is pale right at the coast, raised with the north mouth",
+    "E-10": "coast wall-55 in d1 and d2 follows the texture; the water beside it is pale, same finding as E-9",
+    "J-9": "coast wall-58 as in the texture, a rock bump at the wall left out as W-07 allows; isle wall-69 right",
+    "K-9": "coast in a1 only, clean",
+    "J-10": "east bay closed by hand at its south end as the game map has it; palm.11 reaches over the coast as on the game map",
+    "F-10": "west bay coast wall-55 as in the texture, beach and coast meet at 820,1222; clean",
+    "G-10": "west clearing and joint floor-6 open; bay top closed by hand as on the game map; isle wall-70 right",
+    "G-11": "bay outline follows the texture, clean",
+    "H-10": "joints floor-3, floor-4, floor-10 and floor-14 open, walls meet; the beach ends at a strait drawn like deep sea, raised",
+    "I-10": "joints floor-9 and floor-13 open; the group of palms stands on land where the game map has palms; clean",
+    "H-11": "far beach floor-35 has the right outline but looks cut off, raised with H-10",
+    "I-11": "bay outline follows the texture, its top closed by hand as on the game map; clean"
+   },
+   "summary": "A clear map: the clearings, beaches, coast and isles sit where the data has them, all 17 joints are open, and walls meet. One thing misleads: the southern beach is cut in two by sea colour, though people wade across and the game map draws it as one beach. The rest are blemishes in the mountains, the open ends of the sea, the isles and the jetty."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-10/c4",
+   "box": [
+    986,
+    1324,
+    1094,
+    1364
+   ],
+   "ids": [
+    "floor-24",
+    "floor-35",
+    "wall-51",
+    "wall-52"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The southern beach is cut in two by the strait",
+   "text": "Between wall-51 and wall-52 lies a band of full sea colour from bay to bay, so the far beach (floor-35) looks like an island nobody reaches. The surveyor found that people wade across, the texture shows pale shallows over sand there, and the height map stays between -0.4 and 0 yalm over the whole width. The game map draws both sides and the strait as one beach, and S-01 puts water only where the game map shows it. That the walkable data has a gap there is the reason given for the water, but the way across is then not to be seen. Right: one beach floor from floor-24 to floor-35 between about x 986 and 1094, without wall-51 and wall-52 across the way, and a shore line on its west side (about 986,1324 to 986,1364) and its east side (about 1094,1324 to 1094,1364), where the deep bays begin, joined to wall-59 and wall-60. The water lies under the floor, so water.south-strait can stay as it is. Also in: H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-9/d1",
+   "box": [
+    930,
+    1034,
+    1165,
+    1218
+   ],
+   "ids": [
+    "mountain.north",
+    "mountain.north-east",
+    "mountain.north-foot",
+    "mountain.south",
+    "palm.9"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The mountains run through each other",
+   "text": "The right foot of mountain.north and the left foot of mountain.north-east cross in an X at about 1050,1088, their shading doubles there, and mountain.north-foot starts in the same knot. The right foot of mountain.north-east ends in the crown of palm.9 at about 1140,1113, and the right foot of mountain.south reaches wall-te95e9 at about 1035,1211. Right: a range whose outlines stand side by side or clearly one before the other, with a few px between the foot of mountain.south and the wall, and palm.9 clear of the mountain. The game map has one large mountain with a lower ridge to its east. Also in: H-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-6/a2",
+   "box": [
+    626,
+    700,
+    1096,
+    1226
+   ],
+   "ids": [
+    "water.sea"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sea is palest right at the coast at both open ends",
+   "text": "S-05 wants the water strongest right at the land. At the north mouth it is nearly paper beside the ends of wall-54 (960,744 to 970,790) and wall-58 (1078,762 to 1092,744) and darker in the middle; in the west channel it is pale beside wall-54 and wall-55 between about y 1110 and 1250. The outline of water.sea runs only a few px beyond the ends of the coast, so the fade starts on the coast itself. That the sea ends soon after the mouths is right, as on the game map. Right: let the outline of water.sea reach farther out and wider past both mouths, so that the fade begins beyond the last piece of coast. Also in: E-9, E-10, I-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-7/b2",
+   "box": [
+    763,
+    743,
+    1336,
+    1326
+   ],
+   "ids": [
+    "wall-61",
+    "wall-62",
+    "wall-63",
+    "wall-64",
+    "wall-65",
+    "wall-66",
+    "wall-67",
+    "wall-68",
+    "wall-69",
+    "wall-70"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ten isles have lines as strong as the walls",
+   "text": "Nobody reaches these isles, and S-02 gives islets lines of half opacity, as F-03 does for every part nobody can reach. Here they are as dark as the walls round the floor. Right: the same shapes, with data-unreached=\"1\" on each of these ten lines. Also in: H-6, G-7, F-8, J-8, J-9, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "H-7/b3",
+   "box": [
+    994,
+    915,
+    1001,
+    926
+   ],
+   "ids": [
+    "jetty.gate"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gate fills the end of the jetty",
+   "text": "jetty.gate is 3 by 4 px with a 2 px outline, inside a jetty that has about 4 px of floor between its walls. At normal size the end of the jetty is a brown smudge and its floor is not to be seen. The game map shows the jetty only, no gate. Right: the end of the jetty as clear floor, without jetty.gate.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
