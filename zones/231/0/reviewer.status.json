@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -182,7 +182,48 @@
    "new_remarks": [
     "decorator:labels-after-sketch"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b53a052c8d62e12e82775f0c57a917652d137795",
+      "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a",
+      "labels.json": "79ca2eb1b39427b57b1d3b4ad5db3401866b68be",
+      "map.svg": "eb6dcf8f66e7dcacd5d60dba49a4c4dbe90d9ec1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F022",
+       "role": "compose",
+       "cell": "G-3/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of wall-t7092e is cut off square"
+      },
+      {
+       "id": "F027",
+       "role": "compose",
+       "cell": "M-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The walls at the Residential Area thin out to points"
+      },
+      {
+       "id": "F028",
+       "role": "compose",
+       "cell": "E-5/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Patches of another tone in the Blacksmiths' Guild and at Ranperre Gate"
+      }
+     ],
+     "remarks": {
+      "decorator:labels-after-sketch": "d6289c557bea"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -191,7 +232,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:labels-after-sketch"
+    ],
+    "remarks": {
+     "decorator:labels-after-sketch": "d6289c557bea"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+      "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+      "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+     },
+     "cartographer": {
+      "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+      "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+      "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+      "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+      "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4b9f81e1c25bdfaf95ff64f744f24c4a84b2d4f4",
+      "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a",
+      "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+      "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+      "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+      "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+      "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -219,6 +293,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 4 started: regeneration ticket #408; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
