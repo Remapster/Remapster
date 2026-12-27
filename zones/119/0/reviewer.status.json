@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "75cdf488d003870b8f92349e140416e6bb1f24b2",
+      "drawing.svg": "e4e8dcba1c0ad760f6d1be2e6ed745a5e2f67648",
+      "labels.json": "87eba91a3ce0191f90ca0493e21d96fb07f93ecc",
+      "map.svg": "bbecb880dbddcd23e77fbdb3d9418292e202502f"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-7/c4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Two ledges run doubled along the upper edge of Drogaroga's Spine"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-8/b2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The shadow of ledge-t27b09 lies on the high ground north of it"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-8/d1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Two short ends of ledge-6 poke out from under the Spine"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
