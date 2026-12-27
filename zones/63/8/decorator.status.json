@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,30 @@
     "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
     "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7d84a65f1baff25ea81bab0db28a2963ac96a360",
+    "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-decor-no-names",
-   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the tunnels, the hall and the chambers: no landmark, no water, no name but the title. The brief lists no exits, so there are no exit labels.",
+   "id": "little-decor-no-names",
+   "text": "The decor is only the fill of the two lava pools (F005), and labels.json is empty on purpose. The game map draws only the tunnels, the hall and the chambers: no landmark, no water, no name but the title. The brief lists no exits, so there are no exit labels.",
    "applies_to": {
     "box": [
      560,
@@ -110,7 +128,7 @@
   },
   {
    "id": "chasm-lava-brown",
-   "text": "The lava of the chasm and of the two chamber pits has no fill from the decorator: the cartographer marked them as pits, and compose fills them brown (W-11, W-12).",
+   "text": "The lava of the chasm has no fill from the decorator: the cartographer marked its three outlines as pits, and compose fills them brown (W-11, W-12). The two chamber pools are not pits and have the ochre fill (F005).",
    "applies_to": {
     "box": [
      736,
@@ -142,6 +160,23 @@
    },
    "outputs": {
     "decor.svg": "540ba345ac7830b65d937e63d199793d83a851d0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7d84a65f1baff25ea81bab0db28a2963ac96a360",
+    "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   },
+   "outputs": {
+    "decor.svg": "894f5f3bcbbe6117caf6e7c04e768dc68a276c90",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
