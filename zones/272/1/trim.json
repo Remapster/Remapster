@@ -1,0 +1,237 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole cave in one picture: no floor lies over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      183,
+      0,
+      512,
+      205
+     ],
+     "why": "ceilings and upper walls over the floor the data reaches: the north and the exits there"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      191,
+      205,
+      512,
+      250
+     ],
+     "why": "ceilings and upper walls over the floor the data reaches: the ways of G-7 to J-7"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      183,
+      250,
+      227,
+      268
+     ],
+     "why": "ceilings and upper walls over the floor the data reaches: the way to the foot of the first climb"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      250,
+      250,
+      512,
+      292
+     ],
+     "why": "ceilings and upper walls over the floor the data reaches: the middle and the east bank of the H-9 hall"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      242,
+      292,
+      512,
+      316
+     ],
+     "why": "ceilings and upper walls over the floor the data reaches: from the foot of the waterfall eastwards"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      183,
+      316,
+      512,
+      512
+     ],
+     "why": "ceilings and upper walls over the floor the data reaches: the south"
+    },
+    {
+     "op": "cut",
+     "h": 46,
+     "box": [
+      150,
+      205,
+      191,
+      246
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the north-west hall and the clefts round it, floor at 40"
+    },
+    {
+     "op": "cut",
+     "h": 43.5,
+     "box": [
+      110,
+      205,
+      150,
+      261
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the way from the west hall to the north-west hall, floor at 40"
+    },
+    {
+     "op": "cut",
+     "h": 43.5,
+     "box": [
+      150,
+      246,
+      183,
+      268
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the ways from the first climb to the halls, floor at 40"
+    },
+    {
+     "op": "cut",
+     "h": 46,
+     "box": [
+      110,
+      261,
+      150,
+      307
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the west hall and the clefts round it, floor at 40"
+    },
+    {
+     "op": "cut",
+     "h": 43.5,
+     "box": [
+      150,
+      268,
+      172,
+      291
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the ways from the west hall eastwards, floor at 40"
+    },
+    {
+     "op": "cut",
+     "h": 43.5,
+     "box": [
+      150,
+      291,
+      164,
+      307
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the way south from the west hall, floor at 40"
+    },
+    {
+     "op": "cut",
+     "h": 53.5,
+     "box": [
+      140,
+      307,
+      164,
+      326
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the ledge up the second climb, floor at 50 above 39"
+    },
+    {
+     "op": "cut",
+     "h": 38.5,
+     "box": [
+      164,
+      291,
+      172,
+      300
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the tunnel going down to the F-9 hall, floor 38 to 34"
+    },
+    {
+     "op": "cut",
+     "h": 34,
+     "box": [
+      172,
+      268,
+      185,
+      300
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the lower end of that tunnel, floor 34 to 30"
+    },
+    {
+     "op": "cut",
+     "h": 36,
+     "box": [
+      185,
+      268,
+      227,
+      306
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the F-9 hall and its pool, floor at 30"
+    },
+    {
+     "op": "cut",
+     "h": 33.5,
+     "box": [
+      185,
+      306,
+      227,
+      316
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the way out of the F-9 hall, floor at 30"
+    },
+    {
+     "op": "cut",
+     "h": 28.5,
+     "box": [
+      227,
+      305,
+      242,
+      316
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the tunnel going down to the H-9 hall, floor 29 to 23"
+    },
+    {
+     "op": "cut",
+     "h": 23.5,
+     "box": [
+      227,
+      292,
+      242,
+      305
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the same tunnel further down, floor 22 to 20"
+    },
+    {
+     "op": "cut",
+     "h": 23.5,
+     "box": [
+      227,
+      250,
+      250,
+      292
+     ],
+     "why": "ceilings of floor the data cannot reach (so `above` has nothing to stand on): the west bank and water of the H-9 hall, floor at 20"
+    }
+   ]
+  }
+ ]
+}
