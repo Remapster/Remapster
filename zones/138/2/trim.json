@@ -1,0 +1,851 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and ways of level 0, with every way that runs under another open: the way to the Keep under the west hall, the low walk of the middle room under its two bridges, and the four underpasses of the ring",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      230,
+      282.8,
+      234
+     ],
+     "h": [
+      23.5,
+      29
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      262,
+      282.8,
+      266
+     ],
+     "h": [
+      23.5,
+      29
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      213.2,
+      250,
+      218.8
+     ],
+     "h": [
+      23.5,
+      29
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      277.2,
+      250,
+      282.8
+     ],
+     "h": [
+      23.5,
+      29
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls and ways"
+    },
+    {
+     "op": "cut",
+     "box": [
+      209.8,
+      246.2,
+      222.2,
+      249.8
+     ],
+     "h": 28,
+     "why": "west hall and tunnel ceiling over the way to the Keep, right up to its walls"
+    },
+    {
+     "op": "cut",
+     "box": [
+      233.2,
+      246,
+      236.9,
+      250.2
+     ],
+     "h": 22.6,
+     "why": "west bridge into the middle room, over the low walk"
+    },
+    {
+     "op": "cut",
+     "box": [
+      243.2,
+      246,
+      246.8,
+      250.2
+     ],
+     "h": 22.6,
+     "why": "east bridge into the middle room, over the low walk"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.2,
+      185,
+      294,
+      312
+     ],
+     "h": [
+      26,
+      60
+     ],
+     "why": "tops of wall mouldings, arches, capitals and roofs: every floor people walk on here lies at 25.6 yalm or lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209.5,
+      245.5,
+      222.5,
+      250.5
+     ],
+     "h": [
+      32.8,
+      33.3
+     ],
+     "why": "upper side of the ceiling of the way to the Keep, shut in between it and the west hall's floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209.5,
+      193.5,
+      222.2,
+      222
+     ],
+     "h": [
+      26.5,
+      60
+     ],
+     "why": "tops of wall mouldings, arches and capitals: the floor here lies at 25.6 yalm or lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209.5,
+      274,
+      222.2,
+      303
+     ],
+     "h": [
+      26.5,
+      60
+     ],
+     "why": "tops of wall mouldings, arches and capitals: the floor here lies at 25.6 yalm or lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209.5,
+      222,
+      222.2,
+      274
+     ],
+     "h": [
+      43.9,
+      60
+     ],
+     "why": "arches and ceiling of the west hall: its floor ends at 43.6 yalm"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      165,
+      245,
+      190,
+      251
+     ],
+     "h": [
+      49.4,
+      60
+     ],
+     "why": "arches over the way to the Keep, 9 yalm above its floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      193.5,
+      238,
+      195
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258,
+      193.5,
+      286,
+      195
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      301,
+      238,
+      302.2
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258,
+      301,
+      286,
+      302.2
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      193.5,
+      211,
+      222
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      272,
+      211,
+      302.2
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285,
+      193.5,
+      286,
+      245
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285,
+      251,
+      286,
+      302.2
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237.2,
+      194,
+      238,
+      211.5
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258,
+      194,
+      258.8,
+      211.5
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237.2,
+      285,
+      238,
+      302.2
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258,
+      285,
+      258.8,
+      302.2
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237,
+      210.6,
+      259,
+      211.5
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237,
+      284.9,
+      259,
+      285.8
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222,
+      221,
+      275,
+      222.6
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222,
+      273.3,
+      275,
+      275
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274.2,
+      221,
+      275,
+      245
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274.2,
+      251,
+      275,
+      275
+     ],
+     "h": [
+      23.3,
+      26
+     ],
+     "why": "ledge of the wall, 4 yalm above the walk at its foot and with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      260.5,
+      222.6,
+      267.5,
+      229.2
+     ],
+     "h": [
+      21.5,
+      26
+     ],
+     "why": "wall foot and ledges of the small side room: its floor lies at 20"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      260.5,
+      266.8,
+      267.5,
+      273.3
+     ],
+     "h": [
+      21.5,
+      26
+     ],
+     "why": "wall foot and ledges of the small side room: its floor lies at 20"
+    }
+   ]
+  },
+  {
+   "name": "crossings",
+   "why": "the same halls with what crosses over: the west hall over the way to the Keep, the two bridges into the middle room, and the raised middle of the ring over its underpasses",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      209.5,
+      222,
+      222.2,
+      274
+     ],
+     "h": [
+      36,
+      43.9
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      213,
+      196,
+      283,
+      301
+     ],
+     "h": [
+      23.3,
+      26
+     ]
+    },
+    {
+     "source": "main",
+     "level": 2,
+     "box": [
+      209.5,
+      222,
+      222.2,
+      274
+     ],
+     "h": [
+      36,
+      43.9
+     ]
+    },
+    {
+     "source": "main",
+     "level": 2,
+     "box": [
+      213,
+      196,
+      283,
+      301
+     ],
+     "h": [
+      23.3,
+      26
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      210,
+      246,
+      222,
+      250
+     ],
+     "h": [
+      23,
+      25
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      233,
+      246,
+      237.5,
+      250
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      242.5,
+      246,
+      247,
+      250
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      213,
+      246,
+      219,
+      250
+     ],
+     "h": [
+      37.5,
+      38.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      230,
+      282.8,
+      234
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      262,
+      282.8,
+      266
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      213.2,
+      250,
+      218.8
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      277.2,
+      250,
+      282.8
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls and ways"
+    }
+   ]
+  },
+  {
+   "name": "west-underpass",
+   "why": "the same halls with the west hall's underpass open: its floor at 38 lies over the way to the Keep and under the hall's raised middle",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      209.5,
+      222,
+      222.2,
+      274
+     ],
+     "h": [
+      36,
+      43.9
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      213,
+      196,
+      283,
+      301
+     ],
+     "h": [
+      23.3,
+      26
+     ]
+    },
+    {
+     "source": "main",
+     "level": 2,
+     "box": [
+      209.5,
+      222,
+      222.2,
+      274
+     ],
+     "h": [
+      36,
+      43.9
+     ]
+    },
+    {
+     "source": "main",
+     "level": 2,
+     "box": [
+      213,
+      196,
+      283,
+      301
+     ],
+     "h": [
+      23.3,
+      26
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      210,
+      246,
+      222,
+      250
+     ],
+     "h": [
+      23,
+      25
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      233,
+      246,
+      237.5,
+      250
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      242.5,
+      246,
+      247,
+      250
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      230,
+      282.8,
+      234
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      262,
+      282.8,
+      266
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      213.2,
+      250,
+      218.8
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      277.2,
+      250,
+      282.8
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      210,
+      246,
+      222,
+      250
+     ],
+     "h": [
+      41,
+      47
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls and ways"
+    }
+   ]
+  }
+ ]
+}

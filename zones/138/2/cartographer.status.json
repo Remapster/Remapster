@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+    "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+    "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "east-alcoves-closed",
+   "text": "The two side ways north and south of the east door way are closed on this map, which the brief's table does not list. In the original they lead on to map 161/1; here the 3D view shows a solid wall across each at x 1152, no floor lies behind it, and the brief lists no passage there. The walls now close them and the floor past them is taken out (E-01, E-11). The game map still draws both open to about x 1180. They get no link, name or arrow. The middle way, by door _3u3, stays open. The markers map_a and map_b lie about 3 px behind the new walls.",
+   "applies_to": {
+    "box": [
+     1138,
+     962,
+     1210,
+     1022
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "table-1-south-room",
+   "text": "Row 1 of the brief's table, gone ground in the south side room: the walkable floor still fills the whole room, and what stands there is crates. Nothing to draw, so it stays as in the original.",
+   "applies_to": {
+    "box": [
+     1043,
+     1069,
+     1069,
+     1098
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "table-2-middle-room-pillar",
+   "text": "Row 2 of the brief's table: a slim pillar at the east edge of the middle room's raised floor, on ledge-14. It is about 8 px at most and changes no way, so it is not drawn (W-08).",
+   "applies_to": {
+    "box": [
+     966,
+     998,
+     978,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "table-3-north-room",
+   "text": "Row 3 of the brief's table: crates and a jar in the middle of the north side room. They are not floor and too small to draw (F-05); the room's floor runs on under them.",
+   "applies_to": {
+    "box": [
+     1043,
+     886,
+     1069,
+     915
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+    "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+    "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+   },
+   "outputs": {
+    "drawing.svg": "b685b5190d7cc450cbf786331c654bd3407f2272"
+   }
+  }
+ ]
+}
