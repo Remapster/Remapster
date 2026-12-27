@@ -14,7 +14,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import advance as A
-from tools.mapgen import cli, findings as F, osys, places as PL, review as R, run as U, sandbox as S, session as SN
+from tools.mapgen import cli, findings as F, geopatch, osys, places as PL, review as R, run as U, sandbox as S, session as SN
 from tools.mapgen import view as V, zonereview as Z, zonerun as ZR
 from tools.mapgen.brief import doors_section
 from tools.mapgen.bundle import Bundle
@@ -487,7 +487,8 @@ class Texts(Zone):
             with open(os.path.join(here, 'zones', z, 'zone.json'), encoding='utf-8') as fh:
                 doc = json.load(fh)
             self.assertEqual((zone_name(here, int(z)), doc['name']), (name, name))
-            self.assertLessEqual({m['name'] for m in doc['maps']}, {name, None})
+            # A map of our own, as the lower deck of a ship, has a name of its own.
+            self.assertLessEqual({m['name'] for m in doc['maps'] if m['id'] < geopatch.FIRST}, {name, None})
         self.zone_says(1)
         path = os.path.join(self.root, 'zones', 'world.json')
         os.remove(path)                               # a link to the real one
