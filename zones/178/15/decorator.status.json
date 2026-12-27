@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+    "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+    "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+    "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+    "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+    "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "alcove-water",
+   "text": "The four corner alcoves are filled as water: the data flags water in them and the game map fills them with a grey-green of its own, close to the water class. The 3D view shows only a dark floor, no surface. They have the shape and lines of the floorplan; no second edge is drawn.",
+   "applies_to": {
+    "box": [
+     680,
+     872,
+     1368,
+     1304
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-foot-line",
+   "text": "The faint line at the west of the spiral room marks the foot of the ramp, as the game map does. It is no wall and no drop: people walk over it.",
+   "applies_to": {
+    "box": [
+     964,
+     1084,
+     1008,
+     1092
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nexus-arrow",
+   "text": "The arrow of The Celestial Nexus points up to its label, not east along the way, as the north round room lies directly past the end of the low way. An arrow to the east would lie on that room, which does not lead to the exit.",
+   "applies_to": {
+    "box": [
+     960,
+     770,
+     1060,
+     914
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+    "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+    "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+    "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+    "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+    "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+   },
+   "outputs": {
+    "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+    "labels.json": "f6977c9b1a65e9d46264359c1bee3534bb2ec8b5"
+   }
+  }
+ ]
+}
