@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.999; all floor 0.999); marked not floor, in none of these shares: 8.8 m.u.² of reached floor: caves.ops[1] 0.6 (rock shelf, 1 to 2 yalm wide, on the shoulder of a standing rock column (li_rob_st2) about 5 yalm over the hall floor: rock nobody can reach (F-05)); caves.ops[2] 0.6 (rock shelf, 1 to 2 yalm wide, on the shoulder of a standing rock column (li_rob_st2) about 5 yalm over the hall floor: rock nobody can reach (F-05)); caves.ops[3] 0.6 (rock shelf, 1 to 2 yalm wide, on the shoulder of a standing rock column (li_rob_st2) about 5 yalm over the hall floor: rock nobody can reach (F-05)); caves.ops[4] 0.6 (rock shelf, 1 to 2 yalm wide, on the shoulder of a standing rock column (li_rob_st2) about 5 yalm over the hall floor: rock nobody can reach (F-05)); caves.ops[5] 0.6 (rock shelf, 1 to 2 yalm wide, on the shoulder of a standing rock column (li_rob_st2) about 5 yalm over the hall floor: rock nobody can reach (F-05)); caves.ops[6] 0.6 (rock shelf, 1 to 2 yalm wide, on the shoulder of a standing rock column (li_rob_st2) about 5 yalm over the hall floor: rock nobody can reach (F-05)); caves.ops[7] 0.6 (rock shelf, 1 to 2 yalm wide, on the shoulder of a standing rock column (li_rob_st2) about 5 yalm over the hall floor: rock nobody can reach (F-05)); caves.ops[8] 1 (rock shelf, under 1 by 2 yalm, over the roof of the tunnel bend (li_tua_4msco1), 9 yalm over its floor: nobody can reach it (F-05)); caves.ops[9] 1 (rock shelf, under 1 by 2 yalm, over the roof of the tunnel bend (li_tua_4msco1), 9 yalm over its floor: nobody can reach it (F-05)); caves.ops[10] 1 (rock shelf, under 1 by 2 yalm, over the roof of the tunnel bend (li_tua_4msco1), 9 yalm over its floor: nobody can reach it (F-05)); caves.ops[11] 1 (rock shelf, under 1 by 2 yalm, over the roof of the tunnel bend (li_tua_4msco1), 9 yalm over its floor: nobody can reach it (F-05)); caves.ops[12] 1 (rock shelf, under 1 by 2 yalm, over the roof of the tunnel bend (li_tua_4msco1), 9 yalm over its floor: nobody can reach it (F-05)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5ab113f5c2376c78f661d2950abff9d86f8153d8",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map is one storey: the trim caves shows all of it. The twelve small patches on level 1 are shelves on rock columns and over the tunnel roofs, no floor: draw none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-ledges",
+   "text": "A drop of about 4 yalm runs across the whole width of both big halls, near y 345: high in the south (about -28), low in the north (about -33). No ramp was found in the heights across it. The wall lines have gaps along it, but the ledge is one line from wall to wall in each hall. People can only jump down, from south to north.",
+   "applies_to": {
+    "box": [
+     200,
+     343,
+     280,
+     348
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-passage",
+   "text": "The tunnel south-west of the west hall, with its passage to 193/14 and its short southern end, is not on the game map, but it is real floor. The passage at (176, 376) is open. The southern end at (200, 391) is a closed rock wall, no passage.",
+   "applies_to": {
+    "box": [
+     175,
+     355,
+     205,
+     396
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-end",
+   "text": "The way to La Theine Plateau: the zone line lies near (344, 96); the floor runs on past it and is cut straight at (352, 87). That edge is open, no wall.",
+   "applies_to": {
+    "box": [
+     340,
+     84,
+     354,
+     100
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-columns",
+   "text": "Holes in the picture inside the halls are standing rock columns cut through 3 yalm over the floor, not pits. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     186,
+     215,
+     298,
+     378
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-passages",
+   "text": "The straight floor ends at (232, 128), (240, 200), (296, 176), (264, 288), (288, 360) and (176, 376) are passages to other maps of the zone, all open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes only the rock roof, with the tops of the rock columns and hanging rocks. The game map draws none of these: no shape of it is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "natural-rock",
+   "text": "All walls of this map are natural cave rock and all floor is natural ground; nothing laid or built was seen. Where the traced wall lines carry the class of a built wall, they are rock all the same.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5ab113f5c2376c78f661d2950abff9d86f8153d8",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   },
+   "outputs": {
+    "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d"
+   }
+  }
+ ]
+}
