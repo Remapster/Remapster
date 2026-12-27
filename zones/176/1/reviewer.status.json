@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "46d1190baa89c457e6702372541afe168afdce02",
+      "drawing.svg": "ba3d99640e48292e7e48225b8a49548db4402ddf",
+      "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+      "map.svg": "791ea806a3be8acced7db762d5a64b1a96fcaf8e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "C-5/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The raised stage at the north end of the plank chamber has no line along its edge"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Compose adds a stair line where the rock has no step"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
