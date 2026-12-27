@@ -1,0 +1,59 @@
+{
+ "format": "remapster-findings/2",
+ "map": "155",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:47Z",
+   "reviewed": {
+    "155/1": "b4c9775a9a96345a83c5f78393f95f46a86f13bf",
+    "155/2": "8cadd458aaf98340fed6899fc3d4dfae62424d91",
+    "155/3": "5c65d46c3f1d42db487d61b1e78ef2d4aea131ad",
+    "155/4": "7f131cec6f97287458c3ba391ddd5a0698b6041b"
+   },
+   "summary": "The four maps fit together: the passages between maps 1 and 2 (north and south stairs), 2 and 3, and 3 and 4 lie at the same place and are open on both sides. Walls, stairs, heights, the round platforms and the closed corridor ends look as if one hand drew them. One blemish: map 1 lays a strip of the ledge high on the hall's wall over the mouth of its east corridor, while map 2 leaves the rest of that ledge out.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "155/1",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1050,
+    1022,
+    1064,
+    1090
+   ],
+   "ids": [
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "floor-9 lays a high wall ledge over the mouth of the east corridor",
+   "text": "floor-9 is a piece of the narrow ledge on the hall's east wall, 16 yalms above the hall floor (walkable.geojson: 16.0 to 16.2; the hall and corridor below are at about 0). On the map it shows as a paler patch with hard edges across the corridor mouth, x 1053 to 1062, as if the floor changed there. The ledge is at the height of 155/2, whose walkable floor has its other two pieces (y 992 to 1024 and 1088 to 1120 at x 1053 to 1056), and 155/2 rightly draws neither: it is about 2 yalms wide and runs along the wall. Right is the plain floor of the hall running into the corridor in one tone: take out floor-9. floor-4 and floor-3 already cover the ground below it, and no wall changes.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "155/1",
+  "155/2",
+  "155/3",
+  "155/4"
+ ]
+}
