@@ -1,0 +1,193 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-shafts-holes",
+   "text": "The four round shafts are holes (W-11): mg view shows a round room with floor on map 161/15 under each. No red arrows. The markers drop_e to drop_h lie in them.",
+   "applies_to": {
+    "box": [
+     870,
+     806,
+     1114,
+     1178
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-ramps",
+   "text": "The ledge round the raised middle of the ring is open on purpose at eight ramps, two at each tower: x 854 to 867, 925 to 938, 1046 to 1059 and 1117 to 1130, going down from 24 at y 802 to 20 at y 790, and mirrored in the south from y 1182 to 1194. The game map marks each with a faint line across.",
+   "applies_to": {
+    "box": [
+     842,
+     778,
+     1142,
+     1206
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-room-ramps",
+   "text": "Two ramps go down from the raised middle of this room, at x 961 to 973, y 958 to 947 and y 1026 to 1037. The ledge is open there on purpose; the game map marks them.",
+   "applies_to": {
+    "box": [
+     935,
+     935,
+     985,
+     1049
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hall-slope",
+   "text": "The west hall climbs from both ends to y 992, its walks from 20 to 38 and its middle from 24 to 42; the way to the Keep climbs west from 24 to 48 between x 829 and 750. All are plain floor here. The game map has faint lines across the hall's middle at about y 896, 960, 1024 and 1086.",
+   "applies_to": {
+    "box": [
+     750,
+     874,
+     886,
+     1110
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hall-crossing",
+   "text": "Three floors over each other: the way to the Keep at 24 runs under the hall (its walls dashed), the hall's walks join at 38, and a narrow bridge at 42 carries the hall's middle over them. The game map draws only the way, straight through the hall.",
+   "applies_to": {
+    "box": [
+     842,
+     984,
+     886,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-crossing-edge",
+   "text": "The lower walks end at the raised crossing at y 982 and 1002, 4 px outside the lines of the way itself (986 and 998). That is where the drop lies in the data; the game map draws one straight line.",
+   "applies_to": {
+    "box": [
+     1098,
+     978,
+     1142,
+     1006
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-rooms",
+   "text": "Two small side rooms that the game map leaves out. Floor with walls, not rooms: the game keeps none apart here. They share the wall of the ring, about 4 px from their own wall in the data, so that no double line shows. The opening is 8 px, as the surveyor gives it, though the floor in it measures about 5 px.",
+   "applies_to": {
+    "box": [
+     1043,
+     884,
+     1069,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-side-ways",
+   "text": "The two side ways to map 161/1 are marked data-covered no, as the game map draws them open like the way between them. compose took them for covered and dashed them. A faint upright mark at x 1151 is its shading laid twice where floor and context meet; no line is drawn there. The slanted walls at x 1158 to 1180 on the game map belong to map 161/1 and are left out.",
+   "applies_to": {
+    "box": [
+     1142,
+     960,
+     1210,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   },
+   "outputs": {
+    "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7"
+   }
+  }
+ ]
+}
