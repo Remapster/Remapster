@@ -68,6 +68,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both hall floors are now one step darker than the terraces. Set: lowest -11.67, main floor 18.33, highest 108.33. The main floor's number did change: with --lowest alone (-14.67, main floor 15.33) the step's edge lay at about 7.8 yalm and left ragged patches along the outer walls. Now it lies at about 10.8, on the terrace cliffs, and the floor at 15.33 keeps the plain colour. The highest had to go up because the scale needs 120 yalm. In the round chambers the step's edge crosses the ramp, and a small lighter patch is left at the wall near (995,985) and (803,1062), where the ground rises.",
+     "changed": [
+      "floor-1"
+     ]
     }
    ]
   },
@@ -101,6 +111,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four floors go on over their flights to the foot of the steps, at x 1002, 1047, 1066 and 1130. The rails stay as they were.",
+     "changed": [
+      "floor-4",
+      "floor-5",
+      "floor-6",
+      "floor-8"
+     ]
     }
    ]
   },
@@ -131,6 +154,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-unreached is on the deck's line. The floor and the room's own wall are unchanged.",
+     "changed": [
+      "ledge-t8a7b4"
+     ]
     }
    ]
   },
@@ -149,6 +182,23 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-pit is off all eight outlines. Their lines and the openings in the floor stay, and the handoff tells the decorator that they hold water.",
+     "changed": [
+      "wall-tb2c06",
+      "wall-te8fec",
+      "wall-te6e8e",
+      "wall-t0cd82",
+      "wall-tf5b8f",
+      "wall-tbf768",
+      "wall-t204a0",
+      "wall-t38937"
      ]
     }
    ],
@@ -268,6 +318,24 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both doorways have a short built wall from each side and are 8 px wide, as measured by svgq doors. At _jk0 the tunnel's walls also moved out by 3 to 4 px to where the data has them, so that the short walls show.",
+     "changed": [
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-2",
+      "wall-7",
+      "wall-8",
+      "wall-t05400",
+      "floor-1"
      ]
     }
    ],

@@ -1,25 +1,21 @@
-# Map 56/3 Periqia, round r0
+# Map 56/3 Periqia, round r1
 
-First drawing. There was no feedback and no finding.
+## Findings
 
-## What is drawn
+- **F004** (fixed): data-pit is off all eight outlines. Their lines and the openings in the floor stay, and the handoff tells the decorator that they hold water.
+- **F001** (fixed): Both hall floors are now one step darker than the terraces. Set: lowest -11.67, main floor 18.33, highest 108.33. The main floor's number did change: with --lowest alone (-14.67, main floor 15.33) the step's edge lay at about 7.8 yalm and left ragged patches along the outer walls. Now it lies at about 10.8, on the terrace cliffs, and the floor at 15.33 keeps the plain colour. The highest had to go up because the scale needs 120 yalm. In the round chambers the step's edge crosses the ramp, and a small lighter patch is left at the wall near (995,985) and (803,1062), where the ground rises.
+- **F002** (fixed): The four floors go on over their flights to the foot of the steps, at x 1002, 1047, 1066 and 1130. The rails stay as they were.
+- **F003** (fixed): data-unreached is on the deck's line. The floor and the room's own wall are unchanged.
+- **F007** (fixed): Both doorways have a short built wall from each side and are 8 px wide, as measured by svgq doors. At _jk0 the tunnel's walls also moved out by 3 to 4 px to where the data has them, so that the short walls show.
 
-- One cave floor, natural walls all round, open at the nine passages. The way past each is a straight piece of 36 px.
-- The terraces of both big halls, from the heights, with the rope bridge between them. The lower way under each bridge stays open.
-- Eight pits (four large, four beside the bridges), marked as pits.
-- The spiral ramp in each of the five round chambers: the rock in the middle and the cliff between the low and the high end.
-- The columns of the six junctions, four standing rocks, and the five store decks with their open steps.
+## Still holds from the first drawing
 
-## Moved or left out on purpose
-
-- Spikes in the walls a few px wide, the jambs of the gates and the small boulders in the caves are left out.
-- The line that joined the south walls of two store rooms (stray-room-line) is left out.
-- The small pits are drawn beside the bridges only, not under them.
-- The rock at (966,996) lies a little north of its place, clear of the pit's line.
+- One cave floor with natural walls, open at the nine passages; the way past each is a straight piece of 36 px.
+- The terraces come from the heights. The lower way under each rope bridge stays open.
+- Spikes a few px wide, the jambs of the gates and the small boulders are left out, and so is the line that joined two store rooms (stray-room-line).
+- The small basins are drawn beside the bridges only. The rock at (966,996) lies a little north of its place, clear of the basin's line.
 
 ## Unsure
 
-- Pits or water: the data has water tiles at the bottom, the game map one dark tone. The drawing follows the game map.
-- Rocks, columns and the cliffs in the round chambers are not on the game map. They are drawn because people walk round them.
-- The store deck at (1103,1253) shows no steps in the pictures, but the surveyor writes that each deck has a flight.
-- The halls lie about 10 yalm lower than the terraces, but the floor tones hardly differ: the tone scale has a least range of 120 yalm. The cliff lines and their shadows carry the difference.
+- The main floor of the tone is set to 18.33, though F001 asked to keep it. The colour of the main floor is the same.
+- The standing rocks, the columns and the cliffs in the round chambers are not on the game map. They are drawn because people walk round them.
