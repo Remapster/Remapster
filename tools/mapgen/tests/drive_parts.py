@@ -19,10 +19,10 @@ from .drive_edit import ALT, CTRL, SHIFT, Drive, until
 class Parts(Drive):
     PARTS = (('remarks', 'remarks_there', 'older_draft', 'bad_file', 'over_a_save', 'without_text', 'left'),
              ('older_shapes', 'shapes', 'nodes', 'new_shapes', 'compose', 'alternate', 'left_shape',
-              'by_nodes', 'small_things', 'one_below', 'at_the_edge', 'a_group', 'said', 'back_in_place', 'order_alone', 'compose_while_drawing'))
+              'by_nodes', 'small_things', 'one_below', 'at_the_edge', 'a_group', 'said', 'back_in_place', 'order_alone', 'compose_while_drawing', 'held_back'))
 
     def pictures(self):
-        self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
+        self.wait('tab.stage?.ready && !tab.next && !asked && [...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
 
     def keys(self, text):
         for c in text:
@@ -767,8 +767,12 @@ class Parts(Drive):
             self.ok('one step of undo', self.count() == n)
         pen(2)
         b.key('t')
-        self.ok('two nodes are too few: they stay, and it says so', js('tab.pen.length') == 2 and js("$('notes').textContent").startswith('This needs 3 nodes. The 2 so far stay'))
+        self.ok('two nodes are too few: they stay, and it says so', js('tab.pen.length') == 2 and js("$('notes').textContent").startswith('The shape needs 3 nodes. The 2 so far stay'))
         b.key('p')
+        b.key('s', CTRL)
+        self.wait("!tab.saving && $('notes').textContent.includes('is saved')", 'saved')
+        self.ok('Ctrl+S says it too, and keeps them', 'The shape needs 3 nodes. The 2 so far stay' in js("$('notes').textContent") and js('tab.pen.length') == 2 and self.count() == n)
+        self.shot('too-few')
         b.click(self.at(json.dumps(places[2])))
         b.key('Enter')
         self.ok('P goes on with them', self.count() == n + 1 and js('formOf(oneItem(tab)).segs.length') == 4)
@@ -860,6 +864,28 @@ class Parts(Drive):
             time.sleep(.6)
         self.slow(p, [p[0] + 40, p[1]])
         self.ok('a drag then moves the one that is chosen', float(self.item('hand.pile-1')['attrs']['cx']) > 450 and self.item('hand.pile-2')['attrs']['cx'] == '420')
+        self.undo_all(start)
+        # a lake, chosen where nothing lies on it, and a tree on the lake
+        js("addItem(tab, {id: 'hand.lake', area: null, layer: 'water', tag: 'path', attrs: {class: 'rm-f-pond', d: 'M300,1600 L600,1600 L600,1800 L300,1800 Z'}, inside: null})")
+        js("addItem(tab, {id: 'hand.lone', area: null, layer: 'decorations', tag: 'use', attrs: {href: '#rm-tree', x: '430', y: '1680', width: '44', height: '52'}, inside: null})")
+        b.key('Escape')
+        b.click(self.at('[330, 1630]'))
+        time.sleep(.6)
+        p, tree = self.at('formOf(item(tab, "hand.lone")).use.at'), self.item('hand.lone')
+        for way in (30, 12):
+            q = js("formOf(item(tab, 'hand.lake')).box[0]")
+            self.slow(p, [p[0] + way, p[1]])
+            self.ok('the chosen lake is dragged on, also from the tree that lies on it', js("formOf(item(tab, 'hand.lake')).box[0]") > q + way and self.item('hand.lone') == tree and js('tab.sel') == ['item:hand.lake'])
+        got = []
+        for _ in range(2):
+            time.sleep(.6)
+            b.click(p)
+            got.append(js('tab.sel[0]'))
+        self.ok(f'and a click there chooses the tree, then what lies under it: {got}', got == ['item:hand.lone', 'item:hand.lake'])
+        b.key('Escape')
+        js("select(tab, ['item:hand.lake'])")
+        b.click(p, mods=SHIFT)
+        self.ok('Shift and a click takes the tree as well', js('tab.sel') == ['item:hand.lake', 'item:hand.lone'])
         self.undo_all(start)
 
     def at_the_edge(self):
@@ -987,6 +1013,19 @@ class Parts(Drive):
         b.key('s', CTRL)
         self.wait('!tab.saving && !tab.dirty', 'saved')
         self.ok('in the file too', js('itemsOf(tab.state).map(i => i.id)') == was)
+        # the first of an area and one that stood after it: all that was before the second is gone too
+        first, text = js("(l => { const lake = l.find(i => i.id === 'water.lake'); return l.filter(i => i.area === lake.area).slice(0, 2).map(i => i.id); })(itemsOf(tab.state))"), self.decor()
+        for i in reversed(first):
+            js(f"select(tab, ['item:{i}'])")
+            b.key('Delete')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'removed and saved')
+        for i in reversed(first):
+            js(f"itemBack(tab, '{i}')")
+        self.ok(f'{first}, the second one first: both are where they were', js('itemsOf(tab.state).map(i => i.id)') == was)
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('and the file is as before', self.decor() == text)
 
     def order_alone(self):
         """A draft in which only the order is another is a change, also when the file changed since."""
@@ -1035,6 +1074,87 @@ class Parts(Drive):
         self.button('Back to the shapes')
         self.ok('back', not js('tab.compare') and js('shaping(tab)'))
         b.key('z', CTRL)
+
+    def held_back(self):
+        """The pictures of a map take two seconds to come: until then the old ones stay, and nobody sees a map without its land."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        self.pictures()
+        path = os.path.join(self.shots, 'held.png')
+        # each frame: whether a picture of the land is shown that has not come
+        js("""window.empty = []; window.frames = 0; (function look() { requestAnimationFrame(look); frames++; const s = onPage; if ($('stage').hidden || !s) return;
+          for (const e of [s.below, s.decor?.bare]) if (e && e.style.visibility !== 'hidden' && (!e.isConnected || !e.complete || !e.naturalWidth)) empty.push(e.src);
+          if (s.below.style.visibility === 'hidden' && s.decor?.bare.style.visibility === 'hidden') empty.push('nothing'); })(); 0""")
+        b.call('Network.enable')
+        late = lambda ms: b.call('Network.emulateNetworkConditions', offline=False, latency=ms, downloadThroughput=-1, uploadThroughput=-1)
+        lake = [int(v) for v in self.at('[1000, 660]') + self.at('[1100, 760]')]
+
+        def colour():
+            b.shot(path)
+            return Image.open(path).convert('RGB').crop(lake).resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
+
+        def watched(what, over, least):
+            """Until `over`, look at the lake again and again: it is there all the time."""
+            was, far, n, t0 = colour(), 0, 0, time.time()
+            while not js(over) and time.time() - t0 < 90:
+                far, n = max(far, max(abs(p - q) for p, q in zip(was, colour()))), n + 1
+            took, now = time.time() - t0, colour()
+            far = max(far, max(abs(p - q) for p, q in zip(was, now)))
+            self.ok(f'{what}: {took:.1f} s, seen {n} times, the lake differs by {far} at most', took > least and far < 12 and js('empty') == [])
+
+        def composed():
+            b.key('s', CTRL | SHIFT)
+            self.wait('!!tab.job', 'compose begins')
+            self.wait('!tab.job', 'compose ends', 90)
+
+        js("keepLast({kind: 'pond-edged'})")
+        b.key('t')
+        b.click(self.at('[700, 1650]'))
+        b.key('p')
+        late(2000)
+        composed()
+        b.key('p')
+        b.click(self.at('[400, 1600]'))
+        self.wait('!!tab.next', 'the new pictures are on their way', 20)
+        self.ok('the old ones are shown', js('onPage === tab.stage && !tab.next.ready'))
+        watched('a compose ends in Shapes', '!tab.next', 1)
+        self.shot('held-shapes')
+        b.key('Escape')
+        self.ok('the page is of the new pictures', js('same(tab.stage.pics, tab.doc.pics) && onPage === tab.stage && $("stage").contains(tab.stage.below)'))
+        late(0)
+        b.key('m')
+        b.key('Escape')
+        js("commit(tab, setItem(tab.state, itemsOf(tab.state).find(i => i.id.startsWith('hand.tower')).id, i => movedItem(i, [30, 0])), [])")
+        self.quiet_frame()
+        self.ok('in Labels the changed shape shows', js('ownShapes(tab) && !shaping(tab)'))
+        late(2000)
+        composed()
+        self.wait('!!tab.next', 'the new pictures are on their way', 20)
+        self.ok('the changed shape stays to be seen', js('ownShapes(tab) && tab.stage.below.style.visibility') == 'hidden')
+        b.key('Escape')
+        self.quiet_frame()
+        watched('a compose ends in Labels', '!tab.next', 1)
+        self.quiet_frame()
+        self.ok('then the picture of the map has it', js("!ownShapes(tab) && tab.stage.below.style.visibility") == '')
+        b.key('m')
+        self.quiet_frame()
+        self.ok('to Shapes: the land without them is on its way', not js('tab.stage.decor.ready'))
+        watched('to Shapes', 'tab.stage.decor.ready && !asked', 1)
+        b.key('m')
+        js("closeTab(tabs.find(t => t.map === '82/0'))")
+        self.wait("!tabs.some(t => t.map === '82/0')", 'one map is closed')
+        js("openMap('82/0')")
+        self.wait("tab.map === '82/0' && !!tab.state && !asked", 'it is opened again', 20)
+        self.ok('a map that is opened waits for its land', js("$('stage').hidden && !$('wait').hidden && $('wait').textContent") == 'Opening the map ...')
+        self.shot('held-opening')
+        self.wait("!$('stage').hidden", 'its land', 30)
+        js("openMap('104/0')")
+        self.wait('!asked', 'painted')
+        self.ok('back to a map that was open: it is there at once', js("!$('stage').hidden && onPage === tab.stage && tab.stage.below.complete"))
+        late(0)
+        time.sleep(.5)
+        self.ok(f'no frame of {js("frames")} without the land {js("empty")}', js('empty') == [])
+        os.remove(path)
 
     def git(self):
         return subprocess.run(['git', '-C', self.repo, 'status', '--porcelain', '--', 'zones'], stdout=subprocess.PIPE, encoding='utf-8').stdout.replace(' M ', '').replace('?? ', '').split('\n')[:-1]

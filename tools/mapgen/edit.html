@@ -278,7 +278,7 @@ const mapOf = key => START.maps.find(m => m.map === key) || { map: key, name: ke
 const shortName = m => m.name + (m.line ? ' ' + (m.line.match(/#\d+/) || ['(' + m.line + ')'])[0] : '');
 
 const newTab = key => ({
-  map: key, mode: 'labels', nodes: null, pen: null, made: null, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, homes: {}, slips: new Set(), view: null,
+  map: key, mode: 'labels', nodes: null, pen: null, stage: null, next: null, made: null, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, homes: {}, slips: new Set(), view: null,
   shown: { label: {} }, order: [], wrong: new WeakSet(), dirty: false, kept: null, job: null, result: null, compare: false, split: SIDE / 2, busy: '',
 });
 
@@ -434,7 +434,6 @@ function intern(state, like) {
   return out;
 }
 function takeDoc(t, doc, state) {                        // a tab's files are as `doc` says; its state is `state`, or the files'
-  if (!same(doc.pics, t.doc?.pics)) t.stage = null;
   t.doc = doc; t.base = doc.base;
   remember(t, doc.base.state, doc.drawn);
   t.state = state ? intern(state, doc.base.state) : doc.base.state;
@@ -540,7 +539,7 @@ async function save(t, compose) {
     if (t.dirty) changed(t); else aside.drop(t.map);
     sayMissing(t, held);
     if (r.job) { t.compare = false; watch(t, r.job); }
-    else note(`${shortName(mapOf(t.map))} is saved. ${only ? 'Remarks are not in the picture of the map, so there is nothing to compose.' : 'The picture of the map is made by Save and compose.'}`, { good: true });
+    else note(`${shortName(mapOf(t.map))} is saved. ${only ? 'Remarks are not in the picture of the map, so there is nothing to compose.' : 'The picture of the map is made by Save and compose.'}${t.pen ? '\n' + tooFew(t) : ''}`, { good: true });
     if (t.dirty) await keepDraft(t);
     lists();
   } catch (e) {
@@ -771,19 +770,43 @@ function picture(url, blend) {
   if (blend) e.style.mixBlendMode = blend;
   return e;
 }
-function buildStage(t) {                                 // the layers of EDITOR.md, from below
-  const p = t.doc.pics, s = { below: picture(p.below), under: layer('svg', 'under', `<defs>${p.defs}</defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g>'), nodes: new Map(), order: '' };
+// A stage holds the layers of EDITOR.md, from below, for the pictures `pics`. `hold` has them while they are not on the page. It is shown once
+// `ready`: until its pictures have come, the tab shows the stage that it had, so that nobody sees a map without its land.
+function buildStage(t) {
+  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs>${p.defs}</defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g>'), nodes: new Map(), order: '' };
   s.glow.style.mixBlendMode = 'screen';
   s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], text: s.over.children[0], ones: s.over.children[1] };
-  s.all = [s.below, s.under, s.glow, s.over, picture(p.grid, 'multiply')];
-  if (p.paper) s.all.push(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
-  if (p.edge) s.all.push(picture(p.edge));
-  const large = h('img', { alt: '', decoding: 'async', src: p.below_large || p.below });
-  large.decode().then(() => { s.below.src = large.src; }, () => {});
+  s.hold.append(s.below, s.under, s.glow, s.over, picture(p.grid, 'multiply'));
+  if (p.paper) s.hold.append(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
+  if (p.edge) s.hold.append(picture(p.edge));
+  if (ownShapes(t)) shapeLayers(s);
   s.below.onerror = () => note('The picture of this map could not be made. Close the map and open it again.', { bad: true });
-  if ($('mapcss').textContent !== p.css) $('mapcss').textContent = p.css || START.css;
-  $('stage').replaceChildren(...s.all);
+  s.loaded = Promise.all([...s.hold.querySelectorAll('img')].map(came)).then(() => { s.ready = true; paint(); sharper(s, 'below', p.below_large); });
   return s;
+}
+const came = img => img.decode().then(() => { img.decoding = 'sync'; }, () => {});       // from then on it is there in the same frame as the rest
+function sharper(of, k, url) {                           // the large picture in the place of the first, once it is there
+  if (!url) return;
+  const large = picture(url);
+  large.decode().then(() => { large.decoding = 'sync'; large.style.cssText = of[k].style.cssText; of[k].replaceWith(large); of[k] = large; }, () => {});
+}
+let onPage = null;                                       // the stage whose layers are in #stage
+function stageOf(t) {
+  if (!t.stage) t.stage = buildStage(t);
+  if (same(t.stage.pics, t.doc.pics)) t.next = null;
+  else {
+    if (!same(t.next?.pics, t.doc.pics)) { t.next = null; t.next = buildStage(t); }
+    if (t.next.ready || !t.stage.ready) {
+      if (t.stage.cmp) { t.next.cmp = t.stage.cmp; t.next.hold.append(...t.stage.cmp); }
+      t.stage = t.next; t.next = null;
+    }
+  }
+  if (onPage === t.stage) return;
+  onPage?.hold.append(...$('stage').childNodes);
+  onPage = t.stage; $('stage').append(...onPage.hold.childNodes);
+  const css = onPage.pics.css || START.css;
+  if ($('mapcss').textContent !== css) $('mapcss').textContent = css;
+  paintView();
 }
 const bareIds = svg => svg.replace(/ id="[^"]*"/g, '');
 // How the drawing of an entry has to be moved, turned and sized to lie where the entry is now: nothing once it is drawn anew.
@@ -847,13 +870,13 @@ function paintNow() {
   asked = 0;
   if (tool === 'draw' && !oneRemark(tab)) { tool = 'select'; cursor(); }       // its remark went: nothing to draw for
   const t = tab, there = !!t?.state;
-  $('stage').hidden = !there; $('empty').hidden = !!t; $('wait').hidden = !(t && !t.state);
-  if (t && !t.state) $('wait').querySelector('span').textContent = t.failed || t.busy, $('wait').querySelector('i').hidden = !!t.failed;
+  if (there) { if (!t.view) fit(t); stageOf(t); }
+  const shown = there && t.stage.ready;
+  $('stage').hidden = !shown; $('empty').hidden = !!t; $('wait').hidden = !t || shown;
+  if (t && !shown) $('wait').querySelector('span').textContent = t.failed || t.busy || 'Opening the map ...', $('wait').querySelector('i').hidden = !!t.failed;
   document.body.classList.toggle('start', !t);
   if (!t) paintStart();
   if (there) {
-    if (!t.view) fit(t);
-    if (!t.stage || $('stage').firstChild !== t.stage.below) { t.stage = buildStage(t); paintView(); }
     paintLabels(t);
     paintShapes(t);
     drawMissing(t);
@@ -1067,8 +1090,12 @@ function hitAt(p) {
 }
 const under = (t, p) => topFirst(t).filter(i => inItem(i, p, 3.5 / t.view.z)).map(i => i.id);
 let deep = null, again = null;                           // {id, p}: the shape that one more click at a place chose, under others; the click that may do so
-function deeper(t, { id, p }) {                          // at another place it begins at the top again
-  const all = under(t, p), next = deep?.id === id && dist(deep.p, p) * t.view.z > 6 ? all[0] : all[(all.indexOf(id) + 1) % all.length];
+function pressedAt(p) {                                  // the chosen shape comes before those that lie over it, so that a drag goes on with it
+  const key = hitAt(p), i = key?.startsWith('item:') && oneItem(tab);
+  return i && KINDS.item.on(tab, i.id, p) ? 'item:' + i.id : key;
+}
+function deeper(t, { id, p }) {                          // from the top down; at another place it begins at the top again
+  const all = under(t, p), next = all[0] === id || deep?.id === id && dist(deep.p, p) * t.view.z <= 6 ? all[(all.indexOf(id) + 1) % all.length] : all[0];
   if (!next || next === id) return;
   select(t, ['item:' + next]); deep = { id: next, p }; cursor();
 }
@@ -1180,7 +1207,7 @@ function cursor() {
     else if (TOOLS[tool]) { c = TOOLS[tool].cur; tip = TOOLS[tool].hint; }
     else {
       const hd = gesture?.type === 'handle' ? gesture.hd : handleAt(mouse);
-      hover = hd || gesture ? null : hitAt(toMap(mouse));
+      hover = hd || gesture ? null : pressedAt(toMap(mouse));
       if (hd) { c = hd.cur || 'pointer'; tip = hd.tip; } else if (gesture?.type === 'move' || hover) { c = 'move'; tip = tipOf(hover || tab.sel[0]); }
     }
   }
@@ -1204,7 +1231,7 @@ $('view').addEventListener('pointerdown', ev => {
     if (hd && hd.k === 'node' && ev.altKey) { const [K, id] = kindOf(hd.key); K.drop(tab, id, hd.i); ev.preventDefault(); return; }
     if (hd) { gesture = { type: 'handle', q, from: p, hd, state: tab.state }; if (hd.k === 'node') { tab.node = hd.i; } else if (hd.k !== 'part') tab.node = null; }
     else {
-      const key = hitAt(p);
+      const key = ev.shiftKey ? hitAt(p) : pressedAt(p);
       if (ev.shiftKey && key) return select(tab, tab.sel.includes(key) ? tab.sel.filter(k => k !== key) : [...tab.sel, key]);
       if (!key || !tab.sel.includes(key) && kindOf(key)[0].calm?.(tab, splitKey(key)[1])) { gesture = { type: 'frame', click: key, q, from: p, to: p, was: ev.shiftKey ? tab.sel : [] }; select(tab, gesture.was); }
       else { const once = tab.sel.join() === key && key.startsWith('item:') && tab.nodes === null; if (!tab.sel.includes(key)) select(tab, [key]); else tab.node = null; const [K, id] = kindOf(key); K.press?.(tab, id, p); gesture = { type: 'move', q, from: p, state: tab.state, once: once && splitKey(key)[1] }; }
@@ -1968,7 +1995,7 @@ const inItem = (i, p, tol) => {
 const LEAST = .3, MOST = 4;                              // how small and large a stencil gets, of its usual size
 const middleOf = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
 KINDS.item = {
-  tip(t, id) { const f = formOf(item(t, id)); return 'Drag to move' + (f.segs && t.nodes !== id ? '. Double click shows the nodes' : '') + (mouse && t.sel.join() === 'item:' + id && under(t, toMap(mouse)).length > 1 ? '. One more click: what lies under it' : ''); }, loose: true, frame: true,
+  tip(t, id) { const f = formOf(item(t, id)); return 'Drag to move' + (f.segs && t.nodes !== id ? '. Double click shows the nodes' : '') + (mouse && t.sel.join() === 'item:' + id && under(t, toMap(mouse)).length > 1 ? '. One more click: what else lies here' : ''); }, loose: true, frame: true,
   ids: t => itemsOf(t.state).map(i => i.id),
   has: (t, id) => shaping(t) && !!item(t, id),
   geom(t, id) {
@@ -1977,7 +2004,7 @@ KINDS.item = {
     if (f.use) { const { at, w, h: hh, turn } = f.use; return { box: [at[0] - w / 2, at[1] - hh / 2, at[0] + w / 2, at[1] + hh / 2], at, turn }; }
     return { box: f.box, at: middleOf(f.box), turn: 0 };
   },
-  hit: (t, p, tol) => (deep && t.sel.join() === 'item:' + deep.id && inItem(item(t, deep.id), p, tol / 2) ? deep.id : topFirst(t).find(i => inItem(i, p, tol / 2))?.id),
+  hit: (t, p, tol) => topFirst(t).find(i => inItem(i, p, tol / 2))?.id,
   calm: (t, id) => { const b = formOf(item(t, id)).box; return Math.min(b[2] - b[0], b[3] - b[1]) > 500; },          // a sea does not go along when one draws a frame over it
   inFrame: (t, id, box) => { const b = formOf(item(t, id)).box; return b[0] >= box[0] && b[1] >= box[1] && b[2] <= box[2] && b[3] <= box[3]; },
   on: (t, id, p) => inItem(item(t, id), p, 3.5 / t.view.z),              // a drag from there moves it, also when it is only a few px large
@@ -2078,7 +2105,7 @@ function itemBack(t, id) {                               // to where it was in i
   const gone = t.state.decor.removed, all = itemsOf(t.state), i = gone.find(x => x.id === id), seen = new Set([id]);
   let after = i.after;
   for (let x; after != null && !seen.has(after) && (x = gone.find(x => x.id === after)); after = x.after) seen.add(after);
-  const at = after == null ? -1 : all.findIndex(x => x.id === after), first = all.findIndex(x => x.area === i.area), n = at >= 0 ? at + 1 : i.after === null && first >= 0 ? first : all.findLastIndex(x => x.area === i.area) + 1 || all.length;
+  const at = after == null ? -1 : all.findIndex(x => x.id === after), first = all.findIndex(x => x.area === i.area), n = at >= 0 ? at + 1 : after === null && first >= 0 ? first : all.findLastIndex(x => x.area === i.area) + 1 || all.length;
   ghost = null;
   commit(t, setItems(t.state, [...all.slice(0, n), without(i, 'after'), ...all.slice(n)], { removed: gone.filter(x => x !== i) }), ['item:' + id]);
 }
@@ -2098,23 +2125,29 @@ const pxLayer = cls => { const s = layer('svg', cls); s.setAttribute('viewBox', 
 function ownShapes(t) {                                      // whether the shapes are drawn here, and not in the picture that compose made
   if (!t.state.decor) return false;
   if (shaping(t)) return true;
+  if (t.next) return t.stage.own;                        // the picture that is still shown does not have them
+  return notComposed(t);
+}
+function notComposed(t) {
   if (t.fresh?.of !== t.state.decor || t.fresh.made !== t.made) t.fresh = { of: t.state.decor, made: t.made, is: same(t.state.decor, t.made) };
   return !t.fresh.is;
 }
+function shapeLayers(s) {
+  const p = s.pics, d = s.decor = { water: pxLayer('items'), bare: picture(p.bare), items: pxLayer('items'), nodes: new Map(), ready: false, groups: {}, of: null };
+  d.bare.style.visibility = 'hidden';
+  const paper = document.createElementNS(NS, 'rect');
+  for (const [k, v] of Object.entries({ class: 'rm-f-paper', width: SIDE, height: SIDE })) paper.setAttribute(k, v);
+  d.water.append(paper);
+  for (const l of LAYERS) { d.groups[l] = document.createElementNS(NS, 'g'); (l === 'water' ? d.water : d.items).append(d.groups[l]); }
+  d.items.append(d.groups.standing = document.createElementNS(NS, 'g'));
+  s.below.after(d.water, d.bare, d.items);
+  d.bare.decode().then(() => { d.bare.decoding = 'sync'; d.ready = true; paint(); sharper(d, 'bare', p.bare_large); },
+    () => note('The land of this map could not be drawn without its shapes. Close the map and open it again.', { bad: true }));
+}
 function paintShapes(t) {
   const s = t.stage, wanted = ownShapes(t);
-  if (wanted && !s.decor) {
-    const p = t.doc.pics, d = s.decor = { water: pxLayer('items'), bare: picture(p.bare), items: pxLayer('items'), nodes: new Map(), ready: false, groups: {}, of: null };
-    d.bare.style.visibility = 'hidden';
-    const paper = document.createElementNS(NS, 'rect');
-    for (const [k, v] of Object.entries({ class: 'rm-f-paper', width: SIDE, height: SIDE })) paper.setAttribute(k, v);
-    d.water.append(paper);
-    for (const l of LAYERS) { d.groups[l] = document.createElementNS(NS, 'g'); (l === 'water' ? d.water : d.items).append(d.groups[l]); }
-    d.items.append(d.groups.standing = document.createElementNS(NS, 'g'));
-    s.below.after(d.water, d.bare, d.items);
-    d.bare.decode().then(() => { d.ready = true; paint(); const large = h('img', { alt: '', decoding: 'async', src: p.bare_large || p.bare }); large.decode().then(() => { d.bare.src = large.src; }, () => {}); },
-      () => note('The land of this map could not be drawn without its shapes. Close the map and open it again.', { bad: true }));
-  }
+  if (!t.next) s.own = !!t.state.decor && notComposed(t);
+  if (wanted && !s.decor) shapeLayers(s);
   for (const e of [s.under, s.glow, s.over]) e.style.opacity = shaping(t) ? .35 : '';
   const d = s.decor, show = !!d?.ready && wanted;
   if (!d) return;
@@ -2173,13 +2206,17 @@ function addItem(t, i) {
 const nodesFor = k => k.closed ? 3 : 2, spaced = points => points.filter((p, n) => !n || dist(p, points[n - 1]) > .5);
 function addShape(t, points, close, go = true) {         // `t.pen` are the nodes set so far. Too few of them stay, for more
   const k = kindNow(), at = spaced(points), closed = k.closed || close && at.length > 2;
-  if (at.length < nodesFor(k)) { note(points === t.pen ? `This needs ${nodesFor(k)} nodes. The ${at.length > 1 ? at.length : 'one'} so far stay${at.length > 1 ? '' : 's'}: P goes on.` : 'Nothing is added. ' + ROUND); return paint(); }
+  if (at.length < nodesFor(k)) { note(points === t.pen ? tooFew(t) : 'Nothing is added. ' + ROUND); return paint(); }
   const i = { id: newItemId(t, t.state, k.id), area: null, layer: k.layer, tag: 'path', attrs: { class: k.class, ...k.attrs, d: 'M' + at.map(pair).join(' L') + (closed ? ' Z' : '') }, inside: null };
   if (k.closed && roomIn(i) < .75) { note('Nothing is added: it would be only a line. ' + ROUND); return paint(); }
   t.pen = null;
   addItem(t, i);
   if (go) setTool('select');
   smallSaid(t, i);
+}
+function tooFew(t) {
+  const n = t.pen && spaced(t.pen).length, need = nodesFor(kindNow());
+  return n && n < need ? `The shape needs ${need} nodes. The ${n > 1 ? n : 'one'} so far stay${n > 1 ? '' : 's'}: P goes on.` : '';
 }
 const ROUND = 'This kind has a width, so draw all the way round it.';
 const endPen = t => { if (t?.pen) addShape(t, t.pen, false, false); };        // one does something else: what is drawn counts
@@ -2390,7 +2427,7 @@ $('typing').addEventListener('keydown', ev => {
 const KEYS = [
   ['The map', [['Mouse wheel', 'Zoom towards the mouse'], ['Space + drag, middle button', 'Move the map'], ['0', 'The whole map'], ['1', '100 %'], ['+  -', 'Zoom in, zoom out'], [`${CTRL}+O`, 'Open a map']]],
   ['Labels', [['V', 'Select'], ['T', 'New label: click, or drag for one with a line'], ['Double click, Enter', 'Change the text'], ['Esc', 'End typing, let go of the selection'], ['Arrow keys', 'Move by 1 px, with Shift by 10 px'], ['Shift while dragging', 'Straight across or down; turns in steps of 15 degrees'], ['Shift + click, drag a frame', 'Select several'], ['S', 'Snapping on or off'], [`${CTRL} while dragging`, 'No snapping'], ['Delete', 'Remove what is selected, or only its selected node'], ['Alt + click a node', 'Take the node away']]],
-  ['Shapes', [['M', 'From labels to shapes, and back'], ['T', 'New stencil: each click sets one'], ['P', `New shape by its nodes: Enter ends it, ${CTRL}+Z takes a node back`], ['F', 'New shape, drawn freehand'], ['Double click, N', 'Show the nodes of a shape'], ['Click once more', 'What lies under the shape'], ['Page up, Page down', 'Before or behind what it touches; with Shift to the front or the back']]],
+  ['Shapes', [['M', 'From labels to shapes, and back'], ['T', 'New stencil: each click sets one'], ['P', `New shape by its nodes: Enter ends it, ${CTRL}+Z takes a node back`], ['F', 'New shape, drawn freehand'], ['Double click, N', 'Show the nodes of a shape'], ['Click once more', 'What else lies there'], ['Page up, Page down', 'Before or behind what it touches; with Shift to the front or the back']]],
   ['Remarks', [['R', 'New remark: click where it belongs'], ['C  A  B  F', 'Circle, arrow, rectangle or freehand drawing for the chosen remark'], ['H', 'Hide or show all remarks']]],
   ['Changes', [[`${CTRL}+C  X  V`, 'Copy, cut, paste, also into another map'], [`${CTRL}+D`, 'Another one of the same'], [`${CTRL}+Z`, 'Undo'], [`${CTRL}+Shift+Z, ${CTRL}+Y`, 'Redo'], [`${CTRL}+S`, 'Save'], [`${CTRL}+Shift+S`, 'Save and compose']]],
 ];
