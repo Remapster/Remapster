@@ -1718,6 +1718,7 @@ def take_out(bundle, repo='.', role='cartographer'):
     if role == REVIEWER:
         return _take_review(bundle, folder, t0)
     _people_first(bundle, folder, R, repo)        # before a long check; again just before the copy (_copy_out)
+    back = _by_hand_back(bundle, folder, R)
     _parses(bundle, folder, R, repo)
     not_drawn = _stairs_or_doors_found(folder, R)
     handed = _read_handed(bundle, folder)
@@ -1736,9 +1737,11 @@ def take_out(bundle, repo='.', role='cartographer'):
     if not_drawn:
         from . import session as SN
         SN.update_run(bundle, role, not_drawn=not_drawn)
+    if back:
+        SN.update_run(bundle, role, put_back=back)
     _ran(bundle, role, t0, ok=True)               # first: the log says the run is over
     bundle.log('agent-out', t0, role=role, copied=','.join(copied), handoff=len(handed.handoff or ()),
-               not_drawn=len(not_drawn),
+               not_drawn=len(not_drawn), put_back=len(back),
                replies=len(handed.replies) if isinstance(handed.replies, list) else 0)
     return copied
 
@@ -1747,9 +1750,29 @@ def took_line(bundle, role, copied):
     """What agent-out prints once it took a role's outputs: for the surveyor also the check's summary, as its status
     file's history has it (the cover shares, and the floor marked as not floor)."""
     from . import notes as N
+    from . import session as SN
     said = f'copied {", ".join(copied) or "nothing"} to zones/'
+    back = (SN.last_run(bundle, role) or {}).get('put_back')
+    said += f'; put back what an editor did by hand: {"; ".join(back)}' if back else ''
     hist = N.status(bundle, role).get('history') if role == 'surveyor' else None
     return f'{said}; {hist[-1]["what"]}' if hist else said
+
+
+def _by_hand_back(bundle, folder, R):
+    """What an editor edited or removed on the map goes back into out/ as zones/ has it, whatever the role made of it (SPEC 50). Returns a line
+    for each; they go in the run (`put_back`) for the role's next round."""
+    from . import byhand
+    out = []
+    for name in R.outputs:
+        p = os.path.join(folder, 'out', name)
+        new = AL._read(p)
+        if new is None:
+            continue
+        data, said = byhand.put_back(name, AL._read(os.path.join(bundle.zone, name)), new)
+        if data != new:
+            atomic_write(p, data)
+        out += said
+    return out
 
 
 def _parses(bundle, folder, R, repo='.'):
@@ -1953,13 +1976,14 @@ def accept(bundle, role, failure, accepted, repo='.'):
     problems = verify(folder, repo, pin=False)
     if problems:
         raise SystemExit(f'{folder}: the sandbox fails L11, a leak is never accepted:\n  ' + '\n  '.join(problems))
+    back = _by_hand_back(bundle, folder, R)
     _parses(bundle, folder, R, repo)
     copied = _copy_out(bundle, folder, R, _read_handed(bundle, folder),
                        lambda took: f'accepted by {accepted["by"]} with {len(failure["errors"])} errors '
                                     f'({failure["id"]}): {accepted["why"]}; took {took} into zones/', accepted, repo=repo)
     bundle.log('accept', t0, role=role, failure=failure['id'], copied=','.join(copied))
     from . import session as SN
-    SN.update_run(bundle, role, accepted=failure['id'])
+    SN.update_run(bundle, role, accepted=failure['id'], **({'put_back': back} if back else {}))
     return copied
 
 

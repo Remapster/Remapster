@@ -506,9 +506,10 @@ class Item:
     area_id = None
 
 
-def for_addon(el):
-    """Whether it is one of map.svg's hidden groups, the same shapes again for the addon (SPEC 41): nothing to look at."""
-    return el.get('data-for') == 'addon'
+def unseen(el):
+    """Whether it is one of map.svg's hidden groups, the same shapes again for the addon (SPEC 41), or a shape that an editor removed
+    (SPEC 50): nothing to look at."""
+    return el.get('data-for') == 'addon' or el.get('data-by-hand') == 'removed'
 
 
 class Doc:
@@ -532,14 +533,14 @@ class Doc:
         self.areas = [] if self.layered else [g.get('id') for g in tops if g.get('id')]
         self.items, self.by_id = [], {}
         for el in self.root.iter():
-            if isinstance(el.tag, str) and el.get('id') and not any(for_addon(a) for a in (el, *el.iterancestors())):
+            if isinstance(el.tag, str) and el.get('id') and not any(unseen(a) for a in (el, *el.iterancestors())):
                 self.by_id.setdefault(el.get('id'), el)
         self._walk(self.root, (self.k, 0.0, 0.0, self.k, 0.0, 0.0), None, None, None)
 
     def _walk(self, node, m, area, layer, parent):
         for el in node:
             tag = local(el)
-            if tag in (None, 'defs', 'desc', 'title', 'metadata', 'style', 'symbol') or for_addon(el):
+            if tag in (None, 'defs', 'desc', 'title', 'metadata', 'style', 'symbol') or unseen(el):
                 continue
             mm = compose(m, transform_matrix(el.get('transform'))) if el.get('transform') else m
             lay = el.get('data-layer') or layer
@@ -1573,16 +1574,27 @@ def labels_file(a):
     return p
 
 
+def removed_labels(path):
+    """The ids of the labels that an editor removed (`removed` in labels.json)."""
+    if not path or not os.path.exists(path):
+        return set()
+    with open(path, encoding='utf-8') as fh:
+        doc = json.load(fh)
+    return {lab.get('id') for lab in doc.get('removed', [])} if isinstance(doc, dict) else set()
+
+
 def exit_labels(near=None):
     """The exit labels compose draws: exits.json beside this file, else beside `near` (a labels file given with -l)
-    or in its folder's parent, in px. Their zone names are resolved where the repository is found (text_of)."""
+    or in its folder's parent, in px, without those that an editor removed. Their zone names are resolved where the repository is found
+    (text_of)."""
+    gone = removed_labels(near or placed('labels.json'))
     nd = os.path.dirname(os.path.abspath(near)) if near else None
     for d in (HERE, nd, os.path.dirname(nd) if nd else None):
         p = os.path.join(d, 'exits.json') if d else None
         if p and os.path.exists(p):
             with open(p, encoding='utf-8') as fh:
                 doc = json.load(fh)
-            exits = [e for e in doc.get('exits', []) if e.get('label')]      # not the passage stubs: no text
+            exits = [e for e in doc.get('exits', []) if e.get('label') and e.get('id') not in gone]      # not the passage stubs: no text
             if doc.get('units') == 'map':
                 exits = json.loads(json.dumps(exits))
                 for e in exits:

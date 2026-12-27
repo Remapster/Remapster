@@ -85,6 +85,7 @@ Put each thing in the group of its area and name its drawing layer: `water`, `st
 - With a `labels.before.json`, each name keeps its place from there, exits too, before the place the game map prints. Move one only when the drawing under it changed, or a rule or a remark asks for it, then as little as possible, and say why in `note`. An editor's remark always goes before the old place. `svgq.py labels` lists what moved 24 px or more.
 - A leader's dot is its `anchor`: put it in the middle of the shape, clear of every line (N-11), not on the marker or the door. If most buildings on the map have a leader, give the others beside them one too (N-10).
 - The exit labels are in `labels.json` from the start. They are yours: move them and the start of their arrow to fit, and keep their `id` and `link`.
+- A label with `"by_hand": true`, and a shape in `decor.svg` with `data-by-hand="1"`, is an editor's. Leave it as it is and place the rest round it. What an editor removed is in the list `removed` of `labels.json`, or is a shape with `data-by-hand="removed"`: leave both where they are, and never add such a name again. mg puts back what you change there; when something about it is wrong, write that in `handoff.json`.
 
 ## For the other roles
 

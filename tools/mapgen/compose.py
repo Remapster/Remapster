@@ -238,13 +238,13 @@ def zone_namer(repo='.'):
 
 
 def read_labels(path):
-    """The labels of labels.json in map units, whichever space the file is in, without what a person removed."""
+    """The labels of labels.json in map units, whichever space the file is in, without what an editor removed."""
     gone = removed_labels(path)
     return [lab for lab in LY.read_labels(path)[0] if lab.get('id') not in gone]
 
 
 def removed_labels(path):
-    """The ids of the labels that a person removed, which labels.json keeps beside `labels` (SPEC 50)."""
+    """The ids of the labels that an editor removed, which labels.json keeps beside `labels` (SPEC 50)."""
     if not os.path.exists(path):
         return set()
     with open(path, encoding='utf-8') as fh:
@@ -370,7 +370,7 @@ EXIT_KEYS = ('id', 'type', 'anchor', 'label', 'link', 'arrow', 'style', 'comment
 
 def exit_labels(labels_doc, exits_doc):
     """labels.json (a dict, as read) with an entry for every exit label of exits.json (the sandbox's, sandbox.exits_doc)
-    it does not hold yet and no person removed, by id: `type: exit` with the exit's id, anchor, label, link, arrow and style, and a `note`
+    it does not hold yet and no editor removed, by id: `type: exit` with the exit's id, anchor, label, link, arrow and style, and a `note`
     naming its source. Both files in the same units (the sandbox's px). The decorator places them as it places any
     label; compose then draws its entry instead of the generated one. Returns (the document, the ids added)."""
     doc = copy.deepcopy(labels_doc) if isinstance(labels_doc, dict) else {'labels': list(labels_doc or [])}
@@ -1533,11 +1533,9 @@ def label_shapes(root):
     return [shapely.MultiPoint(np.stack([c[m] + 0.5, r[m] + 0.5], 1) * k).convex_hull.buffer(k) for n in range(1, len(texts) + 1) if (m := whose == n).any()]
 
 
-def tinted_labels(root, texts, tokens):
-    """Those of the label `texts` that lie mostly on what is darker than the plain paper: water, natural ground, low
-    floor, shadows (style guide N-09). Not those mostly on paper, on what is lighter (laid floor, roads, high ground)
-    or on gold. Seen in two small pictures: what is under the labels, without lines and symbols, and the labels alone,
-    each in a colour of its own."""
+def dark_ground(root, tokens):
+    """Where the map is darker than the plain paper: water, natural ground, low floor, shadows; not on gold. LABEL_GRID px wide, seen
+    in a small picture of what is under the labels, without lines and symbols."""
     style = styles_of(root)
     fills = {f'rm-f-{n}' for n in tokens['halo']['fills']}
     under = [e for e in root.iter(f'{SVG}g') if e.get('id') in ('water.gen', 'terrain.gen', 'shading.gen')]       # in their order
@@ -1548,7 +1546,14 @@ def tinted_labels(root, texts, tokens):
     tint = ground @ (0.2126, 0.7152, 0.0722) < luminance(paper) - PAPER_NEAR
     gold = shapely.union_all([SR.area_of([(r, True) for r, _ in SR.element_rings(e)]) for e in by_id(root, 'buildings.gen').iter()
                               if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES and 'rm-f-building' in cls_of(e)])
-    tint &= ~poly_mask(gold, LABEL_GRID)
+    return tint & ~poly_mask(gold, LABEL_GRID)
+
+
+def tinted_labels(root, texts, tokens):
+    """Those of the label `texts` that lie mostly on what is darker than the plain paper (`dark_ground`, style guide N-09). Not those
+    mostly on paper, on what is lighter (laid floor, roads, high ground) or on gold. The labels are seen in a second small picture,
+    each in a colour of its own."""
+    tint = dark_ground(root, tokens)
     r, c, whose = label_ink(root, texts, LABEL_GRID * 2)
     size = len(texts) + 1
     ok = whose < size

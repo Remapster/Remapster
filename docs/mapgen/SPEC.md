@@ -351,6 +351,7 @@ The rules are in the style guide (`walls.html`; `city.html` for the long straigh
 - `labels.json` holds ornament entries in the existing format, without `source`, as in v1 8.2. `compose` writes them into the `generated` section of `zones/<zone>/<id>/ornaments.json` with the rule `mapgen.agent`.
 - A label's text must come from a file in `agent-in`: a name printed on `gamemap.webp` (the client map names 245's shops, squares and bridges), a zone name, or a name in the brief. Each entry says where in a `note`: for example `"note": "gamemap: printed at (248, 330)"`.
 - `exits.json` has the generated exit labels. The decorator's `labels.json` starts with all of them, so it places one by moving it: the entry with the same id in `labels.json` is the one `compose` draws, and the generated one is left out. A placed exit label is therefore in `labels.json` and `map.svg` only. The `generated` section of `zones/<zone>/<id>/ornaments.json` keeps the generator's entry, so whoever reads that file replaces its entries with those of `labels.json` that have the same id. An entry may set a `leader`; one that is drawn ends on floor (section 19).
+- What an editor changed or removed in `labels.json` has marks of its own, and stays (section 50).
 
 **What it must not do:**
 - read any file outside `agent-in/`;
@@ -787,7 +788,7 @@ Added 2026-12-15 after the owner's review of walkable drawing 1. mapgen's agents
 
 Added 2026-12-15 after the owner approved cartographer pass 2 of 245 ("looks right"). The decorator adds the flourish of the game map on top of the approved floorplan: landmarks first, then the decorations that say why floor outside rooms is not walked, then labels and leader lines. Its instructions are the skill `remapster-decorator` (section 21; `agent/DECORATOR.md` before).
 
-**Its own layers.** The decorator never edits `drawing.svg`. It writes `decor.svg` (groups `landmarks`, `decorations`, `stairs` (section 20) and optionally `doors` (section 18); the element rules of 9.2, no floor or wall class, steps only in `stairs`, and no id of the drawing's) and `labels.json` (9.2's labels, plus `room`, the sub-area a label names). `compose` places `landmarks` in `buildings.gen.landmarks`, `decorations` in `decorations.gen.decor` and `stairs` in `steps.gen.stairs`, above the cartographer's groups, and drops `note` and `room` from the ornaments it writes.
+**Its own layers.** The decorator never edits `drawing.svg`. It writes `decor.svg` (groups `landmarks`, `decorations`, `stairs` (section 20) and optionally `doors` (section 18); the element rules of 9.2, no floor or wall class, steps only in `stairs`, and no id of the drawing's) and `labels.json` (9.2's labels, plus `room`, the sub-area a label names). `compose` places `landmarks` in `buildings.gen.landmarks`, `decorations` in `decorations.gen.decor` and `stairs` in `steps.gen.stairs`, above the cartographer's groups, and drops `note`, `room` and `by_hand` (section 50) from the ornaments it writes.
 
 **Its sandbox**, `decor-in/` in the map's run folder (`agent-in --role decorator`), holds what the cartographer's holds, with its own skill and `decorator.feedback.json` in place of the cartographer's, and the approved `drawing.svg` (read-only; `agent-in` refuses to build without it). The surveyor's scenery notes reach it through the brief, which lists the floor nobody walks. Until 2026-12-17 it also held `unwalked.json`, the floor nobody walks for the *explained* check; both are gone.
 
@@ -2003,6 +2004,21 @@ compose adds the edge last, in the colours of the map's theme. A straight map ha
 **The finished picture** (`mg picture`) is transparent outside the edge. A straight map's has no transparency. The comparison picture of section 48 shows it on white.
 
 **The renderer.** librsvg 2.58.0, 2.62.4 and 2.63.4 draw the same edge, to the px, and Chromium's looks the same.
+
+## 50. Labels by hand: `byhand.py`
+
+Added 2026-12-27, for the map editor (`mg edit`, `docs/mapgen/EDITOR.md`), in which the editors move, style, add and remove labels themselves. What they did stays, whatever a role writes afterwards.
+
+**The marks.** An entry of `labels.json` that an editor made or changed has `"by_hand": true`. What an editor removed is in the list `removed`, beside `labels`, each entry whole, so that it can come back. compose draws no label and no generated exit label whose id is in `removed`; the exit stays in `exits.json` and in the ornament file, and so does its passage stub. In `decor.svg` a shape has `data-by-hand="1"`, and a removed one stays where it was, with `data-by-hand="removed"` and `display="none"`.
+
+**A look of its own.** `look` of an entry has up to three numbers, each absent when it is as the style has it: `size`, a share of the style's (0.3 to 4), which carries the smaller line, the distance of the lines, the box and the wrap along; `opacity` of the letters (0 to 1), in place of the style's; `glow`, a share of the style's (0 to 3), on darker ground a share of the paper that shows round the label (at most all of it). Each strength of glow has a group and a glow of its own in `labels.gen`, every glow under every text. A label without `look` comes out as it did before, to the byte. Of a number out of range compose takes the nearest that is allowed, and `label_problems` names it. `look` goes into the ornament file, `by_hand` does not. The addon's files have size and opacity in each label's style; they have no glow.
+
+**Who keeps them.** `byhand.keep(old, new)` gives the new `labels.json` with the editors' part of the old one: an entry by hand as it was, and nothing that was removed, neither by its id nor as a new label with the same words, unless a label with those words stands in the old file too. An exit is known by its id alone, since two may lead to the same place. `keep_decor` does the same for the shapes. A mark that only the new file has counts for nothing.
+
+- `agent-out` puts them back in `out/` before it checks the outputs, whichever run it is, a regeneration too. What it put back is in the run (`put_back`), in the line it prints and in the role's next round message.
+- An exit whose label was removed is not seeded into the decorator's `labels.json`. `svgq label` changes no label by hand, and `gone.md` does not list a removed name as lost.
+- `mg fresh` leaves `labels.json` with the entries by hand and `removed`, and `decor.svg` with the marked shapes. The next decorator starts from them. `labels.before.json` has no removed name. An alternate's `decor.svg` goes, as it is built from the patch; `title.json` and `compass.json` stay as before.
+- An alternate starts with its original's names. One that is by hand there is an ordinary one here, with its look but without the mark, and one that was removed there is not here, nor is the list: nobody has worked on this map yet. `mg patch --update` compares the original's names without their marks and keeps what is by hand or removed on the alternate itself. The shapes come with the original's file, so their marks hold on the alternate too.
 
 ## Review responses
 

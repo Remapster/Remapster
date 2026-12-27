@@ -1145,6 +1145,9 @@ def cmd_label(a):
         raise Q.Wrong(f'{Q.show_path(path)}: no list of labels in it')
     ids = [lab.get('id') for lab in labels]
     label = Q.show_path(path)
+    mine = [lab['id'] for lab in labels if lab.get('by_hand') and lab.get('id') in (a.args if a.action == 'rm' else a.args[:1])]
+    if mine and a.action != 'add':
+        raise Q.Wrong(f'an editor placed {", ".join(mine)} by hand: nothing changed. Leave it, and write in handoff.json when it is wrong')
     if a.action == 'rm':
         missing = [i for i in a.args if i not in ids]
         if missing:

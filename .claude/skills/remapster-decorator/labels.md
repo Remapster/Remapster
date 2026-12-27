@@ -20,5 +20,9 @@
 | `note` | where the text comes from, the source first |
 | `room` | the room's id, for a label on a room |
 | `link` | on exits: the zone it leads to. Keep it |
+| `by_hand` | an editor placed this label: leave it as it is. Never set it yourself |
+| `look` | an editor's too: `size`, `opacity` and `glow` where they differ from the type's |
+
+`removed`, beside `labels`, has the labels that an editor took off the map. Leave the list as it is, and give no label the name of one in it.
 
 Types, each with its size: `place` for squares and streets; `building` for shops and buildings; `region` for districts; `door` for named doors; `exit`, where you keep `id`, `link` and style; `water_name` for rivers, lakes, ponds, harbours and docks; `sea` for seas, bays and straits, with a line break after each word (N-14), or as `water-names.json` has them; `relief_name` for hills and cliffs; `callout` and `note` for a short comment on the map. A label that does not fit where the game map prints it may take the next smaller type: `building` or `place` becomes `region`, `region` becomes `door`.

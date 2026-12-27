@@ -63,6 +63,7 @@ class Shapes:
     fills: list = field(default_factory=list)
     stencils: list = field(default_factory=list)
     names: list = field(default_factory=list)
+    taken_out: list = field(default_factory=list)       # the names that an editor removed (SPEC 50), the same way
 
 
 @dataclass
@@ -147,11 +148,13 @@ def read(svg_text, labels_text=None, repo='.'):
     fills = []
     walk(root, None, False)
     out.fills = _visible(fills)
-    for lab in json.loads(labels_text).get('labels', []) if labels_text else []:
-        words = ' '.join(str((lab.get('label') or {}).get('text', '')).split())
-        at = (lab.get('anchor') or {}).get('map')
-        if words and at:
-            out.names.append((words, lab.get('id', ''), Point(at[0], at[1])))
+    doc = json.loads(labels_text) if labels_text else {}
+    for key, names in (('labels', out.names), ('removed', out.taken_out)):
+        for lab in doc.get(key, []):
+            words = ' '.join(str((lab.get('label') or {}).get('text', '')).split())
+            at = (lab.get('anchor') or {}).get('map')
+            if words and at:
+                names.append((words, lab.get('id', ''), Point(at[0], at[1])))
     return out
 
 
@@ -212,7 +215,7 @@ def pieces(old, new):
     for name, i, at, size in old.stencils:
         if not any(n == name and at.distance(a) <= NEAR * 2 for n, _, a, _ in new.stencils):
             out.append(Piece('stencil', name, i, at.buffer(size / 2), size))
-    now = {w.lower() for w, _, _ in new.names}
+    now = {w.lower() for w, _, _ in (*new.names, *new.taken_out)}
     for words, i, at in old.names:
         if words.lower() not in now:
             out.append(Piece('name', words, i, at.buffer(NAME_PX), len(words) * NAME_PX))
