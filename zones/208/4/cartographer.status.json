@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -147,6 +164,21 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "sill-ledge",
+   "meant": true,
+   "applies_to": {
+    "feature": "z5su"
+   },
+   "text": "The ledge ledge-1 crosses the north tunnel at y 499 to 502, just south of exit z5su. The rock face there is 1.5 to 1.9 yalm high; the high side is the north. People coming in from the Chamber of Oracles can drop south over it and not get back up, so the check calls this exit not reachable, and that is right. It wants one red arrow from north to south (F001).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -163,6 +195,21 @@
    },
    "outputs": {
     "drawing.svg": "578e7a9f5a23122b128b3ae1f47378500d415437"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+    "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+    "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+    "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+    "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+   },
+   "outputs": {
+    "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341"
    }
   }
  ]
