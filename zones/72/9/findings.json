@@ -1,0 +1,60 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/9",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:23Z",
+   "reviewed": {
+    "decor.svg": "7391612da078900b1a734cec9d6d003a3245751b",
+    "drawing.svg": "861ccc431d06aedc6789914cdf8a9be75ff05c4e",
+    "labels.json": "3c06239d092a781629027b7044c08380f6d62b94",
+    "map.svg": "edf04c4478533fe79f769237e39edb1df0af14f9"
+   },
+   "coverage": {
+    "H-7": "corridor, bend and stairs agree with the texture; the doorways at (1024, 928) and (1056, 896) are open. reach lists exit z202 as shut only because its zone line is wider than the corridor: the way is open and fades out past it",
+    "I-7": "the arrow starts just past the end of the drawn way; its head and the name Caedarva Mire lie on clear paper",
+    "H-8": "corridor joins the hall with clean corners, door _201 is open, side pools at their true places. The six drops of 1.6 yalm listed here are pillar feet, no ledges. The arrow's border pales the ledge and the west pool's base",
+    "H-9": "ledge, round tongue and bowed south wall follow the data and close; nothing is drawn of the terrace, as on the game map. The lower hall is cut off for reach because of the ledge: a sheer wall in 3D, so that is right. The arrow is tight but its head clears the walls"
+   },
+   "summary": "A small, clean map: the corridor, the hall and the way to Caedarva Mire have the composition of the game map and the true shapes of the data. The ledge across the hall, which the game map leaves out, is right: the 3D view shows a sheer wall there. One blemish is left, the light border of the red arrow, which pales the lines beside it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/b4",
+   "box": [
+    984,
+    1080,
+    1012,
+    1138
+   ],
+   "ids": [
+    "drop-hall",
+    "ledge-t0d5c8",
+    "wall-t362f0",
+    "pool-west-base"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The light border of the red arrow pales the lines beside it",
+   "text": "The light border in the stencil rm-one-way lies over the ink and lightens it. The ledge ledge-t0d5c8 turns grey on both sides of the shaft at about (990 to 1006, 1084) and down the west side of the tongue to about (1010, 1108); the south wall at about (986, 1135) and the east side of pool-west-base are paler too. This hall is so small that the border reaches all of them, and the ledge is weakest just where the arrow is to show it. Right would be a border that lightens only the fills and leaves lines at full strength, as L-06 has it for the halo of symbols. The arrow's place is fine: there is no roomier one in this hall. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
