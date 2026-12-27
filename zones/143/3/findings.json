@@ -76,6 +76,27 @@
     "J-11": "rightly empty: the same scorch mark, no floor in the data"
    },
    "summary": "The round gallery past the north passage, the cave past the east exit, the canal platform and the lift's leader are all put right. Every way is open and the map is easy to follow. Only the blunt ends of the canal's lines are left, a low one for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:27Z",
+   "reviewed": {
+    "decor.svg": "68a9461addb5caf32de3fdd9602aeb2cd2f0ef0b",
+    "drawing.svg": "4835e157586efc04bc21e3ecab3a938ba64dacc3",
+    "labels.json": "ec57a5652c9901fe87b1e5d4de9202332091beed",
+    "map.svg": "f0a9c5f418035259d4505241c20d76a85e59d73a"
+   },
+   "coverage": {
+    "I-6": "the opening is filled right up to its line, the mill stands over its south edge as on the game map, and people can walk round both",
+    "H-6": "the chamber's west side way unchanged, fades out",
+    "H-7": "loop, corridors and halls unchanged, clean",
+    "I-7": "corridors and halls unchanged; the north way leads into the chamber without a gap",
+    "J-6": "cave and tunnel unchanged, clean",
+    "J-7": "bend, side corridor and east tunnel unchanged, clean",
+    "E-8": "unchanged: the water fades, the four bank lines still end blunt at x 640 (F005)"
+   },
+   "summary": "The mill chamber past the north passage now shows its opening as a hole and the refining mill over its south edge. Every way is open and the map is easy to follow. Only the blunt ends of the canal's lines are left, a low one for compose."
   }
  ],
  "findings": [
@@ -317,6 +338,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: the four lines at x 640 and the two south ones at x 1536 still end blunt. It is for compose, so for the editors."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the four lines at x 640 still end blunt, and nothing changed at x 1536. It is for compose, so for the editors."
     }
    ]
   },
@@ -346,6 +374,13 @@
      "changed": [
       "refining-mill"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The mill stands at (1116, 797) to (1124, 817) with a landmark's outline and paper fill, over the south edge of the opening, where the game map prints it. The way round it stays open on both sides."
     }
    ],
    "role": "decorator",
@@ -360,7 +395,7 @@
    "category": "missing",
    "title": "The refining mill of the mill chamber is missing on map 3",
    "text": "Map 3 draws the mill chamber at the end of the north way, but not the mill in it. Its own game map prints the mill there, standing in the opening and reaching to the mouth of the way, and map 2 has it as the landmark refining-mill. In 3D it is the first thing a player sees when coming north from map 3 (view at 1120,829, height 36). By L-01 and Z-01 it belongs on both maps, drawn the same way: the plain rectangle of map 2, (1116, 861) to (1124, 881) there, which is (1116, 797) to (1124, 817) on map 3, with the same outline and paper fill.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -388,6 +423,13 @@
      "changed": [
       "wall-25"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-25 is filled as a hole right up to its line, with no strip of floor between, and no longer reads as rock."
     }
    ],
    "role": "cartographer",
@@ -405,7 +447,7 @@
    "category": "wrong",
    "title": "The opening in the mill chamber looks like rock on map 3",
    "text": "wall-25 is a closed wall line with bare paper inside, so on map 3 it reads as a rock pillar that people walk round. It is an open drop: the ring round it lies at about 26 to 33 yalms, and floor people walk on map 2 lies below it at about 16, with water beside it. Map 2 shows that lower floor and water in the same opening. By W-11 a place where the ground drops away to walked floor on another map of the zone is a hole. Right would be: wall-25 as one closed line with data-hole=\"1\", with its floor left out as now; compose fills it. The mill then stands on top of its south edge, as on map 2.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
