@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "700111bfd8b4aeeee623e6f532308c4336bc3302",
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "trim.json": "5850f5f599b6a26cf042f276936c32c367e94e63",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -57,7 +74,7 @@
   },
   {
    "id": "hall-pillars",
-   "text": "Two rock pillars stand in the lava at about (896, 1080) and (968, 1040). They are left out on purpose, as on the game map: nobody reaches them.",
+   "text": "Two rock pillars stand in the lava at about (896, 1080) and (968, 1040); nobody reaches them. The game map does not draw them, and neither does the floorplan. F002 asks the decorator to leave them free in the lava, each with an outline, as on 63/2: that is right, nothing here speaks against it.",
    "applies_to": {
     "box": [
      856,
@@ -90,7 +107,7 @@
   },
   {
    "id": "open-ends",
-   "text": "The seven passages to maps 3, 5, 8 and 9 are open and run on past the cut. The game map closes them with a round wall. The end caves at (928, 736), (800, 932) and (1124, 800) have no way on and stay closed.",
+   "text": "The seven passages to maps 3, 5, 8 and 9 are open and run on past the cut. The game map closes them with a round wall. The end caves at (928, 736), (800, 932) and (1124, 800) have no way on and stay closed. The sides of all seven ways past are solid on purpose (data-covered=\"no\"), to match the other maps of the zone (F003).",
    "applies_to": {
     "feature": "passages"
    },
@@ -135,6 +152,21 @@
    },
    "outputs": {
     "drawing.svg": "04eb588629bbab6db4ba3e93ae4c88f7e1353376"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "700111bfd8b4aeeee623e6f532308c4336bc3302",
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "trim.json": "5850f5f599b6a26cf042f276936c32c367e94e63",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   },
+   "outputs": {
+    "drawing.svg": "a59907e9bd51484603a93983bf725f388943f283"
    }
   }
  ]
