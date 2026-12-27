@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/6",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -84,6 +84,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F016",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    960,
+    946,
+    1024,
+    972
+   ],
+   "ids": [
+    "oneway.fork"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The red arrow is half the size of those on the other maps",
+   "text": "oneway.fork is 56 by 20 px. The stencil is 112 by 40 px and has that size at the same kind of drop on 68/2 and 68/3 (L-06: a stencil has its own size; Z-01). Right: width 112 and height 40, with the anchor (44, 21) still on ledge-1 near (989,959).",
+   "status": "open"
   }
  ]
 }
