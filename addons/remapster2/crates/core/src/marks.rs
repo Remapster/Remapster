@@ -1,5 +1,6 @@
 //! The markers and exits of a map as the minimap shows them: small pictures from the main sheet, without names.
 use crate::{
+    draw::Rect,
     pack::{Index, MapData},
     sheet::{EXITS, Pictures},
     state::{Layer, Layers},
@@ -56,18 +57,19 @@ impl Marks {
         (self.of, self.all) = (Some(map), all);
     }
 
-    /// `holds`: whether something with this half shows whole at a place of the screen.
+    /// `holds`: whether something with this half shows whole at a place of the screen. `mask`: what cuts the view.
     pub fn draw(
         &self,
         p: &mut Pictures,
         view: &View,
         map: MapId,
         layers: Layers,
+        mask: Rect,
         holds: impl Fn([f32; 2], f32) -> bool,
     ) {
         if self.of == Some(map) {
             for mark in self.all.iter().filter(|m| layers.has(m.layer)) {
-                p.mark(mark.picture, view.place(mark.at), mark.anchor, &holds);
+                p.mark(mark.picture, view.place(mark.at), mark.anchor, mask, &holds);
             }
         }
     }

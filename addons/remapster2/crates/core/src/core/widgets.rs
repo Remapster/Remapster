@@ -187,7 +187,7 @@ impl Core {
         if let Some(data) = self.names.data_of(id) {
             self.marks.see(id, data, &self.index);
         }
-        self.marks.draw(&mut picture, &view, id, layers, |at, half| layout.holds(at, half));
+        self.marks.draw(&mut picture, &view, id, layers, mask, |at, half| layout.holds(at, half));
         let mouse = mouse.filter(|at| holds(*at) && !layout.items.iter().any(|item| item.area().has(*at)));
         let found = self.scan.draw_found(&mut picture, &sight, holds, mouse, None);
         self.dots.draw(&mut picture, &scene, false, holds);

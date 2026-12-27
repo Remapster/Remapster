@@ -1,4 +1,5 @@
-//! The pictures of the markers that are PNG files. They are drawn pixel for pixel, at their own size or at half of it.
+//! The pictures of the markers that are PNG files. They are drawn pixel for pixel, at their own size or at half of it,
+//! unless a theme gives them another one.
 use png::{ColorType, Decoder, Limits, Transformations};
 use resvg::tiny_skia::{FilterQuality, PixmapMut, PixmapPaint, PixmapRef, Transform};
 use rm_core::draw::Pixels;
@@ -21,15 +22,15 @@ pub fn draw(png: &[u8], whole: bool, scale: f32) -> Result<Pixels, String> {
     let halved = !whole && picture.w.max(picture.h) > LARGE;
     if scale != 1.0 {
         let share = if halved { scale / 2.0 } else { scale };
-        return resized(picture, [share; 2].map(|v| v.clamp(0.1, 4.0)));
+        return resized(picture, share);
     }
     Ok(if halved { half(&picture) } else { picture })
 }
 
 /// In another size, smooth and with whole sides.
-fn resized(mut picture: Pixels, share: [f32; 2]) -> Result<Pixels, String> {
-    let side = |side: u32, share: f32| ((side as f32 * share).round() as u32).max(1);
-    let (w, h) = (side(picture.w, share[0]), side(picture.h, share[1]));
+fn resized(mut picture: Pixels, share: f32) -> Result<Pixels, String> {
+    let side = |side: u32| ((side as f32 * share).round() as u32).max(1);
+    let (w, h) = (side(picture.w), side(picture.h));
     // The filter looks at the nearest pixels alone, so what gets much smaller is halved first.
     while 2 * w.max(h) <= picture.w.max(picture.h) {
         picture = half(&picture);
