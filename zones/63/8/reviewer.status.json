@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "540ba345ac7830b65d937e63d199793d83a851d0",
+      "drawing.svg": "728bf02b97eeed45ab9db379afefeafdb79b8616",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3e625fc1feb59a73726e5e7d3aa41e2b063b6a36"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The tone jumps two shades at one edge on the climb over the chasm"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+      "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+      "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+     },
+     "cartographer": {
+      "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+      "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+      "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+      "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+      "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+     },
+     "decorator": {
+      "drawing.svg": "728bf02b97eeed45ab9db379afefeafdb79b8616",
+      "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+      "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+      "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+      "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+      "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +113,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

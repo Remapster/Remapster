@@ -1,10 +1,9 @@
-# Review r0 of 63/8, Lebros Cavern
+# Review r1 of 63/8, Lebros Cavern
 
-All 34 cells were looked at. Two findings, both for the cartographer: the floor shows no height (medium), and the passage sides are drawn in two ways (low).
+All 34 cells were looked at again. Both findings of r0 are fixed. One new finding, low, for compose: on the climb over the chasm the tone jumps two shades at one edge, and a short ledge beside it stays plain.
 
 ## Unsure
 
-- **Flat tone.** The cause may be compose and not the three heights: by the points in use, floor at 60 and 70 yalm should already be a step lighter. I could not test this here.
-- **Passage sides.** Solid is my choice, after E-03. E-02 would also allow dashes at all eight, as rock lies over every one.
-- **The chasm.** The game map draws the hall as one plain space, the map shows brown pits with two ways between them. The heights and the texture bear the ways out, so I raise nothing.
-- **Drops.** The check lists 111 drops with no line beside walked floor, up to 3.5 yalm. I read the 17 tallest in the list by position, not each one in a picture: they lie at the foot of tunnel walls, at the doors, or on a ledge left out on purpose. The other 94 I did not check one by one.
+- **Cause of the jump.** That the patches are too small for a tone of their own (H-04) is a guess, the cartographer's and mine. I could not test it here.
+- **Floor at 50 yalm.** One shade lighter makes natural ground almost the colour of the bare paper (#edd095 and #edd08e). It follows from the tone rule and the walls keep it clear, so I raise nothing. The editors may want to look at the west tunnels.
+- **Drops.** The check still lists 111 drops with no line beside walked floor, as in r0; no wall was changed. In r0 I judged only the 17 tallest, by their position. The other 94 are not checked one by one.
