@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "220/101",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -163,6 +163,43 @@
      "text": "Still so: north of about y 1603 both ways fade out, south of it they end hard at x 1017 and x 1033. The darker patch is gone on the west way and only just visible on the east one, so the fade is what remains. The cartographer's handoff pit-north-edge says that with the pit up to y 1630 the same fade also cut wall-t87139 open between about x 1010 and 1026."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/a3",
+   "box": [
+    807,
+    728,
+    855,
+    810
+   ],
+   "ids": [
+    "floor-2",
+    "wall-tef87f",
+    "wall-t4538f"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The north-west way is drawn open, but a shut door ends it",
+   "text": "At its west end the corridor goes on past x 855 with dashed sides and fades out, as a passage does. In the game a heavy shut door fills its whole width there: see mg view 220 101 --at 960,770 --yaw 270 --of zone. The walkable floor ends at x 855, and outside the hull there is nothing to walk on. passages.json lists a passage to 220/0 at (824, 770), at height 2.2, but the main deck above lies at about 7.2, has no way down there, and 220/0 rightly draws none. No exit is listed there either, and the door is not among those in doors.md. A player would look for a way to the Main Deck that does not exist. Right: take out floor-2 and close the corridor with a built wall at x 855, from (855, 728) to (855, 810), that joins wall-tef87f and wall-t4538f.",
+   "status": "open"
   }
  ]
 }
