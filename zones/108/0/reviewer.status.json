@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e04900d0e50cfb675a0119eca138348a690c561d",
+      "drawing.svg": "76046e54d7a1ad475f004cbce2841ba3c235bf68",
+      "labels.json": "fb52f4795e3cfd05c2fcc70d61ad3204e04c52c6",
+      "map.svg": "8d3c6d831c890ab7059d4b2486291489f7ff1566"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-5/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "rock-7 lies over half the road"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "K-8/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader of Crag of Dem crosses the wall at its corner"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+      "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+      "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+     },
+     "cartographer": {
+      "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+      "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+      "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+      "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+      "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+     },
+     "decorator": {
+      "drawing.svg": "76046e54d7a1ad475f004cbce2841ba3c235bf68",
+      "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+      "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+      "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+      "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+      "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
