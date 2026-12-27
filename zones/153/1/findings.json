@@ -1,0 +1,153 @@
+{
+ "format": "remapster-findings/2",
+ "map": "153/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:01Z",
+   "reviewed": {
+    "decor.svg": "14b944c5c996908dbc572f3d310fba68f5f91999",
+    "drawing.svg": "7194e324333f3fd8d08b27e962f5af7a8de9f92f",
+    "labels.json": "1b82742a83db88c439944868b89b01fdd1fd6279",
+    "map.svg": "7b7f798d0b91587f7f7e9ca88b4bf9f0f3970a2f"
+   },
+   "coverage": {
+    "A-4": "west cave's north-west wall follows the data, closed, floor tone even",
+    "B-4": "north tunnel leaves the west cave open, both walls join",
+    "A-5": "west platform lip ends free where the ground slopes, wall-1 runs inside the traced line along the rock bank",
+    "B-5": "east platform lip joins wall-9 and tapers, cave wall is closed",
+    "C-4": "north tunnel opens into the west hall, walls follow the data",
+    "D-4": "ledge-2 joins wall-7 at the platform and tapers in the open; rock bank left out beside it",
+    "C-5": "platform lip and wall join, the bank below it is left out as in the west cave",
+    "D-5": "stream round the island, bank open south-east, tree in its trunk outline; slivers along the bank line",
+    "E-4": "tunnel mouth open, walls close and follow the data",
+    "F-4": "chamber closed across the root spikes, tunnels west and south open",
+    "E-5": "pond ends at the hall wall with a thin edge, no gap",
+    "F-5": "south tunnel opens into the middle hall, root at its mouth left out",
+    "D-6": "pool lies before the tunnel to 153/2, which stays open; scrap of floor and a spike in the pool edge at the mouth",
+    "E-6": "platform lip ledge-3 joins wall-13, rock bank west of it left out",
+    "G-5": "middle hall's north-east wall is closed and follows the data",
+    "G-6": "tunnel mouth east of the hall open",
+    "H-6": "tunnel bends south with both walls whole and an even width",
+    "K-5": "tunnel loop has both walls, even width, data followed",
+    "L-5": "tunnel turns south, roots on the wall left out",
+    "K-6": "bend joins the tunnel westward without a gap",
+    "L-6": "exit z492 open, way fades past the line, arrow starts at its end; label 80 px away is within the rule for exits",
+    "A-6": "tunnel leaves the west cave to the south, open and whole",
+    "B-6": "west cave's south-east wall closed, joins cleanly",
+    "A-7": "tunnel turns back at the frame's edge and stays inside it, even slope",
+    "B-7": "passage to 153/2 runs on and fades out",
+    "C-6": "west hall's south-west wall closed and smooth",
+    "D-7": "passage to 153/2 runs on past the cut and fades out",
+    "F-6": "middle hall wide open, south wall closed",
+    "F-7": "hall's south-west wall closed, arrow head has room",
+    "G-7": "ledge-6 lies on the real drop, south-east side high, arrow points down to the north-west as it should",
+    "J-6": "tunnel from the north-east exit comes down whole and open",
+    "J-7": "drop line from wall-41 to wall-23 lies on the real drop; north-west is high and the arrow leads down, reason for its angle is good",
+    "K-7": "crossing tunnels open east and south",
+    "H-7": "loop tunnel comes back into the south hall, mouth open",
+    "H-8": "stream meets the rock wall, thin edge on the floor side; steep bank left out",
+    "I-7": "tunnel bend whole, both sides",
+    "I-8": "tunnel opens into the south hall",
+    "J-8": "dead-end chamber closed all round, reached from the crossing",
+    "K-8": "tunnel opens into the round chamber, walls meet",
+    "L-7": "dead-end tunnel closed at its east end; the exit arrow's tip above it touches no line",
+    "L-8": "round chamber's north-east wall closed and smooth",
+    "G-8": "ledge-4 is the lip of the west platform, joins wall-15 and tapers",
+    "F-9": "passage to 153/2 runs on west and fades out",
+    "G-9": "pool in front of the tunnel mouth, way open, edge thin and joined to the walls",
+    "H-9": "stream round the island, bank open where it joins the land, tree in its trunk outline; small slivers along the bank line",
+    "G-10": "south hall's south-west wall closed",
+    "H-10": "tunnel south opens from the hall, walls join",
+    "I-9": "ledge-5 is the platform's lip, joins wall-40 and tapers; bank north of it left out",
+    "J-9": "dead-end arm closed at its north end, as on the game map",
+    "I-10": "tunnel from the south hall open, walls whole",
+    "J-10": "four-way crossing open; east burrow is walkable up to its end and rock parts it from the chamber (3D view)",
+    "K-9": "round chamber's south wall joins the tunnel mouth, way south open",
+    "L-9": "chamber opens south-east into the exit tunnel; the exit arrow's head stays clear of wall-27",
+    "K-10": "small round chamber closed, open north and south, steep rock on its east side left out",
+    "L-10": "tunnel bends east with both walls whole",
+    "M-9": "exit z490 open, way fades west, arrow starts at its end and the name stands where the game map prints it",
+    "N-9": "exit tunnel turns south, whole on both sides",
+    "M-10": "tunnel runs through evenly, no gap",
+    "N-10": "bend closed on the outside, way open",
+    "H-11": "tunnel opens into the south round chamber, wall closed west",
+    "I-11": "chamber's north-east wall closed, root spike left out",
+    "H-12": "chamber's south-west wall smooth and closed",
+    "I-12": "tunnel mouth in the south-east open, walls join",
+    "J-11": "crossing east open, walls whole",
+    "K-11": "bend north whole, joins the small chamber's tunnel",
+    "J-12": "loop back to the south chamber closed outside, open along its way"
+   },
+   "summary": "The map is complete and easy to follow: halls, tunnels, both exits, the three passages to map 153/2 and the two one-way drops agree with the data, and with the game map where it draws them. The streams, the great trees and the parts the game map leaves out are well founded. Two small blemishes are left, both where floor, pool and bank lines meet."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "D-6/b3",
+   "box": [
+    486,
+    770,
+    538,
+    782
+   ],
+   "ids": [
+    "edge.west-pool",
+    "water.west-pool",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Pool edge is untidy at the tunnel mouth",
+   "text": "Where the west pool meets the tunnel to map 153/2, a scrap of floor about 12 px long lies inside the pool at 488,774 to 499,779 with no edge line round it, and the edge makes a sharp spike up to 531,774. In the texture map the dark bed runs straight up to the mouth. Right: edge.west-pool goes along the floor's edge from the wall at 488,775 to the tunnel mouth, and crosses the mouth in one calm line without the spike. If the floor has to move for it, tell the cartographer in a handoff.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "D-5/b2",
+   "box": [
+    472,
+    600,
+    556,
+    686
+   ],
+   "ids": [
+    "floor-1",
+    "ledge-t7ab76",
+    "ledge-t12a06"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Floor edge does not follow the bank line of the islands",
+   "text": "The edge of floor-1 runs up to 4 px beside the bank lines ledge-t7ab76 and ledge-t12a06, so slivers show along them (W-01: the floor's edge runs exactly along the wall line). West island: bare paper inside the bank at 487,606 to 505,610 and along 475,625 to 476,640; pool colour inside the bank at 498,679 to 530,677; a scrap of floor outside it at 549,634. South island, H-9: bare paper inside the bank at 1000,1184 to 1012,1187 and at 1054,1165 to 1058,1176. Right: along both lines floor-1 has the same points as the line, and leaves it only where the bank is open to the land.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

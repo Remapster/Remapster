@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "14b944c5c996908dbc572f3d310fba68f5f91999",
+      "drawing.svg": "7194e324333f3fd8d08b27e962f5af7a8de9f92f",
+      "labels.json": "1b82742a83db88c439944868b89b01fdd1fd6279",
+      "map.svg": "7b7f798d0b91587f7f7e9ca88b4bf9f0f3970a2f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "D-6/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Pool edge is untidy at the tunnel mouth"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "D-5/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Floor edge does not follow the bank line of the islands"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+      "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+      "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+     },
+     "cartographer": {
+      "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+      "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+      "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+      "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+      "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+     },
+     "decorator": {
+      "drawing.svg": "7194e324333f3fd8d08b27e962f5af7a8de9f92f",
+      "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+      "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+      "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+      "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+      "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
