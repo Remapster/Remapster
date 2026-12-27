@@ -548,8 +548,8 @@ class Drive:
         self.shot('keys')
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(what=Drive, doc=__doc__):
+    p = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('checkout')
     p.add_argument('--shots', help='where the screenshots go (default: build/edit/shots of the checkout)')
     p.add_argument('--reset', action='store_true', help='put zones/ of the checkout back to git and clear its drafts, before and after')
@@ -583,7 +583,7 @@ def main():
             if not line:
                 raise SystemExit('The server ended before it said its address')
             url = (re.search(r'http://127\.0\.0\.1:\d+/', line) or [None])[0]
-        drive = Drive(repo, url, shots)
+        drive = what(repo, url, shots)
         drive.run()
         print(f'All steps passed in {time.time() - T0:.0f} s. {drive.n} screenshots in {shots}')
     finally:
