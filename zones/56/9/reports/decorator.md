@@ -11,3 +11,8 @@ Unsure:
 - Pond or lake colour for the pools: they are closed, so pond.
 - The arrows are large for these small halls. The south-west corner of the west hall has none, as it would not fit.
 - The game map has no arrows; they follow E-09 and the cartographer's note on the banks.
+
+## r1
+
+- F003, fixed: the arrow in the middle of the west hall now drops from the east bank to the west, onto the open low ground.
+- The drawing changed (six standing rocks, shorter deck lines in the storehouse). The water, stairs and other arrows still fit and are unchanged.
