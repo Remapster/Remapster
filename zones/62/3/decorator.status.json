@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d8ec1666d4e03a1fbeeaea7d2e85b2a0a242613c",
+    "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+    "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+    "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+    "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+    "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-gold",
+   "text": "The lava lake and the twin pools are filled with rm-f-building, the gold of the game map. The class rm-f-lava is red in the preview, and M-04 wants lava ochre.",
+   "applies_to": {
+    "box": [
+     708,
+     1200,
+     1021,
+     1469
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "twin-pools-layer",
+   "text": "The twin pools are on the layer decorations, not water: plain floor is drawn under them, and it hides whatever lies on water. The game map draws them as small loops; the gold inside marks them as the same lava as the lake.",
+   "applies_to": {
+    "box": [
+     962,
+     1200,
+     1021,
+     1232
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-pools-left-out",
+   "text": "The small lava pools in the halls and round chambers are left out on purpose. The game map draws none of them (S-01), and by the brief people can probably walk over them.",
+   "applies_to": {
+    "box": [
+     643,
+     557,
+     1376,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lake-pillars-left-out",
+   "text": "The rock pillars and stumps in the lava lake are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     720,
+     1280,
+     936,
+     1456
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-chamber-object",
+   "text": "A tall gold and white object stands at the south side of the round chamber, near 800,1584. The game map does not show the chamber or the object, and no file names it, so it is not drawn.",
+   "applies_to": {
+    "box": [
+     790,
+     1578,
+     810,
+     1590
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d8ec1666d4e03a1fbeeaea7d2e85b2a0a242613c",
+    "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+    "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+    "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+    "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+    "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+   },
+   "outputs": {
+    "decor.svg": "f4b12d8e6e5c59579c77d3c1fc26328dabb7ba43",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
