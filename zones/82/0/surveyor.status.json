@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,6 +17,16 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-26",
+   "what": "extract cover passed (forest 0.992; all floor 0.992); marked not floor, in none of these shares: 0 m.u.² of reached floor: forest.ops[1] 0 (steep hillside over the cave to Carpenters Landing by Maidens Spring: nobody walks on it, and it hides the cave); forest.ops[2] 0 (steep hillside over the cave to King Ranperres Tomb: nobody walks on it, and it hides the cave); forest.ops[3] 0 (steep hillside over the cave at the south end of Vadout Brook: nobody walks on it, and it hides the cave); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   }
   }
  ],
  "pending": [
@@ -32,6 +42,124 @@
    "outputs": {
     "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78"
    }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-land-stays-in-pictures",
+   "text": "The trim is unchanged. The texture and height pictures and the wall preview still show the ground behind the palisades at K-7, J-9 and D-11, because it is real ground of the game's data. That is no reason to draw it: walkable.geojson has no walkable floor there, and E-11 leaves it out. The preview has no line, or only pieces, along the palisades.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "closing-k7",
+   "text": "Palisade right across the valley, seen in 3D without a gap: from the rock at about px (1342, 885) by (1346, 916) and (1348, 950) to the rock at about (1350, 972). All ground east of it, px (1341, 782) to (1554, 974), is out of reach and has no other way in: leave out its floor and lines (E-11). The two watch platforms at px (1362, 897) and (1366, 958) stand behind it.",
+   "applies_to": {
+    "box": [
+     333.5,
+     195.5,
+     388.5,
+     243.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "closing-j9",
+   "text": "Palisade in two runs with a bend, from the north rock at about px (1233, 1102) by (1223, 1113) and (1216, 1120) to the south rock at about (1216, 1132). All ground east of it, with the pond at about px (1296, 1170), is out of reach: leave out its floor, lines and pond (E-11).",
+   "applies_to": {
+    "box": [
+     303.25,
+     275.0,
+     340.0,
+     308.0
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "closing-d11",
+   "text": "Palisade straight across the way at x 577 px, from about y 1364 to 1388, seen in 3D without a gap. The exit behind it is gone. All ground west of it is out of reach: leave out its floor and sides (E-11), so the map ends at the palisade.",
+   "applies_to": {
+    "box": [
+     108.5,
+     331.5,
+     144.5,
+     348.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "still-reached",
+   "text": "These are not closings of E-11 and stay as drawn: the caves at E-6 and J-8 (exit gone, but people still walk in to their ends), the ways behind the seven gates _2a0 to _2a6 (walkable floor on both sides), and the free palisades people walk round (G-6, I-6, I-7, J-8, I-9).",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "lake-north-shore",
+   "text": "The north shore of Lake Mechieume is out of reach too, but rocks close it, no gate, wall or palisade, and the brief lists no change of the game there. So E-11 does not apply and it stays as it is. The pictures have a hole there, about px (957, 493) to (1041, 617): low ground the canopy cut takes away, not a gap in the land.",
+   "applies_to": {
+    "box": [
+     227.75,
+     145.0,
+     286.25,
+     161.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "spore-hollow-name",
+   "text": "The game map prints the name Spore Hollow at about px (1336, 803) to (1620, 803), between the open valley of L-6 and the closed land of closing-k7. The data does not say which of the two it names. If it is the closed land, the name goes with it (E-11); please check against the original.",
+   "applies_to": {
+    "box": [
+     334.0,
+     195.0,
+     406.0,
+     207.5
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
   }
  ]
 }
