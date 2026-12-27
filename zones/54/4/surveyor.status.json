@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.999, storerooms 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3f4ebc9171afd31604f51a09030bfa580532c2f6",
+    "frame.json": "196b4c615a8b5ad4237d63d68c3266b5ef97ae5a",
+    "walkable.geojson": "d96b85f67784c9db468d34fd0c68afd6bf95b17f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys",
+   "text": "Two trims. `caves` is the map as people walk it, with four wooden decks (19.3 yalm) that ramps climb to from the cave floor (about 15.3). `storerooms` takes the decks and ramps away and shows what is under them; it differs from `caves` only there and at the doorways. Take everything else from `caves`. Room sa583 covers both storeys of these buildings: 72% of its reached floor shows in `caves`, 28% in `storerooms`, together all of it.",
+   "applies_to": {
+    "box": [
+     277,
+     245,
+     287,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "decks",
+   "text": "The decks are open platforms people walk on, not rooms: floor with a drop of 4 yalm to the cave floor. Boxes in map units: north chamber (282.4,246)-(286.4,252.6), middle chamber (282.4,262)-(286.4,268.6), south chamber (278,273.6)-(284.6,277.6) and (278,282.3)-(284.6,286.3). The ramp takes the corner of each: x 282.2 to 285 at the north end of the first two, going up east; x 278.1 to 279.8 at the west end of the other two, going up away from the middle of the chamber. No drop line across the head or foot of a ramp. The data marks the tops of the first and third deck unreached for the room, but the main floor reaches them by their ramps: draw all four alike, not paler. The posts, crane beams and rails over them are cut.",
+   "applies_to": {
+    "box": [
+     277,
+     245,
+     287,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-middle",
+   "text": "Under this deck are three small cells side by side, x 282.4 to 284.1, about y 264 to 268.6, parted by plank walls near y 265.6 and 267.1. Each has one door to the west: _ji4, _ji5, _ji6. The brief lists all of sa583 as one room; these are separate cells, as the 3D view from inside shows. Behind their back wall (x 284.1 to 286.4) is floor nobody reaches. The plank walls between the cells and behind them are too thin to show from above: `storerooms` looks like one open floor there. Draw them from this remark and the doors.",
+   "applies_to": {
+    "box": [
+     282,
+     262,
+     286.6,
+     268.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-south",
+   "text": "Under this deck are three small cells side by side, about x 280 to 284.6, y 282.3 to 284, parted near x 281.6 and 283.1. Each has one door to the north: _ji1, _ji2, _ji3. Behind their back wall (y 284 to 286.3) is floor nobody reaches. The plank walls between the cells and behind them are too thin to show from above: `storerooms` looks like one open floor there. Draw them from this remark and the doors.",
+   "applies_to": {
+    "box": [
+     278,
+     282,
+     284.8,
+     286.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-stores",
+   "text": "The stores under the north chamber's deck and the south chamber's north deck are boarded up: crates and barrels inside, no door in the data, nobody gets in. `storerooms` shows their floor.",
+   "applies_to": {
+    "box": [
+     277.9,
+     245.9,
+     286.6,
+     277.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "under-ramps",
+   "text": "The cave floor under the four ramps counts as reached in the data. It shows in `storerooms`, where the ramps are dropped. It is only the space under a slope and needs no lines of its own.",
+   "applies_to": {
+    "box": [
+     277.9,
+     245.9,
+     286.6,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doorways",
+   "text": "Three gates with doors 5 yalm wide stand in ways about 8 yalm wide: _1io at (272, 248), _1in at (272, 280), _1if at (241.5, 280). The trims cut the arches over them, so the floor looks full width there and only a thin dark bar (what is left of the gate) shows in `caves`. The walls stand on both sides of the opening; the wall lines do not show them. The game map pinches the way at the two gates at x 272.",
+   "applies_to": {
+    "box": [
+     240,
+     246,
+     274,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "The traced lines run across four ends where the data was cut: about (255.7, 232), (248, 255.7), (239.7, 280) and (264, 288.3). All four are passages to map 54/1: leave them open.",
+   "applies_to": {
+    "box": [
+     239,
+     229,
+     267,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-lines",
+   "text": "waist_yalm is 1.6 in `caves`, which closed most chamber walls. Still without a full line: the rock pillars at (264.8, 245.6) and (266.4, 248.8), the east corners of the three east chambers, and the south wall of the south chamber beside the deck. Follow the edge of the floor in the picture there. The white holes in the two west chambers are rock pillars, not pits.",
+   "applies_to": {
+    "box": [
+     240,
+     229,
+     287,
+     288
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-chamber",
+   "text": "The game map leaves out the middle east chamber and the short way to it from the north chamber. It is real floor, walked to with no door between, so it is in the target and is to be drawn. No way leads on from it to the south chamber.",
+   "applies_to": {
+    "box": [
+     273.5,
+     254,
+     286.6,
+     270.6
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove no shape the game map draws: it shows only the outline of the caves. Gone are rock ceilings, the gate arches, and the posts, crane beams and rails at the decks. The four decks and their ramps are gone in `storerooms` only.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3f4ebc9171afd31604f51a09030bfa580532c2f6",
+    "frame.json": "196b4c615a8b5ad4237d63d68c3266b5ef97ae5a",
+    "walkable.geojson": "d96b85f67784c9db468d34fd0c68afd6bf95b17f"
+   },
+   "outputs": {
+    "trim.json": "68af7dea9955ee463305ea588589696f292f2408"
+   }
+  }
+ ]
+}
