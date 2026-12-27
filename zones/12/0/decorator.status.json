@@ -20,31 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4c2df04af250c6493ab769eec908e95379afcc22",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ledge-missing-north-walk",
-   "text": "The walkway has a drop of 4 yalms at about y 959, from -16 in the south to -20 in the north, with no line in the drawing. The height map steps there, the walkable floor is split there, the 3D view shows the upper deck ending above the lower one, and the game map has a line across at about y 957. It needs a ledge from (1210,959) to (1222,959), like ledge-1. The one-way arrow northwards is already in the decor.",
-   "applies_to": {
-    "box": [
-     1206,
-     950,
-     1226,
-     968
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
    "id": "deck-ledge-one-way",
-   "text": "ledge-3 at y 1046 is a drop of about 3 yalms, from the deck in the south (-12.7) down to the row in the north (-16). It looks one way, northwards: the upper deck ends there with the same three red lamps as at the other drops. So it has an arrow too, tilted by 10 degrees so that its head lies in the corridor. The data does not state the direction.",
+   "text": "ledge-3 at y 1046 is a drop of about 3 yalms, one way northwards, as the cartographer's deck-ledge says too. Its arrow is tilted by 10 degrees and moved 10 px forward, so that its tail starts on the deck and its head lies in the corridor.",
    "applies_to": {
     "box": [
      870,
@@ -130,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "154bc5632b9fb70cc8fd6d40b1bfdacdcb765ad5",
+    "labels.json": "b7ec14c0838b2ebed5df3ad8446b9493d87cc910"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4c2df04af250c6493ab769eec908e95379afcc22",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   },
+   "outputs": {
+    "decor.svg": "0d7593f2d83f6f6e3f2723a6685d18478e6c9642",
     "labels.json": "b7ec14c0838b2ebed5df3ad8446b9493d87cc910"
    }
   }
