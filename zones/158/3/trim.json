@@ -1,0 +1,35 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "floor",
+   "why": "the twelfth floor with its side chambers",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 178.2,
+     "why": "the ceilings and the leaning upper walls of the two west corridors, which hide the edges of the floor at 176; the floor and its steps lie at 172 to 176, and the platform in G-10 (top 177.9) stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190,
+      183,
+      322,
+      321
+     ],
+     "h": [
+      178.3,
+      191.5
+     ],
+     "why": "ledges on the walls and on the outer back of the corridor vaults, 2 yalms and more over the highest floor (176): nobody gets there"
+    }
+   ]
+  }
+ ]
+}
