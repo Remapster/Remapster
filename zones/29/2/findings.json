@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "29/2",
- "next_id": 9,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -478,6 +478,78 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1262,
+    1196,
+    1331,
+    1244
+   ],
+   "ids": [
+    "wall-18",
+    "wall-25"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "Two hill lines south of the central land differ from 29/1 and the game map",
+   "text": "The central land is the same place on both maps, and both game maps draw it alike. wall-18, an open bracket round 1296,1200, is on neither the game map nor 29/1: take this one line out. wall-25 at 1455,1325 is a closed loop; the game map and 29/1 (wall-18 there) have an arch open to the south: end it as an open line on both sides at about y 1335. Also in: K-10.",
+   "status": "open"
+  },
+  {
+   "id": "F010",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-9",
+   "box": [
+    1220,
+    1189,
+    1393,
+    1333
+   ],
+   "ids": [
+    "mound-ring",
+    "hill-arc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The mound and the hill arc have the line of a building",
+   "text": "mound-ring and hill-arc are natural ground, but have rm-s-building, the outline of landmarks. On 29/1 the same mound (knoll) is rm-s-decoration, thinner and lighter, so one thing is drawn in two ways (Z-01). hill-arc also ends cut off square, where the hill lines beside it taper. Give these two rm-s-decoration as on 29/1 and keep their shape and data-unreached. Also in: K-10.",
+   "status": "open"
   }
  ]
 }
