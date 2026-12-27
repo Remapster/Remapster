@@ -1,0 +1,12 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "corridors", "why": "the built part: the square corridor, the way with the two doors and the hall with the hole in its floor; the cave below shows through the hole and to the north",
+   "target": [{"source": "main", "box": [140, 212, 340, 262], "h": [-1, 5]}, {"source": "main", "box": [140, 262, 240, 300], "h": [-1, 5]}],
+   "ops": [
+     {"op": "cut", "above": 3, "why": "ceilings, arches and the upper walls with their ledges"},
+     {"op": "notfloor", "box": [140, 212, 340, 300], "h": [5.1, 9], "why": "the ledge that runs along the walls about 6 yalms up, and the tops of the door frames: nobody gets up there"}]},
+  {"name": "cave", "why": "the cave from under the hole in the hall up to the desert; its south end lies up to 21 yalms under the hall's floor, whose edge hangs over it",
+   "target": [{"source": "main", "box": [278, 140, 430, 245.5]}, {"source": "main", "box": [278, 245.5, 298, 262], "h": [-23, -9]}],
+   "ops": [
+     {"op": "cut", "above": 3, "why": "the cave's ceiling, and the hall over its south end"},
+     {"op": "notfloor", "box": [278, 244, 298, 262], "h": [-9, -3], "why": "bulges in the rock sides of the shaft between hall and cave: people fall past them"},
+     {"op": "notfloor", "names": ["ari_rock*"], "why": "tops of the boulders that stand in the cave"}]}]}
