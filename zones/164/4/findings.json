@@ -30,6 +30,32 @@
     "H-9": "The south tunnel and its end chamber follow the texture and the game map."
    },
    "summary": "The map is clear and close to the game map: halls, tunnels, mounds, stages and the way north are where the data has them, and all six doors are open. One fault: at each of the five iron doors the edge beside the deck has no line, so the raised shelf looks like it can be walked up to from the hall."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:14Z",
+   "reviewed": {
+    "decor.svg": "664d6ad7ca3b3744a420df2a767a2b4bb8e5f9e6",
+    "drawing.svg": "f33d2c3ae5103c1197b39c70587e90b9adfe903a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "25d24b95a3bbdf20e819d36ffc75f273340e938d"
+   },
+   "coverage": {
+    "G-6": "Unchanged: the way north, its stairs and the faded passage to 164/1 are clean.",
+    "H-6": "The deck now takes in its wing and its line ends on the hall wall; the door is open.",
+    "G-7": "Unchanged: neck at door _4kt, west mound and stage are open where people walk.",
+    "H-7": "Unchanged: hall wall, middle mound and stage are clean.",
+    "I-6": "The deck's line runs round the wing and ends on the wall at both ends, open only to the door.",
+    "I-7": "Unchanged: both halls' walls follow the rock.",
+    "F-7": "Unchanged: the west wall follows the rock.",
+    "F-8": "The deck takes in its wing and its line meets the wall at both ends; door and stub are open.",
+    "G-8": "Unchanged: both tunnel mouths are open.",
+    "J-7": "The deck takes in its wing and its line meets the wall at both ends; door and stub are open.",
+    "J-8": "The deck takes in its wing and its line meets the wall at both ends; door and stub are open.",
+    "I-8": "Unchanged: east mound and stage are open where people walk."
+   },
+   "summary": "The map is clear and close to the game map. The five door decks now have their side wings, and each drop beside them has its line. Nothing is open."
   }
  ],
  "findings": [
@@ -57,7 +83,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The drop beside each of the five door decks has no line",
@@ -88,6 +114,13 @@
       "floor-10",
       "floor-11"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at all five decks beside the texture: floor and line take in the side wing, the line ends on the hall wall at both ends, and it is open only towards the door. The ladder has no sign in the style guide, so leaving it out is right."
     }
    ]
   }
