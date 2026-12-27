@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 1.000; all floor 0.999); marked not floor, in none of these shares: 63.9 m.u.² of reached floor: halls.ops[1] 42.8 (ledges of the relief on the shaft wall below the lifts, nobody can stand there; they pull the cut down so that it takes the sill at the east lift); halls.ops[2] 21.1 (ledges of the relief on the shaft wall above the lifts, nobody can get there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-shaft",
+   "text": "The square in the middle is an open shaft with four lifts (me1_elv01), one at the end of each corridor. The game's data has no floor for the lifts or the shaft, so the walkable floor stops at the sills; the picture shows the platforms at about -99.5, level with the corridors at -100. The game map draws the shaft as a square with the four corridors running into it. The corridors are open to the lifts: the wall lines the preview draws across the four corridor ends are not walls. The dark strips and small ledges round the square are relief on the shaft wall, no floor.",
+   "applies_to": {
+    "box": [
+     244,
+     244,
+     282,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "diamond-pits",
+   "text": "The dark red cross in the middle of each of the four diamond halls is a pit about 4.5 yalms deep in the picture, but the game's data has flat walkable floor over it at -110: people walk across. The wall lines traced round its arms are no walls or drops for people. One of four; the others are at the same place in the halls at (199,263), (327,263) and (263,327).",
+   "applies_to": {
+    "box": [
+     256,
+     192,
+     270,
+     206
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-skirting",
+   "text": "The long thin pieces the brief lists as 'Floor behind a door' (about 155 to 190 square yalms each, two along each such corridor) are the sloping skirting at the foot of the corridor walls, not rooms or back passages. The corridor between them is the way people walk. Draw one corridor with two walls and no room outline.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-foot-stubs",
+   "text": "The narrow dark strips that stick out of the halls' corners into empty land are the ends of the plinths along the hall walls, about 1 yalm high, running on behind the walls. Nobody reaches them. No floor and no wall belongs there. They are at the corners of all square and long halls.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-dividers",
+   "text": "Each of the four long inner halls, round (208,199), (327,207), (199,319) and (319,327), is parted in the middle by a real wall from side to side with one door in it (rieve_colonization in the brief). In the picture only the plinths at the wall's foot are left, as two pairs of strips with the door between them. The game map draws no such wall. The box is the one at (327,207).",
+   "applies_to": {
+    "box": [
+     323,
+     196,
+     331,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceilings-not-floor",
+   "text": "The large patches in 'Floor no picture shows', at -44 and -74 over the halls and -90 over the tips of the diamond halls, are the tops of ceilings and beams. Nobody reaches them and the game map draws nothing there. The trim removes them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gamemap-fit",
+   "text": "The brief found no shift for the game map. Side by side by eye its halls, corridors and shaft lie on the data without a shift, to within a few map units. All its halls, round chambers and corridors show in the trim; none was removed.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-gate",
+   "text": "The niche in the middle of the east hall's east wall looks like a closed gate, with its floor going on to x 399 at the hall's height (-70). A 'zone' marker of the brief lies just behind it, at (406.8,263.5), so it is probably a way out, though the brief lists no exit. This is a guess from the marker and the look. The game map draws no way on there.",
+   "applies_to": {
+    "box": [
+     393,
+     257,
+     400,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-gate",
+   "text": "The far west chamber has a raised stone floor in low steps with rims, and an ornate frame with a dark niche in its west wall. The data has no walkable floor behind it, no door and no zone marker. Draw it as the wall of the chamber.",
+   "applies_to": {
+    "box": [
+     94,
+     256,
+     111,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   },
+   "outputs": {
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b"
+   }
+  }
+ ]
+}
