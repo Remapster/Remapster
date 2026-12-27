@@ -1,0 +1,215 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.993, crossings 0.993, west-underpass 0.993; all floor 0.990); marked not floor, in none of these shares: 252.8 m.u.² of reached floor: halls.ops[4] 130.4 (tops of wall mouldings, arches, capitals and roofs: every floor people walk on here lies at 25.6 yalm or lower); halls.ops[5] 2.1 (upper side of the ceiling of the way to the Keep, shut in between it and the west hall's floor); halls.ops[6] 5.2 (tops of wall mouldings, arches and capitals: the floor here lies at 25.6 yalm or lower); halls.ops[7] 5.7 (tops of wall mouldings, arches and capitals: the floor here lies at 25.6 yalm or lower); halls.ops[8] 6.1 (arches and ceiling of the west hall: its floor ends at 43.6 yalm); halls.ops[9] 4.7 (arches over the way to the Keep, 9 yalm above its floor); halls.ops[10] 5.5 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[11] 5.5 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[12] 4.9 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[13] 4.9 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[14] 4.5 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[15] 4.7 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[16] 9.7 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[17] 9.6 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[18] 3.3 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[19] 3.2 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[20] 3.5 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[21] 3 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[22] 0.8 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[23] 3.3 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[24] 7.1 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[25] 10.8 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[26] 3.5 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[27] 3.9 (ledge of the wall, 4 yalm above the walk at its foot and with no way up); halls.ops[28] 4.4 (wall foot and ledges of the small side room: its floor lies at 20); halls.ops[29] 4.9 (wall foot and ledges of the small side room: its floor lies at 20); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-outer-lines",
+   "text": "The wall lines have none along most outer and inner edges of the ring of halls, the cross ways and the side rooms, though walls stand there. Tracing settings and a higher cut did not bring them. Take these edges from the floor data (floor-L0); the walls are built and straight.",
+   "applies_to": {
+    "box": [
+     210,
+     194,
+     286,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-levels",
+   "text": "The ring is a raised middle at 24 yalm between two lower walks at 20. The step between them is a 4 yalm drop with a wavy top edge; the game map draws it as the inner line of the ring. Lines are missing on much of it: the height picture of the halls trim shows it.",
+   "applies_to": {
+    "box": [
+     210,
+     194,
+     286,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-underpasses",
+   "text": "Four underpasses at 20 join the two lower walks under the raised middle, at (248,216), (248,280), (280,232) and (280,264). The halls trim shows them open, the crossings trim shows the narrow bridge over each. The game map draws the bridges as two facing curves.",
+   "applies_to": {
+    "box": [
+     245,
+     213,
+     283,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hall-crossing",
+   "text": "Three floors lie over each other here: the way to the Keep at 24 (halls trim), the west hall's underpass at 38 (west-underpass trim) and the hall's raised middle at 42 (crossings trim). The west hall climbs from both ends to this point.",
+   "applies_to": {
+    "box": [
+     210,
+     245.5,
+     222,
+     250.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-room-bridges",
+   "text": "Two bridges at 24 lead into the raised middle of this room, over the low walk at 19.5 around it. The halls trim takes them away to show the walk; the crossings trim shows them.",
+   "applies_to": {
+    "box": [
+     233,
+     246,
+     247,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-shafts",
+   "text": "The four round holes in the corner towers have no floor in this map's data. They are not cut by a trim. The game map draws them as circles. The markers drop_e to drop_h of the brief lie in them.",
+   "applies_to": {
+    "box": [
+     218,
+     202,
+     278,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-rooms",
+   "text": "Two small side rooms at 20. Their short door ways to the ring are narrow, and the north one's hardly shows in the pictures: the way in is at x 263 to 265.",
+   "applies_to": {
+    "box": [
+     260.5,
+     221,
+     267.5,
+     275
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-slivers",
+   "text": "Two thin strips of floor at 27, apart from the rest, are pieces of the stairs at the cut to map 161/1. They are no walls and no rooms.",
+   "applies_to": {
+    "box": [
+     289,
+     241,
+     291,
+     255
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed in every trim: ceilings, arches and column tops. The game map draws none of them. What the game map draws and a trim removes, the ring's bridges, the two bridges of the middle room and the west hall over the way to the Keep, stands in the crossings trim.",
+   "applies_to": {
+    "box": [
+     165,
+     185,
+     294,
+     310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledges",
+   "text": "Ledges 4 yalm up the walls, column tops and the upper side of ceilings are marked as not floor. Nobody can climb to them. The boxes along the walls are thin so that they do not touch the raised floor at the same height.",
+   "applies_to": {
+    "box": [
+     210,
+     194,
+     286,
+     302
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   },
+   "outputs": {
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e"
+   }
+  }
+ ]
+}
