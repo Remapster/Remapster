@@ -1,0 +1,504 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lone-room-1",
+   "text": "Round room with floor in the data that no way leads to, on this map or, seen from above in 3D, on any other map of the zone. The game map does not draw it. Drawn with pale lines (F-03). Whether players are ever moved into it was not checked.",
+   "applies_to": {
+    "box": [
+     994,
+     738,
+     1054,
+     798
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lone-room-2",
+   "text": "Round room with floor in the data that no way leads to, on this map or, seen from above in 3D, on any other map of the zone. The game map does not draw it. Drawn with pale lines (F-03). Whether players are ever moved into it was not checked.",
+   "applies_to": {
+    "box": [
+     674,
+     1058,
+     734,
+     1118
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lone-room-3",
+   "text": "Round room with floor in the data that no way leads to, on this map or, seen from above in 3D, on any other map of the zone. The game map does not draw it. Drawn with pale lines (F-03). Whether players are ever moved into it was not checked.",
+   "applies_to": {
+    "box": [
+     1314,
+     1058,
+     1374,
+     1118
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lone-room-4",
+   "text": "Round room with floor in the data that no way leads to, on this map or, seen from above in 3D, on any other map of the zone. The game map does not draw it. Drawn with pale lines (F-03). Whether players are ever moved into it was not checked.",
+   "applies_to": {
+    "box": [
+     994,
+     1378,
+     1054,
+     1438
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-northwest",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     404,
+     405,
+     554,
+     553
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-northwest-mirrored",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     1494,
+     405,
+     1644,
+     553
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-north-left",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     662,
+     340,
+     812,
+     493
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-north-left-mirrored",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     1236,
+     340,
+     1386,
+     493
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-west",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     276,
+     1046,
+     420,
+     1194
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-west-mirrored",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     1628,
+     1046,
+     1772,
+     1194
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-southwest",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     342,
+     1366,
+     492,
+     1514
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-southwest-mirrored",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     1556,
+     1366,
+     1706,
+     1514
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-south-left",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     853,
+     1692,
+     1002,
+     1836
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-south-left-mirrored",
+   "text": "A stairway climbs here from 0 to 24 yalms, from the first bend after the round room to the door to Ru'Aun Gardens at its top end. Left as plain floor: draw the treads.",
+   "applies_to": {
+    "box": [
+     1046,
+     1692,
+     1195,
+     1836
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-over-floor-north-left",
+   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
+   "applies_to": {
+    "box": [
+     789,
+     440,
+     811,
+     493
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-over-floor-north-left-mirrored",
+   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
+   "applies_to": {
+    "box": [
+     1237,
+     440,
+     1259,
+     493
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-over-floor-west",
+   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
+   "applies_to": {
+    "box": [
+     388,
+     1045,
+     420,
+     1067
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-over-floor-west-mirrored",
+   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
+   "applies_to": {
+    "box": [
+     1628,
+     1045,
+     1660,
+     1067
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-over-floor-southwest",
+   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
+   "applies_to": {
+    "box": [
+     452,
+     1493,
+     494,
+     1515
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-over-floor-southwest-mirrored",
+   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
+   "applies_to": {
+    "box": [
+     1554,
+     1493,
+     1596,
+     1515
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-over-floor-south-left",
+   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
+   "applies_to": {
+    "box": [
+     853,
+     1692,
+     875,
+     1724
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-over-floor-south-left-mirrored",
+   "text": "The exit to Ru'Aun Gardens is the door at the top of the stairs, 24 yalms above the hall or corridor under it. The stairway is drawn to its real end at that door, open there, with no fading floor past it, since that would lie over the floor below. The blunt ends of its two walls are meant. Nobody steps from here to the floor below.",
+   "applies_to": {
+    "box": [
+     1173,
+     1692,
+     1195,
+     1724
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-width",
+   "text": "The 15 large doors are 11.2 px wide in corridors of about 15 px. The posts would be 2 px deep, less than the wall line's own width, so the corridor walls run straight past them (W-07). The ten small ones (_4xf to _4xo) are 1 yalm hatches 1.8 yalms up in the round rooms and halls, not doorways.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "back-floors-as-halls",
+   "text": "The brief lists the three northern pieces as floor behind doors. They are the palace's own halls, which the game map draws openly and people walk through, so they are floor with walls (R-01, R-02), not rooms.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "decks-over-troughs",
+   "text": "The five ways between the oval rooms are the upper floor at -0.1. The trough about 6 yalms below, which the pictures show, is not drawn, as on the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "The regular notches along halls and corridors are half-round wall pillars about 1 to 2 yalms deep. They are left out, and halls and rooms are smooth outlines as on the game map. Most drops the checks report are these pillars and the cut edges of the walls.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   },
+   "outputs": {
+    "drawing.svg": "9c3f54808c0e588e02ec0b4d90ceaf78e5da3e3a"
+   }
+  }
+ ]
+}
