@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "10ba623fec8ffc095eb3e00914b7bdfef08521a5",
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -60,25 +78,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
-  },
-  {
-   "id": "channel-waist",
-   "text": "The game map draws each of the four side channels with a narrow middle and two wider ends. The data agrees: blocks about 5 yalms over the bed stand along both sides of the middle, for example at (1208, 846) to (1224, 862) and (1225, 815) to (1245, 840), and water.webp has no water there. The floorplan's closed line runs straight past them, so the shape reads as a wedge. Suggestion: bring both sides in along the inner edge of the blocks, in a few plain points, the same mirrored at all four. The decorator's water fills the present line and will follow the new one.",
-   "applies_to": {
-    "box": [
-     790,
-     807,
-     1258,
-     1241
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -96,6 +95,23 @@
    },
    "outputs": {
     "decor.svg": "44052eca9476aff2a1944cde0edc0299048476f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "10ba623fec8ffc095eb3e00914b7bdfef08521a5",
+    "edges.geojson": "bfdfe6a5eeb3f92bc9dbd472434178f2e37a97eb",
+    "features.geojson": "9fbbbc59720ff2f705335c940f0dd06087f99caf",
+    "frame.json": "418d8dc309856d3019f84572baeb695aa25662b6",
+    "trim.json": "3dcd817591e6724bc9804d80b04c83f3edc1ff16",
+    "walkable.geojson": "ac123f316e8e0b94e9c8f4f2f4d301bd7d623c08"
+   },
+   "outputs": {
+    "decor.svg": "29bc2ff67d03f99df2575ffba4f37c756c479169",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -1,6 +1,8 @@
-# Decor of 178/3, r0
+# Decor of 178/3, r1
 
-There were no remarks and no findings.
+There were no remarks and no findings for the decorator.
+
+Changed in r1: the floorplan now narrows each side channel in the middle, and the water follows the new line. The rest is as in r0.
 
 - **Water**: the four side channels, in the colour of rivers and lakes, up to the line of the floorplan.
 - **Stairs**: the short flight of each of the four round warp platforms, treads across the climb.
@@ -10,4 +12,3 @@ There were no remarks and no findings.
 ## Unsure
 
 - The channels as water: the data marks them so and the game map fills them grey, but the brief's table reads the grey as ground. In the texture the bed is nearly black.
-- The sides of the channels: the game map narrows each in the middle, where the data has blocks on both sides. The floorplan runs straight past them, and the water fills that line, so it covers the blocks too. Handed on to the cartographer as `channel-waist`.
