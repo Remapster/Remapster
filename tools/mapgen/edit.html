@@ -99,6 +99,7 @@ svg text { text-rendering: geometricPrecision; }        /* as wide at every zoom
 #panel p { margin: 0; }
 .row { display: flex; gap: 8px; align-items: center; min-width: 0; }
 .row > .grow { flex: 1; min-width: 0; }
+.row > .grow > input { width: 100%; }
 .slide { display: grid; grid-template-columns: 1fr auto auto; gap: 1px 7px; align-items: center; }
 .slide input[type=range] { grid-column: 1 / -1; }
 .num { width: 50px; text-align: right; padding: 2px 5px; font-variant-numeric: tabular-nums; }
@@ -154,6 +155,9 @@ dialog.choose { width: 620px; } dialog.choose .maps { height: min(480px, 60vh); 
 #empty .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
 #empty .maps { height: calc(100vh - 210px); align-content: start; }
 .keys kbd { justify-self: start; }
+dialog.wide { max-width: min(1000px, 94vw); }
+.halves { columns: 2; column-gap: 32px; } .halves > div { break-inside: avoid; }
+@media (max-width: 900px) { .halves { columns: 1; } }
 .keys { display: grid; grid-template-columns: 200px 1fr; gap: 5px 16px; align-items: baseline; margin: 0 0 8px; }
 @media (max-width: 1100px) { #empty .cols { grid-template-columns: 1fr; } #empty .maps { height: 50vh; } }
 </style>
@@ -610,8 +614,11 @@ function boxOf(d) {
   let box = boxes.get(d);
   if (!box) {
     scale.innerHTML = bareIds(d.text);
-    const text = scale.firstElementChild, b = text.getBBox(), m = (text.getAttribute('transform') || '').match(/matrix\(([-\d.]+) 0 0 1 ([-\d.]+)/), w = m ? +m[1] : 1, x = m ? +m[2] : 0;
-    box = b.width ? [(b.x * w + x) * U, d.box[1], ((b.x + b.width) * w + x) * U, d.box[3]] : d.box;
+    // by how far the pen goes along the widest line, not by the ink: that is what the text is set by, at its left, middle or right
+    const text = scale.firstElementChild, m = (text.getAttribute('transform') || '').match(/matrix\(([-\d.]+)/), at = d.at[0];
+    const w = U * (m ? text.getBBox().width * m[1] : Math.max(0, ...[...text.children].map(x => x.getComputedTextLength())));
+    const x0 = at - w * ({ start: 0, end: 1 }[text.getAttribute('text-anchor')] ?? .5);
+    box = w ? [x0, d.box[1], x0 + w, d.box[3]] : d.box;
     boxes.set(d, box);
   }
   return box;
@@ -896,12 +903,14 @@ KINDS.label = {
     const by = sub(turned(g.at, centre(g), turn - g.turn), g.at);
     return change(state, id, x => { const y = shiftText(x, d, by); return turn ? setLabel(y, { rotate: turn }) : { ...y, label: without(y.label, 'rotate') }; });
   },
-  align(state, t, id, k, v) {                            // the text stays where it is: only the side from which it grows changes
-    const e = entry(t, id, state), s = shownOf(t, e), g = geomOf(e, s), [x0, y0, x1, y1] = g.box;
-    const at = k === 'align' ? [{ left: x0, right: x1 }[v] ?? (x0 + x1) / 2, g.at[1]]
-      : [g.at[0], { top: y0, bottom: y1 - .05 * g.size }[v] ?? (y0 + y1) / 2 - .075 * g.size];
-    const by = sub(turned(at, g.at, g.turn), g.at);
-    return change(state, id, x => setLabel(shiftText(x, s.d, by), { [k]: v }));
+  async align(t, id, k, v) {                             // the text stays where it is: only the side from which it grows changes. The server says how far it would go
+    const e = entry(t, id), next = setLabel(e, { [k]: v });
+    try {
+      const d = (await call('POST', `/api/draw/${t.map}`, { labels: [without(next, '_from')] })).labels[id];
+      if (d.error || entry(t, id) !== e) return;
+      const s = shownOf(t, e), by = sub(corners(geomOf(e, s))[0], corners(geomOf(next, { e: next, d }))[0]);
+      commit(t, change(t.state, id, x => shiftText(setLabel(x, { [k]: v }), s.d, by)));
+    } catch (x) { failed('The alignment could not be changed.', x); }
   },
   drop: dropNode,
   nudge: (state, t, id, n, by) => change(state, id, e => ({ ...e, leader: { ...e.leader, points: e.leader.points.map((p, i) => i === n ? add(p, by) : p) } })),
@@ -917,7 +926,7 @@ KINDS.label = {
   panel: labelPanel,
 };
 for (const k of ONES) KINDS[k] = {                       // the title and the compass: there is one of each
-  has: t => !!t.state[k], tip: 'Drag to move',
+  has: t => !!t.state[k], tip: 'Drag to move. Click to change it at the right',
   ids: () => [''],
   grid: k === 'compass' ? t => oneGeom(t, k).at : null,
   geom: t => t.state[k] && t.shown[k] ? oneGeom(t, k) : null,
@@ -934,6 +943,7 @@ for (const k of ONES) KINDS[k] = {                       // the title and the co
   remove: state => ({ ...state, [k]: { ...state[k], hidden: true } }),
   panel: t => onePanel(t, k),
 };
+const tipOf = key => { const [K, id] = kindOf(key); return typeof K.tip === 'string' ? K.tip : K.tip(tab, id); };
 const kindOf = key => { const [k, id] = splitKey(key); return [KINDS[k], id]; };
 const ORDER = { labels: ['remark', 'compass', 'title', 'label'], shapes: ['remark', 'item'] };       // what a mode has; what lies on top is hit first
 function hitAt(p) {
@@ -1044,7 +1054,7 @@ function cursor() {
     else {
       const hd = gesture?.type === 'handle' ? gesture.hd : handleAt(mouse);
       hover = hd || gesture ? null : hitAt(toMap(mouse));
-      if (hd) { c = hd.cur || 'pointer'; tip = hd.tip; } else if (gesture?.type === 'move' || hover) { c = 'move'; tip = kindOf(hover || tab.sel[0])[0].tip; }
+      if (hd) { c = hd.cur || 'pointer'; tip = hd.tip; } else if (gesture?.type === 'move' || hover) { c = 'move'; tip = tipOf(hover || tab.sel[0]); }
     }
   }
   $('view').style.cursor = c;
@@ -2099,7 +2109,7 @@ const KEYS = [
   ['Remarks', [['R', 'New remark: click where it belongs'], ['C  A  B  F', 'Circle, arrow, rectangle or freehand drawing for the chosen remark'], ['H', 'Hide or show all remarks'], ['Enter', 'Write its text'], ['Delete', 'Remove the chosen drawing, or the remark']]],
   ['Changes', [[`${CTRL}+C  X  V`, 'Copy, cut, paste, also into another map'], [`${CTRL}+D`, 'Another one of the same'], [`${CTRL}+Z`, 'Undo'], [`${CTRL}+Shift+Z, ${CTRL}+Y`, 'Redo'], [`${CTRL}+S`, 'Save'], [`${CTRL}+Shift+S`, 'Save and compose']]],
 ];
-const help = () => ask('All keys', KEYS.map(([name, rows]) => h('div', {}, h('p', { cls: 'muted', style: 'margin:10px 0 5px' }, name), h('div', { cls: 'keys' }, rows.flatMap(([k, v]) => [h('kbd', {}, k), h('span', {}, v)])))), [['Close', null, 'main']]);
+const help = () => ask('All keys', [h('div', { cls: 'halves' }, KEYS.map(([name, rows]) => h('div', {}, h('p', { cls: 'muted', style: 'margin:10px 0 5px' }, name), h('div', { cls: 'keys' }, rows.flatMap(([k, v]) => [h('kbd', {}, k), h('span', {}, v)])))))], [['Close', null, 'main']], 'wide');
 const inField = e => !!e?.closest?.('input:not([type=range], [type=checkbox]), textarea, select');
 addEventListener('keydown', ev => {
   if (document.querySelector('dialog[open]')) return;
@@ -2259,8 +2269,8 @@ function labelPanel(t, id) {
       slider(t, { name: 'Opacity', ...look('opacity'), plain: () => styleOf(e())?.opacity ?? 1, lo: 0, hi: 1, tip: 'Opacity of the letters' }),
       slider(t, { name: 'Glow', ...look('glow'), plain: () => 1, lo: 0, hi: 2, tip: 'The light round the letters, as a share of the style' })),
     section('Alignment',
-      h('div', { cls: 'row' }, h('div', { cls: 'grow' }, seg([['left', 'left', 'Lines begin at the left; the text grows to the right'], ['center', 'center', 'Lines are centred; the text grows to both sides'], ['right', 'right', 'Lines end at the right; the text grows to the left']], () => lb().align || 'center', v => commit(t, K.align(t.state, t, id, 'align', v)), 'Alignment across')),
-        h('div', { cls: 'grow' }, seg([['top', 'top', 'The top stays when the text gets more lines'], ['middle', 'middle', 'The middle stays when the text gets more lines'], ['bottom', 'bottom', 'The bottom stays when the text gets more lines']], () => lb().valign || 'middle', v => commit(t, K.align(t.state, t, id, 'valign', v)), 'Alignment down'))),
+      h('div', { cls: 'row' }, h('div', { cls: 'grow' }, seg([['left', 'left', 'Lines begin at the left; the text grows to the right'], ['center', 'center', 'Lines are centred; the text grows to both sides'], ['right', 'right', 'Lines end at the right; the text grows to the left']], () => lb().align || 'center', v => K.align(t, id, 'align', v), 'Alignment across')),
+        h('div', { cls: 'grow' }, seg([['top', 'top', 'The top stays when the text gets more lines'], ['middle', 'middle', 'The middle stays when the text gets more lines'], ['bottom', 'bottom', 'The bottom stays when the text gets more lines']], () => lb().valign || 'middle', v => K.align(t, id, 'valign', v), 'Alignment down'))),
       h('div', { cls: 'row' }, h('span', { cls: 'grow' }, 'Widest line'), wrap, h('span', { cls: 'muted' }, 'px'), wrapOff),
       h('div', { cls: 'row' }, h('span', { cls: 'grow' }, 'Turned by'), turn, h('span', { cls: 'muted' }, '°'), turnOff)),
     line ? section([h('span', {}, 'Line'), h('button', { cls: 'reset', tip: 'Take the line away. The text stays', onclick: () => { t.node = null; set(x => without(x, 'leader')); } }, 'Remove the line')],
@@ -2349,7 +2359,7 @@ function mapPanel(t) {
       t.doc.alternates?.length > 0 && h('p', { cls: 'small muted' }, `${names(t.doc.alternates)} ${t.doc.alternates.length > 1 ? 'are' : 'is'} made from this map. Labels are not shared.`)),
     (gone.length > 0 || hidden.length > 0) && section(`Removed (${gone.length + hidden.length})`, h('div', { cls: 'files' },
       gone.map(e => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, typeof e.label?.text === 'string' ? e.label.text.replace(/\n/g, ' ') : e.id), h('button', { cls: 'reset', tip: 'Put it on the map again', onclick: () => bringBack(t, e.id) }, 'Bring back'))),
-      hidden.map(k => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, t.state[k].hidden ? ONE_NAME[k] : `${ONE_NAME[k]} (this map has none)`), h('button', { cls: 'reset', tip: 'Put it on the map', onclick: () => showOne(t, k) }, t.state[k].hidden ? 'Bring back' : 'Add'))))),
+      hidden.map(k => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, t.state[k].hidden ? ONE_NAME[k] : `${ONE_NAME[k]} (this map has none)`), h('button', { cls: 'reset', tip: `${ONE_NAME[k]}: put it on the map`, onclick: () => showOne(t, k) }, t.state[k].hidden ? 'Bring back' : 'Add'))))),
     t.result?.state === 'done' && section('Composed', h('button', { cls: 'line', tip: 'The finished map before and after', onclick: () => { t.compare = true; paint(); } }, 'Compare before and after')),
     ...remarksPart(t), ...listParts()];
 }

@@ -190,6 +190,10 @@ class Drive:
         if not test:
             self.shot('failed')
             raise AssertionError(what)
+        wide = self.js("typeof tab === 'undefined' ? null : [document.querySelector('#panel'), ...document.querySelectorAll('dialog[open]')].map(e => [e.scrollWidth, e.clientWidth]).find(([a, b]) => a > b)")
+        if wide:
+            self.shot('failed')
+            raise AssertionError(f'{what}; but the panel or a dialog is wider than its place: {wide}')
         print(f'  {time.time() - T0:5.1f} s  {what}', flush=True)
 
     def shot(self, name):
@@ -262,6 +266,7 @@ class Drive:
         self.move(i)
         self.edit(i)
         self.look(i)
+        self.alignment()
         self.leader()
         self.add()
         self.remove()
@@ -271,13 +276,15 @@ class Drive:
         self.behind()
         self.typed()
         self.answers()
+        self.title()
         self.snapping()
         self.several()
         self.arrow()
-        self.title()
         self.fields()
         self.leaving()
+        self.older()
         self.stopped()
+        self.asked()
         self.broken()
         self.sizes()
         # the question of `behind` begins with a 409, and the server was away for a while
@@ -367,6 +374,7 @@ class Drive:
         self.shot('turned')
         self.button('Opacity: as the style has it')
         self.button('Lines begin at the left')
+        self.wait(f"entry(tab, '{i}').label.align === 'left'", 'aligned')
         self.quiet()
         e, d = self.label(i), self.middle(i)
         self.ok('as the style has it; to the left', 'opacity' not in e['look'] and e['label']['align'] == 'left')
@@ -383,6 +391,30 @@ class Drive:
         self.quiet()
         self.ok('the side handle sets the widest line', self.label(i)['label']['wrap'] > 30 and js(f"drawn.get(entry(tab, '{i}')).text.match(/<tspan/g).length") > 2)
         b.key('0')
+
+    def alignment(self):
+        """The text stays where it is when its alignment changes: one, two and three lines, straight and turned."""
+        b, js = self.b, self.js
+        i, n, worst = 'place.lion-square', js('tab.undo.length'), 0
+        b.click(self.middle(i))
+        spot = lambda: js(f"corners(KINDS.label.geom(tab, '{i}'))")
+        for text in ('Lion Square', 'Lion\\nSquare Garden', 'Lion\\nSquare Garden\\nof old'):
+            for turn in (0, 30):
+                js(f"commit(tab, change(tab.state, '{i}', e => setLabel(e, {{text: '{text}', rotate: {turn}}})))")
+                self.quiet()
+                was = spot()
+                for words in ('Lines begin at the left', 'Lines end at the right', 'Lines are centred', 'The top stays', 'The bottom stays', 'The middle stays'):
+                    k = js('tab.undo.length')
+                    self.button(words)
+                    with contextlib.suppress(AssertionError):          # it is so already
+                        until(lambda: js('tab.undo.length') > k, 'aligned', .3)
+                    self.quiet()
+                    off = max(abs(p[k] - q[k]) for p, q in zip(was, spot()) for k in (0, 1))
+                    worst = max(worst, off)
+                    if off >= 1:
+                        print(f'    {text} turned by {turn}, {words}: {off:.2f} px')
+        self.undone(n)
+        self.ok(f'the text stays within {worst:.2f} px when its alignment changes', worst < 1)
 
     def leader(self):
         b, js = self.b, self.js
@@ -721,9 +753,8 @@ class Drive:
         b.key('Escape')
         n = js('tab.undo.length')
         three = ['place.lion-square', 'place.squire-alley', 'place.cavalry-way']
-        three = [i for i in three if self.label(i)] or three
         a = js(f"round({json.dumps(three)}.map(i => boxNow(tab, 'label:' + i)))")
-        b.drag(self.at(f'[{a[0] - 12}, {a[1] - 12}]'), self.at(f'[{a[2] + 8}, {a[3] + 8}]'), hold=lambda: self.shot('frame'))
+        b.drag(self.at(f'[{a[2] + 20}, {a[1] - 20}]'), self.at(f'[{a[0] - 8}, {a[3] + 8}]'), hold=lambda: self.shot('frame'))
         got = js('tab.sel')
         self.ok(f'a frame selects {got}', {f'label:{i}' for i in three} <= set(got))
         for key in [k for k in got if k[6:] not in three]:
@@ -813,15 +844,14 @@ class Drive:
         self.ok('the texts of the banner', js("/Sandy/i.test(drawn.get(tab.state.title).svg) && /The lower town/.test(drawn.get(tab.state.title).svg)"))
         self.shot('title-texts')
         want = js('({title: tab.state.title, compass: tab.state.compass})')
-        self.saving()
+        self.composing()
         for k in want:
             self.ok(f'{k}.json has it by hand', self.file('230/0', f'{k}.json')['by_hand'] == want[k])
         with open(os.path.join(self.repo, 'zones/230/0/compass.json'), encoding='utf-8') as fh:
             rose = fh.read()
         b.click(self.at('centre(KINDS.title.geom(tab))'))
         b.key('ArrowDown', SHIFT)
-        b.key('s', CTRL | SHIFT)
-        self.wait('!tab.saving && !tab.job && tab.compare', 'saved and composed', 60)
+        self.composing()
         with open(os.path.join(self.repo, 'zones/230/0/compass.json'), encoding='utf-8') as fh:
             self.ok('a banner that moves leaves compass.json as it was, after the compose too', fh.read() == rose)
         diff = js('''(async () => { const px = async url => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = 1024;
@@ -832,7 +862,6 @@ class Drive:
             return out; })()''')
         self.ok(f'the composed picture: another banner, the same compass: {diff}', diff['title'][0] > 4 * diff['compass'][0] and diff['title'][1] < 3)
         self.shot('title-composed')
-        b.key('Escape')
         self.quiet()
         b.click(self.at('centre(KINDS.title.geom(tab))'))
         self.button('Hide it')
@@ -846,13 +875,18 @@ class Drive:
         self.ok('both are so in the files', self.file('230/0', 'title.json')['by_hand'].get('hidden') is True and self.file('230/0', 'compass.json')['by_hand'] == {})
         b.key('Escape')
         self.shot('title-hidden')
-        self.button('Put it on the map')
+        self.button('Banner: put it on the map')
         self.quiet()
         self.ok('the title is back', js('!!KINDS.title.geom(tab)'))
         self.button('Automatic again')
         self.quiet()
         self.ok('all automatic', js('KINDS.title.geom(tab).at') == self.file('230/0', 'title.json')['generated']['at'])
         self.saving()
+
+    def composing(self):
+        self.b.key('s', CTRL | SHIFT)
+        self.wait('!tab.saving && !tab.job && !tab.dirty && tab.compare', 'saved and composed', 60)
+        self.b.key('Escape')
 
     def saving(self):
         self.b.key('s', CTRL)
@@ -916,6 +950,29 @@ class Drive:
         old = os.path.join(self.repo, 'build/edit/drafts/old')
         self.ok('the dropped draft is kept', any(want in json.load(open(os.path.join(old, f), encoding='utf-8'))['state']['labels'] for f in os.listdir(old)))
 
+    def older(self):
+        """A draft as the page of 16d79e47f wrote it, and one from before drafts had a window, still opens."""
+        b, js = self.b, self.js
+        for key in ({'by': '0a1b2c3d4e5f607182', 'n': 7}, {}):
+            state = js('tab.base')['state']
+            i = 'place.manor'
+            state = {**state, 'labels': [{**{k: v for k, v in e.items() if k != 'by_hand'}, 'label': {**e['label'], 'text': 'An older draft'}, 'look': {'size': 1.3}} if e['id'] == i else e for e in state['labels']]}
+            base = js('tab.base')
+            b.call('Page.navigate', url='about:blank')
+            with open(os.path.join(self.repo, 'build/edit/drafts/230-0.json'), 'w', encoding='utf-8') as fh:
+                json.dump({'map': '230/0', 'at': '2026-12-27T13:13:00', **key, 'state': state, 'base': base}, fh)
+            b.call('Page.navigate', url=self.server.url)
+            self.wait("typeof tab !== 'undefined' && !!tab?.state", 'the page', 20)
+            self.quiet()
+            self.ok('an older draft opens', js('tab.dirty') and self.label(i)['label']['text'] == 'An older draft' and self.label(i)['look'] == {'size': 1.3})
+            b.click(self.middle(i))
+            b.key('ArrowRight')
+            self.wait('!tab.touched && !tab.keeping', 'and goes on as a draft of this window')
+            self.ok('it is this window\'s now', self.draft('230/0')['by'] == js('WINDOW'))
+            b.key('z', CTRL)
+            js("commit(tab, tab.base.state)")
+            self.wait('!tab.dirty && !tab.hasDraft', 'the draft is put away')
+
     def stopped(self):
         b, js = self.b, self.js
         i = 'place.manor'
@@ -933,6 +990,20 @@ class Drive:
         self.quiet()
         self.saving()
         self.ok('and it can be saved', {k: v for k, v in self.saved('230/0', i).items() if k != 'by_hand'} == {k: v for k, v in want.items() if k != 'by_hand'})
+
+    def asked(self):
+        """`mg edit 104` while the editor runs and 104 is one of the tabs: its page shows that one."""
+        self.ok('230 is shown', self.js('tab.map') == '230/0' and self.js("tabs.some(t => t.map === '104/0')"))
+        subprocess.run([sys.executable, '-m', 'tools.mapgen', 'edit', '--no-browser', '104'], cwd=self.repo, check=True, stdout=subprocess.DEVNULL)
+        for key in ('104/0', '230/0'):
+            self.b.call('Page.reload')
+            time.sleep(.2)
+            self.wait(f"typeof tab !== 'undefined' && !!tab?.state && tab.map === '{key}'", f'{key} is shown', 20)
+            self.quiet()
+            if key == '104/0':
+                self.b.click(self.tab_at(self.js("tabs.findIndex(t => t.map === '230/0')")))
+                self.wait("tab.map === '230/0' && !!tab.state", 'back')
+        self.ok('the map that was asked for is shown, once', True)
 
     def broken(self):
         b, js = self.b, self.js
@@ -964,8 +1035,10 @@ class Drive:
         self.open('82', '82/0')
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('alternate')
+        self.b.size(1366, 768)
         self.b.key('?')
         self.shot('keys')
+        self.ok('all keys are seen at once', self.js("(d => d.scrollHeight <= d.clientHeight)(document.querySelector('dialog[open]'))"))
 
 
 def main(what=Drive, doc=__doc__):
