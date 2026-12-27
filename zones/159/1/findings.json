@@ -47,6 +47,36 @@
     "G-11": "two side chambers north of the corridor, open only at their doors"
    },
    "summary": "The map is complete and clean: every way of the game map is there, with the garden and the northern part it leaves out. All exits, the passage and all 12 doors are open, and walls join at every corner. The only fault is a blemish: the one-way arrow in the west passage touches the wall."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T10:03Z",
+   "reviewed": {
+    "decor.svg": "25f58fe17ac805460228f946d69f3780df6347f9",
+    "drawing.svg": "460aef2f21f8aacad8e5085ff070f2f5d96c0774",
+    "labels.json": "7a683762d62a3ded42eae8147e92c88f18053837",
+    "map.svg": "6d95a3dd294d9c71bfa5632a0a0a20836f7354e9"
+   },
+   "coverage": {
+    "J-3": "the way past the exit has solid sides now and fades out open",
+    "K-3": "unchanged: stairs round the corner, walls join",
+    "K-4": "unchanged: corridor steps east and back, corners closed",
+    "F-5": "the way past the exit has solid sides now and fades out open",
+    "F-6": "unchanged: corridor bends east, corners meet",
+    "G-6": "unchanged: stairs round the corner, walls join",
+    "I-6": "the way past the exit has solid sides now and fades out open",
+    "H-7": "unchanged: corridor corner closed",
+    "I-7": "unchanged: stairs round the corner, walls join",
+    "J-6": "unchanged: wide hall open to the corridor south, corners closed",
+    "J-7": "unchanged: crossing open on all its ways, doorway north at its true width",
+    "F-10": "unchanged: raised way between the pond's two arms, open to the door south",
+    "F-11": "square hall unchanged; the arrow's tip ends in it on clear floor",
+    "G-11": "unchanged: two side chambers, open only at their doors",
+    "D-11": "unchanged: the passage west fades out open with solid sides",
+    "E-11": "stairs, drop and ledge unchanged; the arrow's head now stands clear of both walls"
+   },
+   "summary": "The map is complete and clean, and both open findings are fixed: the one-way arrow stands clear of the walls, and the three ways out to Yhoator Jungle have solid sides that fade out. Nothing else changed, and there is nothing new to raise."
   }
  ],
  "findings": [
@@ -65,7 +95,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way arrow's head touches the north wall",
@@ -87,6 +117,13 @@
      "changed": [
       "drop-west"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both wings of drop-west have 1 px of floor to the walls, all the room this passage gives; the tail is west of ledge-1 and the head east of it. The light border still pales a little of the walls, which comes with the stencil."
     }
    ]
   },
@@ -118,6 +155,13 @@
       "floor-18",
       "floor-19"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-17, floor-18 and floor-19 carry data-covered=\"no\"; in F-5, I-6 and J-3 the sides are solid, join the walls without a gap and fade out at the open end."
     }
    ],
    "role": "cartographer",
@@ -137,7 +181,7 @@
    "category": "design",
    "title": "The ways out to Yhoator Jungle have dashed sides here and solid ones on 159/2 and 159/3",
    "text": "The way past each of the three exits has dashed sides on this map. The same built corridors to the same zone are solid and fade out on 159/2 (H-5) and 159/3 (E-7), where their floors have data-covered=\"no\"; floor-17, floor-18 and floor-19 have no such mark, so compose judged them covered. Nothing sets these corridors apart from those on the other maps. Right: solid sides that fade out, with data-covered=\"no\" on the three floors. Also in: F-5, J-3.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

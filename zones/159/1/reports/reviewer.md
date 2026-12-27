@@ -1,6 +1,6 @@
-# Report, review r0 of 159/1
+# Report, review r0 of 159/1, after the zone review
 
-All 31 cells looked at. One finding, low: the head of the one-way arrow in E-11 touches the north wall.
+The 16 cells of this review looked at. F001 and F002 are fixed, nothing new. The other 15 cells did not change.
 
 ## Unsure
 
@@ -9,3 +9,5 @@ All 31 cells looked at. One finding, low: the head of the one-way arrow in E-11 
 - **Exits.** The data has more floor past the three zone lines. The roles left it out because the zone line fills the corridor. I agree, but nothing in my data proves that nobody walks there.
 - **Garden.** At its south end a step of about 1.1 yalm beside the way, 2 yalm long, has no line. Too small to raise. The other drops listed there are roots and plants in the pond.
 - **Exit names.** The game map prints Yhoator Jungle once for two exits; here each of the three has its own, as E-05 asks for exits this far apart.
+- **Arrow border.** The light border of the one-way arrow pales a little of both walls and of the ledge in E-11. It belongs to the stencil and would show in any narrow passage; an editor may want compose to keep it off lines.
+- **The same on the other maps.** That 159/2 and 159/3 have solid sides at these exits is taken from F002; my data shows this map only.
