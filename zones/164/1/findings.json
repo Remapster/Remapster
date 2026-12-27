@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "164/1",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -31,5 +31,74 @@
    "summary": "The map shows every corridor, store room and hall of the data, with joined walls, open doors and the one exit named. Where it differs from the game map (the block of 12 rooms, the corner at G-7), the data bears it out. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    1146,
+    1108,
+    1190,
+    1132
+   ],
+   "ids": [
+    "floor-10",
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Two passages to 164/2 have dashed sides here and solid ones there",
+   "text": "floor-10 (east, to 164/2) and floor-9 (north-east, at 1248, 832 to 868) have dashed sides, while 164/2 draws the same two corridors with solid sides (its floor-9 and floor-3). They are ordinary corridors that go on behind a door, so solid fits. Right: data-covered=\"no\" on floor-9 and floor-10. floor-9 is also only 8 px wide where the corridor behind the door is 12 px (x 1242 to 1254, as 164/2 draws it). floor-8 stays dashed: it does run under the corridor above it. Also in: J-7.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    1164,
+    966,
+    1216,
+    1018
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The square halls have no pillars, as those on 164/2 have",
+   "text": "164/2 draws four pillars in each of its square halls (pillar-east-hall-1 to -4 and so on). The three halls here are the same room with the same four pillars in the texture and height map, and are empty. Right: the same 4 px squares, class rm-f-ink_deco. Here they are centred at about (1183, 984), (1199, 984), (1183, 1000), (1199, 1000); in G-9 at (920, 1183), (936, 1183), (920, 1199), (936, 1199); in H-9 at the matching places of the third hall, 128 px east of those. Also in: G-9, H-9.",
+   "status": "open"
+  }
+ ]
 }
