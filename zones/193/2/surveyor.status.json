@@ -1,0 +1,103 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.998; all floor 0.998); marked not floor, in none of these shares: 1.5 m.u.² of reached floor: caves.ops[1] 0.8 (knobs on the side of a rock pillar from floor to ceiling, 3 yalm and more over the hall: no floor); caves.ops[2] 0.8 (knobs on the side of the other rock pillar from floor to ceiling: no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ed6f891d53dccdfc58e324db72c9d3ffb08c34c3",
+    "frame.json": "dedc6c542f78314a9efcbc0b96cc2d0c04467baf",
+    "walkable.geojson": "7bc25c8492849f0b56b65698e773eca1d26ae362"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, caves, shows the whole map: natural cave floor, all one level, no rooms, no way over another. It removes only the rock ceiling and what hangs from it. No shape the game map draws is removed.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The two white holes in the floor of the south hall, at (268.8, 338) and (274, 323.5) in map units, are rock pillars from floor to ceiling, people walk round them. The preview of the wall lines has no line round them and the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     267,
+     322,
+     276,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stalagmites",
+   "text": "The small pale spots on the floor in the halls are stalagmites, not holes. The preview draws a small ring round one mound of them in the north hall, at (281, 194) in map units; the others have no line.",
+   "applies_to": {
+    "box": [
+     274,
+     180,
+     285,
+     221
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "Three ways end in a straight edge where the data is cut, all open: north-west at (248, 160) to map 193/1, east at (320, 248) to map 193/15, south-west at (218, 320) to La Theine Plateau. In map units.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "In the two winding ways the preview leaves short gaps in the wall lines, near (256.5, 170.5), (266.5, 177), (336, 229.5) and (321.5, 246) in map units. The rock wall goes on there: they are not openings. The last one is short of the open end at (320, 248). The preview also gives every line the class for built walls; the walls here are natural rock all along.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ed6f891d53dccdfc58e324db72c9d3ffb08c34c3",
+    "frame.json": "dedc6c542f78314a9efcbc0b96cc2d0c04467baf",
+    "walkable.geojson": "7bc25c8492849f0b56b65698e773eca1d26ae362"
+   },
+   "outputs": {
+    "trim.json": "61fbe31dc4880527869c7a23bd4c665c76d4f1d6"
+   }
+  }
+ ]
+}
