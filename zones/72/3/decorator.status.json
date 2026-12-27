@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9f9580b96d811f4339797160e368267a91d6f9a1",
+    "edges.geojson": "8c5e991f5062566a4e38ee9ee201d39146e133d7",
+    "features.geojson": "f3a7e763bcf153185d2f631299d04a1ed1f16428",
+    "frame.json": "13af7842bb3b65cbd5f9ae2d038e62d3327f7354",
+    "trim.json": "a4ca5df81a2ade2b9e6fb6759775d8d62bdc4067",
+    "walkable.geojson": "9dbcc97a25e8a780bd0769ca970e1da688abb129"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "name-under-title",
+   "text": "Bhaflau Remnants is the only name the game map prints besides the title. It stands under the title, far from the floor, as the name of the whole map, so its label stands there too and has no leader. If mapgen's title banner needs that spot, or comes to print the name itself, the label has to move or go.",
+   "applies_to": {
+    "box": [
+     890,
+     360,
+     1166,
+     412
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basins-and-column-bases",
+   "text": "The three basins and the four low three-cornered column bases in the hall are not on the game map. They are in the texture and the height map, and are drawn because they help people find their way in the bare hall. The basins' bases can be stepped on in the data (0.5 to 1 yalm high); the paper colour in them does not mean closed floor.",
+   "applies_to": {
+    "box": [
+     968,
+     1024,
+     1080,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-flight-width",
+   "text": "The treads of the north stairs end at x 1018 and 1030, short of the walls, because smooth sloping strips run up both sides of the flight.",
+   "applies_to": {
+    "box": [
+     1012,
+     914,
+     1036,
+     942
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9f9580b96d811f4339797160e368267a91d6f9a1",
+    "edges.geojson": "8c5e991f5062566a4e38ee9ee201d39146e133d7",
+    "features.geojson": "f3a7e763bcf153185d2f631299d04a1ed1f16428",
+    "frame.json": "13af7842bb3b65cbd5f9ae2d038e62d3327f7354",
+    "trim.json": "a4ca5df81a2ade2b9e6fb6759775d8d62bdc4067",
+    "walkable.geojson": "9dbcc97a25e8a780bd0769ca970e1da688abb129"
+   },
+   "outputs": {
+    "decor.svg": "9906e34a2ff886ba6678af78ec3159de9eac7987",
+    "labels.json": "9adc22f93e8b0e3e932efb73cbbfaf7051c98b16"
+   }
+  }
+ ]
+}
