@@ -33,7 +33,7 @@ static OURS: LazyLock<BTreeMap<String, Vec<u8>>> = LazyLock::new(|| {
     open.files.keys().filter(|key| kind(key).is_some()).map(|key| (key.clone(), read(key))).collect()
 });
 /// Our fonts, for text without a theme.
-pub static PLAIN: LazyLock<FontdbResolver> = LazyLock::new(|| compose(Widget::Fullmap, None).1.fonts);
+pub static PLAIN: LazyLock<FontdbResolver> = LazyLock::new(|| compose(Widget::Fullmap, None).look.fonts);
 /// Its only pack.
 const PACK: &str = "paper";
 /// What the pictures of one theme weigh together at most, as `svg::check` counts.
