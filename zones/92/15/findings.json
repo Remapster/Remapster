@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "92/15",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -24,5 +24,43 @@
    "summary": "The map follows its original and changes it only where the game differs: the west tunnel ends at a barricade, and the two east ways run on to doors and passages to 92/0. No fault found. Whether players can get into the west part cannot be settled from this map's data; see the report."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7/d4",
+   "box": [
+    1036,
+    914,
+    1124,
+    942
+   ],
+   "ids": [
+    "wall-2",
+    "wall-1",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "wall-2 closes the west tunnels' east end, where the tunnel goes on",
+   "text": "wall-2 turns down at x=1088 and shuts the tunnel, so it reads as a dead end in rock. The game map draws it open there: its sides run on to about x=1100 and the floor fades out by about x=1115. In 3D (mg view 92 15 --at 1080,928 --yaw 90 --height -24 --of zone) a barred gate with a keyhole stands at x=1088, and the same tunnel goes on behind it, bends south near x=1180 and reaches a chamber at about (1181, 993). No map of the zone draws that part, and the game map does not either, so it need not be drawn. Right looks like the other open ends of this map (E-01, E-02, E-03): wall-2 ends at (1088, 922) without the piece across to (1088, 934), and a short piece of floor in context runs on from x=1088 to about x=1120, between y=922 and y=934, for compose to fade. A gate that opens by a key is an opening (R-07). If your brief says this gate is closed for good in this zone, as on an alternate (E-11), say so in your reply: then the wall is right.",
+   "status": "open"
+  }
+ ]
 }
