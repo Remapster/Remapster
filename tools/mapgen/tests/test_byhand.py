@@ -131,6 +131,17 @@ class Decor(unittest.TestCase):
         self.assertEqual(shapes(B.keep_decor(self.old, decor(docks=[('pier', 100, ''), ('hut', 50, '')]))[0])[:4],
                          [('docks', 'pier', 100, None), ('docks', 'tower', 400, '1'), ('docks', 'crane', 500, 'removed'), ('docks', 'hut', 50, None)])
 
+    def test_a_shape_by_hand_stands_where_it_was_put(self):
+        """An agent's file that has it elsewhere: in its area again, beside the neighbour that is still there."""
+        old = decor(docks=[('a', 1, ''), ('b', 2, ''), ('c', 3, MINE), ('d', 4, '')], market=[('e', 5, '')])
+        for new, want in ((dict(docks=[('c', 3, ''), ('a', 1, ''), ('b', 2, ''), ('d', 4, '')]), 'abcd'),
+                          (dict(docks=[('a', 1, ''), ('b', 2, ''), ('d', 4, '')], market=[('e', 5, ''), ('c', 3, '')]), 'abcde'),
+                          (dict(docks=[('c', 3, ''), ('a', 1, ''), ('d', 4, '')]), 'acd'), (dict(docks=[('d', 4, ''), ('c', 3, '')]), 'cd'),
+                          (dict(docks=[('a', 1, ''), ('b', 2, ''), ('new', 9, ''), ('c', 3, MINE), ('d', 4, '')]), ['a', 'b', 'new', 'c', 'd'])):
+            got = shapes(B.keep_decor(old, decor(**new))[0])
+            self.assertEqual([s[1] for s in got], list(want))
+            self.assertIn(('docks', 'c', 3, '1'), got)
+
     def test_the_marks_in_every_form_of_the_file(self):
         """The fixed layout of a patch, the sandbox's text, compose and svgq: a removed shape is in the file and nowhere else."""
         self.assertEqual(shapes(P.layout(self.old)), shapes(self.old))

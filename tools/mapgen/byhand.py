@@ -96,8 +96,23 @@ def _text(root):
     return etree.tostring(root, encoding='unicode') + '\n'
 
 
+def _place(e, dest):
+    """((the one before, the one after) a shape in its group, of those that the group `dest` of the other file has too, None for none;
+    whether it stands in `dest` beside one of the two already)."""
+    ids = [x.get('id') for x in dest if isinstance(x.tag, str)]
+    olds = [x.get('id') for x in e.getparent() if isinstance(x.tag, str)]
+    both, name = set(ids) & set(olds) - {None}, e.get('id')
+
+    def beside(row):
+        row = [i for i in row if i in both or i == name]
+        n = row.index(name)
+        return row[n - 1] if n else None, row[n + 1] if n + 1 < len(row) else None
+    want = beside(olds)
+    return want, name in ids and any(a == b for a, b in zip(beside(ids), want))
+
+
 def keep_decor(old, new):
-    """The same for the text of a decor.svg: (the text, [lines]). A shape that is missing comes back after the one that it lay over."""
+    """The same for the text of a decor.svg: (the text, [lines]). A shape stands again in its area, beside the neighbours that it had."""
     if SHAPE not in old and SHAPE not in new:
         return new, []
     was, root = _root(old), _root(new)
@@ -106,23 +121,26 @@ def keep_decor(old, new):
     mine, said = {e.get('id'): e for e in _marked(was) if e.get('id')}, []
     at = {e.get('id'): e for e in root.iter() if isinstance(e.tag, str) and e.get('id')}
     for i, e in mine.items():
-        here, twin = at.get(i), copy.deepcopy(e)
-        if here is not None and _same(here, e):
+        here, twin, group = at.get(i), copy.deepcopy(e), e.getparent()
+        dest = at.get(group.get('id'))
+        if dest is None:                          # its area went too
+            dest = at[group.get('id')] = etree.SubElement(root, group.tag, dict(group.attrib))
+        (before, after), well = _place(e, dest)
+        if well and _same(here, e):
             continue
-        if here is not None:
+        if well:
             twin.tail = here.tail
             here.getparent().replace(here, twin)
         else:
-            group = e.getparent()
-            dest = at.get(group.get('id'))
-            if dest is None:                      # its area went too
-                dest = etree.SubElement(root, group.tag, dict(group.attrib))
-                at[group.get('id')] = dest
-            below = next((at[p.get('id')] for p in e.itersiblings(preceding=True) if p.get('id') in at), None)
-            if below is not None and below.getparent() is dest:
-                below.addnext(twin)
+            if here is not None:
+                here.getparent().remove(here)
+            if before is not None:
+                at[before].addnext(twin)
+            elif after is not None:
+                at[after].addprevious(twin)
             else:
                 dest.insert(0, twin)
+            twin.tail = e.tail
         at[i] = twin
         said.append(f'`{i}`: an editor ' + ('removed this shape, so it stays out' if e.get(SHAPE) == REMOVED else 'made this shape, so it stands again as it was'))
     others = [e for e in root.iter() if isinstance(e.tag, str) and e.get(SHAPE) and not any(a.get('id') in mine for a in (e, *e.iterancestors()))]

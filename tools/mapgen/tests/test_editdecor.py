@@ -6,12 +6,14 @@ import json
 import os
 import random
 import re
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from lxml import etree
 
-from tools.mapgen import compose, editdecor as E, editdoc, layout as LY, svgpatch, svgread as SR
+from tools.mapgen import alternate, compose, editdecor as E, editdoc, layout as LY, svgpatch, svgread as SR
 from tools.mapgen.bundle import Bundle
 
 DRAWING = LY.prepared('', []).replace('</svg>', '''<g id="docks" data-name="Docks">
@@ -175,10 +177,86 @@ class DecorTests(unittest.TestCase):
         self.assertEqual((now['pond.hill'], now['pond.docks']), ('hill', 'hill'))
         self.assertEqual(self.drawn()['water'], ['water.docks', 'pond.hill', 'pond.docks'])
 
-    def test_the_order_moves_lines_and_changes_none(self):
-        got = self.save(lambda items, _: items.insert(1, items.pop(2)))
-        self.assertEqual(sorted(x[2:] for x in got if x[0] == '-'), sorted(x[2:] for x in got if x[0] == '+'))
-        self.assertEqual(self.drawn()['decorations'], ['tree-1', 'racks'])
+    def commit(self):
+        for a in (['init', '-q'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'x']):
+            subprocess.run(['git', '-C', self.b.repo, *a], check=True, capture_output=True)
+
+    def marks(self):
+        root = etree.fromstring(self.data()['decor.svg'])
+        return {e.get('id'): e.get('data-by-hand') for e in root.iter() if isinstance(e.tag, str) and e.get('data-by-hand')}
+
+    def test_only_the_shape_that_was_moved_gets_the_mark(self):
+        many = [{**copy.deepcopy(POND), 'id': f'p{n}', 'area': 'hill'} for n in range(6)]
+        self.save(lambda items, _: items.extend(many))
+        self.put('decor.svg', self.data()['decor.svg'].decode().replace(' data-by-hand="1"', ''))
+        start = self.data()['decor.svg'].decode()
+        for frm, to in ((3, 8), (8, 3), (4, 6), (7, 4)):
+            self.put('decor.svg', start)
+            name = self.state()['decor']['items'][frm]['id']
+            self.save(lambda items, _: items.insert(to, items.pop(frm)))
+            self.assertEqual((self.marks(), self.state()['decor']['items'][to]['id']), ({name: '1'}, name))
+        self.put('decor.svg', start)
+        self.save(lambda items, _: items[2].update(area='hill'))
+        self.assertEqual(self.marks(), {'tree-1': '1'})
+
+    def test_a_shape_that_is_again_as_in_git_has_no_mark(self):
+        self.commit()
+        first = self.data()
+        change = lambda items: items[2]['attrs'].update(x='140')
+        there = lambda items: items[2]['attrs'].update(x='100')
+        for do, undo in ((lambda items, _: change(items), lambda items, _: there(items)),
+                         (lambda items, gone: gone.append(items.pop(1)), lambda items, gone: items.insert(1, gone.pop())),
+                         (lambda items, _: items.insert(0, items.pop(2)), lambda items, _: items.append(items.pop(0))),
+                         (lambda items, _: items[0].update(area='hill'), lambda items, _: items.insert(0, {**items.pop(), 'area': 'docks'})),
+                         (lambda items, _: items.append(copy.deepcopy(POND)), lambda items, gone: gone.append(items.pop()))):
+            self.save(do)
+            self.assertEqual(len(self.marks()), 1)
+            self.save(undo)
+            self.assertEqual(self.data()['decor.svg'].decode(), first['decor.svg'].decode())
+
+    def test_a_removed_one_says_what_it_stood_after(self):
+        self.save(lambda items, gone: gone.extend([items.pop(0), items.pop(0)]))
+        self.assertEqual([(i['id'], i['after']) for i in self.state()['decor']['removed']], [('water.docks', None), ('racks', 'water.docks')])
+        self.assertEqual(self.save(lambda _, gone: [i.update(after='nobody') for i in gone]), [])
+        self.assertEqual(self.save(lambda _, gone: [i.pop('after') for i in gone]), [])
+
+    def test_no_id_becomes_double(self):
+        self.put('decor.svg', self.data()['decor.svg'].decode().replace('<circle class', '<circle id="wheel" class'))
+        twin = lambda items: {**copy.deepcopy(items[1]), 'id': 'racks-2'}
+        with self.assertRaisesRegex(editdoc.Wrong, 'The id wheel would be there twice, in racks and racks-2'):
+            self.save(lambda items, _: items.append(twin(items)))
+        with self.assertRaisesRegex(editdoc.Wrong, 'the drawing has the id floor-1'):
+            self.save(lambda items, _: items.append({**twin(items), 'inside': '<path id="floor-1" class="rm-s-decoration" d="M1,1 L2,2"/>'}))
+        for old in ('id="tree-1"', 'id="racks"'):                       # a file that has them already: of a part, and of a shape
+            self.put('decor.svg', self.data()['decor.svg'].decode().replace(old, 'id="wheel"' if 'tree' in old else 'id="water.docks"'))
+            self.assertEqual(self.save(lambda *_: None), [])
+            self.assertEqual(len(self.save(lambda items, _: items[0]['attrs'].update(d=f'M10,20 L30,{len(old)} L10,40 Z'))), 2)
+
+    def test_an_alternate_s_marks_and_patch(self):
+        """Its file is not in git: what was committed comes from its patch. All undone gives the same bytes, so the same patch."""
+        path = sorted(glob.glob('zones/*/*/alternate.patch'))[0]
+        b = Bundle('/'.join(path.replace(os.sep, '/').split('/')[1:3]))
+        first = alternate._build(b, alternate.parse(subprocess.run(['git', 'show', f'HEAD:{path}'], check=True, capture_output=True).stdout), 'decor.svg')
+
+        def save(text, change):
+            data = {'decor.svg': text.encode()}
+            decor = json.loads(json.dumps(E.load(b, data)))['decor']
+            change(decor['items'], decor['removed'])
+            with mock.patch.object(E, '_ids', return_value=set()):        # its drawing.svg is not in git either
+                new = E.save(b, data, {'decor': decor}).get('decor.svg', text.encode()).decode()
+            self.assertEqual(svgpatch.layout(new), new)
+            old, to = (svgpatch.layout(s, wrap=True) for s in (first, new))
+            patch = svgpatch.hunks(svgpatch.make(old, to, 'a', 'b')).get('b', [])
+            self.assertEqual(svgpatch.layout(svgpatch.apply(old, patch)), new)
+            return new
+        items = E.load(b, {'decor.svg': first.encode()})['decor']['items']
+        n = next(n for n in range(len(items) - 1) if items[n]['area'] == items[n + 1]['area'])
+        swap = lambda items, _: items.insert(n, items.pop(n + 1))
+        for do, undo in ((swap, swap), (lambda items, gone: gone.append(items.pop(n)), lambda items, gone: items.insert(n, gone.pop())),
+                         (lambda items, _: items.append({**copy.deepcopy(POND), 'area': items[-1]['area']}), lambda items, _: items.pop())):
+            new = save(first, do)
+            self.assertEqual(new.count('data-by-hand') - first.count('data-by-hand'), 1)
+            self.assertEqual(save(new, undo), first)
 
     def test_removed_stays_where_it_was_and_comes_back(self):
         said = self.save(lambda items, gone: gone.append(items.pop(0)))

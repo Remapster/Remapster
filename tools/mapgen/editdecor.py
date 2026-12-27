@@ -2,8 +2,9 @@
 
 A part of the editor's state, as editdoc.PARTS wants it: `files`, `keys`, `load` and `save`. `Split` finds where each element of the
 file begins and ends, so `save` puts the file together from its own bytes: an item that nobody changed keeps them, and a changed one gets
-a new line at the same place. What a person made or changed has data-by-hand="1". What a person removed stays in the file, hidden
-(layout.BY_HAND), and no item is ever dropped: one that the state does not name at all counts as removed.
+a new line at the same place. What a person made, changed or put elsewhere in the order has data-by-hand="1"; what is again as it was
+committed has git's own line. What a person removed stays in the file, hidden (layout.BY_HAND), and one that the state does not name at
+all counts as removed. Only what a person made and never committed leaves the file.
 
 `check` lets through what the decorator may draw and compose knows, and nothing else. `stencils` and `kinds` are what the page offers: those
 that finished maps use. The positions in the state are the file's own, px of the 2048 px map.
@@ -12,11 +13,13 @@ import json
 import math
 import os
 import re
+import subprocess
+from types import SimpleNamespace
 from xml.parsers import expat
 
 from lxml import etree
 
-from . import editdoc
+from . import alternate, editdoc
 from . import layout as LY
 from . import svgpatch
 from .layout import BY_HAND, NS, REMOVED, SIZE
@@ -117,12 +120,12 @@ def _bare_xml(e):
     return re.sub(rf' xmlns(:\w+)?="({NS}|{LY.XLINK})"', '', etree.tostring(e, encoding='unicode')).replace('xlink:href=', 'href=')
 
 
-def _item(e, area, n):
+def _item(e, area, name):
     attrs = {k.removeprefix(XLINK): v for k, v in e.attrib.items() if k not in ('id', 'data-layer', BY_HAND) and not k.removeprefix(XLINK).startswith('{')}
     if e.get(BY_HAND) == REMOVED:
         attrs.pop('display', None)
     inside = ''.join([(e.text or ''), *map(_bare_xml, e)]).strip() if len(e) else None
-    return {'id': e.get('id') or f'shape-{n}', 'area': area, 'layer': e.get('data-layer') or 'decorations', 'tag': LY.local(e), 'attrs': attrs, 'inside': inside}
+    return {'id': name, 'area': area, 'layer': e.get('data-layer') or 'decorations', 'tag': LY.local(e), 'attrs': attrs, 'inside': inside}
 
 
 def _blank(bundle):
@@ -136,27 +139,77 @@ def _blank(bundle):
 
 
 def _read(data):
-    """(the root, its areas for the state, [(item, whether it is removed)] in the order of the file)."""
+    """(whether it is in px, its areas for the state, [row] in the order of the file). A row: `item`; `mark`, its data-by-hand; `text`, its
+    bytes; `lead`, what stands before it. A second area or shape of an id gets another one here, so that a file with such can be saved."""
     try:
         root = etree.fromstring(data, etree.XMLParser(resolve_entities=False, no_network=True, huge_tree=True))
     except etree.XMLSyntaxError as e:
         raise editdoc.Wrong(f'decor.svg cannot be read: {e}') from None
-    rows, areas = [], []
-    for g, els in _elements(root):
-        areas.append({'id': g.get('id'), 'name': g.get('data-name') or g.get('id')})
-        rows += [(_item(e, g.get('id'), len(rows) + n), e.get(BY_HAND) == REMOVED) for n, e in enumerate(els)]
-    return root, areas, rows
+    rows, areas, used = [], [], {'area': set(), 'shape': set()}
+
+    def own(what, name):
+        base, n = name or what, 1 if name else 0
+        while name in used[what] or not name:
+            n += 1
+            name = f'{base}-{n}'
+        used[what].add(name)
+        return name
+    for (g, els), (inside, _, spans) in zip(_elements(root), Split(data).areas):
+        areas.append({'id': own('area', g.get('id')), 'name': g.get('data-name') or g.get('id')})
+        for e, (a, b), before in zip(els, spans, [inside, *(b for _, b in spans)]):
+            rows.append(SimpleNamespace(item=_item(e, areas[-1]['id'], own('shape', e.get('id'))), mark=e.get(BY_HAND), text=data[a:b], lead=data[before:a]))
+    return LY.is_px(root), areas, rows
+
+
+def _in_git(bundle):
+    """(areas, {id: row}) of the decor.svg that was committed, an alternate's from its patch: a shape that is again as there was not changed
+    by anybody. None where there is no telling."""
+    git = lambda *a: subprocess.run(['git', '-C', bundle.repo, *a], capture_output=True, stdin=subprocess.DEVNULL)
+    show = lambda name: git('show', f'HEAD:zones/{bundle.map}/{name}')
+    if git('rev-parse', '--verify', 'HEAD').returncode:
+        return None
+    try:
+        patch, own = show(alternate.PATCH), show('decor.svg')
+        if patch.returncode and own.returncode:
+            return [], {}
+        data = own.stdout if patch.returncode else alternate._build(bundle, alternate.parse(patch.stdout), 'decor.svg').encode('utf-8')
+        _, areas, rows = _read(data)
+        return areas, {r.item['id']: r for r in rows}
+    except (SystemExit, ValueError, editdoc.Wrong):
+        return None
 
 
 def load(bundle, data):
-    """{'decor': {'areas', 'items', 'removed'}}; {} for a decor.svg in the layout of before SPEC 25, which the editor does not change."""
+    """{'decor': {'areas', 'items', 'removed'}}; {} for a decor.svg in the layout of before SPEC 25, which the editor does not change.
+    A removed one also has `after`: the id of what it stands after in its area, removed or not, None for the first."""
     data = data['decor.svg'] or _blank(bundle)
     if data is None:
         return {}
-    root, areas, rows = _read(data)
-    if not LY.is_px(root):
+    px, areas, rows = _read(data)
+    if not px:
         return {}
-    return {'decor': {'areas': areas, 'items': [i for i, gone in rows if not gone], 'removed': [i for i, gone in rows if gone]}}
+    before = [None, *(r.item for r in rows)]
+    after = lambda r, p: p['id'] if p and p['area'] == r.item['area'] else None
+    return {'decor': {'areas': areas, 'items': [r.item for r in rows if r.mark != REMOVED],
+                      'removed': [{**r.item, 'after': after(r, p)} for r, p in zip(rows, before) if r.mark == REMOVED]}}
+
+
+def _moved(ids, ref, stirred):
+    """Which of `ids` stand elsewhere among each other than in `ref`: the fewest that explain the order, and of two that could have
+    passed each other the one in `stirred`."""
+    at = {i: n for n, i in enumerate(ref)}
+    ids = [i for i in ids if i in at]
+    if all(at[a] < at[b] for a, b in zip(ids, ids[1:])):
+        return set()
+    best = []                                     # the heaviest rising chain that ends at each: (weight, the one before)
+    for n, i in enumerate(ids):
+        w, prev = max(((best[k][0], k) for k in range(n) if at[ids[k]] < at[i]), default=(0, None))
+        best.append((w + len(ids) + (i not in stirred), prev))
+    n, stay = max(range(len(ids)), key=lambda k: best[k][0]), set()
+    while n is not None:
+        stay.add(ids[n])
+        n = best[n][1]
+    return set(ids) - stay
 
 
 def save(bundle, data, state):
@@ -164,62 +217,103 @@ def save(bundle, data, state):
     decor, old = state.get('decor'), data['decor.svg'] or _blank(bundle)
     if not decor or old is None:
         return {}
-    root, areas, rows = _read(old)
-    split, was = Split(old), {i['id']: (i, gone) for i, gone in rows}
-    for what, ids in (('areas', [a['id'] for a in areas]), ('shapes', [i['id'] for i, _ in rows])):
-        if len(set(ids)) < len(ids):
-            raise editdoc.Wrong(f'decor.svg has two {what} with the id {next(i for i in ids if ids.count(i) > 1)}: correct that first.')
-    text, at = {}, {}                             # {id: the bytes of the element}, {id: what stands before it}
-    spans = [(a, b, before) for inside, _, els in split.areas for (a, b), before in zip(els, [inside, *(b for _, b in els)])]
-    for (i, _), (a, b, before) in zip(rows, spans):
-        text[i['id']], at[i['id']] = old[a:b], old[before:a]
+    _, areas, rows = _read(old)
+    was, split = {r.item['id']: r for r in rows}, Split(old)
     names = {a['id']: a['name'] for a in [*areas, *decor.get('areas', [])]}
     order = {a['id']: [] for a in areas}
-    drawn, seen, there = None, set(), []
+    drawn, items, changed = None, {}, set()
     for i in decor.get('items', []):
-        i = {**i, 'inside': i.get('inside') or None}
-        if i.get('id') in seen:
-            raise editdoc.Wrong(f'Two shapes have the id {i["id"]}.')
-        seen.add(i.get('id'))
-        before = was.get(i.get('id'))
-        if before is None or before[1] or i != before[0]:
+        i = _plain(i)
+        name = i.get('id')
+        if name in items:
+            raise editdoc.Wrong(f'Two shapes have the id {name}.')
+        r = was.get(name)
+        if r is None or r.mark == REMOVED or i != r.item:
             wrong = check(i)
-            if before is None and not wrong:
+            if not wrong:
                 drawn = _ids(bundle) if drawn is None else drawn
-                wrong = [f'the drawing has the id {i["id"]} already.'] if i['id'] in drawn else []
+                wrong = [f'the drawing has the id {s} already.' for s in _own_ids(i) - (_own_ids(r.item) if r else set()) if s in drawn]
             if wrong:
-                raise editdoc.Wrong(f'The shape {i.get("id")}: {wrong[0]}')
+                raise editdoc.Wrong(f'The shape {name}: {wrong[0]}')
             if i.get('area') not in names:
                 i['area'], names[i['area']] = nearest(bundle, i) or (areas[0]['id'], areas[0]['name']) if areas else ('by-hand', 'By hand')
                 order.setdefault(i['area'], [])
-                i['area'] = max([i['area'], *_under(i, there)], key=list(order).index)
-            text[i['id']] = _line(i, {BY_HAND: '1'})
-        order.setdefault(i['area'], []).append(i['id'])
-        there.append(i)
-    gone = {i.get('id'): i for i in decor.get('removed', [])}
+                i['area'] = max([i['area'], *_under(i, items.values())], key=list(order).index)
+            changed.add(name)
+        order.setdefault(i['area'], []).append(name)
+        items[name] = i
+    text, moved = {r.item['id']: r.text for r in rows}, set()
+    stirred = changed | {i for i, r in was.items() if r.mark}
+    for a, ids in order.items():
+        here = _moved(ids, [r.item['id'] for r in rows if r.item['area'] == a], stirred)
+        moved |= here | ({i for i in ids if was.get(i) and was[i].mark} if here else set())       # one by hand may be where git has it now
+    removed = [r for r in rows if r.item['id'] not in items]
+    git = _in_git(bundle) if changed or moved or any(r.mark != REMOVED for r in removed) else None
+    git_areas, there = git or ([], {})
+    for a, ids in order.items():
+        elsewhere = _moved(ids, [i for i, r in there.items() if r.item['area'] == a], stirred | moved)
+        for i in ids:
+            if i not in changed | moved:
+                continue
+            g = there.get(i)
+            if g and g.mark != REMOVED and i not in elsewhere and _same(items[i], g.item):
+                text[i] = g.text
+            elif i in changed or was[i].mark != '1':
+                text[i] = _line(items[i], {BY_HAND: '1'})
+    gone = {i.get('id'): _plain(i) for i in decor.get('removed', [])}
     last = {}                                     # what is removed stays after what it stood after
-    for i, was_gone in rows:
-        if i['id'] not in seen:
-            now = {**gone.get(i['id'], i), 'area': i['area']}
-            if not was_gone or now != i:
-                text[i['id']] = _line(now if not check(now) else i, HIDDEN)
-            ids, prev = order[i['area']], last.get(i['area'])
-            ids.insert(ids.index(prev) + 1 if prev in ids else 0, i['id'])
-        last[i['area']] = i['id'] if i['id'] in order[i['area']] else last.get(i['area'])
-    out, pos = [], 0
+    for r in rows:
+        name, a = r.item['id'], r.item['area']
+        if name not in items:
+            g, now = there.get(name), {**gone.get(name, r.item), 'area': a}
+            if r.mark == '1' and git and not g:   # a person made it and nobody else has it
+                continue
+            if r.mark != REMOVED or now != r.item:
+                now = r.item if check(now) else now
+                text[name] = g.text if g and g.mark == REMOVED and _same(now, g.item) else _line(now, HIDDEN)
+            ids = order[a]
+            ids.insert(ids.index(last[a]) + 1 if a in last else 0, name)
+        if name in order[a] and name not in moved:
+            last[a] = name
+    out, pos, lead = [], 0, {r.item['id']: r.lead for r in rows}
+    kept = {a['id'] for a in git_areas}
     for a, (inside, close, els) in zip(areas, split.areas):
-        ids, head = order.pop(a['id'], []), old[pos:inside]
-        new = b''.join(at.get(i, b'\n') + text[i] for i in ids) + old[els[-1][1] if els else inside:close]
+        ids, head = order.pop(a['id']), old[pos:inside]
+        new = b''.join(lead.get(i, b'\n') + text[i] for i in ids) + old[els[-1][1] if els else inside:close]
         if ids and head.endswith(b'/>'):          # as Inkscape writes an empty group
             head, new = head[:-2] + b'>', new + b'\n</g>'
-        out += [head, new]
         pos = close
+        if els and not ids and git and a['id'] not in kept:       # an area that was made for what is no longer there
+            head, new = head[:head.rindex(b'<g')], b''
+            pos = old.index(b'>', close) + 1 + (old[old.index(b'>', close) + 1:][:1] == b'\n')
+        out += [head, new]
     out.append(old[pos:split.close])
     for a, ids in order.items():
         if ids:
             out.append(f'<g id="{a}" data-name="{LY._attr(names[a])}">\n'.encode() + b''.join(text[i] + b'\n' for i in ids) + b'</g>\n')
     new = b''.join([*out, old[split.close:]])
-    return {} if new == old else {'decor.svg': new}
+    if new == old:
+        return {}
+    double = [i for i in svgpatch.twice(new) if i not in svgpatch.twice(old)]
+    if double:
+        who = [i for i in items if double[0] in _own_ids(items[i])]
+        raise editdoc.Wrong(f'The id {double[0]} would be there twice, in {" and ".join(who)}. A copy needs ids of its own, its parts too.')
+    return {'decor.svg': new}
+
+
+def _plain(i):
+    """An item as `_read` has it, whatever else the page keeps with it."""
+    return {**{k: v for k, v in i.items() if k != 'after'}, 'inside': i.get('inside') or None}
+
+
+def _own_ids(i):
+    """The ids of an item and of its parts."""
+    return {i['id'], *re.findall(r'\sid="([^"]*)"', i['inside'] or '')}
+
+
+def _same(a, b):
+    """Whether two items are drawn the same in the same area, however their numbers are written."""
+    return a['area'] == b['area'] and _line(a, {}) == _line(b, {})
 
 
 def _ids(bundle):
