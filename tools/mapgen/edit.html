@@ -455,7 +455,7 @@ async function load(t) {
       doc.draft = null; changed(t);
       if (t.dirty) note(`${shortName(mapOf(t.map))}: your unsaved changes are back.`);
     }
-    for (const p of doc.problems || []) note(p, { bad: true });
+    for (const p of doc.problems || []) note(`${shortName(mapOf(t.map))}: ${p}`, { bad: true });
     if (doc.draft) {
       const state = { ...doc.draft.state };
       for (const k of ['remarks', 'decor']) if (!(k in state) && k in doc.base.state && !doc.behind.length) state[k] = doc.base.state[k];      // of an editor that did not know them
@@ -681,6 +681,13 @@ function boxOf(d) {
   }
   return box;
 }
+// The drawing that a move of an entry begins from. During a drag the server draws what is moved already, and steps that began from that
+// would add up: so it is the same one for as long as the entry is the same object.
+const begun = new WeakMap();
+function begin(t, e) {
+  if (!begun.has(e)) begun.set(e, drawn.get(e) || shownOf(t, e)?.d);
+  return begun.get(e);
+}
 const said = (t, e) => typeof e.label?.text === 'string' ? e.label.text : shownOf(t, e)?.d.says ?? '';
 
 // ---- the view: zoom, pan, layers ---------------------------------------------------------------------------------------------
@@ -844,6 +851,7 @@ function setLook(e, k, v) {
   return Object.keys(look).length ? { ...e, look } : without(e, 'look');
 }
 function shiftText(e, d, by) {                           // the text moves; the anchor stays when something begins there
+  if (!by[0] && !by[1]) return e;
   if (pinned(e)) return setLabel(e, { offset: add(e.label.offset || [0, 0], by).map(r2) });
   return { ...e, anchor: { ...without(e.anchor || {}, 'world'), map: add(anchorOf(e, d), by).map(r2) } };
 }
@@ -860,6 +868,11 @@ function geomOf(e, s) {
 function oneGeom(t, k) {
   const { v, d } = t.shown[k], now = t.state[k], ratio = (now.size ?? d.size) / (v.size ?? d.size), at = now.at || d.at;
   return { at, ratio, turn: 0, size: d.size * ratio, box: d.box.map((x, i) => at[i % 2] + (x - d.at[i % 2]) * ratio) };
+}
+function stand(t, k, v) {                                  // where a banner or compass stands before it is moved, and the side it is set by: `at` alone would centre it
+  const auto = drawnBy(t, k);
+  const side = v.place ? v.place.match(/left|right/)?.[0] : !v.at && auto.align;
+  return { at: v.at || drawn.get(v)?.at || auto.at || t.shown[k].d.at, ...(k === 'title' && { align: v.align || side || 'center' }) };
 }
 const corners = (g, pad = 0) => { const [a, b, c, d] = g.box; return [[a - pad, b - pad], [c + pad, b - pad], [c + pad, d + pad], [a - pad, d + pad]].map(p => turned(p, g.at, g.turn)); };
 const centre = g => turned([(g.box[0] + g.box[2]) / 2, (g.box[1] + g.box[3]) / 2], g.at, g.turn);
@@ -895,7 +908,7 @@ KINDS.label = {
     });
     return line?.id;
   },
-  move: (state, t, id, dx, dy) => change(state, id, e => shiftText(e, shownOf(t, entry(t, id))?.d, [dx, dy])),
+  move: (state, t, id, dx, dy) => change(state, id, e => shiftText(e, begin(t, entry(t, id, state)), [dx, dy])),
   handles(t, id) {
     const e = entry(t, id), s = shownOf(t, e);
     if (!s) return [];
@@ -990,14 +1003,18 @@ for (const k of ONES) KINDS[k] = {                       // the title and the co
   grid: k === 'compass' ? t => oneGeom(t, k).at : null,
   geom: t => t.state[k] && t.shown[k] ? oneGeom(t, k) : null,
   hit(t, p, tol) { const g = this.geom(t); return g && inBox(g, p, tol / 2) ? '' : undefined; },
-  move: (state, t, id, dx, dy) => ({ ...state, [k]: { ...state[k], at: add(state[k].at || t.shown[k].d.at, [dx, dy]).map(r2) } }),
+  move(state, t, id, dx, dy) {
+    if (!dx && !dy) return state;
+    const from = stand(t, k, state[k]);
+    return { ...state, [k]: { ...state[k], ...from, at: add(from.at, [dx, dy]).map(r2) } };
+  },
   handles(t) {
     const g = this.geom(t);
     return g ? corners(g, PAD / tab.view.z).map((p, i) => ({ k: 'size', i, p, look: 'square', cur: i % 2 ? 'nesw-resize' : 'nwse-resize', tip: 'Drag to change the size' })) : [];
   },
   drag(state, t, id, hd, from, to) {
     const size = r2(clamp(hd.g.size * dist(add(hd.p, sub(to, from)), hd.g.at) / dist(hd.p, hd.g.at), .3, 2));
-    return { ...state, [k]: { ...state[k], at: state[k].at || hd.g.at, size } };
+    return { ...state, [k]: { ...state[k], ...stand(t, k, state[k]), size } };
   },
   remove: state => ({ ...state, [k]: { ...state[k], hidden: true } }),
   panel: t => onePanel(t, k),
@@ -1176,7 +1193,9 @@ function drag(g) {
       const p = add(g.hd.p, sub(to, g.from).map(Math.round)), s = snap([...p, ...p], g.marks ||= marksOf(tab, [], g.hd.near));
       g.lines = s.lines; to = add(g.from, sub(add(p, s.by), g.hd.p));
     }
-    live(tab, k.drag(g.state, tab, id, g.hd, g.from, to, g.ev));
+    const back = dist(to, g.from) < .005;                // where it was: no change
+    if (back && g.hd.k === 'mid') tab.node = null;
+    live(tab, back ? g.state : k.drag(g.state, tab, id, g.hd, g.from, to, g.ev));
   } else if (g.type === 'frame') {
     const box = round([[...g.from, ...g.from], [...g.to, ...g.to]]);
     tab.sel = [...new Set([...g.was, ...allKeys(tab).filter(key => { const [K, id] = kindOf(key); return K.inFrame ? K.inFrame(tab, id, box) : overlaps(K.geom(tab, id), box); })])];
@@ -1854,7 +1873,7 @@ const inItem = (i, p, tol) => {
 };
 const middleOf = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
 KINDS.item = {
-  tip: 'Drag to move. Double click shows the nodes', loose: true, frame: true,
+  tip: (t, id) => 'Drag to move' + (formOf(item(t, id)).segs ? '. Double click shows the nodes' : ''), loose: true, frame: true,
   ids: t => itemsOf(t.state).map(i => i.id),
   has: (t, id) => shaping(t) && !!item(t, id),
   geom(t, id) {
@@ -2362,7 +2381,11 @@ function pick({ tip, all, get, set, sample, none }) {    // a list to choose fro
 function labelPanel(t, id) {
   const e = () => entry(t, id) || {}, lb = () => e().label || {}, set = (f, merge) => commit(t, change(t.state, id, f), t.sel, merge), K = KINDS.label;
   const text = h('textarea', { cls: 'text', spellcheck: false, tip: 'The text. Enter begins a new line', 'aria-label': 'Text' });
-  text.addEventListener('input', () => { if (text.value.trim()) live(t, change(t.state, id, x => setLabel(x, { text: text.value }))); });
+  text.addEventListener('input', () => {                 // emptied: the text is as it was before
+    const was = t.before && entry(t, id, t.before.state);
+    if (text.value.trim()) live(t, change(t.state, id, x => setLabel(x, { text: text.value })));
+    else if (was) live(t, { ...t.state, labels: t.state.labels.map(x => x.id === id ? was : x) });
+  });
   text.addEventListener('blur', () => { if (t.before) settle(t); panelSync(); });
   text.addEventListener('keydown', ev => { if (ev.key === 'Escape' || ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); $('view').focus(); } });
   sync(() => { const v = said(t, e()); if (document.activeElement !== text && text.value !== v) text.value = v; });
