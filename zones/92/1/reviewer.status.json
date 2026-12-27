@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b6127fee4ee6bf3a2d3860d01e5f3b657a1de6c5",
+      "drawing.svg": "3f1442aab164b1693ecdc67a88286d5e1e58becb",
+      "labels.json": "ae3e85f258821e1fa1d2a3361102c10f7d2e589e",
+      "map.svg": "8a3e7dc3e0ecccdb9544a68ad4582eb05d9f8122"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-7/d3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The bank walls close all eight footbridges at both ends"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "J-7/c2",
+       "severity": "high",
+       "category": "wrong",
+       "title": "Four ramps between the sunken ways and the high ground are closed by the bank walls"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-6/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The end of the north-east covered way lies on the wall of the sunken court"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "F-9/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Four rock stencils in a dungeon"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 high, 2 low, sent back from the cartographer"
+  }
+ ]
+}
