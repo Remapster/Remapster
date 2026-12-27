@@ -1,0 +1,210 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+    "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+    "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+    "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+    "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ramp-passages",
+   "text": "Both ramps climb one turn and go on to map 158/2. The west one ends, open, at y 1216 (height 156), the east one at x 1216 (height 160). The game's data is cut there, so no line is drawn across. The short way past each end lies in context over the foot of the same ramp, so it hardly shows. A link or label for 158/2 is needed at both ends.",
+   "applies_to": {
+    "box": [
+     770,
+     1150,
+     1280,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-mouth",
+   "text": "The corridor goes on here UNDER the last part of the east ramp, 14 yalms above it, to the foot of the ramp. The solid line across the corridor's end is the edge of the upper ramp, as at a bridge (F-07), not a closed way. In the west the data cuts the ramp before it covers the mouth, so that mouth is open. The dashed line on each ramp is the end wall of the lower floor under it.",
+   "applies_to": {
+    "box": [
+     1238,
+     1156,
+     1280,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-core",
+   "text": "The round floor inside each ramp is the low floor (143.4), beside the foot. In the east the ramp covers its opening, so its ring is closed; in the west it is open to the north-west.",
+   "applies_to": {
+    "box": [
+     1194,
+     1194,
+     1238,
+     1238
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-not-on-game-map",
+   "text": "The game map leaves out both ramps and the two corridors that lead to them from the side halls. They are walked floor and are drawn from the data.",
+   "applies_to": {
+    "box": [
+     750,
+     1078,
+     1300,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "alcove-water",
+   "text": "The basin south-east of the great hall has walls but no floor, on purpose: the game map fills it grey-green, the data flags it as water at 140.2, and in 3D it is a dark basin behind a low sill that players do not reach. The brief's table says plain ground. Please fill it as water; if it is judged dry, it needs a floor from me.",
+   "applies_to": {
+    "box": [
+     1110,
+     1108,
+     1176,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift",
+   "text": "The round lift platform, radius about 13 px, lies flush in the floor of the great hall. No line is drawn; it needs its label (E-10).",
+   "applies_to": {
+    "box": [
+     1008,
+     1008,
+     1040,
+     1040
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shaft-ledge-left-out",
+   "text": "The ledge at 112 to 127 and the shaft foot at 79 lie under the hall's floor and lead to maps 158/4 and 158/0. They are left out: the hall covers them and the game map does not show them. The drops reported there belong to them. The hall floor over them is a floor-L1 piece without edges, so that the tone takes the height of the hall and not that of the ledge.",
+   "applies_to": {
+    "box": [
+     964,
+     988,
+     1064,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-north-west-wall",
+   "text": "The wall follows the hall's true wall, which is unbroken in 3D. The game map runs it farther out, and the pocket in the picture is rock of the shaft behind the wall.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1040,
+     1038
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp",
+   "text": "The round platform, 2 yalms up, is open to the south-east where its steps come down between two low walls. The game map draws it as a ring with a small square. Steps for the decorator between the two line ends.",
+   "applies_to": {
+    "box": [
+     794,
+     794,
+     840,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+    "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+    "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+    "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+    "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+   },
+   "outputs": {
+    "drawing.svg": "33342de2a563043d0adba2bb9677124b374ca7b4"
+   }
+  }
+ ]
+}
