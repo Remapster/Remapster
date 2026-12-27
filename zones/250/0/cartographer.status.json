@@ -1,0 +1,312 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2cad5ac5c20d51ce1a3808a73acf0c58254e0b6e",
+    "features.geojson": "8b873cad4564650c1ee17d40b2e66476ad36315b",
+    "frame.json": "9e18c6235e345384f3bb365366137883197f2d8a",
+    "trim.json": "e496833c2fe61411fb04aeff70fa8a409f087218",
+    "walkable.geojson": "471743ad540f72d16733f06a7e15d206718f1ccc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-auction",
+   "text": "The lower ground round this platform is drawn as natural floor. Nobody walks on it; the platform edge above it is a drop. The game map draws the same ring.",
+   "applies_to": {
+    "box": [
+     548,
+     862,
+     680,
+     1026
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rim-quay",
+   "text": "The lower ground round this platform is drawn as natural floor. Nobody walks on it; the platform edge above it is a drop. The game map draws the same ring.",
+   "applies_to": {
+    "box": [
+     842,
+     820,
+     1000,
+     1026
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rim-middle",
+   "text": "The lower ground round this platform is drawn as natural floor. Nobody walks on it; the platform edge above it is a drop. The game map draws the same ring.",
+   "applies_to": {
+    "box": [
+     926,
+     1070,
+     1092,
+     1240
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rim-east",
+   "text": "The lower ground round this platform is drawn as natural floor. Nobody walks on it; the platform edge above it is a drop. The game map draws the same ring.",
+   "applies_to": {
+    "box": [
+     1150,
+     1110,
+     1320,
+     1242
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rim-south",
+   "text": "The lower ground round this platform is drawn as natural floor. Nobody walks on it; the platform edge above it is a drop. The game map draws the same ring.",
+   "applies_to": {
+    "box": [
+     1014,
+     1270,
+     1182,
+     1438
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gold-huts",
+   "text": "The game map fills all seven huts (rooms 505 to 511) with gold, so none has a room outline or a door opening here (R-06). Take the gold shapes from the game map. The same goes for the agency house (928,876), the auction hut (580,892) and the hut by the Village Gate (764,1132).",
+   "applies_to": {
+    "box": [
+     940,
+     912,
+     1308,
+     1424
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "back-floor",
+   "text": "The floor pieces the brief lists behind doors _6y0 and _6y1 are part of the open north-east platform, on the game map too. They are floor there, not rooms.",
+   "applies_to": {
+    "box": [
+     1086,
+     928,
+     1114,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northeast-levels",
+   "text": "The north-east platform, its ramps and the walkway to the middle platform are floor-L1 over the ground at 8.5. That ground ends in a drop to the ground of the middle clearing; its line is dashed under the walkway.",
+   "applies_to": {
+    "box": [
+     1010,
+     898,
+     1196,
+     1092
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pier-gap",
+   "text": "A gap of 3 px, with water in it, parts the west pier from the quay. It is drawn as one wall line, open at its south end where people cross.",
+   "applies_to": {
+    "box": [
+     876,
+     832,
+     884,
+     924
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-tunnel",
+   "text": "This tunnel leaves the auction by a stair and ends in the rock. Nobody reaches it and the game map leaves it out. It is drawn with paler lines (F-03).",
+   "applies_to": {
+    "box": [
+     520,
+     1003,
+     590,
+     1058
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-palisade",
+   "text": "The short built line is the east half of the Village Gate's palisade, as on the game map. The way through is open west of it.",
+   "applies_to": {
+    "box": [
+     800,
+     1148,
+     836,
+     1158
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-landing",
+   "text": "The landing at 12.9 lies 1.1 yalm under the platform at 14, so its edge has a line. The opening at 1197 to 1210 is a short stair. A second small step, about 4 px, at (1214,1145) is not opened.",
+   "applies_to": {
+    "box": [
+     1176,
+     1125,
+     1218,
+     1154
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen in the pictures, left as plain floor: the long flight from the quay to the village at x 861 to 880, y 964 to 1022, across the climb from north to south; the landing's stair at (1204,1147); the porch steps before each hut are under the gold.",
+   "applies_to": {
+    "box": [
+     861,
+     964,
+     880,
+     1022
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore",
+   "text": "The coast runs on under the quay in the data. It is left out there, as on the game map. The four small outlines in the sea are the rocks the game map draws: leave the water out of them. Put water up to the coast line and the edges of the quay and piers.",
+   "applies_to": {
+    "box": [
+     576,
+     576,
+     1344,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2cad5ac5c20d51ce1a3808a73acf0c58254e0b6e",
+    "features.geojson": "8b873cad4564650c1ee17d40b2e66476ad36315b",
+    "frame.json": "9e18c6235e345384f3bb365366137883197f2d8a",
+    "trim.json": "e496833c2fe61411fb04aeff70fa8a409f087218",
+    "walkable.geojson": "471743ad540f72d16733f06a7e15d206718f1ccc"
+   },
+   "outputs": {
+    "drawing.svg": "eacdcf7c0d3cb49bd372032990a03ea3f4b86495"
+   }
+  }
+ ]
+}
