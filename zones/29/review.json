@@ -17,6 +17,17 @@
     "29/1": 2,
     "29/2": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:00Z",
+   "reviewed": {
+    "29/1": "45df1477a22c8c88a94f010521ea9f44833d3926",
+    "29/2": "656a6a7e619cf08211a56c6a9adf2bd913421aa3"
+   },
+   "summary": "The two maps now fit together. 29/1 has floor on the central land only and shows the 16 small islands in pale lines; 29/2 has floor on the islands only and shows the central land in pale lines. The hill lines and the mound south of the central land agree. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -67,7 +78,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The 16 small islands are drawn as reachable floor, but that floor belongs to 29/2",
@@ -79,6 +90,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The 16 islands on 29/1 have no floor and pale lines, with their outlines kept; the central land is as it was. On the cartographer's question: the home point (672,1036) and the geomagnetic fount (428,1328) belong to 29/2. Both px lie on walkable floor there, and 208 and 484 px from the nearest walkable floor on 29/1. No island needs its floor back on 29/1."
     }
    ]
   },
@@ -99,7 +117,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two hill lines south of the central land differ from 29/1 and the game map",
@@ -111,6 +129,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-18 is gone from 29/2, and wall-25 is an arch open to the south with tapered ends, as on the game map and on 29/1."
     }
    ]
   },
@@ -131,7 +156,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The mound and the hill arc have the line of a building",
@@ -143,6 +168,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "mound-ring on 29/2 has the thin, light decoration line, like knoll on 29/1. hill-arc is replaced by wall-29, a pale hill line that tapers at both ends, like wall-17 on 29/1."
     }
    ]
   }
