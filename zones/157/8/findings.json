@@ -41,6 +41,47 @@
     "J-10": "stair's foot and outer ring clean; the free end at 1216,1235 is the open side of the stair"
    },
    "summary": "The eighth floor reads at once: hall, middle block, corridor, round room and four spiral stairs stand as on the game map, with true shapes. Every way is open, every wall joins, and the drops round the stairs have their lines. Only two small blemishes at the fade of the northwest stair are left, both for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:31Z",
+   "reviewed": {
+    "decor.svg": "ea57b3d39e6bcfd68d874483103e4aad03e914f4",
+    "drawing.svg": "f59eb6cd8892fad3d240cd84f054d1c67a5edb6b",
+    "labels.json": "5a8b72056b64d93c227ce41168cf1544ff766212",
+    "map.svg": "b8f610eeec1b779999ee6963e082565971f0d7b9"
+   },
+   "coverage": {
+    "H-3": "the name Eighth Floor stands clear between two grid lines, as on the game map",
+    "H-4": "the tower's outline is paler now, and unbroken",
+    "F-6": "outer wall of the stair runs whole to the hall's wall; the floor and treads go up to the rim, nothing fades",
+    "G-6": "north bay, rim and ring meet cleanly",
+    "F-7": "west bay joins the stair's outer wall; the wall tapers at the stair's top, where the drop runs out",
+    "G-7": "way onto the stair down is open; the ring round the middle is one closed, even line",
+    "H-6": "northeast side of the hall is one smooth arc, as before",
+    "I-6": "stair ring and treads even; ledge-1 closes its top above a 12 yalm drop, as meant",
+    "H-7": "two arcs meet in clean corners; pillars left out as on the game map",
+    "I-7": "hall wall joins the ring; the inner floor is open to the hall",
+    "J-6": "treads run evenly from ring to ring",
+    "J-7": "foot of the stair is open; east bay joins the ring; the shadow at the drop is meant",
+    "I-8": "southeast wall steps in with clean corners; pillars left out as on the game map",
+    "J-8": "east bay ends in one clean arc",
+    "F-8": "southwest bay is one arc with a clean corner",
+    "G-8": "wall steps in with clean corners; pillars left out as on the game map",
+    "F-9": "ring and treads of the southwest stair even and joined",
+    "G-9": "hall wall and stair ring apart and clean",
+    "H-8": "middle block closed all round, slightly bowed as in the data",
+    "H-9": "south bay is one even arc, both corners join",
+    "I-9": "hall wall and the southeast stair's ring apart; treads even",
+    "F-10": "ledge-3 is the top of the stair to 157/9, as meant; ring and treads clean",
+    "G-10": "corridor walls straight and joined to the ring; foot of the stair open",
+    "H-10": "round room open to the corridor on both sides; the grating's ring is gone, the hole is filled to its line",
+    "J-9": "ring and treads of the southeast stair even",
+    "I-10": "corridor joins the ring; foot of the stair open; ledge-2 is the top to 157/9, as meant",
+    "J-10": "foot and outer ring clean; the free end at 1216,1235 is the open side of the stair"
+   },
+   "summary": "All six findings are fixed: the northwest stair has its whole outer wall, the floor's name stands above the tower, the tower's outline steps back, and the ring in the round room is gone. Every way is open and every wall joins. Nothing new was found."
   }
  ],
  "findings": [
@@ -60,7 +101,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A pale strip with a stepped edge is left beside the rim, where the way fades",
@@ -72,6 +113,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the floor of the way is on floor-L0 now and does not fade; it runs evenly up to wall-1, with no strip"
     }
    ]
   },
@@ -91,7 +139,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ring round the stair's middle pales and ends in a square cut just before it joins",
@@ -103,6 +151,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 closes the ring itself; the line has even strength and meets its start at 836,813 with no gap"
     }
    ]
   },
@@ -132,6 +187,13 @@
      "changed": [
       "floor.eighth"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Eighth Floor stands at 1024,417, between two grid lines and clear of the tower's outline"
     }
    ],
    "role": "decorator",
@@ -146,7 +208,7 @@
    "category": "missing",
    "title": "The name Eighth Floor is missing",
    "text": "The game map prints ~Eighth Floor~ under the title, and labels.json of this map is empty. Maps 157/5 and 157/7 have theirs (Fifth Floor, Seventh Floor), so a player who changes maps loses the name of the floor (N-03, Z-01). Right: the label \"Eighth Floor\", type place, centred at x 1024, y about 417, without the tildes, as on 157/5 and 157/7.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -176,6 +238,13 @@
       "wall-tc7a18",
       "wall-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the outer wall runs whole from 775,832 to 830,777 and joins the hall's wall and wall-1; floor and treads go up to the rim, as the game map has the ring"
     }
    ],
    "role": "cartographer",
@@ -194,7 +263,7 @@
    "category": "correctness",
    "title": "The outer wall of the northwest stairs fades out and leaves a gap",
    "text": "Between about (812,780) and (830,777) the round wall of the stairs fades to nothing, so the tower seems open to the outside in the northwest. The stairs coming up from 157/7 run on under this floor, inside a closed wall: 157/7 draws that wall whole here, and so does the game map of this one. 157/5 (northeast) and 157/9 (northeast, southeast and southwest) show the same kind of stairs from above with a closed circle (Z-01). Right: the outer wall runs whole from (775,832) round to (830,777), with floor inside it up to the curved edge wall-1, as on 157/5 and 157/9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -222,6 +291,13 @@
      "changed": [
       "tower-outline"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the outline has data-unreached and is drawn paler; shape and place are as before"
     }
    ],
    "role": "decorator",
@@ -239,7 +315,7 @@
    "category": "design",
    "title": "The tower's outline is at full strength",
    "text": "The line has no data-unreached, so it is twice as strong as on 157/5, 157/6, 157/7 and 157/9, though nobody can reach it (F-03, Z-01). Right: data-unreached=\"1\". Its position is right.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -267,6 +343,13 @@
      "changed": [
       "grating"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the circle is gone, the hole stays and is filled to its line"
     }
    ],
    "role": "decorator",
@@ -284,7 +367,7 @@
    "category": "design",
    "title": "The ring in the south chamber is on this map only",
    "text": "The round floor pattern is in the texture of many round chambers: north on 157/4, 157/5, 157/6, 157/7 and 157/9, for example, and there no map draws it. The north chamber of 157/5 has the same hole in its middle and no ring. The game map shows none either (Z-01). Right: leave out the circle grating; the hole stays.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
