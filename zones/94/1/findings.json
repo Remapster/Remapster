@@ -405,6 +405,19 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The river now ends in a rounded bank at y 1587, as on 94/2, with the bank line round it and no fade. The two bank lines farther south are gone. In 3D the data of 94/2 shows the water closed by rock there. The name Blacktea River keeps the place water-names.json gives it, so it now stands about 150 px south of the river's end.",
+     "changed": [
+      "water.blacktea-river",
+      "bank.blacktea-end",
+      "bank.blacktea-west",
+      "bank.blacktea-east"
+     ]
     }
    ],
    "role": "decorator",
@@ -441,6 +454,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The two posts now stand in the road and end at (1409, 1117) and (1409, 1127), so the arch between them is 10 px wide, as in the texture and the heights.",
+     "changed": [
+      "east-gate-posts"
      ]
     }
    ],
