@@ -1,11 +1,11 @@
-# Review r0 of map 34/15, Grand Palace of Hu'Xzoi
+# Review of map 34/15, Grand Palace of Hu'Xzoi, after the zone review
 
-No findings. I looked at all 59 cells, each beside or against the data.
+F001 is fixed: the five rings are drawn at the px the finding gives, and each lies on the ring of the height map. No new findings. I looked at the 32 cells this review needs; the rings are the only change. I could not compare them with map 34/16 itself, as this sandbox has only this map; I went by the values in F001.
 
-Checks: lint, reach and doors are clean. labels.json is empty, so there was no label or leader to check. `drops` lists 43 spots with no line. By their positions they are the rails and struts in the hexagon rooms and the low blocks at the ends of the alcoves, so I raised none.
+Lint, reach, doors and decor-check are clean. `drops` still lists 43 spots, the same number as in the last review. I took them for rails and struts in the hexagon rooms and low blocks in the alcoves then, and the walls have not changed.
 
 ## For the editors to decide
 
-- **Middle of the five hexagon rooms** (G-4, L-6, D-9, G-12, K-12). In 3D the room looks like an open shaft: the rim slopes down about 2 yalms and a ring hangs over the middle. I left it as plain floor. At the north room, the one I measured, the walkable data has a level disc at 2.4 yalms in the middle, with the rails rising towards it, and only a gap of 2 to 3 px round it. The game map draws all five plain. I could not tell from the data whether players really stand on that disc. If they cannot, the middle should be a pit like the wells (W-12).
-- **Five hexagon rooms that only the game map has** (I-4, D-7, L-8, E-12, I-12). The drawing ends in a short stub there. At L-8 I looked in 3D: a sham door, and nothing behind it in the whole zone. For the other four I rely on the texture and height maps, which show nothing there either, and on the cartographer's handoff. A player who knows the game map will miss these rooms, but F-04 asks for no floor where the data has none.
-- **West open end** (H-10). The brief lists no zone line there, only at the eastern one. It is drawn open and fading, as the game map has it.
+- **Middle of the five hexagon rooms** (G-4, L-6, D-9, G-12, K-12). In 3D the ring hangs over what looks like an open shaft, but the walkable data counts the middle as floor. In the north room, the only one I measured, there is a level disc at 2.4 yalms. The game map draws neither ring nor shaft. If players cannot stand there, the part round the ring should be a pit like the wells (W-12), on 34/16 as well.
+- **Five hexagon rooms that only the game map has** (I-4, D-7, L-8, E-12, I-12). The drawing ends in a short stub. At L-8 I saw in 3D a sham door with nothing behind it; for the other four I went by the texture and height maps and the cartographer's handoff.
+- **West open end** (H-10). The brief lists no zone line there. It is drawn open and fading, as on the game map.

@@ -75,6 +75,52 @@
     "K-13": "only the corner room's edge, clean"
    },
    "summary": "The map shows every hall, corridor, well room and hexagon room of the data in its true place, with all 33 doors open and both middle corridors fading out as on the game map. Walls join, the five wells are filled as pits, and nothing needs a change. The only visible difference from the game map is five hexagon rooms that have no floor in the data."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:38Z",
+   "reviewed": {
+    "decor.svg": "f12ef5a3edff952267a1249145509429b89ab741",
+    "drawing.svg": "12dfc7e7c0e4d65846cef6f4473a7589be20a423",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "54f10af2f73504f2441e91de78f5896d33b7089c"
+   },
+   "coverage": {
+    "G-4": "ring-north-block lies on the ring of the height map, clear of the hexagon's walls",
+    "G-5": "lower half of the ring round and whole, bay and corner room as before",
+    "H-4": "nothing changed here, alcove, bay and well room clean",
+    "H-5": "nothing changed here, well room and side alcoves clean",
+    "G-6": "unchanged, hall's north side with its stubs",
+    "H-6": "unchanged, corridor opens into the middle hall",
+    "L-6": "ring-east-block lies on the ring of the height map, clear of the walls",
+    "L-7": "the ring ends just at the cell's top edge, the corridor below stays open",
+    "K-7": "unchanged, corridor wall and corner room clean",
+    "C-7": "unchanged, alcove and corner room clean",
+    "D-7": "unchanged, bay, alcove and well room clean",
+    "C-8": "unchanged, clean",
+    "D-8": "only the top of ring-west-block reaches in, the way into the hexagon stays open",
+    "E-7": "unchanged, corner room and corridor wall clean",
+    "E-8": "unchanged, clean",
+    "K-8": "unchanged, clean",
+    "L-8": "unchanged, bay ends in the stub at the sham door",
+    "M-7": "unchanged, corner room and alcove clean",
+    "M-8": "unchanged, clean",
+    "D-9": "ring-west-block lies on the ring of the height map, clear of the walls",
+    "F-11": "unchanged, corridor into the block clean",
+    "G-11": "unchanged, clean",
+    "F-12": "unchanged, well room and alcoves clean",
+    "G-12": "ring-south-west-block lies on the ring of the height map, clear of the walls",
+    "J-11": "unchanged, corridor clean",
+    "K-11": "unchanged, clean",
+    "J-12": "unchanged, well room and alcoves clean",
+    "K-12": "ring-south-east-block lies on the ring of the height map, clear of the walls",
+    "F-13": "unchanged, south alcove clean",
+    "G-13": "unchanged, clean",
+    "J-13": "unchanged, south alcove clean",
+    "K-13": "unchanged, clean"
+   },
+   "summary": "All five hexagon rooms now have their ring, in the right place and clear of the walls. Nothing else on the map changed, and nothing new needs a change."
   }
  ],
  "findings": [
@@ -108,6 +154,13 @@
       "ring-south-west-block",
       "ring-south-east-block"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five rings are drawn with r 6, paper fill and building outline at the px the finding gives, and each lies on the ring of the height map. No ring touches a wall."
     }
    ],
    "role": "decorator",
@@ -122,7 +175,7 @@
    "category": "missing",
    "title": "The ring in the five hexagon rooms is on map 34/16 only",
    "text": "Map 34/16 draws a ring in the middle of each hexagon room at the end of a tower's side corridor (ring-north-tower and four more). The same rooms on 34/15 are empty, though the texture shows the same round thing in all five and the 3D view from (912,576) to the west is the same on both maps. One landmark has one drawing on all maps (Z-01). Right: the same circle as on 34/16, rm-f-paper rm-s-building with r 6 on landmarks, at the same px: (890,576), (512,1094), (1536,826), (902,1536), (1414,1536). Also in: G-5, D-9, L-6, G-12, K-12.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
