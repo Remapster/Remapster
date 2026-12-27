@@ -1,6 +1,11 @@
-# Cartographer, 54/11 Arrapago Reef, round r0
+# Cartographer, 54/11 Arrapago Reef, round r1
 
-No remarks and no findings were open.
+No remarks were open. Five findings, all fixed: F001, F003, F004, F006, F007. The answers are in `replies.json`.
+
+- The way past the exit ends at x 728, so the marker at 723,736 lies just past it.
+- Five more rock columns are drawn.
+- The two ways to 54/10 fade out inland, so that the shore between them has no break.
+- These edits were made in the drawing itself (`scratch/r1.py`), not by a new build.
 
 ## How it was drawn
 
@@ -23,5 +28,4 @@ The shrine chamber with its caves, the cave at 936,860, the tunnel under the rid
 - North reef, x 1100 to 1147: the game map draws it as open floor. I found no way in and drew it with pale lines.
 - The island at 864,1250: whether anyone can get there.
 - East coast: true to a few px only.
-- The way west at the exit to Caedarva Mire is drawn to the end of its data, round the bend, which is further than on the game map, so that the marker at 723,736 lies on floor.
 - `svgq finish` still lists many drops without a line. Those I looked at are the sea bed steps, floating wood, low mounds and rocks named above. I did not check each one.
