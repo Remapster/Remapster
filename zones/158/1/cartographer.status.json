@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+    "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+    "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+    "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+    "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "east-mouth",
-   "text": "The corridor goes on here UNDER the last part of the east ramp, 14 yalms above it, to the foot of the ramp. The solid line across the corridor's end is the edge of the upper ramp, as at a bridge (F-07), not a closed way. In the west the data cuts the ramp before it covers the mouth, so that mouth is open. The dashed line on each ramp is the end wall of the lower floor under it.",
+   "text": "The corridor is open into the foot of the east ramp, as in the west (F001). The last part of the ramp passes about 14 yalms over this mouth; its edge is left out on purpose across the opening, as it would read as a wall. The dashed line on each ramp is the end wall of the lower floor under it.",
    "applies_to": {
     "box": [
      1238,
@@ -62,7 +79,7 @@
   },
   {
    "id": "ramp-core",
-   "text": "The round floor inside each ramp is the low floor (143.4), beside the foot. In the east the ramp covers its opening, so its ring is closed; in the west it is open to the north-west.",
+   "text": "The round floor inside each ramp is the low floor (143.4), beside the foot. In the east the ramp lies over its opening, so the inner ring is closed; in the west it is open to the north-west.",
    "applies_to": {
     "box": [
      1194,
@@ -99,7 +116,7 @@
   },
   {
    "id": "alcove-water",
-   "text": "The basin south-east of the great hall has walls but no floor, on purpose: the game map fills it grey-green, the data flags it as water at 140.2, and in 3D it is a dark basin behind a low sill that players do not reach. The brief's table says plain ground. Please fill it as water; if it is judged dry, it needs a floor from me.",
+   "text": "The basin south-east of the great hall has walls but no floor, on purpose: the game map fills it grey-green, the data flags it as water at 140.2, and in 3D it is a dark basin behind a low sill that players do not reach. The brief's table says plain ground. Please fill it as water; if it is judged dry, it needs a floor from me. Its outline changed in r1 (F003): a narrow neck, then a wider end. The water has to follow the new outline.",
    "applies_to": {
     "box": [
      1110,
@@ -172,7 +189,7 @@
   },
   {
    "id": "warp",
-   "text": "The round platform, 2 yalms up, is open to the south-east where its steps come down between two low walls. The game map draws it as a ring with a small square. Steps for the decorator between the two line ends.",
+   "text": "The round platform, 2 yalms up, is an even ring of 16 px round (811,811) since r1 (F002). It is open to the south-east where its steps come down between two low walls. These now run from (826,816) to (838,828) and from (816,826) to (828,838); the treads go between them.",
    "applies_to": {
     "box": [
      794,
@@ -204,6 +221,21 @@
    },
    "outputs": {
     "drawing.svg": "33342de2a563043d0adba2bb9677124b374ca7b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+    "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+    "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+    "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+    "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+   },
+   "outputs": {
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606"
    }
   }
  ]
