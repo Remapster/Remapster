@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/3",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -163,6 +163,82 @@
      "text": "All four closed lines now follow the inner edge of the blocks, with a middle about 13 px wide, as on the game map and the height map; the water stops at the line, and the hall walls still meet it."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-7",
+   "box": [
+    790,
+    918,
+    856,
+    984
+   ],
+   "ids": [
+    "water-channel-nw",
+    "water-channel-ne",
+    "water-channel-sw",
+    "water-channel-se"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The basins have the river colour here and the pond colour on 178/2 and 178/5",
+   "text": "The same water basins have two colours in this zone: maps 178/2 and 178/5 fill them with rm-f-pond, this map with rm-f-water. The data has the same model on all four maps (a sunken basin at the edge of a hall), and the game map gives them one colour. They are small closed basins, no sea, lake or river, so the greener pond colour is the right one (S-03, Z-01). Right: class rm-f-pond on the four shapes named here; their outlines stay. Also in: J-7, F-9, J-9.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-5",
+   "box": [
+    760,
+    608,
+    808,
+    648
+   ],
+   "ids": [
+    "stairs-warp-nw",
+    "stairs-warp-ne",
+    "stairs-warp-sw",
+    "stairs-warp-se"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "Stair lines on the ramps of the warp platforms",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map draws stairs on the ramp. The texture and the height map show an even slope without steps, which is plain floor (F-08). Right: leave out these four sets of stair lines. Also in: J-5, F-11, J-11.",
+   "status": "open"
   }
  ]
 }
