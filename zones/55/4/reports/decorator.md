@@ -1,4 +1,4 @@
-# Decorator, 55/4 Ilrusi Atoll, r1
+# Decorator, 55/4 Ilrusi Atoll, r2
 
 No remarks and no findings to answer.
 
@@ -20,3 +20,6 @@ No findings. The drawing changed at two places:
 
 Correction to r0: I took the listed way to 55/3 at (1050,1284) for no real way. That was wrong: it is the gangplank at (1074,1285).
 Of the other two listed ways without floor, (1078,768) is only shore under water, seen in 3D, and (1052,768) is explained by the surveyor.
+
+## Round r2
+No findings for the decorator. The only change in the drawing is that the strip north to 55/8 is now a covered way with dashed sides (F003). Nothing of mine lies there, so the decor is unchanged. The preview was made again and looked at.
