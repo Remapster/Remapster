@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "153/3",
- "next_id": 5,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -186,6 +186,117 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-4",
+   "box": [
+    736,
+    480,
+    945,
+    1200
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The raised mounds at the walls have no ledge, though the same mounds on map 1 have one",
+   "text": "The halls of 153/1 and 153/3 are built of the same pieces. On 153/1 each round mound at the wall has a line along its steep side (ledge-2, ledge-3, ledge-4, ledge-5 and others there) that tapers out where the ground becomes walkable. Here four such mounds have none and read as flat floor. Measured heights: in G-4 the floor is at -5.3 at (902,548) and -8.5 at (902,554), the same values as at ledge-2 of 153/1, 384 px further west. Also in: F-7 (-5.5 at 804,905 to -8.7 at 812,905), G-7 (-5.4 at 858,890 to -8.4 at 854,890), G-9 (-5.4 at 931,1160 to -8.6 at 939,1160). That is a drop of about 3 yalms within a few px, well over the 1 yalm of W-05. Right is one ledge along the steep edge of each mound, from the wall round to where the slope can be walked, as on 153/1. In G-4 it runs about (940,506), (934,530), (924,544), (909,551), (891,551), (880,546), which is ledge-2 moved 384 px east. The mounds in F-7, G-7 and G-9 are turned, so take their edges from the height map.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-4",
+   "box": [
+    736,
+    480,
+    925,
+    1155
+   ],
+   "ids": [
+    "ledge-t9922f",
+    "ledge-tfa5e9",
+    "ledge-tb0ebe",
+    "ledge-7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The bank beside each mound is a closed strip here and a single wall on map 1",
+   "text": "Beside each mound a steep bank climbs to the rock. 153/1 puts one wall along its foot and draws no floor behind it, such as wall-7 at (463,520) to (508,486). Here the same bank has a line at its foot and the wall behind it, so it looks like a small closed cell of floor nobody can enter. Also in: F-7 (ledge-tfa5e9), G-7 (ledge-tb0ebe), G-9 (ledge-7). To match 153/1 (Z-01, W-07), let the wall follow the line at the foot in these four places and take out the floor behind it.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-5",
+   "box": [
+    613,
+    583,
+    1038,
+    1440
+   ],
+   "ids": [
+    "shore-stream-east",
+    "shore-stream-south",
+    "shore-stream-west",
+    "shore-stream-mouth",
+    "shore-pond-north",
+    "shore-pond-south",
+    "shore-pond-island"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The pond edges are thinner and more angular than on map 1",
+   "text": "The stream here is the same piece as the pools of 153/1, but its edge is made of straight pieces with corners and shows clearly thinner than edge.west-pool and edge.south-pool there. Also in: E-10, F-10, E-11, F-11 (the west pond). The edges of 153/1 are on the layer decorations, these are on water; that may be why. Right is the edge as on 153/1: curved, and as wide (Z-01, S-04). The fills should follow the same curves.",
+   "status": "open"
   }
  ]
 }
