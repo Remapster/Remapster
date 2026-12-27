@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "behind-gate-543-corridor",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out everything behind the gate _543, which stands low in cell I-6 just above I-7: from the gate the way down the bend and its steps, and the whole corridor west along row 7 to its end at E-7 (x 576 px), with floor, walls, steps and shading. The gate crosses the way at about (1155, 794) px, from the west wall at (1137, 789) to the corner of the east wall at (1167, 800). Close the way there with a wall along the gate: no opening, no door symbol, nothing behind it. What lies north and east of the gate stays: the bend at I-6 and the corridor east along y 753 to 783 px. The stairs at the other end of this part are in the remark behind-gate-543-stairs.",
+   "why": "decided by Akaden on 2026-12-27: players never get behind the doors _543 and _545",
+   "applies_to": {
+    "box": [
+     140.0,
+     198.7,
+     295.0,
+     232.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "behind-gate-543-stairs",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out the branch that goes north from the corridor on row 7 at G-7, too: the stairs through G-6 and H-6 up to the passage to 184/1 at (1024, 703) px, and the short way drawn past it, with floor, walls, steps and shading. It lies behind the gate _543 as well (remark behind-gate-543-corridor). Nothing of it stays. The other passage to 184/1, at F-9 (768, 1088) px, stays open.",
+   "why": "decided by Akaden on 2026-12-27: players never get behind the doors _543 and _545",
+   "applies_to": {
+    "box": [
+     215.0,
+     165.0,
+     264.0,
+     200.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
