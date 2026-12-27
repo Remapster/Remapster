@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178",
- "next_id": 15,
+ "next_id": 21,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,21 @@
    "summary": "The basins now have one colour and a narrow neck on every map, and every warp platform is the same open ledge. My r0 findings against the stair lines on 178/3 and 178/4 were wrong: the platforms have steps. What is left is low: 178/2, 178/5 and 178/15 lack the stair lines that 178/3 and 178/4 have.",
    "taken": 2,
    "end": "no open medium+"
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:20Z",
+   "reviewed": {
+    "178/1": "54c2bafa16ee5aa811ec0be30d77bee01155c782",
+    "178/15": "0a5ad56e217dc24de093dbacd941045a5d33ba69",
+    "178/2": "459b4c61055f9ba9fba359657ec614597f5bd929",
+    "178/3": "0d3c95508442cf1940f1dc29519208ac9447cb1e",
+    "178/4": "a53bbb44450ef41bc68ea42d6a1a58a9a49c91a8",
+    "178/5": "d80ac0ddb2af8bd14f25c62342b3912f0df67840"
+   },
+   "summary": "178/1 fits the other maps in names, exits, passages and heights. Its basins, the shut side ways of its entrance halls and its small rooms are drawn otherwise than on the other maps. Two flights of steps that lead from it to 178/2 and 178/15 are drawn on 178/1 only.",
+   "taken": 3
   }
  ],
  "findings": [
@@ -553,6 +568,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Not a duplicate of F007: that one was about an extra inner ring, which is gone; this one is about stair lines that are missing. The flights up to the platforms still have none."
     }
    ]
   },
@@ -585,6 +607,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Not a duplicate of F010: that one was about two lines that closed the way up, which are gone; this one is about stair lines that are missing. The flights up to the platforms still have none."
     }
    ]
   },
@@ -617,11 +646,211 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Not a duplicate of F005: that one was about closed shapes in the paper colour, which are gone; this one is about stair lines that are missing. The flights up to the platforms still have none."
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "178/1",
+   "role": "cartographer",
+   "cell": "F-11",
+   "box": [
+    786,
+    1353,
+    824,
+    1389
+   ],
+   "ids": [
+    "wall-17",
+    "wall-38"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The two basins are brown pits here and water on the four other maps that have them",
+   "text": "The basin at the edge of a great hall is one model in this zone: a sunken channel with a round end in the hall, a neck between posts and a grille at the far end. 178/2, 178/3, 178/5 and 178/15 draw it as water with a narrow neck; here it has data-pit and the brown fill, and a plain straight-sided outline (Z-01). The game map draws the outline with a narrow neck on this map too, but tints it blue only on the other four. One kind of thing has one style, so this map follows them. Right: take data-pit off both lines, and let each outline go in at the neck, as on 178/2 at (451, 630), at this map's smaller scale. The decorator has a finding for the water. Also in: J-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "178/1",
+   "role": "decorator",
+   "cell": "F-11",
+   "box": [
+    786,
+    1353,
+    824,
+    1389
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The two basins have no water here, on the four other maps that have them they do",
+   "text": "178/2, 178/3, 178/5 and 178/15 fill the same basins with rm-f-pond (Z-01). Here they are brown, from the pit mark on wall-17 and wall-38, which the cartographer is to take off. Right: fill both basins with rm-f-pond, following the cartographer's new outlines point for point. Also in: J-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "178/1",
+   "role": "cartographer",
+   "cell": "E-5",
+   "box": [
+    584,
+    652,
+    614,
+    680
+   ],
+   "ids": [
+    "wall-1",
+    "wall-23",
+    "wall-21",
+    "wall-41",
+    "wall-49"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The shut side ways of the five entrance halls look open here, on 178/2 they are closed and pale",
+   "text": "Opposite the way on into the zone, each entrance hall has a doorway with a carved slab in it that fills it from side to side, and a short stub of floor behind. It is the same in the two entrance halls of 178/2, in 3D as well, and the doors list has no door there on either map. 178/2 draws the hall's wall straight past it and the stub behind with data-unreached. Here the wall is open and the stub has full lines, so a player would try to walk in (Z-01, F-03). The game map draws none of them. Right: close the hall's wall across the doorway and put data-unreached=\"1\" on the lines of the stub, as on 178/2 at (698, 1408), in all five halls. Also in: K-5, D-11, L-11, G-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "map": "178/2",
+   "role": "decorator",
+   "cell": "C-4",
+   "box": [
+    296,
+    448,
+    384,
+    536
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The steps from 178/1 stop at the passage, though they go on up here",
+   "text": "At both passages to 178/1 one flight of steps climbs from there into this map. 178/1 draws its half with stair lines, up to about 7 yalms. Here the floor goes on up from 8 to 16 yalms, with steps, round the bend to about x 384, and no stair lines show (F-08, Z-01). A 3D view from (345, 512), yaw 90, shows treads and risers. Right: rm-s-stair lines across the way from the passage at y 448 round the bend to about x 384, turned with the bend as stairs-west on 178/1 is, 4 to 6 px apart. Also in: M-4, from the passage at y 448 to about x 1664.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "map": "178/15",
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    966,
+    1030,
+    1082,
+    1146
+   ],
+   "ids": [
+    "ramp-foot"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The spiral way has steps, drawn on 178/1 and not here",
+   "text": "The spiral is one stairway that goes down from 178/1 into this map. 178/1 draws stair lines on its part (stairs-spiral). Here the same steps go on, in 3D from (1062, 1095), yaw 10, with clear treads and risers, and the way is plain (F-08, Z-01). Right: rm-s-stair lines from the middle ring to the outer wall, turning with the way, from ramp-foot at the west round the south and east side up to ledge-tec311 at the north, 4 to 6 px apart at the middle of the way.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "map": "178/4",
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    908,
+    710,
+    948,
+    758
+   ],
+   "ids": [
+    "wall-1",
+    "wall-4",
+    "wall-5",
+    "wall-8",
+    "wall-17",
+    "wall-20",
+    "wall-21",
+    "wall-24"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The small side rooms are crosses here and round on 178/1",
+   "text": "The small room off a corridor is one model on this map and 178/1. The game map draws it round on both. 178/1 has a simple shape with eight sides; this map has a cross with twelve corners (Z-01, W-07). The floor in the texture is a cross with rounded corners, between the two. Right: the eight-sided outline of 178/1, for instance at (948, 1104) there, at this map's scale, with the opening as it is. It shows at all of the small rooms of this map.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
  ],
  "maps": [
+  "178/1",
   "178/2",
   "178/3",
   "178/4",
