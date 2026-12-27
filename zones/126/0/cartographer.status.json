@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "cartographer",
@@ -36,12 +36,22 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "coast-from-game-map",
-   "text": "The coast follows the data where it has ground, about x 618 to 1180 in the south and x 864 to 1127 in the north. Everything west and east of that is drawn from the game map, because the data has no ground there. The coast ends open at (586, 304), (296, 346), (1962, 576) and (1972, 806), as on the game map.",
    "applies_to": {
     "box": [
      270,
@@ -50,17 +60,17 @@
      1120
     ]
    },
+   "id": "coast-from-game-map",
+   "text": "The coast follows the data where it has ground, about x 618 to 1180 in the south and x 864 to 1127 in the north. Everything west and east of that is drawn from the game map, because the data has no ground there. The coast ends open at (586, 304), (296, 346), (1962, 576) and (1972, 806), as on the game map. The line fades out there on the game map too, so it is not drawn on to the edge of the map. If the sea now goes on to the edge, it has no shore line past the two north ends, between about y 64 and 304 east of the land and y 64 and 346 west of it: the decorator chooses how the water ends beside the land there. If a line is wanted, tell the cartographer where it should run; neither the data nor the game map shows one.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "sea-and-stacks",
-   "text": "The sea lies outside the coast lines and is not drawn. The closed shapes in the south are sea stacks, 12 in all, large and small: cut them out of the water. The south cave also lies in the sea south of the coast, so the water must stay off its floor.",
    "applies_to": {
     "box": [
      760,
@@ -69,6 +79,8 @@
      1450
     ]
    },
+   "id": "sea-and-stacks",
+   "text": "The sea lies outside the coast lines and is not drawn. The closed shapes in the south are sea stacks, 12 in all, large and small: cut them out of the water. The south cave also lies in the sea south of the coast, so the water must stay off its floor.",
    "for": [
     "decorator"
    ],
@@ -77,8 +89,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "great-wall",
-   "text": "The great wall is drawn as one straight line at x 806, open from y 759 to 777 for the way to the tower. The scalloped foot in the data is left out on purpose. The two diamonds at (825, 746) and (825, 790) are the feet of its buttresses. The wall and its buttresses, a white shape on the game map, are a landmark still to be added on top.",
    "applies_to": {
     "box": [
      790,
@@ -87,6 +97,8 @@
      848
     ]
    },
+   "id": "great-wall",
+   "text": "The great wall is drawn as one straight line at x 806, open from y 759 to 777 for the way to the tower. The scalloped foot in the data is left out on purpose. The two diamonds at (825, 746) and (825, 790) are the feet of its buttresses. The wall and its buttresses, a white shape on the game map, are a landmark still to be added on top.",
    "for": [
     "decorator",
     "reviewer"
@@ -96,8 +108,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tower-surroundings",
-   "text": "Delkfutt's Tower is a landmark still to be added at about (731, 768), radius 43. The context floor from (792, 768) runs on under its edge. The faint cliff lines north and south of it end at the tower. The game map also has a lobe west of the tower: it is left out, because the west cave runs there and the data has no such ground.",
    "applies_to": {
     "box": [
      640,
@@ -106,6 +116,8 @@
      850
     ]
    },
+   "id": "tower-surroundings",
+   "text": "Delkfutt's Tower is a landmark still to be added at about (731, 768), radius 43. The context floor from (792, 768) runs on under its edge. The faint cliff lines north and south of it end at the tower. The game map also has a lobe west of the tower: it is left out, because the west cave runs there and the data has no such ground.",
    "for": [
     "decorator",
     "reviewer"
@@ -115,8 +127,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "cave-dead-ends",
-   "text": "The arms ending at (753, 588) and (691, 754) are closed on purpose: the data ends there and the brief has no exit.",
    "applies_to": {
     "box": [
      646,
@@ -125,6 +135,8 @@
      762
     ]
    },
+   "id": "cave-dead-ends",
+   "text": "The arms ending at (753, 588) and (691, 754) are closed on purpose: the data ends there and the brief has no exit.",
    "for": [
     "decorator",
     "reviewer"
@@ -134,8 +146,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "north-west-cave",
-   "text": "The game map does not draw this cave. It is drawn with solid walls and floor, not as a covered way, because it has two chambers and side arms.",
    "applies_to": {
     "box": [
      456,
@@ -144,6 +154,8 @@
      762
     ]
    },
+   "id": "north-west-cave",
+   "text": "The game map does not draw this cave. It is drawn with solid walls and floor, not as a covered way, because it has two chambers and side arms.",
    "for": [
     "decorator",
     "reviewer"
@@ -153,8 +165,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pit",
-   "text": "The ring at (1008, 944) is the edge of a pit about 15 yalm deep that nobody reaches. The floor has a hole there with the same points as ledge-t20ba0, so that the water in it shows, as on the game map (F005). The brief also lists the pit's bottom as floor nobody walks; the water goes first.",
    "applies_to": {
     "box": [
      996,
@@ -163,17 +173,17 @@
      956
     ]
    },
+   "id": "pit",
+   "text": "The ring at (1008, 944) is the edge of a water hole, not an open shaft: the data has water in it at 17.3 yalm, over a bottom at about 5, and the game map fills it with the colour of the sea. So it is water by W-11 and carries no data-pit, on purpose: the pit fill of W-12 is not for it. The floor has a hole there with the same points as ledge-t20ba0, so that the decorator's water shows (F005). White ice floes lie on the water in its east half, from about (1006, 938) to (1018, 948). The walkable data joins them to the east bank; the drawing leaves them out and the ring runs closed past them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "conduits",
-   "text": "The pale conduits are not drawn as walls, also where the traced lines run along them in the south cave, at about (1176, 1184) and (1155, 1325). They are landmarks still to be added.",
    "applies_to": {
     "box": [
      836,
@@ -182,6 +192,8 @@
      1380
     ]
    },
+   "id": "conduits",
+   "text": "The pale conduits are not drawn as walls, also where the traced lines run along them in the south cave, at about (1176, 1184) and (1155, 1325). They are landmarks still to be added.",
    "for": [
     "decorator",
     "reviewer"
@@ -191,8 +203,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "cave-rocks",
-   "text": "The small rocks inside the caves, 4 by 7 px each, as at (775, 650), (762, 662), (634, 726) and (1158, 1194), are left out on purpose.",
    "applies_to": {
     "box": [
      628,
@@ -201,6 +211,8 @@
      1202
     ]
    },
+   "id": "cave-rocks",
+   "text": "The small rocks inside the caves, 4 by 7 px each, as at (775, 650), (762, 662), (634, 726) and (1158, 1194), are left out on purpose.",
    "for": [
     "reviewer"
    ],
@@ -209,8 +221,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "plateau-ledges",
-   "text": "The half-strength lines on the plateaus are ledges the game map draws. Nobody reaches them, so they carry data-unreached. Some of their ends are open on purpose.",
    "applies_to": {
     "box": [
      650,
@@ -219,6 +229,8 @@
      1040
     ]
    },
+   "id": "plateau-ledges",
+   "text": "The half-strength lines on the plateaus are ledges the game map draws. Nobody reaches them, so they carry data-unreached. Some of their ends are open on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -228,8 +240,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "narrow-ways",
-   "text": "At (976, 904) both plateau walls are set 1 to 3 px back from the floor's edge so that the way stays open. The coast runs unbroken through (817, 1004).",
    "applies_to": {
     "box": [
      812,
@@ -238,6 +248,8 @@
      1010
     ]
    },
+   "id": "narrow-ways",
+   "text": "At (976, 904) both plateau walls are set 1 to 3 px back from the floor's edge so that the way stays open. The coast runs unbroken through (817, 1004).",
    "for": [
     "reviewer"
    ],

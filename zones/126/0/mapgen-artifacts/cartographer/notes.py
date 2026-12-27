@@ -1,16 +1,32 @@
 import json
-def n(id,t,box,w=("decorator","reviewer")): return {"id":id,"for":list(w),"text":t,"applies_to":{"box":box}}
-H=[
-n("coast-from-game-map","The coast follows the data where it has ground, about x 618 to 1180 in the south and x 864 to 1127 in the north. Everything west and east of that is drawn from the game map, because the data has no ground there. The coast ends open at (586, 304), (296, 346), (1962, 576) and (1972, 806), as on the game map.",[270,290,1980,1120]),
-n("sea-and-stacks","The sea lies outside the coast lines and is not drawn. The closed shapes in the south are sea stacks, 12 in all, large and small: cut them out of the water. The south cave also lies in the sea south of the coast, so the water must stay off its floor.",[760,1020,1240,1450],("decorator",)),
-n("great-wall","The great wall is drawn as one straight line at x 806, open from y 759 to 777 for the way to the tower. The scalloped foot in the data is left out on purpose. The two diamonds at (825, 746) and (825, 790) are the feet of its buttresses. The wall and its buttresses, a white shape on the game map, are a landmark still to be added on top.",[790,696,852,848]),
-n("tower-surroundings","Delkfutt's Tower is a landmark still to be added at about (731, 768), radius 43. The context floor from (792, 768) runs on under its edge. The faint cliff lines north and south of it end at the tower. The game map also has a lobe west of the tower: it is left out, because the west cave runs there and the data has no such ground.",[640,696,810,850]),
-n("cave-dead-ends","The arms ending at (753, 588) and (691, 754) are closed on purpose: the data ends there and the brief has no exit.",[646,584,762,762]),
-n("north-west-cave","The game map does not draw this cave. It is drawn with solid walls and floor, not as a covered way, because it has two chambers and side arms.",[456,584,860,762]),
-n("pit","The ring at (1008, 944) is the edge of a pit about 15 yalm deep that nobody reaches. Its bottom is floor in the drawing, as the brief lists it. The game map fills it with the colour of the sea; the data has no water there.",[996,932,1020,956]),
-n("conduits","The pale conduits are not drawn as walls, also where the traced lines run along them in the south cave, at about (1176, 1184) and (1155, 1325). They are landmarks still to be added.",[836,790,1250,1380]),
-n("cave-rocks","The small rocks inside the caves, 4 by 7 px each, as at (775, 650), (762, 662), (634, 726) and (1158, 1194), are left out on purpose.",[628,640,1166,1202],("reviewer",)),
-n("plateau-ledges","The half-strength lines on the plateaus are ledges the game map draws. Nobody reaches them, so they carry data-unreached. Some of their ends are open on purpose.",[650,660,1215,1040]),
-n("narrow-ways","At (976, 904) both plateau walls are set 1 to 3 px back from the floor's edge so that the way stays open. The coast runs unbroken through (817, 1004).",[812,890,992,1010],("reviewer",)),
-]
-json.dump(H,open('out/handoff.json','w'),indent=1,ensure_ascii=False)
+p='out/handoff.json'; h=json.load(open(p))
+for e in h:
+    if e['id']=='pit':
+        e['text']="The ring at (1008, 944) is the edge of a water hole, not an open shaft: the data has water in it at 17.3 yalm, over a bottom at about 5, and the game map fills it with the colour of the sea. So it is water by W-11 and carries no data-pit, on purpose: the pit fill of W-12 is not for it. The floor has a hole there with the same points as ledge-t20ba0, so that the decorator's water shows (F005). White ice floes lie on the water in its east half, from about (1006, 938) to (1018, 948). The walkable data joins them to the east bank; the drawing leaves them out and the ring runs closed past them."
+    if e['id']=='coast-from-game-map':
+        e['text']+=" The line fades out there on the game map too, so it is not drawn on to the edge of the map. If the sea now goes on to the edge, it has no shore line past the two north ends, between about y 64 and 304 east of the land and y 64 and 346 west of it: the decorator chooses how the water ends beside the land there. If a line is wanted, tell the cartographer where it should run; neither the data nor the game map shows one."
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False); open(p,'a').write('\n')
+open('out/report.md','w').write('''# Report: Qufim Island (126/0), round r0
+
+A run for a regeneration ticket. There was no feedback and no open finding, so there are no replies. **The drawing did not change.**
+
+## The two reasons of the ticket
+- Pit fill (W-12): no place on this map gets it. The only hole in the floor where the ground drops away is the one at (1008, 944) in H-7. The data has water in it and the game map colours it like the sea, so it stays water (W-11, F005). The other closed lines are plateaus, sea stacks, the feet of the great wall's buttresses and a ledge on a plateau.
+- Sea and its name: the decorator's. The coast lines stay as they are. They end where the line fades out on the game map. The handoff tells the decorator that there is no shore line past the two north ends.
+
+## Kept from earlier runs
+- F001: the way at (976, 904) is open. F003: the coast is one unbroken line through (817, 1004). F005: the floor has its hole at the water in H-7.
+
+## Moved or left out on purpose, as before
+- The great wall's scalloped foot is one straight line at x 806. The feet of its buttresses are two diamonds.
+- The traced lines along conduits and round small rocks in the caves are left out.
+- The game map's lobe west of Delkfutt's Tower is left out: the west cave runs there.
+
+## Unsure
+- If the sea goes on to the north edge of the map, the land between (296, 346) and (586, 304) has no shore line north of these points. Neither the data nor the game map shows where one would run.
+- By the walkable data people can step from the east bank onto the ice floes in the water hole at H-7. Nobody tried it in the game. The drawing shows water there.
+- The north-west cave is not on the game map. It has solid walls; the style guide could also be read as asking for a covered way with dashed sides.
+- Two arms of that cave end without an exit in the brief. They are closed.
+- The far coast in the west and east rests on the game map alone, read by eye.
+- `svgq.py finish` lists 431 drops beside walked floor with no line. I looked only at the tallest: most lie at the tower, the great wall with its buttresses, and the plateaus. The rest are not checked.
+''')

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,6 +17,16 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 0.998, land 0.995; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
   }
  ],
  "handoff": [
@@ -32,8 +42,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "plateaus-removed",
-   "text": "The plateaus between the ways, which the game map draws, are blank in field and stand in land. Nobody reaches their tops (30 to 65 yalm, the fields about 20). They were cut because their overhanging rims break the wall lines along their feet. The inner lines the game map draws on them, as at (229, 232), are ledges to be seen in land.",
    "applies_to": {
     "box": [
      184,
@@ -42,6 +50,8 @@
      280
     ]
    },
+   "id": "plateaus-removed",
+   "text": "The plateaus between the ways, which the game map draws, are blank in field and stand in land. Nobody reaches their tops (30 to 65 yalm, the fields about 20). They were cut because their overhanging rims break the wall lines along their feet. The inner lines the game map draws on them, as at (229, 232), are ledges to be seen in land.",
    "for": [
     "cartographer",
     "reviewer"
@@ -50,8 +60,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "great-wall",
-   "text": "The long pale wall in front of Delkfutt's Tower is cut down to its foot in field: the scalloped edge at x 201 to 203 and the round holes at (206, 186) and (206, 198), which are its two buttresses. In 3D it is unbroken from north to south but for one doorway at (203, 192), the way to the tower. The game map draws it as a white shape; land shows it whole.",
    "applies_to": {
     "box": [
      199,
@@ -60,6 +68,8 @@
      216
     ]
    },
+   "id": "great-wall",
+   "text": "The long pale wall in front of Delkfutt's Tower is cut down to its foot in field: the scalloped edge at x 201 to 203 and the round holes at (206, 186) and (206, 198), which are its two buttresses. In 3D it is unbroken from north to south but for one doorway at (203, 192), the way to the tower. The game map draws it as a white shape; land shows it whole.",
    "for": [
     "cartographer",
     "decorator",
@@ -69,8 +79,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tower-kept",
-   "text": "Delkfutt's Tower is kept in both trims. Seen from above it is round. It hides about 6 square map units of floor at the end of its entrance, at (193, 192), so the way in runs on under its edge. It also hides the last tip of the west cave's side tunnel at (172, 188).",
    "applies_to": {
     "box": [
      171,
@@ -79,6 +87,8 @@
      203
     ]
    },
+   "id": "tower-kept",
+   "text": "Delkfutt's Tower is kept in both trims. Seen from above it is round. It hides about 6 square map units of floor at the end of its entrance, at (193, 192), so the way in runs on under its edge. It also hides the last tip of the west cave's side tunnel at (172, 188).",
    "for": [
     "cartographer",
     "decorator",
@@ -108,8 +118,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pit",
-   "text": "The dark hole at (252, 236) is a pit about 15 yalm deep with a bottom nobody reaches. The game map fills it with the colour of the sea; the data has no water there.",
    "applies_to": {
     "box": [
      247,
@@ -118,24 +126,26 @@
      242
     ]
    },
+   "id": "pit",
+   "text": "The dark hole at (252, 236) is a water hole, not an open shaft: the data has a water surface in it at 17.3 yalm, 2 to 4 under the rim, over a bottom at about 5. The game map fills it with the colour of the sea. So I read it as water, as F005 settled it, and not as a case for the pit fill of W-12. This corrects my earlier note that the data has no water there. White ice floes lie on the water in its east half, from about (251.5, 234.5) to (254.5, 237). The walkable data joins them to the east bank, so by the data people can step onto them; nobody tried it in the game. The water in F005 covers them.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
    "id": "terrain-ends",
-   "text": "The straight and stepped edges of the ground, the blank squares in the plateaus and the square tiles round the sea stacks are where the data ends, not shores. The stack at (268, 300) shows whole only in land. The large land west and east on the game map has no geometry.",
+   "text": "The straight and stepped edges of the ground, the blank squares in the plateaus and the square tiles round the sea stacks are where the data ends, not shores. The stack at (268, 300) shows whole only in land. The large land west and east on the game map has no geometry. None of these blanks is a pit or shaft, nor are the round holes the great wall leaves in field.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
