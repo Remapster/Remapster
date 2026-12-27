@@ -45,6 +45,50 @@
     "H-12": "south end closed at its rock, paler tip open where the data ends, sea beyond"
    },
    "summary": "The path, its loop, the inner caves and the closed ends follow the data and the game map, and every way is open. One blemish: the piece past the exit to Talacca Cove curls back east, away from its arrow."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:18Z",
+   "reviewed": {
+    "decor.svg": "899c655fc982c70b48a14c65fb4d033405619c11",
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414",
+    "map.svg": "0dfa7821d082a3dc5c38fa63bb7a18ab31e10815"
+   },
+   "coverage": {
+    "G-5": "coast.north-west now has full strength and meets the paler tip cleanly at (918, 608)",
+    "H-5": "unchanged, passage to 54/6 open",
+    "G-6": "unchanged, sea and the simplified wreck",
+    "H-6": "unchanged, west islet and plank bridge right",
+    "I-6": "unchanged, east arm of the path is right",
+    "J-6": "coast.north-east at full strength, no gap",
+    "I-7": "the strong coast meets the pale east tip at its corner without a gap",
+    "J-7": "coast ends on the pale tip, wreck unchanged",
+    "G-7": "unchanged, stack and stone loop right",
+    "H-7": "unchanged, neck and junction open",
+    "G-8": "unchanged, west side of the loop clean",
+    "H-8": "unchanged, chambers, ledge and door _jia right",
+    "C-9": "coast.south-west now follows the cove and south point of 54/3; the place of its jetty is sea, line at full strength",
+    "E-8": "coast at full strength, reaches the west tip without a gap",
+    "F-8": "strong coast ends where the pale west tip begins, joined",
+    "E-9": "bare land, coast only touches its north edge",
+    "F-9": "unchanged, west shore stays pale as nobody reaches it",
+    "I-8": "unchanged, east side of the loop right",
+    "J-8": "unchanged, sea and stone loop",
+    "I-9": "unchanged, tunnel mouth open, rock closed",
+    "J-9": "unchanged, stone loop joins the shore",
+    "G-9": "unchanged, shore point and simplified wreck",
+    "F-10": "unchanged, west end closed at its rock",
+    "G-10": "unchanged, path and tunnel start right",
+    "H-9": "unchanged, neck to the south path open, islet pale",
+    "H-10": "unchanged, path to the fork open",
+    "G-11": "F001 stands: floor-3 still curls back east past the exit",
+    "H-11": "unchanged, south arm and pale islet right",
+    "G-12": "coast.south at full strength, clear of the exit's name",
+    "H-12": "strong coast meets the pale south tip without a gap"
+   },
+   "summary": "The coast now has the strength of a wall and follows the cove of map 54/3 in the south-west. The path and its walls are unchanged and right. Only the low finding on the piece past the exit to Talacca Cove is left."
   }
  ],
  "findings": [
@@ -75,6 +119,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "floor-3 is unchanged: it still runs round the bend to (880, 1408) and fades out to the east, while the arrow points south-west. The cartographer has not run since."
     }
    ]
   },
@@ -105,6 +156,13 @@
       "coast.south-west",
       "water.sea"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Held against a view of 54/3 from above: headland, cove, and south point of coast.south-west lie where that map has them, and the place of the jetty at (419, 1138) is sea."
     }
    ],
    "role": "decorator",
@@ -123,7 +181,7 @@
    "category": "correctness",
    "title": "The south-west coast runs over the cove of map 54/3",
    "text": "The west side of this land is the shore of map 54/3, but it lies up to about 120 px too far west: the jetty of 54/3 comes to (419, 1138) here, in the middle of the land, and its cove at about (400-450, 1080-1190) is land. Neither the game map nor this map's own data shows this coast. Let coast.south-west and the edge of water.sea follow the shore of 54/3 there: a position on 54/3 is at x - 544, y + 128 on this map.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -154,6 +212,13 @@
       "coast.south-west",
       "coast.south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four coast lines have full strength and join the reef's tips without gaps; the walls nobody reaches are still pale."
     }
    ],
    "role": "decorator",
@@ -174,7 +239,7 @@
    "category": "design",
    "title": "The coast is pale here and strong on maps 54/1 and 54/11",
    "text": "The outline of the land has half its strength here and full strength on 54/1 and 54/11. Coast looks like a natural wall also where nobody can walk; the half strength is for islets and for floor nobody reaches. Take data-unreached off these four lines. The walls round the reef nobody reaches stay pale.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

@@ -1,12 +1,10 @@
-# Review r0 of 54/2
+# Review r0 of 54/2, after the zone review
 
-One finding, low: the piece past the exit to Talacca Cove.
+F002 and F003 are fixed. F001 (low) stays open: the cartographer has not run since. Nothing new.
 
 Unsure of:
 
-- **Coast beyond the data.** coast.south and the lower part of coast.south-west are assumed, as the decorator says. The 3D view of the whole zone supports the west cove and the cliffs in the north only roughly. South of about y 1500 nothing shows where the shore runs. An editor may prefer less invented land there.
-- **Sea.** The brief says the game map shows no water. It has a pale blue-grey tint round the path, and the data has sea, so I took the drawn sea as right.
-- **Wrecks.** The four groups of timber are not on the game map. They lie where the 3D view has wrecks, but are much simplified. Other timber, such as at (1074, 1300) and (1008, 738), is not drawn. I raised neither.
-- **West shore.** I took the surveyor's and cartographer's word that players cannot reach it. The heights show solid rock at its end, and the game map leaves it out.
-- **Drops.** The tool lists 173 drops without a line. I checked the list and the pictures, not each spot: those I looked at are timber, boulders, stalagmites and the foot of cliffs.
-- **Loose ends.** The nine that lint lists are the cut ends of the paler tips and the open north end of the ledge in the west chamber, where the heights show a slope. They are meant.
+- **Coast beyond the data.** coast.south, and coast.south-west below about y 1300, are still assumed. At full strength they look as certain as the measured shore. An editor may prefer less invented land there.
+- **Caves of other maps.** The decorator says two of their tunnels reach north past coast.south-west, so they lie under the sea here. This map shows neither, so I raised nothing.
+- **North side of the headland.** I judged it from a view from above, where tall cliffs look farther out than they are. It fits roughly, not to the px.
+- **Wrecks, sea and west shore.** As in my last report: the timber is simplified and not on the game map, the sea rests on the data and the game map's tint, and the west shore counts as out of reach.
