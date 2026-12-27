@@ -216,6 +216,8 @@ Everything mapgen writes outside git (the runs, the caches rebuilt from the DATs
 
 `editor` is the name under which this computer's runs go into the roles' history in git, and `bot`, optional, the agent that runs mapgen for you. Names only, no email address. `mapgen doctor` says when `editor` is missing, and names a key of before 2026-12-22 that is still there.
 
+`"muteTickets": true`, optional, keeps GitHub from notifying you about the regeneration tickets that `mg q` opens, comments on, claims or releases as your account. Without it nothing is muted.
+
 `python -m tools.mapgen workdir` prints the work root. Renders and decoded images are Square Enix data, so they stay there and are never committed.
 
 ## 6. Fonts

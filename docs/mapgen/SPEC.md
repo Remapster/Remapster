@@ -1950,6 +1950,12 @@ With changed files as well, the earlier of the two first steps counts.
 
 **Claims.** All of us use one GitHub account, so an assignee says nothing. A claim is a comment with `bot` and `editor` of `local.settings.json`; of two at the same moment the lower comment number holds, and the other one is taken back. A claim that lost stays void. `mg q release` gives a ticket back. What was claimed on this computer is in `<work root>/queue/<zone>-<id>.json`.
 
+**Muted tickets** (Akaden, 2026-12-26). `gh` runs as a person's account, and GitHub subscribes that account to each ticket it opens or comments on. With `"muteTickets": true` in `local.settings.json` (section 29; off without it, since each person decides for their own notifications) `mg q regen`, `claim`, `release` and `next` set the tickets they wrote on to "ignored" for that account, with GraphQL's `updateSubscription`. "Ignored" stays silent through later comments, "unsubscribed" does not.
+
+- They go together at the end, 20 in a request; `next` does it when its runs have begun. It is tried once, for 15 seconds at most a request, and the first failure ends it: one line of warning, and the command's work and exit code stay as they are.
+- The workflow never mutes: it runs as `github-actions`. A ticket it opened is muted when somebody claims it. `mg q` alone mutes nothing: it would have to ask GitHub each time which tickets are muted already.
+- A checkout of `mg q next` gets a copy of this checkout's settings. Any git worktree whose file does not have the key takes the main checkout's.
+
 **`mg q next N`** claims the N oldest free tickets, whatever others claim meanwhile, and says so when there are fewer. Each map gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
 
 **Changes by hand stay** (Akaden). A run starts from the files on master and with the earliest role that has something to do with the change. So far a changed `drawing.svg` brought the decorator back, a changed `decor.svg` or `labels.json` only compose, and a change in `map.svg` itself was lost with the next compose, unless it was in a group `.art` or a layer of its own. In a ticket's run (`ticket.begin`):

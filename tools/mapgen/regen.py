@@ -189,7 +189,7 @@ def ask(gh, master, keys, why=None, fresh=False, by='somebody', say=print):
         else:
             of = master.originals.get(key)
             title, body = text(master, key, why, fresh, by, Q.original_md(of, have.get(of)) if of and key in master.finished and not fresh else '')
-            issue = have[key] = gh.api('POST', 'issues', {'title': title, 'body': body, 'labels': [Q.QUEUE]})
+            issue = have[key] = gh.open(title, body)
             did[key] = 'opened'
         what = {'opened': 'would open', 'commented': 'would comment on'}.get(did[key], did[key]) if gh.dry else did[key]
         kind = ' (new map)' if key not in master.finished else ''
@@ -248,6 +248,8 @@ def main(argv, gh=None, repo='.'):
     except Q.GhError as e:
         raise SystemExit(f'q regen: GitHub did not answer as it should: {e}\n{len(did)} of {len(keys)} maps are done. The same command again goes on '
                          'with the rest: a ticket that says this already gets nothing more') from None
+    finally:
+        Q.mute(gh, repo, say)                     # also those of a command that broke off
     n = lambda what: sum(v == what for v in got.values())
     new = sum(k not in master.finished for k in keys)
     several = lambda k, word: f'{k} {word}{"s" * (k != 1)}'

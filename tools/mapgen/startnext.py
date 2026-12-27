@@ -248,10 +248,12 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
                     tell(line)
             except (Q.GhError, SystemExit) as e:
                 tell(f'{key}: the ticket could not be given back: {e}. `mapgen q release {key}` does it')
+            Q.mute(gh, repo, tell)
     making = threading.Lock()
     threads = [threading.Thread(target=one, args=(key,), daemon=True) for key in sorted(mine, key=RD.key_order)]
     for t in threads:
         t.start()
+    Q.mute(gh, repo, tell)                        # the runs do not wait for it
     for t in threads:
         t.join()
     return int(len(mine) < count or any(codes.values()))

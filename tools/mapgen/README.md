@@ -30,6 +30,7 @@ What an editor tunes for a PC has its defaults in `mapgen.settings.json`, which 
 | `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once. What a role runs itself is not counted |
 | `maxLightJobs` | 2 | the most light steps of `mg run` and `wait` at once: compose, the reviewer's cells, the pictures of a zone's maps. They do not wait for a heavy one (SPEC 29) |
 | `editor`, `bot` | none | who runs mapgen here, and the agent that does it for them: names for the role history and the debriefs in git (SPEC 34), no email address |
+| `muteTickets` | `false` | `true`: the regeneration tickets that `mg q` opens, comments on, claims or releases send no GitHub notifications to the account `gh` is signed in with (SPEC 48). Each person decides for their own account |
 | `progressEvery` | 60 | the progress notes (SPEC 29): seconds between two looks at the role's sandbox; `0`: none |
 | `progressModel` | `claude-haiku-5-5` | the model that writes them; `false`: no model calls, notes counted from the diff |
 

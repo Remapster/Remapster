@@ -141,6 +141,7 @@ mg commits the picture and the debrief's files, with the roles' scripts and data
 What to know of it:
 
 - Set `editor` (and `bot`, your own name) in `local.settings.json`, or the role history says null for who ran it. No email address.
+- `"muteTickets": true` there mutes the regeneration tickets that `./mg q` writes on, for the GitHub account `gh` is signed in with. It is that person's choice: set it only when they ask. A `warning: not muted` changes nothing else; the command did its work.
 - After its debrief a run that ended is over: nothing goes on in its sessions. `./mg run` on the map later, for new feedback, a review or changes asked for, archives its folder and begins a new run: setup, new sessions, a full first review.
 - A run that failed stays open, and your answers below go on in the same sessions. If it will not go on, `./mg debrief <map>` (or the zone) closes it.
 - When the output says that the debrief failed or was not committed, `./mg debrief <map>` (or the zone) does it again with the answers it has, and writes `pr/body.md` again. Do it before you open the pull request. A new run tries a failed one again by itself.

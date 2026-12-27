@@ -12,6 +12,7 @@ class FakeGh:
     """Give `run` to mapqueue.GitHub. `pulls`: {commit: [pull requests]}; `before(method, path)` is called ahead of each request."""
     def __init__(self):
         self.issues, self.said, self.labels, self.pulls, self.calls, self.fail = {}, {}, {}, {}, [], []
+        self.muted, self.no_mute = [], None           # [the tickets of each request]; what gh says, or raises, when muting fails
         self.before, self.n, self.lock = lambda method, path: None, 100, threading.RLock()
 
     def new(self):
@@ -21,7 +22,7 @@ class FakeGh:
 
     def issue(self, body, title='t', state='open', labels=('mapgen-queue',)):
         i = self.new()
-        self.issues[i] = {'number': i, 'title': title, 'body': body, 'state': state, 'labels': list(labels), 'created_at': WHEN}
+        self.issues[i] = {'number': i, 'node_id': f'I_{i}', 'title': title, 'body': body, 'state': state, 'labels': list(labels), 'created_at': WHEN}
         self.said[i] = []
         return i
 
@@ -40,6 +41,8 @@ class FakeGh:
         return [(m, p) for m, p, _ in self.calls if m != 'GET']
 
     def run(self, cmd, input='', **kw):
+        if cmd == ['gh', 'api', 'graphql', '--input', '-']:
+            return self.graphql(json.loads(input)['query'])
         assert cmd[:3] == ['gh', 'api', '--method'], cmd
         method, path = cmd[3], cmd[4].removeprefix('repos/{owner}/{repo}/')
         body = json.loads(input) if input else None
@@ -50,6 +53,17 @@ class FakeGh:
         if status >= 400:
             return SimpleNamespace(returncode=1, stdout=json.dumps(got), stderr=f'gh: {got} (HTTP {status})')
         return SimpleNamespace(returncode=0, stdout='' if got is None else json.dumps(got), stderr='')
+
+    def graphql(self, query):
+        """The one mutation that mapqueue.py sends."""
+        if isinstance(self.no_mute, Exception):
+            raise self.no_mute
+        if self.no_mute:
+            return SimpleNamespace(returncode=1, stdout='{"data": null}', stderr=self.no_mute)
+        one = r'a(\d+): updateSubscription\(input: \{subscribableId: "I_\1", state: IGNORED\}\) \{subscribable \{viewerSubscription\}\}'
+        assert re.sub(one, '', query).replace(' ', '') == 'mutation{}', query
+        self.muted.append([int(n) for n in re.findall(one, query)])
+        return SimpleNamespace(returncode=0, stdout='{"data": {}}', stderr='')
 
     def answer(self, method, path, body):
         at = urlsplit(path)
