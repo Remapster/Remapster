@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "117/0",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -149,6 +149,79 @@
     "H-11": "both ways are open; the foot of the small mountain pass-north-11 lies across the wall"
    },
    "summary": "The map reads well: the canyon, its rocks, the dry channel with its four land bridges, both covered ways and all four exits fit the data and the game map, and every way is open. The Crag of Mea and every name are there. What is left: the pale road is lost between the ledges of the channel, which is for compose, and a few mountain feet touch or cross a wall."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T07:06Z",
+   "reviewed": {
+    "decor.svg": "96acd64021d5a815744b77aceffc2ba47df7db9b",
+    "drawing.svg": "65a0e74da447c647b5a63270bece6cc4cedcfc75",
+    "labels.json": "d069d61b65d30ec214b63b11bb6fd5d919f505da",
+    "map.svg": "d3d1e955fe96bde80e9d978987ce99843346c0b6"
+   },
+   "coverage": {
+    "F-3": "way to Meriphataud Mountains, west side whole, clean",
+    "G-3": "way open and fading at its end; arrow beside it as labels-as-before asks",
+    "F-4": "north-west wall joins, clean",
+    "G-4": "way and its wide bend open, walls whole",
+    "H-4": "north wall and the top of the north rock whole, clean",
+    "I-4": "north wall whole, no gap",
+    "H-5": "rock with four mountains, all clear of its wall",
+    "I-5": "spire and west horn of the Crag of Mea, outline whole, floor round it open",
+    "J-4": "wall of the north-east arm whole",
+    "K-4": "covered way to the Maze of Shakhrami, dashed, fading at its open end",
+    "J-5": "east horn of the Crag of Mea; its leader crosses the canyon wall once, square to it, as the remark asks",
+    "K-5": "mouth of the covered way open; the arrow points east from its bend, as labels-as-before asks",
+    "E-5": "west covered way ends closed in its small chamber, as the data has it; its mouth is open",
+    "F-5": "north-west wall whole, clean",
+    "G-5": "road is a light band between the ledges now; land bridge at (879, 685) reads",
+    "F-6": "rock-northwest-1 and -2 stand clear of the wall and of each other; ways round the rocks open",
+    "G-6": "road light through the channel, land bridge at (915, 722) clear, mountain clear of its wall",
+    "H-6": "road light, hillock has its arch, all open",
+    "I-6": "body and feet of the Crag of Mea; leader ends in its middle without a dot, as labels-as-before asks",
+    "H-7": "land bridge at (977, 845) clear, road light; the left foot of rock-mid-3 touches the wall",
+    "I-7": "dead-end notch between the rock's halves open; mountains apart",
+    "J-6": "east foot of the Crag of Mea and the canyon wall whole; way between them wide open",
+    "J-7": "east wall whole, clean",
+    "F-7": "two mountains apart and off the walls, ways round the rock open",
+    "G-7": "road light all through, free ends of the ledges where the banks are gentle",
+    "F-8": "way north of the south-west rock open, mountain clear of the wall",
+    "G-8": "land bridge at (881, 972) clear, road light between the ledges",
+    "E-8": "way round the rock open and light, high ground; left foot of rock-southwest-1 is about 1 px off the wall",
+    "E-9": "way round the rock's west side whole and open",
+    "H-8": "road and its branch east light and joined",
+    "I-8": "branch of the road ends short of the way east, as on the game map; open ground",
+    "H-9": "foot of the road as on the game map; the small west peak of pass-north-1 is about 1 px off the wall",
+    "I-9": "way south between the walls open, clean",
+    "J-8": "way east to Buburimu Peninsula open all along, walls whole",
+    "K-8": "way fades at its open end; the arrow starts about 10 px south of it, as labels-as-before asks",
+    "J-9": "only the wall's corner, joins",
+    "F-9": "ways round the south tip of the rock open; feet of rock-southwest-4 and -5 have about 2 px of clear paper",
+    "G-9": "wall whole, no way through it in the data",
+    "F-10": "narrow way on the west side open",
+    "G-10": "pass-west-1 stands clear of its wall, ways on both sides open",
+    "H-10": "Ahropahgo Pass stands clear, both lines between the grid lines",
+    "I-10": "way south-east open, walls whole",
+    "H-11": "pass-north-9, -10 and -11 have clear paper to the wall and to each other",
+    "I-11": "way between the pass and the south rock open; mountains clear of the wall",
+    "J-10": "way round the north-east of the pass open, walls whole, mountains spaced",
+    "K-10": "east corner of the way whole",
+    "J-11": "way south open, mountains clear of the wall",
+    "K-11": "only the wall's corner, joins",
+    "F-11": "south-west bay whole and open",
+    "G-11": "pass-west-4 and pass-north-9 clear of their walls, way between the rocks open",
+    "F-12": "south wall of the bay whole",
+    "G-12": "only the bend of the way south, whole",
+    "H-12": "way to East Sarutabaruta open, walls whole",
+    "I-12": "south bay open, pass-south-6 clear of the wall",
+    "H-13": "way fades at its open end, the arrow to East Sarutabaruta starts just below it",
+    "J-12": "only the lowest bend of the south-east wall, whole"
+   },
+   "remarks": {
+    "decorator:labels-as-before": "followed"
+   },
+   "summary": "The map reads well: every way and all four exits are open, and the walls, land bridges and covered ways fit the data. The four exit labels and Crag of Mea stand where the remark asks, and the road is now a light band through the whole channel. One blemish is left: three other mountains touch a wall or nearly do."
   }
  ],
  "findings": [
@@ -251,7 +324,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The road goes dark between the ledges of the channel",
@@ -263,6 +336,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The road is now a light band between the ledges too, from (845, 588) to (992, 1052), lighter than the ground beside it. It is broken only at the four land bridges, where it runs below."
     }
    ]
   },
@@ -285,7 +365,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Mountain feet lie on walls",
@@ -312,6 +392,45 @@
       "pass-north-11",
       "pass-west-4"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at closely: all five mountains are there, and each foot has clear paper to its wall and to the next mountain. The two in the northwest rock are smaller and stand apart."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "H-7/d4",
+   "box": [
+    683,
+    913,
+    1084,
+    1200
+   ],
+   "ids": [
+    "rock-mid-3",
+    "rock-southwest-1",
+    "pass-north-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Three mountains touch a wall or nearly do",
+   "text": "The tip of the left foot of rock-mid-3 lies on the wall of its rock at about (1051, 945). The left foot of rock-southwest-1 ends about 1 px from the wall at (683, 1077), and the small west peak of pass-north-1 stands about 1 px below the wall at (1001, 1191). Right is about 3 px of clear paper, as the five mountains of F004 have it now. Make rock-mid-3 about 8 % smaller with its peak where it is, as a shift would bring it against rock-mid-2 or rock-mid-6. Move rock-southwest-1 about 2 px east and pass-north-1 about 2 px south. Keep all three. Also in: E-8, H-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
