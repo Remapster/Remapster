@@ -16,6 +16,17 @@
    "sent": {
     "223/101": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T23:00Z",
+   "reviewed": {
+    "223/0": "5a5f092f810b392da155d3a87b8e3cf33f82047c",
+    "223/101": "e333cd67f739e1ceb223a10246a4391b659650bd"
+   },
+   "summary": "The two decks fit together. The stairs between them lie at the same place on both maps, and on the Lower Deck they no longer look open to the landing below their top. Nothing is open.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -38,7 +49,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stairs to the Main Deck look open to the landing under them",
@@ -50,6 +61,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-13 runs solid along the top step from 973,869 to 1075,869 and meets wall-9 and wall-10 at both corners, so the landing and the stairs read as apart. The dashed wall-t15504 is still below it, and the foot of the stairs at y 1055 is open."
     }
    ]
   }
