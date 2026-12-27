@@ -50,6 +50,18 @@
     "65/2": 3,
     "65/3": 4
    }
+  },
+  {
+   "loop": 1,
+   "round": 3,
+   "at": "2026-12-27T11:32Z",
+   "reviewed": {
+    "65/1": "d27494ba0f88f365d2ee417d0184bb8d55abbde4",
+    "65/2": "5c0f790839e121da95ca91542b01a1bb0c01a7bf",
+    "65/3": "aa8196cf0173883a5ee36dc4641fb316e7ab0335"
+   },
+   "summary": "The three maps fit together and look like one hand. Passages line up, are open and dashed alike; streams, huts, rocks and doors are drawn the same way. Nothing is open.",
+   "taken": 4
   }
  ],
  "findings": [
@@ -185,7 +197,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The streams in both courts are not drawn, though 65/1 has them",
@@ -211,6 +223,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "Both streams now show, along the banks and under the walkways. One point is left, the colour: `water.stream-west` and `water.stream-east` still have `rm-f-water` and look grey-brown, while all water on 65/1 has `rm-f-pond` and is green. So the same streams have two colours in one zone (S-03, Z-01). Right: replace the class `rm-f-water` by `rm-f-pond` on these two shapes; the shapes and `rm-s-water_edge` stay."
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both streams on 65/3 are now green, with the pond fill and thin edge of 65/1, and run under the walkways."
     }
    ]
   },
@@ -424,7 +443,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 2,
    "title": "The way out at the west side has solid sides, all others in the zone are dashed",
@@ -436,6 +455,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 3,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of the way out on 65/2 are dashed and fade out, as on 65/1 and 65/3. It is no duplicate of F001: that one was about the piece past the edge, which was missing; this one about how its sides are drawn."
     }
    ]
   }
