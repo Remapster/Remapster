@@ -1,0 +1,92 @@
+{
+ "format": "remapster-findings/2",
+ "map": "205/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:10Z",
+   "reviewed": {
+    "decor.svg": "b758ef9ef63a53c1a3dbbb4e19b4d5b80da7042e",
+    "drawing.svg": "ba55401e2df2b12daea9a9f4dfb1c759bc7290a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b7e826b7da78c92aac6c8a990ded9f91e7840143"
+   },
+   "coverage": {
+    "G-4": "the north passage to 205/3 is open, runs on past the cut and fades out; clean",
+    "E-5": "passage to 205/3 open and fading, clean",
+    "E-6": "tunnel bend follows the data; the crack at c1 is under 9 square yalms and rightly left out",
+    "F-6": "tunnel bend, both walls join on, clean",
+    "G-5": "north tunnel with its bulge and rock nose as in the data, no stairs in the texture; clean",
+    "G-6": "bend clean; the crack at c1 (902,708) is small and left out on purpose",
+    "H-6": "bend towards the ring, clean",
+    "I-6": "wide bend, walls closed and even; crack at d3 rightly left out",
+    "J-6": "second half of the bend, clean",
+    "E-7": "passage to 205/16 open; its dashed sides mean rock over the way, fading; clean",
+    "F-7": "chamber true to the data; the hollow (rim 1.9 yalms above the unseen floor) is a ledge with floor inside, reason accepted; ways pass it on both sides",
+    "E-8": "ramp down to the passage, plain floor, no step lines in the texture; clean",
+    "F-8": "tunnel clean; the rock nose at a3/b3 is steep rock in the height map",
+    "G-7": "ring path and side tunnel join openly, the shaft's fill reaches its line; clean",
+    "H-7": "north tunnel opens on the ring, path narrow but open above the shaft's bump; clean",
+    "G-8": "west tunnel joins the ring round the rock tongue, clean; beside it in H-8 the gold glow fits the game map's shape, and door _5p4 lies at -64.9 yalms at the shaft's bottom, so it needs no opening here",
+    "I-7": "ring and east tunnel join openly; the ring's drop to the shaft has its line; clean",
+    "J-7": "tunnel down to the east passage; crack at d2 left out rightly; clean",
+    "I-8": "the ring really breaks here (walkable floor stops both sides of a steep neck); the ends are closed; the unreached hump wall-t54279 floats in the rock, see the finding",
+    "J-8": "bend clean, joins the ring at I-8/d3",
+    "K-7": "passage to 205/1 open, runs on and fades; clean",
+    "F-9": "tunnel bend from the ring, clean",
+    "E-10": "passage to 205/5 open and fading, clean",
+    "F-10": "bend to the passage; cracks at (776,1194) and (726,1272) are small and left out; clean",
+    "G-9": "ring and west tunnel join openly, clean",
+    "H-9": "the ring breaks as in I-8, ends closed; the unreached hump wall-td5a7f floats in the rock, same finding",
+    "G-10": "chamber true to the data, hollow as a ledge accepted as in F-7; ways pass it; clean",
+    "H-10": "bend clean; crack at (982,1272) left out rightly",
+    "I-9": "ring and south-east tunnel join openly; the altar stands on the path at its true place, seen in 3D, and leaves the way open on both sides",
+    "J-9": "bend to the passage, clean",
+    "I-10": "tunnel with bulge and rock nose as in the data, clean",
+    "K-9": "passage to 205/1 open and fading, clean",
+    "G-11": "south tunnel follows the data's bulge and rock nose, clean",
+    "G-12": "passage to 205/4 open and fading, clean",
+    "I-11": "tunnel with bulge and rock nose as in the data, clean",
+    "I-12": "passage to 205/4 open and fading, clean"
+   },
+   "summary": "A clear map: the ring round the shaft, its eight open passages and both real breaks in the ring are true to the data and close to the game map. Only the two small outlines of rock humps nobody can reach are a blemish."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-8/d1",
+   "box": [
+    1186,
+    974,
+    1215,
+    1002
+   ],
+   "ids": [
+    "wall-t54279",
+    "floor-3",
+    "wall-td5a7f",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two humps nobody can reach are drawn as floor",
+   "text": "A small pale outline with floor in it (wall-t54279 with floor-3) stands alone in the rock beside the break in the ring. It is a hump at 3.9 to 6.4 yalms, about 21 square yalms, with rock too steep to walk on both sides. F-05 says hilltops nobody can reach are not floor; F-03 is for a whole part of a map, which this is not. The game map draws nothing here, and a player cannot tell what the shape is. Right: these two shapes are gone, and the ring's closed ends and the shaft's line wall-1 stay as they are. Also in: H-9/a4, the mirrored hump, wall-td5a7f with floor-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
