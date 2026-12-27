@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="hall" data-name="Entrance hall">
+<polygon id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" points="1001,960 1047,960 1047,1014 1063,1014 1063,1034 1047,1034 1047,1088 1001,1088 1001,1034 985,1034 985,1014 1001,1014"/>
+<polyline id="wall-tfc040" class="rm-s-wall_built" data-layer="walls" points="1017,960 1001,960 1001,1014 985,1014 985,1017"/>
+<polyline id="wall-tca89d" class="rm-s-wall_built" data-layer="walls" points="1031,960 1047,960 1047,1014 1063,1014 1063,1017"/>
+<polyline id="wall-t486ac" class="rm-s-wall_built" data-layer="walls" points="1017,1088 1001,1088 1001,1034 985,1034 985,1031"/>
+<polyline id="wall-t22b58" class="rm-s-wall_built" data-layer="walls" points="1031,1088 1047,1088 1047,1034 1063,1034 1063,1031"/>
+</g>
+<g id="north-corridor" data-name="North corridor">
+<polygon id="floor-2" class="rm-f-floor_built" data-layer="floor-L0" points="1017,856 1031,856 1031,960 1017,960"/>
+<polygon id="floor-3" class="rm-f-floor_built" data-layer="context" data-covered="no" points="1017,816 1031,816 1031,856 1017,856"/>
+<polyline id="wall-t6fcff" class="rm-s-wall_built" data-layer="walls" points="1017,856 1017,960"/>
+<polyline id="wall-t3447b" class="rm-s-wall_built" data-layer="walls" points="1031,856 1031,960"/>
+<polyline id="wall-t4a5fd" class="rm-s-wall_built" data-layer="walls" points="1017,946 1020,946"/>
+<polyline id="wall-1" class="rm-s-wall_built" data-layer="walls" points="1031,946 1028,946"/>
+</g>
+<g id="east-corridor" data-name="East corridor">
+<polygon id="floor-4" class="rm-f-floor_built" data-layer="floor-L0" points="1063,1017 1152,1017 1152,1031 1063,1031"/>
+<polygon id="floor-5" class="rm-f-floor_built" data-layer="context" data-covered="no" points="1152,1017 1192,1017 1192,1031 1152,1031"/>
+<polyline id="wall-tbbd25" class="rm-s-wall_built" data-layer="walls" points="1063,1017 1152,1017"/>
+<polyline id="wall-t1bac2" class="rm-s-wall_built" data-layer="walls" points="1063,1031 1152,1031"/>
+</g>
+<g id="south-corridor" data-name="South corridor">
+<polygon id="floor-6" class="rm-f-floor_built" data-layer="floor-L0" points="1017,1088 1031,1088 1031,1152 1017,1152"/>
+<polygon id="floor-7" class="rm-f-floor_built" data-layer="context" data-covered="no" points="1017,1152 1031,1152 1031,1192 1017,1192"/>
+<polyline id="wall-t29ca7" class="rm-s-wall_built" data-layer="walls" points="1017,1088 1017,1152"/>
+<polyline id="wall-t33166" class="rm-s-wall_built" data-layer="walls" points="1031,1088 1031,1152"/>
+</g>
+<g id="west-corridor" data-name="West corridor">
+<polygon id="floor-8" class="rm-f-floor_built" data-layer="floor-L0" points="896,1017 985,1017 985,1031 896,1031"/>
+<polygon id="floor-9" class="rm-f-floor_built" data-layer="context" data-covered="no" points="856,1017 896,1017 896,1031 856,1031"/>
+<polyline id="wall-t4c02b" class="rm-s-wall_built" data-layer="walls" points="985,1017 896,1017"/>
+<polyline id="wall-t083a6" class="rm-s-wall_built" data-layer="walls" points="985,1031 896,1031"/>
+</g>
+</svg>

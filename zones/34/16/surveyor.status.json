@@ -1,0 +1,142 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (palace 0.993; all floor 0.988); marked not floor, in none of these shares: 557.5 m.u.² of reached floor: palace.ops[1] 98.3 (the crossed ceiling ribs of the round corner chambers, 6 yalm over the floor and out of reach); palace.ops[2] 9 (the shards of light that drift in the towers, warp chambers and broken corridors: no ground to stand on); palace.ops[3] 440.1 (everything above the upper storey, whose floor lies at 6 yalm: door frame tops, wall ledges, ceiling ribs and the hanging halves of the tower machines); palace.ops[4] 10.8 (the ledges and ribs under the ceiling of this great hall, over 5 yalm above its floor, no way up); palace.ops[5] 10.8 (the ledges and ribs under the ceiling of this great hall, over 5 yalm above its floor, no way up); palace.ops[6] 10.8 (the ledges and ribs under the ceiling of this great hall, over 5 yalm above its floor, no way up); palace.ops[7] 10.8 (the ledges and ribs under the ceiling of this great hall, over 5 yalm above its floor, no way up); palace.ops[8] 10.8 (the ledges and ribs under the ceiling of this great hall, over 5 yalm above its floor, no way up); palace.ops[9] 10.8 (the ledges and ribs under the ceiling of this great hall, over 5 yalm above its floor, no way up); palace.ops[10] 10.8 (the ledges and ribs under the ceiling of this great hall, over 5 yalm above its floor, no way up); palace.ops[11] 3.2 (the machine in the west tower: its core in the open shaft, and its corner posts, above the lower ring people reach); palace.ops[12] 3.1 (the machine in the north tower: its core in the open shaft, and its corner posts, above the lower ring people reach); palace.ops[13] 3 (the machine in the east tower: its core in the open shaft, and its corner posts, above the lower ring people reach); palace.ops[14] 2.1 (the machine in the south-west tower: its core in the open shaft, and its corner posts, above the lower ring people reach); palace.ops[15] 3 (the machine in the south-east tower: its core in the open shaft, and its corner posts, above the lower ring people reach); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5cf1a5fdd0b38c61a41f39864d380b2fc716ca18",
+    "frame.json": "3844a1b40cbd6f501281d9cf631f4034fae13059",
+    "walkable.geojson": "e15c50cc1dfc514716c636f595b71604ef0c88b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "One trim, palace, shows all floor. Main floor at 0 yalm; the side parts climb by ramps to an upper storey at 6 yalm, with four chambers whose lower part lies at 4 yalm. The two storeys overlap only at the balcony (see balcony). Every other level 1 and level 2 piece in brief.md (P4 to P8, P76, P77, P80, P81, P84, P86, P87 and all the small ones except P14) is a ceiling rib, a ledge, a door frame top, drifting light or part of a machine: no floor, no bridge, nothing to draw as crossing.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "balcony",
+   "text": "P14 is real floor: the lip of a balcony at 6 yalm that looks over the hall below at 0 yalm. Its edge is a drop with a ledge. The lower floor runs on under it for about 1 map unit.",
+   "applies_to": {
+    "box": [
+     252.5,
+     350.5,
+     259.5,
+     355.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-machines",
+   "text": "In the middle of each of the five towers, at map units (128,240), (256,144), (384,240), (192,384) and (320,384), stands a square ring at about 1.4 yalm around an open shaft; a tall machine hangs in the shaft. The ring and the ways to it are in the trim, its corner posts, upper ring and most of the core are cut. The game map draws the chamber as plain floor. The speckled patches beside the ring are drifting light, not holes in a floor or walls. The data has invisible floor in the shaft; the picture shows none there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-chambers",
+   "text": "The hexagonal chambers at the end of a short way from each tower, near map units (128,273), (223,144), (384,206), (226,384) and (354,384), have white gaps between their plates and a ring in the middle. The game map draws each as one hexagon of plain floor. The wall lines there are broken: follow the floor's outline.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-corridor",
+   "text": "The corridor south from the great north hall, with its small hall and the lower corridor behind a door, is in the data and reached, but the game map does not draw it. It slopes down to about -4 yalm and ends at a closed door at the south end.",
+   "applies_to": {
+    "box": [
+     251,
+     232,
+     261,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-entrance-part",
+   "text": "Here the game map and the data differ. The game map draws two small chambers beside the way at (256,331) that the data does not have: there are closed gates. The data has a round chamber on each side of the south hall, at (240,352) and (272,352), that the game map does not draw. The trim shows the data's floor.",
+   "applies_to": {
+    "box": [
+     236,
+     327,
+     276,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "link-corridors",
+   "text": "The short link corridors between the round chambers, and the ways through the door frames, get few or no wall lines at any cut height; the floor in the texture picture shows their sides. The black bars across the ways are the bottoms of door frames, not walls.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-height",
+   "text": "The cut is low, 1.6 yalm over the floor, because the walls lean in over the floor's edge. It removes ceilings, arches and the upper part of pillars. The game map draws none of these.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5cf1a5fdd0b38c61a41f39864d380b2fc716ca18",
+    "frame.json": "3844a1b40cbd6f501281d9cf631f4034fae13059",
+    "walkable.geojson": "e15c50cc1dfc514716c636f595b71604ef0c88b3"
+   },
+   "outputs": {
+    "trim.json": "215a56f2a9da061fc62943f31b5703bfb4bae99a"
+   }
+  }
+ ]
+}
