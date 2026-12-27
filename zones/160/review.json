@@ -1,0 +1,300 @@
+{
+ "format": "remapster-findings/2",
+ "map": "160",
+ "next_id": 9,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:07Z",
+   "reviewed": {
+    "160/1": "d1a182ad02969b941b7a6855aafcc9db0c04eac4",
+    "160/2": "9c26f167f1c36c6deb2a71723c28fa6b00b8c554",
+    "160/3": "9d454189758fba287c9f2968faa94385e71ac5a8",
+    "160/4": "04a58002dc0b2e6dc0755e4b054864dfa6e2d30e",
+    "160/5": "083eb0afd202069355adc5256bc7939718bb9966",
+    "160/6": "422b1d079d0892ee568e775caa7e2be13d780a9a",
+    "160/7": "d96d62ba8739283995fc10a87c4caf0c0e866269",
+    "160/8": "7dd1d931bd6c1489146454d70a51ab90fe748877",
+    "160/9": "c3e358f05dbbff0ecdec8d29b58647b0c5f43ed2"
+   },
+   "summary": "The nine maps fit together: all 11 passages between them lie at the same place on both maps and are open, the names agree, and the holes of 160/7 lie over the cave of 160/9. What differs is how the same things are drawn: the ruin in the low hall of 160/3 is one rock where 160/1 and 160/2 show its stones, and the lantern pillars, the pillars round them and the lanterns at the gates have more than one drawing.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "160/3",
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    782,
+    1130,
+    826,
+    1172
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stone ruin of the low hall is not drawn as on 160/1 and 160/2",
+   "text": "The low hall has the same ruin as the halls of 160/1 (I-9) and 160/2 (G-11, ids stone-m1 to stone-m5): a big square block with a round pillar on it and four smaller stones round it. Here only one uneven rock is drawn (wall-3), so one landmark is shown in two ways (Z-01), and two of its stones are missing. The heights show the five parts, at the same distances from each other as on 160/2. Right is the drawing of 160/2, stone-m1 to stone-m5 with stone-m4-top, moved by -146, -191: round stones at about (819, 1137) and (795, 1166), small squares at about (787, 1151) and (819, 1157), the big square with its circle at about (807, 1161). The cartographer takes wall-3 out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "160/3",
+   "role": "cartographer",
+   "cell": "F-9",
+   "box": [
+    790,
+    1152,
+    825,
+    1172
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-3 draws a stone ruin as one natural rock",
+   "text": "wall-3 is no rock. It runs round three separate stones of a ruin (big square block, small square to its east, round stone to its west). On 160/1 and 160/2 the same ruin stands on plain floor and the decorator draws its stones. Take out wall-3 and close the hole it leaves in floor-1, so that the floor runs on under the stones. The decorator has a finding to draw them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "160/2",
+   "role": "decorator",
+   "cell": "L-12",
+   "box": [
+    1464,
+    1587,
+    1486,
+    1609
+   ],
+   "ids": [
+    "lantern-tower",
+    "lantern-tower-top"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The lantern pillar of the round chamber is drawn otherwise than on 160/1",
+   "text": "The four round chambers of the zone (two on 160/1, one here, one on 160/8) have the same lantern pillar in the middle. It is drawn in three ways: one circle of radius 7 on 160/1 (lantern-pillar-north, lantern-pillar-south), two circles of 9 and 3.5 here, a circle of 6 with a dark dot on 160/8. One landmark has one drawing (Z-01). Draw it as on 160/1: lantern-tower with radius 7, without lantern-tower-top.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "160/8",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    952,
+    823,
+    968,
+    839
+   ],
+   "ids": [
+    "lantern-pillar",
+    "lantern-pillar-light"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The lantern pillar of the round room is drawn otherwise than on 160/1",
+   "text": "It is the same lantern pillar as in the two round chambers of 160/1 and the one of 160/2, but has a radius of 6 and a dark dot in it. One landmark has one drawing (Z-01). Draw it as on 160/1: lantern-pillar with radius 7, without lantern-pillar-light.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "160/1",
+   "role": "decorator",
+   "cell": "E-5",
+   "box": [
+    532,
+    596,
+    620,
+    684
+   ],
+   "ids": [
+    "hut-north-pillar-1",
+    "hut-north-pillar-2",
+    "hut-north-pillar-3",
+    "hut-north-pillar-4",
+    "hut-north-pillar-5",
+    "hut-north-pillar-6",
+    "hut-north-pillar-7",
+    "hut-north-pillar-8",
+    "hut-south-pillar-1",
+    "hut-south-pillar-2",
+    "hut-south-pillar-3",
+    "hut-south-pillar-4",
+    "hut-south-pillar-5",
+    "hut-south-pillar-6",
+    "hut-south-pillar-7",
+    "hut-south-pillar-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pillars of the round chambers are paler than on the other maps",
+   "text": "The eight pillars round each of the two round chambers have the pale brown line of a decoration. The same pillars on 160/2 (L-12) and 160/8 (H-6), and those of the chamber on 160/5, have the dark brown line of the walls. One kind of thing has one style (Z-01). Give these sixteen circles rm-s-building, as pillar-1 to pillar-6 on 160/5 have. Also in: J-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "160/1",
+   "role": "decorator",
+   "cell": "I-9",
+   "box": [
+    1117,
+    1074,
+    1165,
+    1127
+   ],
+   "ids": [
+    "stones-great-1",
+    "stones-great-2",
+    "stones-great-4",
+    "stones-north-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stone ruins have no round pillars, as they have on 160/2",
+   "text": "The ruins in the two halls are of the same kind as those on 160/2, where round stones are circles and the big block has the circle of the pillar that stands on it. Here every stone is a square. In the texture stones-great-4 is round, stones-great-2 is two stones, the northern one round, and the blocks stones-great-1 and stones-north-1 carry a round pillar. Draw them as on 160/2: a circle of radius 4 on each of the two blocks, and circles for the round stones; look at the other small stones in the texture as well. Also in: G-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "160/3",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    901,
+    944,
+    911,
+    976
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two lanterns at the gate are not drawn, as they are on 160/2",
+   "text": "At the gate of 160/2 (E-5) the lanterns on their posts are drawn as small circles (lantern-1 to lantern-4). The same lanterns stand on both sides of this gate, at (906, 949) and (906, 971) (doors.md: _4ga, _4g9; the 3D view shows them), and are missing. One kind of thing has one style on all maps (Z-01). Draw both as on 160/2, circles of radius 3 with rm-f-paper rm-s-decoration.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "160/4",
+   "role": "decorator",
+   "cell": "G-6",
+   "box": [
+    818,
+    805,
+    847,
+    815
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two lanterns at the gate are not drawn, as they are on 160/2",
+   "text": "At the gate of 160/2 (E-5) the lanterns on their posts are drawn as small circles (lantern-1 to lantern-4). The same lanterns stand on both sides of this gate, at (823, 810) and (842, 810) (doors.md: _4g7, _4g8; the 3D view shows them), and are missing. One kind of thing has one style on all maps (Z-01). Draw both as on 160/2, circles of radius 3 with rm-f-paper rm-s-decoration.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "160/1",
+  "160/2",
+  "160/3",
+  "160/4",
+  "160/5",
+  "160/6",
+  "160/7",
+  "160/8",
+  "160/9"
+ ]
+}
