@@ -24,6 +24,28 @@
     "H-11": "passage runs out west, open; floor-5 beyond has no sides (see the finding in F-9)"
    },
    "summary": "The map is right and complete: both passages, the wavy hall and the pool sit where the data and the game's map have them, all walls join and no wall crosses the way. The only blemish is that the two open ends stop short, because compose draws no sides on the floor beyond them."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:34Z",
+   "reviewed": {
+    "decor.svg": "711cbd007f1a4405a3c6ed6df809fae7b126348e",
+    "drawing.svg": "7a6a033a692698d24aafd8a924ab35ebd43ac786",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8d1d854fe0a0ab8fd5f8f6e085693fbf53d71170"
+   },
+   "coverage": {
+    "G-8": "bent passage with its cut corner as in the data and on the game map; walls join, the ribs are left out",
+    "F-9": "the way to the west runs on past the data's edge with both sides and fades out, open at the end",
+    "G-9": "stairs thin and faint across the climb, walls join, the way into the wide passage is open",
+    "H-8": "end of the wide passage and the narrow way south to the hall: open, walls join, as on the game map",
+    "H-9": "wavy hall wall and green pool as on the game map, both ways in open; the drops listed here are lamp stands and the pool's rim, which need no line",
+    "H-10": "way from the hall, wide passage and the first two flights of stairs: all open, walls join, the landing between the flights is plain",
+    "I-10": "wide passage with its cut corner and the small jog at its south end, as on the game map; walls join",
+    "H-11": "stairs up to the corner landing and on up to the west are clear; the way past the data's edge has both sides and fades out"
+   },
+   "summary": "The map follows the style guide of today and matches the data and the game map: built walls join, the pool is pond green with a thin edge, stairs are thin and faint, and both passages run on and fade out. No fault found. There is no hole, pit, exit or label to draw here."
   }
  ],
  "findings": [
@@ -43,7 +65,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two open passage ends have no sides past the last wall",
@@ -55,6 +77,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ends (F-9 and H-11) now have wall lines on each side of the floor beyond the data, and lines and floor fade out together, open at the end."
     }
    ]
   }

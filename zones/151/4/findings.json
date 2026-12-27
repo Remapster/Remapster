@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "151/4",
- "next_id": 6,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -64,6 +64,51 @@
     "H-9": "unchanged: the corridor's bend matches the game map, its east end is open and fades"
    },
    "summary": "The north corridor now ends in a ledge line at y 588 with a red one-way mark pointing north, so the drop to map 2 reads right. The rest of the map is as it was and is sound. Only a low finding for compose is left: the short floor beyond the ledge has no thin fading sides."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T07:44Z",
+   "reviewed": {
+    "decor.svg": "5b0d8f2f3e269ca73fe683eee2af923a2db0c979",
+    "drawing.svg": "8ebb8380432a65adbb00cc81f296e7aad8d6a9cd",
+    "labels.json": "3be6c05cee00cb94c2db58e2e31eb581683dad11",
+    "map.svg": "24b8c67bcec7cbf510aa2ab762fba268dd1832f3"
+   },
+   "coverage": {
+    "H-4": "the passage to map 2 fades at its end; the arrow's head covers the last bit of it, its border pales the walls",
+    "G-5": "arena wall, long ramp and buttresses joined, no floor missing",
+    "H-5": "terrace over the dashed passage reads right, so door _479 with no line is meant; the arrow's border pales ledge-4",
+    "G-6": "west bridge, ramps and uneven south wall right; the ramp ledge ends square at 925,722",
+    "H-6": "platform, bridges, spurs and steps right; the two channels are dry ground, not water",
+    "G-7": "north-west room and its corridor clean, lever _m75 needs no opening",
+    "H-7": "trap room over the dashed lower corridor is clear; lever _m74 needs no opening",
+    "G-8": "south-west room and hall match the game map; lever _m73 needs no opening",
+    "H-8": "cross halls and south-east room match the game map; lever _m72 needs no opening",
+    "H-9": "two flights of steps confirmed in 3D, the passage east fades as on the game map"
+   },
+   "summary": "The map has the look of today's style guide: built and natural walls, laid and natural floor, fading passages, dashed lower ways, the red one-way arrow, no labels where the game map has none. The ways, rooms and levels are right. One thing is wrong: the two channels south of the middle platform are drawn as water, but they are dry and people walk through them. The rest is small and for compose."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-27T07:46Z",
+   "reviewed": {
+    "decor.svg": "17fdf0ad6c77e69bfc8739dd1bf3db8373b25000",
+    "drawing.svg": "1ca7c637465e5c1be5eeb1faf3df27f4db99aadc",
+    "labels.json": "3be6c05cee00cb94c2db58e2e31eb581683dad11",
+    "map.svg": "5c76d653230a88df7c5f2580d67e1be82650b622"
+   },
+   "coverage": {
+    "H-4": "unchanged; the passage to map 2 fades, the arrow's border still pales its walls (F008)",
+    "G-5": "unchanged; arena wall, long ramp and buttresses join",
+    "H-5": "unchanged; terrace over the dashed passage right, door _479 lies under it, ledge-4 still paled (F008)",
+    "G-6": "unchanged; west bridge and south wall right, ledge-tb7ff7 still ends square (F009)",
+    "H-6": "channels are ground now, no water, no patch or seam; the islands reach lists there are only the low channel sides, which people step over",
+    "G-7": "unchanged; north-west room clean, lever _m75 needs no opening",
+    "H-7": "unchanged; trap room over the dashed lower corridor clear, lever _m74 needs no opening"
+   },
+   "summary": "The two channels south of the middle platform are now dry ground with their thin side lines, and the fire bowls stand in them. The map has the look of today's style guide, and its ways, rooms and levels are right. Only two low findings for compose are left: the one-way arrow's border over the lines of the north corridor, and two ledges with square ends."
   }
  ],
  "findings": [
@@ -185,7 +230,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north corridor's open end has no thin fading sides",
@@ -211,6 +256,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the corridor now ends at a ledge, but the floor beyond it (floor-2, y 576 to 588) is still a pale patch with no thin fading sides; compose has not changed it"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both walls now run on past the ledge and past y 576 over floor-2, and fade out towards y 544 as at the east end"
     }
    ]
   },
@@ -318,6 +370,184 @@
    "title": "The one-way drop to map 2 has no red marker",
    "text": "The corridor drops about 6 yalms at y 588, from map 4 down to map 2, with no way back up. Map 15 marks the same kind of drop with a red line and an arrow pointing down the drop (its drop-line and drop-arrow at (1120,1100)). Right: the same marker here on the ledge at (992,588), with the arrow pointing north.",
    "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "H-6/b3",
+   "box": [
+    974,
+    779,
+    1010,
+    816
+   ],
+   "ids": [
+    "water.channel-west",
+    "water.channel-east"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The two channels are drawn as water but are dry",
+   "text": "water.channel-west and water.channel-east colour the two trenches south of the middle platform as water. In the 3D view (from 985,798 and 979,812, also with --filter dark) they have a bare earth bottom and no water surface. The height map puts the bottom at 55.35 to 55.4 yalm, and the data's water is at that same height, 55.3 to 55.6, so there is no depth of water. They are only about 0.6 yalm deep and in the walkable floor, so they are no hole or pit either. Right: take out these two water shapes and keep the six fire bowls bowl-channel-1 to bowl-channel-6. The cartographer has a finding to put the floor back.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both water shapes are taken out. The six fire bowls stay, on the floor that now runs through the channels.",
+     "changed": [
+      "water.channel-west",
+      "water.channel-east"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both water shapes are gone, and the six fire bowls stand on the ground"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "H-6/b3",
+   "box": [
+    974,
+    779,
+    1010,
+    816
+   ],
+   "ids": [
+    "floor-3",
+    "wall-t15382",
+    "wall-1",
+    "wall-2",
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The floor is cut out at the two dry channels",
+   "text": "floor-3 has two openings at x 976 to 982 and x 1002 to 1008, y 781 to 814, made for water. There is no water: the trenches have a bare earth bottom at about 55.4 yalm, 0.6 under the ground beside them at 56, less than the climb of 1 yalm, and walkable.geojson has them as floor. Right: close the two openings, so that the natural ground of floor-3 runs on through the channels. The lines along their long sides (wall-t15382, wall-1, wall-2, wall-3) can stay as the edges of a sunken channel (W-08), thin as now and not as walls. No data-hole or data-pit. The decorator takes out the water.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both openings in floor-3 are closed, so the natural ground runs on through the channels. The four thin side lines stay as they were. No hole or pit mark. The handoff no longer asks for water there.",
+     "changed": [
+      "floor-3"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3 runs on through both channels in one even tone, the four thin side lines are kept, and no hole or pit is marked"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "H-5/b1",
+   "box": [
+    980,
+    528,
+    1004,
+    632
+   ],
+   "ids": [
+    "one-way-north",
+    "ledge-4",
+    "wall-9",
+    "wall-10"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The one-way arrow's light border pales the walls and the ledge",
+   "text": "The stencil is 112 px long and its head about 21 px wide, in a corridor of 12 px. Its light border lies over wall-9, wall-10 and ledge-4 and fades them to a grey brown, so the ledge the arrow crosses is hard to see, and the tail ends on wall-10. The decorator cannot make the stencil smaller. Right: the border lightens the floor but not the lines, or a smaller arrow for narrow ways. Also in: H-4.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "not the same point as F003: that one was about missing fading sides, which are there now. This one is about the arrow's light border, which still pales wall-9, wall-10 and ledge-4"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "H-6/d1",
+   "box": [
+    920,
+    700,
+    1064,
+    726
+   ],
+   "ids": [
+    "ledge-tb7ff7",
+    "ledge-t8f785"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Two ledges that end in the open are cut off square",
+   "text": "ledge-tb7ff7 ends in the open at (925,722) and ledge-t8f785 at (1059,722), where the two ramps come together. Both ends are square and at full width. Right: they taper to a point (W-10). The other ledge ends there, at (933,708) and (1051,708), are the side of a way and are fine. Also in: G-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "ledge-tb7ff7 at (925,722) and ledge-t8f785 at (1059,722) still end square; compose has not changed them"
+    }
+   ]
   }
  ]
 }

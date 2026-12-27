@@ -200,6 +200,102 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #428",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "4e13050f1578d54f1d6f21c7a9edbc72811d1a4e",
+      "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+      "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126",
+      "map.svg": "6cbcd8ef845bef252afa71da6e20dc961a3da5d4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "I-8/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The red arrow's tail starts on the outline of a solid bay"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "H-8/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The red arrow's light border bleaches the walls it passes"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "I-8/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "A lighter wedge at the east end of the bridge"
+      },
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "I-8/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The bridge's two edges are cut off square in the garden"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+      "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+      "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+     },
+     "cartographer": {
+      "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+      "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+      "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+      "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+      "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+     },
+     "decorator": {
+      "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+      "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+      "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+      "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+      "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+      "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -247,6 +343,21 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 3 completed: review 1: no open med+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 4 started: regeneration ticket #428; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

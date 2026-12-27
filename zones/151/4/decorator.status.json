@@ -51,12 +51,47 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8ebb8380432a65adbb00cc81f296e7aad8d6a9cd",
+    "edges.geojson": "9f86db9a46b7ea5bf000b2e7da05234440a315d4",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "trim.json": "3487efe4f17fb5cda3bff952be793016ef3539c1",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1ca7c637465e5c1be5eeb1faf3df27f4db99aadc",
+    "edges.geojson": "9f86db9a46b7ea5bf000b2e7da05234440a315d4",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "trim.json": "3487efe4f17fb5cda3bff952be793016ef3539c1",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "beyond-game-map-decor",
-   "text": "The game map stops at about y 904 and shows no landmarks, water or names, only its title. All decor here (channels, fire bowls, nests, shrine, trap floor) comes from the pictures and the 3D view. The one label, Trap Floor, takes its words from the brief.",
    "applies_to": {
     "box": [
      908,
@@ -65,84 +100,105 @@
      1050
     ]
    },
+   "text": "The game map stops at about y 904 and shows no landmarks, water or names, only its title. The fire bowls and the statue come from the pictures and the 3D view. The map has no labels: the game map prints none, the brief lists no exits, and passages get none (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "nests-thin-lines",
-   "text": "The six thin half-rounds on the south arena wall are nests about 17 yalm over the ground. The floor runs on under them: they are decoration, not walls, and their outlines are simplified.",
+   "id": "nests-no-lines",
    "applies_to": {
     "box": [
-     912,
+     908,
      744,
-     1072,
-     816
+     1076,
+     818
     ]
    },
+   "text": "The six nests have no lines of their own any more. The arena wall now bends round the foot of each one, and the old half-rounds beside it read as a second wall on open ground. The tops overhang the wall line by a few px, 17 yalm up.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "channel-water-unsure",
-   "text": "The two channels are filled as water because the data flags it at 55.3 to 55.6 yalm. In the pictures they look like dark, dry pits, so the water is unsure. The two small water boxes at y 774 to 778 lie under the block north of the channels and are not drawn.",
+   "id": "channels-dry",
    "applies_to": {
     "box": [
      974,
-     772,
+     779,
      1010,
      816
     ]
    },
+   "text": "The two channels have no water, though the brief's water table lists them: they are dry, with a bare earth bottom at the height of the data's water (F006). The floor runs on through them, and the six fire bowls stand in them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "trap-floor-mark",
-   "text": "The red box and triangle mark the trap floor, door _478: a one-way drop to the corridor below, not a door symbol. The triangle means down, not a way south.",
+   "id": "trap-floor-plain",
+   "applies_to": {
+    "box": [
+     978,
+     850,
+     1006,
+     878
+    ]
+   },
+   "text": "The trap floor, door _478, has no sign, arrow or label: it is plain floor by R-07. The small ring north of it is the statue.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "entrance-stairs",
    "applies_to": {
     "box": [
      986,
-     859,
+     1097,
      998,
-     870
+     1178
     ]
    },
+   "text": "The entrance corridor has steps, against the earlier note 'slopes', which saw a smooth slope. Seen from below in 3D there are two flights, y 1097 to 1147 and y 1155 to 1178, with a flat landing between. The real treads are about 1.5 to 2 px deep, so the lines are fewer than the steps (F-08), and the landing is drawn a little longer than it is, as compose fills a smaller gap with a line. The north corridor and the ramps of the arena show no steps and stay plain.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "north-drop-mark",
-   "text": "The red line on the ledge at y 588 and the triangle pointing north mark the one-way drop of about 6 yalm down to map 2. They lie on the cartographer's ledge line on purpose.",
+   "id": "north-drop-arrow",
    "applies_to": {
     "box": [
-     984,
-     574,
-     1000,
-     596
+     972,
+     528,
+     1004,
+     632
     ]
    },
+   "text": "The one-way arrow at the ledge y 588 is the stencil in its own size, 112 px, in a corridor 12 px wide. Its light border therefore pales the corridor walls and the ledge, and its head (y 528 to 552) lies past the end of the drawn way, which stops at y 544. If the context floor floor-2 ran on to about y 512, the head would lie on floor. The decorator has no way to make the stencil smaller.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -178,6 +234,40 @@
    "outputs": {
     "decor.svg": "492b01e7dc8c9e30f79b4e4647879dca298bef77",
     "labels.json": "648646670c877fea49b5a8d24c234900fe8bf31d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8ebb8380432a65adbb00cc81f296e7aad8d6a9cd",
+    "edges.geojson": "9f86db9a46b7ea5bf000b2e7da05234440a315d4",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "trim.json": "3487efe4f17fb5cda3bff952be793016ef3539c1",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   },
+   "outputs": {
+    "decor.svg": "5b0d8f2f3e269ca73fe683eee2af923a2db0c979",
+    "labels.json": "3be6c05cee00cb94c2db58e2e31eb581683dad11"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1ca7c637465e5c1be5eeb1faf3df27f4db99aadc",
+    "edges.geojson": "9f86db9a46b7ea5bf000b2e7da05234440a315d4",
+    "features.geojson": "00533832b86d14e1bb4067f4555225156bfeca08",
+    "frame.json": "3c7492c787c6124cd6a9895b331e7bbb2f02c51e",
+    "trim.json": "3487efe4f17fb5cda3bff952be793016ef3539c1",
+    "walkable.geojson": "988cd0a0b336e8a4c568eb454b7347a454450d3c"
+   },
+   "outputs": {
+    "decor.svg": "17fdf0ad6c77e69bfc8739dd1bf3db8373b25000",
+    "labels.json": "3be6c05cee00cb94c2db58e2e31eb581683dad11"
    }
   }
  ]

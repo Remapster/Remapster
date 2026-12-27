@@ -61,6 +61,78 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #427",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f3e3f17ea6870fc58a7b428a0f6be8124071351b",
+      "drawing.svg": "12b1982e8589d54c9811fc46d46631d219b117af",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0139f8abd23af123732c2be0ee6ac3b47a5bdbb8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-9/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "tone step at the mouths of the two garden passages"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+      "frame.json": "0dbc692bdcf618a98e5b84f8744f4be353973f57",
+      "walkable.geojson": "87fd315c27d26214a9dc96e499e4487ec55c6112"
+     },
+     "cartographer": {
+      "edges.geojson": "f09e37749c2d9e839a45ff218adac729f346e5de",
+      "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+      "frame.json": "0dbc692bdcf618a98e5b84f8744f4be353973f57",
+      "trim.json": "ffc58f73311f9428b5963b3a8b9d9075e2f60620",
+      "walkable.geojson": "87fd315c27d26214a9dc96e499e4487ec55c6112"
+     },
+     "decorator": {
+      "drawing.svg": "12b1982e8589d54c9811fc46d46631d219b117af",
+      "edges.geojson": "f09e37749c2d9e839a45ff218adac729f346e5de",
+      "features.geojson": "749a3c5b88622cfb44eab12a6c1b0513294d80d3",
+      "frame.json": "0dbc692bdcf618a98e5b84f8744f4be353973f57",
+      "trim.json": "ffc58f73311f9428b5963b3a8b9d9075e2f60620",
+      "walkable.geojson": "87fd315c27d26214a9dc96e499e4487ec55c6112"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +150,21 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 1 completed: review 1: no open med+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 2 started: regeneration ticket #427; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
