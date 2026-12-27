@@ -90,7 +90,7 @@ svg.i { width: 18px; height: 18px; display: block; fill: none; stroke: currentCo
 .note span { white-space: pre-wrap; max-height: 30vh; overflow: auto; }
 
 #panel { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; }
-#panel section { padding: 11px 14px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+#panel section { padding: 8px 14px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 7px; grid-template-columns: minmax(0, 1fr); }
 #panel h2, #empty h2 { font-size: 12px; font-weight: 600; margin: 0; color: var(--muted); display: flex; justify-content: space-between; align-items: center; min-height: 24px; }
 #panel h1 { font-size: 15px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
 #panel p { margin: 0; }
@@ -102,7 +102,7 @@ svg.i { width: 18px; height: 18px; display: block; fill: none; stroke: currentCo
 button.reset { font-size: 11.5px; padding: 2px 6px; color: var(--accent); }
 button.reset:disabled { color: var(--muted); }
 .seg { display: flex; }
-.seg button { flex: 1; border: 1px solid var(--line); border-radius: 0; margin-left: -1px; padding: 4px 6px; display: grid; place-items: center; min-width: 32px; white-space: nowrap; }
+.seg button { flex: 1; border: 1px solid var(--line); border-radius: 0; margin-left: -1px; padding: 4px 1px; font-size: 12px; min-height: 28px; display: grid; place-items: center; min-width: 30px; white-space: nowrap; }
 .seg button:first-child { border-radius: 5px 0 0 5px; margin-left: 0; } .seg button:last-child { border-radius: 0 5px 5px 0; }
 .seg button.on { border-color: #536078; }
 textarea.text { width: 100%; min-height: 58px; resize: vertical; }
@@ -110,6 +110,7 @@ textarea.text { width: 100%; min-height: 58px; resize: vertical; }
 .pick .name { flex: 1; }
 .sample { background: var(--paper); border-radius: 3px; height: 26px; width: 84px; flex: none; padding: 0 3px; }
 .list { position: fixed; background: #1d1f23; border: 1px solid #4a4f57; border-radius: 7px; padding: 4px; box-shadow: 0 8px 28px #000a; z-index: 10; max-height: 60vh; overflow: auto; display: grid; margin: 0; color: inherit; inset: auto; }
+dialog.list::backdrop { background: none; }
 .files { display: grid; gap: 2px; }
 .files button { text-align: left; padding: 5px 7px; display: grid; }
 .files b { font-weight: 500; }
@@ -137,7 +138,8 @@ dialog.tall .acts { flex-direction: column; } dialog.tall .acts button { text-al
 dialog.choose { width: 620px; } dialog.choose .maps { height: min(480px, 60vh); align-content: start; }
 #empty .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
 #empty .maps { height: calc(100vh - 210px); align-content: start; }
-.keys { display: grid; grid-template-columns: auto 1fr; gap: 5px 16px; align-items: baseline; margin: 0 0 8px; }
+.keys kbd { justify-self: start; }
+.keys { display: grid; grid-template-columns: 200px 1fr; gap: 5px 16px; align-items: baseline; margin: 0 0 8px; }
 @media (max-width: 1100px) { #empty .cols { grid-template-columns: 1fr; } #empty .maps { height: 50vh; } }
 </style>
 <style id="mapcss"></style>
@@ -161,6 +163,7 @@ dialog.choose { width: 620px; } dialog.choose .maps { height: min(480px, 60vh); 
 'use strict';
 // ---- helpers ------------------------------------------------------------------------------------------------------------
 const TOKEN = '__TOKEN__', SIDE = 2048, U = 4;
+const NS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
 const r2 = v => Math.round(v * 100) / 100;
@@ -230,8 +233,9 @@ function note(text, { bad, good, act, stay } = {}) {     // a line at the bottom
   const e = h('div', { cls: 'note' + (bad ? ' bad' : good ? ' good' : ''), role: bad ? 'alert' : 'status' }, h('span', {}, text),
     act && h('button', { cls: 'line', onclick: () => { e.remove(); act[1](); } }, act[0]),
     h('button', { tip: 'Close this message', onclick: () => e.remove() }, icon('close')));
+  $('notes').querySelectorAll('.note:not(.bad)').forEach(x => x.remove());                // one that says how it goes is enough
   $('notes').append(e);
-  while ($('notes').children.length > 4) $('notes').firstChild.remove();
+  while ($('notes').children.length > 3) $('notes').firstChild.remove();
   if (!bad && !stay) setTimeout(() => e.remove(), 7000);
   return e;
 }
@@ -362,7 +366,7 @@ async function behind(t, files) {
       takeDoc(t, r.doc, r.state);
       t.undo = []; t.redo = []; changed(t);
       if (r.both.length) await ask('Changed by both', ['These were changed in the files and by you. Yours stay, so have a look at them:', h('ul', {}, r.both.map(id => h('li', {}, nameOf(t, id))))], [['All right', 'ok', 'main']]);
-      else note('Your changes are on the new files.', { good: true });
+      else note('Your changes are on the new files. Have a look, then save.', { good: true });
       return true;
     }
     if (got === 'drop') {
@@ -394,7 +398,7 @@ async function save(t, compose) {
     lists();
   } catch (e) {
     t.saving = null; t.touched = true;
-    if (e.code === 409) { paintTabs(); if (await behind(t, e.body.files || [])) note('Have a look, then save again.'); }
+    if (e.code === 409) { paintTabs(); await behind(t, e.body.files || []); }
     else { failed('Nothing was saved.', e); keepDraft(t); }
   }
   paint(); paintTabs();
@@ -413,7 +417,8 @@ async function watch(t, job) {
   t.job = { id: job, state: 'waits', seconds: 0 }; paintTabs();
   try {
     for (;;) {
-      const j = await call('GET', `/api/job/${job}`);
+      let j;
+      try { j = await call('GET', `/api/job/${job}`); } catch (e) { if (e.code) throw e; await wait(2000); continue; }       // a server that is only busy
       t.job = { ...j, id: job };
       if (j.state === 'done' || j.state === 'failed') break;
       paintStatus(); await wait(400);
@@ -468,7 +473,7 @@ async function closeTab(t) {
 function paintTabs() {
   $('tablist').replaceChildren(...tabs.map(t => {
     const m = mapOf(t.map), works = t.saving || t.job;
-    const e = h('div', { cls: 'tab' + (t === tab ? ' sel' : ''), role: 'tab', 'aria-selected': String(t === tab), tip: `${m.name}${m.line ? ', ' + m.line : ''} (${m.number || m.map})`,
+    const e = h('div', { cls: 'tab' + (t === tab ? ' sel' : ''), role: 'tab', 'aria-selected': String(t === tab), tip: `${m.name}${m.line ? ', ' + m.line : ''} (${m.map})`,
       onmousedown: ev => { if (ev.button === 1) { ev.preventDefault(); closeTab(t); } else if (ev.button === 0 && t !== tab) show(t); } },
       works ? h('i', { cls: 'spin' }) : (t.dirty || !t.doc && START.drafts.some(d => d.map === t.map)) && h('i', { cls: 'dot', tip: 'Not saved yet' }),
       h('span', {}, shortName(m)),
@@ -519,16 +524,22 @@ function shownOf(t, e) {                                 // {e, d}: the drawing 
 // The box of a text as the browser sets it: the server's is an estimate, and mostly wider. Its height is the server's, which leaves
 // out the empty space over and under the letters.
 let boxes = new WeakMap();
-function measure(d, node) {
-  try {
-    const b = node.getBBox(), m = (node.getAttribute('transform') || '').match(/matrix\(([-\d.]+) 0 0 1 ([-\d.]+)/), w = m ? +m[1] : 1, x = m ? +m[2] : 0;
-    if (b.width) boxes.set(d, [(b.x * w + x) * U, d.box[1], ((b.x + b.width) * w + x) * U, d.box[3]]);
-  } catch (e) {}                                         // it is not on the page now
+const scale = document.createElementNS(NS, 'svg');       // where a text is measured: on the page, and out of sight
+scale.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden';
+document.body.append(scale);
+function boxOf(d) {
+  let box = boxes.get(d);
+  if (!box) {
+    scale.innerHTML = bareIds(d.text);
+    const text = scale.firstElementChild, b = text.getBBox(), m = (text.getAttribute('transform') || '').match(/matrix\(([-\d.]+) 0 0 1 ([-\d.]+)/), w = m ? +m[1] : 1, x = m ? +m[2] : 0;
+    box = b.width ? [(b.x * w + x) * U, d.box[1], ((b.x + b.width) * w + x) * U, d.box[3]] : d.box;
+    boxes.set(d, box);
+  }
+  return box;
 }
 const said = (t, e) => typeof e.label?.text === 'string' ? e.label.text : shownOf(t, e)?.d.says ?? '';
 
 // ---- the view: zoom, pan, layers ---------------------------------------------------------------------------------------------
-const NS = 'http://www.w3.org/2000/svg';
 const toMap = p => [(p[0] - tab.view.x) / tab.view.z, (p[1] - tab.view.y) / tab.view.z];
 const toView = p => [p[0] * tab.view.z + tab.view.x, p[1] * tab.view.z + tab.view.y];
 const MINZ = .1, MAXZ = 12;
@@ -616,10 +627,10 @@ function paintLabels(t) {
       n.d = got.d;
       const text = bareIds(got.d.text);
       n.text.innerHTML = text; n.lines.innerHTML = bareIds(got.d.leader + got.d.arrow);
-      n.glow.innerHTML = got.d.on_tint ? `<g style="fill-opacity:1">${text.replace('<text', '<text style="fill-opacity:1"')}</g>` : text;
+      n.glow.innerHTML = text;
+      if (got.d.on_tint) n.glow.firstElementChild.style.fillOpacity = 1;     // the paper round a faint label is as strong as round any
       n.glow.setAttribute('opacity', got.d.glow);
     }
-    if (!boxes.has(got.d)) measure(got.d, n.text.querySelector('text'));
     const move = shift(e, got), from = got.d.anchor, to = anchorOf(e, got.d);
     n.text.setAttribute('transform', move); n.glow.setAttribute('transform', move);
     n.lines.setAttribute('transform', move ? `translate(${(to[0] - from[0]) / U} ${(to[1] - from[1]) / U})` : '');
@@ -694,8 +705,9 @@ function shiftAnchor(e, d, by) {                         // the anchor moves; te
   return e.leader ? { ...out, leader: { ...e.leader, points: (e.leader.points || []).map(back) } } : out;
 }
 function geomOf(e, s) {
-  const d = s.d, at = add(anchorOf(e, d), e.label?.offset || [0, 0]), ratio = (e.look?.size ?? 1) / (s.e.look?.size ?? 1);
-  return { at, ratio, turn: e.label?.rotate || 0, size: d.size * ratio, box: (boxes.get(d) || d.box).map((v, i) => at[i % 2] + (v - d.at[i % 2]) * ratio) };
+  const d = s.d, as = k => e.label?.[k] === s.e.label?.[k];
+  const at = as('align') && as('valign') ? add(anchorOf(e, d), e.label?.offset || [0, 0]) : d.at, ratio = (e.look?.size ?? 1) / (s.e.look?.size ?? 1);
+  return { at, ratio, turn: e.label?.rotate || 0, size: d.size * ratio, box: boxOf(d).map((v, i) => at[i % 2] + (v - d.at[i % 2]) * ratio) };
 }
 function oneGeom(t, k) {
   const { v, d } = t.shown[k], now = t.state[k], ratio = (now.size ?? d.size) / (v.size ?? d.size), at = now.at || d.at;
@@ -1199,7 +1211,7 @@ function sampleOf(t, s) {
   samples[key] ||= call('POST', `/api/draw/${t.map}`, { labels: [withStyle({ id: 's', anchor: { map: [1024, 1024] }, label: { text: 'Name', align: 'center' } }, s)] }).then(g => g.labels.s, () => { delete samples[key]; return null; });
   samples[key].then(d => {
     if (!d?.text) return;
-    const svg = layer('svg', '', bareIds(d.text)), [a, b, c, f] = d.box, high = 52 / U;
+    const svg = layer('svg', '', bareIds(d.text)), [a, b, c, f] = d.box, high = Math.max(52, (c - a) / 2.9) / U;
     svg.setAttribute('viewBox', `${(a + c) / 2 / U - high * 1.5} ${(b + f) / 2 / U - high / 2} ${high * 3} ${high}`); svg.style.cssText = 'width:100%;height:100%;display:block'; e.append(svg);
   });
   return e;
@@ -1307,7 +1319,7 @@ function mapPanel(t) {
 }
 function paintStatus() {
   const t = tab, j = t?.job;
-  $('kept').textContent = !t?.state ? '' : j ? (j.state === 'waits' ? 'Waits for another map' : `Composing, ${Math.round(j.seconds)} s`) : t.saving ? t.saving + ' ...' : t.dirty ? t.kept && !t.touched ? 'Not saved. Draft kept ' + t.kept.toTimeString().slice(0, 5) : 'Not saved' : 'Saved';
+  $('kept').textContent = !t?.state ? '' : j ? (j.state === 'waits' ? 'Waits for another map' : `Composing, ${Math.round(j.seconds)} s${j.seconds > 10 ? '. The first time of a map takes up to a minute' : ''}`) : t.saving ? t.saving + ' ...' : t.dirty ? t.kept && !t.touched ? 'Not saved. Draft kept ' + t.kept.toTimeString().slice(0, 5) : 'Not saved' : 'Saved';
 }
 function paintTools() {
   const b = (name, tip, act, on, off) => h('button', { tip, 'aria-label': tip, cls: on ? 'on' : '', disabled: off, onclick: act }, icon(name)), t = tab, no = !t?.state;
@@ -1335,7 +1347,7 @@ function chooser(open) {                                 // the search with its 
     const words = field.value.toLowerCase().split(/\s+/).filter(Boolean), have = new Set(tabs.map(t => t.map));
     const hits = START.maps.filter(m => { const s = `${m.name} ${m.line || ''} ${m.number || ''} ${m.map}`.toLowerCase(); return words.every(w => s.includes(w)); });
     if (words.length === 1 && /^\d+$/.test(words[0])) hits.sort((a, b) => (b.zone === +words[0]) - (a.zone === +words[0]));
-    list.replaceChildren(...hits.map((m, i) => h('button', { tabIndex: -1, onclick: () => open(m.map), onmousemove: () => mark(i) }, h('span', { cls: 'z' }, String(m.number || m.zone)), h('span', { cls: 'grow' }, m.name, m.line && h('span', { cls: 'muted' }, '  ' + m.line)), have.has(m.map) && h('span', { cls: 'muted small' }, 'open'))));
+    list.replaceChildren(...hits.map((m, i) => h('button', { tabIndex: -1, onclick: () => open(m.map), onmousemove: () => mark(i) }, h('span', { cls: 'z' }, String(m.number || m.zone)), h('span', { cls: 'grow' }, m.name, m.line && h('span', { cls: 'muted' }, '  ' + m.line)), have.has(m.map) && h('span', { cls: 'muted small' }, 'open'), h('span', { cls: 'muted small', tip: 'Zone and map as the game counts them' }, m.map))));
     if (!hits.length) list.append(h('p', { cls: 'muted', style: 'padding:8px' }, 'No finished map has that name or number.'));
     mark(0);
   };

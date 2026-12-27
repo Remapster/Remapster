@@ -209,11 +209,10 @@ class Drive:
 
     def button(self, words):
         """Click the button with these words, or this tooltip."""
-        p = self.js(f"""(() => {{ const root = document.querySelector('dialog[open]') || document, w = {json.dumps(words)};
+        find = f"""(() => {{ const root = document.querySelector('dialog[open]') || document, w = {json.dumps(words)};
             const e = [...root.querySelectorAll('button')].find(b => (b.querySelector('.name') || b).textContent.trim() === w || b.title.startsWith(w)); if (!e) return null;
-            e.scrollIntoView({{block: 'nearest'}}); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()""")
-        self.ok(f'there is a button "{words}"', p)
-        self.b.click(p)
+            e.scrollIntoView({{block: 'nearest'}}); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()"""
+        self.b.click(self.wait(find, f'a button "{words}"'))
 
     def file(self, key, name):
         with open(os.path.join(self.repo, 'zones', *key.split('/'), name), encoding='utf-8') as fh:
@@ -249,6 +248,7 @@ class Drive:
         self.compose()
         self.behind()
         self.sizes()
+        b.errors = [e for e in b.errors if not (' 409 ' in e and '/api/save/' in e)]         # the question of `behind` begins with one
         self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
 
     def move(self, i):
@@ -443,7 +443,7 @@ class Drive:
         b, js = self.b, self.js
         view, sel = js('tab.view'), js("(tab.sel = ['label:place.manor'], tab.sel)")
         b.key('c', CTRL)
-        self.open('jugner', '104/0')
+        self.open('104', '104/0')
         self.ok('two tabs, a dot on the first', js("[tabs.length, document.querySelectorAll('.tab .dot').length]") == [2, 1])
         n = js('tab.state.labels.length')
         b.key('v', CTRL)
@@ -471,6 +471,9 @@ class Drive:
 
     def save(self):
         b, js = self.b, self.js
+        b.click(self.middle('place.manor'))
+        b.key('ArrowRight')
+        self.quiet()
         want = {e['id']: e for e in js('tab.state.labels')}
         b.key('s', CTRL)
         self.wait('!tab.saving && !tab.dirty', 'saved')
@@ -516,8 +519,10 @@ class Drive:
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(text.replace('Watchdog', 'Guard Dog'))
         mine = self.label('place.westgate')
+        self.saves = js("performance.getEntriesByType('resource').filter(r => /api.save/.test(r.name)).length")
         b.key('s', CTRL)
         self.wait("!!document.querySelector('dialog[open]')", 'the files changed: a question')
+        self.ok('it was asked for once', js("performance.getEntriesByType('resource').filter(r => /api.save/.test(r.name)).length") == self.saves + 1)
         self.shot('behind')
         self.button('Put my changes on the new files')
         self.wait("!document.querySelector('dialog[open]') && tab.state.labels.some(e => /Guard Dog/.test(e.label.text))", 'the new files with the changes')
