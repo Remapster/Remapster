@@ -1,0 +1,187 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ruins 0.998; all floor 0.993); marked not floor, in none of these shares: 182.4 m.u.² of reached floor: ruins.ops[1] 91.9 (cornices, arch tops and wall ledges 8 yalms and more up, inside the hall and corridor walls: no stairs lead there); ruins.ops[2] 90.5 (the rock outside the hall windows, seen only through them: nobody can reach it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0b819bb9d3179aa6d9386d2d470e94736357ee21",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "upper-pieces-are-cornices",
+   "text": "The brief's upper-level pieces are no floor. P3 (listed as crossing the floor), P19, P20, P22, P119 and the small ones at 8 yalms and more are cornices, arch tops and wall ledges. Draw no bridge, no floor-L1 bar and no hidden walls for them. The whole map is one level of floor with a drop in the hall.",
+   "applies_to": {
+    "box": [
+     224,
+     230,
+     292,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-drop",
+   "text": "The hall has two heights. The east part, with the round terrace that juts out west to u 233.6, lies at 0. The west part lies at -4.5, behind a kerb 0.4 high. The edge runs along u 241 and round the terrace. No stairs or ramp join the two in the data, and a drop of 4.5 yalms is no step to climb. The game map does not draw this edge; it is a real ledge. How people get back up is not in the data I have.",
+   "applies_to": {
+    "box": [
+     225,
+     240,
+     242,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-gallery",
+   "text": "West of the arcade a curved strip of laid floor and its parapet show in the picture. The data says nobody reaches it, and the game map ends at the arcade (about u 225.5). I would end the map there too; the wall lines for the outer curve and its two cut-off ends can go. If it is drawn, it is an unreached part (F-03).",
+   "applies_to": {
+    "box": [
+     219,
+     233,
+     235,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outside-scenery",
+   "text": "The two rock walls, the big rock and the violet towers west of the hall are the view through its windows. Nobody gets there and the game map draws none of it. They are still in the picture, the rock is marked as not floor. Draw nothing of them.",
+   "applies_to": {
+    "box": [
+     178,
+     225,
+     228,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-the-exit",
+   "text": "The exit to Caedarva Mire is at the narrow doorway at u 280, v 240. The data goes on behind it: a corner west and then north, to a doorway at u 272, v 232. The game map stops open at about u 276, just past the exit. So the corner is the way past the exit, to fade out, and no part of the map proper.",
+   "applies_to": {
+    "box": [
+     268,
+     231,
+     281,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "columns-and-basins",
+   "text": "Small round things in the hall. Two basins with blue water on low steps, at 238.8, 256 and 245.4, 266.6, each with four short pillars. The big dark square patterns are flat floor ornament, no pits. The thin arcs at 238.4, 249 and at 240, 243 and 240, 269 are what the cut leaves of tall round columns, about 1.5 across; the fourth column stands at 238.4, 263. The game map draws none of these.",
+   "applies_to": {
+    "box": [
+     234,
+     241,
+     256,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor",
+   "text": "The corridor is one way with walls, cut by narrow doorways at u 264, u 280 (v 256), v 248 and u 280 (v 240). Only the one at u 264 has a door that opens and shuts (_205). A flight of steps climbs east from 0 to 4 between about u 269 and 275; the rest of the corridor lies at about 4. The game keeps no part of it as a room.",
+   "applies_to": {
+    "box": [
+     255,
+     236,
+     292,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trap-doors-off-the-map",
+   "text": "The two floor doors of the brief (_20r, _20s) are at about 458.5, 314.5 and 458.5, 325.5, where this map has no floor or geometry. Draw nothing for them.",
+   "applies_to": {
+    "box": [
+     455,
+     311,
+     462,
+     329
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0b819bb9d3179aa6d9386d2d470e94736357ee21",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   },
+   "outputs": {
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000"
+   }
+  }
+ ]
+}
