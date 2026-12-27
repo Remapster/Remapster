@@ -1,6 +1,6 @@
-# Decorator, map 200/14, round r1
+# Decorator, map 200/14, round r2
 
-There were no remarks and no findings for the decorator. In r1 the cartographer widened the arch to map 200/3 (F001); nothing in the decor touches it, so the decor is as in r0.
+There were no remarks and no findings for the decorator. Since r0 the cartographer widened the arch to map 200/3 (F001), then narrowed the way past it and laid a small piece of paving in the arch (F002). Nothing in the decor touches these, so it is as in r0.
 
 - **Drawn:** one landmark, the machine in the middle of the chamber, with its two arms and its opening to the west. The game map does not show it.
 - **Not drawn:** water (there is none), stairs (no flight in the texture or height map), and the shallow round recess in the chamber floor, which people walk over.
