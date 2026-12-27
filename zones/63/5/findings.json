@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "63/5",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -73,6 +73,70 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-6",
+   "box": [
+    724,
+    782,
+    1185,
+    1367
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "7 lava pools in the floor are not drawn",
+   "text": "The map shows plain floor where the texture and the height map have a lava pool. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Draw each pool as one closed rm-s-wall along its rim, simple, and take the floor out inside; no data-pit and no data-hole. A way past each pool must stay open. Places: F-6 [724, 782, 742, 802]; I-8 [1167, 981, 1185, 998]; I-8 [1112, 1053, 1130, 1072]; H-10 [1039, 1237, 1058, 1254]; H-10 [972, 1314, 988, 1326]; H-10 [995, 1317, 1008, 1330]; H-11 [993, 1347, 1014, 1367]. The last one is a ring with a rock in the middle, the two before it flank the way into the chamber. The positions are read off the texture; take the exact rims from it.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-6",
+   "box": [
+    724,
+    782,
+    1185,
+    1367
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "7 lava pools have no lava",
+   "text": "Goes with the cartographer's finding on the same pools. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy on the water layer, up to its wall line, as lava-pit-1 to lava-pit-6 on 63/4; a rock in the middle of a ring stays free, as in lava-pit-4 on 63/2. Places: F-6 [724, 782, 742, 802]; I-8 [1167, 981, 1185, 998]; I-8 [1112, 1053, 1130, 1072]; H-10 [1039, 1237, 1058, 1254]; H-10 [972, 1314, 988, 1326]; H-10 [995, 1317, 1008, 1330]; H-11 [993, 1347, 1014, 1367].",
+   "status": "open"
   }
  ]
 }
