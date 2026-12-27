@@ -457,6 +457,66 @@ fn a_picture_can_be_in_the_folders_of_the_two_maps() {
     assert_eq!(said.iter().filter(|line| line.contains("The maps of \"moon\" give the picture stars.jpg")).count(), 2);
 }
 
+/// The picture that shows and the red of the walls.
+fn look_of_minimap(run: &Run) -> (usize, u8) {
+    (sheet(run, MINI, Tone::Normal).1, run.looks(MINI)[0].colour(MapTint::Wall).0[0])
+}
+
+/// The compass has no use for the picture, so it finds no mistake. The file is not good for the maps because of that.
+#[test]
+fn a_mistake_in_the_maps_stays_one_when_the_compass_has_the_pack_too() {
+    for compass in [false, true] {
+        let here = Here::new(&format!("background-compass-{compass}"));
+        let map =
+            |wall: &str, name: &str| format!("[colours]\nwall = \"#{wall}0000\"\n[background]\npicture = \"{name}\"\n");
+        here.package("a", &[("moon/theme.toml", ""), ("moon/map.toml", &map("11", "stars.jpg"))]);
+        for widget in ["minimap", "fullmap", "compass"] {
+            here.write(&format!("a/moon/{widget}/theme.toml"), "");
+        }
+        here.write("a/moon/pictures/stars.jpg", STARS);
+        let mut run = here.wearing("a/moon", "a/moon");
+        if compass {
+            run.choose_all(["a/moon"; 3]);
+        }
+        run.says(&[]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11));
+        here.write("a/moon/map.toml", map("22", "sters.jpg"));
+        run.says(&["map.toml, line 4: There is no picture \"sters.jpg\""]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11));
+        // Any other file of the theme: all is put together again.
+        here.write("a/moon/icons/gear.svg", square("#320000"));
+        run.says(&[]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11), "compass: {compass}");
+        here.write("a/moon/map.toml", map("33", "stars.jpg"));
+        run.says(&["map.toml is right again"]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x33));
+        // One that is gone is gone.
+        here.remove("a/moon/pictures/stars.jpg");
+        run.says(&["There is no picture \"stars.jpg\""]);
+        assert_eq!(look_of_minimap(&run).0, 0);
+    }
+}
+
+/// And not for one map because the other one has the picture.
+#[test]
+fn a_mistake_in_one_map_stays_one_when_the_other_has_the_picture() {
+    let here = Here::new("background-of-one");
+    let map =
+        |wall: &str, name: &str| format!("[colours]\nwall = \"#{wall}0000\"\n[background]\npicture = \"{name}\"\n");
+    let files = [("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", "")];
+    here.package("a", &[&files[..], &[("moon/map.toml", &map("11", "stars.jpg"))]].concat());
+    here.write("a/moon/pictures/stars.jpg", STARS);
+    here.write("a/moon/fullmap/pictures/mist.jpg", MIST);
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&[]);
+    here.write("a/moon/map.toml", map("22", "mist.jpg"));
+    run.says(&["map.toml, line 4: There is no picture \"mist.jpg\""]);
+    here.write("a/moon/icons/gear.svg", square("#320000"));
+    run.says(&[]);
+    assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11));
+    assert_eq!(sheet(&run, FULL, Tone::Normal), ("mist.jpg".into(), MIST.len()));
+}
+
 #[test]
 fn chat_says_what_is_wrong_with_a_background() {
     let here = Here::new("background-wrong");

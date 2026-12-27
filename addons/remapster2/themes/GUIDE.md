@@ -373,6 +373,8 @@ With a mistake in a file the map stays as it was, and chat says what to do. For 
 
 Correct that line and save. Chat then says that the file is right again.
 
+A background picture that you delete is gone at once, and the maps are a plain colour until it is there again.
+
 If nothing changes and chat says nothing, compare the name of your file with the one in our example, letter by letter, and look whether it is in the right folder: `icons`, not `icon`.
 
 If the game cannot use your theme at all when it starts, you see `paper` from your folder `themes`, and if that does not work either, the one inside the addon. The reason and the name of the file are in the console of Windower, or in the newest file in the folder `logs` of Ashita.
