@@ -25,6 +25,13 @@ class Queue(Repository):
         self.gh = FakeGh()
         self.hub = Q.GitHub(run=self.gh.run, sleep=lambda s: None)
 
+    def settings(self, **more):
+        path = os.path.join(self.root, 'local.settings.json')
+        with open(path) as fh:
+            doc = json.load(fh)
+        with open(path, 'w') as fh:
+            json.dump({**doc, **more}, fh)
+
     def push(self, before, after, **kw):
         self.said = []
         return Q.push(RD.Repo(self.root), kw.pop('hub', self.hub), before, after, say=self.said.append, **kw)
@@ -325,6 +332,63 @@ class Claims(Queue):
         self.gh.issues[n]['state'] = 'closed'
         self.assertIsNone(T.number(b, self.hub))
         self.assertIsNone(T.load('900/0', self.root))
+
+    def test_muted_when_the_settings_say_so(self):
+        n = self.ticket()
+        self.ticket('900/1')
+        self.main('claim', '900/0')
+        self.main('release', '900/0')
+        self.assertEqual(self.gh.muted, [])                          # no such setting: off
+        self.settings(muteTickets=False)
+        self.main('claim', '900/0')
+        self.main('release', '900/0')
+        self.assertEqual(self.gh.muted, [])
+        self.settings(muteTickets=True)
+        self.main()
+        self.assertEqual(self.gh.muted, [])                          # the list writes nothing
+        self.main('claim', '900/0')
+        self.assertEqual(self.gh.muted, [[n]])
+        self.main('release', '900/0')
+        self.assertEqual(self.gh.muted, [[n], [n]])
+        self.main('tag', '77')
+        self.assertEqual(len(self.gh.muted), 2)                      # a pull request is no ticket
+
+    def test_a_mute_that_fails_is_one_line(self):
+        n = self.ticket()
+        self.settings(muteTickets=True)
+        for wrong in ('gh: Resource not accessible\ntry again (HTTP 403)', 'gh: API rate limit exceeded (HTTP 429)', OSError('no gh'),
+                      subprocess.TimeoutExpired('gh', 15)):
+            with self.subTest(wrong):
+                slept = []
+                self.hub.sleep, self.gh.no_mute = slept.append, wrong
+                code, said = self.main('claim', '900/0')
+                self.assertEqual(code, 0)
+                self.assertEqual([x for x in said.splitlines() if 'warning' in x], [said.splitlines()[-1]])
+                self.assertIn(f'warning: not muted for your GitHub account: #{n}: ', said)
+                self.assertEqual(slept, [Q.PAUSE])                   # the claim's own; a mute never waits
+                self.assertIn('is free again', self.main('release', '900/0')[1])
+
+    def test_many_are_muted_with_few_requests(self):
+        self.settings(muteTickets=True)
+        ns = [self.ticket(f'900/{i}') for i in range(45)]
+        self.hub.tickets()
+        self.hub.touched += [*ns, ns[0]]
+        Q.mute(self.hub, self.root)
+        self.assertEqual(self.gh.muted, [ns[:20], ns[20:40], ns[40:]])
+        self.assertEqual(self.hub.touched, [])
+
+    def test_the_workflow_mutes_nothing(self):
+        self.settings(muteTickets=True)
+        c = self.commit('one', {'zones/900/1/decor.svg': '1'})
+        d = self.commit('two', {'zones/900/1/decor.svg': '2'})
+        here = os.getcwd()
+        os.chdir(self.root)                                          # as the workflow runs it
+        self.addCleanup(os.chdir, here)
+        with mock.patch.object(Q, 'GitHub', return_value=self.hub), contextlib.redirect_stdout(io.StringIO()):
+            Q.on_push(['--before', self.at, '--after', c])
+            Q.on_push(['--before', c, '--after', d])
+        self.assertEqual((len(self.gh.issues), [len(x) for x in self.gh.said.values()]), (1, [1]))      # opened, then commented
+        self.assertEqual(self.gh.muted, [])
 
 
 if __name__ == '__main__':

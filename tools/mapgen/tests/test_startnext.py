@@ -6,7 +6,7 @@ import threading
 import unittest
 from unittest import mock
 
-from tools.mapgen import mapqueue as Q, session as SN, startnext as S, ticket as T
+from tools.mapgen import config, mapqueue as Q, session as SN, startnext as S, ticket as T
 from tools.mapgen.bundle import Bundle, work_root
 from tools.mapgen.tests import test_alternate as TA, test_late as TL
 from tools.mapgen.tests.test_mapqueue import Queue
@@ -106,6 +106,19 @@ class Next(Queue):
         self.assertEqual(self.git('branch', '--list', 'mapgen/900-0-*'), '')
         self.assertIsNotNone(T.load('900/1', self.root))
 
+    def test_the_claimed_ones_are_muted_together(self):
+        a, b = self.ticket('900/0'), self.ticket('900/1')
+        self.settings(muteTickets=True)
+        self.assertEqual(self.go(2)[0], 0)
+        self.assertEqual(self.gh.muted, [[a, b]])
+
+    def test_a_mute_that_fails_stops_no_run(self):
+        self.ticket('900/0')
+        self.settings(muteTickets=True)
+        self.gh.no_mute = 'broken'
+        code, text = self.go(1)
+        self.assertEqual((code, [x[0] for x in self.ran], text.count('warning: not muted')), (0, ['900/0'], 1), text)
+
     def test_a_run_that_stops_later_keeps_its_ticket(self):
         self.ticket('900/0')
         code, text = self.go(1, lambda *a: self.start(*a) or 1)
@@ -193,6 +206,11 @@ class Next(Queue):
         with open(os.path.join(folder, 'local.settings.json')) as fh:
             self.assertEqual(json.load(fh)['bot'], 'Bev')
         self.assertEqual(work_root(folder), work_root(self.root))
+        self.assertFalse(config.value(folder, 'muteTickets'))
+        self.settings(muteTickets=True)                             # set later in the main checkout: it holds here too
+        self.assertTrue(config.value(folder, 'muteTickets'))
+        with open(os.path.join(S.checkout('900/1', self.root), 'local.settings.json')) as fh:
+            self.assertIs(json.load(fh)['muteTickets'], True)       # and a new checkout has it in its own file
         self.assertEqual(self.git('-C', folder, 'rev-parse', 'HEAD'), self.git('rev-parse', 'origin/master'))
 
     @property

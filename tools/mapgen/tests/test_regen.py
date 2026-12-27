@@ -158,6 +158,29 @@ class Regen(Queue):
         self.assertEqual((code, self.opened(), sum(map(len, self.gh.said.values()))), (0, ['900/0', '900/1', '901/0', '902/0'], 0))
         self.assertIn('4 maps: 2 tickets opened, 0 comments, 2 said before', text)
 
+    def test_what_it_opens_and_comments_on_is_muted_at_once(self):
+        self.settings(muteTickets=True)
+        n = self.ticket('900/0')
+        self.assertEqual(self.go('--all', '--dry-run', hub=Q.GitHub(run=self.gh.run))[0], 0)
+        self.assertEqual(self.gh.muted, [])
+        code, text = self.go('--all', '--why', 'a')
+        self.assertEqual((code, self.gh.muted), (0, [sorted(self.gh.issues)]), text)
+        self.assertIn(n, self.gh.muted[0])
+        self.gh.no_mute = 'broken'
+        code, text = self.go('--all', '--why', 'b')
+        self.assertEqual((code, text.count('warning: not muted')), (0, 1), text)
+        self.assertIn('4 maps: 0 tickets opened, 4 comments', text)
+
+    def test_a_command_that_broke_off_mutes_what_it_opened(self):
+        self.settings(muteTickets=True)
+
+        def before(method, path):
+            if (method, path) == ('POST', 'issues') and len(self.gh.issues) == 2:
+                self.gh.fail = [(500, 'broken')]
+        self.gh.before = before
+        self.assertEqual(self.go('--all')[0], 'refused')
+        self.assertEqual(self.gh.muted, [sorted(self.gh.issues)])
+
     def test_the_workflow_and_a_hand_share_a_ticket(self):
         self.go('900/1', '--why', 'a')
         a = self.git('rev-parse', 'HEAD')

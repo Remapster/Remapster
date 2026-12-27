@@ -160,7 +160,7 @@ class Config(unittest.TestCase):
 
     def test_a_bad_value_is_named(self):
         for key, bad in (('maxAgents', 0), ('maxAgents', '4'), ('maxAgents', True), ('maxAgents', 2.5), ('maxHeavyJobs', None), ('agentRetries', -1),
-                         ('progressEvery', -1), ('progressModel', 5)):
+                         ('progressEvery', -1), ('progressModel', 5), ('muteTickets', 'yes'), ('muteTickets', 1)):
             with self.subTest(key=key, bad=bad):
                 put(self.repo, **{k: v for k, (v, _) in C.values(tempfile.gettempdir()).items()})
                 put(self.repo, **{key: bad})

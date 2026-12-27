@@ -39,6 +39,10 @@ def _name(v):
     return v is None or isinstance(v, str) and '@' not in v
 
 
+def _yes(v):
+    return isinstance(v, bool)
+
+
 # {key: (whether a value is one, what it must be, what it sets)}
 SETTINGS = {
     'maxAgents': (_whole, 'a whole number, 1 or more', 'sessions of the roles at once on this PC'),
@@ -49,6 +53,7 @@ SETTINGS = {
     'progressModel': (_model, 'the name of a model, or false for none', 'the model that writes them'),
     'editor': (_name, 'a name, no email address, or null', 'the editor whose runs these are, for the history in git'),
     'bot': (_name, 'a name, no email address, or null', 'the agent that runs it for them, for the same'),
+    'muteTickets': (_yes, 'true or false', 'no GitHub notifications from regeneration tickets that `mg q` writes on'),
 }
 
 

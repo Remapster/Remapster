@@ -19,6 +19,9 @@ changed, for the run (ticket.py), a third what somebody asked for by hand. A cla
 say nothing. Of two claims the one with the lower comment id holds, until a release names it. A claim made while another held is void,
 also after that one's release. A claimed ticket is never claimed again.
 
+**Muted.** `gh` runs as a person's account, and GitHub subscribes that account to every ticket it opens or comments on. With `muteTickets`
+in local.settings.json these commands set such tickets to "ignored" for it (`mute`). The workflow never does: it is nobody's account.
+
 Everything goes through `gh api`, which finds the repository by GH_REPO or git's remote. Only the standard library is used at the
 top: the workflow has nothing installed.
 """
@@ -49,6 +52,8 @@ FILES_MOST = 30                             # named in an issue or comment
 PAUSE = 1.0                                 # seconds after each write: GitHub's advice against its limit for new content
 WAITS = (60, 120, 240)                      # seconds before another try when GitHub says it was too much
 TIMEOUT = 60
+MUTE_MOST = 20                              # tickets muted with one request
+MUTE_TIMEOUT = 15                           # seconds; a mute is tried once
 
 
 def seen(sha):
@@ -69,6 +74,7 @@ class GitHub:
     """What the queue asks of GitHub. With `dry` every write is only noted in `wrote`."""
     def __init__(self, dry=False, run=subprocess.run, sleep=time.sleep):
         self.dry, self.run, self.sleep, self.wrote = dry, run, sleep, []
+        self.nodes, self.touched = {}, []         # {ticket: its id in GraphQL}; the tickets written on and not muted since
 
     def api(self, method, path, body=None):
         if self.dry and method != 'GET':
@@ -107,6 +113,7 @@ class GitHub:
         for x in sorted(self.all(f'issues?state=open&labels={QUEUE}'), key=lambda x: x['number']):
             m = OF_MAP.search(x.get('body') or '')
             if m and 'pull_request' not in x:
+                self.nodes[x['number']] = x.get('node_id')
                 out.setdefault(m[1], x)
         return out
 
@@ -114,7 +121,26 @@ class GitHub:
         return sorted(self.all(f'issues/{number}/comments'), key=lambda x: x['id'])
 
     def comment(self, number, text):
-        return self.api('POST', f'issues/{number}/comments', {'body': text})
+        got = self.api('POST', f'issues/{number}/comments', {'body': text})
+        self.touched.append(number)
+        return got
+
+    def open(self, title, body):
+        """Open a ticket."""
+        got = self.api('POST', 'issues', {'title': title, 'body': body, 'labels': [QUEUE]})
+        self.nodes[got['number']] = got.get('node_id')
+        self.touched.append(got['number'])
+        return got
+
+    def ignore(self, numbers):
+        """Set these tickets to "ignored" for the account of `gh`: silent through later comments too, which "unsubscribed" is not. One
+        request, tried once, with no wait: nothing may hang on it."""
+        each = ' '.join(f'a{n}: updateSubscription(input: {{subscribableId: {json.dumps(self.nodes[n])}, state: IGNORED}}) '
+                        '{subscribable {viewerSubscription}}' for n in numbers)
+        p = self.run(['gh', 'api', 'graphql', '--input', '-'], input=json.dumps({'query': f'mutation {{{each}}}'}), capture_output=True,
+                     text=True, encoding='utf-8', errors='replace', timeout=MUTE_TIMEOUT)
+        if p.returncode:
+            raise GhError(p.stderr.strip() or p.stdout.strip() or f'gh: exit {p.returncode}')
 
     def label(self, name):
         """Make a label when it is missing."""
@@ -343,7 +369,7 @@ def push(repo, gh, before, after, labelled=(), say=print):
             did[key] = 'gone'
         else:
             title, body = issue_text(repo, before, after, key, changes, parent)
-            issue = have[key] = gh.api('POST', 'issues', {'title': title, 'body': body, 'labels': [QUEUE]})
+            issue = have[key] = gh.open(title, body)
             did[key] = 'opened'
         say(f'{key}: {did[key]}{f" #{issue["number"]}" if issue and issue["number"] else ""}, '
             + ', '.join(sorted({f"#{n}" if n else c[:10] for n, c, _ in changes})))
@@ -468,6 +494,26 @@ def tag(gh, number):
     return [f'#{number} has the label {PR}']
 
 
+def mute(gh, repo='.', say=print):
+    """Mute the tickets that `gh` has written on, if this computer's settings want it. A failure is one line, never an error."""
+    todo = set()
+    while gh.touched:                             # `q next` gives tickets back in several threads
+        with contextlib.suppress(IndexError):
+            todo.add(gh.touched.pop())
+    if not todo or gh.dry:
+        return
+    todo = sorted(todo)
+    try:
+        from . import config
+        if not config.value(repo, 'muteTickets'):
+            return
+        while todo:
+            gh.ignore(todo[:MUTE_MOST])
+            del todo[:MUTE_MOST]
+    except Exception as e:                        # whatever it is, the command itself has done its work
+        say(f'warning: not muted for your GitHub account: {", ".join(f"#{n}" for n in todo)}: {one_line(str(e))[:300] or type(e).__name__}')
+
+
 # ---- the commands ---------------------------------------------------------------------------------------------------
 
 def main(argv, gh=None, repo='.', start=None):
@@ -487,6 +533,13 @@ def main(argv, gh=None, repo='.', start=None):
     p.add_argument('--by', metavar='WHO', help='next, claim, release: who does it (default: "bot" in local.settings.json, else "editor")')
     a = p.parse_args(argv)
     gh = gh or GitHub()
+    try:
+        return _do(p, a, gh, repo, start)
+    finally:
+        mute(gh, repo)
+
+
+def _do(p, a, gh, repo, start):
     if a.what == 'list' and a.key or a.what in ('claim', 'release', 'tag') and not a.key:
         p.error(f'{a.what}: ' + ('takes no map' if a.what == 'list' else 'give the pull request\'s number' if a.what == 'tag' else 'name the map'))
     if a.count is not None and (a.count < 1 or a.what != 'list'):
