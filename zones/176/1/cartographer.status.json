@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "green-hollows",
+   "text": "Three hollows are cut out of the floor on purpose, with a line round each: one at the east wall of the central caves and two beside the walkway in the south chamber. The game map fills them green and the data flags water in them, so I take them for water and gave them no pit mark. The decorator should fill them; until then they show bare paper. If the decision is that they are dry, they become pits (W-12).",
+   "applies_to": {
+    "box": [
+     1022,
+     886,
+     1078,
+     972
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "green-hollows-south",
+   "text": "The two hollows of the south chamber, west and east of the raised walkway: see green-hollows. The fill ends at the walkway's edges; the walkway stays floor.",
+   "applies_to": {
+    "box": [
+     1226,
+     1508,
+     1334,
+     1620
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-gravel",
+   "text": "The other water the brief lists is drawn as plain floor on purpose: the pictures show dark gravel in shallow dips and the game map shows plain ground there. Water put there would lie hidden under the floor.",
+   "applies_to": {
+    "box": [
+     1500,
+     1290,
+     1810,
+     1830
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-chamber-walkway",
+   "text": "The walkway at about -3 yalm runs over the chamber floor at about -11. Its two edges are ledges, as on the game map. It crosses the floor on two rock bridges, near (1258,1498) and (1303,1631); the dashed lines are the rock and the hollows' rims under them.",
+   "applies_to": {
+    "box": [
+     1220,
+     1448,
+     1340,
+     1690
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "norg-way",
+   "text": "The way to Norg is on this map though the game map leaves it out. It is drawn to the zone line at (766,174) and about 50 px past it. The data's tunnel goes on to (577,30), but that is past the zone line, so it is left out.",
+   "applies_to": {
+    "box": [
+     570,
+     0,
+     800,
+     190
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plank-chamber",
+   "text": "The game map leaves this chamber out. The planks are laid floor with straight walls, the lower rock east of them is natural ground. The step between them is about 0.9 yalm, so it has no line. The holes in the planks are broken boards, not pits. Plank steps lead down from the south, about (365,768) to (391,792): stairs for the decorator.",
+   "applies_to": {
+    "box": [
+     344,
+     608,
+     448,
+     800
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-burrows",
+   "text": "The five narrow burrows in the walls of the south-east chamber are left out on purpose: they lead nowhere, are not joined to the walked floor and the game map has none.",
+   "applies_to": {
+    "box": [
+     1672,
+     1700,
+     1824,
+     1860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-w5-tunnel",
+   "text": "The brief warns of floor behind door _4w5. It is the tunnel from the chamber to that door and on to map 176/2, and the game map draws it as open way, so it is floor with walls and no room.",
+   "applies_to": {
+    "box": [
+     1768,
+     1798,
+     1896,
+     1842
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-ledge",
+   "text": "The two ways to map 176/2 lie some 10 yalm above the ring of tunnels. The line is the top of that drop; I have not checked whether people can jump down it.",
+   "applies_to": {
+    "box": [
+     1636,
+     1280,
+     1690,
+     1350
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   },
+   "outputs": {
+    "drawing.svg": "ba3d99640e48292e7e48225b8a49548db4402ddf"
+   }
+  }
+ ]
+}
