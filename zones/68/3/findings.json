@@ -213,7 +213,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The light border of the red arrows washes out walls and ledges",
@@ -239,6 +239,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: the light border of one-way.crossing still fades ledge-1 and the walls beside it. The other three arrows are in cells that have not changed. It waits for compose and the editors."
+    },
+    {
+     "by": "coordinator",
+     "at": "2026-12-28T21:48Z",
+     "text": "Settled by the editors' rule of 2026-12-28 (L-06): where its head would be wider than the way, the red arrow is 65 % of its size. Changed by hand here. The light border lies under the lines since the repair of the finishing step, so walls and ledges keep their ink. one-way.hall keeps its size, since its head lies in the open hall.",
+     "status": "fixed"
     }
    ]
   },
