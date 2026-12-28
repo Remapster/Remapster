@@ -270,7 +270,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The way out at the east gate has no exit label",
@@ -282,6 +282,12 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "coordinator",
+     "at": "2026-12-28T20:41Z",
+     "text": "Checked on 2026-12-28: the marker 'zone' at this gate in features.geojson leads to zone 267, Kamihr Drifts, and the community wiki names the same way out at N-7, from both sides. The game's data has no zone line for it, so no list for the labels could have it. The name and the arrow are added by hand (labels.json, exit.kamihr-drifts). The gate stays open as drawn. Tried in the game on 2026-12-28: the zone's own wall stops people at this gate, and the game's files name two doors 'Exit' in this zone and an 'Entrance' in Kamihr Drifts and in Woh Gates.",
+     "status": "fixed"
     }
    ]
   }

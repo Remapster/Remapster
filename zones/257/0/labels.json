@@ -305,6 +305,39 @@
       },
       "note": "gamemap: printed at (1794, 1120); feedback: labels-as-before; the place it had before 2026-12-23 evening",
       "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          953,
+          600
+        ]
+      },
+      "arrow": {
+        "angle": 270,
+        "gap": 8,
+        "length": 56
+      },
+      "by_hand": true,
+      "id": "exit.yahse-hunting-grounds",
+      "label": {
+        "align": "center",
+        "offset": [
+          -116,
+          -92
+        ],
+        "text": "Yahse\nHunting\nGrounds",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 260
+      },
+      "note": "by hand: zone 260 is the marker in features.geojson and zones/257/exits.json; bg-wiki has this way out at G-5. The game's data has no zone line with this name here",
+      "look": {
+        "size": 0.8
+      },
+      "style": "label.exit.city",
+      "type": "exit"
     }
   ],
   "units": "px"

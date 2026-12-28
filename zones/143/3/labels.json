@@ -64,6 +64,40 @@
         "attach": "top"
       },
       "note": "brief: handed on as lift, door _3z5; text as style guide E-10, the game map prints no name. Type door and moved out: no spot beside the lift is free of walls and grid lines, so it stands on the open canal (N-06) with a leader through the open side"
+    },
+    {
+      "anchor": {
+        "map": [
+          1052,
+          1062
+        ]
+      },
+      "by_hand": true,
+      "id": "exit.zeruhn-mines",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          176
+        ],
+        "text": "Zeruhn\nMines",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 172
+      },
+      "note": "by hand: zone 172 is the marker in features.geojson and zones/143/exits.json; bg-wiki has this way out at H-8. The game's data has no zone line with this name here. A boat, one way, from here to the mines",
+      "style": "label.exit",
+      "type": "exit",
+      "look": {
+        "size": 0.62
+      },
+      "leader": {
+        "attach": "top",
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
     }
   ],
   "units": "px"

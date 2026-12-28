@@ -75,7 +75,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "Rock stands across the west tunnel at two spots where the map shows it open",
@@ -87,6 +87,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "remy",
+     "at": "2026-12-28T20:38Z",
+     "text": "Tried in the game on 2026-12-28 by the tester of remy, with the client's own collision: the west tunnel is open in both directions at (802, 1440) and at (728, 1504), 6 of 6 runs at each. The rock is only picture. The drawing is right as it is: both ways stay open and get no line.",
+     "status": "accepted"
     }
    ]
   },

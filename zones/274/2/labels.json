@@ -80,6 +80,36 @@
         "valign": "middle"
       },
       "note": "brief: lift-shaft handoff, the label Elevator (E-10). The game map prints no name here. Beside the way to the west platform, as on 274/1 (F004)."
+    },
+    {
+      "anchor": {
+        "map": [
+          1624,
+          1052
+        ]
+      },
+      "arrow": {
+        "angle": 0,
+        "gap": 10,
+        "length": 64
+      },
+      "by_hand": true,
+      "id": "exit.woh-gates",
+      "label": {
+        "align": "left",
+        "offset": [
+          92,
+          0
+        ],
+        "text": "Woh Gates",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 273
+      },
+      "note": "by hand: zone 273 is the marker in features.geojson and zones/274/exits.json; bg-wiki has this way out at L-8. The game's data has no zone line with this name here",
+      "style": "label.exit",
+      "type": "exit"
     }
   ]
 }

@@ -29,6 +29,66 @@
       "note": "exits.json: the exit label compose generates (rid:z7f0>z7l9)",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          795,
+          1036
+        ]
+      },
+      "arrow": {
+        "angle": 95,
+        "gap": 28,
+        "length": 60
+      },
+      "by_hand": true,
+      "id": "exit.outer-rakaznar",
+      "label": {
+        "align": "center",
+        "offset": [
+          -114,
+          132
+        ],
+        "text": "Outer Ra'Kaznar",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 274
+      },
+      "note": "by hand: zone 274 is the marker in features.geojson and zones/267/exits.json; bg-wiki has this way out at F-8. The game's data has no zone line with this name here",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          748,
+          1460
+        ]
+      },
+      "arrow": {
+        "angle": 160,
+        "gap": 6,
+        "length": 62
+      },
+      "by_hand": true,
+      "id": "exit.leafallia",
+      "label": {
+        "align": "right",
+        "offset": [
+          -84,
+          46
+        ],
+        "text": "Leafallia",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 281
+      },
+      "note": "by hand: the zone line z7f2 leads out here, without a zone in our table; zone 281 is the marker in features.geojson and zones/267/exits.json, and bg-wiki has this way out at F-11",
+      "style": "label.exit",
+      "type": "exit"
     }
   ],
   "units": "px"
