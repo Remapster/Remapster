@@ -1487,7 +1487,8 @@ def stencils_of(decor):
 
 def take_live(decor):
     """The decor's things that the addon shows live (`data-live`, style guide L-10), such as a ship at its dock, taken out of `decor`: the
-    rest of the map is made as if they were not there, since the addon's map leaves them out. Those with no id get live.<n>."""
+    rest of the map is made as if they were not there, since the addon's map leaves them out. One in a group that was moved stays where it
+    shows. Those with no id get live.<n>."""
     out = []
     for els in decor.values():
         for top in list(els):
@@ -1495,6 +1496,9 @@ def take_live(decor):
                 if el is top:
                     els.remove(el)
                 else:
+                    ways = [g.get('transform') for g in (el, *el.iterancestors())][:[el, *el.iterancestors()].index(top) + 1]
+                    if any(ways[1:]):
+                        el.set('transform', ' '.join(w for w in reversed(ways) if w))
                     el.getparent().remove(el)
                 if not el.get('id'):
                     el.set('id', f'live.{len(out)}')

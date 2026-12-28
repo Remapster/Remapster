@@ -7,9 +7,10 @@ from unittest import mock
 
 from lxml import etree
 
-from tools.mapgen import addon, compose, ximap_repo
-from tools.mapgen.tests.test_addon import DRAWING, LABELS, SEA, SVG, THINGS
-from tools.mapgen.tests.test_compose import HAVE_RSVG, REPO, TempRepo, by_id, decor, parse, street
+from tools.mapgen import addon, compose, editpic, ximap_repo
+from tools.mapgen.bundle import Bundle
+from tools.mapgen.tests.test_addon import DRAWING, LABELS, Q, SEA, SVG, THINGS
+from tools.mapgen.tests.test_compose import HAVE_RSVG, KEY, REPO, TempRepo, by_id, decor, parse, street
 
 SHIP = ('<use {id}data-live="ship" href="#rm-ship-ferry" x="100" y="280" width="49.6" height="49.6" transform="rotate(30 124.8 304.8)"/>')
 TOKENS = json.load(open(os.path.join(REPO, 'assets', 'style', 'tokens.json'), encoding='utf-8'))['stencils']
@@ -76,6 +77,27 @@ class LiveTests(unittest.TestCase):
         root = self.root(text)
         self.assertEqual([e.get('id') for e in by_id(root, compose.LIVE_GROUP)], ['live.0'])
         self.assertEqual([len(by_id(root, 'quay')), len(root.findall(f'.//{SVG}use[@data-live]'))], [1, 1])
+
+    def test_a_ship_in_a_group_that_was_moved_stays_where_it_shows(self):
+        text, _ = self.made(f'<g transform="translate(40 5)"><g transform="translate(10 0)">{SHIP.format(id="")}</g></g>')
+        ship, = by_id(self.root(text), compose.LIVE_GROUP)
+        self.assertEqual(ship.get('transform'), 'translate(40 5) translate(10 0) rotate(30 124.8 304.8)')
+
+    def test_the_land_under_the_shapes_of_the_editor_has_none(self):
+        """The page draws the ships itself, so they would show twice."""
+        self.made(SHIP.format(id=''))
+        b = Bundle(KEY, repo=self.repo.root)
+        self.assertIn(b'data-live', etree.tostring(editpic._read(b)))
+        self.assertNotIn(b'data-live', editpic._land(b))
+
+    def test_a_ship_closes_no_way(self):
+        path = os.path.join(self.repo.root, 'inked.svg')
+        def ink(text):
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(text)
+            return b'href="#rm-ship-ferry"' in Q.helper('svgreach').ink_only(path)
+        self.assertTrue(ink(self.with_ship.replace(compose.LIVE_GROUP, 'decorations.gen.decor')))     # any other stencil can
+        self.assertFalse(ink(self.with_ship))
 
     def test_the_addon_gets_the_same_files_as_without_it(self):
         def files(text):

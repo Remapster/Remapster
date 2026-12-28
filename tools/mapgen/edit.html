@@ -1978,10 +1978,10 @@ const pathOf = f => f.path ||= new Path2D(f.d);
 let order = { of: null, all: [] };
 const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal'].map(n => '#rm-' + n));       // tokens.json, woods.standing
 const stands = i => i.tag === 'use' && (STANDING.has(i.attrs.href) || !!i.attrs['data-live']);       // a ship at its dock: compose.place_live
-const STANDS = 'Trees, towers, ships and the like lie over all other shapes, and what stands lower on the map is in front.';
+const STANDS = 'Trees, towers and the like lie over all other shapes, and what stands lower on the map is in front. Ships lie over them.';
 function topFirst(t) {                                   // the items as compose lays them (woods.stand), the uppermost first
   const of = itemsOf(t.state);
-  if (order.of !== of) order = { of, all: [...LAYERS.flatMap(l => of.filter(i => i.layer === l && !stands(i))), ...of.filter(stands).sort((a, b) => footOf(formOf(a).use, a)[1] - footOf(formOf(b).use, b)[1])].reverse() };
+  if (order.of !== of) order = { of, all: [...LAYERS.flatMap(l => of.filter(i => i.layer === l && !stands(i))), ...of.filter(stands).sort((a, b) => !!a.attrs['data-live'] - !!b.attrs['data-live'] || footOf(formOf(a).use, a)[1] - footOf(formOf(b).use, b)[1])].reverse() };
   return order.all;
 }
 const inItem = (i, p, tol) => {
