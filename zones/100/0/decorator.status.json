@@ -38,20 +38,43 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5745522e43aac20d4130ce56db5376c8285c0f94",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "knightwell-name-moved",
-   "text": "water-names.json gives the name at (1214, 1580). Hills of the south field reach into that place, and a leader from there would cross the ridge twice (N-11). So the name stands beside the pond without a leader (N-08).",
    "applies_to": {
     "box": [
-     900,
-     1316,
-     1040,
-     1412
+     936,
+     1350,
+     1280,
+     1600
     ]
    },
+   "id": "knightwell-leader",
+   "text": "Knightwell's name now stands at the place given in water-names.json, as the ground that was in the way is left out (south-ground). It has the leader of the game map, though N-08 names ponds without one: the name is some 340 px from the pond and would not be understood alone. The leader ends in the water, so svgq leaders reports no drawn floor; it crosses the cliff line once.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +83,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "city-east-side",
-   "text": "The game map shows the east side of the city wall; the data of this map has none. It is drawn at half opacity as the mirror image of the west side, so it stands about 17 px east of the game map's line.",
    "applies_to": {
     "box": [
      1290,
@@ -70,6 +91,8 @@
      802
     ]
    },
+   "id": "city-east-side",
+   "text": "The game map shows the east side of the city wall; the data of this map has none. It is drawn at half opacity as the mirror image of the west side, so it stands about 17 px east of the game map's line.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +101,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-fill",
-   "text": "The two towers are filled dark brown as on the game map. The fill runs under the inner half of their walls on purpose, so that no light gap shows; decor-check lists this.",
    "applies_to": {
     "box": [
      743,
@@ -88,6 +109,8 @@
      777
     ]
    },
+   "id": "tower-fill",
+   "text": "The two towers are filled dark brown as on the game map. The fill runs under the inner half of their walls on purpose, so that no light gap shows; decor-check lists this.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +119,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "san-doria-labels",
-   "text": "The game map does not name the two city gates. Their labels stand east of the city wall because the city is too narrow for them; the arrows stop inside the wall. Both ways into Northern San d'Oria share one name. The label entry exit.zone_line:z2sa has an empty text on purpose: it only carries the second arrow (F001).",
    "applies_to": {
     "box": [
      1150,
@@ -106,6 +127,8 @@
      820
     ]
    },
+   "id": "san-doria-labels",
+   "text": "The game map does not name the two city gates. Their labels stand east of the city wall because the city is too narrow for them; the arrows stop inside the wall. Both ways into Northern San d'Oria share one name. The label entry exit.zone_line:z2sa has an empty text on purpose: it only carries the second arrow (F001).",
    "for": [
     "reviewer"
    ],
@@ -147,6 +170,40 @@
    "outputs": {
     "decor.svg": "73ad06ae3be40b64cb44b66a8f1961fc5d3039bd",
     "labels.json": "fb46a94ffc5e8788d52fc18d1d26400615e3fea1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "536933899403af56bacecee541afa37059d51819",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   },
+   "outputs": {
+    "decor.svg": "3e8ee14e65a16ded576a487e77a2509652d0884e",
+    "labels.json": "fb46a94ffc5e8788d52fc18d1d26400615e3fea1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5745522e43aac20d4130ce56db5376c8285c0f94",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   },
+   "outputs": {
+    "decor.svg": "615f13512ca1b826f1d1503f25228c9a9519171e",
+    "labels.json": "9cde54383afd3699b34b5cfe5c8d52e1a8411725"
    }
   }
  ]
