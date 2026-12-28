@@ -10,4 +10,4 @@
 | `examples/style/`, `examples/ornaments/` | Crops of the hand-drawn maps, for people. mapgen's agents never get them: its guards name `assets/examples`. |
 | `examples/gallery/` | Pairs of measured heights and hand-drawn map (`mg gallery`). An agent gets those of other zones than its own. |
 
-`paper/` is under [the licence of the art](../ART-LICENCE.md). `stencils/`, `ornaments/`, `edge/`, `examples/` and `style/` are under the licence of the code, the last two also where they show parts of the hand-drawn maps.
+`paper/` is under [the licence of the art](../ART-LICENCE.md). `stencils/`, `ornaments/`, `edge/`, `examples/` and `style/` are under the licence of the code, the last two also where they show parts of the hand-drawn maps. So are the pictures of ships in the theme `paper`, as they are made from the stencils.

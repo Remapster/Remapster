@@ -52,8 +52,9 @@ Remapster is made by Akaden and Spalose.
 
 | what | licence |
 |---|---|
-| the code: all scripts and programs, with the examples that mapgen works from (`assets/examples`, `assets/style`) and the stencils, ornaments and the torn edge that it draws with (`assets/stencils`, `assets/ornaments`, `assets/edge`) | [Apache License 2.0](LICENSE). Whoever passes it on, changed or not, passes on [`NOTICE`](NOTICE) too, which names the project |
-| the art: the maps, the markers, the paper, the themes, and the map data in `zones/` and `addons/remapster/metadata` | [the licence of the art](ART-LICENCE.md). All rights stay with Akaden and Spalose. Screenshots, streams and videos of the game with the map in them need no permission |
+| the code: all scripts and programs, with the examples that mapgen works from (`assets/examples`, `assets/style`) and the stencils, ornaments and the torn edge that it draws with (`assets/stencils`, `assets/ornaments`, `assets/edge`), the pictures of ships that are made from the stencils, and the scripts of the agents in `zones/` | [Apache License 2.0](LICENSE). Whoever passes it on, changed or not, passes on [`NOTICE`](NOTICE) too, which names the project |
+| the art: the maps, the markers, the paper, the five themes of the addon, and the map data in `zones/` and `addons/remapster/metadata` | [the licence of the art](ART-LICENCE.md). All rights stay with Akaden and Spalose. Screenshots, streams and videos of the game with the map in them need no permission. The themes `midnight`, `blueprint`, `dark-clean` and `game` may be the start of a theme of your own, if it names us |
+| 893 positions of markers from a community mapping effort: `"source": "community"` in `zones/<zone>/markers.json`, and comments in `addons/remapster/metadata/zones` | not ours, and we do not claim them. [The licence of the art](ART-LICENCE.md) says more |
 | the work of others: fonts, crates, libraries, code that says so in the file | their own. For mapgen they are in [`THIRD_PARTY.md`](tools/mapgen/THIRD_PARTY.md). The packages of `remapster2` have those of all that is built into the DLL |
 
 Anyone may publish a changed version of the addon. It may not have our art or our map data in it unless Akaden or Spalose said yes.

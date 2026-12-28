@@ -85,7 +85,7 @@ Their files are in the folders `midnight`, `blueprint` and `dark-clean` beside t
 - `blueprint` leaves out trees, rocks and mountains.
 - `dark-clean` puts a disc under each marker, and another one in Dynamis.
 
-What this guide says about `paper.zip` is true for `midnight.zip`, `blueprint.zip`, `dark-clean.zip` and `game.zip` as well. To make your own out of one of them, copy its folder into your folder `themes`, give both folders and the `name` in `package.toml` a new name, and go on from there.
+What this guide says about `paper.zip` is true for `midnight.zip`, `blueprint.zip`, `dark-clean.zip` and `game.zip` as well. To make your own out of one of them, copy its folder into your folder `themes`, give both folders and the `name` in `package.toml` a new name, and go on from there. You may share what you make of these four if it names us, see [Share it](#7-share-it). Of `paper` you may share only pieces.
 
 ## Like the windows of the game: game
 
@@ -417,7 +417,7 @@ They put it into their own folder `themes`, as it is. They do not have to unpack
 
 When you change something later, write a higher `version` into `package.toml`, such as `1.1`, and make a new zip. The addon never writes over one that is there. If somebody has both zips, the newer file counts.
 
-**Whose pictures are they?** What you drew is yours. You may also put pieces of our theme `paper` into a theme for Remapster and share it, if you name us. This line in your `package.toml` is enough: `# With pieces of the theme paper of Remapster, by Akaden and Spalose.` Our pictures are not for anything else unless we say yes: `ART-LICENCE.txt` in the folder `licences` of the addon has the rules.
+**Whose pictures are they?** What you drew is yours. You may also put pieces of our theme `paper` into a theme for Remapster and share it, if you name us. This line in your `package.toml` is enough: `# With pieces of the theme paper of Remapster, by Akaden and Spalose.` You may also begin with a copy of `midnight`, `blueprint`, `dark-clean` or `game`, change it, and share that as a theme of your own for Remapster, with a line such as `# Made from the theme midnight of Remapster, by Akaden and Spalose.` Our pictures are not for anything else unless we say yes: `ART-LICENCE.txt` in the folder `licences` of the addon has the rules.
 
 You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB, and a `.toml` 16 KB.
 
