@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9c8cb0f287fd8f687433697b1cccaa22b5eff670",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "811ca8fdbde7875c7b6a523696f0e9f0798fc751",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "river-ends",
+   "text": "The data cuts the five river ends off square. The decor carries their banks on as the game map does and lets them run together to a point, because the rivers keep their full colour and a square end would show as a hard edge. Those stretches lie outside the data's water.",
+   "applies_to": {
+    "box": [
+     400,
+     460,
+     1530,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "zoldeff-river-leader",
+   "text": "Zoldeff River keeps the place given in water-names.json, about 250 px from the river, and so has the leader the game map draws. This departs from N-08 (no leader) and N-06 (on the water) on purpose.",
+   "applies_to": {
+    "box": [
+     1440,
+     1085,
+     1885,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sih-gates-on-river",
+   "text": "The name of exit z7a2 is wrapped and stands on the wide river: the land round the tunnel is narrower than the name. Its arrow is turned from 255 to 292 degrees, toward the name and clear of the shores. The label check reports walls 43 and 60: only the corners of its text box touch them, the letters are clear.",
+   "applies_to": {
+    "box": [
+     985,
+     985,
+     1200,
+     1095
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sand-clearing-trees",
+   "text": "The game map covers the sand clearing with trees. It is real floor, so the wood there stands only on the land beside it.",
+   "applies_to": {
+    "box": [
+     740,
+     1375,
+     875,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9c8cb0f287fd8f687433697b1cccaa22b5eff670",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   },
+   "outputs": {
+    "decor.svg": "a77723cd7ffbf470d6b8bb44c09f510ff8fbdf2b",
+    "labels.json": "1836f58c8534281c26869d8500830ef8678fd832"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "811ca8fdbde7875c7b6a523696f0e9f0798fc751",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   },
+   "outputs": {
+    "decor.svg": "b0533b4fe14141995b98b73623a41bd296bc42dd",
+    "labels.json": "1836f58c8534281c26869d8500830ef8678fd832"
+   }
+  }
+ ]
+}
