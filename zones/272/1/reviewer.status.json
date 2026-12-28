@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c3d2ae63a17664921a5177d0ef1643139a1cd0e7",
+      "drawing.svg": "5b84e07e8b289b54c9e85e6dc0cefdfcbe485cb3",
+      "labels.json": "df0d8de341ab67aedbf3ab09a86a4bf7b0bb9cff",
+      "map.svg": "a72efbba1fbc294029cd085c6ff8d2ab0b9836da"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-9/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No shadow at the foot of the three high ledges"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-7/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The floor has one tone from -2 to 44 yalm"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-9/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "No line between the pool under the fall and the gully"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+      "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+      "walkable.geojson": "c32c07f2052bcaabf854621078c9a5fd5f91b721"
+     },
+     "cartographer": {
+      "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+      "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+      "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+      "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+      "walkable.geojson": "c32c07f2052bcaabf854621078c9a5fd5f91b721"
+     },
+     "decorator": {
+      "drawing.svg": "5b84e07e8b289b54c9e85e6dc0cefdfcbe485cb3",
+      "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+      "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+      "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+      "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+      "walkable.geojson": "c32c07f2052bcaabf854621078c9a5fd5f91b721"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+    "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+    "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+    "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+    "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+    "walkable.geojson": "62ca32967c6fe5dbd71c73087a363de663b99260"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, which mapgen adds, and the brief and exits.json list no exit.",
+   "applies_to": {
+    "box": [
+     680,
+     680,
+     1360,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "zone-to-target",
+   "text": "features.geojson gives the marker zone_to at (866, 1314) the target zone 276, and zone_from_3 at (842, 573) the zone 262, though the brief calls the target of zone_to unnamed. So the south-west dead end may be an exit. Both markers have origin hand, no file here names zone 276, and exits.json has no exit, so I added no label or arrow. If the exit is confirmed, the wall there must be opened and the exit entered in the data; the label can then follow.",
+   "applies_to": {
+    "box": [
+     842,
+     1290,
+     885,
+     1328
+    ]
+   },
+   "for": [
+    "surveyor",
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-mouths",
+   "text": "The six ponds end at the shore lines wall-1 to wall-6. The data's water runs a few px further into each hall, under drawn floor; the game map closes each pond with a line at its mouth, and the drawing follows that.",
+   "applies_to": {
+    "box": [
+     950,
+     895,
+     1280,
+     1345
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+    "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+    "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+    "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+    "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+    "walkable.geojson": "62ca32967c6fe5dbd71c73087a363de663b99260"
+   },
+   "outputs": {
+    "decor.svg": "26f6e3adfed4dea3f950c160b4650a41e7e954b6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

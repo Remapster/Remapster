@@ -1,0 +1,25 @@
+import json
+B=[
+([208,170,272,222],23,"ceilings of the upper halls and tunnels, floor near 20"),
+([272,190,276,204],21.5,"ceiling of the north-east ramp, upper part"),
+([276,190,290,202],17.5,"ceiling of the north-east ramp, middle part"),
+([276,202,290,206],15,"ceiling of the north-east ramp, lower part"),
+([276,206,345,222],13,"ceilings of the middle floor's east side, floor near 9 to 11"),
+([204,205,208,222],21,"ceiling of the north-west ramp, upper part"),
+([170,205,204,218],18,"ceiling of the north-west ramp, middle part"),
+([170,218,204,222],14.5,"ceiling of the north-west ramp, lower part"),
+([170,222,345,243],13,"ceilings of the middle halls, tunnels and the east pond, floor near 9 to 11"),
+([170,243,258,261],13,"ceilings of the middle halls and tunnels, floor near 9 to 11"),
+([222,261,258,271.4],13,"ceilings of the middle hall's south tunnel and its pond"),
+([258,243,262,255],10,"ceiling of the east ramp down to the lower floor, upper part"),
+([262,243,270,251],6.5,"ceiling of the east ramp, middle part"),
+([262,251,270,255],4.5,"ceiling of the east ramp, lower part"),
+([218,261,222,268],10,"ceiling of the west ramp down to the lower floor, upper part"),
+([212,261,218,268],6.5,"ceiling of the west ramp, middle part"),
+([212,268,222,271.4],4.5,"ceiling of the west ramp, lower part"),
+([258,255,345,271.4],3,"ceilings of the lower floor's north-east side, floor near -1 to 1"),
+([170,271.4,345,345],3,"ceilings of the lower halls, tunnels and ponds, floor near -1 to 1"),
+]
+json.dump({"format":"remapster-trim/2","trims":[{"name":"cave","why":"the whole cave: three floors that never lie over each other, joined by four ramps",
+"target":[{"source":"main"}],
+"ops":[{"op":"cut","box":b,"h":h,"why":w} for b,h,w in B]}]},open('out/trim.json','w'),indent=1)

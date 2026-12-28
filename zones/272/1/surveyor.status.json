@@ -1,0 +1,185 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+    "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+    "walkable.geojson": "c32c07f2052bcaabf854621078c9a5fd5f91b721"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "western-halls",
+   "text": "The game map draws this whole part: three halls with clefts round them, their tunnels, and the west bank of the H-9 hall. The walkable data and the traced wall lines leave it out, because it is reached by climbing (vines at F-8 and E-10, two 'climbing' markers), not on foot. The trim caves shows its floor: draw floor and walls from the picture, there are no wall lines to start from. I take it as floor players reach, so with full lines and no data-unreached; this rests on the climbing markers and is for the reviewer to confirm.",
+   "applies_to": {
+    "box": [
+     115,
+     205,
+     250,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climb-f8",
+   "text": "A rock face with a climbing vine: floor 29 on the east, 40 on the west. The narrow white strip in the picture at x 183 is this upright face, not a gap or a closed wall. The way goes on across it: a ledge.",
+   "applies_to": {
+    "box": [
+     180,
+     257,
+     189,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climb-e10",
+   "text": "The second rock face with a climbing vine: floor 39 on the north, 50 on the south. The traced line across the way at about v 310 is this ledge. South of it is a dead end.",
+   "applies_to": {
+    "box": [
+     147,
+     303,
+     158,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "Six dark round basins and the grey one at the south-west are water in the game map (green and blue-grey), as is the stream through the H-9 hall. The water data has no surface for this map, so no shore line is traced: take the shores from the texture. Their beds are up to 10 yalms under the floor.",
+   "applies_to": {
+    "box": [
+     200,
+     250,
+     335,
+     400
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stream-h9",
+   "text": "The stream runs south through the H-9 hall at 17 to 18 yalms and falls at about v 292 to a pool at -4. The halls north (floor 18 to 20) and the way south (floor about 0) meet only at this fall: a ledge right across. The dark tongue going south-east from the foot of the fall is a narrow gully from the pool under the rock, where the water runs off (bed at -4 to -1); nobody walks there. Nor are the two dark stubs north-west of the spring at (245, 254).",
+   "applies_to": {
+    "box": [
+     232,
+     248,
+     264,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "clefts",
+   "text": "The thin dark spikes round the three western halls are clefts in the rock wall, too narrow to enter; the game map draws them as spiky rims. The cut shows some shorter than they are. The untrimmed picture (--trim none) has their full length.",
+   "applies_to": {
+    "box": [
+     115,
+     205,
+     225,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-strips",
+   "text": "A thin dark stroke crosses the tunnel here and at (247, 231). It is a strip of dark, mossy ground right across the floor, level with it, with a narrow cleft in the side wall at its end. People walk over it: no wall and no ledge.",
+   "applies_to": {
+    "box": [
+     212,
+     211,
+     218,
+     220
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-past-exits",
+   "text": "The trim shows only a short piece past the exits to Marjami Ravine and Foret de Hennetiel, then cuts the tunnel, which climbs on to (187, 185), (390, 196) and (373, 297). The game map draws no more than the short piece. --trim none has the rest of the outline.",
+   "applies_to": {
+    "box": [
+     186,
+     180,
+     397,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+    "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+    "walkable.geojson": "c32c07f2052bcaabf854621078c9a5fd5f91b721"
+   },
+   "outputs": {
+    "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597"
+   }
+  }
+ ]
+}

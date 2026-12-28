@@ -1,0 +1,89 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "reruns": 6,
+ "history": [
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "extra rounds per role or step and review loop set to 6"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ],
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "26f6e3adfed4dea3f950c160b4650a41e7e954b6",
+      "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6e4d119a69a43127a2cf40279348852a1af8a0e6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "G-10/a3",
+       "severity": "low",
+       "category": "missing",
+       "title": "A possible way out at the crystal in the south-west dead end is not in the exits"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+      "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+      "walkable.geojson": "62ca32967c6fe5dbd71c73087a363de663b99260"
+     },
+     "cartographer": {
+      "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+      "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+      "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+      "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+      "walkable.geojson": "62ca32967c6fe5dbd71c73087a363de663b99260"
+     },
+     "decorator": {
+      "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+      "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+      "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+      "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+      "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+      "walkable.geojson": "62ca32967c6fe5dbd71c73087a363de663b99260"
+     }
+    }
+   }
+  }
+ ]
+}

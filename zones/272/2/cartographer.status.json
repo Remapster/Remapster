@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+    "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+    "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+    "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+    "walkable.geojson": "62ca32967c6fe5dbd71c73087a363de663b99260"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cave-one-piece",
+   "text": "The cave has no exit or passage in the data, so svgq reach reports the whole floor as one island. That is no mistake: all of it is joined.",
+   "applies_to": {
+    "box": [
+     700,
+     700,
+     1345,
+     1345
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-ends-closed",
+   "text": "All five dead ends are closed, as on the game map: near (928,724), (1220,860), (732,1212), (1316,1112) and (864,1308). The marker zone_to stands in the last one, so a passage there is likely, but the data names no target. If a source turns up, open the wall at its west end and draw the way past it.",
+   "applies_to": {
+    "box": [
+     842,
+     1290,
+     885,
+     1328
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ponds",
+   "text": "Six ponds lie in grottoes beside the halls. The drawing has no floor in them; their rock sides are walls and the open mouth to the hall is a thin shore line, wall-1 to wall-6, where the game map draws a full line all round. Fill the water exactly up to those lines, across the whole grotto, and add no second edge. Boxes: (1154,902)-(1211,955), (962,1030)-(1019,1083), (969,1088)-(1023,1146), (1218,1158)-(1275,1211), (1089,1278)-(1143,1336), (962,1286)-(1019,1339).",
+   "applies_to": {
+    "box": [
+     950,
+     895,
+     1280,
+     1345
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mouth-rock",
+   "text": "The thin strip of rock over one side of each pond mouth, for example near (1168,916) and (984,1136), hangs over the water. It is left out on purpose.",
+   "applies_to": {
+    "box": [
+     960,
+     895,
+     1240,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corner-rock-steps",
+   "text": "measure drops lists short steps of 1 to 3 yalm along the foot of the cave wall, for example near (1031,1194) and (977,836). They are rock bulges a few px from the wall, too small for a line of their own, and are left out on purpose.",
+   "applies_to": {
+    "box": [
+     700,
+     700,
+     1345,
+     1345
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps",
+   "text": "Four slopes join the three heights, near (1112,808), (808,872), (1048,1000) and (868,1068). They have no steps: plain floor, no stairs.",
+   "applies_to": {
+    "box": [
+     790,
+     780,
+     1140,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+    "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+    "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+    "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+    "walkable.geojson": "62ca32967c6fe5dbd71c73087a363de663b99260"
+   },
+   "outputs": {
+    "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417"
+   }
+  }
+ ]
+}

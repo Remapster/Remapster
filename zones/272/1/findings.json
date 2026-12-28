@@ -1,0 +1,169 @@
+{
+ "format": "remapster-findings/2",
+ "map": "272/1",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:13Z",
+   "reviewed": {
+    "decor.svg": "c3d2ae63a17664921a5177d0ef1643139a1cd0e7",
+    "drawing.svg": "5b84e07e8b289b54c9e85e6dc0cefdfcbe485cb3",
+    "labels.json": "df0d8de341ab67aedbf3ab09a86a4bf7b0bb9cff",
+    "map.svg": "a72efbba1fbc294029cd085c6ff8d2ab0b9836da"
+   },
+   "coverage": {
+    "K-4": "the way to Cirdas Caverns: both walls whole, dashed past the exit, open end",
+    "L-4": "the way past fades out, the arrow starts beyond it on clear paper",
+    "K-5": "the fork of the two ways is open, walls whole",
+    "L-5": "the tunnel runs on south-east, walls whole",
+    "I-5": "the side chamber and its closed west end as in the texture",
+    "J-5": "tunnel and chamber open, walls whole",
+    "I-6": "only the south-west side of the chamber, clean",
+    "J-6": "the narrow way south is open to the hall, walls whole",
+    "L-6": "the way past bends south as the data has it and fades out; the arrow east stands clear beside its end",
+    "F-6": "way past to Marjami Ravine fades out, arrow in line with it",
+    "G-6": "round chamber at the bend, walls whole",
+    "F-7": "east side of the north hall with two clefts; tunnel beside it whole",
+    "G-7": "tunnel and the small cleft at its south side as in the texture",
+    "J-7": "the hall and its ways west, north and east are open; the low shelf at b3 has no line, as the handoff wall-shelves says",
+    "K-7": "dead end east of the hall, closed and whole",
+    "D-7": "the tunnel's bend, walls whole",
+    "E-7": "north hall with its clefts, west way open; no height tone (see finding)",
+    "D-8": "tunnel opens into the west hall, clefts drawn",
+    "E-8": "south door of the north hall open, way to the ledge open",
+    "H-7": "junction open three ways, cleft at a4 as in the texture",
+    "I-7": "the tunnel is open through the rieve barrier _7k2 and _7k3; what doors reports as a wall through it are the tunnel's own sides",
+    "H-8": "spring whole and joined to the stream; the way to the Stream Hall is open",
+    "I-8": "the tunnel south-east is whole and open",
+    "F-8": "the ledge of the climb joins both walls and the way goes on at both sides; no shadow at its foot (see finding)",
+    "G-8": "junction open, walls whole",
+    "F-9": "third hall with its clefts, the tunnel in from the west is open",
+    "G-9": "pool joined to the hall by its thin shore, walls whole",
+    "D-9": "west hall whole, clefts drawn",
+    "E-9": "ways to the halls and south open",
+    "E-10": "ledge across the dead end is the second climb, joined at both sides; no shadow at its foot (see finding)",
+    "H-9": "stream and ledge of the fall joined, both banks whole; the line between the lower pool and the gully is missing, and there is no shadow at the foot of the fall (see findings)",
+    "I-9": "east pool joined to the way by its thin shore, walls whole",
+    "H-10": "the way south from the fall and the fork are open",
+    "I-10": "dead end closed, loop open",
+    "J-9": "hall open to three ways; the opening at the rieve barrier _7k0 and _7k1 is free, the tunnel runs straight through",
+    "K-9": "way past the exit fades out, dashed; walls whole",
+    "J-10": "tunnel and loop whole and open",
+    "K-10": "the bend south is whole and open",
+    "L-9": "arrow and name stand clear of the way's open end, north-east as on the game map",
+    "F-10": "south side of the third hall, whole",
+    "G-10": "the tunnel round to the Stream Hall and the lower tunnel are both open",
+    "F-11": "north-west corner of the south-west hall, whole",
+    "G-11": "tunnel whole and open into the hall",
+    "F-12": "west half of the basin, shore and walls joined",
+    "G-12": "the basin's shape fits the texture, and its river colour the blue-grey of the game map",
+    "H-11": "both ways of the fork open, walls whole",
+    "I-11": "junction and the ways round the loop are open",
+    "H-12": "south pool joined to the way by its thin shore",
+    "I-12": "south side of the hall, whole",
+    "J-11": "ways into both halls open; the rock between them is closed",
+    "J-12": "twin pools whole, each joined to its hall by its thin shore",
+    "K-11": "north-east part of the last hall, whole",
+    "K-12": "dead end, closed and whole"
+   },
+   "summary": "The map is complete and easy to follow: every way, hall, pool and exit of the game map is there, the walls join, and the four exit names are clear. What is missing is the shading: the floor has one tone from -2 to 44 yalm, and the three high ledges have no shadow at their foot. One small line is missing between the two waters under the fall at H-9."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-9/b4",
+   "box": [
+    968,
+    1168,
+    1025,
+    1198
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-t096fe"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No shadow at the foot of the three high ledges",
+   "text": "H-06 asks for a soft shadow on the lower ground along the foot of every drop. shading.gen.drops in map.svg is empty, and the floor has the same colour right up to each ledge. The drops are high: ledge-1, the fall, from about 17 down to -4 yalm; ledge-2 at F-8 from 39 on the west to 29 on the east; ledge-t096fe at E-10 from 49 on the south to 39 on the north. Without the shadow a player cannot see which side is the lower one, and the two climbs look like walls across the tunnel. Right: a shadow on the lower side of each, east of ledge-2, north of ledge-t096fe and south of ledge-1. The western halls are not in the walkable data, which may be why compose finds no drop at the two climbs. Also in: F-8, E-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "E-7/d3",
+   "box": [
+    460,
+    500,
+    1550,
+    1600
+   ],
+   "ids": [
+    "tone.L0.b0"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor has one tone from -2 to 44 yalm",
+   "text": "H-01 and H-02 ask for higher floor lighter and lower floor darker, by area. Here shading.gen.tone holds one single band, tone.L0.b0, in white, and terrain.gen.tone is empty, so all floor has the plain colour: rgb 234,200,131 in the north hall at (670,920), 40 yalm, in the tunnel at (760,1055), 29 yalm, and below the fall at (1000,1250), about 0 yalm. mg tone gives a main floor of 10.16 and steps of 15 yalm, so the tunnel at 29 should be one step lighter and the western halls at 40 about two. The band does not cover the western halls at all, x under 731. Right: the western halls the lightest, the middle caves at 20 to 29 between, the lower caves near 0 plain or darker. If the steps are right as they are, the cartographer can set the three heights closer together.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-9/b4",
+   "box": [
+    1002,
+    1168,
+    1024,
+    1195
+   ],
+   "ids": [
+    "ledge-1",
+    "wall-t6fb2e.3"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No line between the pool under the fall and the gully",
+   "text": "The game map draws two green waters under the fall, with a line between them. Here they are one shape, and water also lies over the mossy rock that stands between them in the texture, about (1003,1169) to (1020,1183), 3 to 5 yalm high beside the pool at about -4 to -7. Right: a natural wall line from ledge-1 at about (1003,1173) along the foot of the rock, over (1008,1182), to the corner of wall-t6fb2e.3 at (1011,1194), with the pool on its west side and the gully on its east side. The water can stay on both sides, as on the game map; the decorator's water.lower-pool then only has to stop at the line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
