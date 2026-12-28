@@ -27,13 +27,15 @@ pub enum Part {
     LiftArrow,
     Gate,
     GateUnknown,
+    GateFar,
+    GateUnknownFar,
     Lever,
     LeverPulled,
     LeverUnknown,
 }
 
 /// The files, in the order of `Part`.
-const FILES: [&str; 11] = [
+const FILES: [&str; 13] = [
     "ship-airship",
     "ship-ferry",
     "ship-manaclipper",
@@ -42,6 +44,8 @@ const FILES: [&str; 11] = [
     "lift-arrow",
     "gate",
     "gate-unknown",
+    "gate-far",
+    "gate-unknown-far",
     "lever",
     "lever-pulled",
     "lever-unknown",

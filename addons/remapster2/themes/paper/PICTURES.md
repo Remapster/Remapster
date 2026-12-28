@@ -21,6 +21,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `lever`, `lever-pulled` | a lever that nobody has pulled, and one that somebody has |
 | `lever-unknown` | one that the game does not tell about, as it is too far away: only its foot |
 | `gate-unknown` | the mark for one that the game does not tell about, as it is too far away |
+| `gate-far`, `gate-unknown-far` | the same two on a map too far away for their edges and colours |
 | `scan` | the button of the widescan |
 | `found-npc`, `found-monster` | what a widescan found |
 | `exit`, `portal` | a way to another map |

@@ -29,17 +29,18 @@ const SHARE: f32 = 0.35;
 /// A gate is at least this thick, in map units and in pixels on a screen 1080 high.
 const THICK: f32 = 1.7;
 const THICK_LEAST: f32 = 3.0;
+/// One thinner than this, in pixels on a screen 1080 high, has no room for its colour between its edges, so it is a plain line.
+const THICK_FAR: f32 = 6.0;
 /// What is left of a gate whose way is free.
 const LEFT: f32 = 0.2;
 /// So many seconds a gate changes over between what the game says of it and the mark for one that nobody knows.
 const FADES: f64 = 0.3;
 /// More dashes than this on one side of a gate become longer ones.
 const DASHES: f32 = 40.0;
-/// How large a lever is, in pixels on a screen 1080 high, and how much it needs to stand clear. The map pack has a square of `ROOM`
-/// map units free around each, so they show from the zoom on at which that is enough.
-const LEVER: f32 = 8.0;
-const CLEAR: f32 = 10.0;
-const ROOM: f32 = 1.5;
+/// How large a lever is, in pixels on a screen 1080 high. The map pack has a square of `ROOM` map units free around each, so they
+/// show from the zoom on at which they fit in there.
+const LEVER: f32 = 12.0;
+const ROOM: f32 = 1.75;
 /// How large the arrow of a lift is beside its platform.
 const ARROW: f32 = 0.6;
 /// And at least, in pixels on a screen 1080 high.
@@ -172,22 +173,27 @@ impl Moving {
                     let long = one.size[0] * on.view.pixels_per_unit;
                     let thick = thickness(one, on.view.pixels_per_unit, on.scale);
                     let view = View::new([0.0; 2], on.view.place(one.at), 1.0, turn + on.view.turn());
+                    let far = thick < THICK_FAR * on.scale;
                     let known = known(&self.doors, one.door);
                     let sure = known.map_or(0.0, |d| d.sure);
                     if let Some(known) = known {
-                        let long_now = long * (LEFT + (1.0 - LEFT) * known.closed(clock, seconds));
+                        let closed = known.closed(clock, seconds);
+                        let part = if far && closed > 0.0 { Part::GateFar } else { Part::Gate };
+                        let long_now = long * (LEFT + (1.0 - LEFT) * closed);
                         let middle = view.place([(long_now - long) / 2.0, 0.0]);
                         let view = View::new([0.0; 2], middle, 1.0, view.turn());
-                        self.art.bar(&mut on, Part::Gate, [long_now, thick], 1, &view, faint(WHITE, sure));
+                        self.art.bar(&mut on, part, [long_now, thick], 1, &view, faint(WHITE, sure));
                     }
                     if sure < 1.0 {
-                        let dashes = (long / thick).round().clamp(1.0, DASHES) as usize;
-                        let color = faint(WHITE, 1.0 - sure);
-                        self.art.bar(&mut on, Part::GateUnknown, [long, thick], dashes, &view, color);
+                        // The dashes of a plain line lie a little farther apart, or they would run into each other.
+                        let (part, each) =
+                            if far { (Part::GateUnknownFar, 1.25 * thick) } else { (Part::GateUnknown, thick) };
+                        let dashes = (long / each).round().clamp(1.0, DASHES) as usize;
+                        self.art.bar(&mut on, part, [long, thick], dashes, &view, faint(WHITE, 1.0 - sure));
                     }
                     pictures = true;
                 }
-                MoverKind::Lever if ROOM * on.view.pixels_per_unit < CLEAR * on.scale => {}
+                MoverKind::Lever if ROOM * on.view.pixels_per_unit < LEVER * on.scale => {}
                 MoverKind::Lever => {
                     let (at, size) = (on.view.place(one.at), [LEVER * on.scale; 2]);
                     let known = known(&self.doors, one.door);
@@ -218,6 +224,9 @@ impl Moving {
                         let thick = thickness(one, 1.0 / pixel, on.scale);
                         enlarge(&mut sizes, Part::Gate, thick);
                         enlarge(&mut sizes, Part::GateUnknown, thick);
+                        let thin = thick.min(THICK_FAR * on.scale);
+                        enlarge(&mut sizes, Part::GateFar, thin);
+                        enlarge(&mut sizes, Part::GateUnknownFar, thin);
                     }
                     MoverKind::Lever => {
                         for part in [Part::Lever, Part::LeverPulled, Part::LeverUnknown] {

@@ -205,7 +205,7 @@ fn the_gate(b: &mut Bridge, doors: &[bool]) {
 fn gate(b: &Bridge) -> [Option<(u32, [f32; 4])>; 2] {
     let all = moving_shapes(&b.g.list, &b.g.wanted);
     ["gate", "gate-unknown"].map(|name| {
-        let parts: Vec<_> = all.iter().filter(|s| s.0 == name).collect();
+        let parts: Vec<_> = all.iter().filter(|s| s.0.trim_end_matches("-far") == name).collect();
         let ends = |f: fn(&Rect) -> f32, more: fn(f32, f32) -> f32| parts.iter().map(|p| f(&p.1)).reduce(more);
         let [x, y] = [ends(|r| r.x, f32::min)?, ends(|r| r.y, f32::min)?];
         let [right, down] = [ends(|r| r.x + r.w, f32::max)?, ends(|r| r.y + r.h, f32::max)?];
@@ -248,23 +248,28 @@ fn a_gate_closes_the_way_or_draws_back_to_one_end() {
 fn a_gate_is_seen_from_far_away_and_as_sharp_as_the_map() {
     for full in [false, true] {
         let mut b = at_the_gate(full, &[false]);
+        let mut seen = [false; 2];
         for closer in [vec![false; 9], vec![true; 12]].concat() {
             b.g.core.act(if closer { Action::ZoomIn } else { Action::ZoomOut });
             b.g.settle(&b.now);
             (_, b.corner, b.scale) = b.g.renderer.view(&b.g.list).unwrap();
-            let thick = |s: &(String, Rect, u32)| (s.0 == "gate").then_some(s.1.w);
-            let thick = moving_shapes(&b.g.list, &b.g.wanted).iter().find_map(thick).unwrap();
+            let shapes = moving_shapes(&b.g.list, &b.g.wanted);
+            let (name, Rect { w: thick, .. }, _) = shapes.iter().find(|s| s.0.starts_with("gate")).unwrap();
             assert!((thick - (1.7 * b.scale).max(3.0)).abs() < 0.01, "{thick} pixels at {}", b.scale);
-            for picture in ["gate", "gate-unknown"] {
+            let far = *thick < 6.0;
+            seen[far as usize] = true;
+            assert_eq!(name, if far { "gate-far" } else { "gate" }, "{thick} pixels");
+            for picture in if far { ["gate-far", "gate-unknown-far"] } else { ["gate", "gate-unknown"] } {
                 let is_it = |art: &&Art| matches!(art, Art::Moving { name, .. } if name == picture);
                 let Some(Art::Moving { size, .. }) = b.g.wanted.moving_art.items.iter().find(is_it) else { panic!() };
                 assert!((0.6..1.8).contains(&(*size as f32 / thick)), "{size} pixels for {thick}, full map: {full}");
             }
         }
+        assert_eq!(seen, [true; 2]);
     }
 }
 
-/// It is 8 pixels large at every zoom from the one on at which it has room.
+/// It is 12 pixels large at every zoom from the one on at which it has room.
 #[test]
 fn a_lever_stands_as_somebody_left_it() {
     for full in [false, true] {
@@ -279,8 +284,8 @@ fn a_lever_stands_as_somebody_left_it() {
             let all = moving_shapes(&b.g.list, &b.g.wanted).into_iter().filter(|s| s.0.starts_with("lever"));
             let place = |v: f32, n: usize| (v / b.scale + b.corner[n]).round();
             all.map(|(name, r, color)| {
-                assert!((r.w - 8.0).abs() < 0.01 && (r.h - 8.0).abs() < 0.01, "{r:?}");
-                (name, (color >> 24) * 100 / 255, [place(r.x + 4.0, 0), place(r.y + 4.0, 1)])
+                assert!((r.w - 12.0).abs() < 0.01 && (r.h - 12.0).abs() < 0.01, "{r:?}");
+                (name, (color >> 24) * 100 / 255, [place(r.x + 6.0, 0), place(r.y + 6.0, 1)])
             })
             .collect::<Vec<_>>()
         };
@@ -293,7 +298,7 @@ fn a_lever_stands_as_somebody_left_it() {
         let mut seen = [false; 2];
         for closer in [vec![false; 12], vec![true; 12]].concat() {
             zoom(&mut b, if closer { Action::ZoomIn } else { Action::ZoomOut });
-            let room = 1.5 * b.scale >= 10.0;
+            let room = 1.75 * b.scale >= 12.0;
             seen[room as usize] = true;
             assert_eq!(lever(&b), if room { whole("lever") } else { vec![] });
         }

@@ -144,11 +144,11 @@ class Pack(unittest.TestCase):
                 self.repo.text(f'zones/7/{name}', zonedata.text(name, 7, rows))
             *levers, other = json.loads(self.build()['7-1.json'])['moving']
             return [[round(a - b, 2) for a, b in zip(one['at'], other['at'])] for one in levers]
-        # A gate is at least 1.7 units thick, a lever has a square of 1.5, and the way is up and down.
-        self.assertEqual(place(gate, (3, 0.52), (1, -1.02)), [[3, 1.62], [1, -1.62]])
+        # A gate is at least 1.7 units thick, a lever has a square of 1.75, and the way is up and down.
+        self.assertEqual(place(gate, (3, 0.52), (1, -1.02)), [[3, 1.77], [1, -1.77]])
         self.assertEqual(place(gate, (3, 2), (-3, -5)), [[3, 2], [-3, -5]])
-        self.assertEqual(place({**gate, 'turn': 1.5708}, (0.52, 3)), [[1.62, 3]])
-        self.assertEqual(place(lift, (2.02, 0), (0, -5)), [[2.77, 0], [0, -5]])
+        self.assertEqual(place({**gate, 'turn': 1.5708}, (0.52, 3)), [[1.77, 3]])
+        self.assertEqual(place(lift, (2.02, 0), (0, -5)), [[2.92, 0], [0, -5]])
         for other, levers in ((lift, [(0, 0)]), (gate, [(3, 3), (4, 3)]), (gate, [(3, 0.2), (3, 0.5)])):
             with self.subTest(levers), self.assertRaisesRegex(Stop, 'has no room of its own'):
                 place(other, *levers)

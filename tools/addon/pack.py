@@ -45,7 +45,7 @@ PLACE = {'maps', 'x', 'y'}
 FIELDS = {'bridge': ({'door', 'move', 'size', 'under', 'seconds'}, PLACE), 'lever': ({'door', 'move'}, PLACE),
           'lift': ({'door'}, PLACE | {'size', 'floors', 'round'}), 'gate': ({'door'}, PLACE | {'size', 'turn', 'seconds'})}
 GATE_SECONDS = 0.5
-THICK, ROOM = 1.7, 1.5        # map units: how thick a gate is at least, and the free square around a lever (crates/core/src/moving.rs)
+THICK, ROOM = 1.7, 1.75        # map units: how thick a gate is at least, and the free square around a lever (crates/core/src/moving.rs)
 SHIPS = {'airship', 'ferry', 'manaclipper'}      # crates/core/src/pack.rs
 MANY, SECONDS = 200, 60        # as many on a map, and as long, as the addon takes (crates/core/src/pack.rs)
 
