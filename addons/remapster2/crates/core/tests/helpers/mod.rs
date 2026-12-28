@@ -106,6 +106,10 @@ const BRIDGE: &str = r#"{ "door": "_9ab", "move": "bridge", "at": [256, 200], "s
 const LIFT: &str =
     r#"{ "door": "@9ab", "move": "lift", "at": [276, 206], "size": [12, 8], "turn": 0.5, "floors": [10] }"#;
 
+/// From north to south across the map 9-1, and thinner than the map shows it.
+const GATE: &str =
+    r#"{ "door": "_9gt", "move": "gate", "at": [252.05, 206], "size": [16, 1], "turn": 1.5708, "seconds": 1 }"#;
+
 /// How that bridge stands: whether it is down.
 pub fn bridge(down: bool) -> Moving {
     Moving { zone: 9, doors: vec![(Door(*b"_9ab"), down)], ..Default::default() }
@@ -130,7 +134,7 @@ fn data(map: MapId) -> MapData {
     };
     let moving = match (map.zone, map.map) {
         (9, 0) => [BRIDGE, LIFT].join(","),
-        (9, 1) => LIFT.replace("[10]", "[10], \"round\": true"),
+        (9, 1) => [&LIFT.replace("[10]", "[10], \"round\": true"), GATE].join(","),
         _ => String::new(),
     };
     let text = format!(

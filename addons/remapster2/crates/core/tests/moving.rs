@@ -183,6 +183,87 @@ fn without_the_minimap_a_lift_is_as_solid() {
     assert_eq!(lift(&b).0, 34);
 }
 
+/// On the map 9-1, where the player is.
+fn at_the_gate(full: bool, doors: &[bool]) -> Bridge {
+    let mut b = Bridge::new(full, Moving { zone: 9, ..Default::default() });
+    b.now.map = Some(1);
+    (0..60).for_each(|_| {
+        b.now.number += 1;
+        b.g.frame(&b.now);
+    });
+    the_gate(&mut b, doors);
+    b.g.frame(&b.now);
+    (_, b.corner, b.scale) = b.g.renderer.view(&b.g.list).unwrap();
+    b
+}
+
+fn the_gate(b: &mut Bridge, doors: &[bool]) {
+    b.g.moving.doors = doors.iter().map(|free| (Door(*b"_9gt"), *free)).collect();
+}
+
+/// How strong the gate and the mark for an unknown one are, in percent, and from where to where that is, in map units.
+fn gate(b: &Bridge) -> [Option<(u32, [f32; 4])>; 2] {
+    let all = moving_shapes(&b.g.list, &b.g.wanted);
+    ["gate", "gate-unknown"].map(|name| {
+        let parts: Vec<_> = all.iter().filter(|s| s.0 == name).collect();
+        let ends = |f: fn(&Rect) -> f32, more: fn(f32, f32) -> f32| parts.iter().map(|p| f(&p.1)).reduce(more);
+        let [x, y] = [ends(|r| r.x, f32::min)?, ends(|r| r.y, f32::min)?];
+        let [right, down] = [ends(|r| r.x + r.w, f32::max)?, ends(|r| r.y + r.h, f32::max)?];
+        let place = |v: f32, n: usize| ((v / b.scale + b.corner[n]) * 10.0).round() / 10.0;
+        Some(((parts[0].2 >> 24) * 100 / 255, [place(x, 0), place(y, 1), place(right, 0), place(down, 1)]))
+    })
+}
+
+const CLOSED: [f32; 4] = [251.2, 198.0, 252.9, 214.0];
+const OPEN: [f32; 4] = [251.2, 198.0, 252.9, 201.2];
+
+#[test]
+fn a_gate_closes_the_way_or_draws_back_to_one_end() {
+    for full in [false, true] {
+        let mut b = at_the_gate(full, &[]);
+        assert_eq!(gate(&b), [None, Some((100, CLOSED))], "nobody knows");
+        the_gate(&mut b, &[false]);
+        let [Some((known, at)), Some((mark, _))] = gate(b.after(0.15)) else { panic!("it changes over") };
+        assert!(
+            (40..=60).contains(&known) && (98..=100).contains(&(known + mark)) && at == CLOSED,
+            "{known} {mark} {at:?}"
+        );
+        assert_eq!(gate(b.after(0.2)), [Some((100, CLOSED)), None]);
+        the_gate(&mut b, &[true]);
+        let [Some((100, [_, top, _, down])), None] = gate(b.after(0.5)) else { panic!("on its way") };
+        assert!(top == 198.0 && (down - 207.6).abs() < 0.4, "{down}");
+        assert_eq!(gate(b.after(0.6)), [Some((100, OPEN)), None]);
+        the_gate(&mut b, &[]);
+        assert_eq!(gate(b.after(0.95)), [Some((100, OPEN)), None], "for a moment it stays");
+        assert!(gate(b.after(0.2)).iter().all(Option::is_some));
+        assert_eq!(gate(b.after(0.2)), [None, Some((100, CLOSED))]);
+        the_gate(&mut b, &[true]);
+        assert_eq!(gate(b.after(0.05))[0].unwrap().1, OPEN, "what is so from the start does not move");
+        b.g.moving.zone = 10;
+        assert_eq!(gate(b.after(0.05)), [None, None], "of another zone");
+    }
+}
+
+#[test]
+fn a_gate_is_seen_from_far_away_and_as_sharp_as_the_map() {
+    for full in [false, true] {
+        let mut b = at_the_gate(full, &[false]);
+        for closer in [vec![false; 9], vec![true; 12]].concat() {
+            b.g.core.act(if closer { Action::ZoomIn } else { Action::ZoomOut });
+            b.g.settle(&b.now);
+            (_, b.corner, b.scale) = b.g.renderer.view(&b.g.list).unwrap();
+            let thick = |s: &(String, Rect, u32)| (s.0 == "gate").then_some(s.1.w);
+            let thick = moving_shapes(&b.g.list, &b.g.wanted).iter().find_map(thick).unwrap();
+            assert!((thick - (1.7 * b.scale).max(3.0)).abs() < 0.01, "{thick} pixels at {}", b.scale);
+            for picture in ["gate", "gate-unknown"] {
+                let is_it = |art: &&Art| matches!(art, Art::Moving { name, .. } if name == picture);
+                let Some(Art::Moving { size, .. }) = b.g.wanted.moving_art.items.iter().find(is_it) else { panic!() };
+                assert!((0.6..1.8).contains(&(*size as f32 / thick)), "{size} pixels for {thick}, full map: {full}");
+            }
+        }
+    }
+}
+
 /// The picture of a ferry is 62 yalms long, which are 31 units there, and in these tests half as wide.
 #[test]
 fn a_ship_is_where_it_is_and_as_long_as_it_is() {
@@ -284,6 +365,15 @@ fn what_nobody_knows_is_as_on_the_map() {
     assert!(b.after(0.05).gap() > 23.0);
     b.g.moving.zone = 10;
     assert_eq!(b.after(0.05).gap(), 0.0, "a door of another zone");
+}
+
+/// The frame after it is drawn before anybody looks at the doors again.
+#[test]
+fn a_bridge_stays_up_when_the_game_stands_still_for_a_while() {
+    let mut b = Bridge::new(true, bridge(false));
+    b.g.clock += 5.0;
+    b.g.frame(&b.now);
+    assert!(b.gap() > 23.0);
 }
 
 #[test]

@@ -26,6 +26,15 @@ const SOFT: f32 = 1.5;
 const SOLID: f32 = 2.0;
 const FAINT: f32 = 5.0;
 const SHARE: f32 = 0.35;
+/// A gate is at least this thick, in map units and in pixels on a screen 1080 high.
+const THICK: f32 = 1.7;
+const THICK_LEAST: f32 = 3.0;
+/// What is left of a gate whose way is free.
+const LEFT: f32 = 0.2;
+/// So many seconds a gate changes over between what the game says of it and the mark for one that nobody knows.
+const FADES: f64 = 0.3;
+/// More dashes than this on one side of a gate become longer ones.
+const DASHES: f32 = 40.0;
 /// How large the arrow of a lift is beside its platform.
 const ARROW: f32 = 0.6;
 /// And at least, in pixels on a screen 1080 high.
@@ -38,6 +47,8 @@ pub struct Moving {
     all: Vec<Mover>,
     kind: Option<ShipKind>,
     zone: u16,
+    /// Of the last look at the doors.
+    clock: f64,
     /// By name.
     doors: Vec<Known>,
     /// Each with when the game knew it last.
@@ -51,7 +62,10 @@ struct Known {
     free: bool,
     /// When that changed. The first state counts as an old one, as nobody knows when it began.
     since: f64,
+    /// When the game knew it last.
     seen: f64,
+    /// How strong it is against the mark for one that nobody knows.
+    sure: f32,
 }
 
 /// Where to draw: a view of the map whose tiles these are.
@@ -91,10 +105,14 @@ impl Moving {
                     }
                     known.seen = clock;
                 }
-                Err(i) => self.doors.insert(i, Known { door, free, since: f64::NEG_INFINITY, seen: clock }),
+                Err(i) => self.doors.insert(i, Known { door, free, since: f64::NEG_INFINITY, seen: clock, sure: 0.0 }),
             }
         }
-        self.doors.retain(|d| clock - d.seen <= KEPT);
+        let step = ((clock - std::mem::replace(&mut self.clock, clock)) / FADES) as f32;
+        self.doors.retain_mut(|d| {
+            d.sure = (d.sure + if d.is_known(clock) { step } else { -step }).clamp(0.0, 1.0);
+            d.sure > 0.0 || d.is_known(clock)
+        });
         self.lifts.retain(|(l, seen)| clock - seen <= KEPT && now.lifts.iter().all(|n| n.door != l.door));
         self.lifts.extend(now.lifts.iter().map(|l| (*l, clock)));
         self.ships.clone_from(&now.ships);
@@ -118,15 +136,15 @@ impl Moving {
         } else {
             data.map_or((&[][..], None), |data| (&data.moving, data.ships))
         };
-        let mut lifts = false;
+        let mut pictures = false;
         for one in all {
             if !on.shows(one.at, one.size[0].hypot(one.size[1])) {
                 continue;
             }
             match &one.kind {
                 &MoverKind::Bridge { under, arm, seconds } => {
-                    let Ok(i) = self.doors.binary_search_by_key(&one.door, |d| d.door) else { continue };
-                    let closed = self.doors[i].closed(clock - BRIDGE_WAITS, seconds);
+                    let Some(known) = known(&self.doors, one.door).filter(|d| d.is_known(self.clock)) else { continue };
+                    let closed = known.closed(clock - BRIDGE_WAITS, seconds);
                     if closed > 0.0 {
                         on.bridge(one, under, arm * (1.0 - (closed * FRAC_PI_4).cos()));
                     }
@@ -142,18 +160,45 @@ impl Moving {
                         let size = arrow(size, on.scale);
                         self.art.draw(&mut on, Part::LiftArrow, at, [size; 2], if up { 0.0 } else { PI }, WHITE);
                     }
-                    lifts = true;
+                    pictures = true;
+                }
+                &MoverKind::Gate { turn, seconds } => {
+                    let long = one.size[0] * on.view.pixels_per_unit;
+                    let thick = thickness(one, on.view.pixels_per_unit, on.scale);
+                    let view = View::new([0.0; 2], on.view.place(one.at), 1.0, turn + on.view.turn());
+                    let known = known(&self.doors, one.door);
+                    let sure = known.map_or(0.0, |d| d.sure);
+                    if let Some(known) = known {
+                        let long_now = long * (LEFT + (1.0 - LEFT) * known.closed(clock, seconds));
+                        let middle = view.place([(long_now - long) / 2.0, 0.0]);
+                        let view = View::new([0.0; 2], middle, 1.0, view.turn());
+                        self.art.bar(&mut on, Part::Gate, [long_now, thick], 1, &view, faint(WHITE, sure));
+                    }
+                    if sure < 1.0 {
+                        let dashes = (long / thick).round().clamp(1.0, DASHES) as usize;
+                        let color = faint(WHITE, 1.0 - sure);
+                        self.art.bar(&mut on, Part::GateUnknown, [long, thick], dashes, &view, color);
+                    }
+                    pictures = true;
                 }
             }
         }
         let (mut sizes, pixel) = (Sizes::default(), on.tiles.pixel());
-        if lifts {
+        if pictures {
             // For all that are on the map, so that it does not matter which of them are in view.
             for one in all {
-                if let MoverKind::Lift { round, .. } = one.kind {
-                    let size = one.size.map(|v| v / pixel);
-                    enlarge(&mut sizes, platform(round), size[0].max(size[1]));
-                    enlarge(&mut sizes, Part::LiftArrow, arrow(size, on.scale));
+                match one.kind {
+                    MoverKind::Bridge { .. } => {}
+                    MoverKind::Lift { round, .. } => {
+                        let size = one.size.map(|v| v / pixel);
+                        enlarge(&mut sizes, platform(round), size[0].max(size[1]));
+                        enlarge(&mut sizes, Part::LiftArrow, arrow(size, on.scale));
+                    }
+                    MoverKind::Gate { .. } => {
+                        let thick = thickness(one, 1.0 / pixel, on.scale);
+                        enlarge(&mut sizes, Part::Gate, thick);
+                        enlarge(&mut sizes, Part::GateUnknown, thick);
+                    }
                 }
             }
         }
@@ -191,7 +236,20 @@ fn arrow([w, h]: [f32; 2], scale: f32) -> f32 {
     (ARROW * w.min(h)).max(ARROW_LEAST * scale)
 }
 
+/// How thick a gate is where a map unit has so many pixels.
+fn thickness(gate: &Mover, pixels: f32, scale: f32) -> f32 {
+    (gate.size[1].max(THICK) * pixels).max(THICK_LEAST * scale)
+}
+
+fn known(doors: &[Known], door: Door) -> Option<&Known> {
+    doors.binary_search_by_key(&door, |d| d.door).ok().map(|i| &doors[i])
+}
+
 impl Known {
+    fn is_known(&self, clock: f64) -> bool {
+        clock - self.seen <= KEPT
+    }
+
     /// How far the way is closed, 0 to 1. It gets there evenly.
     fn closed(&self, clock: f64, seconds: f32) -> f32 {
         let done = ((clock - self.since) / f64::from(seconds)).clamp(0.0, 1.0) as f32;
