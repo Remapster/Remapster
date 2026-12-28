@@ -320,10 +320,26 @@ class DecorTests(unittest.TestCase):
                           ({'tag': 'g', 'attrs': {}, 'inside': '<script>1</script>'}, 'script'), ({'tag': 'g', 'attrs': {}, 'inside': '<image/>'}, 'image'),
                           ({'tag': 'g', 'attrs': {'transform': 'rotate(5)'}}, 'only be moved'), ({'tag': 'g', 'attrs': {}, 'inside': '<path'}, 'not complete'),
                           ({**use, 'attrs': {'href': '#rm-door', **size}}, 'no stencil'), ({**use, 'attrs': {'href': 'http://a', **size}}, 'no stencil'),
-                          ({**use, 'attrs': {'href': '#rm-tree', **size, 'transform': 'skewX(3)'}}, 'turned'), ({'id': 'a b'}, 'signs'), ({'id': 'floor-1'}, 'already'),
+                          ({**use, 'attrs': {'href': '#rm-tree', **size, 'transform': 'skewX(3)'}}, 'turned'),
+                          ({**use, 'attrs': {'href': '#rm-ship-ferry', **size}}, 'has data-live="ship"'), ({**use, 'attrs': {'href': '#rm-tree', **size, 'data-live': 'ship'}}, 'has no data-live'),
+                          ({'id': 'a b'}, 'signs'), ({'id': 'floor-1'}, 'already'),
                           ({'id': 'water.docks'}, 'Two shapes')):
             with self.subTest(said), self.assertRaisesRegex(editdoc.Wrong, said):
                 self.save(lambda items, _: items.append({**copy.deepcopy(POND), **bad}))
+
+    def test_a_ship_keeps_its_mark_when_it_is_moved_and_turned(self):
+        """`data-live`: the addon shows it where it is, and its map leaves it out (style guide L-10)."""
+        ship = '<use id="ship.1" data-layer="landmarks" data-live="ship" href="#rm-ship-ferry" x="100" y="100" width="198.4" height="198.4" transform="rotate(90 199.2 199.2)"/>'
+        self.put('decor.svg', DECOR.replace('<use id="tree-1"', ship + '\n<use id="tree-1"'))
+        self.assertEqual(self.save(lambda *_: None), [])
+        def move(items, _):
+            one = next(i for i in items if i['id'] == 'ship.1')
+            self.assertEqual((one['attrs']['data-live'], E.check(one)), ('ship', []))
+            one['attrs'].update(x='140', transform='rotate(45,239.2,199.2)')
+        out, new = self.save(move)
+        self.assertEqual(out, '- ' + ship)
+        want = {**etree.fromstring(ship).attrib, 'x': '140', 'transform': 'rotate(45,239.2,199.2)', 'data-by-hand': '1'}
+        self.assertEqual(dict(etree.fromstring(new[2:]).attrib), want)
 
     def test_what_the_page_offers_may_be_drawn(self):
         for k in E.kinds():
@@ -331,7 +347,7 @@ class DecorTests(unittest.TestCase):
         for s in E.stencils():
             self.assertTrue(s['symbol'].startswith(f'<symbol id="rm-{s["id"]}"'))
             self.assertNotIn('rm:', s['symbol'])
-            attrs = {'href': f'#rm-{s["id"]}', 'x': '1', 'y': '1', 'width': str(s['size'][0]), 'height': str(s['size'][1])}
+            attrs = {'href': f'#rm-{s["id"]}', 'x': '1', 'y': '1', 'width': str(s['size'][0]), 'height': str(s['size'][1]), **s['attrs']}
             self.assertEqual(E.check({**POND, 'tag': 'use', 'layer': 'decorations', 'attrs': attrs}), [])
 
 

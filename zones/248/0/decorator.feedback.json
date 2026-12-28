@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "Draw every building the game map fills with gold as one gold shape (R-06), traced from the game map, with rm-f-building and rm-s-building on the same shape. Remove your stairs, counters and other shapes inside these buildings.",
    "why": "Spalose, 2026-12-23: for now, we should default to the gold game map shape"
+  },
+  {
+   "id": "ships",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "The ferry lies at its dock on the map: the stencil ship-ferry with data-live=\"ship\", on landmarks, in its true size. `ship` in H-11, its middle at px 1053.7, 1375.3, turned 90 degrees. Place and direction are read in the game. Keep it as it is, and draw no gangway or outline beside it. The addon leaves out what has this mark and shows ships live (L-01).",
+   "why": "asked for by Akaden, 2026-12-27: a picture of the map is to show the ship at its dock, and the addon shows the ship where it is in the game",
+   "applies_to": {
+    "box": [
+     238.62,
+     319.02,
+     288.23,
+     368.62
+    ]
+   },
+   "units": "map"
   }
  ]
 }

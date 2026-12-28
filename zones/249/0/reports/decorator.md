@@ -1,5 +1,9 @@
 # Mhaura, 249/0, round r1
 
+## By hand, 2026-12-27
+
+The ferry lies at its dock, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. The rest is as before.
+
 No feedback and no findings to answer.
 
 ## Changed in r1

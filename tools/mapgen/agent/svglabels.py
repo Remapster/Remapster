@@ -41,6 +41,7 @@ ARROW_HEAD, ARROW_TIP, ARROW_HOME = (28.0, 20.0, 8.0), 8.0, 48.0   # px: its hea
 EDGE_PX = 6.0                                # a line crossed this near drawn water is its shore; near a building, its wall
 STROKE_PX = 2.0                              # a point this near a line sits on its stroke
 FRAME = (64, 1984)                           # the grid frame in px: a label box must lie inside it
+SHIP = re.compile(r'#rm-ship-')                # the stencils the addon shows live: `live` in assets/style/tokens.json
 LINE_LAYERS = ('walls', 'walls-hidden', 'slopes', 'interiors', 'buildings', 'decorations', 'landmarks', 'doors', 'stairs')
 # One label class smaller: the type that gives it (labels.md types), the class, its size.
 PENALTY = {'box': 3, 'grid': 2, 'leader': 1, 'soft': 0.5}   # labelspot --rank: what each crossing costs
@@ -1472,14 +1473,18 @@ def cmd_decor_vs_drawing(a):
 
 def decor_check(drawing, dec):
     """[{kind, id, on, px, at}] of the decor that reads badly at a line of the drawing: a `fill` that lies on a wall's
-    stroke for over ON_WALL_LEN px, so the wall shows thinner than the others or not at all; and a `line` that is in a
-    room but for an end that sticks out of its outline. Advice: a tower may stand on its wall. A gold building with its
-    outline is none: it lies where the game map has it, over the walls there too (style guide R-06)."""
+    stroke for over ON_WALL_LEN px, so the wall shows thinner than the others or not at all; a `line` that is in a
+    room but for an end that sticks out of its outline; and a `mark`: a ship without data-live="ship", which the addon
+    would show twice (style guide L-10). Advice: a tower may stand on its wall. A gold building with its outline is none:
+    it lies where the game map has it, over the walls there too (style guide R-06)."""
     walls = [(it.name, shapely.union_all(it.lines)) for it in drawing.items if it.layer == 'walls' and it.lines]
     rooms = [(it.name, ring_polygon(it)) for it in drawing.items if it.layer == 'interiors']
     rooms = [(n, g) for n, g in rooms if not g.is_empty]
     out = []
     for it in dec.items:
+        if it.tag == 'use' and SHIP.match(it.el.get('href') or it.el.get(Q.XLINK) or '') and it.el.get('data-live') != 'ship':
+            out.append({'kind': 'mark', 'id': it.name, 'on': 'data-live', 'px': 0, 'at': pts(it.geom.centroid)})
+            continue
         if it.layer == 'water':                   # compose puts it under the walls
             continue
         if it.filled and {'rm-f-building', 'rm-s-building'} <= set(it.cls):
@@ -1509,12 +1514,14 @@ def cmd_decor_check(a):
         raise Q.Wrong('decor-check needs a drawing.svg and a decor.svg: give both with -f')
     rows = decor_check(drawing, dec)
     new, old = Q.too(rows, 'decor-check', lambda r, o: all(r[k] == o[k] for k in ('kind', 'id', 'on')) and r['px'] <= o['px'] + 3)
-    text = [(f'{Q.TOO}: ' if r in old else '') + (f'{r["id"]}: its fill lies on the wall {r["on"]} for {r["px"]:g} px' if r['kind'] == 'fill' else
-             f'{r["id"]}: sticks {r["px"]:g} px out of the room outline {r["on"]}')
+    long = {'fill': '{id}: its fill lies on the wall {on} for {px:g} px', 'line': '{id}: sticks {px:g} px out of the room outline {on}',
+            'mark': '{id}: a ship without data-live="ship", so the addon would show it twice'}
+    short = {'fill': '{id} on the wall {on}', 'line': '{id} out of the room {on}', 'mark': '{id} without {on}'}
+    text = [(f'{Q.TOO}: ' if r in old else '') + long[r['kind']].format(**r)
             + '  at ' + ' '.join(f'{Q.fmt(x)},{Q.fmt(y)}' for x, y in r['at']) for r in new + old]
     text.append(f'{len(new)} to look at' if new else 'nothing lies on a wall or sticks out of its room' + (f' but {len(old)} {Q.TOO}' if old else ''))
     text.insert(0, (f'decor-check: NOT OK, {len(new)} to look at: ' + '; '.join(
-        f'{r["id"]} {"on the wall" if r["kind"] == "fill" else "out of the room"} {r["on"]}' for r in new)
+        short[r['kind']].format(**r) for r in new)
         + (f'; {len(old)} more {Q.TOO}' if old else '')) if new else f'decor-check: OK: nothing but {len(old)} {Q.TOO}' if old else 'decor-check: OK')                       # verdict first (2026-12-21)
     Q.emit(a, rows, text)
 
@@ -1537,7 +1544,7 @@ def add_parsers(sub, common):
                    'previous/drawing.svg); -f gives the new one (default the placed drawing.svg)')
     s.add_argument('--decor', help='the decor.svg (default out/decor.svg, else decor.svg)')
     s.add_argument('-l', '--labels', help='the labels.json (default out/labels.json, else labels.json)')
-    sub.add_parser('decor-check', parents=[common], help='decor fills on a drawn wall, lines that stick out of their room')
+    sub.add_parser('decor-check', parents=[common], help='decor fills on a drawn wall, lines that stick out of their room, ships without their mark')
     s = sub.add_parser('label', parents=[common], help='edit labels.json (out/ only): set, add, rm')
     s.add_argument('action', choices=('set', 'add', 'rm'))
     s.add_argument('args', nargs='+', help='set ID KEY.PATH=VALUE ... (VALUE is JSON or text; KEY= removes it) | '

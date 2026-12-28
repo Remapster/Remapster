@@ -541,7 +541,7 @@ def reach(d, feats, start=None, gap=None, near=None, island=9.0, k=2.0, walkable
 # ---- the finished ink -------------------------------------------------------------------------------------------------------
 
 INKED = ('walls', 'buildings', 'decorations')                   # the layers of a finished map that can close a way
-NOT_INKED = re.compile(r'(^|\.)(hidden|doors|arrows?)$')         # groups in them that do not
+NOT_INKED = re.compile(r'(^|\.)(hidden|doors|arrows?|live)$')    # groups in them that do not; live: a ship at its dock
 THIN = re.compile(r'rm-[ms]-(detail|highlight|ripple|trail|leader|step|stair|slope|room_below|water_edge|grid)$')
 OUTLINED = re.compile(r'rm-(f-(building|snow|floor_\w+|paper|rock)|[ms]-building)$')
 FLAT_USE = re.compile(r'#rm-(door|one-way|two-way|geyser|ladder|bridge|compass|ripple|stairs?)')      # symbols one walks over or through

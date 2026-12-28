@@ -38,6 +38,11 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "pending: the ship drawn at the dock by hand, as remark ships asks"
   }
  ],
  "handoff": [
@@ -61,7 +66,7 @@
   },
   {
    "id": "agency-name-on-water",
-   "text": "Air Travel Agency stands on the open water because the game map prints it there and the land beside the quay has no room for it. It is clear of the name of the straits.",
+   "text": "Air Travel Agency stands on the open water as on the game map, since the land beside the quay has no room for it, but north-west of the place where the game map prints it: the airship lies there. It is clear of the name of the straits.",
    "applies_to": {
     "box": [
      840,
@@ -97,7 +102,7 @@
   },
   {
    "id": "left-out-scenery",
-   "text": "The moored boat west of the quay, the airship, the large rock island in the north of the straits (about 750, 150 to 975, 345) and the shore rocks other than the four in the drawing are in the data but not on the game map. They are left out.",
+   "text": "The moored boat west of the quay, the large rock island in the north of the straits (about 750, 150 to 975, 345) and the shore rocks other than the four in the drawing are in the data but not on the game map. They are left out.",
    "applies_to": {
     "box": [
      480,
@@ -149,6 +154,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "ships",
+   "text": "Remark ships: the airship at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none. Air Travel Agency and its leader go round it.",
+   "applies_to": {
+    "box": [
+     845,
+     627,
+     1050,
+     832
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -184,6 +207,24 @@
    "outputs": {
     "decor.svg": "baa7892ae63fbfeeb6bf7301a26c92116fec4216",
     "labels.json": "479176fd87d441973b953b8ed086c264df6c0115"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "the ship drawn at the dock by hand, as remark ships asks",
+   "inputs": {
+    "decorator.feedback.json": "2de3237cc94130a240488ef2d70c9d1c7940be4d",
+    "drawing.svg": "457342e73b56a011c5c59234e152e478906257f9",
+    "edges.geojson": "2cad5ac5c20d51ce1a3808a73acf0c58254e0b6e",
+    "features.geojson": "8b873cad4564650c1ee17d40b2e66476ad36315b",
+    "frame.json": "9e18c6235e345384f3bb365366137883197f2d8a",
+    "trim.json": "e496833c2fe61411fb04aeff70fa8a409f087218",
+    "walkable.geojson": "471743ad540f72d16733f06a7e15d206718f1ccc"
+   },
+   "outputs": {
+    "decor.svg": "922b56de7a06230a59726c035f8cc6880af0a8ee",
+    "labels.json": "034811a66c16d05c395bd1822b28b4b2982aee9b"
    }
   }
  ]

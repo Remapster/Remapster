@@ -1,5 +1,9 @@
 # Port Bastok, 236/0, round r0
 
+## By hand, 2026-12-27
+
+The airship lies at its dock, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. The rest is as before.
+
 **Feedback labels-west-side: done**
 - Air Travel Agency, Galvin's Travel Gear and Steaming Sheep / Restaurant have the anchors, offsets, alignment and leaders the remark gives, to the px. Their ids are the same.
 - Each dot stands well inside its gold shape on the preview, clear of its edges. Galvin's leader no longer crosses the river.

@@ -1,5 +1,9 @@
 # Report of the decorator, map 50/0, round r0 (regeneration ticket)
 
+## By hand, 2026-12-27
+
+The two ferries lie at their docks, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. The rest is as before.
+
 ## The remarks
 - decorator:labels-after-sketch: followed. 22 labels moved to the places the remark gives, and Serpentking Square has a second label, "Square", which is new. Balrahn Way and Imperial Whitegate are as they were. Bhaflau Thickets and Wajaom Woodlands have bent exit arrows in decor.svg in place of their leaders.
 - decorator:ferry-labels: followed, as before: Nashmau off the north pier, Mhaura off the south pier, each with an arrow.

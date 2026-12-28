@@ -39,6 +39,11 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "pending: the ship drawn at the dock by hand, as remark ships asks"
   }
  ],
  "handoff": [
@@ -132,6 +137,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "ships",
+   "text": "Remark ships: the ferry at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
+   "applies_to": {
+    "box": [
+     954,
+     1276,
+     1153,
+     1474
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -167,6 +190,24 @@
    },
    "outputs": {
     "decor.svg": "01dbe0a81ffd2743bb84e4c52edcb7ff919d0b23",
+    "labels.json": "6c29f9cf83d11871dfbd5ab27cab17f44a33b8ea"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "the ship drawn at the dock by hand, as remark ships asks",
+   "inputs": {
+    "decorator.feedback.json": "fc09986a2a08e15d3ca6ced1d9673aa9c7c8afa1",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+    "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+    "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+   },
+   "outputs": {
+    "decor.svg": "1b70351c6f7661b448dee6bf0d7fcc688a0dc357",
     "labels.json": "6c29f9cf83d11871dfbd5ab27cab17f44a33b8ea"
    }
   }

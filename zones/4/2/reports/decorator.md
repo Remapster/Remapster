@@ -2,7 +2,7 @@
 
 ## By hand, 2026-12-27
 
-The ferry at the pier and its gangway are taken out, as Akaden asked: ships are not drawn on the map; the addon shows them live. Water shows there now, and the pier stays open at its north end. What the sections below say of the ferry no longer holds.
+The Manaclipper lies at its dock, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. It takes the place of the drawing that was taken out earlier this day. What the sections below say of the ferry and its gangway no longer holds.
 
 ## Round r0
 
