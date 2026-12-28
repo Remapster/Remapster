@@ -146,6 +146,7 @@ BANK_CORNER, BANK_LONE = 6.0, 50.0       # at a right angle, or over a cut corne
 BANK_REST = 10.0                         # map units: what is shorter than this between banks, or at their end, belongs to them
 SEA_GAP, SEA_PART = 8.0, 1024.0          # map units, and their square (a grid cell): so far a bridge parts the sea, and so large is what it parts
 TREADS = 6.5, 16.0        # px of the 2048 map: two treads of a flight this far apart get a line between them; the guide says 4 to 6
+WIDE_FLIGHT = 4           # treads: a flight of fewer that lie far apart is left as it was drawn
 TREAD_TURN = 35.0         # degrees: how far neighbouring treads may be turned to one another
 INDOORS = 0.75            # map units (3 px): a flight that comes out of its room no farther lies in it
 UNDER = 6.0               # map units (24 px): how far a wall under a bridge is drawn on to where it goes on beyond
@@ -1939,14 +1940,23 @@ def halfway(a, b):
 
 def close_treads(decor):
     """Draws a line halfway between neighbouring treads of a flight that are farther apart than the style guide says
-    (F-08; `TREADS`), as in decor from before 2026-12-23. How many."""
-    treads, pairs = tread_lines(decor), {}
+    (F-08; `TREADS`), as in decor from before 2026-12-23. Only in a flight that is drawn so all along: a wide gap beside
+    a narrow one is a landing, and one alone is a step of the rock. How many."""
+    treads, pairs, close = tread_lines(decor), {}, set()
     for i, (_, a) in enumerate(treads):
         for j in range(i + 1, len(treads)):
             if a.distance(treads[j][1]) <= TREADS[1] / 4:
                 got = neighbours(a, treads[j][1])
                 if got and got[0] >= TREADS[0] / 4:
                     pairs[i, j] = halfway(a, got[1])
+                elif got:
+                    close |= {i, j}
+    flight = list(range(len(treads)))             # of each tread, the lowest number of those joined by wide gaps
+    for i, j in pairs:
+        lo, hi = sorted((flight[i], flight[j]))
+        flight = [lo if f == hi else f for f in flight]
+    wide = {f for f in set(flight) if flight.count(f) >= WIDE_FLIGHT} - {flight[i] for i in close}
+    pairs = {(i, j): line for (i, j), line in pairs.items() if flight[i] in wide}
     n = 0
     for (i, j), line in pairs.items():
         if any(ln.distance(line.interpolate(0.5, normalized=True)) < TREADS[0] / 8 for _, ln in treads):

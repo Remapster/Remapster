@@ -440,7 +440,9 @@ class ComposeTests(unittest.TestCase):
         tread = lambda x, y0=40, y1=60: f'<path class="rm-m-stair" d="M{x},{y0} L{x},{y1}"/>'
         wide, close = ''.join(tread(40 + 2 * i) for i in range(6)), ''.join(tread(80 + 1.25 * i) for i in range(6))
         far = tread(120) + tread(126) + tread(140, 70, 90) + tread(142, 95, 115)            # too far, or not beside one another
-        for text, n in ((wide, 5), (close, 0), (far, 0), (wide + close + far, 5)):
+        landing = ''.join(tread(x) for x in (160, 161.25, 162.5, 165.5, 166.75, 168))                    # 193/2, 233/0: 12 px between two flights
+        rock = ''.join(tread(x) for x in (180, 182.5, 188, 194))                                          # 176/4: steps far apart, one nearer
+        for text, n in ((wide, 5), (close, 0), (far, 0), (landing, 0), (rock, 0), (wide + close + far, 5)):
             b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor(text))
             root = parse(compose.build(b, self.repo.root))
             self.assertEqual(b.read_json('compose', 'compose.json')['treads_added'], n)
