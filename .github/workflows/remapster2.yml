@@ -1,10 +1,16 @@
 name: remapster2
 
+# GitHub bills each job by the whole minute, a minute on Windows as nearly two on Linux.
 on:
+  # What the tests read, without zones/*/markers*.json and exits*.json: those are map-pack.yml's.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - addons/remapster2/**
+      - '!addons/remapster2/README.md'
+      - '!addons/remapster2/tests/BY-HAND.md'
       - tools/addon/**
+      - '!tools/addon/README.md'
       - tools/gatherers/**
       - tools/zonedata.py
       - tools/mapgen/paper.py
@@ -12,21 +18,36 @@ on:
       - assets/paper/sheet.webp
       - assets/style/tokens.json
       - zones/world.json
-      - zones/*/markers*.json
-      - zones/*/exits*.json
       - zones/*/seen.json
       - zones/*/floors.json
       - .github/workflows/remapster2.yml
+  # Fills the cache when its key changes. A pull request can read master's cache, but not that of another pull request.
+  push:
+    branches: [master]
+    paths:
+      - addons/remapster2/**/Cargo.toml
+      - addons/remapster2/Cargo.lock
+      - addons/remapster2/rust-toolchain.toml
+      - .github/workflows/remapster2.yml
+  # By hand, for any branch. On master it fills the cache of that job again, for when GitHub has thrown it out.
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which tests
+        type: choice
+        options: [windows, linux]
+        default: windows
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.job }}
   cancel-in-progress: true
 
 jobs:
   test:
+    if: ${{ !github.event.pull_request.draft && inputs.job != 'windows' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -34,17 +55,21 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          # The map pack's tests read every zone; the hand-drawn maps are not needed.
+          # The map pack's tests read every zone, but not its pictures and largest files. The hand-drawn maps are not needed.
           sparse-checkout: |
             /*
             !/addons/remapster/img/
             !/assets/*
             /assets/paper/
             /assets/style/
+            !/zones/**/*.webp
+            !/zones/**/edges.geojson
+            !/zones/**/walkable.geojson
           sparse-checkout-cone-mode: false
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: addons/remapster2
+          save-if: ${{ github.ref == 'refs/heads/master' }}
       - name: Format, lints and tests
         working-directory: addons/remapster2
         run: |
@@ -69,7 +94,9 @@ jobs:
         run: uv run --python "$(cat tools/mapgen/python-version)" --with-requirements tools/addon/requirements.txt python -m unittest discover -s tools/addon/tests -t .
 
   # What players have. Files that somebody holds open and names of devices are others there.
+  # Only by hand: gh workflow run remapster2.yml --ref BRANCH
   windows:
+    if: ${{ inputs.job == 'windows' }}
     runs-on: windows-latest
     timeout-minutes: 20
     env:
@@ -87,6 +114,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: addons/remapster2
+          save-if: ${{ github.ref == 'refs/heads/master' }}
       - name: Tests of the core and the files
         run: cargo test --locked --target i686-pc-windows-msvc -p rm-core -p rm-raster
       - name: The DLL
