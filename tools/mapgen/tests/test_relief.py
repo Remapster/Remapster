@@ -111,6 +111,16 @@ class Drops(unittest.TestCase):
         self.assertIsNone(shadow(1.8, 'dungeon'))
         self.assertIsNone(shadow(4.0, 'town'))
 
+    def test_balconies_do_not_fill_a_small_room(self):
+        """161/15: the shadow beside one is no wider than a share of the ground before it; in a wide room it is as elsewhere."""
+        up = street(lambda x, y: np.where((x > 100) & (x < 108) & (y > 60) & (y < 68), 4.0, 0.0))
+        part = '<path id="part" class="rm-m-wall_built" d="M100,60 L108,60 L108,68 L100,68 Z"/>'
+        wide = self.shadow(GROUND % part, up, 'dungeon')
+        small = self.shadow(GROUND % (part + '<path id="wall" class="rm-m-wall_built" d="M90,74 L118,74"/>'), up, 'dungeon')
+        self.assertGreater(at(wide, 104, 71), 0.2)
+        self.assertGreater(at(small, 104, 69), 0.3)
+        self.assertLess(at(small, 104, 71), 0.05)
+
     def test_none_in_a_room(self):
         room = FIELD.replace('<g id="walls">', '<g id="interiors"><path id="room" class="rm-m-detail" '
                              'd="M100,71 L140,71 L140,110 L100,110 Z"/></g><g id="walls">')
