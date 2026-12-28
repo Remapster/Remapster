@@ -122,6 +122,17 @@ class Drops(unittest.TestCase):
         self.assertGreater(at(small, 104, 69), 0.3)
         self.assertLess(at(small, 104, 71), 0.05)
 
+    def test_only_a_balcony_s_shadow_is_narrower(self):
+        """245/0, 130/0: in towns and in the open a drop beside a stall keeps the whole width of its shadow."""
+        lines = GROUND % ('<path id="cut" class="rm-m-wall_built" d="M20,70 L220,70"/><path id="stall" class="rm-m-wall_built" d="M100,70 L100,62 L108,62 L108,70"/>'
+                          '<path id="wall" class="rm-m-wall_built" d="M20,75 L220,75"/>')
+        up = street(lambda x, y: np.where(y < 70, 6.0, 0.0))
+        whole = copy.deepcopy(TOKENS)
+        whole['shading']['drops']['room_share'] = 100
+        for theme in ('town', 'field', 'dungeon'):
+            now, then = (self.shadow(lines, up, theme, tokens) for tokens in (TOKENS, whole))
+            self.assertEqual(np.array_equal(now[1], then[1]), theme != 'dungeon', theme)
+
     def test_none_in_a_room(self):
         room = FIELD.replace('<g id="walls">', '<g id="interiors"><path id="room" class="rm-m-detail" '
                              'd="M100,71 L140,71 L140,110 L100,110 Z"/></g><g id="walls">')

@@ -160,7 +160,8 @@ def drops(drawing, heights, frame, tokens):
         d = np.where(np.isfinite(a), a, a2) - np.where(np.isfinite(b), b, b2)     # > 0: the low side is along `normal`
         d[np.isnan(a) & np.isnan(b)] = 0                           # the data has neither
         raised = np.where(d > 0, sides[0][2], sides[1][2])
-        d[np.isnan(d) | raised & (np.abs(d) < stands)] = 0       # what stands on the floor casts none
+        thing = np.isnan(d) | raised & (np.abs(d) < stands)
+        d[thing], raised = 0, raised & ~thing                      # what stands on the floor casts none
         run = max(int(RUN / STEP) | 1, 3)
         d = ndimage.median_filter(d, run, mode='nearest')
         d = ndimage.gaussian_filter1d(d, run / 2, mode='nearest')
