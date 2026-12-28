@@ -72,7 +72,7 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 
 The code of the addon is under the [Apache License 2.0](../../LICENSE). Whoever passes it on, changed or not, passes on [`NOTICE`](../../NOTICE) too, which names the project.
 
-The maps, the markers, the paper, the theme `paper` and the map data are under [the licence of the art](../../ART-LICENCE.md). **A changed version of the addon may not have them in it without permission of Akaden or Spalose.** The DLL has the theme in it as `themes/paper.zip`, so a changed version needs a theme of its own there too.
+The maps, the markers, the paper, our themes and the map data are under [the licence of the art](../../ART-LICENCE.md). **A changed version of the addon may not have them in it without permission of Akaden or Spalose.** The DLL has our five themes in it, the zips in `themes`, so a changed version needs themes of its own there too.
 
 The fonts and the crates keep their own licences. Microsoft's libraries for the DLL, as xwin unpacks them, never belong in git: they come under Microsoft's terms, which you accept when you run xwin.
 
