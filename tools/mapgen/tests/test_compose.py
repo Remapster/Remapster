@@ -1176,6 +1176,23 @@ class ComposeTests(unittest.TestCase):
         left = {i: len(SR.element_rings(by_id(root, i))) for i in ('out', 'street', 'both')}
         self.assertEqual(left, {'out': 5, 'street': 4, 'both': 3})
 
+    def test_stairs_to_another_map_are_drawn_in_a_room_too(self):
+        """F-08 (Akaden, 2026-12-27; 220, the ferry's cabin): a flight wholly inside a room stays when a way to another map
+        of the zone begins beside it, not when that way leads out of the zone."""
+        room = ('<g id="context"><path id="down" class="rm-f-floor_built" d="M122,44 L130,44 L130,56 L122,56 Z"/></g>'
+                '<g id="interiors"><path id="cabin" class="rm-m-room" d="M110,60 L100,60 L100,30 L150,30 L150,60 L120,60"/></g>')
+        lines = lambda x, y: ' '.join(f'M{x},{y + 2 * i} L{x + 6},{y + 2 * i}' for i in range(4))
+        text = f'<path id="wide" class="rm-m-stair" d="{lines(130, 35)}"/><path id="in" class="rm-m-stair" d="{lines(104, 35)}"/>'
+        b = self.repo.bundle(PLAIN.replace('<g id="walls">', room + '<g id="walls">'), {0: street(lambda x, y: 0 * x)}, decor=decor(text))
+        root = parse(compose.build(b, self.repo.root))
+        self.assertEqual(b.read_json('compose', 'compose.json')['treads_indoors'], 4)
+        self.assertIsNone(by_id(root, 'in'))
+        self.assertEqual(len(SR.element_rings(by_id(root, 'wide'))), 4)
+        b.write_features([{'type': 'Feature', 'id': 'z', 'geometry': shapely.box(123, 45, 129, 47), 'properties': {'kind': 'zone_line'}}],
+                         'geometry', 'features.geojson')
+        root = parse(compose.build(b, self.repo.root))
+        self.assertIsNone(by_id(root, 'wide'))
+
     def test_an_arrow_ends_at_the_outer_line_of_the_grid(self):
         """SPEC 44: shortened, with a whole head, by hand or not. One inside the grid stays as it is."""
         from lxml import etree
@@ -1308,6 +1325,23 @@ class ComposeTests(unittest.TestCase):
             root, _ = self.fade_of(draw)
             self.assertEqual(by_id(root, 'rm-way-fade') is not None, bool(wall))
             self.assertEqual(any((e.get('id') or '').startswith(('context.side', 'context.covered')) for e in root.iter()), bool(wall))
+
+    def test_a_way_fades_evenly_beside_a_strip_of_floor(self):
+        """220/101: a strip of floor behind the wall along the way was taken for a second place where the way begins. The
+        fade then left out the half of the way beside it, and its end had a step."""
+        way = '<g id="context"><path id="way" class="rm-f-floor_built" d="M220,60 L229,60 L229,80 L220,80 Z"/></g>'
+        strip = '<path id="strip" class="rm-f-floor_built" d="M218,80 L229,80 L229,80.5 L218,80.5 Z"/>'
+        wall = '<path id="south" class="rm-m-wall_built" d="M200,80 L240,80"/>'
+        draw = PLAIN.replace('<g id="walls">', way + '<g id="walls">').replace('</g>\n</svg>', wall + '</g>\n</svg>')
+        draw = draw.replace(RING, '<path id="wall.out" class="rm-m-wall_built" d="M220,60 L220,20 L20,20 L20,120 L220,120 L220,80"/>')
+        for more in ('', strip):
+            root, _ = self.fade_of(draw.replace(FLOOR, FLOOR + more))
+            fade = by_id(root, 'rm-way-fade').find(f'{{{compose.NS["svg"]}}}image')
+            for x in (222, 225.5, 228.5):
+                top, low = grey_at(fade, x, 64), grey_at(fade, x, 78.5)
+                self.assertAlmostEqual(top, low, delta=8, msg=(bool(more), x))
+            self.assertLess(grey_at(fade, 228.5, 78.5), 5)
+        self.assertEqual([grey_at(fade, x, 80) for x in (222, 225.5, 228.5)], [255] * 3)       # the wall goes on
 
     def test_a_room_has_a_floor(self):
         """R-01, F-02: the cartographer draws only its outline, open at its doors; compose lays the floor under all drawn
