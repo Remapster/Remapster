@@ -816,14 +816,15 @@ def tone_regions(floor, walls, Y):
     return [p for p in polygons(cut) if p.area > 0.05 * Y * Y]
 
 
-def level_low_raises(bands, h, mask, small=0, apart=None):
+def level_low_raises(bands, h, mask, small=0, apart=None, low_raise=None):
     """The band raster with low raises and dips taken out. A patch (touching pixels of one band) gets the band of a
-    larger patch it touches whose height (median) is within MIN_DROP of its own, the smallest patches first. With such
-    neighbours both above and below, it is part of a climb and stays, and what has joined a patch must be within
-    MIN_DROP of the next one too, so slopes keep their bands. Pixels of `mask` with no height count with their nearest
-    neighbour, so walls do not part patches. A patch of fewer than `small` pixels, with all that joined it, joins the
+    larger patch it touches whose height (median) is within `low_raise` yalm of its own (MIN_DROP when not given), the
+    smallest patches first. With such neighbours both above and below, it is part of a climb and stays, and what has
+    joined a patch must be within as much of the next one too, so slopes keep their bands. Pixels of `mask` with no
+    height count with their nearest neighbour, so walls do not part patches. A patch of fewer than `small` pixels, with all that joined it, joins the
     larger one nearest in height whatever the difference: the steps of a slope add up until they are large enough.
     Patches do not touch across `apart`, the pixels of drawn walls; those pixels take the band of the nearest patch."""
+    least = low_raise or MIN_DROP
     solid = mask & np.isfinite(h)
     if apart is not None and (solid & ~apart).any():
         solid &= ~apart
@@ -847,9 +848,9 @@ def level_low_raises(bands, h, mask, small=0, apart=None):
     total = area.copy()
     into, low, high = np.arange(n + 1), med.copy(), med.copy()           # low, high: of all that joined a patch
     for i in sorted(touch, key=lambda i: (area[i], i)):
-        diff = {j: med[j] - med[i] for j in touch[i] if abs(med[j] - med[i]) < MIN_DROP}
+        diff = {j: med[j] - med[i] for j in touch[i] if abs(med[j] - med[i]) < least}
         larger = [j for j in diff if (area[j], j) > (area[i], i)
-                  and max(high[i] - med[j], med[j] - low[i]) < MIN_DROP]
+                  and max(high[i] - med[j], med[j] - low[i]) < least]
         climb = diff and min(diff.values()) < 0 < max(diff.values())
         if not larger and total[i] < small:
             diff = {j: med[j] - med[i] for j in touch[i]}
@@ -1138,7 +1139,8 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             cliff = cliffs(filled, inside, climb) if town else None
             if split or (town and (p[0] != p[3] or cliff.any())):
                 small = MIN_PATCH * (Y * size / 512) ** 2
-                steps = level_low_raises(heights.band(filled), filled, inside, small, apart)
+                low = max(heights.step() / 3, MIN_DROP) if town else MIN_DROP    # a mound much lower than a step has none
+                steps = level_low_raises(heights.band(filled), filled, inside, small, apart, low)
                 # levels joined by a stair or a ramp with no wall between (and decks over a street, parted from it by
                 # a cliff no wall follows) keep their own tone: the region is shaded step by step, as in fields
                 levels = town and len(level_bands(steps, filled, inside, cliff, small, level_flat)) > 1

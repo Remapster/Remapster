@@ -730,6 +730,14 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual((at[0] < 0, at[2], at[-1] > 1), (True, 0, True), at)
         self.assertGreater(len(set(at)), 3)
 
+    def test_a_raise_much_lower_than_a_step_has_no_tone(self):
+        """63/7, 143/2, 147/15: floor a little under the edge of a step, with a mound of 2.5 yalm that reaches over it."""
+        def fn(x, y):
+            h = np.interp(x, (125, 125.1, 190, 210), (0, 13.5, 13.5, 40))
+            return np.where(np.hypot(x - 157, y - 70) < 12, h + 2.5, h)
+        parted = PLAIN.replace(RING, RING + '<path id="between" class="rm-m-wall_built" d="M125,20 L125,120"/>')
+        self.assertTrue(self.tones(fn, parted)[0].contains(box(140, 55, 175, 85)))
+
     def test_deck_parted_by_a_drop_no_wall_follows(self):
         """Tone (b), plan E: a deck 6 yalm over the street, too small to move the region's percentiles, with no wall
         along its edge: the drop parts it from the street and it gets its own, lighter tone. A crate stays unshaded."""
