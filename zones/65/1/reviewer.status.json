@@ -1,0 +1,248 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d02fa58c7f8c0a2cd872c3f60753362e5e7c08c5",
+      "drawing.svg": "82e3ea98a4eb0c6395156ed1f0c52fbc6ad26536",
+      "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad",
+      "map.svg": "0c5c02cd9a7f489f82c12ab787d3b9babd953ebc"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-6/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two tunnels of the north chamber are closed where the data is cut"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-7/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No ledge at the west end of the south terrace strip"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-7/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Break in the ledge round the inner corner"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-8/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Cliffs of 9 yalm above the creek have no ledge"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "K-8/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Creek edge pokes out through the wall"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "E-8/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No ledge at the west end of the north terrace"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "H-8/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "One-way arrow starts on the low court floor"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "0d2a39bff7e6f0ba2b66838846f2355cbe68a5c0",
+      "drawing.svg": "66810bdd2858d78a522b6d72484300fdfe9f0937",
+      "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad",
+      "map.svg": "e51c18a76ef3d1f98247d1b2acd9cba6cca3bea5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "G-6/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The two new ways run on with solid sides"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+      "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+      "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+     },
+     "cartographer": {
+      "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+      "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+      "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+      "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+      "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+     },
+     "decorator": {
+      "drawing.svg": "66810bdd2858d78a522b6d72484300fdfe9f0937",
+      "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+      "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+      "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+      "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+      "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r1",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8cf904cb3f4d81777671ecf4ea02dc3220bebcb8",
+      "drawing.svg": "55f45e211bc80af2fe1cb7529e4612155ddb5818",
+      "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad",
+      "map.svg": "d27494ba0f88f365d2ee417d0184bb8d55abbde4"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    1
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+      "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+      "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+     },
+     "cartographer": {
+      "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+      "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+      "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+      "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+      "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+     },
+     "decorator": {
+      "drawing.svg": "55f45e211bc80af2fe1cb7529e4612155ddb5818",
+      "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+      "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+      "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+      "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+      "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 5 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r1; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

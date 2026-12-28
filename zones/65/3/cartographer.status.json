@@ -1,0 +1,621 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bank-below-passage",
+   "text": "The line across the chamber is a steep bank, about 3 yalm high, from wall to wall. The floor from the passage at (1344,1090) lies above it, the chamber below: people can drop down, and by the slope of the ground not climb back. Measured from the heights, not tried in the game. It is a place for a one-way arrow (E-09), pointing south-west.",
+   "applies_to": {
+    "box": [
+     1328,
+     1108,
+     1362,
+     1136
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-ramps",
+   "text": "Where the ledge of a terrace ends in the open, the ground is a ramp between terrace and court: one before the house at (896,900), one before (896,1016), one before (1064,992), one before (1152,1144). The gaps are meant.",
+   "applies_to": {
+    "box": [
+     884,
+     925,
+     1165,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "houses",
+   "text": "The short built lines are the front walls of the four stilt houses, their double doors shut. The floor behind them is inside the house, which nobody enters. The game map shows only the bulge of the court wall. The other three are at (896,1006), (1072,992) and (1152,1134).",
+   "applies_to": {
+    "box": [
+     880,
+     902,
+     912,
+     922
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "house-south",
+   "text": "Inside of a shut stilt house, see houses.",
+   "applies_to": {
+    "box": [
+     880,
+     998,
+     912,
+     1018
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "house-east-court-west",
+   "text": "Inside of a shut stilt house, see houses.",
+   "applies_to": {
+    "box": [
+     1062,
+     976,
+     1081,
+     1008
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "house-east-court-south",
+   "text": "Inside of a shut stilt house, see houses.",
+   "applies_to": {
+    "box": [
+     1136,
+     1127,
+     1168,
+     1146
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-north-west",
+   "text": "The terrace along the north-west of the west court stands about 7 yalm over the court. I found no ramp or bridge up to it in the data.",
+   "applies_to": {
+    "box": [
+     756,
+     910,
+     828,
+     988
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-east-strip",
+   "text": "This strip of terrace has no ramp; the way over to the corner is cut by lower ground 4 yalm wide.",
+   "applies_to": {
+    "box": [
+     1214,
+     1008,
+     1231,
+     1050
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corner-tiers",
+   "text": "In most corners of the courts a middle tier lies between ground and terrace, about 4 yalm over the ground and 3 under the terrace: hence the two lines close together. People get to these tiers only by dropping from above.",
+   "applies_to": {
+    "box": [
+     764,
+     922,
+     1230,
+     1124
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-1",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     764,
+     922,
+     790,
+     953
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-2",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     934,
+     924,
+     966,
+     953
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-3",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     936,
+     962,
+     964,
+     998
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-4",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     810,
+     1030,
+     837,
+     1062
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-5",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     1084,
+     921,
+     1112,
+     954
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-6",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     1126,
+     923,
+     1158,
+     952
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-7",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     1083,
+     1098,
+     1115,
+     1124
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-8",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     1190,
+     1098,
+     1223,
+     1124
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-9",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     1190,
+     980,
+     1231,
+     1013
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tier-10",
+   "text": "A middle tier, reached only by dropping from above, see corner-tiers.",
+   "applies_to": {
+    "box": [
+     1155,
+     1048,
+     1180,
+     1083
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corner-north-east",
+   "text": "The top of this corner has no bridge or ramp to it in the data.",
+   "applies_to": {
+    "box": [
+     1200,
+     980,
+     1233,
+     1005
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trunk-bridges",
+   "text": "The short trunk bridges between terrace pieces, about 4 px wide, are not drawn as bridges: the ledge runs along their edge, and the small gap behind each is plain floor.",
+   "applies_to": {
+    "box": [
+     756,
+     916,
+     1228,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dais",
+   "text": "The open ring is the edge of a stone dais 2 yalm high, with its steps on the east side. The steps are the decorator's.",
+   "applies_to": {
+    "box": [
+     626,
+     982,
+     650,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-north-west",
+   "text": "The two ways past the passages meet at their faded ends near (704,800), as on map 65/1, where they lead to one chamber.",
+   "applies_to": {
+    "box": [
+     696,
+     790,
+     740,
+     834
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "jar-huts",
+   "text": "Two small round huts on short legs, drawn as rooms. Each has its one opening at its door, _1tj to the north-west and _1tk to the west. The openings are 1 to 2 px wider than the doors, as narrower ones close up at this size.",
+   "applies_to": {
+    "box": [
+     1106,
+     949,
+     1122,
+     968
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stream-west-cut",
+   "text": "The stream bed is cut out of floor-1. The outlines in streams-need-floor-cut did not reach the cartographer, so this one was measured from the heights: the bed under -18.4 yalm, which follows the dark ground in the texture. If the water stops short of it, paper shows at the edge: draw the water to this outline or a little past it. M772,1050 L777,1055 L789,1053 L794,1046 L794,1038 L787,1028 L790,1008 L793,1002 L806,998 L823,977 L832,972 L837,967 L842,953 L848,950 L862,945 L866,945 L886,953 L889,965 L895,972 L911,980 L916,979 L917,977 L914,972 L905,966 L903,957 L897,948 L875,940 L866,931 L855,931 L845,933 L826,950 L824,964 L813,970 L813,976 L803,984 L791,986 L773,1005 L770,1015 L771,1034 L773,1043 Z",
+   "applies_to": {
+    "box": [
+     769,
+     930,
+     918,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stream-east-cut",
+   "text": "The stream bed is cut out of floor-1. The outlines in streams-need-floor-cut did not reach the cartographer, so this one was measured from the heights: the bed under -18.4 yalm, which follows the dark ground in the texture. If the water stops short of it, paper shows at the edge: draw the water to this outline or a little past it. M1104,983 L1108,993 L1115,999 L1124,1000 L1129,1010 L1138,1012 L1144,1021 L1143,1028 L1133,1030 L1128,1035 L1128,1040 L1124,1047 L1124,1065 L1128,1072 L1128,1078 L1133,1082 L1143,1084 L1145,1094 L1151,1100 L1167,1108 L1172,1107 L1173,1104 L1171,1101 L1161,1094 L1159,1085 L1153,1078 L1146,1077 L1141,1074 L1131,1061 L1131,1053 L1138,1041 L1145,1035 L1153,1034 L1159,1027 L1158,1018 L1137,1001 L1132,992 L1126,986 L1114,983 L1109,975 L1104,971 L1101,972 L1100,977 Z",
+   "applies_to": {
+    "box": [
+     1099,
+     970,
+     1174,
+     1109
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-ground",
+   "meant": true,
+   "text": "With the stream cut out, the south-west ground of the west court is closed off in the drawing: by the bed on the west and north, and by the bank wall-31 beside the shelf at (835,982). The way round the east end of the stream leads to the ground north of that bank, not to this part. By the heights the banks of the bed are gentle, so people would cross the bed here, but the data has no walkable floor in it and it was not tried in the game. The bank is steep, about 2 yalm high.",
+   "applies_to": {
+    "box": [
+     785,
+     970,
+     858,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "drawing.svg": "6aad1c376743f7ae44f75394d03845c0952d5629"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "drawing.svg": "3fd79e439d7adabbf63fc6be8c30492691231b27"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "drawing.svg": "5b02d8c5c02c6421f310985a3b8eb4d351b98d62"
+   }
+  }
+ ]
+}

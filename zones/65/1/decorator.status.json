@@ -1,0 +1,224 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "82e3ea98a4eb0c6395156ed1f0c52fbc6ad26536",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "66810bdd2858d78a522b6d72484300fdfe9f0937",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "55f45e211bc80af2fe1cb7529e4612155ddb5818",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "creeks-drawn",
+   "text": "The creeks at F-8, I-8 and K-9 are drawn as water, though the game map leaves them plain. The data calls them water, the 3D view shows the same shallow water with leaves as in the pond at F-7, and the floor is cut out there. They have the pond's colour, as they are closed pieces of still water. The editors have not said which to follow. If they want the creeks plain, the cartographer has to close the floor there.",
+   "applies_to": {
+    "box": [
+     696,
+     1001,
+     1414,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-size",
+   "text": "The one-way arrow is about 96 px long and the tunnels are about 11 px wide, so its head lies over the tunnel walls. At the junctions with a slanted ledge the arrow points along the tunnel, not square to the ledge, so that it stays on the way.",
+   "applies_to": {
+    "box": [
+     368,
+     497,
+     1476,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-moved",
+   "text": "Four arrows are moved along their way, so that the ledge does not lie at the stencil's anchor: H-8 (1024, 949), I-8 (1151, 985), K-9 (1412, 1120) and J-11 (1218, 1376). At the anchor the heads of the first three would leave the tunnel or lie on the rocks of the mounds, and the tail of the one at J-11 would cover the doorway of _1t4, so that one is moved on. Each still crosses its ledge, and its tail stands on the higher level. The one at H-8 is mirrored, so that its bow follows the tunnel.",
+   "applies_to": {
+    "box": [
+     1012,
+     916,
+     1476,
+     1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "court-ledges-no-arrow",
+   "text": "The many ledges and shelves inside the courts have no one-way arrow. People can drop off them almost everywhere, and an arrow at each would cover the courts. Only the eleven drops that close a whole tunnel have one.",
+   "applies_to": {
+    "box": [
+     496,
+     786,
+     1560,
+     1335
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "houses-and-rocks",
+   "text": "Five round houses with closed doors and the two rocks on the mounds are drawn as landmarks, though the game map has none of them. The front of each house lies on the court's wall on purpose, and each rock fills its closed wall outline, so decor-check lists all seven. The back of the houses is simplified: the upper floor, wider in the game, is left out.",
+   "applies_to": {
+    "box": [
+     655,
+     955,
+     1360,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "There are no stairs on this map: the climbs in the courts are earth ramps without treads.",
+   "applies_to": {
+    "box": [
+     496,
+     786,
+     1560,
+     1335
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "82e3ea98a4eb0c6395156ed1f0c52fbc6ad26536",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   },
+   "outputs": {
+    "decor.svg": "d02fa58c7f8c0a2cd872c3f60753362e5e7c08c5",
+    "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "66810bdd2858d78a522b6d72484300fdfe9f0937",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   },
+   "outputs": {
+    "decor.svg": "0d2a39bff7e6f0ba2b66838846f2355cbe68a5c0",
+    "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "55f45e211bc80af2fe1cb7529e4612155ddb5818",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   },
+   "outputs": {
+    "decor.svg": "8cf904cb3f4d81777671ecf4ea02dc3220bebcb8",
+    "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad"
+   }
+  }
+ ]
+}

@@ -1,0 +1,333 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ea44e9caad095b193956a741d949b9a755d46260",
+      "drawing.svg": "25a8bb51c3b2ba90e554f870993df5656ff46738",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d5ba52c8583ebb2db1f4e01f3ec4219e4666f7ac"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrows grey the walls and cover the narrow tunnels"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-7/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The tails of both one-way arrows start on the wall"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-7/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Three doors show only one jamb"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Darker edge across the open tunnel mouth"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "I-5/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Marker map_d lies off the floor"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "I-6/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The high north has the same tone as the low tunnels"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "cartographer": {
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "decorator": {
+      "drawing.svg": "25a8bb51c3b2ba90e554f870993df5656ff46738",
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "13cf9deac2ef3fc4f95aee1f7d5dd73dd856b81a",
+      "drawing.svg": "5b0c460a2ef49c8b1413e489bdce53e982796aaf",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "51cb085374f4bb2590565a2d992f295e37a436fc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrows grey the walls and cover the narrow tunnels"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "I-5/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Marker map_d lies off the floor"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "J-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The long climb to the north gets no change of tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "cartographer": {
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "decorator": {
+      "drawing.svg": "5b0c460a2ef49c8b1413e489bdce53e982796aaf",
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r2",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "13cf9deac2ef3fc4f95aee1f7d5dd73dd856b81a",
+      "drawing.svg": "df093281c569c9a1248d789fe88c6242ee3a90fd",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5c0f790839e121da95ca91542b01a1bb0c01a7bf"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrows grey the walls and cover the narrow tunnels"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "I-5/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Marker map_d lies off the floor"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "J-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The long climb to the north gets no change of tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    2
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "cartographer": {
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "decorator": {
+      "drawing.svg": "df093281c569c9a1248d789fe88c6242ee3a90fd",
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 started: zone review r2; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
+  }
+ ]
+}

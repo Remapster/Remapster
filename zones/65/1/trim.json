@@ -1,0 +1,393 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "fort",
+   "why": "the whole map: every way and court of the fort, with its bridges",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings, hut roofs and tree tops over the floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_ie2_base"
+     ],
+     "why": "thatched roofs of the nine open sheds, about 5 yalm over the court floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_komo_hang3",
+      "komo_hang2"
+     ],
+     "why": "hide canopies on poles over the stalls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.7,
+      228.4,
+      209.9,
+      230.6
+     ],
+     "h": [
+      -8,
+      -3
+     ],
+     "why": "tops and rims of the jar-shaped clay prison cells; the floor inside them stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      193.2,
+      215.1,
+      195.4,
+      217.3
+     ],
+     "h": [
+      -8,
+      -3
+     ],
+     "why": "tops and rims of the jar-shaped clay prison cells; the floor inside them stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      151,
+      223.7,
+      154,
+      227.5
+     ],
+     "h": [
+      -11,
+      -5
+     ],
+     "why": "tops and rims of the jar-shaped clay prison cells; the floor inside them stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198.8,
+      254.1,
+      201.7,
+      258
+     ],
+     "h": [
+      -11,
+      -5
+     ],
+     "why": "tops and rims of the jar-shaped clay prison cells; the floor inside them stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      166.5,
+      271.3,
+      169.4,
+      275.2
+     ],
+     "h": [
+      -11,
+      -5
+     ],
+     "why": "tops and rims of the jar-shaped clay prison cells; the floor inside them stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.7,
+      254.2,
+      267.6,
+      257.8
+     ],
+     "h": [
+      -11,
+      -5
+     ],
+     "why": "tops and rims of the jar-shaped clay prison cells; the floor inside them stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310.2,
+      317.2,
+      314.4,
+      320.9
+     ],
+     "h": [
+      -11,
+      -5
+     ],
+     "why": "tops and rims of the jar-shaped clay prison cells; the floor inside them stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282,
+      206.8,
+      285.6,
+      210.2
+     ],
+     "h": [
+      7,
+      13
+     ],
+     "why": "tops and rims of the jar-shaped clay prison cells; the floor inside them stays"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_tank_base"
+     ],
+     "why": "tops of the kettles hung in the side caves"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180.4,
+      238.7,
+      202.1,
+      248.1
+     ],
+     "h": [
+      -4,
+      7
+     ],
+     "why": "roof, deck and the rock shelf over the big house at F-8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      260.4,
+      238.7,
+      282.1,
+      248.1
+     ],
+     "h": [
+      -4,
+      7
+     ],
+     "why": "roof, deck and the rock shelf over the big house on the line of H-8 and I-8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      303.9,
+      252.4,
+      313.3,
+      274.1
+     ],
+     "h": [
+      -4,
+      7
+     ],
+     "why": "roof, deck and the rock shelf over the big house at J-8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261.9,
+      295.9,
+      283.6,
+      305.3
+     ],
+     "h": [
+      -4,
+      7
+     ],
+     "why": "roof, deck and the rock shelf over the big house on the line of H-9 and I-9"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      164.4,
+      279.9,
+      186.1,
+      289.3
+     ],
+     "h": [
+      -4,
+      7
+     ],
+     "why": "roof, deck and the rock shelf over the big house on the line of E-9 and F-9"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222,
+      187.5,
+      226.5,
+      195
+     ],
+     "h": [
+      -3,
+      4
+     ],
+     "why": "top of the tunnel at the door _1t1, over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      301.5,
+      333,
+      306.5,
+      339
+     ],
+     "h": [
+      -1.5,
+      4
+     ],
+     "why": "top of the tunnel at the door _1t4, over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      301.5,
+      365,
+      306.5,
+      371
+     ],
+     "h": [
+      -7.5,
+      -2
+     ],
+     "why": "top of the tunnel at the door _1t5, over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      133,
+      293.5,
+      139,
+      298.5
+     ],
+     "h": [
+      -4.5,
+      1
+     ],
+     "why": "top of the tunnel at the door _1t3, over the way"
+    }
+   ]
+  },
+  {
+   "name": "under-bridges",
+   "why": "the same map with the creek footbridges and platforms taken away: the ground, creek and banks under them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings, hut roofs and tree tops over the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "hasi1_base",
+      "hasi3_base_h",
+      "hasi1_tesuri",
+      "_hasi1_kazari1",
+      "_hasi1_kazari2",
+      "hasi1_hasira",
+      "_hasi3_kazari",
+      "_hasi3_ha",
+      "hasi3_tesuri1",
+      "hasi3_tesuri2"
+     ],
+     "why": "the footbridges and the platform with their rails and posts; the fort trim keeps them"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      176.5,
+      261.5,
+      186.5,
+      274.5
+     ],
+     "h": [
+      -8.3,
+      -4.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      198,
+      213.8,
+      207.2,
+      226.2
+     ],
+     "h": [
+      -8.3,
+      -4.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      273,
+      263,
+      283.5,
+      265.8
+     ],
+     "h": [
+      -8.3,
+      -4.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      287,
+      268.3,
+      289.8,
+      279.3
+     ],
+     "h": [
+      -8.3,
+      -4.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      321.5,
+      277.2,
+      332.5,
+      279.7
+     ],
+     "h": [
+      -8.3,
+      -4.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      335.3,
+      284.2,
+      337.7,
+      295.3
+     ],
+     "h": [
+      -8.3,
+      -4.5
+     ]
+    }
+   ]
+  }
+ ]
+}
