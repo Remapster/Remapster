@@ -1137,13 +1137,13 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             apart = lines[win]                   # a tone ends at a drawn wall, also where its region goes on past the end
             filled = np.full(inside.shape, np.median(v)) if use is None else nearest_side(raster[win], use, inside, apart)
             b = heights.band(float(np.median(v)))
-            p = [heights.band(float(t)) for t in np.percentile(v, (1, 10, 90, 99))]
-            split = not town or p[1] != p[2]
+            lowest, highest = [heights.band(float(t)) for t in np.percentile(v, (1, 99))]     # a climb may be a small part
+            split = not town or lowest != highest
             h[win][inside] = filled[inside]      # holes and the pixels beside walls: the nearest height in the region
             raw[win][inside] = b
             levels = False
             cliff = cliffs(filled, inside, climb) if town else None
-            if split or (town and (p[0] != p[3] or cliff.any())):
+            if split or (town and cliff.any()):
                 small = MIN_PATCH * (Y * size / 512) ** 2
                 if town:                         # else a step's edge follows every bump, and the rise along the walls
                     even = evened(np.nan_to_num(filled), apart | cliff | ~inside, TONE_EVEN * Y * size / 512)

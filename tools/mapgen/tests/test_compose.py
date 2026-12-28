@@ -770,6 +770,11 @@ class ComposeTests(unittest.TestCase):
         parted = PLAIN.replace(RING, RING + '<path id="between" class="rm-m-wall_built" d="M125,20 L125,120"/>')
         self.assertTrue(self.tones(fn, parted)[0].contains(box(140, 55, 175, 85)))
 
+    def test_a_climb_that_is_a_small_part_of_its_floor_goes_from_shade_to_shade(self):
+        """H-02 (212/1, 160/9): level floor, and a way up over its last eighth, with no level and no drop."""
+        got = self.tones(lambda x, y: np.maximum((x - 196) * 0.95, 0))
+        self.assertGreaterEqual(max(got), 1, sorted(got))
+
     def test_deck_parted_by_a_drop_no_wall_follows(self):
         """Tone (b), plan E: a deck 6 yalm over the street, too small to move the region's percentiles, with no wall
         along its edge: the drop parts it from the street and it gets its own, lighter tone. A crate stays unshaded."""
