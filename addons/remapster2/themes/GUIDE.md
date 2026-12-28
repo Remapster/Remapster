@@ -262,8 +262,6 @@ They are on the map, so they have its colours: besides those above, `building`, 
 
 `gate.svg` lies across a way that is closed: a gate of a castle, or a boulder. While the way is free only a short piece of it is left. `gate-unknown.svg` is there while you are too far away for the game to know. Draw both square. The map makes them as long as the real gate: the quarters at the left and right stay as they are, and it stretches the middle of `gate.svg` and repeats that of `gate-unknown.svg`. So dashes have to fit together where the middle begins and ends. A gate that is less than 6 pixels thick on a screen 1080 high has no room for edges and a colour between them, and `gate-far.svg` and `gate-unknown-far.svg` take their place: a plain line that says closed, and one with gaps. `gate.svg` stays for the piece that is left of an open one. They can have the same colours as the ships.
 
-`lever.svg` is a lever that nobody has pulled, `lever-pulled.svg` one that somebody has, and `lever-unknown.svg` one that you are too far away from. They are always upright and 12 pixels large on a screen 1080 high, so draw few and thick lines, give them a light edge that stands out on a wall, and let the two states lean to different sides. They show only on a map that is close enough for them to stand clear of gates, lifts and each other. They can have the same colours as the ships.
-
 ### You, and what the camera sees
 
 `arrow.svg` is you, on both maps. Draw it pointing up: the map turns it to where your character looks. It does not have to be an arrow. A boat, a chocobo or a round face works too, as long as one can see which way is its front.

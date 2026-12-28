@@ -48,10 +48,9 @@ const PORT: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512
 const BRIDGE: &str = r#", "moving": [{ "door": "_1br", "move": "bridge", "at": [252, 252], "size": [13, 76], "under": [-1, 0], "arm": 60, "seconds": 5.1 },
     { "door": "@1la", "move": "lift", "at": [212, 196], "size": [16, 12], "turn": 0.3, "floors": [0] },
     { "door": "@1lb", "move": "lift", "at": [252, 228], "size": [10, 10], "turn": 0, "floors": [0], "round": true }], "ships": "airship" }"#;
-/// On the same map a gate that the options close, one that nobody knows, and two levers.
+/// On the same map a gate that the options close, and one that nobody knows.
 const GATES: &str = r#", "moving": [{ "door": "_1ga", "move": "gate", "at": [252, 240], "size": [12, 3], "turn": 0, "seconds": 1 },
-    { "door": "_1gb", "move": "gate", "at": [284, 196], "size": [30, 0.5], "turn": 1.9, "seconds": 1 },
-    { "door": "_1la", "move": "lever", "at": [240, 246] }, { "door": "_1lb", "move": "lever", "at": [264, 246] }] }"#;
+    { "door": "_1gb", "move": "gate", "at": [284, 196], "size": [30, 0.5], "turn": 1.9, "seconds": 1 }] }"#;
 const NAMES: &str = r##"{ "format": 4, "labels": [
         { "id": "a", "class": "rm-mt-exit", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 3,
           "style": { "font-size": "12px" }, "lines": [{ "text": "The Fields", "x": 80, "y": 230, "font-size": null }] },
@@ -76,7 +75,7 @@ const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
 /// begins with "named" the map with the names of its colours. "bridge" has a bridge: after four seconds it is on its way up.
-/// "gate" has gates, and those that begin with "gate-" are close enough for the levers.
+/// "gate" has gates, and those that begin with "gate-" are close enough for their colour.
 const LOOKS: [(&str, &str); 33] = [
     ("bridge", "--turn you --close _1br,4"),
     ("bridge-full", "--full --close _1br,9"),
@@ -92,8 +91,8 @@ const LOOKS: [(&str, &str); 33] = [
     ("bridge-lift-blueprint", "--full --theme blueprint/blueprint --lift @1la,9,1 --lift @1lb,1,0"),
     ("bridge-ship-blueprint", "--full --theme blueprint/blueprint --ship 20,30,200"),
     ("gate", "--turn you --close _1ga,9"),
-    ("gate-full", "--full --close _1ga,0.4 --close _1la,0.4 --free _1lb"),
-    ("gate-dark-full", "--full --theme dark-clean/dark-clean --close _1ga,0 --free _1lb"),
+    ("gate-full", "--full --close _1ga,0.4"),
+    ("gate-dark-full", "--full --theme dark-clean/dark-clean --close _1ga,0"),
     ("decks", "--full"),
     ("old-full", "--full --crowd 9 --eye 6,43"),
     ("paper", "--crowd 9 --mouse 100,100 --eye 6,43 --camera 300"),

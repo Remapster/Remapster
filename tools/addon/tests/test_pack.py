@@ -115,46 +115,6 @@ class Pack(unittest.TestCase):
             with self.subTest(why), self.assertRaisesRegex(Stop, why):
                 self.bridge(found, **{**said, **more})
 
-    def test_a_lever(self):
-        found = {'door': '_abc', 'size': [-0.05, 0.1], 'turn': 0.5}
-        said = {'move': 'lever', 'size': None, 'under': None, 'seconds': None}
-        there = {'door': '_abc', 'at': [200, 300], 'move': 'lever'}
-        self.assertEqual(self.bridge(found, **said), [there])
-        self.assertEqual(self.bridge({**found, 'maps': [3]}, **said), [])
-        for why, more in (('does not know', {'size': [1, 1]}), ('off the map', {'x': 900})):
-            with self.subTest(why), self.assertRaisesRegex(Stop, why):
-                self.bridge(found, **{**said, **more})
-
-    def test_the_last_one_lies_on_top(self):
-        doors = [{'door': '_abc'}, {'door': '_abd', 'move': 'lever'}, {'door': '@abc'}]
-        found = [{'door': d['door'], 'maps': [1], 'x': x, 'y': -300, 'z': 0, 'turn': 0, 'size': [5, 5], 'floors': {'1': [0]}}
-                 for x, d in zip((200, 220, 240), doors)]
-        for name, rows in ((zonedata.MOVING, doors), (zonedata.GENERATED_MOVING, found)):
-            self.repo.text(f'zones/7/{name}', zonedata.text(name, 7, rows))
-        self.assertEqual([one['move'] for one in json.loads(self.build()['7-1.json'])['moving']], ['lever', 'lift', 'gate'])
-
-    def test_a_lever_has_room(self):
-        lever, gate = {'door': '_abd', 'move': 'lever'}, {'door': '_abc', 'size': [10, 0.5]}
-        lift = {'door': '@abc', 'size': [5, 5], 'floors': {'1': [0]}}
-        def place(other, *levers, turn=0, east=100):
-            doors = [other] + [{**lever, 'door': f'_ab{n}'} for n in range(len(levers))]
-            found = [{'door': d['door'], 'maps': [1], 'x': east + right / 0.8, 'y': -100 - down / 0.8, 'z': 0, 'turn': turn, 'size': [1, 1]}
-                     for d, (right, down) in zip(doors, ((0, 0), *levers))]
-            for name, rows in ((zonedata.MOVING, doors), (zonedata.GENERATED_MOVING, found)):
-                self.repo.text(f'zones/7/{name}', zonedata.text(name, 7, rows))
-            *levers, other = json.loads(self.build()['7-1.json'])['moving']
-            return [[round(a - b, 2) for a, b in zip(one['at'], other['at'])] for one in levers]
-        # A gate is at least 1.7 units thick, a lever has a square of 1.75, and the way is up and down.
-        self.assertEqual(place(gate, (3, 0.52), (1, -1.02)), [[3, 1.77], [1, -1.77]])
-        self.assertEqual(place(gate, (3, 2), (-3, -5)), [[3, 2], [-3, -5]])
-        self.assertEqual(place({**gate, 'turn': 1.5708}, (0.52, 3)), [[1.77, 3]])
-        self.assertEqual(place(lift, (2.02, 0), (0, -5)), [[2.92, 0], [0, -5]])
-        for other, levers in ((lift, [(0, 0)]), (gate, [(3, 3), (4, 3)]), (gate, [(3, 0.2), (3, 0.5)])):
-            with self.subTest(levers), self.assertRaisesRegex(Stop, 'has no room of its own'):
-                place(other, *levers)
-        with self.assertRaisesRegex(Stop, 'has no room of its own'):
-            place({**gate, 'turn': 1.5708}, (-0.2, 0), east=-3)         # at the edge of the map
-
     def test_ships(self):
         def ships(*rows):
             self.repo.text(f'zones/7/{zonedata.MOVING}', zonedata.text(zonedata.MOVING, 7, rows))

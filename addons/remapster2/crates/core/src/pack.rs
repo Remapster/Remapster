@@ -194,8 +194,7 @@ pub struct Mover {
     pub door: Door,
     /// The middle of the part that moves.
     pub at: [f32; 2],
-    /// Its width and height. A lever has none.
-    #[serde(default)]
+    /// Its width and height.
     pub size: [f32; 2],
     #[serde(flatten)]
     pub kind: MoverKind,
@@ -206,11 +205,7 @@ pub struct Mover {
 pub enum MoverKind {
     /// Its two halves open from the middle of the longer side. `under`: the ground that shows then is what the map has so many
     /// grid cells away. `arm`: how long a half is in the game. `seconds`: how long they move.
-    Bridge {
-        under: [f32; 2],
-        arm: f32,
-        seconds: f32,
-    },
+    Bridge { under: [f32; 2], arm: f32, seconds: f32 },
     /// A platform. `turn`: clockwise, in radians. `floors`: how high the ground of this map is where one gets on, in yalms.
     Lift {
         turn: f32,
@@ -220,11 +215,7 @@ pub enum MoverKind {
     },
     /// A door, a boulder. The first of `size` is how long it lies across the way, the other how thick it is. `turn`: clockwise,
     /// in radians. `seconds`: how long it moves.
-    Gate {
-        turn: f32,
-        seconds: f32,
-    },
-    Lever,
+    Gate { turn: f32, seconds: f32 },
 }
 
 /// A lift has fewer landings on one map.
@@ -243,7 +234,7 @@ impl Mover {
         let on_map = |v: &f32| (0.0..=UNITS).contains(v);
         let lasts = |seconds: &f32| *seconds > 0.0 && *seconds <= 60.0;
         self.at.iter().chain(&self.size).all(on_map)
-            && (self.kind == MoverKind::Lever || self.size.iter().all(|v| *v > 0.0))
+            && self.size.iter().all(|v| *v > 0.0)
             && match &self.kind {
                 MoverKind::Bridge { under, arm, seconds } => {
                     on_map(arm) && lasts(seconds) && under.iter().all(|v| v.abs() <= 16.0)
@@ -252,7 +243,6 @@ impl Mover {
                     turn.is_finite() && floors.len() <= FLOORS && floors.iter().all(|v| v.is_finite())
                 }
                 MoverKind::Gate { turn, seconds } => turn.is_finite() && lasts(seconds),
-                MoverKind::Lever => true,
             }
     }
 }
@@ -467,9 +457,6 @@ mod tests {
         {
             assert_eq!(read(&list(&gate.replacen(from, to, 1))), [], "{to}");
         }
-        let lever = r#"{ "door": "_47v", "move": "lever", "at": [263, 270] }"#;
-        assert_eq!(read(&list(lever))[0].kind, MoverKind::Lever);
-        assert_eq!(read(&list(&lever.replacen("263", "-1", 1))), []);
         assert_eq!(read(&list(&gate.replacen(r#""size": [5.8, 2.8], "#, "", 1))), [], "a gate has a size");
         assert_eq!(read(&list(good)), [bridge]);
         assert_eq!(read(""), [], "a pack from before");
