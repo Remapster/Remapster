@@ -1,0 +1,29 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the cave floor of the whole map, with its rock ceiling taken off",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock ceiling and upper cave walls over the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kai_w06*"
+     ],
+     "why": "tops of free-standing rock pillars and mushroom-shaped rocks, nobody gets up there; the floor around them stays"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "chamber",
+   "why": "the round chamber and the way into it from map 198/16; all of its floor lies at one height, about -20",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -17,
+     "why": "the ceilings of the way and the anteroom, and the dome of the chamber with its ribs; the floor is at -20.4 to -17.7"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "zil_door2"
+     ],
+     "why": "the closed door leaf across the way at 378.6, 328: the door is an opening"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "dupricater"
+     ],
+     "why": "the machine in the middle of the chamber: the floor goes on under it, and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      384,
+      320,
+      400,
+      336
+     ],
+     "h": [
+      -16.9,
+      -6
+     ],
+     "why": "the sill and the niches in the chamber's wall, 4 yalms over the floor with no way up"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 4,
+    "cliff_drop_yalm": 0.5
+   }
+  }
+ ]
+}

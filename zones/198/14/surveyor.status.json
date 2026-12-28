@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (chamber 0.994; all floor 0.994); marked not floor, in none of these shares: 27.1 m.u.² of reached floor: chamber.ops[3] 27.1 (the sill and the niches in the chamber's wall, 4 yalms over the floor with no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "089e678dae9e9c441c15eaba5df2e3ece5d1d673",
+    "frame.json": "7a82889a553fde23f75404ec3adbb6e97f77f668",
+    "walkable.geojson": "28ce25d911e24bd000e86f3b03d4da02c8137c8d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chamber-wall-lines",
+   "text": "The traced lines of the round chamber are incomplete: its north and south sides and the west flanks beside the doorway are missing or only short pieces. Take the outline from the picture (the edge of the pale floor), one closed wall open only to the way in the west. The pillars standing in from the wall make the scalloped edge; the game map draws a plain circle there.",
+   "applies_to": {
+    "box": [
+     384,
+     320,
+     400,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine-removed",
+   "text": "The trim removes a machine about 10 yalms across (mesh dupricater) from the middle of the chamber, so that the floor under it shows. People walk round it. The game map does not draw it. The piece P35 that the brief says crosses the floor is a part of this machine, not a bridge: draw no bar.",
+   "applies_to": {
+    "box": [
+     390,
+     325,
+     395,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-sill",
+   "text": "The brief's upper pieces P2, P3 and P6 to P12 are the sill and niches in the chamber's wall, 4 yalms over the floor and with no way up. They are marked as not floor and cut away: draw no upper level and no hidden walls for them.",
+   "applies_to": {
+    "box": [
+     384,
+     320,
+     400,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-removed",
+   "text": "The door leaf _5i1 is removed, so the way is open in the picture. Its opening is 5.8 yalms wide between the jambs. The brief's door _5ia (0.5 by 0.5 yalm) stands at the machine and is not in any wall: it needs no opening.",
+   "applies_to": {
+    "box": [
+     377,
+     325,
+     380,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-passage",
+   "text": "The floor ends straight at x 368 because the data goes on in map 198/16: leave the walls open there. The game map draws the way on to the west, to about x 357. West of the door the ground is natural rock and earth, from about x 377.6 on it is laid floor.",
+   "applies_to": {
+    "box": [
+     366,
+     325,
+     370,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "089e678dae9e9c441c15eaba5df2e3ece5d1d673",
+    "frame.json": "7a82889a553fde23f75404ec3adbb6e97f77f668",
+    "walkable.geojson": "28ce25d911e24bd000e86f3b03d4da02c8137c8d"
+   },
+   "outputs": {
+    "trim.json": "94dc332efd9015d1fc57640ea20730dbb9f768c9"
+   }
+  }
+ ]
+}

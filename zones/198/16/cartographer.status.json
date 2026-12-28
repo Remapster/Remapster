@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+    "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+    "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+    "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+    "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+    "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+    "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+    "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+    "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnel-drop",
+   "applies_to": {
+    "box": [
+     996,
+     1106,
+     1016,
+     1136
+    ]
+   },
+   "text": "The line across the tunnel is a ledge drawn on purpose. The ground falls about 6 yalms there, from -18.5 on the west side to -24.5 on the east, over the full width, then climbs again to -20 by x 1055. People can drop from west to east and cannot climb back, so a one-way arrow pointing east belongs here (E-09). Neither the game map, the brief nor the traced lines show it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-clefts",
+   "applies_to": {
+    "box": [
+     720,
+     918,
+     740,
+     942
+    ]
+   },
+   "text": "A cleft about 7 by 13 px and 6 to 8 yalms deep lies in this tunnel, and a second one at 1306,996. Neither is drawn, while the six clefts at cave edges are pits: at true size these two touch the walls on both sides and the tunnel reads as closed. Whether people get past is not certain from the data. Finding F002 leaves the choice to the editors.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-cleft-east",
+   "applies_to": {
+    "box": [
+     1296,
+     984,
+     1316,
+     1008
+    ]
+   },
+   "text": "The second cleft of tunnel-clefts, left out for the same reason.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-clefts",
+   "text": "Six clefts at the edges of caves are pits now, wall-2 to wall-7, 4 to 5 yalms deep, as on map 198/15. The game map does not draw them. Their long sides are too steep to climb, but one narrow end of each is probably walkable (33 to 39 degrees); the question is with the reviewer under F003. They need no arrow and no label.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "den",
+   "applies_to": {
+    "box": [
+     1352,
+     1100,
+     1402,
+     1142
+    ]
+   },
+   "text": "The den behind door _5i0 is drawn as cave floor with natural walls, not as a room: the game does not keep it apart, which the dungeon page asks for. The game map ends the tunnel at the door. The opening follows the walkable floor, about 9 px between the lines, because the door's own 3 px would close under the ink. The other six door ids sit on chests and crates and need no opening.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-768",
+   "applies_to": {
+    "box": [
+     752,
+     1040,
+     782,
+     1070
+    ]
+   },
+   "text": "This passage begins to fade at about x 756, before the cut at 768, and ends at 780: the bone cave stands right beyond it, on lower ground. A shorter piece gets no walls from compose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-198-14",
+   "applies_to": {
+    "box": [
+     1440,
+     1296,
+     1508,
+     1326
+    ]
+   },
+   "text": "The way east to map 198/14 is in the data and drawn open. The game map shows a closed cave wall here.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out",
+   "text": "Not drawn, as the surveyor marked them: rock pillars, bone burrows, giant shells, bones, the rock slabs outside the tunnels, and the small level 1 pieces. No stairs were seen.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+    "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+    "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+    "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+    "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+   },
+   "outputs": {
+    "drawing.svg": "32cef1bc6fcb1c82db28cfbb5043bb433d419be6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+    "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+    "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+    "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+    "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+   },
+   "outputs": {
+    "drawing.svg": "eb1a625645aa16f49ed91774be36594364bd5863"
+   }
+  }
+ ]
+}

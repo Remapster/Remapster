@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.991; all floor 0.986); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ac81ecbea03d8e5003efd0ae1612582b20ec9908",
+    "frame.json": "8b75848ef1c35160c862d758cefdfd01e924304f",
+    "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map is one storey of cave under a rock ceiling, all shown by the trim 'cave'. The pieces the brief lists on levels 1 and 2 (P30, P37, P52, P160 and the rest) are bulges of rock pillars, fossil bones and bits of rock wall above the floor. None is a bridge, ledge or upper way, P37 included, though the brief says it crosses the floor: it is the back of a fossil skeleton. Draw no floor-L1 or floor-L2 and no walls-hidden for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-half-is-cave",
+   "text": "The brief's warning about 29528 square yalms of floor behind the door _nio does not hold. That floor is the west half of the map: ordinary chambers and tunnels, drawn as such on the game map and reached from Tahrongi Canyon. Draw it as cave floor with walls, not as a room. The two halves do not touch on this map; they join through map 198/16.",
+   "applies_to": {
+    "box": [
+     69,
+     139,
+     256,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-nio",
+   "text": "The door _nio at map units (200, 267) stands at a bone hut in a small end chamber. I did not see what is behind it: no floor beyond it is in this map's data.",
+   "applies_to": {
+    "box": [
+     192,
+     256,
+     205,
+     269
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bone-huts",
+   "text": "The round grey rings with a black middle are huts of bones and skulls, about 4 map units wide (mesh hon_w015_h), cut open by the trim. They are objects on the floor, not pits. The game map draws none of them. Centres in map units: (212,162) (243,221) (165,230) (228,254) (224,260) (202,266) (401,236) (340,272) (329,263) (312,300) (269,212) (332,206) (344,199) (217,233) (310,236).",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits",
+   "text": "Five long black slits are real pits in the floor, about 4.5 yalms deep with a black bottom, at map units (307,221) (355,211) (189,243) (280.5,259.5) (205,280.5). They may drop people to map 198/16; the data I have does not say so. The game map draws none of them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fossils-and-pillars",
+   "text": "The thin grey-green shapes on the chamber floors are fossil skeletons, and the small brown rings are the feet of rock pillars, their tops cut off. Neither is a wall or a drop.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "raised-ground",
+   "text": "The two wall lines inside the chamber are the edge of ground about 4 yalms higher than the floor south of it. They follow a slope in natural rock; I did not check which parts people can walk up.",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     236,
+     226
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-scraps",
+   "text": "The angular brown scraps outside the walls, with short double lines beside them, are backs of wall rock left by the cut. No floor lies there: keep to the inner line. The clearest are at map units (180,202), (310,220), (356,202), (354,215) and (329,227).",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes no shape that the game map draws: only the ceiling, pillar tops, and the upper parts of bones and huts.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ac81ecbea03d8e5003efd0ae1612582b20ec9908",
+    "frame.json": "8b75848ef1c35160c862d758cefdfd01e924304f",
+    "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
+   },
+   "outputs": {
+    "trim.json": "ea69cfeb97ca37379f31bb9cf3cb0adf20c93a63"
+   }
+  }
+ ]
+}

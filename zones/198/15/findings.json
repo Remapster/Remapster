@@ -1,0 +1,157 @@
+{
+ "format": "remapster-findings/2",
+ "map": "198/15",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:48Z",
+   "reviewed": {
+    "decor.svg": "a06aa0ac8bde0308f60881bf7eeb73253358fe94",
+    "drawing.svg": "98a9635840015b4512ddf3468f308835b6a6b81d",
+    "labels.json": "c203abc512f12fe094af63f917b48ef130528354",
+    "map.svg": "39850438e84c0e00bfafe4b942a5773c5c935a20"
+   },
+   "coverage": {
+    "F-5": "exit to Attohwa Chasm open and fading, arrow starts at the end of the way; round chamber and both tunnels join cleanly",
+    "E-6": "only the top of the north-west chamber, its wall is closed and even",
+    "F-6": "tunnel bends east with both walls whole, chamber top below is clean",
+    "G-5": "tunnel to the round end chamber, one closed outline as on the game map",
+    "H-5": "passage north to the other map is open and fades",
+    "G-6": "both tunnels meet north of the mound; passage at d2 open and fading",
+    "H-6": "west wall of the big east chamber joins the passage, no gap",
+    "I-6": "north wall and inner rock edge of the big chamber are whole",
+    "J-6": "ledge-2 stands on a real step of 6 yalm, seen in 3D; arrow points down it, its border fades the walls",
+    "I-7": "chamber and the tunnel round the rock pillar are open and joined",
+    "J-7": "pit against the wall filled to its line, passage west open and fading",
+    "K-6": "east wall of the chamber is one even line",
+    "K-7": "pit is filled to its line; ledge-4 and arrow drop-middle close the tunnel on a real step, but the arrow lies on both walls",
+    "L-7": "tunnel widens and turns south, both walls whole; top of the next chamber is clean",
+    "E-7": "chamber and the tunnel south join cleanly",
+    "F-7": "south chamber wall steps down to the pit without gaps, floor even",
+    "E-8": "tunnel opens into the south-west chamber, walls whole",
+    "F-8": "pit filled to its line, passage west open and fading; door _nio is the mouth of a bone hut inside the end chamber, so no gap in the rock wall there",
+    "G-7": "mound agrees with the heights: about 4 yalm up, ramps at the west and north gaps; the two loose ends lint names stand beside the north ramp and are right",
+    "H-7": "tunnel leaves the chamber south, walls whole",
+    "G-8": "small chamber and the loop round the rock pillar are open all round",
+    "H-8": "tunnel to the passage at c4, open and fading",
+    "M-7": "top of the east chamber, one closed curve",
+    "M-8": "east chamber splits into two tunnels south, walls whole and open between",
+    "D-8": "south-west chamber, stepped natural edge whole",
+    "C-9": "exit to Tahrongi Canyon open and fading, arrow starts at the end of the way",
+    "D-9": "tunnel opens into the chamber, south wall whole",
+    "I-8": "tunnel and dead end whole; pit wall-3 lies against the west wall, as the heights have it (-4.5 yalm)",
+    "J-8": "big chamber narrows south-east, both edges whole",
+    "I-9": "passage west to the other map open and fading",
+    "J-9": "way round the rock pillar open all round, walls joined",
+    "K-8": "only the east bulge of the big chamber, wall whole",
+    "L-8": "tunnels join the east chamber and part south, no gap",
+    "K-9": "south-east end of the big chamber whole; ledge-3 stands on a real step of 5.5 yalm",
+    "L-9": "arrow drop-south points down the step, its border fades the walls; passage at d3 open and fading",
+    "E-9": "passage east to the other map open and fading",
+    "F-9": "end chamber with the pit wall-2 in its neck; room to walk past it in the south",
+    "G-9": "south side of the loop round the rock pillar, both walls whole",
+    "M-9": "tunnel south with a small bay, all walls joined",
+    "M-10": "tunnel to the exit, even width, walls whole",
+    "N-10": "exit to Buburimu Peninsula open and fading, arrow starts just past the end of the way"
+   },
+   "summary": "The map follows the game map and the data closely: both halves of the cave, all three exits, all eight passages, and the three exit names are there, and no wall closes a way that is open in the game. The three one-way drops, the mound and the pits agree with the heights. Only blemishes are left: no tone by height, and red arrows that are crowded in their tunnels."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b3",
+   "box": [
+    968,
+    896,
+    1024,
+    1064
+   ],
+   "ids": [
+    "floor-1",
+    "floor-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor has the same tone at every height",
+   "text": "H-01 and H-02 ask for darker low floor, lighter high floor, and a long ramp that goes from shade to shade. Here the plain floor colour is the same (234, 200, 131) in the chambers at 0 yalm, in the tunnel at F-5 at about 20 yalm and in the tunnel at L-7 at -10 yalm; the tunnel at H-8 falls from 0 to -20 yalm with no clear change. mg tone shows why: no height is set, so the range runs from -60 to 60 yalm, one step per 15 yalm. Look whether a narrower range helps, for instance lowest -20, main 0, highest 40, so that the way down at H-8 and the climbs to the three exits show. The chambers stay plain. If the tone does not change on tunnels that are one floor with the chambers, say so in the reply. Also in: C-9, F-5, L-7, M-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "K-7/b4",
+   "box": [
+    1364,
+    908,
+    1470,
+    944
+   ],
+   "ids": [
+    "drop-middle"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow drop-middle starts and ends on the south wall",
+   "text": "The tail of drop-middle lies on the south wall wall-t8100f at about (1367,925) and its tip on the same wall at about (1463,935). E-09 wants the tail on the high floor and the head on the low floor. Moving it straight north does not work, as the shaft then meets the north wall at about (1398,920). By my estimate about 6 px east with a turn of 5 instead of 7 degrees brings both ends onto floor, with the tail still west of ledge-4: try it and look. If no position clears both, refuse this and say so. The wings stay wider than the tunnel, which is the stencil's own size and not part of this finding.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "J-6/b2",
+   "box": [
+    1224,
+    716,
+    1340,
+    762
+   ],
+   "ids": [
+    "drop-north",
+    "drop-middle",
+    "drop-south"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The light border of the red arrows fades the walls of narrow tunnels",
+   "text": "L-06 says the paper shining through round a symbol takes away from fills but from no line. Round all three red arrows the wall lines and the ledge under the arrow turn pale grey-brown, so the tunnel looks half rubbed out just where the drop is. Right would be walls and ledge at full strength, with the border on the floor only. The arrowhead, 21 px, is also wider than these tunnels, about 18 px; whether a smaller arrow is allowed there is for the editors. Also in: K-7, K-9, L-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

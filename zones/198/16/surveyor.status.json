@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.993; all floor 0.988); marked not floor, in none of these shares: 125.9 m.u.² of reached floor: caves.ops[1] 125.9 (tops of free-standing rock pillars and mushroom-shaped rocks, nobody gets up there; the floor around them stays); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+    "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+    "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, caves: the cave ceiling and the walls more than 2 yalms over the floor are cut away. The walls lean inward over the tunnels, so a higher cut hid the floor's edge. No walkway crosses over another. The level 1 and 2 pieces in the brief are not bridges: they are tops of rock pillars, burrows and bones, ledges in the rock wall and shelves in the den. Draw no floor-L1 for them. Rough floor is natural rock, so its walls are natural lines.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "About 16 free-standing rock pillars, 2 to 3 map units wide, stand in the two eastern caves and singly elsewhere. They reach up towards the ceiling; the trim leaves only their stumps, so they look like faint rings on the floor. Their tops are marked notfloor. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     268,
+     248,
+     356,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bone-burrows",
+   "text": "The round black holes with a grey rim are burrows built of bones and skulls, about 3 map units wide, open at the front, their tops cut off. They are objects on the floor, not pits or passages. The game map does not draw them. The box is one of them; the others look the same.",
+   "applies_to": {
+    "box": [
+     213,
+     246,
+     217,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-pits",
+   "text": "The black slits without a grey rim are clefts in the ground, 5 to 9 yalms deep, not objects. Two lie in tunnels: at map units (182, 233) and (326, 249), the box here. The others lie at the edge of caves: (253, 141), (259, 141), (237, 157), (237, 163), (355, 253), (237, 291). The game map draws none of them and runs the tunnels straight on. Each of the two in the tunnels takes up most of the tunnel's width; whether people step past or over them is not certain from the data, so the tunnel should stay one open way there.",
+   "applies_to": {
+    "box": [
+     324,
+     246,
+     329,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "den-behind-door",
+   "text": "A small den with chests, barrels and shelves lies behind the door _5i0 at map units (339, 281). The game map does not draw it and ends the tunnel at the door. It is walkable and shows in the trim. The door is about 1.9 yalms wide; the grey spot between tunnel and den is its sill. The data does not keep it apart as a room, but it is a place behind a door. The other door ids in the brief lie on the chests and crates in the den and need no opening.",
+   "applies_to": {
+    "box": [
+     338,
+     275,
+     351,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-slabs-outside",
+   "text": "Straight-edged brown slabs just outside the tunnels are the backs of rock blocks set in the walls, no floor. The wall lines jump out around them; the wall runs along the tunnel's own edge. The largest are in the boxes here and at (222 276 234 284), (289 273 296 282), (312 243 331 252), (322 271 327 286), (355 264 365 276), (282 247 296 258).",
+   "applies_to": {
+    "box": [
+     355,
+     284,
+     364,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bone-cave",
+   "text": "The small white hole at (204, 267) in the bone cave is a gap in the game's own data, there also with nothing removed; treat it as floor, not as a wall. The grey sticks are bones, some reaching through the wall. Ledges of rock on the west side lie over a little floor there, which stays hidden (under 3 square map units).",
+   "applies_to": {
+    "box": [
+     195,
+     257,
+     208,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "giant-shells",
+   "text": "The pale fans in the south-east cave are giant fossil shells lying on the floor. The largest has a hole in its middle with a little floor under its rim. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     337,
+     296,
+     361,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+    "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+    "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+   },
+   "outputs": {
+    "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5"
+   }
+  }
+ ]
+}
