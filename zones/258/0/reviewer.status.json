@@ -85,6 +85,116 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "why": "the editors added feedback",
+   "new_remarks": [
+    "cartographer:only-the-game-maps-halls",
+    "cartographer:out-north",
+    "cartographer:out-hall-h11",
+    "cartographer:out-arena",
+    "cartographer:out-east",
+    "cartographer:out-middle-west",
+    "cartographer:out-middle-east",
+    "cartographer:out-row5-west",
+    "cartographer:out-row5-east"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "0fac2d2bb3f7477fe9d2bce95f09986ae43140bc",
+      "drawing.svg": "91c37f737b37de03e6bb4b795ac93eca29f77ea1",
+      "labels.json": "957fde02ac1d9f057e58408dad54f35bf8aefaec",
+      "map.svg": "23a2226326a826393fcd795b3f2ff42290dd9a0a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "I-5/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Western Adoulin ends beside the arrow to Eastern Adoulin"
+      }
+     ],
+     "remarks": {
+      "cartographer:only-the-game-maps-halls": "4162932b460e",
+      "cartographer:out-arena": "1664eb6a1219",
+      "cartographer:out-east": "548ac0a365bc",
+      "cartographer:out-hall-h11": "e7c583b95ec6",
+      "cartographer:out-middle-east": "9cb73307b81e",
+      "cartographer:out-middle-west": "3ce1e81ebd72",
+      "cartographer:out-north": "6afb04c11ee4",
+      "cartographer:out-row5-east": "8c93fa023c6e",
+      "cartographer:out-row5-west": "f04cef22e0bb"
+     }
+    }
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:only-the-game-maps-halls",
+     "cartographer:out-north",
+     "cartographer:out-hall-h11",
+     "cartographer:out-arena",
+     "cartographer:out-east",
+     "cartographer:out-middle-west",
+     "cartographer:out-middle-east",
+     "cartographer:out-row5-west",
+     "cartographer:out-row5-east"
+    ],
+    "remarks": {
+     "cartographer:only-the-game-maps-halls": "4162932b460e",
+     "cartographer:out-north": "6afb04c11ee4",
+     "cartographer:out-hall-h11": "e7c583b95ec6",
+     "cartographer:out-arena": "1664eb6a1219",
+     "cartographer:out-east": "548ac0a365bc",
+     "cartographer:out-middle-west": "3ce1e81ebd72",
+     "cartographer:out-middle-east": "9cb73307b81e",
+     "cartographer:out-row5-west": "f04cef22e0bb",
+     "cartographer:out-row5-east": "8c93fa023c6e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+      "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+      "walkable.geojson": "c1532fb3a554d879564261a8d57823c90102e322"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "721470ecdaf3d5139bb3fb05c50938a7bd40be47",
+      "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+      "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+      "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+      "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+      "walkable.geojson": "c1532fb3a554d879564261a8d57823c90102e322"
+     },
+     "decorator": {
+      "drawing.svg": "91c37f737b37de03e6bb4b795ac93eca29f77ea1",
+      "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+      "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+      "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+      "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+      "walkable.geojson": "c1532fb3a554d879564261a8d57823c90102e322"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -102,6 +212,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "what": "loop 2 started: the editors added feedback; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

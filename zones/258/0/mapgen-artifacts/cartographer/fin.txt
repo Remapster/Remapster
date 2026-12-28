@@ -1,189 +1,181 @@
-finish: NOT OK, 4 of 4 checks to look at
-  lint: NOT OK, 3 loose ends
-  reach: NOT OK, 5 problems: island 2817.2 yalm² at N-12/c1 (on the brief's floor behind a door (2460.0 yalm² at 1724 1424 1843 1544); on the brief's floor behind a door (158.7 yalm² at 1821 1444 1856 1524); on the brief's floor behind a door (186.9 yalm² at 1776 1444 1812 1524)); island 1533.0 yalm² at H-11/d3; island 878.4 yalm² at O-12/a1 (on the brief's floor behind a door (2460.0 yalm² at 1724 1424 1843 1544); on the brief's floor behind a door (158.7 yalm² at 1821 1444 1856 1524)); island 659.7 yalm² at N-10/b4; island 291.0 yalm² at C-6/b2
-  doors: NOT OK, 31 doors to look at: _762 no line at E-3/b4; _76b no line at K-3/b4; _76i no line at N-3/b4; _p6o no line at -; _76j no line at N-4/b4; _760 no line at C-5/d2; _76g no line at L-5/d2; _76n no line at N-5/d2; _76p no line at O-5/d2; _763 no line at E-5/b4; _76c no line at K-5/b4; _767 no line at F-6/d2; _769 no line at I-6/d2; _764 no line at E-6/b4; _76d no line at K-6/b4; _76k no line at N-6/b4; _768 no line at F-7/d2; _76a no line at I-7/d2; _765 no line at E-7/b4; _76e no line at K-7/b4; _761 no line at C-8/d2; _76h no line at L-8/d2; _76o no line at N-8/d2; _76q no line at O-8/d2; _76l no line at N-8/b4; _p6r no line at -; _p6s no line at -; _766 no line at E-9/b4; _76f no line at K-9/b4; _76m no line at N-9/b4; _76w no line at N-12/c1
-  drops: NOT OK, 194 beside walked floor with no drawn line, the tallest 10.8 yalm (229 more with a line just off, 186 elsewhere)
+finish: NOT OK, 2 of 4 checks to look at
+  lint: OK: nothing found
+  reach: OK: all 5 exits reachable, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+  doors: NOT OK, 48 doors to look at: _p60 no line at D-3/a2; _p6n no line at O-3/d3; _762 no line at E-3/b4; _76b no line at K-3/b4; _p6h no line at L-3/c4; _76i no line at N-3/b4; _p6o no line at -; _p61 no line at C-4/b1; _p67 no line at F-4/c2; _p6i no line at L-4/c2; _p68 no line at F-4/b3; _p6d no line at I-4/b3; _p6e no line at I-4/d3; _76j no line at N-4/b4; _760 wall through at C-5/d2; _76g wall through at L-5/d2; _76n wall through at N-5/d2; _76p no line at O-5/d2; _763 wall through at E-5/b4; _76c wall through at K-5/b4; _p6p no line at O-5/c4; _767 wall through at F-6/d2; _769 wall through at I-6/d2; _764 no line at E-6/b4; _76d no line at K-6/b4; _76k wall through at N-6/b4; _768 wall through at F-7/d2; _76a wall through at I-7/d2; _765 wall through at E-7/b4; _76e wall through at K-7/b4; _p6q no line at O-7/c4; _p6f no line at I-8/d1; _761 no line at C-8/d2; _76h no line at L-8/d2; _76o wall through at N-8/d2; _76q no line at O-8/d2; _p69 no line at F-8/d3; _p6a no line at F-8/c4; _p6g no line at J-8/c4; _76l no line at N-8/b4; _p6r no line at -; _p6s no line at -; _766 wall through at E-9/b4; _76f wall through at K-9/b4; _76m wall through at N-9/b4; _76x no line at N-11/c4; _76w no line at N-12/c1; _76y no line at N-12/c2
+  drops: NOT OK, 71 beside walked floor with no drawn line, the tallest 10.8 yalm (100 more with a line just off, 490 elsewhere)
 
 == lint ==
-loose end: wall-tc441d: a free end at 1984,272, no other wall within 13 px and no exit, door or walkway join near it  at 1984,272
-loose end: wall-28: a free end at 1984,732, no other wall within 13 px and no exit, door or walkway join near it  at 1984,732
-loose end: wall-29: a free end at 1984,892, no other wall within 13 px and no exit, door or walkway join near it  at 1984,892
-out/drawing.svg: 3 loose ends
+out/drawing.svg: nothing found
 
 == reach ==
-reach: NOT OK, 5 problems: island 2817.2 yalm² at N-12/c1 (on the brief's floor behind a door (2460.0 yalm² at 1724 1424 1843 1544); on the brief's floor behind a door (158.7 yalm² at 1821 1444 1856 1524); on the brief's floor behind a door (186.9 yalm² at 1776 1444 1812 1524)); island 1533.0 yalm² at H-11/d3; island 878.4 yalm² at O-12/a1 (on the brief's floor behind a door (2460.0 yalm² at 1724 1424 1843 1544); on the brief's floor behind a door (158.7 yalm² at 1821 1444 1856 1524)); island 659.7 yalm² at N-10/b4; island 291.0 yalm² at C-6/b2
+reach: OK: all 5 exits reachable, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
 out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
-  island 2817.2 yalm² at N-12/c1, box 1725 1425 1857.5 1543.5, cells M-11 N-11 O-11 M-12 N-12 O-12; walls round it: ledge-39, ledge-40, ledge-41, wall-t73244, wall-tcb17c; on the brief's floor behind a door (2460.0 yalm² at 1724 1424 1843 1544); on the brief's floor behind a door (158.7 yalm² at 1821 1444 1856 1524); on the brief's floor behind a door (186.9 yalm² at 1776 1444 1812 1524)
-  island 1533.0 yalm² at H-11/d3, box 987 1389 1079.5 1455.5, cells H-11; walls round it: ledge-t97a8f, wall-teb015
-  island 878.4 yalm² at O-12/a1, box 1828 1425.5 1875.5 1543.5, cells N-11 O-11 N-12 O-12; walls round it: ledge-40, ledge-41, wall-t73244, wall-tcb17c; on the brief's floor behind a door (2460.0 yalm² at 1724 1424 1843 1544); on the brief's floor behind a door (158.7 yalm² at 1821 1444 1856 1524)
-  island 659.7 yalm² at N-10/b4, box 1753 1309 1811.5 1339.5, cells N-10; walls round it: ledge-t08cd8, wall-t9f7b2; ledge-t08cd8 shuts it (about level by the height maps)
-  island 291.0 yalm² at C-6/b2, box 347 733 393.5 763.5, cells C-6; walls round it: ledge-t84994, wall-t1e6dd, wall-t5637e
   exit z760 to zone 256: reachable  at 816,1452 F-11/d4
   exit z764 to zone 256: reachable  at 944,748 G-6/d2
   exit z766 to zone 257: reachable  at 1472,620 L-5/a2
   exit z762 to zone 256: reachable  at 256,684 B-5/c4
   exit z768 to zone 257: reachable  at 1712,1260 M-10/d2
-  ink: judged by the width each line gets (preview/map.svg is older than the drawing; ./mg compose <map> --preview makes one)
-  not a split: ledge-4, the edge of an upper floor drawn over lower floor
-  not a split: ledge-5, the edge of an upper floor drawn over lower floor
-  not a split: ledge-11, the edge of an upper floor drawn over lower floor
-  not a split: ledge-12, the edge of an upper floor drawn over lower floor
-  5 exits, 0 not reachable; 5 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 4 lines of another level split nothing
+  ink: judged by ../preview/map.svg
+  not a split: ledge-40, the edge of an upper floor drawn over lower floor
+  not a split: ledge-41, the edge of an upper floor drawn over lower floor
+  not a split: ledge-62, the edge of an upper floor drawn over lower floor
+  not a split: ledge-63, the edge of an upper floor drawn over lower floor
+  5 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 4 lines of another level split nothing
 
 == doors ==
-doors: NOT OK, 31 doors to look at: _762 no line at E-3/b4; _76b no line at K-3/b4; _76i no line at N-3/b4; _p6o no line at -; _76j no line at N-4/b4; _760 no line at C-5/d2; _76g no line at L-5/d2; _76n no line at N-5/d2; _76p no line at O-5/d2; _763 no line at E-5/b4; _76c no line at K-5/b4; _767 no line at F-6/d2; _769 no line at I-6/d2; _764 no line at E-6/b4; _76d no line at K-6/b4; _76k no line at N-6/b4; _768 no line at F-7/d2; _76a no line at I-7/d2; _765 no line at E-7/b4; _76e no line at K-7/b4; _761 no line at C-8/d2; _76h no line at L-8/d2; _76o no line at N-8/d2; _76q no line at O-8/d2; _76l no line at N-8/b4; _p6r no line at -; _p6s no line at -; _766 no line at E-9/b4; _76f no line at K-9/b4; _76m no line at N-9/b4; _76w no line at N-12/c1
+doors: NOT OK, 48 doors to look at: _p60 no line at D-3/a2; _p6n no line at O-3/d3; _762 no line at E-3/b4; _76b no line at K-3/b4; _p6h no line at L-3/c4; _76i no line at N-3/b4; _p6o no line at -; _p61 no line at C-4/b1; _p67 no line at F-4/c2; _p6i no line at L-4/c2; _p68 no line at F-4/b3; _p6d no line at I-4/b3; _p6e no line at I-4/d3; _76j no line at N-4/b4; _760 wall through at C-5/d2; _76g wall through at L-5/d2; _76n wall through at N-5/d2; _76p no line at O-5/d2; _763 wall through at E-5/b4; _76c wall through at K-5/b4; _p6p no line at O-5/c4; _767 wall through at F-6/d2; _769 wall through at I-6/d2; _764 no line at E-6/b4; _76d no line at K-6/b4; _76k wall through at N-6/b4; _768 wall through at F-7/d2; _76a wall through at I-7/d2; _765 wall through at E-7/b4; _76e wall through at K-7/b4; _p6q no line at O-7/c4; _p6f no line at I-8/d1; _761 no line at C-8/d2; _76h no line at L-8/d2; _76o wall through at N-8/d2; _76q no line at O-8/d2; _p69 no line at F-8/d3; _p6a no line at F-8/c4; _p6g no line at J-8/c4; _76l no line at N-8/b4; _p6r no line at -; _p6s no line at -; _766 wall through at E-9/b4; _76f wall through at K-9/b4; _76m wall through at N-9/b4; _76x no line at N-11/c4; _76w no line at N-12/c1; _76y no line at N-12/c2
+door _p60 at 472,364 D-3/a2: no line, opening 12.2 of 9.0 px; -
+door _p6n at 1976,396 O-3/d3: no line, opening 12.2 of 9.0 px; -
 door _762 at 632,428 E-3/b4: no line, opening 35.3 of 32.1 px; -
 door _76b at 1400,428 K-3/b4: no line, opening 35.3 of 32.1 px; -
+door _p6h at 1560,428 L-3/c4: no line, opening 12.2 of 9.0 px; -
 door _76i at 1784,428 N-3/b4: no line, opening 35.3 of 32.1 px; -
 door _p6o at 2008,428 -: no line, opening 12.2 of 9.0 px; -
+door _p61 at 376,460 C-4/b1: no line, opening 12.2 of 9.0 px; -
+door _p67 at 792,492 F-4/c2: no line, opening 12.2 of 9.0 px; -
+door _p6i at 1560,492 L-4/c2: no line, opening 12.2 of 9.0 px; -
+door _p68 at 760,524 F-4/b3: no line, opening 12.2 of 9.0 px; -
+door _p6d at 1144,524 I-4/b3: no line, opening 12.2 of 9.0 px; -
+door _p6e at 1208,524 I-4/d3: no line, opening 12.2 of 9.0 px; -
 door _76j at 1784,556 N-4/b4: no line, opening 35.3 of 32.1 px; -
-door _760 at 440,620 C-5/d2: no line, opening 35.3 of 32.1 px; -
-door _76g at 1592,620 L-5/d2: no line, opening 35.3 of 32.1 px; -
-door _76n at 1848,620 N-5/d2: no line, opening 35.3 of 32.1 px; -
+door _760 at 440,620 C-5/d2: wall through by wall-t07d5b, opening 35.3 of 32.1 px; wall-t07d5b (walls, across)
+door _76g at 1592,620 L-5/d2: wall through by wall-t1888a, opening 35.3 of 32.1 px; wall-t1888a (walls, across)
+door _76n at 1848,620 N-5/d2: wall through by wall-t35afa, opening 35.3 of 32.1 px; wall-t35afa (walls, across)
 door _76p at 1976,620 O-5/d2: no line, opening 35.3 of 32.1 px; -
-door _763 at 632,684 E-5/b4: no line, opening 35.3 of 32.1 px; -
-door _76c at 1400,684 K-5/b4: no line, opening 35.3 of 32.1 px; -
-door _767 at 824,748 F-6/d2: no line, opening 35.3 of 32.1 px; -
-door _769 at 1208,748 I-6/d2: no line, opening 35.3 of 32.1 px; -
+door _763 at 632,684 E-5/b4: wall through by wall-114, opening 35.3 of 32.1 px; wall-114 (walls, across)
+door _76c at 1400,684 K-5/b4: wall through by wall-t55653, opening 35.3 of 32.1 px; wall-t55653 (walls, across)
+door _p6p at 1944,684 O-5/c4: no line, opening 12.2 of 9.0 px; -
+door _767 at 824,748 F-6/d2: wall through by wall-tdeeee, opening 35.3 of 32.1 px; wall-tdeeee (walls, across)
+door _769 at 1208,748 I-6/d2: wall through by wall-tc5620, opening 35.3 of 32.1 px; wall-tc5620 (walls, across)
 door _764 at 632,812 E-6/b4: no line, opening 35.3 of 32.1 px; -
 door _76d at 1400,812 K-6/b4: no line, opening 35.3 of 32.1 px; -
-door _76k at 1784,812 N-6/b4: no line, opening 35.3 of 32.1 px; -
-door _768 at 824,876 F-7/d2: no line, opening 35.3 of 32.1 px; -
-door _76a at 1208,876 I-7/d2: no line, opening 35.3 of 32.1 px; -
-door _765 at 632,940 E-7/b4: no line, opening 35.3 of 32.1 px; -
-door _76e at 1400,940 K-7/b4: no line, opening 35.3 of 32.1 px; -
+door _76k at 1784,812 N-6/b4: wall through by wall-t00845, opening 35.3 of 32.1 px; wall-t00845 (walls, across)
+door _768 at 824,876 F-7/d2: wall through by wall-t81b89, opening 35.3 of 32.1 px; wall-t81b89 (walls, across)
+door _76a at 1208,876 I-7/d2: wall through by wall-t7d0db, opening 35.3 of 32.1 px; wall-t7d0db (walls, across)
+door _765 at 632,940 E-7/b4: wall through by wall-115, opening 35.3 of 32.1 px; wall-115 (walls, across)
+door _76e at 1400,940 K-7/b4: wall through by wall-taef8e, opening 35.3 of 32.1 px; wall-taef8e (walls, across)
+door _p6q at 1944,940 O-7/c4: no line, opening 12.2 of 9.0 px; -
+door _p6f at 1208,972 I-8/d1: no line, opening 12.2 of 9.0 px; -
 door _761 at 440,1004 C-8/d2: no line, opening 35.3 of 32.1 px; -
 door _76h at 1592,1004 L-8/d2: no line, opening 35.3 of 32.1 px; -
-door _76o at 1848,1004 N-8/d2: no line, opening 35.3 of 32.1 px; -
+door _76o at 1848,1004 N-8/d2: wall through by wall-tdfbce, opening 35.3 of 32.1 px; wall-tdfbce (walls, across)
 door _76q at 1976,1004 O-8/d2: no line, opening 35.3 of 32.1 px; -
+door _p69 at 824,1036 F-8/d3: no line, opening 12.2 of 9.0 px; -
+door _p6a at 792,1068 F-8/c4: no line, opening 12.2 of 9.0 px; -
+door _p6g at 1304,1068 J-8/c4: no line, opening 12.2 of 9.0 px; -
 door _76l at 1784,1068 N-8/b4: no line, opening 35.3 of 32.1 px; -
 door _p6r at 2008,1132 -: no line, opening 12.2 of 9.0 px; -
 door _p6s at 2040,1164 -: no line, opening 12.2 of 9.0 px; -
-door _766 at 632,1196 E-9/b4: no line, opening 35.3 of 32.1 px; -
-door _76f at 1400,1196 K-9/b4: no line, opening 35.3 of 32.1 px; -
-door _76m at 1784,1196 N-9/b4: no line, opening 35.3 of 32.1 px; -
+door _766 at 632,1196 E-9/b4: wall through by wall-116, opening 35.3 of 32.1 px; wall-116 (walls, across)
+door _76f at 1400,1196 K-9/b4: wall through by wall-t9036b, opening 35.3 of 32.1 px; wall-t9036b (walls, across)
+door _76m at 1784,1196 N-9/b4: wall through by wall-t6d618, opening 35.3 of 32.1 px; wall-t6d618 (walls, across)
+door _76x at 1816,1452.8 N-11/c4: no line, opening 13.0 of 9.8 px; -
 door _76w at 1816,1484 N-12/c1: no line, opening 11.2 of 8.0 px; -
-door _p60 at 472,364 D-3/a2: open, opening 12.2 of 9.0 px; ledge-t25fb5 (walls, across), ledge-td98e8 (walls, across)
-door _p6n at 1976,396 O-3/d3: open, opening 12.2 of 9.0 px; ledge-15 (walls, across), ledge-t168c6 (walls, across)
-door _p6h at 1560,428 L-3/c4: open, opening 12.2 of 9.0 px; ledge-t402c7 (walls, across), ledge-t20606 (walls, across)
-door _p61 at 376,460 C-4/b1: open, opening 12.2 of 9.0 px; ledge-t25fb5 (walls, across), ledge-td98e8 (walls, across)
-door _p67 at 792,492 F-4/c2: open, opening 12.2 of 9.0 px; ledge-t55be2 (walls, across), ledge-tecee7 (walls, across)
-door _p6i at 1560,492 L-4/c2: open, opening 12.2 of 9.0 px; ledge-t749a6 (walls, across), ledge-t20606 (walls, across)
-door _p68 at 760,524 F-4/b3: open, opening 12.2 of 9.0 px; ledge-t24add (walls, across), ledge-t55be2 (walls, across)
-door _p6d at 1144,524 I-4/b3: open, opening 12.2 of 9.0 px; ledge-tff6e8 (walls, across), ledge-t9578e (walls, across)
-door _p6e at 1208,524 I-4/d3: open, opening 12.2 of 9.0 px; ledge-t11172 (walls, across), ledge-t9578e (walls, across)
-door _76u at 1528,652 L-5/b3: open, opening 12.2 of 9.0 px; ledge-t4a6c9 (walls, across), ledge-td39c7 (walls, across)
-door _76r at 344,684 C-5/a4: open, opening 12.2 of 9.0 px; ledge-t269b4 (walls, across), ledge-t09f01 (walls, across)
-door _p6p at 1944,684 O-5/c4: open, opening 12.2 of 9.0 px; ledge-te0789 (walls, across), ledge-14 (walls, across)
-door _p62 at 440,780 C-6/d3: open, opening 12.2 of 9.0 px; ledge-t80f58 (walls, across), ledge-t09f01 (walls, across)
-door _76t at 888,780 G-6/b3: open, opening 12.2 of 9.0 px; ledge-t8c035 (walls, across), ledge-t38280 (walls, across)
-door _p6j at 1592,780 L-6/d3: open, opening 12.2 of 9.0 px; ledge-t09c69 (walls, across), ledge-t5440a (walls, across)
-door _p63 at 472,812 D-6/a4: open, opening 12.2 of 9.0 px; ledge-t80f58 (walls, across), ledge-te7e77 (walls, across)
-door _p6b at 920,812 G-6/c4: open, opening 12.2 of 9.0 px; ledge-t38280 (walls, across), ledge-tbc05d (walls, across), ledge-tdb851 (walls, across), ledge-tf8872 (walls, across)
-door _p6c at 1112,812 I-6/a4: open, opening 12.2 of 9.0 px; ledge-t4782e (walls, across), ledge-tbc05d (walls, across), ledge-tdb851 (walls, across), ledge-tef8c7 (walls, across)
-door _p6k at 1624,812 M-6/a4: open, opening 12.2 of 9.0 px; ledge-t09c69 (walls, across), ledge-t0ea4d (walls, across)
-door _p6q at 1944,940 O-7/c4: open, opening 12.2 of 9.0 px; ledge-26 (walls, across), ledge-tf21e0 (walls, across)
-door _p6f at 1208,972 I-8/d1: open, opening 12.2 of 9.0 px; ledge-t2a14c (walls, across), ledge-t193a8 (walls, across)
-door _p69 at 824,1036 F-8/d3: open, opening 12.2 of 9.0 px; ledge-t52948 (walls, across), ledge-t3df0a (walls, across)
-door _p6a at 792,1068 F-8/c4: open, opening 12.2 of 9.0 px; ledge-t52948 (walls, across), ledge-te5866 (walls, across)
-door _p6g at 1304,1068 J-8/c4: open, opening 12.2 of 9.0 px; ledge-t2a14c (walls, across), ledge-tc1109 (walls, across)
-door _p64 at 376,1100 C-9/b1: open, opening 12.2 of 9.0 px; ledge-t1ce88 (walls, across), ledge-t88747 (walls, across)
-door _p6l at 1560,1132 L-9/c2: open, opening 12.2 of 9.0 px; ledge-taff76 (walls, across), ledge-t8d6ad (walls, across)
-door _p6m at 1528,1164 L-9/b3: open, opening 12.2 of 9.0 px; ledge-t0a640 (walls, across), ledge-taff76 (walls, across)
-door _p65 at 408,1196 C-9/c4: open, opening 12.2 of 9.0 px; ledge-t1ce88 (walls, across), ledge-t88747 (walls, across)
-door _p66 at 472,1196 D-9/a4: open, opening 12.2 of 9.0 px; ledge-t1ce88 (walls, across), ledge-t66490 (walls, across)
-door _76v at 1656,1228 M-10/b1: open, opening 12.2 of 9.0 px; ledge-t08cd8 (walls, across), ledge-tfced0 (walls, across)
-door _76s at 600,1324 E-10/a4: open, opening 12.2 of 9.0 px; ledge-t88747 (walls, across), ledge-t66490 (walls, across)
-door _76x at 1816,1452.8 N-11/c4: open, opening 13.0 of 9.8 px; ledge-40 (walls, across), ledge-39 (walls, across)
-door _76y at 1816,1515.2 N-12/c2: open, opening 13.0 of 9.8 px; ledge-40 (walls, across), ledge-39 (walls, across)
-out/drawing.svg: 64 doors: 31 no line, 33 open
+door _76y at 1816,1515.2 N-12/c2: no line, opening 13.0 of 9.8 px; -
+door _76u at 1528,652 L-5/b3: open, opening 12.2 of 9.0 px; ledge-37 (walls, across), ledge-td39c7 (walls, across)
+door _76r at 344,684 C-5/a4: open, opening 12.2 of 9.0 px; ledge-4 (walls, across), ledge-5 (walls, across)
+door _p62 at 440,780 C-6/d3: open, opening 12.2 of 9.0 px; ledge-t80f58 (walls, across), ledge-5 (walls, across)
+door _76t at 888,780 G-6/b3: open, opening 12.2 of 9.0 px; ledge-20 (walls, across), ledge-21 (walls, across)
+door _p6j at 1592,780 L-6/d3: open, opening 12.2 of 9.0 px; ledge-46 (walls, across), ledge-47 (walls, across)
+door _p63 at 472,812 D-6/a4: open, opening 12.2 of 9.0 px; ledge-t80f58 (walls, across), ledge-6 (walls, across)
+door _p6b at 920,812 G-6/c4: open, opening 12.2 of 9.0 px; ledge-21 (walls, across), ledge-tbc05d (walls, across), ledge-23 (walls, across), ledge-19 (walls, across)
+door _p6c at 1112,812 I-6/a4: open, opening 12.2 of 9.0 px; ledge-48 (walls, across), ledge-tbc05d (walls, across), ledge-23 (walls, across), ledge-49 (walls, across)
+door _p6k at 1624,812 M-6/a4: open, opening 12.2 of 9.0 px; ledge-47 (walls, across), ledge-36 (walls, across)
+door _p64 at 376,1100 C-9/b1: open, opening 12.2 of 9.0 px; ledge-12 (walls, across), ledge-9 (walls, across)
+door _p6l at 1560,1132 L-9/c2: open, opening 12.2 of 9.0 px; ledge-57 (walls, across), ledge-68 (walls, across)
+door _p6m at 1528,1164 L-9/b3: open, opening 12.2 of 9.0 px; ledge-55 (walls, across), ledge-68 (walls, across)
+door _p65 at 408,1196 C-9/c4: open, opening 12.2 of 9.0 px; ledge-12 (walls, across), ledge-9 (walls, across)
+door _p66 at 472,1196 D-9/a4: open, opening 12.2 of 9.0 px; ledge-12 (walls, across), ledge-11 (walls, across)
+door _76v at 1656,1228 M-10/b1: open, opening 12.2 of 9.0 px; ledge-56 (walls, across), ledge-58 (walls, across)
+door _76s at 600,1324 E-10/a4: open, opening 12.2 of 9.0 px; ledge-9 (walls, across), ledge-11 (walls, across)
+out/drawing.svg: 64 doors: 32 no line, 16 open, 16 wall through
 
 == drops ==
-layer waterways, box 0 0 2048 2048: 609 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 423, 229 of them with a line just off, the tallest other 10.8 yalm
+layer waterways, box 0 0 2048 2048: 661 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 171, 100 of them with a line just off, the tallest other 10.8 yalm
 beside walked floor, tallest first:
-   10.8 yalm down (5.8 to -5.0), 115.4 long  (1993, 368) -> (2035, 552)  traced here, not drawn: wall-tca8f0
-   10.8 yalm down (5.8 to -5.0), 90.0 long  (2033, 740) -> (2033, 884)  traced here, not drawn: wall-t4c908
-   10.8 yalm down (5.8 to -5.0), 85.2 long  (2047, 676) -> (1992, 808)
-   10.8 yalm down (5.8 to -5.0), 85.2 long  (1992, 816) -> (2047, 948)
-   10.8 yalm down (5.8 to -5.0), 62.5 long  (1993, 1072) -> (2044, 1160)  traced here, not drawn: wall-ta4839
-   10.8 yalm down (5.8 to -5.0), 55.0 long  (2048, 508) -> (1987, 572)  traced here, not drawn: wall-tfbed9
-   10.8 yalm down (5.8 to -5.0), 42.4 long  (2048, 348) -> (1984, 369)  traced here, not drawn: wall-tc835c (its id is on a line elsewhere)
-   10.8 yalm down (5.8 to -5.0), 41.6 long  (2044, 1168) -> (1984, 1200)  traced here, not drawn: wall-t1a318
-   10.8 yalm down (5.8 to -5.0), 40.8 long  (1987, 1052) -> (2048, 1075)  traced here, not drawn: wall-t235b1
-   10.8 yalm down (5.8 to -5.0), 40.5 long  (1984, 1265) -> (2048, 1256)  traced here, not drawn: wall-t7f7e9
-   10.8 yalm down (5.8 to -5.0), 39.1 long  (1986, 950) -> (2048, 956)
-   10.8 yalm down (5.8 to -5.0), 38.8 long  (1987, 1276) -> (2048, 1264)
-   10.8 yalm down (5.8 to -5.0), 37.7 long  (1987, 668) -> (2048, 668)  traced here, not drawn: wall-tb344c
-   10.8 yalm down (5.8 to -5.0), 20.6 long  (1987, 412) -> (1987, 444)  traced here, not drawn: wall-t6b61f (its id is on a line elsewhere)
-   10.8 yalm down (5.8 to -5.0), 20.0 long  (2045, 380) -> (2045, 412)  traced here, not drawn: wall-tb46f2
-   10.8 yalm down (5.8 to -5.0), 10.6 long  (1987, 1128) -> (2004, 1128)  traced here, not drawn: wall-t6e802 (its id is on a line elsewhere)
-    3.0 yalm down (9.8 to 6.8), 19.4 long  (1098, 1188) -> (1128, 1193)
+   10.8 yalm down (5.8 to -5.0), 166.8 long  (1791, 1192) -> (2048, 1264)
+   10.8 yalm down (5.8 to -5.0), 147.9 long  (1780, 657) -> (1972, 796)
+   10.8 yalm down (5.8 to -5.0), 145.3 long  (1780, 967) -> (1972, 828)
     3.0 yalm down (4.9 to 1.9), 13.6 long  (521, 1129) -> (542, 1124)
-    3.0 yalm down (5.1 to 2.1), 6.9 long  (881, 586) -> (881, 597)
-    3.0 yalm down (5.1 to 2.1), 4.1 long  (881, 578) -> (885, 574)  traced here, not drawn: wall-t8c7a6
-    3.0 yalm down (5.1 to 2.1), 3.8 long  (881, 599) -> (885, 603)  traced here, not drawn: wall-tef75f
-    3.0 yalm down (5.1 to 2.1), 1.6 long  (881, 581) -> (881, 583)  traced here, not drawn: wall-t8c7a6
-    2.9 yalm down (3.9 to 1.0), 1.9 long  (946, 955) -> (949, 955)
-    2.8 yalm down (3.8 to 1.0), 18.2 long  (827, 574) -> (832, 602)
     2.8 yalm down (4.0 to 1.0), 9.2 long  (558, 1107) -> (561, 1121)
-    2.8 yalm down (9.5 to 6.6), 8.8 long  (1083, 1151) -> (1083, 1165)
-    2.8 yalm down (3.8 to 1.0), 8.5 long  (1211, 596) -> (1216, 609)
-    2.8 yalm down (8.7 to 5.8), 7.7 long  (515, 549) -> (527, 553)
     2.7 yalm down (4.7 to 2.1), 16.2 long  (558, 1079) -> (559, 1104)
-    2.7 yalm down (9.3 to 6.6), 8.2 long  (1083, 1166) -> (1088, 1178)  traced here, not drawn: wall-te1113
-    2.5 yalm down (3.8 to 1.1), 6.6 long  (2042, 698) -> (2042, 708)
     2.5 yalm down (8.4 to 5.8), 2.2 long  (380, 911) -> (380, 914)
     2.5 yalm down (8.4 to 5.8), 2.2 long  (380, 915) -> (380, 918)
     2.5 yalm down (8.4 to 5.8), 1.3 long  (380, 920) -> (380, 921)
-    2.4 yalm down (8.4 to 6.0), 2.5 long  (708, 677) -> (708, 680)
-    2.4 yalm down (8.4 to 6.0), 1.9 long  (708, 671) -> (708, 674)
-    2.2 yalm down (8.2 to 6.0), 6.9 long  (1967, 1081) -> (1977, 1079)
-    2.2 yalm down (8.2 to 6.0), 6.9 long  (1980, 1079) -> (1990, 1081)
-    2.2 yalm down (3.6 to 1.1), 5.8 long  (915, 997) -> (907, 1000)
-    2.2 yalm down (3.3 to 1.1), 1.7 long  (2043, 722) -> (2045, 723)
-  and 154 more, 2.1 yalm down or less (--top 0: all)
+    2.0 yalm down (4.1 to 2.1), 9.7 long  (525, 1075) -> (540, 1071)  traced here, not drawn: wall-t450c2
+    2.0 yalm down (4.1 to 2.1), 9.6 long  (542, 1071) -> (557, 1075)  traced here, not drawn: wall-t7f2ce
+    1.9 yalm down (8.2 to 6.0), 5.5 long  (1597, 1152) -> (1600, 1160)  traced here, not drawn: wall-tcdf46
+    1.9 yalm down (7.7 to 5.8), 4.5 long  (1857, 827) -> (1863, 823)
+    1.9 yalm down (7.7 to 5.8), 3.4 long  (427, 693) -> (431, 697)
+    1.9 yalm down (7.7 to 5.8), 2.9 long  (1833, 800) -> (1836, 797)  traced here, not drawn: wall-td1e9c
+    1.9 yalm down (7.7 to 5.8), 2.5 long  (309, 927) -> (309, 931)
+    1.9 yalm down (7.7 to 5.8), 1.9 long  (1861, 797) -> (1863, 797)
+    1.9 yalm down (7.7 to 5.8), 1.9 long  (1836, 822) -> (1838, 822)
+    1.7 yalm down (8.0 to 6.0), 4.4 long  (318, 931) -> (323, 927)
+    1.7 yalm down (7.6 to 5.8), 1.7 long  (434, 926) -> (435, 928)
+    1.7 yalm down (2.7 to 1.0), 1.7 long  (317, 1181) -> (315, 1183)
+    1.7 yalm down (7.6 to 5.8), 1.6 long  (390, 935) -> (392, 935)
+    1.6 yalm down (7.6 to 5.8), 4.4 long  (565, 951) -> (571, 950)
+    1.6 yalm down (7.4 to 5.8), 3.6 long  (390, 932) -> (388, 937)
+    1.6 yalm down (8.5 to 6.9), 3.6 long  (1503, 1074) -> (1499, 1077)  traced here, not drawn: wall-tcbedf
+    1.6 yalm down (7.4 to 5.8), 2.8 long  (433, 889) -> (436, 891)
+    1.6 yalm down (8.4 to 6.8), 2.4 long  (1505, 1074) -> (1507, 1076)  traced here, not drawn: wall-tcbedf
+    1.6 yalm down (2.7 to 1.1), 2.2 long  (315, 1146) -> (318, 1145)
+    1.6 yalm down (8.4 to 6.8), 1.9 long  (1481, 1074) -> (1481, 1076)
+    1.6 yalm down (7.6 to 6.0), 1.4 long  (1651, 1177) -> (1653, 1178)
+    1.4 yalm down (7.3 to 5.8), 2.2 long  (420, 936) -> (423, 936)
+    1.3 yalm down (2.2 to 1.0), 3.3 long  (360, 1135) -> (365, 1137)
+    1.3 yalm down (7.1 to 5.8), 2.0 long  (1729, 1120) -> (1728, 1123)
+    1.3 yalm down (2.2 to 1.0), 2.0 long  (359, 1135) -> (357, 1136)
+    1.3 yalm down (2.2 to 1.0), 2.0 long  (323, 1138) -> (324, 1136)
+    1.3 yalm down (7.1 to 5.8), 1.2 long  (452, 688) -> (452, 689)
+    1.3 yalm down (2.2 to 1.0), 1.2 long  (363, 1138) -> (365, 1138)
+    1.2 yalm down (2.2 to 1.0), 1.3 long  (323, 1192) -> (325, 1191)
+    1.1 yalm down (2.1 to 1.0), 8.1 long  (542, 1123) -> (554, 1129)  traced here, not drawn: wall-tad322
+    1.1 yalm down (2.1 to 1.0), 7.9 long  (524, 1071) -> (535, 1077)
+  and 31 more, 1.1 yalm down or less (--top 0: all)
 beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
-   10.8 yalm down (5.8 to -5.0), 6.3 long  (1984, 423) -> (1984, 433)  traced here, not drawn: wall-t6b61f (its id is on a line elsewhere)  a drawn line 3.4 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (468, 363) -> (468, 365)  traced here, not drawn: wall-ta8a16  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (476, 363) -> (476, 365)  traced here, not drawn: wall-t4ecb5  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1556, 427) -> (1556, 429)  traced here, not drawn: wall-t402c7 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1564, 427) -> (1564, 429)  traced here, not drawn: wall-ta4d9c  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (788, 491) -> (788, 493)  traced here, not drawn: wall-t98981  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (796, 491) -> (796, 493)  traced here, not drawn: wall-tdc941  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1556, 491) -> (1556, 493)  traced here, not drawn: wall-tcf8a3  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1564, 491) -> (1564, 493)  traced here, not drawn: wall-t47801  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (340, 683) -> (340, 685)  traced here, not drawn: wall-te5e7b  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (348, 683) -> (348, 685)  traced here, not drawn: wall-te095f  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1940, 683) -> (1940, 685)  traced here, not drawn: wall-t7cd0e  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1948, 683) -> (1948, 685)  traced here, not drawn: wall-taa08e  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (468, 811) -> (468, 813)  traced here, not drawn: wall-tb5c16  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (476, 811) -> (476, 813)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (916, 811) -> (916, 813)  traced here, not drawn: wall-t38280 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.3 long  (916, 811) -> (916, 813)  traced here, not drawn: wall-t38280  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (924, 811) -> (924, 813)  traced here, not drawn: wall-tbc05d (its id is on a line elsewhere)  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (1108, 811) -> (1108, 813)  traced here, not drawn: wall-t9fabd  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (1116, 811) -> (1116, 813)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1620, 811) -> (1620, 813)  traced here, not drawn: wall-t0ea4d (its id is on a line elsewhere)  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.3 long  (1620, 811) -> (1620, 813)  traced here, not drawn: wall-t0ea4d  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (1628, 811) -> (1628, 813)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1940, 939) -> (1940, 941)  traced here, not drawn: wall-t6e264  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1948, 939) -> (1948, 941)  traced here, not drawn: wall-t93ca6  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (788, 1067) -> (788, 1069)  traced here, not drawn: wall-t52948 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (796, 1067) -> (796, 1069)  traced here, not drawn: wall-t6c75a  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1300, 1067) -> (1300, 1069)  traced here, not drawn: wall-tc1109 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (1308, 1067) -> (1308, 1069)  traced here, not drawn: wall-t1bc18  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (1556, 1131) -> (1556, 1133)  traced here, not drawn: wall-t606d0  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (1564, 1131) -> (1564, 1133)  traced here, not drawn: wall-tc1cb9  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (404, 1195) -> (404, 1197)  traced here, not drawn: wall-t17589  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (412, 1195) -> (412, 1197)  traced here, not drawn: wall-tffd9b  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (468, 1195) -> (468, 1197)  traced here, not drawn: wall-td8b00  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (476, 1195) -> (476, 1197)  traced here, not drawn: wall-t1ce88 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.3 long  (596, 1323) -> (596, 1325)  traced here, not drawn: wall-t66490 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.3 long  (476, 1195) -> (476, 1197)  traced here, not drawn: wall-t1ce88  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.3 long  (596, 1323) -> (596, 1325)  traced here, not drawn: wall-t66490  a drawn line 2.2 yalm off
    10.8 yalm down (5.8 to -5.0), 1.3 long  (604, 1323) -> (604, 1325)  traced here, not drawn: wall-td99c4  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.2 long  (1975, 392) -> (1977, 392)  traced here, not drawn: wall-tca8f0  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.2 long  (1975, 400) -> (1977, 400)  traced here, not drawn: wall-t6b61f (its id is on a line elsewhere)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.2 long  (375, 456) -> (377, 456)  traced here, not drawn: wall-t25fb5 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.2 long  (375, 464) -> (377, 464)  traced here, not drawn: wall-td98e8 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
-   10.8 yalm down (5.8 to -5.0), 1.2 long  (759, 520) -> (761, 520)  traced here, not drawn: wall-t98981  a drawn line 2.2 yalm off
-  and 189 more, 10.8 yalm down or less (--top 0: all)
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (1527, 648) -> (1529, 648)  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (1527, 656) -> (1529, 656)  traced here, not drawn: wall-td39c7 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (439, 776) -> (441, 776)  traced here, not drawn: wall-t80f58 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (887, 776) -> (889, 776)  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (1591, 776) -> (1593, 776)  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (439, 784) -> (441, 784)  traced here, not drawn: wall-t7f5cf  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (887, 784) -> (889, 784)  traced here, not drawn: wall-t38280  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (1591, 784) -> (1593, 784)  traced here, not drawn: wall-t0ea4d  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (375, 1096) -> (377, 1096)  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (375, 1104) -> (377, 1104)  traced here, not drawn: wall-t26259  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (1527, 1160) -> (1529, 1160)  traced here, not drawn: wall-t606d0  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (1527, 1168) -> (1529, 1168)  traced here, not drawn: wall-td1fef  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (1655, 1224) -> (1657, 1224)  traced here, not drawn: wall-t686cc  a drawn line 2.2 yalm off
+   10.8 yalm down (5.8 to -5.0), 1.2 long  (1655, 1232) -> (1657, 1232)  a drawn line 2.2 yalm off
+    6.1 yalm down (1.8 to -5.0), 2.2 long  (706, 1340) -> (709, 1340)  traced here, not drawn: wall-t552d3 (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    2.4 yalm down (8.2 to 5.8), 6.2 long  (1081, 825) -> (1090, 825)  a drawn line 2 yalm off
+    2.4 yalm down (8.2 to 5.8), 1.9 long  (1090, 799) -> (1093, 799)  a drawn line 2 yalm off
+    2.4 yalm down (-2.6 to -5.0), 1.3 long  (1840, 619) -> (1840, 621)  a drawn line 2.2 yalm off
+    2.4 yalm down (-2.6 to -5.0), 1.3 long  (624, 683) -> (624, 685)  a drawn line 2.2 yalm off
+    2.4 yalm down (-2.6 to -5.0), 1.3 long  (1408, 683) -> (1408, 685)  a drawn line 2.2 yalm off
+    2.4 yalm down (-2.6 to -5.0), 1.3 long  (624, 811) -> (624, 813)  a drawn line 2.2 yalm off
+    2.4 yalm down (-2.6 to -5.0), 1.3 long  (640, 811) -> (640, 813)  a drawn line 2.2 yalm off
+  and 60 more, 2.4 yalm down or less (--top 0: all)
 elsewhere, tallest first:
    14.0 yalm down (9.0 to -5.0), 5.0 long  (1768, 612) -> (1776, 612)  a drawn line 2.3 yalm off
    14.0 yalm down (9.0 to -5.0), 5.0 long  (1768, 627) -> (1776, 627)  a drawn line 2.3 yalm off
@@ -193,37 +185,37 @@ elsewhere, tallest first:
    14.0 yalm down (9.0 to -5.0), 5.0 long  (1792, 1011) -> (1800, 1012)  a drawn line 2.3 yalm off
    14.0 yalm down (9.0 to -5.0), 4.4 long  (1793, 613) -> (1800, 612)  a drawn line 2.3 yalm off
    14.0 yalm down (9.0 to -5.0), 4.4 long  (1793, 997) -> (1800, 996)  a drawn line 2.3 yalm off
-   12.2 yalm down (7.3 to -5.0), 8.5 long  (1760, 1311) -> (1772, 1320)  traced here, not drawn: wall-tb1519  a drawn line 3.6 yalm off
-   12.2 yalm down (7.3 to -5.0), 8.5 long  (1772, 1328) -> (1760, 1337)  traced here, not drawn: wall-t25891  a drawn line 3.6 yalm off
-   10.8 yalm down (5.8 to -5.0), 7.2 long  (1759, 1320) -> (1770, 1320)
-   10.8 yalm down (5.8 to -5.0), 7.2 long  (1759, 1328) -> (1770, 1328)
-    8.5 yalm down (3.5 to -5.0), 3.4 long  (717, 1336) -> (717, 1341)  a drawn line 3.3 yalm off
-    8.5 yalm down (3.5 to -5.0), 1.4 long  (712, 1347) -> (713, 1349)  a drawn line 2 yalm off
-    8.3 yalm down (3.3 to -5.0), 8.8 long  (736, 1363) -> (735, 1377)  a drawn line 2.3 yalm off
-    8.2 yalm down (3.3 to -5.0), 4.4 long  (716, 1342) -> (717, 1349)  a drawn line 2.8 yalm off
-    8.2 yalm down (3.5 to -5.0), 1.2 long  (707, 1348) -> (708, 1349)  a drawn line 2 yalm off
-    8.0 yalm down (3.3 to -5.0), 8.9 long  (720, 1363) -> (715, 1376)  a drawn line 2.7 yalm off
-    8.0 yalm down (3.5 to -5.0), 6.3 long  (715, 1363) -> (716, 1373)  a drawn line 3 yalm off
-    7.8 yalm down (2.9 to -5.0), 1.0 long  (708, 1364) -> (707, 1363)  a drawn line 2 yalm off
-    7.7 yalm down (2.9 to -5.0), 1.6 long  (709, 1347) -> (711, 1349)  a drawn line 2.3 yalm off
-    7.5 yalm down (2.5 to -5.0), 1.6 long  (719, 1347) -> (721, 1349)  a drawn line 2.3 yalm off
-    7.4 yalm down (3.3 to -5.0), 4.7 long  (720, 1337) -> (719, 1344)  a drawn line 2.7 yalm off
-    7.3 yalm down (3.4 to -5.0), 1.7 long  (711, 1367) -> (712, 1369)  a drawn line 2.7 yalm off
-    7.1 yalm down (2.7 to -5.0), 2.5 long  (715, 1345) -> (716, 1348)  a drawn line 2.5 yalm off
-    6.9 yalm down (2.7 to -5.0), 1.3 long  (715, 1339) -> (716, 1340)  a drawn line 2 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (624, 416) -> (629, 416)  traced here, not drawn: wall-t2e47c  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (635, 416) -> (640, 416)  traced here, not drawn: wall-t359ec  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1392, 416) -> (1397, 416)  traced here, not drawn: wall-t95d23  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1403, 416) -> (1408, 416)  traced here, not drawn: wall-te9cfa  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1776, 416) -> (1781, 416)  traced here, not drawn: wall-t50524  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1787, 416) -> (1792, 416)  traced here, not drawn: wall-t963a3  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (624, 438) -> (629, 438)  traced here, not drawn: wall-tb7892  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (635, 438) -> (640, 438)  traced here, not drawn: wall-tc19ca  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1392, 438) -> (1397, 438)  traced here, not drawn: wall-t04f9f  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1403, 438) -> (1408, 438)  traced here, not drawn: wall-tea9c7  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1776, 438) -> (1781, 438)  traced here, not drawn: wall-td9f44  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1787, 438) -> (1792, 438)  traced here, not drawn: wall-t832da  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1772, 548) -> (1772, 553)  traced here, not drawn: wall-tbe137  a drawn line 3.6 yalm off
-    6.6 yalm down (1.6 to -5.0), 3.1 long  (1794, 548) -> (1794, 553)  traced here, not drawn: wall-t41852  a drawn line 3.6 yalm off
-  and 146 more, 6.6 yalm down or less (--top 0: all)
-  2495.7 yalm in all
+   12.2 yalm down (7.3 to -5.0), 8.2 long  (1772, 1320) -> (1760, 1311)
+   12.2 yalm down (7.3 to -5.0), 8.2 long  (1772, 1328) -> (1760, 1337)
+   10.9 yalm down (6.2 to -5.0), 3.1 long  (1780, 576) -> (1780, 581)  traced here, not drawn: wall-t75e3f (its id is on a line elsewhere)  a drawn line 3.1 yalm off
+   10.8 yalm down (5.8 to -5.0), 257.2 long  (1076, 424) -> (1393, 688)
+   10.8 yalm down (5.8 to -5.0), 251.0 long  (639, 1200) -> (952, 948)
+   10.8 yalm down (5.8 to -5.0), 249.1 long  (944, 428) -> (639, 688)
+   10.8 yalm down (5.8 to -5.0), 248.7 long  (1088, 940) -> (1393, 1200)
+   10.8 yalm down (5.8 to -5.0), 220.0 long  (312, 548) -> (560, 300)
+   10.8 yalm down (5.8 to -5.0), 199.5 long  (1536, 300) -> (1596, 613)
+   10.8 yalm down (5.8 to -5.0), 193.3 long  (1868, 1000) -> (2048, 1256)
+   10.8 yalm down (5.8 to -5.0), 175.7 long  (2036, 807) -> (1788, 657)
+   10.8 yalm down (5.8 to -5.0), 171.4 long  (2036, 817) -> (1788, 967)
+   10.8 yalm down (5.8 to -5.0), 169.3 long  (1853, 368) -> (2044, 560)
+   10.8 yalm down (5.8 to -5.0), 167.1 long  (1867, 1000) -> (1905, 1268)
+   10.8 yalm down (5.8 to -5.0), 163.5 long  (384, 364) -> (560, 556)
+   10.8 yalm down (5.8 to -5.0), 162.7 long  (820, 896) -> (701, 1128)
+   10.8 yalm down (5.8 to -5.0), 160.5 long  (755, 944) -> (656, 1193)  traced here, not drawn: wall-tb9b22
+   10.8 yalm down (5.8 to -5.0), 160.0 long  (1980, 400) -> (1855, 624)  traced here, not drawn: wall-t6b61f (its id is on a line elsewhere)
+   10.8 yalm down (5.8 to -5.0), 159.6 long  (1804, 424) -> (2048, 348)  traced here, not drawn: wall-tc835c
+   10.8 yalm down (5.8 to -5.0), 152.5 long  (1564, 424) -> (1788, 549)
+   10.8 yalm down (5.8 to -5.0), 101.7 long  (639, 424) -> (706, 572)
+   10.8 yalm down (5.8 to -5.0), 94.9 long  (1972, 1024) -> (2044, 1160)  traced here, not drawn: wall-ta4839
+   10.8 yalm down (5.8 to -5.0), 90.0 long  (2033, 740) -> (2033, 884)  traced here, not drawn: wall-t4c908
+   10.8 yalm down (5.8 to -5.0), 70.6 long  (985, 1456) -> (1080, 1396)
+   10.8 yalm down (5.8 to -5.0), 62.4 long  (1972, 1011) -> (2048, 1075)  traced here, not drawn: wall-t235b1
+   10.8 yalm down (5.8 to -5.0), 53.4 long  (1972, 627) -> (2048, 668)  traced here, not drawn: wall-tb344c
+   10.8 yalm down (5.8 to -5.0), 48.9 long  (444, 487) -> (499, 432)  traced here, not drawn: wall-t00640
+   10.8 yalm down (5.8 to -5.0), 35.0 long  (1148, 1085) -> (1204, 1085)  traced here, not drawn: wall-tc4eda
+   10.8 yalm down (5.8 to -5.0), 30.6 long  (346, 744) -> (395, 744)
+   10.8 yalm down (5.8 to -5.0), 20.0 long  (2045, 380) -> (2045, 412)  traced here, not drawn: wall-tb46f2
+   10.8 yalm down (5.8 to -5.0), 9.7 long  (1755, 1320) -> (1770, 1320)
+   10.8 yalm down (5.8 to -5.0), 9.7 long  (1755, 1328) -> (1770, 1328)
+  and 450 more, 10.7 yalm down or less (--top 0: all)
+  6983.3 yalm in all

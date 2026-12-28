@@ -1,12 +1,11 @@
 # Review r0, map 258/0 Rala Waterways
 
-All 136 cells were looked at. No finding of medium or worse is for a role; one low one is for the decorator, the rest is for the editors (compose, data).
+All 69 cells of this review were looked at. The nine new remarks are followed, the four earlier findings are fixed. One new finding, low, for the decorator.
 
 ## Unsure of
 
-- **More than the game map.** The map draws all halls in the data, the game map only some of them. I took this as right, since every floor people can walk on is to show (F-02). No feedback says whether the editors want the halls the game map leaves out.
-- **The east frame.** Halls run on past it, about 2 % of the reached floor. Raised for `data`; only the editors can choose another frame.
-- **Water in halls the game map leaves out.** The data flags only small parts of the channels as water. I accepted the fill, because the game map colours the same channels green wherever it draws them.
-- **Drawbridges.** The doors tool reports "no line" at 27 of them. The way runs on between its two edges, so I took them as open. Three of the other four it reports lie east of the frame; the last, _76w, lies in the middle of the arena's platform, where the texture shows plain floor.
-- **Eastern Adoulin at the north-east exit** stands on the grid line y 576. I raised nothing: its letters are clear of all walls, and there is no other gap near the exit.
-- **Crossings at 1784,620 and 1784,1004.** The lower way has no faint line under the upper one. The bridge is only 8 px wide, and compose left the lines out; it still reads as a bridge.
+- **Open gates.** The game map draws a bar across the tunnels at 440,1004, 632,812 and 1784,1068. The map leaves the way open there. I took this as right: halls that stay lie on both sides, and people walk through. The remark asks for closed ends only toward halls that go away.
+- **Crossings at 1784,620 and 1784,1004.** The game map draws a plain cross. The data has a bridge over a lower way, and the map shows that. At 1784,620 only a short piece of the lower way is left, with a wall at both ends and no way to it on this map. It stays because the game map shows it.
+- **Western Adoulin near the other arrow (H-5, I-5).** The name stands where the game map prints it, but its end is nearer to the arrow of Eastern Adoulin than that arrow's own name. I raised it as low, since the game map has the same.
+- **Water.** The data flags only small parts of the channels as water. The fill follows the game map, which colours them green.
+- **Tool lines I did not raise.** The doors tool reports closed gates (meant, by the handoff closed-gates), doors in halls that are left out, and the five open gates. The drops I checked, in the hall at 536,1100, are shelves with crates; the largest three lie in left-out halls. I did not check each small one in the list.

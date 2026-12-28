@@ -20,21 +20,39 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "91c37f737b37de03e6bb4b795ac93eca29f77ea1",
+    "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+    "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+    "walkable.geojson": "c1532fb3a554d879564261a8d57823c90102e322"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "channel-water",
    "meant": true,
-   "text": "The channels beside the walkways and the openings in the cross-shaped halls are filled as water. The data flags only small parts of them; the game map colours them green all along. The halls the game map leaves out are filled the same way.",
    "applies_to": {
     "box": [
      280,
-     264,
-     2048,
-     1488
+     580,
+     1852,
+     1484
     ]
    },
+   "text": "The channels beside the walkways, the openings in the cross-shaped halls and the short pieces before the closed gates are filled as water. The data flags only small parts of them; the game map colours them green all along. The bare paper between the blocks is no channel and stays paper.",
    "for": [
     "reviewer",
     "cartographer"
@@ -44,16 +62,35 @@
    "at": "2026-12-27"
   },
   {
-   "id": "label-on-grid-line",
-   "text": "Eastern Adoulin at the north-east exit stands in the only gap near it. A grid line (y 576) runs through its second line; anywhere else near by it would lie on walls. At the exits at 944,748 and 1712,1260 the grid line runs between the two lines of the name. Its letters are clear of every wall in the preview; the check counts the empty margin of its box.",
+   "id": "old-halls-gone",
+   "meant": true,
    "applies_to": {
     "box": [
-     1364,
-     504,
-     1512,
-     592
+     240,
+     240,
+     2048,
+     1560
     ]
    },
+   "text": "By the remark only-the-game-maps-halls the water of all left-out halls is gone, and so are the water ring and the stairs of the round arena.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-labels-moved",
+   "applies_to": {
+    "box": [
+     100,
+     520,
+     1970,
+     1425
+    ]
+   },
+   "text": "All five exit names moved back towards where the game map prints them, as the halls in their way are gone; four are on one line again. They stand up to 67 px off the printed place, to lie between two grid lines. The south-east one moved most: the game map prints it across y 1344. Its arrow is short, so that the name stands at the arrow's head.",
    "for": [
     "reviewer"
    ],
@@ -63,7 +100,6 @@
   },
   {
    "id": "exit-steps-left-out",
-   "text": "The few steps at the outer ends of the five exit tunnels are not drawn: they lie where the way fades out.",
    "applies_to": {
     "box": [
      840,
@@ -72,24 +108,7 @@
      1456
     ]
    },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pale-water-at-frame",
-   "text": "At the east frame, by y 285 and y 510, compose fades the water a little, as it does near the edge of the map. The shape itself is filled up to the frame at x 1984.",
-   "applies_to": {
-    "box": [
-     1960,
-     264,
-     1984,
-     530
-    ]
-   },
+   "text": "The few steps at the outer ends of the five exit tunnels are not drawn: they lie where the way fades out.",
    "for": [
     "reviewer"
    ],
@@ -114,6 +133,23 @@
    "outputs": {
     "decor.svg": "f845fdb0f2796b91bea6ac6121ad57df44361362",
     "labels.json": "8cb3e8c3d3d7d5e2248b36f48d35a49fc68a4e1d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "91c37f737b37de03e6bb4b795ac93eca29f77ea1",
+    "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+    "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+    "walkable.geojson": "c1532fb3a554d879564261a8d57823c90102e322"
+   },
+   "outputs": {
+    "decor.svg": "0fac2d2bb3f7477fe9d2bce95f09986ae43140bc",
+    "labels.json": "957fde02ac1d9f057e58408dad54f35bf8aefaec"
    }
   }
  ]
