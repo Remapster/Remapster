@@ -2939,18 +2939,19 @@ def straight(lines, tokens):
     element, as joints.plan set their ends: round where they meet another line, tapered in the open, else as their class
     has it."""
     main, fill, corners = [], [], []
-    caps = {c for ln in lines if not ln.closed for c in ln.cap}
     token = tokens['strokes'][lines[0].stroke]['cap']
-    alike = 'round' if caps == {'round'} else token if caps <= {'square', ''} else None
-    for ln in lines:
+    ends = [['butt' if t else token if c == 'square' else c for c, t in zip(ln.cap, ln.taper)] for ln in lines]
+    caps = {c for ln, own in zip(lines, ends) if not ln.closed for c in own} or {token}
+    alike = caps.pop() if len(caps) == 1 else None         # a cap before a tip would stand out over it on both sides
+    for ln, own in zip(lines, ends):
         pts = [tuple(p) for p in ln.pts]
         corners += ln.corners
         if not ln.closed and alike is None:       # no two caps on one stroke: they are drawn on their own
             for side in (0, 1):
                 p, r = pts[-side], ln.wide
-                if ln.cap[side] == 'round':
+                if own[side] == 'round':
                     fill.append(f'M{p[0] - r:.3f},{p[1]:.3f} a{r:g},{r:g} 0 1 0 {2 * r:g},0 a{r:g},{r:g} 0 1 0 {-2 * r:g},0 Z')
-                elif ln.cap[side] == 'square' and token == 'square':
+                elif own[side] == 'square':
                     pts[-side] = tuple(np.array(p) + J._out(pts, side, 0.5) * r)
         if any(ln.taper):
             d, tips = D.tapered(LineString(pts), tokens, ln.stroke, ln.taper)

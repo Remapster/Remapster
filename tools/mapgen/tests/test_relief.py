@@ -1,6 +1,7 @@
 """relief.py (SPEC 39): the edge of natural ground, the shadow at drops, open line ends, and how compose draws them."""
 import copy
 import os
+import re
 import unittest
 
 import numpy as np
@@ -225,6 +226,18 @@ class Ends(unittest.TestCase):
         for tip in tips:
             g = shapely.Polygon(SR.element_rings(compose.fragment(f'<path d="{tip}"/>')[0])[0][0]).buffer(0)
             self.assertAlmostEqual(g.bounds[2] - g.bounds[0], far, delta=0.1)
+
+    def test_no_step_where_the_taper_begins(self):
+        """18/0, 101/0: the cap of the line's middle stood out over the narrowing tip on both sides."""
+        from tools.mapgen import joints
+        for stroke, far_end in (('wall_built', 'square'), ('wall', 'round')):
+            for taper in ((True, True), (True, False)):
+                ln = joints.Line('a', [(0, 0), (40, 0)], stroke, TOKENS, taper=taper)
+                d, style, fill, _ = compose.straight([ln], TOKENS)
+                self.assertEqual(style, 'stroke-linecap:butt')
+                ends = [float(p.split(',')[0]) for p in re.findall(r'[ML]([-\d.,]+)', d)]
+                self.assertEqual(max(ends) > 40, taper == (True, False) and far_end == 'square')      # the other end keeps its own
+                self.assertEqual(' a' in fill, taper == (True, False) and far_end == 'round')
 
 
 class Composed(unittest.TestCase):
