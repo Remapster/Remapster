@@ -1,4 +1,10 @@
-# Decorator, map 4/2, round r0
+# Decorator, map 4/2
+
+## By hand, 2026-12-27
+
+The ferry at the pier and its gangway are taken out, as Akaden asked: ships are not drawn on the map; the addon shows them live. Water shows there now, and the pier stays open at its north end. What the sections below say of the ferry no longer holds.
+
+## Round r0
 
 No remarks and no findings to answer.
 
