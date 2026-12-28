@@ -47,6 +47,29 @@ class PassageTests(unittest.TestCase):
         k = 4
         self.assertAlmostEqual(im[int(70 * k), int(299 * k)], im[int(200 * k), int(408 * k)], delta=2)       # nothing at its end
 
+    def test_the_light_border_of_a_red_arrow_takes_nothing_from_a_line(self):
+        """L-06, E-09 (68/2, 195/16): the walls and the ledge beside it keep their ink, the ground gets the light, the red stays on top."""
+        ledge = SIDES + '<path id="ledge" class="rm-m-wall_built" d="M120,20 L120,120"/>'
+        arrow = '<g transform="translate(4 0)" opacity="0.99"><use id="arrow" href="#rm-one-way" x="105" y="65" width="28" height="10"/></g>'
+        _, bare = self.map(OPEN.replace(SIDES, ledge))
+        root, im = self.map(OPEN.replace(SIDES, ledge), arrow)
+        self.assertEqual(by_id(root, 'steps.gen')[0].get('id'), 'steps.gen.light')
+        self.assertEqual(self.arrows(root, 'steps.gen.light'), ['#rm-one-way.light'])
+        self.assertEqual(self.arrows(root, 'decorations.gen'), ['#rm-one-way'])
+        line = lambda a, y: a[int(y * 4), 478:482].min()
+        for y in (66.5, 73):                      # just beside the shaft
+            self.assertLessEqual(abs(line(im, y) - line(bare, y)), 1, y)
+        self.assertGreater((im - bare)[240:320, 420:460].max(), 5)         # the ground beside the red gets the light
+
+    def test_a_hidden_arrow_has_no_light(self):
+        self.repo.settings(hidden=['arrow'])
+        root, _ = self.map(things='<use id="arrow" href="#rm-one-way" x="105" y="65" width="28" height="10"/>')
+        self.assertIsNone(by_id(root, 'steps.gen.light'))
+
+    @staticmethod
+    def arrows(root, i):
+        return [e.get('href') for e in by_id(root, i).iter() if (e.get('href') or '').startswith('#rm-one-way')]
+
     def test_lighter_lines_lie_under_the_walls(self):
         """W-04: whoever drew them; what lies on a building's gold stays there, its outline on top."""
         fine = ('<path id="fine" class="rm-m-detail" d="M100,10 L100,30"/><path id="tunnel" class="rm-m-trail" d="M60,110 L60,130"/>'

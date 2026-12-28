@@ -177,6 +177,7 @@ COVERED_OPACITY = '0.75'   # of the sides of a covered way past an exit, as the 
 WAY_SNAP = 2.5             # map units (10 px): the side of a way past an exit goes on from the end of a wall this near
 WAY_BLEND = 6.0            # map units: over this length it moves over to where that wall ends
 PAST_GRID = 0.5            # map units: a line that ends no farther than this outside the grid ends at its outer line
+LIGHT_BORDER = 'rm-c-one_way_light'        # the class of the group in a stencil that lightens what is under it
 HAND_HEAD = 5.0            # map units: a hand-drawn arrowhead is no longer than this
 
 
@@ -1685,6 +1686,40 @@ def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
             e.addnext(line)
         e.set('mask', 'url(#rm-halo)')
     return len(uses), V.Shade(1 - (paper(uses) if labels else taken), HALO_GRID) if uses and addon else None
+
+
+def light_under(root, hidden=()):
+    """The light border of the red arrows lightens the ground and no line (style guide L-06, E-09): it leaves their
+    symbols and goes into `steps.gen.light`, over floor, water and shades and under every line; the red stays where it
+    is. What is `hidden` has none. How many."""
+    defs, uses = root.find('svg:defs', NS), []
+    for symbol in defs.findall('svg:symbol', NS):
+        if not any(LIGHT_BORDER in cls_of(g) for g in symbol):
+            continue
+        light = copy.deepcopy(symbol)
+        light.set('id', symbol.get('id') + '.light')
+        for own, out in ((symbol, True), (light, False)):
+            for g in [g for g in own if (LIGHT_BORDER in cls_of(g)) == out]:
+                own.remove(g)
+        uses += [(u, light.get('id')) for gid in ('decorations.gen', 'buildings.gen')
+                 for u in by_id(root, gid).iter(f'{SVG}use')
+                 if (u.get('href') or u.get(SR.XLINK)) == f'#{symbol.get("id")}'
+                 and not any(a.get('id') in hidden for a in (u, *u.iterancestors()))]
+        symbol.addnext(light)
+    if not uses:
+        return 0
+    group = etree.Element(f'{SVG}g', id='steps.gen.light')
+    by_id(root, 'steps.gen').insert(0, group)
+    for use, name in uses:
+        own = {k: v for k, v in use.attrib.items() if k in ('x', 'y', 'width', 'height', 'transform', 'opacity')}
+        new = etree.Element(use.tag, own, href=f'#{name}')
+        for a in use.iterancestors():             # the groups round it, as far as they change its place or strength
+            if marks := {k: v for k, v in a.attrib.items() if k in ('transform', 'opacity')}:
+                around = etree.Element(a.tag, marks)
+                around.append(new)
+                new = around
+        group.append(new)
+    return len(uses)
 
 
 def fade_unreached(root, tokens):
@@ -3332,6 +3367,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     tinted = tinted_labels(root, texts, tokens) if texts else []
     halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
     glow_labels(root, tokens, tinted, glows)
+    light_under(root, hidden)
     place_live(root, live)                        # last: nothing else may know of them
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
