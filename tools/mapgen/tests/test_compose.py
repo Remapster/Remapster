@@ -795,6 +795,16 @@ class ComposeTests(unittest.TestCase):
         inside[0, 2] = False
         self.assertEqual(compose.cliffs(h, inside, 1.0)[:, 2].tolist(), [False, True, False])
 
+    def test_a_small_jump_where_heights_are_missing_is_no_cliff(self):
+        """205/16, 205/17: on a slope with gaps in its heights the nearest ones meet in jumps, and the tone's edge was ragged."""
+        inside, sure = np.ones((3, 6), bool), np.ones((3, 6), bool)
+        sure[:, 2:4] = False
+        jump = lambda up: np.tile([0.0, 0, 0, up, up, up], (3, 1))
+        found = lambda up, sure: compose.sure_cliffs(jump(up), inside, sure, 1.0, 5.0).any()
+        self.assertFalse(found(3.0, sure))
+        self.assertTrue(found(3.0, inside))                                 # measured on both sides
+        self.assertTrue(found(8.0, sure))                                   # so high, it is one all the same
+
     def test_field(self):
         """A 6-yalm natural drop in a field: the natural wall wobbled, and no light on slopes (H-03)."""
         b = self.repo.bundle(FIELD, {0: street(lambda x, y: np.where(y < 70, 6.0, 0.0))}, theme='field')

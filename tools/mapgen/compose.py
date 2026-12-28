@@ -933,6 +933,12 @@ def cliffs(h, inside, climb):
     return out
 
 
+def sure_cliffs(h, inside, sure, climb, least):
+    """`cliffs` of `h`, in which the nearest height stands where one is missing: out there, off `sure`, a jump smaller than
+    `least` is no drop but where two filled parts of a slope meet (205/16, 205/17)."""
+    return cliffs(h, inside, max(climb, least)) | cliffs(h, inside & sure, climb)
+
+
 def level_bands(bands, h, inside, cliff, small, flat):
     """The steps of the levels in a region: its connected parts of one step that cross no cliff, have at least `small`
     pixels and whose heights lie within `flat` (10th to 90th percentile). A slope's steps are not flat; a deck, a
@@ -1142,7 +1148,9 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             h[win][inside] = filled[inside]      # holes and the pixels beside walls: the nearest height in the region
             raw[win][inside] = b
             levels = False
-            cliff = cliffs(filled, inside, climb) if town else None
+            cliff = None
+            if town:
+                cliff = sure_cliffs(filled, inside, known[win] | grow(apart, 3 * Y * size / 512), climb, heights.step() / 3)
             if split or (town and cliff.any()):
                 small = MIN_PATCH * (Y * size / 512) ** 2
                 if town:                         # else a step's edge follows every bump, and the rise along the walls
