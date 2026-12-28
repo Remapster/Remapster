@@ -3327,7 +3327,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     beside = [ln for el in decor.get('decorations', []) for sub in el.iter() if isinstance(sub.tag, str) and id(sub) not in shore      # kerbs, garden edges
               and etree.QName(sub).localname in SR.SHAPES and any(c.startswith('rm-m-') for c in cls_of(sub))
               for ln in SR.lines_of(SR.element_rings(sub))]
-    tapers = RL.open_ends(drawing.lines('walls') + coast + land, others, floor_all, frame, tokens, beside, shapely.union_all([way for way, _ in exits]))
+    tapers = RL.open_ends(drawing.lines('walls') + coast + land, others, floor_all, frame, tokens, beside,
+                          shows(drawing, 'rm-f-floor_field').difference(shapely.union_all([way.buffer(LINE_NEAR) for way, _ in exits])))
     lines = drawn_lines(drawing, decor, coast, land, tapers, frame, tokens)
     place_drawing(root, drawing, tokens, walls, lines)
     for el, _ in coast + land:

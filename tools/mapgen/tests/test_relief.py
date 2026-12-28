@@ -137,10 +137,10 @@ class Drops(unittest.TestCase):
 class Ends(unittest.TestCase):
     FLOOR = box(20, 20, 220, 120)
 
-    def ends(self, walls, others=(), beside=(), kind='dungeon', ways=Polygon()):
+    def ends(self, walls, others=(), beside=(), wild=Polygon()):
         """{id: (start, end)} of the open ends of [(id, class, [points])]."""
         els = [(compose.fragment(f'<path id="{i}" class="{c}"/>')[0], [LineString(p)]) for i, c, p in walls]
-        got = relief.open_ends(els, list(others), self.FLOOR, {'s': 1.0, 'params': {'theme_kind': kind}}, TOKENS, beside, ways)
+        got = relief.open_ends(els, list(others), self.FLOOR, {'s': 1.0}, TOKENS, beside, wild)
         return {el.get('id'): got.get((id(el), 0), (False, False)) for el, _ in els}
 
     def test_open_and_joined(self):
@@ -166,7 +166,7 @@ class Ends(unittest.TestCase):
         w = 'rm-m-wall_built'
         for b, far in (([(106, 72), (106, 110)], 'corner'), ([(40, 78), (100, 78)], 'side by side'), ([(40, 82), (100, 82)], '231, 12 yalm wide'), ([(109, 78), (150, 110)], 'splayed'),
                        ([(115, 72), (115, 110)], 'a wide gate one of them faces')):
-            got = self.ends([('a', w, [(40, 70), (100, 70)]), ('b', w, b)], kind='town')
+            got = self.ends([('a', w, [(40, 70), (100, 70)]), ('b', w, b)])
             near = 0 if b[0][0] >= 100 else 1
             self.assertEqual((got['a'][1], got['b'][near]), (False, False), far)
             self.assertEqual((got['a'][0], got['b'][1 - near]), (True, True) if near == 0 else (False, False), far)
@@ -182,19 +182,18 @@ class Ends(unittest.TestCase):
         self.assertEqual(self.ends(wall, [LineString([(106, 60), (106, 80)])])['a'], (True, False))
 
     def test_a_far_line_is_no_door(self):
-        """W-10 (251/1, 274/1, 61/0): the end of a ledge that points at the far wall of a hall tapers. In a town it is a gate or a stair."""
+        """W-10 (61/0, 184/2): the end of a wall on natural ground that points at a far line tapers. On laid floor it is a gate or a stair (234)."""
         wall, far = [('a', 'rm-m-wall_built', [(40, 70), (100, 70)])], [LineString([(114, 60), (114, 80)])]
-        self.assertEqual(self.ends(wall, far)['a'], (True, True))
-        self.assertEqual(self.ends(wall, far, kind='town')['a'], (True, False))
-        self.assertEqual(self.ends(wall, far, ways=box(80, 70, 100, 80))['a'], (True, False))          # the side of a way fades out
+        self.assertEqual(self.ends(wall, far, wild=self.FLOOR)['a'], (True, True))
+        self.assertEqual(self.ends(wall, far)['a'], (True, False))
 
     def test_the_walls_of_a_ruin(self):
         """18/0, 20/0, 22/0: short pieces that stand free on the floor taper, though others end 12 yalm away."""
         w = 'rm-m-wall_built'
         ruin = [('a', w, [(60, 70), (80, 70)]), ('b', w, [(92, 70), (110, 70)])]
-        self.assertEqual(self.ends(ruin), {'a': (True, True), 'b': (True, True)})
-        self.assertEqual(self.ends(ruin, kind='town'), {'a': (True, False), 'b': (False, True)})
-        self.assertEqual(self.ends([ruin[0], ('b', w, [(85, 70), (110, 70)])]), {'a': (True, False), 'b': (False, True)})     # a door
+        self.assertEqual(self.ends(ruin, wild=self.FLOOR), {'a': (True, True), 'b': (True, True)})
+        self.assertEqual(self.ends(ruin), {'a': (True, False), 'b': (False, True)})
+        self.assertEqual(self.ends([ruin[0], ('b', w, [(85, 70), (110, 70)])], wild=self.FLOOR), {'a': (True, False), 'b': (False, True)})     # a door
 
     def test_a_built_wall_at_an_exit(self):
         got = self.ends([('a', 'rm-m-wall_built', [(200, 60), (220, 60)]), ('n', 'rm-m-wall', [(200, 90), (220, 90)])])

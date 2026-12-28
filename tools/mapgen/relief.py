@@ -260,17 +260,16 @@ def reach(free, whose, far):
 
 # ---- line ends -------------------------------------------------------------------------------------------------------
 
-def open_ends(walls, others, floor, frame, tokens, beside=(), ways=Polygon()):
+def open_ends(walls, others, floor, frame, tokens, beside=(), wild=Polygon()):
     """{(id of a wall's element, number of its line): (its start, its end)}: whether each end of a wall is in the open and
     tapers (`taper` in the tokens). `walls`: [(element, [LineString])]; `others`: every other drawn line that a wall can
     meet or that can be the other side of an opening; `beside`: lines it can only meet, such as a kerb;
-    `ways`: those past the exits, whose sides fade out."""
+    `wild`: the natural ground that shows. A built wall on it is a ruin or a ledge, on laid floor part of a building."""
     t = tokens['taper']
     k = tokens['units']['px_per_map_unit']
     join, gap = t['join_px'] / k, max(t['opening_yalm'] * frame['s'], 4 * t['join_px'] / k)
-    town = frame.get('params', {}).get('theme_kind') == 'town'      # there it is mostly the side of a stair or a gate
-    door, near = t['door_yalm'] * frame['s'], gap if town else max(t['line_yalm'] * frame['s'], 2 * join)
-    line = lambda end: gap if end.distance(ways) <= join else near
+    door, near = t['door_yalm'] * frame['s'], max(t['line_yalm'] * frame['s'], 2 * join)
+    line = lambda end: near if wild.contains(end) else gap
     mine = [(el, i, ln) for el, lns in walls for i, ln in enumerate(lns) if ln.length > 0]
     every = np.array([ln for _, _, ln in mine] + [ln for ln in others if ln.length > 0], dtype=object)
     met = np.array([*every, *(ln for ln in beside if ln.length > 0)], dtype=object)
@@ -288,10 +287,9 @@ def open_ends(walls, others, floor, frame, tokens, beside=(), ways=Polygon()):
             free[n, side] = end
             if 'rm-m-wall' not in CO.cls_of(el):
                 built[n, side] = end
-    # a short piece of wall that stands free on the floor is a ruin's: only what is as near as a door's other side counts
-    piece = {n for n, side in built if not town and (n, 1 - side) in built
-             and mine[n][2].length < t['piece_yalm'] * frame['s'] and mine[n][2].distance(rim) > join
-             and not mine[n][2].distance(ways) <= join}
+    # a short piece of wall that stands free on natural ground is a ruin's: only what is as near as a door's other side counts
+    piece = {n for n, side in built if (n, 1 - side) in built and mine[n][2].length < t['piece_yalm'] * frame['s']
+             and mine[n][2].distance(rim) > join and wild.contains(mine[n][2])}
     kept = set()
     for (n, side), end in built.items():
         view = ahead(mine[n][2], side, gap)
