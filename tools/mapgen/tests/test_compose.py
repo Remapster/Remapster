@@ -1013,6 +1013,14 @@ class ComposeTests(unittest.TestCase):
         with mock.patch('tools.mapgen.overhead.shares', side_effect=lambda b, w, *a: list(share)[:len(w)]):
             return self.fade_of(draw, theme=theme)[0]
 
+    def test_a_wall_that_goes_on_past_a_way_does_not_fade_with_it(self):
+        """9/14: the stairs lead along the hall's wall, which has no gap where they have faded out."""
+        for to, whole in ((360, True), (300, False)):
+            root = self.exit_of(walls=f'<path id="hall" class="rm-m-wall_built" d="M220,60 L{to},60"/>')
+            fade = by_id(root, 'rm-way-fade').find(f'{{{compose.NS["svg"]}}}image')
+            self.assertLess(grey_at(fade, 298, 70), 5)
+            self.assertEqual(grey_at(fade, 298, 60) > 250, whole, to)
+
     def test_a_way_past_an_exit_has_the_walls_going_on_and_fades_out(self):
         """E-04, Spalose, sixth round: its sides are the walls of the exit going on, one line with them, none across the
         far end or where a wall is drawn; the fill, the lines and the walls beside it fade out at the end, and the

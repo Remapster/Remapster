@@ -168,6 +168,7 @@ PAPER_NEAR = 3            # levels of luminance of 255: ground this little darke
 HALO_GRID = 2048          # px: the mask of the paper round the symbols
 WAY_BEHIND = 2.0          # map units: floor beside a way behind a wall of its own is not where it starts, when that makes any part of it this much nearer
 WAY_WALL = 0.625          # map units: about half a wall's line, which stands on the edge of that floor
+WAY_ON = 8.0              # map units: a wall that goes on for longer than this past the end of a way is not only its side
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_GRID = 1024         # px: the grid of the smooth tone in the open
 TONE_EVEN = 2.0          # yalm: over this the heights of a town or dungeon are evened out before they are parted in steps
@@ -2383,6 +2384,8 @@ def ways(drawing, floor, walls, frame, tokens):
         rim = ndimage.distance_transform_edt(~ok) <= WAY_RIM * WAY_GRID / 512
         grey = nearest(grey, ok, rim & ~at)                        # on the lines beside it, not on the floor's
         grey[at] = 1
+        for ln in walls_past(way, walls, away, win, end):          # a wall of the map that goes on: no side of the way alone
+            grey[poly_part(ln.buffer(0.4), WAY_GRID, win)[1]] = 1           # its ink, no floor beside it
         fades.append((win, np.rint(grey * 255).astype(np.uint8)))
         line = way.boundary.difference(ground).difference(drawn)
         line = shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line
@@ -2395,6 +2398,20 @@ def ways(drawing, floor, walls, frame, tokens):
 
 def way_near(frame):
     return max(0.5 * frame['s'], LINE_NEAR)
+
+
+def walls_past(way, walls, away, win, end):
+    """The drawn walls beside a way that run on for more than WAY_ON past the place `end` where it has faded out (`away`, see
+    outward): the wall of a hall that the way leads into, say (9/14)."""
+    rim, out = way.buffer(WAY_RIM), []
+    for ln in walls:
+        on = ln.difference(rim) if ln.intersects(rim) else None
+        for part in getattr(on, 'geoms', [on]) if on is not None and not on.is_empty else ():
+            for x, y in (part.coords[0], part.coords[-1]) if part.length > WAY_ON else ():
+                r, c = int(y * WAY_GRID / 512) - win[0].start, int(x * WAY_GRID / 512) - win[1].start
+                if Point(x, y).distance(rim) < 0.1 and 0 <= r < away.shape[0] and 0 <= c < away.shape[1] and away[r, c] >= end:
+                    out.append(ln)
+    return out
 
 
 def turns_away(way, walls, ground, near, away, win):
@@ -3310,7 +3327,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     beside = [ln for el in decor.get('decorations', []) for sub in el.iter() if isinstance(sub.tag, str) and id(sub) not in shore      # kerbs, garden edges
               and etree.QName(sub).localname in SR.SHAPES and any(c.startswith('rm-m-') for c in cls_of(sub))
               for ln in SR.lines_of(SR.element_rings(sub))]
-    tapers = RL.open_ends(drawing.lines('walls') + coast + land, others, floor_all, frame, tokens, beside)
+    tapers = RL.open_ends(drawing.lines('walls') + coast + land, others, floor_all, frame, tokens, beside, shapely.union_all([way for way, _ in exits]))
     lines = drawn_lines(drawing, decor, coast, land, tapers, frame, tokens)
     place_drawing(root, drawing, tokens, walls, lines)
     for el, _ in coast + land:

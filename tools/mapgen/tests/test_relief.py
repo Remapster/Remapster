@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 import shapely
-from shapely.geometry import LineString, box
+from shapely.geometry import LineString, Polygon, box
 
 from .. import compose, draw, relief
 from .. import svgread as SR
@@ -137,10 +137,10 @@ class Drops(unittest.TestCase):
 class Ends(unittest.TestCase):
     FLOOR = box(20, 20, 220, 120)
 
-    def ends(self, walls, others=(), beside=(), kind='dungeon'):
+    def ends(self, walls, others=(), beside=(), kind='dungeon', ways=Polygon()):
         """{id: (start, end)} of the open ends of [(id, class, [points])]."""
         els = [(compose.fragment(f'<path id="{i}" class="{c}"/>')[0], [LineString(p)]) for i, c, p in walls]
-        got = relief.open_ends(els, list(others), self.FLOOR, {'s': 1.0, 'params': {'theme_kind': kind}}, TOKENS, beside)
+        got = relief.open_ends(els, list(others), self.FLOOR, {'s': 1.0, 'params': {'theme_kind': kind}}, TOKENS, beside, ways)
         return {el.get('id'): got.get((id(el), 0), (False, False)) for el, _ in els}
 
     def test_open_and_joined(self):
@@ -186,6 +186,7 @@ class Ends(unittest.TestCase):
         wall, far = [('a', 'rm-m-wall_built', [(40, 70), (100, 70)])], [LineString([(114, 60), (114, 80)])]
         self.assertEqual(self.ends(wall, far)['a'], (True, True))
         self.assertEqual(self.ends(wall, far, kind='town')['a'], (True, False))
+        self.assertEqual(self.ends(wall, far, ways=box(80, 70, 100, 80))['a'], (True, False))          # the side of a way fades out
 
     def test_the_walls_of_a_ruin(self):
         """18/0, 20/0, 22/0: short pieces that stand free on the floor taper, though others end 12 yalm away."""
