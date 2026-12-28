@@ -31,10 +31,13 @@ const LINGERS: f32 = 0.2;
 
 const MIDDLE: [f32; 2] = [UNITS / 2.0; 2];
 
+/// Where every map of the player's opens.
+const OPENS: Look = Look::Player { middle: false };
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Look {
-    /// At the player, on whichever map that is.
-    Player,
+    /// At the player, on whichever map that is. `middle`: they are in the middle of the window. Else they are only in the window, with as much as it can hold of what is drawn.
+    Player { middle: bool },
     /// At a place of a map, in map units.
     Place(MapId, [f32; 2]),
 }
@@ -118,7 +121,7 @@ impl Default for Full {
         Self {
             open: false,
             pinned: false,
-            look: Look::Player,
+            look: OPENS,
             // The first frame sets the limits, and then what the map needs.
             zoom: Zoom::new(1.0, 1.0, 1.0),
             opened: None,
@@ -164,7 +167,7 @@ impl Full {
 
     /// False while `centre` would change nothing.
     pub fn can_centre(&self) -> bool {
-        self.look != Look::Player || self.can_go_back()
+        self.look != Look::Player { middle: true }
     }
 
     /// How strongly "No map yet" shows, 0 to 1.
@@ -213,16 +216,28 @@ impl Full {
         self.shown = None;
     }
 
-    pub fn centre(&mut self) {
+    /// To the player, at the same zoom. `home` is their map.
+    pub fn centre(&mut self, home: Option<MapId>) {
         self.release();
-        self.history.clear();
-        self.chosen = false;
-        self.follow();
+        // Not by what shows: the line of a command in chat hides that.
+        if matches!(self.look, Look::Place(map, _) if Some(map) != home) {
+            self.remember();
+        }
+        self.chosen = true;
+        self.follow(true);
     }
 
     /// Glides to the player when the map stays the same one; `frame` knows.
-    fn follow(&mut self) {
-        (self.look, self.fixed, self.joining) = (Look::Player, None, true);
+    fn follow(&mut self, middle: bool) {
+        (self.look, self.fixed, self.joining) = (Look::Player { middle }, None, true);
+    }
+
+    /// The way back leads to what shows now.
+    fn remember(&mut self) {
+        if self.history.len() == HISTORY {
+            self.history.pop_front();
+        }
+        self.history.push_back(self.step());
     }
 
     /// Shows a map, all that is drawn on it; `None` when there is no such map yet. `home` is the player's.
@@ -238,12 +253,9 @@ impl Full {
             return;
         }
         self.release();
-        if self.history.len() == HISTORY {
-            self.history.pop_front();
-        }
-        self.history.push_back(self.step());
+        self.remember();
         // `frame` finds the place, as it does for every map that opens.
-        self.look = if Some(map) == home { Look::Player } else { Look::Place(map, MIDDLE) };
+        self.look = if Some(map) == home { OPENS } else { Look::Place(map, MIDDLE) };
         (self.fixed, self.joining, self.said, self.chosen) = (None, false, 0.0, false);
     }
 
@@ -310,13 +322,13 @@ impl Full {
             return;
         }
         let looked = self.look;
-        let off = at[0] - window.knob(self.zoom.share())[0];
+        let off = at[1] - window.knob(self.zoom.share())[1];
         // Anywhere else on its line the knob comes to the mouse.
         let off = if off.abs() < window.knob_size() / 2.0 { off } else { 0.0 };
         self.held = Some(Held { hold, before: self.number, from: at, moved: false, looked, off });
         match hold {
             Hold::Map => self.fix(at),
-            Hold::Move(_) | Hold::Corner(..) | Hold::Part(_) | Hold::Pin => self.held = None,
+            Hold::Move(_) | Hold::Corner(..) | Hold::Part(_) | Hold::Pin | Hold::List => self.held = None,
             Hold::Zoom => {
                 self.fixed = None;
                 self.drag(at, window);
@@ -342,9 +354,9 @@ impl Full {
             }
             Hold::Zoom => {
                 self.chosen = true;
-                self.zoom.jump_to_share(window.share(at[0] - held.off));
+                self.zoom.jump_to_share(window.share(at[1] - held.off));
             }
-            Hold::Move(_) | Hold::Corner(..) | Hold::Part(_) | Hold::Pin => {}
+            Hold::Move(_) | Hold::Corner(..) | Hold::Part(_) | Hold::Pin | Hold::List => {}
         }
     }
 
@@ -353,9 +365,9 @@ impl Full {
         if let Some(held) = self.held.take()
             && held.hold == Hold::Map
             && !held.moved
-            && held.looked == Look::Player
+            && let Look::Player { middle } = held.looked
         {
-            self.follow();
+            self.follow(middle);
         }
     }
 
@@ -376,7 +388,7 @@ impl Full {
         {
             self.release();
             let before = self.history.pop_back();
-            self.step_back(before.unwrap_or(Step { look: Look::Player, ..self.step() }));
+            self.step_back(before.unwrap_or(Step { look: OPENS, ..self.step() }));
             self.said = SAID;
         }
 
@@ -392,7 +404,7 @@ impl Full {
 
         let before = self.shown.take();
         let map = match self.look {
-            Look::Player => player.map(|(map, _)| map),
+            Look::Player { .. } => player.map(|(map, _)| map),
             Look::Place(map, _) => Some(map),
         };
         let Some((map, drawn)) = map.and_then(|map| Some((map, there(map)?))) else {
@@ -404,11 +416,27 @@ impl Full {
             self.zoom.jump(opening(window, drawn));
         }
         let zoom = self.zoom.advance(seconds) * window.scale;
-        let last = before.filter(|(shown, _)| *shown == map).map(|(_, view)| view.at);
+        let before = before.filter(|(shown, _)| *shown == map).map(|(_, view)| view);
+        let last = before.map(|view| view.at);
         let middle = window.map.middle();
+        // A map that is smaller than the window stays inside it, a larger one fills it, both but for the slack.
+        let far = |zoom: f32| [w, h].map(|side| ((side - UNITS * zoom).abs() / 2.0 + SLACK * w.min(h)) / zoom);
+        // With the player in the middle it can be farther out. From there it goes on without a jump, and not farther.
+        let out = before.map_or([0.0; 2], |view| {
+            let far = far(view.pixels_per_unit);
+            [0, 1].map(|i| ((view.at[i] - MIDDLE[i]).abs() - far[i]).max(0.0))
+        });
+        let near = |at: [f32; 2]| {
+            let far = far(zoom);
+            [0, 1].map(|i| at[i].clamp(MIDDLE[i] - far[i] - out[i], MIDDLE[i] + far[i] + out[i]))
+        };
         let at = match self.look {
-            Look::Player => {
-                let to = framed(window, zoom, drawn, player.and_then(|(_, at)| at).or(last));
+            Look::Player { middle } => {
+                let player = player.and_then(|(_, at)| at).or(last);
+                let to = match player.filter(|at| middle && finite(*at)) {
+                    Some(at) => at.map(|v| v.clamp(0.0, UNITS)),
+                    None => framed(window, zoom, drawn, player),
+                };
                 self.joined(last, to, seconds, zoom)
             }
             Look::Place(_, at) => {
@@ -424,9 +452,7 @@ impl Full {
                     Some(f) => [0, 1].map(|i| f.units[i] - (f.screen[i] - middle[i]) / zoom),
                     None => at,
                 };
-                // A map that is smaller than the window stays inside it, a larger one fills it, both but for the slack.
-                let far = [w, h].map(|side| ((side - UNITS * zoom).abs() / 2.0 + SLACK * w.min(h)) / zoom);
-                let at = [0, 1].map(|i| at[i].clamp(MIDDLE[i] - far[i], MIDDLE[i] + far[i]));
+                let at = near(at);
                 self.look = Look::Place(map, at);
                 at
             }

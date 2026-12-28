@@ -103,6 +103,12 @@ impl Player {
         self.hits.full != Full::Hidden
     }
 
+    /// What can be chosen in the list that is open, without the parts of the title.
+    fn choices(&self) -> Vec<Action> {
+        let menu = self.hits.menu.expect("nothing is open");
+        self.hits.choices.iter().filter(|c| menu.has(c.area.middle)).map(|c| c.does).collect()
+    }
+
     fn does(&self, action: Action) -> bool {
         self.hits.buttons.iter().any(|b| b.does == action)
     }
@@ -306,9 +312,11 @@ fn every_way_to_a_map_opens_it_the_same_and_back_finds_the_old_view() {
     same(p.view(), (JEUNO, [256.0; 2], p.window().h / 512.0));
     p.after(Action::Back);
     same(p.view(), opened(1));
-    // To the player from elsewhere.
-    p.after(Action::ZoomIn).after(Action::Centre);
-    same(p.view(), opened(0));
+    // To the player from elsewhere: they are in the middle, as near as it was.
+    p.after(Action::ZoomIn);
+    let zoom = p.view().2;
+    p.after(Action::Centre);
+    same(p.view(), (corner, [230.0, 310.0], zoom));
 }
 
 #[test]
@@ -523,6 +531,8 @@ fn it_follows_until_it_is_dragged_and_the_button_takes_it_back() {
     let mut p = Player::new(SCREEN, 0.0, 0.0);
     (0..4).for_each(|_| p.act(Action::ZoomIn));
     p.settle();
+    assert!(p.does(Action::Centre), "it can follow without having the player in the middle");
+    p.after(Action::Centre);
     assert!(!p.does(Action::Centre), "it is there already");
     p.now.at = World { east: 100.0, north: 60.0, height: 0.0 };
     p.frame();
@@ -548,14 +558,60 @@ fn it_follows_until_it_is_dragged_and_the_button_takes_it_back() {
     }
     near(p.view().1, [196.0, 226.0], 0.1);
     assert!((p.view().2 / there.2 - 1.0).abs() < 1e-4);
-    // From another map it goes back to the player's and forgets the way.
+    // From another map it goes to the player's, and Back leads from there to that one.
     p.after(Action::Go(JEUNO)).after(Action::Go(UPSTAIRS)).after(Action::Centre);
     assert_eq!(p.view().0, HERE);
-    assert!(!p.does(Action::Back) && !p.does(Action::Centre));
+    assert!(p.does(Action::Back) && !p.does(Action::Centre));
+    p.after(Action::Back);
+    assert_eq!(p.view().0, UPSTAIRS);
+    p.after(Action::Centre);
     // The player takes the stairs, and the map with them.
     p.now.map = Some(1);
     p.settle();
     assert_eq!(p.view().0, UPSTAIRS);
+}
+
+#[test]
+fn the_button_puts_the_player_in_the_middle_at_every_zoom_and_nothing_jumps_after_it() {
+    for zooms in [0, 2, 5] {
+        // In a corner of the map, where it could not be dragged so far.
+        let mut p = Player::new(SCREEN, 480.0, -480.0);
+        (0..zooms).for_each(|_| p.act(Action::ZoomIn));
+        p.after(Action::Centre);
+        let (_, at, scale) = p.view();
+        near(at, [496.0, 496.0], 0.1);
+        let m = p.middle();
+        p.now.mouse = Some(m);
+        p.act(Action::Hold(Hold::Map, m));
+        for step in 1..=10 {
+            p.now.mouse = Some([m[0] + 4.0 * step as f32, m[1]]);
+            p.frame();
+            near(p.view().1, [496.0 - 4.0 * step as f32 / scale, 496.0], 0.1);
+        }
+        // The other way it does not go beyond where it was let in.
+        p.now.mouse = Some([m[0] - 3000.0, m[1] - 3000.0]);
+        p.frame();
+        assert!(p.view().1.iter().all(|v| *v < 512.0 + 260.0 / scale), "{:?}", p.view());
+        p.act(Action::Drop(m));
+        p.settle();
+        p.check();
+    }
+}
+
+#[test]
+fn a_command_in_chat_remembers_the_map_that_its_line_hides() {
+    for menu in [false, true] {
+        let mut p = Player::new(SCREEN, 0.0, 0.0);
+        p.after(Action::Go(JEUNO));
+        p.now.menu_open = menu;
+        p.frame();
+        p.act(Action::Centre);
+        p.now.menu_open = false;
+        p.settle();
+        assert_eq!(p.view().0, HERE);
+        p.after(Action::Back);
+        assert_eq!(p.view().0, JEUNO, "{menu}");
+    }
 }
 
 #[test]
@@ -599,22 +655,22 @@ fn the_knob_goes_with_the_mouse_from_end_to_end() {
     let mut p = Player::new(SCREEN, 0.0, 0.0);
     let bar = p.hits.holds[1].1;
     let fit = p.view().2;
-    // All the way out the knob is at the left end of its line; it is taken off its middle, and nothing jumps.
-    let knob = [bar.middle[0] - 61.0 + 5.0, bar.middle[1]];
+    // All the way out the knob is at the lower end of its line; it is taken off its middle, and nothing jumps.
+    let knob = [bar.middle[0], bar.middle[1] + 61.0 - 5.0];
     p.now.mouse = Some(knob);
     p.act(Action::Hold(Hold::Zoom, knob));
     p.frame();
     assert_eq!(p.view().2, fit);
     let mut last = fit;
-    for x in 1..=122 {
-        p.now.mouse = Some([knob[0] + x as f32, knob[1] + 300.0]);
+    for up in 1..=122 {
+        p.now.mouse = Some([knob[0] + 300.0, knob[1] - up as f32]);
         p.frame();
         let scale = p.view().2;
         assert!(scale > last && scale / last < 1.03, "{last} to {scale}");
         last = scale;
     }
     assert!((last - 16.0).abs() < 0.01, "{last}");
-    p.act(Action::Drop([0.0, 0.0]));
+    p.act(Action::Drop([0.0, 9999.0]));
     p.settle();
     assert_eq!(p.view().2, fit);
     // A click on the line brings the knob there: half way of 16 / fit.
@@ -783,7 +839,7 @@ fn nothing_opens_while_everything_hides() {
 fn what_can_be_clicked_in_each_state() {
     let mut p = Player::new(SCREEN, 0.0, 0.0);
     let switches = Layer::ALL.map(|l| Action::ToggleLayer(ViewKind::Full, l));
-    let always = [Action::TogglePin, Action::CloseFull, Action::ZoomIn, Action::ZoomOut];
+    let always = [Action::TogglePin, Action::CloseFull, Action::Settings, Action::List(Choose::Region)];
     // The last is the button for a widescan, which this game does not allow.
     let always = [&always[..], &switches, &[Action::Nothing]].concat();
     let does = |p: &Player| p.hits.buttons.iter().map(|b| b.does).collect::<Vec<_>>();
@@ -806,17 +862,34 @@ fn what_can_be_clicked_in_each_state() {
         }
         assert_eq!(p.hits.holds.iter().map(|h| h.0).collect::<Vec<_>>(), [Hold::Map, Hold::Zoom]);
     };
-    // The floor that shows needs no button. The last two are the map's exits.
-    let here = [Action::Go(UPSTAIRS), Action::Go(JEUNO), Action::GoZone(11)];
-    check(&p, &here);
-    p.after(Action::Go(UPSTAIRS));
-    check(&p, &[Action::Go(HERE), Action::Back, Action::Centre]);
-    p.after(Action::Go(JEUNO));
-    check(&p, &[Action::Back, Action::Centre, Action::Go(HERE)]);
-    p.after(Action::Centre);
-    check(&p, &here);
-    p.drag(Hold::Map, p.middle(), [50.0, 0.0]);
+    // Only a zone with several maps has a list of them. The last two are the map's exits.
+    let title = [Action::List(Choose::Zone(0)), Action::List(Choose::Map)];
+    let here = [&title[..], &[Action::Go(JEUNO), Action::GoZone(11)]].concat();
     check(&p, &[&here[..], &[Action::Centre]].concat());
+    p.after(Action::Go(UPSTAIRS));
+    check(&p, &[&title[..], &[Action::Back, Action::Centre]].concat());
+    p.after(Action::Go(JEUNO));
+    check(&p, &[Action::List(Choose::Zone(1)), Action::Back, Action::Centre, Action::Go(HERE)]);
+    p.after(Action::Centre);
+    check(&p, &[&here[..], &[Action::Back]].concat());
+    p.drag(Hold::Map, p.middle(), [50.0, 0.0]);
+    check(&p, &[&here[..], &[Action::Back, Action::Centre]].concat());
+}
+
+#[test]
+fn in_a_strip_without_room_no_button_lies_on_another_one() {
+    let look = PAPER.replacen("margin = 43", "margin = 300", 1);
+    assert_ne!(look, PAPER);
+    let mut p = Player::of(Game::new(&look), SCREEN, 0.0, 0.0);
+    p.after(Action::ToggleFull);
+    let strip: Vec<_> =
+        p.hits.buttons.iter().map(|b| rect(b.area)).filter(|r| r.x + r.w <= p.window().x + 1.0).collect();
+    assert!(strip.len() > 9, "{strip:?}");
+    for (n, a) in strip.iter().enumerate() {
+        for b in &strip[..n] {
+            assert!(a.x != b.x || a.y + a.h <= b.y + 1.0 || b.y + b.h <= a.y + 1.0, "{a:?} {b:?}");
+        }
+    }
 }
 
 #[test]
@@ -829,7 +902,7 @@ fn an_exit_is_only_where_it_can_be_seen() {
     let (mut cut, mut gone) = (0, 0);
     let m = p.middle();
     p.act(Action::Hold(Hold::Map, m));
-    // Over the whole window and past its edges: behind the strip, the header, the centre button and the slider.
+    // Over the whole window and past its edges: behind the strip and the header.
     for i in 0..60 * 35 {
         p.now.mouse = Some([m[0] - 1300.0 + 40.0 * (i % 60) as f32, m[1] - 400.0 + 40.0 * (i / 60) as f32]);
         p.frame();
@@ -840,7 +913,7 @@ fn an_exit_is_only_where_it_can_be_seen() {
         let w = p.window();
         assert!(e.x >= w.x && e.y >= w.y && e.x + e.w <= w.x + w.w && e.y + e.h <= w.y + w.h, "{e:?}");
         cut += usize::from(e.w < whole.w - 0.5 || e.h < whole.h - 0.5);
-        for b in p.hits.buttons.iter().filter(|b| matches!(b.does, Action::Centre | Action::ZoomIn)) {
+        for b in p.hits.buttons.iter().filter(|b| matches!(b.does, Action::Centre | Action::Settings)) {
             for (x, y) in [(0.01, 0.01), (0.99, 0.01), (0.01, 0.99), (0.99, 0.99), (0.5, 0.5)] {
                 assert!(!b.area.has([e.x + x * e.w, e.y + y * e.h]), "{e:?} lies on {b:?}");
             }
@@ -865,14 +938,14 @@ fn an_icon_says_where_it_leads_over_everything_on_the_map() {
     p.now.mouse = Some(icon);
     p.settle();
     assert!(said(&p));
-    // Not while the map is dragged, and not when a control lies there.
+    // Not while the map is dragged, and not behind the strip with the letters.
     p.act(Action::Hold(Hold::Map, icon));
     p.frame();
     assert!(!said(&p));
-    let slider = p.hits.holds[1].1.middle;
-    p.now.mouse = Some(slider);
+    let strip = [icon[0], p.window().y + 10.0];
+    p.now.mouse = Some(strip);
     p.frame();
-    p.act(Action::Drop(slider));
+    p.act(Action::Drop(strip));
     p.settle();
     assert!(!said(&p) && !p.does(Action::GoZone(11)));
 }
@@ -898,9 +971,9 @@ fn the_exits_come_for_the_last_map_however_fast_it_changes() {
     }
 }
 
-/// The names that were asked for last: the zone's and the map's.
-fn names(p: &Player) -> [String; 2] {
-    [0, 1].map(|i| match &p.g.wanted.labels.items[i] {
+/// The names that were asked for last: of the region, the zone and the map.
+fn names(p: &Player) -> [String; 3] {
+    [0, 1, 2].map(|i| match &p.g.wanted.labels.items[i] {
         Art::Text { text, .. } => text.clone(),
         _ => panic!("no text"),
     })
@@ -910,13 +983,17 @@ fn names(p: &Player) -> [String; 2] {
 fn another_map_draws_new_names_and_nothing_else_again() {
     let mut p = Player::closed(SCREEN, 0.0, 0.0);
     // Before it opens, so that they are there when it does; the labels only when it has.
-    assert_eq!((names(&p), p.g.wanted.data), (["Pso'Xja".into(), "Map 0".into()], None));
+    assert_eq!((names(&p), p.g.wanted.data), (["Fauregandi", "Pso'Xja", "Map 0"].map(String::from), None));
     let art = p.g.wanted.art.clone();
     let labels = |p: &Player| p.g.list.batches.iter().any(|b| b.tex == Tex::Labels);
     p.act(Action::ToggleFull);
     p.frame();
     assert!(labels(&p), "the first frame has no name");
-    for (map, want) in [(UPSTAIRS, ["Pso'Xja", "Map 1"]), (JEUNO, ["Jeuno", ""]), (HERE, ["Pso'Xja", "Map 0"])] {
+    for (map, want) in [
+        (UPSTAIRS, ["Fauregandi", "Pso'Xja", "Map 1"]),
+        (JEUNO, ["Jeuno", "Jeuno", ""]),
+        (HERE, ["Fauregandi", "Pso'Xja", "Map 0"]),
+    ] {
         p.act(Action::Go(map));
         p.frame();
         // Jeuno's name takes a moment; until then none shows, and never the wrong one.
@@ -940,12 +1017,12 @@ fn without_a_map_it_says_so() {
     p.settle();
     assert!(p.g.list.vertices.is_empty(), "the minimap hides");
     p.after(Action::ToggleFull);
-    assert_eq!(names(&p), ["Nowhere", ""]);
+    assert_eq!(names(&p), ["Jeuno", "Nowhere", ""]);
     assert!(p.is_open() && p.g.renderer.view(&p.g.list).is_none());
     assert!(p.g.wanted.map.is_none() && p.g.wanted.tiles.is_empty() && p.g.wanted.data.is_none());
     p.now.zone = 1234;
     p.settle();
-    assert_eq!(names(&p), ["Zone 1234", ""]);
+    assert_eq!(names(&p), ["", "Zone 1234", ""]);
     // From there to a map and back.
     p.after(Action::GoZone(10));
     assert_eq!(p.view().0, JEUNO);
@@ -954,7 +1031,9 @@ fn without_a_map_it_says_so() {
     // A floor without a map in a zone that has others: those can be chosen.
     (p.now.zone, p.now.map) = (9, Some(7));
     p.settle();
-    assert!(p.does(Action::Go(HERE)) && p.does(Action::Go(UPSTAIRS)));
+    assert_eq!(names(&p), ["Fauregandi", "Pso'Xja", "No map yet"]);
+    p.after(Action::List(Choose::Map));
+    assert_eq!(p.choices(), [Action::Go(HERE), Action::Go(UPSTAIRS)]);
     p.after(Action::Go(HERE)).check();
     assert_eq!(p.view().0, HERE);
 }
@@ -1062,8 +1141,8 @@ fn a_rough_day_with_the_full_map() {
             let screen = p.g.screen;
             let mut place = || [0, 1].map(|i| random(screen[i] as u64 + 200) as f32 - 100.0);
             let (a, b) = (place(), place());
-            let hold = [Hold::Map, Hold::Map, Hold::Zoom][random(3) as usize];
-            match random(64) {
+            let hold = [Hold::Map, Hold::Map, Hold::Zoom, Hold::List][random(4) as usize];
+            match random(70) {
                 0..4 => p.act(Action::ToggleFull),
                 4 => p.act(Action::CloseFull),
                 5 | 6 => p.act(Action::TogglePin),
@@ -1088,6 +1167,13 @@ fn a_rough_day_with_the_full_map() {
                 }
                 42 => p.g.screen = SCREENS[random(SCREENS.len() as u64) as usize],
                 43 => p.now.at.east = [f32::NAN, 1e30, 500.0, -80.0][random(4) as usize],
+                44..47 => {
+                    p.act(Action::List(
+                        [Choose::Region, Choose::Zone(random(4) as u16), Choose::Map][random(3) as usize],
+                    ));
+                }
+                47 => p.act(Action::Scroll { down: random(2) == 0 }),
+                48 => p.act(Action::Escape),
                 _ => p.now.mouse = [Some(b), Some(b), Some([f32::NAN, 0.0]), None][random(4) as usize],
             }
             p.now.number += random(2) as u32;

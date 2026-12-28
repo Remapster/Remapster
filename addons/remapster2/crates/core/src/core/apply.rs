@@ -51,7 +51,7 @@ impl Core {
         if self.me != me {
             self.open.close();
             self.full.close();
-            (self.menu, self.pins.window) = (None, None);
+            (self.menu, self.list, self.pins.window) = (None, None, None);
         }
         self.me = me;
     }

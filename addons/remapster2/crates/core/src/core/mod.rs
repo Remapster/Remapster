@@ -14,6 +14,7 @@ use crate::{
     edit::Edit,
     full::Full,
     input::Hits,
+    list::List,
     map_look::{Numbers, Tone},
     marks::Marks,
     menu::Menu,
@@ -98,6 +99,10 @@ pub struct Core {
     full: Full,
     /// The menu of a right click on the full map, or that of the minimap's layers.
     menu: Option<Menu>,
+    /// The list of a part of the title. While it is open no menu is.
+    list: Option<List>,
+    /// How many menus and lists were opened.
+    opened: u32,
     open: Open,
     /// The last frame of the full map had tiles, and with them names and dots.
     map_drawn: bool,
@@ -154,6 +159,7 @@ impl Core {
             Done::Index(index) => {
                 (self.index, self.indexed) = (index, true);
                 self.broken.clear();
+                self.list = None;
                 self.marks = Marks::new(&self.index);
                 // With the pictures of its markers.
                 self.ask_for_art(true);
@@ -253,8 +259,8 @@ impl Core {
 
     /// Where somebody arrives who goes to a zone: at the player, if they are there, or on its first map.
     fn first_map(&self, zone: u16) -> Option<MapId> {
-        let maps = self.index.zones.get(&zone)?.maps.keys().map(|map| MapId { zone, map: *map });
-        self.home().filter(|home| home.zone == zone).or_else(|| maps.into_iter().find(|id| self.can_draw(*id)))
+        let maps = || self.index.maps_of(zone).into_iter().flat_map(|(_, ids)| ids).map(|map| MapId { zone, map });
+        self.home().filter(|home| home.zone == zone).or_else(|| maps().find(|id| self.can_draw(*id)))
     }
 
     /// Whether the minimap or the compass is on.
@@ -299,6 +305,7 @@ impl Core {
     pub fn frame(&mut self, seconds: f64, screen: [u32; 2], now: &Snapshot, list: &mut DrawList) {
         list.clear();
         self.hits.clear();
+        self.hits.menu_number = self.opened;
         // After a pause the zoom goes on from where it was.
         let passed = (seconds - self.clock).clamp(0.0, 0.1);
         let passed = if passed.is_nan() { 0.0 } else { passed as f32 };
@@ -306,7 +313,7 @@ impl Core {
 
         if screen != self.screen {
             self.screen = screen;
-            self.menu = None;
+            (self.menu, self.list) = (None, None);
             self.open.edit_mut().into_iter().for_each(Edit::drop);
             self.open.panel_mut().into_iter().for_each(Panel::forget);
             self.pins.window.iter_mut().for_each(pin_window::PinWindow::forget);
@@ -389,6 +396,9 @@ impl Core {
         if !shows || game_menu || self.menu.as_ref().is_some_and(|m| m.map.is_some() != full) {
             self.menu = None;
         }
+        if !shows || game_menu || !full {
+            self.list = None;
+        }
         // The window of a pin is on the full map, and what the game asks for comes before it. A menu that was open first does not.
         self.pins.window.take_if(|window| {
             window.free |= !now.menu_open;
@@ -429,10 +439,12 @@ impl Core {
 
     fn want_names(&mut self, subject: names::Subject, full: bool) {
         let (Some(layout), Some(files)) = (&self.layout, &self.files) else { return };
-        // Those in the header are drawn before the full map opens, so always in its look.
+        let Some(letters) = &self.sheets.ready[Widget::Fullmap] else { return };
+        let room = self.window.as_ref().map_or(f32::INFINITY, |window| window.title().1.w);
+        // Those in the title are drawn before the full map opens, so always in its look.
         let theme = &self.themes[Widget::Fullmap];
         let tone = self.sheets.worn[Widget::Fullmap].drawn_in(self.tone);
-        self.names.want(subject, full, &self.index, layout.scale, theme, tone, &files.words);
+        self.names.want(subject, full, &self.index, layout.scale, theme, tone, &files.words, letters, room);
     }
 
     /// What the tile thread should do, when that changed.

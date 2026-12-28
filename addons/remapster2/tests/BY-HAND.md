@@ -17,6 +17,7 @@ GitHub builds the DLL and never loads it, so everything in `crates/game` that ne
 | Walk from Southern San d'Oria through Northern San d'Oria to Port San d'Oria. In Castle Oztroja, or another place with several maps, go up or down. | The map changes with you. Many zones have no new map yet: there the minimap stays away, and that is right. |
 | Talk to somebody, and open a shop. | The map is away during a talk and comes back at its end. |
 | Alt+M, drag, wheel, a click on an exit, a right click, Escape. | The full map opens, moves, zooms, shows the map behind the exit, opens a menu, and closes the menu first and then the map. The camera does not turn meanwhile and works right afterwards. |
+| Click on the region, the zone and the map in the title of the full map. Turn the wheel over a long list and pull its bar. Close one with Escape, one with a click beside it and one with a second click. Choose a zone, then a map, then the arrow back and "Locate me". | The camera and the zoom of the game stay as they are. A zone without a map cannot be chosen. The arrow leads to the map before, and "Locate me" to you, as near as before. |
 | Zoom the full map in and out and drag it into each corner. Copy the position of a few places with a right click. | The letters and numbers at its edges stay in sight, go with their cells and never jump. They say the same as the copied position. |
 | Go from a town to an [S] zone and to Dynamis, with the full map open just before and right after. Then turn "Background picture" off and on in the settings. | The paper and the colours beside the map change with the zone. No edge shows where the map ends, and nothing stalls. |
 | Put `[markers]`, `scale = 2` and `plate = "disc"` at the end of the `theme.toml` of a theme in a folder. Go through a town and to Dynamis, and open the full map in each. | All markers are large and lie on a disc, on both maps, and each still stands on its place. Take the lines out again, and they are as before. |
@@ -64,7 +65,7 @@ An old laptop or a card built into the processor. Use the settings that you play
 
 ## 5. Widescan on the retail server (20 minutes)
 
-It was only tested on a private test server, which has its own rules. The button is on the full map, at the bottom right. Scan by hand only, and not more often than you would from the game's menu.
+It was only tested on a private test server, which has its own rules. The button is on the full map, at the left above "Locate me". Scan by hand only, and not more often than you would from the game's menu.
 
 | do | should happen |
 |---|---|

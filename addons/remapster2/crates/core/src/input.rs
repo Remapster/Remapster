@@ -58,7 +58,11 @@ pub struct Hits {
     pub holds: Vec<(Hold, Area)>,
     /// The menu, while it is open: it lies on everything. A click anywhere else closes it and does nothing more.
     pub menu: Option<Area>,
-    /// What can be chosen in it.
+    /// Each one that opens has another number than the one before it.
+    pub menu_number: u32,
+    /// It is a list that the wheel moves, and a hold in it, if there is one, is its bar.
+    pub scrolls: bool,
+    /// What can be chosen in it. For a list also the parts of the title, which lie beside it.
     pub choices: Vec<Button>,
     /// Clicks here are kept from the game: the full map with its border, or the minimap when it is not locked.
     pub ours: Option<Area>,
@@ -85,12 +89,14 @@ impl Clone for Hits {
     }
 
     fn clone_from(&mut self, from: &Self) {
-        let Self { buttons, holds, menu, choices, ours, panel, closes, typing, full, opens, toggles } = from;
+        let Self { buttons, holds, choices, .. } = from;
         self.buttons.clone_from(buttons);
         self.holds.clone_from(holds);
         self.choices.clone_from(choices);
-        (self.menu, self.ours, self.panel, self.closes) = (*menu, *ours, *panel, *closes);
-        (self.typing, self.full, self.opens, self.toggles) = (*typing, *full, *opens, *toggles);
+        let Self { menu, menu_number, scrolls, ours, panel, closes, typing, full, opens, toggles, .. } = *from;
+        (self.menu, self.menu_number, self.scrolls) = (menu, menu_number, scrolls);
+        (self.ours, self.panel, self.closes) = (ours, panel, closes);
+        (self.typing, self.full, self.opens, self.toggles) = (typing, full, opens, toggles);
     }
 }
 
@@ -100,7 +106,8 @@ impl Hits {
         self.buttons.clear();
         self.holds.clear();
         self.choices.clear();
-        (self.menu, self.ours, self.panel, self.closes) = (None, None, None, false);
+        (self.menu, self.menu_number, self.scrolls) = (None, 0, false);
+        (self.ours, self.panel, self.closes) = (None, None, false);
         (self.typing, self.full, self.toggles) = (false, Full::Hidden, false);
     }
 
@@ -193,9 +200,9 @@ enum RightPress {
 pub struct Mouse {
     press: Press,
     right: RightPress,
-    /// The menu that `Hits` still has was dealt with. The drawing thread closes it at the end of its frame, and until then every
-    /// click is ours and does nothing.
-    closed: bool,
+    /// The menu with this number was dealt with. The drawing thread closes it at the end of its frame, and as long as `Hits` still has
+    /// it every click is ours and does nothing.
+    closed: Option<u32>,
 }
 
 impl Mouse {
@@ -213,7 +220,7 @@ impl Mouse {
     fn answer(&mut self, hits: &Hits, e: MouseEvent) -> Answer {
         let button = hits.button(e.at);
         let mut action = None;
-        self.closed &= hits.menu.is_some();
+        self.closed = self.closed.filter(|_| hits.menu.is_some());
         if hits.menu.is_some()
             && let Some(answer) = self.at_menu(hits, e)
         {
@@ -251,8 +258,7 @@ impl Mouse {
                 Press::None | Press::Game => Answer::default(),
                 Press::Ours => Answer { used: true, action: None },
                 Press::Button(b) => {
-                    // The details take the place of the menu, so there is still something to close.
-                    self.closed = hits.menu.is_some() && b != Action::Details;
+                    self.closed = hits.menu.map(|_| hits.menu_number);
                     Answer { used: true, action: Some(b) }
                 }
                 Press::Hold => Answer { used: true, action: Some(Action::Drop(e.at)) },
@@ -277,7 +283,7 @@ impl Mouse {
             MouseKind::RightUp => {
                 let press = std::mem::take(&mut self.right);
                 let opens = press == RightPress::Menu
-                    && !self.closed
+                    && self.closed.is_none()
                     && self.nothing_held()
                     && hits.full != Full::Hidden
                     && hits.ours(e.at)
@@ -315,24 +321,41 @@ impl Mouse {
     /// What is different while the menu is open: presses anywhere are ours, and those beside it close it. A press that the game
     /// got before still belongs to it, with its release.
     fn at_menu(&mut self, hits: &Hits, e: MouseEvent) -> Option<Answer> {
-        let inside = hits.menu.is_some_and(|m| m.has(e.at));
+        let mut inside = hits.menu.is_some_and(|m| m.has(e.at));
+        let open = self.closed != Some(hits.menu_number);
         match e.kind {
             MouseKind::LeftDown if self.press != Press::Game => {
-                let choice = hits.button(e.at).filter(|_| inside && !self.closed);
+                let held = self.press == Press::Hold;
+                let choice = hits.button(e.at).filter(|_| open);
+                // The parts of the title are choices beside their list.
+                inside |= choice.is_some();
                 self.press = choice.map_or(Press::Ours, Press::Button);
+                if open && choice.is_none() && inside && hits.scrolls && hits.hold(e.at) == Some(Hold::List) {
+                    self.press = Press::Hold;
+                    return Some(Answer { used: true, action: Some(Action::Hold(Hold::List, e.at)) });
+                }
+                if inside && held {
+                    // The release of the bar was lost.
+                    return Some(Answer { used: true, action: Some(Action::Drop(e.at)) });
+                }
             }
             MouseKind::RightDown if self.right != RightPress::Game => self.right = RightPress::Ours,
             MouseKind::LeftDown | MouseKind::RightDown => {}
-            // Beside it the wheel turns as always, and that closes it.
-            MouseKind::Wheel(_) if inside || self.closed => return Some(Answer { used: true, action: None }),
+            // Beside it the wheel turns as always, and that closes it. On the title it is for the list that has just opened there.
+            MouseKind::Wheel(turn) if inside || !open || hits.button(e.at).is_some() => {
+                let action = (open && hits.scrolls && turn != 0).then_some(Action::Scroll { down: turn < 0 });
+                return Some(Answer { used: true, action });
+            }
             _ => return None,
         }
         let game = match e.kind {
             MouseKind::LeftDown => self.press == Press::Game,
             _ => self.right == RightPress::Game,
         };
-        let closes = !inside && !self.closed;
-        self.closed |= closes;
+        let closes = !inside && open;
+        if closes {
+            self.closed = Some(hits.menu_number);
+        }
         Some(Answer { used: !game, action: closes.then_some(Action::CloseMenu) })
     }
 }
@@ -728,7 +751,7 @@ mod tests {
         let to_details = Hits { choices: vec![Button { does: Action::Details, ..menu.choices[0] }], ..menu.clone() };
         assert_eq!(e(&to_details, LeftDown, CHOICE), (true, None));
         assert_eq!(e(&to_details, LeftUp, CHOICE), (true, Some(Action::Details)));
-        let details = Hits { choices: vec![], ..menu.clone() };
+        let details = Hits { choices: vec![], menu_number: 1, ..menu.clone() };
         assert_eq!(e(&details, LeftDown, FAR), (true, Some(Action::CloseMenu)));
         assert_eq!(e(&map, LeftUp, FAR), (true, None));
         assert_eq!(e(&menu, LeftDown, CHOICE), (true, None));

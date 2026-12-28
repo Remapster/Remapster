@@ -1,7 +1,7 @@
 //! A ship: its decks have maps of their own, but the game says the same number on each. So the place says which one it is.
 mod helpers;
 use helpers::*;
-use rm_core::{input::Hits, pack::Deck, state::*, widget::Widget, work::*};
+use rm_core::{pack::Deck, state::*, widget::Widget, work::*};
 use std::sync::Arc;
 
 const MAIN: MapId = MapId { zone: 9, map: 0 };
@@ -47,14 +47,6 @@ impl Player {
         self.g.core.crowd(&Crowd { number: self.now.number, zone: 9, who });
         self.g.settle(&self.now);
         icons(&self.g.list, &self.g.wanted).iter().filter(|(name, _)| name == "dot-npc").count()
-    }
-
-    /// The letters in the strip of the full map, from the top to the bottom.
-    fn strip(&self) -> String {
-        let [left, right] = [self.g.screen[0] as f32 * 0.01, self.g.screen[0] as f32 * 0.06];
-        let mut all = shapes(&self.g.list, &self.g.wanted, of_widget(&self.g.wanted));
-        all.retain(|(text, at, _)| text.chars().count() == 1 && at.x > left && at.x + at.w < right && at.y > 500.0);
-        all.into_iter().map(|(text, ..)| text).collect()
     }
 }
 
@@ -104,11 +96,17 @@ fn the_full_map_lists_the_decks_by_their_names_and_other_floors_by_number() {
     let mut p = Player::new(8.0);
     p.g.core.act(Action::ToggleFull);
     p.climb(8.0);
-    assert_eq!(p.strip(), "MainDeckLowerDeck");
-    let mut hits = Hits::default();
-    p.g.core.hits(&mut hits);
-    assert!(hits.buttons.iter().any(|b| b.does == Action::Go(LOWER)));
-    p.g.core.act(Action::Go(MapId { zone: 12, map: 1 }));
-    p.climb(8.0);
-    assert_eq!(p.strip(), "012", "a zone without decks stays as it is");
+    // Behind it the map goes on, and what is there comes first.
+    let mut open = |zone: u16| {
+        p.g.core.act(Action::GoZone(zone));
+        p.climb(8.0);
+        p.g.core.act(Action::List(Choose::Map));
+        p.climb(8.0);
+        let menu = p.g.hits().unwrap().menu.unwrap();
+        let mut all = shapes(&p.g.list, &p.g.wanted, of_widget(&p.g.wanted));
+        all.retain(|(text, at, _)| text.chars().count() == 1 && menu.has(at.middle()));
+        all.into_iter().map(|(text, ..)| text).collect::<String>()
+    };
+    assert!(open(9).ends_with("Lower DeckMain Deck"));
+    assert!(open(12).ends_with("Map 1Map 2The Cellar"));
 }

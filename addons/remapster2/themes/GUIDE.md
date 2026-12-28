@@ -339,7 +339,9 @@ strip = "right"
 ruler = ["top", "left"]
 ```
 
-The switches are on the right now, and the letters and numbers of the cells only at two edges.
+The switches, the zoom and the buttons beside it are on the right now, and the letters and numbers of the cells only at two edges. With `header = "bottom"` the title is below the map, and its lists open upwards. These lists look like the right-click menu: `menu.svg`, `menu-row.svg` and `[menu]` in `theme.toml` are for both.
+
+Earlier versions had the zoom and two buttons in a corner of the map, and the numbers of the maps beside it. A theme from then still works. `controls` below `[place]`, `inset`, `beside`, `bar`, `disc`, `steps` and `here` below `[window]`, and the pictures `ring`, `floor`, `minus` and `plus` do nothing any more, so you can take them out.
 
 What a player did in the game counts more than your theme:
 

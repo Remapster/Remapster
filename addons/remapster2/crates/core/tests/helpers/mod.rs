@@ -81,16 +81,21 @@ pub fn themed() -> Done {
 
 fn index_of(tones: &str) -> Done {
     let map = r#"{ "file": "a", "name": null, "scale": 0.5, "off_x": -256, "off_y": -256 }"#;
-    let part = |drawn: [f32; 4]| map.replace(" }", &format!(r#", "box": {drawn:?} }}"#));
-    let [corner, tiny, all] = DRAWN.map(part);
+    let of = |file: &str| map.replace(r#""a""#, &format!("{file:?}"));
+    let part = |file: &str, drawn: [f32; 4]| of(file).replace(" }", &format!(r#", "box": {drawn:?} }}"#));
+    let [corner, tiny, all] = [part("a", DRAWN[0]), part("b", DRAWN[1]), part("c", DRAWN[2])];
+    let upstairs = of("b");
     let parts = format!(r#"{{ "0": {corner}, "1": {tiny}, "2": {all} }}"#);
     let zones = format!(
-        r#"{{ "9": {{ "type": "dungeon", "maps": {{ "0": {map}, "1": {map} }} }}, "10": {{ "type": "city", "maps": {{ "0": {map} }} }},
+        r#"{{ "9": {{ "type": "dungeon", "maps": {{ "0": {map}, "1": {upstairs} }} }}, "10": {{ "type": "city", "maps": {{ "0": {map} }} }},
             "12": {{ "type": "dungeon", "maps": {parts} }} }}"#
     );
     Done::Index(
         serde_json::from_str(&format!(
-            r#"{{ "format": 4, {tones} "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
+            r#"{{ "format": 4, {tones} "zones": {zones}, "regions": [
+                {{ "name": "Quon", "regions": [{{ "name": "Fauregandi", "zones": [9] }}] }},
+                {{ "name": "Elsewhere", "regions": [{{ "name": "Jeuno", "zones": [10, 11] }}, {{ "name": "Tests", "zones": [12] }}] }}],
+                "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
                 "kinds": {{ "homepoint_1": {{ "icon": "home", "layer": "travel", "name": "Home Point #1" }},
                     "inn": {{ "icon": "bed", "layer": "shops", "name": "Inn" }} }} }}"#
         ))

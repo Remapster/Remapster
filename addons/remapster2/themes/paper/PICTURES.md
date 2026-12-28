@@ -8,7 +8,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 
 | Picture | What it is |
 |---|---|
-| `arrow` | you, and beside the number of the floor that you are on |
+| `arrow` | you |
 | `dot-party`, `dot-alliance`, `dot-player` | people in your party, in your alliance, and all others |
 | `dot-pet`, `dot-npc`, `dot-monster` | your pet, NPCs and monsters |
 | `above`, `below` | beside a dot: it is higher up or farther down than you |
@@ -23,6 +23,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `scan` | the button of the widescan |
 | `found-npc`, `found-monster` | what a widescan found |
 | `exit`, `portal` | a way to another map |
+| `disc` | a plain disc, for `plate` below `[markers]` in a `theme.toml` |
 | `label-plate` | under the name of a way out, stretched |
 | `label-line` | from a name to its place |
 
@@ -54,9 +55,10 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `shade` | on the edges of the map, stretched |
 | `tip` | under the small notes, stretched |
 | `back`, `pin`, `close` | the buttons in the header |
-| `centre`, `minus`, `plus`, `knob` | back to you, and the zoom with its line |
-| `disc`, `ring` | under those, and around one of them |
-| `chosen`, `floor` | around a switch or a floor that is on or under the mouse, and around a floor that is not |
+| `drop` | beside a name in the title: a list opens under it. Turned, it stands between two names |
+| `centre` | the button that finds you |
+| `knob` | on the line of the zoom. The map turns it, as that line is upright |
+| `chosen` | around a button that is on or under the mouse. In the title and around the chosen entry of a list it is stretched |
 | `layer-travel`, `layer-shops`, `layer-npcs`, `layer-monsters`, `layer-players`, `layer-party`, `layer-pins` | the switches of the layers |
 | `dot` | a plain white square. Lines and plain grounds are made of it, so leave it as it is |
 
@@ -69,7 +71,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `check` | an entry that is on |
 | `centre-here`, `copy`, `open-map`, `details`, `eye`, `eye-closed` | centre here, copy the position, open the map, show details, watch, hide |
 | `add-pin`, `edit-pin`, `delete-pin` | the entries for pins |
-| `rotate`, `padlock`, `gear` | how the minimap turns, it is locked, the settings |
+| `rotate`, `padlock`, `gear` | how the minimap turns, it is locked, the settings. `gear` is also on the full map |
 | `turn-north`, `turn-you`, `turn-camera` | the three ways that it can turn: not at all, with you, with the camera |
 | `cone`, `cone-from` | the view cone, and where it starts |
 | `theme`, `minimap`, `fullmap`, `row-compass` | the rows for the themes and for each part |

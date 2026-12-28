@@ -102,7 +102,7 @@ impl Edit {
             Hold::Part(part) => {
                 desk.minimap.and_then(|l| Some((l.view, l.items.iter().find(|i| i.part == part)?.middle)))
             }
-            Hold::Map | Hold::Zoom | Hold::Pin => None,
+            Hold::Map | Hold::Zoom | Hold::Pin | Hold::List => None,
         };
         let held = what.map(|(view, middle)| Held { hold, from: at, number, view, middle });
         self.held = held.filter(|_| at.iter().all(|v| v.is_finite()));
@@ -151,7 +151,7 @@ impl Edit {
                 let place = nearest(layout, item.half.map(|h| 2.0 * h), at);
                 own.buttons.entry(of).or_default().at[part as usize] = Some(place);
             }
-            Hold::Map | Hold::Zoom | Hold::Pin => {}
+            Hold::Map | Hold::Zoom | Hold::Pin | Hold::List => {}
         }
         *own != old
     }

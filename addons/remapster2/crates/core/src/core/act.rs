@@ -5,6 +5,7 @@ use crate::{
     compass::Strip,
     edit::{Desk, Edit},
     input::Typed,
+    list::List,
     menu::Menu,
     minimap::Layout,
     pack,
@@ -13,7 +14,8 @@ use crate::{
     pins::Pin,
     scan::Ready,
     settings::Settings,
-    state::{self, Action, Hold, Layer},
+    state::{self, Action, Choose, Hold, Layer},
+    title,
     widget::Widget,
     work::MapId,
 };
@@ -23,22 +25,49 @@ impl Core {
     pub fn act(&mut self, action: Action) {
         let in_front = self.full_visible();
         // Whatever somebody asks for closes the menu, and the name of a pin is as it was typed. The wheel changes nothing there.
-        let menu = self.menu.take();
+        let (menu, list) = (self.menu.take(), self.list.take());
         if !matches!(action, Action::PinName | Action::ZoomAt { .. })
             && let Some(window) = &mut self.pins.window
         {
             window.field = None;
         }
         match action {
-            Action::OpenMenu(at) => self.menu = self.menu_at(at),
+            // Its own scrolling leaves a list open.
+            Action::Scroll { .. } | Action::Hold(Hold::List, _) => {
+                self.list = list;
+                if let Some(list) = &mut self.list {
+                    match action {
+                        Action::Scroll { down } => list.scroll(down),
+                        Action::Hold(_, at) => list.hold(at, self.number),
+                        _ => {}
+                    }
+                }
+            }
+            Action::Drop(at) if list.as_ref().is_some_and(List::holding) => {
+                self.list = list;
+                self.list.iter_mut().for_each(|list| list.drop(at));
+            }
+            // The same button closes it.
+            Action::List(of) => {
+                if !list.is_some_and(|list| title::is_same(list.of, of)) {
+                    self.show_list(of);
+                }
+            }
+            Action::OpenMenu(at) => {
+                self.menu = self.menu_at(at);
+                self.opened += 1;
+            }
             Action::CloseMenu | Action::Copy(_) | Action::Nothing => {}
-            Action::Escape if menu.is_some() => {}
+            Action::Escape if menu.is_some() || list.is_some() => {}
             Action::Escape if self.open.edit().is_some() => self.open.close(),
             Action::Escape if self.pins.window.is_some() => self.pins.window = None,
             Action::Escape if !self.open.is_none() => self.open.close(),
             Action::Escape if !self.full.pinned() => self.full.close(),
             Action::Escape => {}
-            Action::Details => self.menu = menu.and_then(Menu::details),
+            Action::Details => {
+                self.menu = menu.and_then(Menu::details);
+                self.opened += 1;
+            }
             Action::CentreOn(units) => self.full.centre_on(units),
             Action::ZoomIn | Action::ZoomOut if in_front => self.full.zoom(action == Action::ZoomIn),
             Action::ZoomIn | Action::ZoomOut => {
@@ -160,6 +189,7 @@ impl Core {
                 self.menu = button
                     .filter(|_| menu.is_none() && self.behaviour.minimap)
                     .map(|b| Menu::of_minimap(layers, turns, b.area().rect()));
+                self.opened += 1;
             }
             // Nothing opens for later while everything hides.
             Action::ToggleFull if self.can_show() => {
@@ -170,7 +200,7 @@ impl Core {
             Action::ToggleFull => {}
             Action::CloseFull => self.full.close(),
             Action::TogglePin => self.full.toggle_pin(),
-            Action::Centre => self.full.centre(),
+            Action::Centre => self.full.centre(self.home()),
             Action::Back => self.full.back(),
             Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
             Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
@@ -195,7 +225,7 @@ impl Core {
                     self.scan.scan(self.clock);
                     // What it finds is on the player's map.
                     if self.full.shown().map(|(id, _)| id) != self.home() {
-                        self.full.centre();
+                        self.full.centre(self.home());
                     }
                 }
             }
@@ -261,6 +291,16 @@ impl Core {
                 }
             }
         }
+    }
+
+    /// Opens a list of the title, if there is anything in it.
+    fn show_list(&mut self, of: Choose) {
+        let Some(subject) = self.names.subject().filter(|_| self.full_visible()) else { return };
+        let Some(files) = &self.files else { return };
+        self.list = List::new(of, subject, self.home(), &self.index, &files.words, |map| self.can_draw(map));
+        self.opened += 1;
+        self.open.close();
+        self.pins.window = None;
     }
 
     /// The map that the full map shows.

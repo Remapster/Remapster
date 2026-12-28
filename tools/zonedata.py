@@ -54,6 +54,15 @@ def text(name, zone, entries, **head):
         + f' "{LISTS[name]}": [' + (f'\n{rows}\n ' if rows else '') + ']\n}\n'
 
 
+def world(repo='.'):
+    """zones/world.json, with nothing in it when there is none."""
+    try:
+        with open(os.path.join(repo, ZONES, WORLD), encoding='utf-8') as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        return {'regions': [], 'other': []}
+
+
 def world_zones(repo='.'):
     """{zone: its entry in zones/world.json}."""
     out = {}
@@ -63,11 +72,7 @@ def world_zones(repo='.'):
             if 'zone' in n:
                 out[n['zone']] = n
             walk(n.get('children', ()))
-    try:
-        with open(os.path.join(repo, ZONES, WORLD), encoding='utf-8') as fh:
-            doc = json.load(fh)
-    except FileNotFoundError:
-        return out
+    doc = world(repo)
     walk(doc['regions'])
     walk(doc['other'])
     return out

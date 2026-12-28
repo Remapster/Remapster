@@ -237,6 +237,8 @@ pub enum Hold {
     Map,
     /// The knob of the full map's zoom.
     Zoom,
+    /// The bar of the list that is open under the title.
+    List,
     /// The pin whose window is open.
     Pin,
     // In the edit mode.
@@ -421,6 +423,15 @@ pub enum Tab {
     Compass,
 }
 
+/// What a list under the title of the full map has to choose from.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Choose {
+    Region,
+    /// A zone of this region, by its number in the pack's index.
+    Zone(u16),
+    Map,
+}
+
 /// What the player asked for, by mouse or command. Kept in order and never dropped, unlike a snapshot.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Action {
@@ -452,7 +463,7 @@ pub enum Action {
     /// Pinned: only its own button, the command and the key that opened it close the full map, and it stays while the game has a
     /// menu open.
     TogglePin,
-    /// Back to the player: their map, and following them again.
+    /// To the player: their map, and them in its middle from now on.
     Centre,
     /// The map that was shown before this one.
     Back,
@@ -476,6 +487,13 @@ pub enum Action {
     /// And came up again, here.
     Drop([f32; 2]),
 
+    /// Opens a list under the title of the full map, or closes it if it is the one that is open. Every other action closes it too, but
+    /// for the wheel over it and its bar.
+    List(Choose),
+    /// The wheel over that list.
+    Scroll {
+        down: bool,
+    },
     /// Opens the menu for what is here on the full map. Every other action closes it.
     OpenMenu([f32; 2]),
     /// Closes it and does nothing else.

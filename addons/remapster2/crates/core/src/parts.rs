@@ -25,8 +25,6 @@ pub struct Arrangement {
     pub strip_right: bool,
     /// Which edges of the map have the letters and numbers of its cells: left, top, right and bottom.
     pub ruler: [bool; 4],
-    /// The corner of the map with the zoom and the way back to the player.
-    pub controls: Edge,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -142,12 +140,6 @@ pub const EDGES: &Choices<Edge> = &[
     ("bottom-left", edge(-1, 1)),
     ("left", edge(-1, 0)),
 ];
-const CORNERS: &Choices<Edge> = &[
-    ("top-left", edge(-1, -1)),
-    ("top-right", edge(1, -1)),
-    ("bottom-right", edge(1, 1)),
-    ("bottom-left", edge(-1, 1)),
-];
 const SIDES: &Choices<bool> = &[("left", false), ("right", true)];
 /// By their place in `Full::ruler`.
 const RULERS: &Choices<usize> = &[("left", 0), ("top", 1), ("right", 2), ("bottom", 3)];
@@ -180,7 +172,7 @@ impl Arrangement {
         s.number("margin", 0.0..=300.0, &mut self.margin);
         s.one("header", ENDS, &mut self.header_below);
         s.one("strip", SIDES, &mut self.strip_right);
-        s.one("controls", CORNERS, &mut self.controls);
+        s.old("controls", |_| ()); // the corner of the map that once had the zoom
         let mut sides: Vec<_> = (0..4).filter(|n| self.ruler[*n]).collect();
         s.many("ruler", RULERS, &mut sides);
         self.ruler = [0, 1, 2, 3].map(|n| sides.contains(&n));

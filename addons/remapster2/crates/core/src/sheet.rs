@@ -42,25 +42,17 @@ pub enum Icon {
     Shade,
     /// Lies under a note, stretched.
     Tip,
-    /// Lies under the zoom, stretched.
-    Bar,
-    /// Lies under the button that goes back to the player.
-    Disc,
-    /// Around it while the mouse is on it.
-    Ring,
     /// Around a button that is on, and fainter around the one under the mouse.
     Chosen,
-    /// Around any other floor.
-    Floor,
     Back,
     Pin,
     Close,
     Centre,
-    Minus,
-    Plus,
+    /// The settings, on the full map.
+    Gear,
     Knob,
-    /// The player's floor.
-    Here,
+    /// Beside a name in the title: a list opens under it. On its side it stands between two of them.
+    Drop,
     /// Four pixels wide and high, the two in the middle white.
     Dot,
     /// The switches of the layers, in the order of `Layer`.
@@ -217,7 +209,7 @@ impl Icon {
     }
 
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 126] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 121] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -234,19 +226,14 @@ impl Icon {
         (Self::Panel, "panel", |s| s.window.panel, F),
         (Self::Shade, "shade", |s| s.window.shade, F),
         (Self::Tip, "tip", |s| s.window.tip, ALL),
-        (Self::Bar, "disc", |s| s.window.bar, F),
-        (Self::Disc, "disc", |s| s.window.disc, F),
-        (Self::Ring, "ring", |s| s.window.disc, F),
         (Self::Chosen, "chosen", |s| s.window.tool, F),
-        (Self::Floor, "floor", |s| s.window.tool, F),
         (Self::Back, "back", |s| s.window.icons, F),
         (Self::Pin, "pin", |s| s.window.icons, F),
         (Self::Close, "close", |s| s.window.icons, F),
         (Self::Centre, "centre", |s| s.window.centre, F),
-        (Self::Minus, "minus", |s| s.window.steps, F),
-        (Self::Plus, "plus", |s| s.window.steps, F),
+        (Self::Gear, "gear", |s| s.window.centre, F),
         (Self::Knob, "knob", |s| s.window.knob, F),
-        (Self::Here, "arrow", |s| s.window.here, F),
+        (Self::Drop, "drop", |s| s.text.size.map, F),
         (Self::Dot, "dot", |_| 0.0, ALL),
         (Self::Travel, "layer-travel", |s| s.window.icons, F),
         (Self::Shops, "layer-shops", |s| s.window.icons, F),
@@ -371,7 +358,7 @@ pub const ROWS: usize = COLUMNS + Cell::GRID;
 const HEADINGS: usize = ROWS + Cell::GRID;
 /// "0" to "9" and ":", for the clock.
 const CLOCK: usize = HEADINGS + 2 * Cell::GRID;
-/// "0" to "9", for the floors.
+/// "0" to "9", for the seconds until the next widescan.
 const DIGITS: usize = CLOCK + 11;
 /// All words, for the notes and then for the menu.
 const NOTES: usize = DIGITS + 10;
@@ -440,7 +427,8 @@ fn says(widget: Widget, word: Word) -> [bool; 2] {
             [sky || is(Word::ZoomIn, Word::Weather) || word == Word::Settings, layer || turning || word == Word::Level]
         }
         Widget::Fullmap => {
-            [layer || is(Word::Back, Word::NoMap) || is(Word::Scan, Word::NoScan), !sky && !is(Word::N, Word::NW)]
+            let button = is(Word::Back, Word::NoMap) || is(Word::Scan, Word::NoScan) || word == Word::Settings;
+            [layer || button, !sky && !is(Word::N, Word::NW)]
         }
         Widget::Compass => [false, word == Word::Level],
     }
@@ -553,6 +541,11 @@ impl Sheet {
         let place = self.places[n];
         debug_assert!(!place.dx.is_nan(), "the sheet {:?} has no picture {n}", self.tex);
         place
+    }
+
+    /// How wide a text is that is written letter by letter.
+    pub fn written(&self, text: &str) -> f32 {
+        text.chars().map(|c| self.place(self.letter(c)).advance).sum()
     }
 
     /// The font of a theme may not have it.
@@ -945,7 +938,7 @@ impl Pictures<'_> {
     }
 
     pub fn written(&self, text: &str) -> f32 {
-        text.chars().map(|c| self.sheet.place(self.sheet.letter(c)).advance).sum()
+        self.sheet.written(text)
     }
 
     /// Texts one after another, their middle at `middle`.
@@ -1128,7 +1121,7 @@ mod tests {
         for name in ["arrow", "dot-npc", "dot-monster"] {
             assert!(on_map(name), "{name}");
         }
-        for name in ["panel", "tip", "close", "disc", "layer-travel", "menu-row"] {
+        for name in ["panel", "tip", "close", "drop", "layer-travel", "menu-row"] {
             assert!(!on_map(name), "{name}");
         }
         let rim = |n: usize| matches!(&all[n], Art::Text { style, .. } if style.contains("stroke"));

@@ -1,21 +1,19 @@
-//! What is written for one map: its labels, and in the header the names of its zone and of the map itself. They have a sheet of
+//! What is written for one map: its labels, and in the title the names of its region, of its zone and of the map itself. They have a sheet of
 //! their own, so another map costs one small sheet, and the pictures of every view stay as they are.
 use crate::{
-    draw::{DrawList, Pixels, Rect, Tex, Upload, WHITE},
+    draw::{Pixels, Tex, Upload},
     labels::Labels,
     map_look::Tone,
     pack::{Index, MapData},
-    sheet::{Pictures, Sheet, faint},
+    sheet::Sheet,
     state::Layers,
     theme::{Theme, Tint},
+    title::Title,
     widget::Widget,
-    words::{Word, Words},
+    words::Words,
     work::{Art, ArtRequest, MapId, OnSheet},
 };
 use std::sync::Arc;
-
-/// Between the two names in the header, on a screen 1080 high.
-const BETWEEN: f32 = 16.0;
 
 /// So many names get their places in one frame. All of a town would take a millisecond.
 const EACH: usize = 5;
@@ -40,9 +38,11 @@ pub struct Names {
     coming: Option<(Pixels, Vec<OnSheet>)>,
     /// The labels in `next` are those of `coming` and get their places, `EACH` in a frame.
     placing: bool,
-    /// What is in the texture: the header's texts, the zone first, and what they are for. It stays until the next one is
-    /// there, as another map of the same zone needs the same first text.
-    title: Option<(Subject, Sheet)>,
+    /// What `asked` has for the title.
+    next_title: Title,
+    /// What is in the texture: the texts of the title, and what they are for. It stays until the next one is there, as another map of
+    /// the same zone needs the same first two.
+    title: Option<(Subject, Title, Sheet)>,
 }
 
 impl Names {
@@ -59,7 +59,7 @@ impl Names {
 
     /// What is wanted now. The names are drawn before the full map opens, so that they are there when it does; the labels are
     /// only drawn once their map was shown there, so `full` says whether it shows.
-    /// `tone`: whose pictures the theme uses on this map.
+    /// `tone`: whose pictures the theme uses on this map. `letters`: the sheet of the full map. `room`: the width that the title has.
     #[expect(clippy::too_many_arguments)]
     pub fn want(
         &mut self,
@@ -70,6 +70,8 @@ impl Names {
         theme: &Theme,
         tone: Tone,
         words: &Words,
+        letters: &Sheet,
+        room: f32,
     ) {
         let id = subject.1.map(|map| MapId { zone: subject.0, map });
         let data = self.data.as_ref().filter(|(of, _)| full && Some(*of) == id);
@@ -98,14 +100,18 @@ impl Names {
         };
         (self.subject, self.labelled, self.coming) = (Some(subject), data.is_some(), None);
         self.placing = false;
-        let (sizes, style) = (&theme.text.size, theme.style(theme.text.size.weight, Tint::Text));
-        let text = |text: String, size: f32| Art::Text { text, size: (size * scale).max(1.0), style: style.clone() };
-        let name =
-            index.names.get(&subject.0).cloned().unwrap_or_else(|| format!("{} {}", words.get(Word::Zone), subject.0));
-        let map = text(id.and_then(|id| map_name(index, id, words.get(Word::Map))).unwrap_or_default(), sizes.map);
+        let style = theme.style(theme.text.size.weight, Tint::Text);
+        let text = |text: &String, size: f32| Art::Text {
+            text: text.clone(),
+            size: (size * scale).max(1.0),
+            style: style.clone(),
+        };
+        let mut title = Title::new(index, subject, words);
+        title.fit(room, letters, theme, scale);
         request.tone = tone;
         // First, as a sheet that is full leaves out the last ones.
-        request.items.splice(0..0, [text(name, sizes.title), map]);
+        request.items.splice(0..0, title.names.iter().zip(Title::sizes(theme)).map(|(name, size)| text(name, size)));
+        self.next_title = title;
         self.asked = Arc::new(request);
     }
 
@@ -138,7 +144,7 @@ impl Names {
         let size = [pixels.w as f32, pixels.h as f32];
         let next = self.next.get_or_insert_with(|| std::mem::take(&mut self.labels));
         if !std::mem::replace(&mut self.placing, true) {
-            next.begin(size, places.split_off(2), layers);
+            next.begin(size, places.split_off(3), layers);
         }
         if next.place_some(EACH)
             && uploads.is_empty()
@@ -146,27 +152,20 @@ impl Names {
         {
             self.labels = self.next.take().unwrap_or_default();
             self.placing = false;
-            self.title = Some((subject, Sheet::new(Tex::Labels, size, places, &[], &Default::default())));
+            let sheet = Sheet::new(Tex::Labels, size, places, &[], &Default::default());
+            self.title = Some((subject, self.next_title.clone(), sheet));
             uploads.push(Upload { to: Tex::Labels, pixels });
         }
     }
 
-    /// Writes the names in the header.
-    pub fn draw(&self, list: &mut DrawList, subject: Subject, start: [f32; 2], clip: Rect, [scale, second]: [f32; 2]) {
-        let Some((of, sheet)) = &self.title else { return };
-        if of.0 == subject.0 {
-            let mut p = Pictures { list, clip, sheet };
-            let end = p.text(0, start, WHITE);
-            if of.1 == subject.1 {
-                p.text(1, [end + BETWEEN * scale, start[1]], faint(WHITE, second));
-            }
-        }
+    /// What was asked for last.
+    pub fn subject(&self) -> Option<Subject> {
+        self.subject
     }
-}
 
-/// `None` for the only map of a zone, which needs no name besides the zone's.
-fn map_name(index: &Index, id: MapId, map: &str) -> Option<String> {
-    let maps = &index.zones.get(&id.zone)?.maps;
-    let own = maps.get(&id.map)?.name.clone();
-    own.or_else(|| (maps.len() > 1).then(|| format!("{map} {}", id.map)))
+    /// The title and its texts, if those of this zone are there, and whether they are of this map too.
+    pub fn title(&self, subject: Subject) -> Option<(&Title, &Sheet, bool)> {
+        let (of, title, sheet) = self.title.as_ref().filter(|(of, ..)| of.0 == subject.0)?;
+        Some((title, sheet, of.1 == subject.1))
+    }
 }

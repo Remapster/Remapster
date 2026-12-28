@@ -119,7 +119,7 @@ Ships have no name in the game. An entry `{"ship": "airship"}` puts every ship o
 
 ## World
 
-`regions` is the tree the old addon's menu shows. A branch has a `group` (the name of its icon), a `label` and `children`. A leaf is a `zone` with its `name`, which is `null` where we know none. `other` has the zones that are not in the tree.
+`regions` is the tree the old addon's menu shows. A branch has a `group` (the name of its icon), a `label` and `children`. A leaf is a `zone` with its `name`, which is `null` where we know none. `other` has the zones that are not in the tree. The `region` of such a zone is the `group` where the full map of the new addon lists it.
 
 `same_as` names the zone whose maps and markers a zone shares: 298 is 279, and 133 is 275. Such a zone has no markers of its own.
 

@@ -21,7 +21,8 @@ const SETTINGS: &str = "[themes]\nminimap = \"chalk/chalk\"\nfullmap = \"chalk/c
     over-menus = true\n[zoom]\ncity = 4\nworld = 1.4\n[layers]\nminimap = [\"travel\", \"players\", \"party\"]\n";
 const WORDS: &str = "settings = \"Einstellungen\"\ntravel = \"Reisen\"\ncentre-here = \"Hier zentrieren\"\n";
 
-const INDEX: &str = r#"{ "format": 4, "names": { "1": "Old Town", "2": "The Fields" }, "zones": { "1": { "type": "city",
+const INDEX: &str = r#"{ "format": 4, "names": { "1": "Old Town", "2": "The Fields" },
+    "regions": [{ "name": "The Coast", "regions": [{ "name": "Harbours", "zones": [1, 2] }] }], "zones": { "1": { "type": "city",
     "maps": { "0": { "file": "1-0", "name": "Harbour", "scale": 0.5, "off_x": -256, "off_y": -256 } } } },
     "kinds": { "home": { "icon": "homepoint", "layer": "travel", "name": "Home Point", "anchor": [0.5, 0.7907] },
         "inn": { "icon": "itemshop", "layer": "shops", "name": "Inn" } } }"#;
@@ -66,7 +67,7 @@ const TONE: &str = r##""tones": { "1": "dynamis" }, "zones": { "1": {"##;
 const DECKS: [(&str, &str); 2] = [
     (
         r#""0": { "file": "1-0", "name": "Harbour","#,
-        r#""101": { "file": "1-0", "name": "Lower Deck", "scale": 0.5, "off_x": -256, "off_y": -256 },
+        r#""101": { "file": "1-101", "name": "Lower Deck", "scale": 0.5, "off_x": -256, "off_y": -256 },
             "0": { "file": "1-0", "name": "Main Deck","#,
     ),
     ("} } } },", r#"} }, "decks": [{ "map": 101, "x": [null, null], "n": [-99, 99], "h": [-1, 4] }] } },"#),
@@ -76,7 +77,7 @@ const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
 /// begins with "named" the map with the names of its colours. "bridge" has a bridge: after four seconds it is on its way up.
 /// "gate" has gates, and those that begin with "gate-" are close enough for their colour.
-const LOOKS: [(&str, &str); 33] = [
+const LOOKS: [(&str, &str); 37] = [
     ("bridge", "--turn you --close _1br,4"),
     ("bridge-full", "--full --close _1br,9"),
     ("bridge-dark", "--turn you --theme dark-clean/dark-clean --close _1br,9"),
@@ -94,6 +95,10 @@ const LOOKS: [(&str, &str); 33] = [
     ("gate-full", "--full --close _1ga,0.4"),
     ("gate-dark-full", "--full --theme dark-clean/dark-clean --close _1ga,0"),
     ("decks", "--full"),
+    // The lists of the title. In the look for tests it is below the map, and they go up.
+    ("decks-list", "--full --list map --mouse 230,55"),
+    ("paper-full-list", "--full --list zone"),
+    ("test-full-list", "--full --list region"),
     ("old-full", "--full --crowd 9 --eye 6,43"),
     ("paper", "--crowd 9 --mouse 100,100 --eye 6,43 --camera 300"),
     (
@@ -119,6 +124,7 @@ const LOOKS: [(&str, &str); 33] = [
     // With a made-up window of the game, and without one.
     ("named-game", "--full --settings --theme game/game --game . --game-window 1"),
     ("named-game-2", "--full --settings --theme game/game --game . --game-window 2"),
+    ("named-game-list", "--full --theme game/game --game . --game-window 1 --list zone"),
     ("test-full-notes", "--full --pins 6 --scan 0.2 --mouse 416,190"),
 ];
 
@@ -156,7 +162,9 @@ fn the_looks_are_as_they_were() {
         ("gate", INDEX, PORT, &gates),
     ] {
         fs::create_dir_all(folder.join(pack)).unwrap();
-        for (name, text) in [("index.json", index), ("1-0.svg", map), ("1-0.json", data)] {
+        let files =
+            [("index.json", index), ("1-0.svg", map), ("1-0.json", data), ("1-101.svg", map), ("1-101.json", data)];
+        for (name, text) in files {
             fs::write(folder.join(pack).join(format!("{name}.zst")), compress_to_vec(text.as_bytes(), Fastest))
                 .unwrap();
         }

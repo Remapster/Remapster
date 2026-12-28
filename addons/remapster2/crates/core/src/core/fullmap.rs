@@ -7,6 +7,7 @@ use crate::{
     draw::{DrawList, Rect, WHITE},
     full::Pointer,
     input::Area,
+    list,
     menu::{self, Menu, Thing},
     moving, pack,
     pin_window::Around,
@@ -15,6 +16,7 @@ use crate::{
     state::{Action, Cell, Hold, Layer, Snapshot},
     theme::Tint,
     tip::{nearest, say_box, say_who},
+    title,
     widget::Widget,
     window::Content,
     work::MapId,
@@ -95,9 +97,14 @@ impl Core {
             self.open.panel().is_some_and(|panel| panel.has(*at))
                 || self.pins.window.as_ref().is_some_and(|w| w.has(*at))
         };
-        let mouse = now.mouse.filter(|at| self.menu.is_none() && !on_window(at));
-
         let subject = shown.map_or((now.zone, None), |(id, _)| (id.zone, Some(id.map)));
+        // So does a list, which marks what shows.
+        self.list.take_if(|list| list.subject != subject);
+        let free = self.menu.is_none() && self.list.is_none();
+        // The other parts of the title can be clicked while a list is open.
+        let on_title = now.mouse.filter(|at| self.menu.is_none() && !on_window(at) && !self.full.holding());
+        let mouse = now.mouse.filter(|at| free && !on_window(at));
+
         let look = self.look_of(subject.0, Widget::Fullmap);
         self.want_names(subject, true);
         let (Some(window), theme) = (&self.window, &self.themes[Widget::Fullmap]) else { return };
@@ -196,16 +203,14 @@ impl Core {
             }
             window.shade(&mut picture);
         }
-        let content = Content {
-            full: &self.full,
-            map: shown.map(|(id, _)| id),
-            home,
-            zone: self.index.zones.get(&subject.0).map(|zone| (subject.0, zone)),
-            mouse,
-            layers,
-            scan: self.ready(),
-        };
+        let content = Content { full: &self.full, map: shown.map(|(id, _)| id), mouse, layers, scan: self.ready() };
         window.draw(list, sheet, &content, &mut self.hits);
+        let (start, clip) = window.title();
+        let title = self.names.title(subject).and_then(|(title, texts, whole)| {
+            let open = self.list.as_ref().map(|list| list.of);
+            let on = title::On { sheet, clip, theme, scale: window.scale, start, open, mouse: on_title };
+            title.draw(list, &on, texts, whole, &mut self.hits)
+        });
         let pins = shown.as_ref().filter(|_| with_pins && self.map_drawn);
         let pins = pins.and_then(|(id, view)| Some(Shown { view, id: *id, map: of(*id)? }));
         if let (Some((_, view)), Some(mouse)) = (&shown, on_map) {
@@ -223,8 +228,6 @@ impl Core {
                 (None, None) => self.names.labels.draw_tip(list, Some(sheet), view, window.map, mouse),
             }
         }
-        let (start, clip) = window.title();
-        self.names.draw(list, subject, start, clip, [window.scale, window.second()]);
         // Out of the way of the pins that it has to look at.
         let mut edited = self.pins.window.take();
         let from = list.vertices.len();
@@ -245,7 +248,7 @@ impl Core {
                 });
                 self.hits.holds.push((Hold::Pin, Area::of(seen)));
             }
-            let mouse = now.mouse.filter(|_| self.menu.is_none() && !self.full.holding() && edited.held.is_none());
+            let mouse = now.mouse.filter(|_| free && !self.full.holding() && edited.held.is_none());
             let around = Around { scale: window.scale, within: window.map, over, mouse, clock: self.clock };
             let mut picture = Pictures { list, clip: window.all, sheet };
             // Its symbols lie on the usual paper in every zone.
@@ -256,6 +259,15 @@ impl Core {
         if let Some(menu) = &self.menu {
             let mut picture = Pictures { list, clip: window.all, sheet };
             menu.draw(&mut picture, theme, window.scale, window.all, now.mouse, &mut self.hits);
+        }
+        if let Some(open) = &mut self.list {
+            if let Some(at) = now.mouse {
+                open.drag(at, Some(now.number));
+            }
+            let (within, up) = window.lists();
+            let place =
+                list::Place { theme, scale: window.scale, over: title.unwrap_or(Rect { w: 0.0, ..clip }), within, up };
+            open.draw(&mut Pictures { list, clip: window.all, sheet }, &place, now.mouse, &mut self.hits);
         }
         // Whoever types has to see it. The map stays under the game's menu.
         if self.pins.window.is_some() {

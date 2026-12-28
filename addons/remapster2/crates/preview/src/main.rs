@@ -10,8 +10,8 @@ use rm_core::{
     read::find,
     scan::Heard,
     state::{
-        Action, Crowd, Door, Eye, Group, Kind, Layer, Lift, Moving, Name, Ship, Snapshot, Someone, Tab, Time, ViewKind,
-        Weather, World,
+        Action, Choose, Crowd, Door, Eye, Group, Kind, Layer, Lift, Moving, Name, Ship, Snapshot, Someone, Tab, Time,
+        ViewKind, Weather, World,
     },
     widget::Widget,
     work::{Done, MapId, Wanted},
@@ -50,6 +50,9 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --full           opens the full map; ZOOM is then its zoom
   --pin            and pins it
   --go ZONE-MAP    and goes to another map; several times for several maps
+  --list PART      opens the list under that part of its title: region, zone or map
+  --region N       and then the zones of this region, counted from 0
+  --scroll N       and goes down in the list by so many steps of the wheel
   --mouse X,Y      where the mouse is, in pixels
   --menu X,Y       opens the menu for what is there on the full map
   --details        and then shows the details of that marker
@@ -99,6 +102,8 @@ fn run() -> Result<(), String> {
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let (mut camera, mut sees, mut menu_open) = (None, None, false);
     let (mut pins, mut has_pins, mut chooses, mut types) = (0, false, false, None::<String>);
+    let mut lists = None::<String>;
+    let (mut scrolled, mut region) = (0, None);
     let (mut frees, mut game_window, mut closes, mut doors, mut lifts, mut ships) =
         (Vec::new(), 0, None, Vec::new(), Vec::new(), Vec::new());
     let mut all = std::env::args().skip(1);
@@ -145,6 +150,9 @@ fn run() -> Result<(), String> {
             "--full" => then.push(Action::ToggleFull),
             "--pin" => then.push(Action::TogglePin),
             "--go" => then.push(Action::Go(map_id(&all.next().ok_or(USAGE)?)?)),
+            "--list" => lists = Some(all.next().ok_or(USAGE)?),
+            "--region" => region = Some(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?),
+            "--scroll" => scrolled = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?,
             "--camera" => {
                 let angle: f32 = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?;
                 camera = Some(angle.to_radians());
@@ -288,6 +296,23 @@ fn run() -> Result<(), String> {
             let entry = hits.choices.iter().find(|c| matches!(c.does, Action::AddPin(_) | Action::EditPin(_)));
             core.act(entry.ok_or("no pin can be there")?.does);
             quiet = 0;
+        } else if quiet > 1
+            && let Some(part) = lists.take()
+        {
+            let mut hits = Hits::default();
+            core.hits(&mut hits);
+            let of = hits.buttons.iter().map(|b| b.does).find(|does| match does {
+                Action::List(Choose::Region) => part == "region",
+                Action::List(Choose::Zone(_)) => part == "zone",
+                Action::List(Choose::Map) => part == "map",
+                _ => false,
+            });
+            core.act(of.ok_or("the title has no such list")?);
+            region.into_iter().for_each(|n| core.act(Action::List(Choose::Zone(n))));
+            quiet = 0;
+        } else if quiet > 1 && scrolled > 0 {
+            core.act(Action::Scroll { down: true });
+            (scrolled, quiet) = (scrolled - 1, 0);
         } else if quiet > 1
             && let Some(text) = types.take()
         {
