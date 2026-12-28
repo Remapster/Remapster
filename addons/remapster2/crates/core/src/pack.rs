@@ -35,6 +35,23 @@ pub struct Index {
     /// Of every zone that has another one than the normal one, with or without a map.
     #[serde(default)]
     pub tones: BTreeMap<u16, Tone>,
+    /// The parts of the world with their regions, to choose a zone from. A pack from before has none.
+    #[serde(default, deserialize_with = "or_default")]
+    pub regions: Vec<Area>,
+}
+
+/// Such as "Quon".
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Area {
+    pub name: String,
+    pub regions: Vec<Region>,
+}
+
+/// Such as "Ronfaure".
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Region {
+    pub name: String,
+    pub zones: Vec<u16>,
 }
 
 impl Index {
@@ -50,6 +67,42 @@ impl Index {
             None | Some([]) => said,
             Some(decks) => Some(decks.iter().find(|d| d.holds(at)).map_or(0, |d| d.map)),
         }
+    }
+
+    /// All regions, whatever part of the world they are in. A region's place here is its number.
+    pub fn regions(&self) -> impl Iterator<Item = &Region> {
+        self.areas().map(|(_, region)| region)
+    }
+
+    /// The same, each with the part of the world that it is in.
+    pub fn areas(&self) -> impl Iterator<Item = (&Area, &Region)> {
+        self.regions.iter().flat_map(|area| area.regions.iter().map(move |region| (area, region)))
+    }
+
+    /// The number and the name of the region that a zone is in.
+    pub fn region_of(&self, zone: u16) -> Option<(u16, &str)> {
+        let found = (0..).zip(self.regions()).find(|(_, region)| region.zones.contains(&zone));
+        found.map(|(n, region)| (n, region.name.as_str()))
+    }
+
+    /// The maps of a zone, those with the lowest numbers first. Two that show the same drawing are one, and each has the ids of all
+    /// that it is.
+    pub fn maps_of(&self, zone: u16) -> Vec<(&Map, Vec<u8>)> {
+        let mut all: Vec<(&Map, Vec<u8>)> = Vec::new();
+        for (id, map) in self.zones.get(&zone).into_iter().flat_map(|z| &z.maps) {
+            match all.iter_mut().find(|(other, _)| other.file == map.file) {
+                Some((_, ids)) => ids.push(*id),
+                None => all.push((map, vec![*id])),
+            }
+        }
+        all.sort_by_key(|(map, ids)| (map.number(ids[0]), ids[0]));
+        all
+    }
+
+    /// What a map is called among those of its zone. `word`: "Map", for one without a name. `None`: there is no such map.
+    pub fn map_name(&self, id: MapId, word: &str) -> Option<String> {
+        let map = self.zones.get(&id.zone)?.maps.get(&id.map)?;
+        Some(map.name.clone().unwrap_or_else(|| format!("{word} {}", map.number(id.map))))
     }
 
     /// Of a zone, whether it has a map or not.
@@ -115,6 +168,18 @@ fn decks<'de, D: Deserializer<'de>>(from: D) -> Result<Vec<Deck>, D::Error> {
     Ok(all.unwrap_or_default())
 }
 
+impl Map {
+    /// `id`: the game's number of it.
+    pub fn number(&self, id: u8) -> u16 {
+        self.number.unwrap_or(id.into())
+    }
+}
+
+/// What cannot be read counts as empty.
+fn or_default<'de, D: Deserializer<'de>, T: Deserialize<'de> + Default>(from: D) -> Result<T, D::Error> {
+    or_none(from).map(Option::unwrap_or_default)
+}
+
 /// What cannot be read counts as not there.
 fn or_none<'de, D: Deserializer<'de>, T: Deserialize<'de>>(from: D) -> Result<Option<T>, D::Error> {
     #[derive(Deserialize)]
@@ -150,6 +215,9 @@ pub struct Map {
     pub file: String,
     /// `None`: shown as "Map 3".
     pub name: Option<String>,
+    /// The one in its title, which is not that of the game. `None`: the game's is as good, as in a pack from before.
+    #[serde(default, deserialize_with = "or_none")]
+    pub number: Option<u16>,
     /// u = scale * east - off_x, v = -scale * north - off_y.
     pub scale: f32,
     pub off_x: f32,

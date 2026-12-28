@@ -88,9 +88,9 @@ impl Player {
     /// Where the button is, whatever it does now.
     fn button(&self) -> [f32; 2] {
         let all = icons(&self.g.list, &self.g.wanted);
-        // The disc under it is one of the two beside the zoom, on the left of the one back to the player.
+        // It is above the one back to the player.
         let centre = all.iter().find(|(name, _)| name == "centre").unwrap().1;
-        [centre[0] - 60.0, centre[1]]
+        [centre[0], centre[1] - 49.0]
     }
 
     fn icons(&self, names: &[&str]) -> Vec<(String, [f32; 2])> {
@@ -461,21 +461,6 @@ fn the_dot_of_the_tracked_one_ends_tracking_only_with_the_setting() {
             assert_eq!((p.count("watched"), p.sent.len(), p.count("tracked")), (0, 1, 0));
         }
     }
-}
-
-#[test]
-fn no_result_takes_a_click_from_the_controls() {
-    let mut p = Player::new(true);
-    let button = p.button();
-    let (_, corner, scale) = p.g.renderer.view(&p.g.list).unwrap();
-    let units = [0, 1].map(|n| button[n] / scale + corner[n]);
-    let under = (3, Kind::Monster, (units[0] - 256.0) * 2.0 + 0.0, (256.0 - units[1]) * 2.0);
-    p.hear(Packet::Sent(Order::Scan));
-    p.results(&[under]);
-    p.wait(11.0);
-    p.click(button);
-    assert_eq!(p.sent, [Order::Scan]);
-    assert!(!p.hits.buttons.iter().any(|b| b.does == Action::Track(3)));
 }
 
 /// cargo test --release -p rm-core --test scan -- --ignored --nocapture

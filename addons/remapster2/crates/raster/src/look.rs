@@ -212,9 +212,13 @@ fn check(key: &str, bytes: &Bytes) -> Result<usize, Mistake> {
     checked.unwrap_or_else(|_| whole("The map cannot read this file.".into()))
 }
 
-/// Whether the map has a picture with the name of this one, so that it can take its place.
+/// Pictures that the map had once. Themes with their own ones are not wrong.
+const ONCE: [&str; 4] = ["ring", "floor", "minus", "plus"];
+
+/// Whether the map has a picture with the name of this one, so that it can take its place, or had one.
 pub fn replaces(key: &str) -> bool {
-    OURS.keys().any(|ours| ours.contains("/icons/") && stem(ours).eq_ignore_ascii_case(stem(key)))
+    let ours = OURS.keys().filter(|ours| ours.contains("/icons/")).map(|ours| stem(ours));
+    ours.chain(ONCE).any(|name| name.eq_ignore_ascii_case(stem(key)))
 }
 
 /// Pictures by their names, each from the nearest folder that has it: the SVG, and the PNG that a marker can have.

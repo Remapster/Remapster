@@ -155,12 +155,12 @@ numbers! {
         /// Of the position and the clock.
         strong "strong" 100.0 900.0,
         position "position" 6.0 40.0,
-        /// In the header: the zone and the map.
+        /// In the header: the zone, and the region and the map beside it.
         title "title" 10.0 80.0,
         map "map" 8.0 60.0,
         /// Beside a button, on the panel, and for "No map yet".
         tips "tips" 8.0 40.0,
-        /// Of the floors.
+        /// Of the seconds until the next widescan.
         numbers "numbers" 8.0 60.0,
         menu "menu" 8.0 28.0,
         /// Above an icon on the map.
@@ -233,18 +233,12 @@ numbers! {
         header "header" 24.0 120.0,
         strip "strip" 24.0 160.0,
         band "band" 0.0 40.0,
-        inset "inset" 0.0 200.0,
         track "track" 40.0 400.0,
-        beside "beside" 8.0 80.0,
         gap "gap" 0.0 40.0,
         tool "tools" 16.0 100.0,
-        bar "bar" 12.0 100.0,
-        disc "disc" 16.0 120.0,
         knob "knob" 6.0 60.0,
         icons "icons" 8.0 80.0,
         centre "centre" 8.0 100.0,
-        steps "steps" 8.0 80.0,
-        here "here" 6.0 60.0,
         line "line" 0.0 12.0,
         panel "panel" 8.0 128.0,
         shade "shade" 8.0 256.0,
@@ -488,7 +482,13 @@ impl Theme {
             s.text("picture", 40, &mut self.border.picture);
             s.value("lines", &mut self.border.lines, lines);
         });
-        r.section("window", |s| self.window.read(s));
+        r.section("window", |s| {
+            self.window.read(s);
+            // Of the buttons that once lay on the map.
+            for key in ["inset", "beside", "bar", "disc", "steps", "here"] {
+                s.old(key, |_| ());
+            }
+        });
         r.section("ruler", |s| self.ruler.read(s));
         r.section("bar", |s| self.bar.read(s));
         r.section("menu", |s| self.menu.read(s));
@@ -827,7 +827,7 @@ mod tests {
             (Widget::Minimap, "lock =", "lock = { show = false }", "show = false }"),
             (Widget::Fullmap, "map = [", "map = [\"open\"]", "centre, copy"),
             (Widget::Fullmap, "dot =", "dot = [\"watch\", \"watch\"]", "only once"),
-            (Widget::Fullmap, "controls =", "controls = \"top\"", "top-left, top-right, bottom-right, bottom-left"),
+            (Widget::Fullmap, "strip =", "strip = \"top\"", "left, right"),
             (Widget::Fullmap, "ruler =", "ruler = [\"up\"]", "left, top, right, bottom"),
             (Widget::Fullmap, "ruler =", "ruler = true", "a list such as ruler = [\"left\"]"),
         ] {
@@ -841,6 +841,14 @@ mod tests {
         let mut theme = Theme::ours(Widget::Fullmap);
         let mistakes = theme.read("[names]\nsmallest = 30\nlargest = 20", None).0;
         assert!(mistakes.len() == 1 && mistakes[0].says.contains("has to be smaller"), "{mistakes:?}");
+    }
+
+    #[test]
+    fn what_themes_once_said_of_the_buttons_on_the_map_is_no_mistake() {
+        let old = "[place]\ncontrols = \"top-left\"\n[window]\ninset = 20\nbeside = 24\nbar = 34\ndisc = 46\nsteps = 24\nhere = 22";
+        let mut theme = Theme::ours(Widget::Fullmap);
+        let (mistakes, _) = theme.read(old, Some(Widget::Fullmap));
+        assert!(mistakes.is_empty() && theme == Theme::ours(Widget::Fullmap), "{mistakes:?}");
     }
 
     #[test]

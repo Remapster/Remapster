@@ -1368,6 +1368,8 @@ fn a_zip_is_made_of_a_folder_that_has_no_mistake() {
         zip(&mut run, "a")
     };
     assert!(more(&[]).ends_with("you can share it."), "{}", more(&[]));
+    // The map had these once.
+    assert!(more(&["moon/icons/floor.svg", "moon/icons/plus.svg"]).ends_with("you can share it."));
     assert!(more(&["moon/icons/geer.svg"]).contains("uses no themes/a/moon/icons/geer.svg."));
     let said = more(&["moon/icon/gear.svg", "moon/theme.toml.txt"]);
     assert!(said.contains("2 files in it") && said.contains("themes/a/moon/icon/gear.svg"), "{said}");

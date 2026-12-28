@@ -233,8 +233,8 @@ pub(super) fn leads_to(from: MapId, index: &Index, e: &pack::Exit, words: &Words
         if map == from.map {
             return words.get(Word::HereToo).into();
         }
-        let name = index.zones.get(&e.zone).and_then(|z| z.maps.get(&map)?.name.clone());
-        return name.unwrap_or_else(|| format!("{} {map}", words.get(Word::Map)));
+        let (id, word) = (MapId { zone: e.zone, map }, words.get(Word::Map));
+        return index.map_name(id, word).unwrap_or_else(|| format!("{word} {map}"));
     }
     index.names.get(&e.zone).cloned().unwrap_or_else(|| format!("{} {}", words.get(Word::Zone), e.zone))
 }
