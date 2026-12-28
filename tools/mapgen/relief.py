@@ -31,6 +31,8 @@ TIERS = (0.0, 0.2, 0.4, 0.55, 0.7, 0.85)      # shares of strength: at each, the
 RUN = 12.0                                   # px: a drop shorter than this along its line is noise
 SMALL = 120.0                                # square yalm: raised floor closed in by lines and smaller than this is a thing
                                              # on the floor or a stall, no drop (235's stalls: 100)
+LOW = 2.5                                    # yalm: in a dungeon only if it is lower than this too (142's stones). What is higher
+                                             # there is a balcony, a platform or the head of a stair (161/15, 164/3, 174/1)
 AHEAD = 40.0                                 # degrees: how far off a line's own direction the other side of an opening may lie
 
 
@@ -122,22 +124,24 @@ def beside(pts, normals, high, blocked, floor, clear, far):
 
 def drops(drawing, heights, frame, tokens):
     """Where the drawn walls stand on a drop: (points on GRID, the unit normals to the low side, the drop in yalm, how
-    much of its shadow it has there: less toward an open end and along a short drop), one row per place."""
+    much of its shadow it has there: less toward an open end and along a short drop, whether a small raised floor such as a
+    balcony stands there), one row per place."""
     Y = frame['s'] * GRID / 512
     high = surface(drawing, heights)
     known = np.isfinite(high)
     if not known.any():
-        return np.zeros((0, 2)), np.zeros((0, 2)), np.zeros(0), np.zeros(0)
+        return np.zeros((0, 2)), np.zeros((0, 2)), np.zeros(0), np.zeros(0), np.zeros(0, bool)
     floor = CO.poly_mask(shapely.union_all(list(drawing.floors.values())), GRID)
     lines = [ln for el, lns in drawing.lines('walls') if set(CO.cls_of(el)) & set(WALLS) for ln in lns if ln.length > 0]
     blocked = CO.line_mask(lines, GRID)
     filled = CO.nearest_side(high, known, floor, blocked)          # the floor between lines the data has no height for
+    stands = LOW if frame['params'].get('theme_kind') == 'dungeon' else np.inf
     part = ndimage.label(floor & ~CO.line_mask(drawn_lines(drawing), GRID))[0]
     small = np.bincount(part.ravel()) < SMALL * Y * Y
     tree = shapely.STRtree(lines)
     clear, far = (max(px, y * Y) for px, y in zip(BESIDE, BESIDE_YALM))
     least = next(h for h, share in reversed(tokens['shading']['drops']['strength']) if not share)
-    got = [(np.zeros((0, 2)), np.zeros((0, 2)), np.zeros(0), np.zeros(0))]
+    got = [(np.zeros((0, 2)), np.zeros((0, 2)), np.zeros(0), np.zeros(0), np.zeros(0, bool))]
     for ln in lines:
         whole = LineString(np.asarray(ln.coords) * GRID / 512)
         n = max(int(whole.length / STEP), 2)
@@ -155,7 +159,9 @@ def drops(drawing, heights, frame, tokens):
         (a, a2, _), (b, b2, _) = sides
         d = np.where(np.isfinite(a), a, a2) - np.where(np.isfinite(b), b, b2)     # > 0: the low side is along `normal`
         d[np.isnan(a) & np.isnan(b)] = 0                           # the data has neither
-        d[np.isnan(d) | np.where(d > 0, sides[0][2], sides[1][2])] = 0          # what stands on the floor casts none
+        raised = np.where(d > 0, sides[0][2], sides[1][2])
+        thing = np.isnan(d) | raised & (np.abs(d) < stands)
+        d[thing], raised = 0, raised & ~thing                      # what stands on the floor casts none
         run = max(int(RUN / STEP) | 1, 3)
         d = ndimage.median_filter(d, run, mode='nearest')
         d = ndimage.gaussian_filter1d(d, run / 2, mode='nearest')
@@ -166,7 +172,7 @@ def drops(drawing, heights, frame, tokens):
         runs, count = ndimage.label(np.abs(d) > least)
         much *= np.minimum(np.bincount(runs, minlength=count + 1) * whole.length / n / LONG, 1)[runs]
         keep = runs > 0
-        got.append((pts[keep], (normal * np.sign(d)[:, None])[keep], np.abs(d)[keep], much[keep]))
+        got.append((pts[keep], (normal * np.sign(d)[:, None])[keep], np.abs(d)[keep], much[keep], raised[keep]))
     return tuple(np.concatenate(x) for x in zip(*got))
 
 
@@ -177,10 +183,10 @@ def drop_shadow(drawing, heights, frame, tokens):
     t = tokens['shading']['drops']
     if frame['params']['theme_kind'] not in t['looks']:
         return None
-    pts, low, fall, much = drops(drawing, heights, frame, tokens)
+    pts, low, fall, much, raised = drops(drawing, heights, frame, tokens)
     high, share = zip(*t['strength'])
     share = np.interp(fall, high, share) * much
-    pts, low, share = pts[share > 0], low[share > 0], share[share > 0]
+    pts, low, raised, share = pts[share > 0], low[share > 0], raised[share > 0], share[share > 0]
     if not len(pts):
         return None
     far = t['reach_px'] + 2.4 * t['blur_px']
@@ -193,6 +199,8 @@ def drop_shadow(drawing, heights, frame, tokens):
     free = ground & ~lines
     of, grey = np.array([win[1].start, win[0].start]), np.zeros(free.shape)
     begin = np.full((len(pts), 2), -1)                                   # each place's first px on the low side
+    # beside a balcony it is gone before the middle of the room, else several fill a small one
+    near = np.where(raised, np.minimum(t['reach_px'], across(pts, low, free, of, 4 * far) * t['room_share']), t['reach_px'])
     for off in (3.5, 2.5):
         c, r = np.floor(pts + low * off - of).astype(int).T
         ok = (r >= 0) & (r < free.shape[0]) & (c >= 0) & (c < free.shape[1])
@@ -211,7 +219,7 @@ def drop_shadow(drawing, heights, frame, tokens):
         away = np.stack([c, r], axis=1) + 0.5 + of - pts[i]
         d = np.hypot(*away.T)
         side = np.clip((away * low[i]).sum(axis=1) / np.maximum(d, 1e-9) / 0.4, 0, 1)      # round a line's end it fades out
-        part = share[i] * side * side * (3 - 2 * side) * 0.5 * erfc((d - t['reach_px']) / t['blur_px'] / math.sqrt(2))
+        part = share[i] * side * side * (3 - 2 * side) * 0.5 * erfc((d - near[i]) / (t['blur_px'] * near[i] / t['reach_px']) / math.sqrt(2))
         grey[r, c] = np.maximum(grey[r, c], part)
     if not grey.any():
         return None
@@ -221,6 +229,17 @@ def drop_shadow(drawing, heights, frame, tokens):
     if under.any():
         grey = np.where(under, CO.nearest(grey, free, under), grey)
     return win, np.rint(np.clip(grey, 0, 1) * 255).astype(np.uint8)
+
+
+def across(pts, low, free, of, most):
+    """How many px of free ground lie before each place of a drop, straight away from it to the next line or the floor's
+    edge, at most `most`."""
+    off = np.arange(3.5, most, 1.0)
+    at = np.floor(pts[:, None] + low[:, None] * off[None, :, None] - of).astype(int)
+    c, r = at[..., 0], at[..., 1]
+    ok = (r >= 0) & (r < free.shape[0]) & (c >= 0) & (c < free.shape[1])
+    ok[ok] = free[r[ok], c[ok]]
+    return 3.5 + np.logical_and.accumulate(ok, axis=1).sum(axis=1)
 
 
 def off_roads(grey, win, roads, tokens):
@@ -256,14 +275,16 @@ def reach(free, whose, far):
 
 # ---- line ends -------------------------------------------------------------------------------------------------------
 
-def open_ends(walls, others, floor, frame, tokens, beside=()):
+def open_ends(walls, others, floor, frame, tokens, beside=(), wild=Polygon()):
     """{(id of a wall's element, number of its line): (its start, its end)}: whether each end of a wall is in the open and
     tapers (`taper` in the tokens). `walls`: [(element, [LineString])]; `others`: every other drawn line that a wall can
-    meet or that can be the other side of an opening; `beside`: lines it can only meet, such as a kerb."""
+    meet or that can be the other side of an opening; `beside`: lines it can only meet, such as a kerb;
+    `wild`: the natural ground that shows. A built wall on it is a ruin or a ledge, on laid floor part of a building."""
     t = tokens['taper']
     k = tokens['units']['px_per_map_unit']
     join, gap = t['join_px'] / k, max(t['opening_yalm'] * frame['s'], 4 * t['join_px'] / k)
-    door = t['door_yalm'] * frame['s']
+    door, near = t['door_yalm'] * frame['s'], max(t['line_yalm'] * frame['s'], 2 * join)
+    line = lambda end: near if wild.contains(end) else gap
     mine = [(el, i, ln) for el, lns in walls for i, ln in enumerate(lns) if ln.length > 0]
     every = np.array([ln for _, _, ln in mine] + [ln for ln in others if ln.length > 0], dtype=object)
     met = np.array([*every, *(ln for ln in beside if ln.length > 0)], dtype=object)
@@ -281,14 +302,17 @@ def open_ends(walls, others, floor, frame, tokens, beside=()):
             free[n, side] = end
             if 'rm-m-wall' not in CO.cls_of(el):
                 built[n, side] = end
+    # a short piece of wall that stands free on natural ground is a ruin's: only what is as near as a door's other side counts
+    piece = {n for n, side in built if (n, 1 - side) in built and mine[n][2].length < t['piece_yalm'] * frame['s']
+             and mine[n][2].distance(rim) > join and wild.contains(mine[n][2])}
     kept = set()
     for (n, side), end in built.items():
         view = ahead(mine[n][2], side, gap)
-        if end.distance(rim) <= join or any(j != n for j in tree.query(view, 'intersects')):
+        if end.distance(rim) <= join or any(j != n for j in tree.query(ahead(mine[n][2], side, line(end)), 'intersects')):
             kept.add((n, side))
         for key, other in built.items():          # the other side of the opening keeps its width too
             way = end.distance(other)
-            if key != (n, side) and way <= gap and (key[0] != n or mine[n][2].length > 2 * way) and (way <= door or view.intersects(other)):
+            if key != (n, side) and way <= (near if piece & {n, key[0]} else gap) and (key[0] != n or mine[n][2].length > 2 * way) and (way <= door or view.intersects(other)):
                 kept |= {(n, side), key}
     out = {}
     for n, side in free.keys() - kept:

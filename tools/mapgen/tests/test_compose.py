@@ -440,7 +440,9 @@ class ComposeTests(unittest.TestCase):
         tread = lambda x, y0=40, y1=60: f'<path class="rm-m-stair" d="M{x},{y0} L{x},{y1}"/>'
         wide, close = ''.join(tread(40 + 2 * i) for i in range(6)), ''.join(tread(80 + 1.25 * i) for i in range(6))
         far = tread(120) + tread(126) + tread(140, 70, 90) + tread(142, 95, 115)            # too far, or not beside one another
-        for text, n in ((wide, 5), (close, 0), (far, 0), (wide + close + far, 5)):
+        landing = ''.join(tread(x) for x in (160, 161.25, 162.5, 165.5, 166.75, 168))                    # 193/2, 233/0: 12 px between two flights
+        rock = ''.join(tread(x) for x in (180, 182.5, 188, 194))                                          # 176/4: steps far apart, one nearer
+        for text, n in ((wide, 5), (close, 0), (far, 0), (landing, 0), (rock, 0), (wide + close + far, 5)):
             b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor(text))
             root = parse(compose.build(b, self.repo.root))
             self.assertEqual(b.read_json('compose', 'compose.json')['treads_added'], n)
@@ -449,6 +451,18 @@ class ComposeTests(unittest.TestCase):
             self.assertEqual(len(xs), text.count('<path') + n)
             if text == wide:
                 self.assertEqual(xs, [40 + i for i in range(11)])
+
+    def test_a_round_wall_has_no_corners(self):
+        """9/2, 196/14, 237/0: an open arc of a wall or a building stays round: no piece of it turns by more than 6 degrees, and not 11."""
+        arc = lambda cls, x: f'<path id="{cls}" class="rm-m-{cls}" d="M{x - 14.5},70 A14.5,14.5 0 0 1 {x + 14.5},70"/>'
+        plain = PLAIN.replace(RING, RING + arc('wall_built', 80)).replace('<g id="walls">', '<g id="interiors">' + arc('room', 160) + '</g><g id="walls">')
+        root = parse(compose.build(self.repo.bundle(plain, {0: street(lambda x, y: np.zeros_like(x))}), self.repo.root))
+        for i in ('wall_built', 'room'):
+            el = by_id(root, i)
+            pts = max((ln for e in el.iter() for ln in SR.lines_of(SR.element_rings(e, compose.CURVE))), key=lambda ln: ln.length).coords
+            d = np.diff(np.asarray(pts), axis=0)
+            turn = np.degrees(np.abs(np.diff(np.unwrap(np.arctan2(d[:, 1], d[:, 0])))))
+            self.assertTrue(len(turn) > 30 and turn.max() < 6, (i, len(turn), turn.max()))
 
     def test_only_the_outline_of_the_land_becomes_a_wall(self):
         """236: decoration round land with the open outside beyond it is a natural wall; what parts two pieces of land,
@@ -630,6 +644,16 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(by_id(root, 'coast').get('mask'), 'url(#rm-water-fade)')
         self.assertGreaterEqual(b.read_json('compose', 'compose.json')['tapered_ends'], 1)
 
+    def test_a_coast_along_the_floor_keeps_its_ink(self):
+        """54/10, 54/3, 56/10: the water beside it fades toward its open end, the floor does not."""
+        sea = '<path id="sea" class="rm-f-water" d="M100,120 L512,120 L512,512 L100,512 Z"/>'
+        ring = RING.replace('M20,20 L220,20 L220,120 L20,120 Z', 'M100,120 L20,120 L20,20 L220,20 L220,60')
+        shore = '<path id="shore" class="rm-m-wall" d="M104,120 L220,120 L300,122 L400,119 L496,121"/>'
+        b = self.repo.bundle(PLAIN.replace(RING, ring + shore), {0: street(lambda x, y: np.zeros_like(x))}, decor=decor('', sea.replace('100,', '104,')))
+        root = parse(compose.build(b, self.repo.root))
+        self.assertIsNotNone(by_id(root, 'rm-water-fade'))
+        self.assertIsNone(by_id(root, 'shore').get('mask'))
+
     def test_a_small_sea_at_the_edge_is_no_box(self):
         """103: its short open edges run off the grid, so they are open sea and no gap in a shore: strength falls slowly
         towards them, and its corner stays emptier than the middle of its edge."""
@@ -704,17 +728,52 @@ class ComposeTests(unittest.TestCase):
     def test_wall_less_stairway_keeps_the_levels_apart(self):
         """Tone (c), plan E: a lower terrace with most of the street and an upper one 6 yalm above, joined by a stair
         with no wall: the region's median is the lower terrace, and the upper one is still lighter, its own level,
-        with the stair between in steps. A long slope with no level at its top keeps one flat tone, as before."""
+        with the stair between in steps."""
         _, b = self.shades(lambda x, y: np.clip((x - 150) * 0.6, 0, 6))
         png = os.path.join(b.zone, 'map.png')
         low, stair, high = lum(png, 60, 70), lum(png, 155.5, 70), lum(png, 200, 70)
         self.assertGreater(high, low + 10)
         self.assertTrue(low < stair < high, (low, stair, high))
         self.assertEqual(b.read_json('compose', 'compose.json')['tone']['level_regions'], 1)
-        _, b = self.shades(lambda x, y: (x - 20) / 200 * 3)                 # 3 yalm up over 200: no level
-        self.assertEqual(b.read_json('compose', 'compose.json')['tone']['level_regions'], 0)
-        png = os.path.join(b.zone, 'map.png')
-        self.assertAlmostEqual(lum(png, 210, 70), lum(png, 120, 70), delta=2)
+
+    def tones(self, fn, drawing=PLAIN):
+        """The steps of the height tone of a street with the heights fn(x, y), on the scale of the finished maps: {step: its shape}."""
+        b = self.repo.bundle(drawing, {0: street(fn)})
+        d, fr = compose.Drawing(os.path.join(b.zone, 'drawing.svg'), self.repo.root), b.frame()
+        walls = compose.walls_index(d, fr['s'])
+        paths, _, _ = compose.tone(d, walls, compose.heights_of(b, d, walls, fr, TOKENS)[0], fr, TOKENS)
+        from lxml import etree
+        return {int(e.get('id').split('.b')[1]): SR.area_of(SR.element_rings(e), True) for e in map(etree.fromstring, paths)}
+
+    def test_a_long_ramp_goes_from_shade_to_shade(self):
+        """H-02 (212/1, 68/7): up as well as down, also with no level part at its top. Its own flat tone lay over the lighter steps."""
+        from shapely.geometry import Point
+        got = self.tones(lambda x, y: (x - 20) / 200 * 80)
+        at = [min(b for b, g in got.items() if g.contains(Point(x, 70))) for x in (30, 60, 120, 180, 210)]
+        self.assertEqual(at, sorted(at))
+        self.assertEqual((at[0] < 0, at[2], at[-1] > 1), (True, 0, True), at)
+        self.assertGreater(len(set(at)), 3)
+
+    def test_the_edge_of_a_step_runs_straight_across_a_way(self):
+        """160/4, 62/3, 274/1: heights that rise toward the walls and waver do not make it run along the way or ragged."""
+        got = self.tones(lambda x, y: (x - 20) / 200 * 80 + 0.8 * np.sin(x * 2.1) * np.sin(y * 1.7)
+                         + 4 * np.clip((abs(y - 70) - 44) / 6, 0, 1))
+        rim = got[1].boundary.intersection(box(170, 25, 215, 115))
+        self.assertFalse(rim.is_empty)
+        self.assertLess(rim.length, 1.15 * 90)
+
+    def test_a_raise_much_lower_than_a_step_has_no_tone(self):
+        """63/7, 143/2, 147/15: floor a little under the edge of a step, with a mound of 2.5 yalm that reaches over it."""
+        def fn(x, y):
+            h = np.interp(x, (125, 125.1, 190, 210), (0, 13.5, 13.5, 40))
+            return np.where(np.hypot(x - 157, y - 70) < 12, h + 2.5, h)
+        parted = PLAIN.replace(RING, RING + '<path id="between" class="rm-m-wall_built" d="M125,20 L125,120"/>')
+        self.assertTrue(self.tones(fn, parted)[0].contains(box(140, 55, 175, 85)))
+
+    def test_a_climb_that_is_a_small_part_of_its_floor_goes_from_shade_to_shade(self):
+        """H-02 (212/1, 160/9): level floor, and a way up over its last eighth, with no level and no drop."""
+        got = self.tones(lambda x, y: np.maximum((x - 196) * 0.95, 0))
+        self.assertGreaterEqual(max(got), 1, sorted(got))
 
     def test_deck_parted_by_a_drop_no_wall_follows(self):
         """Tone (b), plan E: a deck 6 yalm over the street, too small to move the region's percentiles, with no wall
@@ -735,6 +794,30 @@ class ComposeTests(unittest.TestCase):
                          [[False, False, True], [False, False, True], [False, False, False]])
         inside[0, 2] = False
         self.assertEqual(compose.cliffs(h, inside, 1.0)[:, 2].tolist(), [False, True, False])
+
+    def test_a_small_jump_where_heights_are_missing_is_no_cliff(self):
+        """205/16, 205/17: on a slope with gaps in its heights the nearest ones meet in jumps, and the tone's edge was ragged."""
+        inside, sure = np.ones((3, 6), bool), np.ones((3, 6), bool)
+        sure[:, 2:4] = False
+        jump = lambda up: np.tile([0.0, 0, 0, up, up, up], (3, 1))
+        found = lambda up, sure: compose.sure_cliffs(jump(up), inside, sure, 1.0, 5.0).any()
+        self.assertFalse(found(3.0, sure))
+        self.assertTrue(found(3.0, inside))                                 # measured on both sides
+        self.assertTrue(found(8.0, sure))                                   # so high, it is one all the same
+
+    def test_a_storey_seen_through_a_shaft_has_no_tone(self):
+        """158/1: a dark patch on flat floor, where the floor far below shows through the shaft of a lift."""
+        h, known = np.full((20, 20), 100.0), np.ones((20, 20), bool)
+        h[5:9, 5:9] = 60.0
+        self.assertEqual(np.argwhere(compose.seen_through(h, known, 15.0, 40)).tolist(), [[r, c] for r in range(5, 9) for c in range(5, 9)])
+        self.assertFalse(compose.seen_through(h, known, 45.0, 40).any())    # not so deep: a pit or a lower part of the floor
+        self.assertFalse(compose.seen_through(h, known, 15.0, 10).any())    # larger: floor of its own
+        for i in range(9, 13):                                              # a stair leads down to it
+            h[7, i] = 60 + 10 * (i - 8)
+        self.assertFalse(compose.seen_through(h, known, 15.0, 40).any())
+        h[5:9, 5:9] = 140.0                                                 # what stands higher is floor of its own
+        h[7, 9:13] = 100
+        self.assertFalse(compose.seen_through(h, known, 15.0, 40).any())
 
     def test_field(self):
         """A 6-yalm natural drop in a field: the natural wall wobbled, and no light on slopes (H-03)."""
@@ -958,6 +1041,14 @@ class ComposeTests(unittest.TestCase):
         draw = PLAIN.replace('<g id="walls">', self.WAY.format(ground, under) + '<g id="walls">').replace('</g>\n</svg>', walls + '</g>\n</svg>')
         with mock.patch('tools.mapgen.overhead.shares', side_effect=lambda b, w, *a: list(share)[:len(w)]):
             return self.fade_of(draw, theme=theme)[0]
+
+    def test_a_wall_that_goes_on_past_a_way_does_not_fade_with_it(self):
+        """9/14: the stairs lead along the hall's wall, which has no gap where they have faded out."""
+        for to, whole in ((360, True), (300, False)):
+            root = self.exit_of(walls=f'<path id="hall" class="rm-m-wall_built" d="M220,60 L{to},60"/>')
+            fade = by_id(root, 'rm-way-fade').find(f'{{{compose.NS["svg"]}}}image')
+            self.assertLess(grey_at(fade, 298, 70), 5)
+            self.assertEqual(grey_at(fade, 298, 60) > 250, whole, to)
 
     def test_a_way_past_an_exit_has_the_walls_going_on_and_fades_out(self):
         """E-04, Spalose, sixth round: its sides are the walls of the exit going on, one line with them, none across the

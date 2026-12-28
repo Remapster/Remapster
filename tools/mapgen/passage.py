@@ -131,12 +131,17 @@ def strength_of(edge):
 
 
 def carry_on(root, ways, floor, near, edge=None):
-    """Lays the floor's shade at each seam over the way past it, in `terrain.gen.context`. `edge`: the strength of the darker
+    """Lays the floor's shade at each seam over the way past it, in `steps.gen.ways`: over the floor's own shades, which are
+    in it already. Under them they darkened the strip of floor it overlaps once more, a band across the way. `edge`: the strength of the darker
     edge as relief.py worked it out, (window, PNG, ...), or None. {id of each picture: its colours, (h, w, 3)}."""
     ways = [w for w, els in ways if not any('rm-f-paper' in cls_of(el) for el in els)]
-    dest = next((g for g in root.iter(f'{SVG}g') if g.get('id') == 'terrain.gen.context'), None)
-    if not ways or dest is None:
+    context, steps = (next((g for g in root.iter(f'{SVG}g') if g.get('id') == i), None) for i in ('terrain.gen.context', 'steps.gen'))
+    if not ways or context is None or steps is None:
         return {}
+    dest = etree.Element(f'{SVG}g', id='steps.gen.ways')
+    if context.get('mask'):                        # it fades out with the way
+        dest.set('mask', context.get('mask'))
+    steps.insert(0, dest)
     k, n, laid = GRID / 512, 0, {}
     strength = strength_of(edge) if edge else np.zeros((GRID, GRID))
     pictures = [floor_picture(root, e) for e in ([False, True] if edge else [False])]

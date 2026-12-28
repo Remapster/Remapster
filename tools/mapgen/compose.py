@@ -74,6 +74,8 @@ import shapely
 from lxml import etree
 from PIL import Image, ImageDraw
 from scipy import ndimage
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points, substring
 
@@ -146,6 +148,7 @@ BANK_CORNER, BANK_LONE = 6.0, 50.0       # at a right angle, or over a cut corne
 BANK_REST = 10.0                         # map units: what is shorter than this between banks, or at their end, belongs to them
 SEA_GAP, SEA_PART = 8.0, 1024.0          # map units, and their square (a grid cell): so far a bridge parts the sea, and so large is what it parts
 TREADS = 6.5, 16.0        # px of the 2048 map: two treads of a flight this far apart get a line between them; the guide says 4 to 6
+WIDE_FLIGHT = 4           # treads: a flight of fewer that lie far apart is left as it was drawn
 TREAD_TURN = 35.0         # degrees: how far neighbouring treads may be turned to one another
 INDOORS = 0.75            # map units (3 px): a flight that comes out of its room no farther lies in it
 UNDER = 6.0               # map units (24 px): how far a wall under a bridge is drawn on to where it goes on beyond
@@ -167,8 +170,10 @@ PAPER_NEAR = 3            # levels of luminance of 255: ground this little darke
 HALO_GRID = 2048          # px: the mask of the paper round the symbols
 WAY_BEHIND = 2.0          # map units: floor beside a way behind a wall of its own is not where it starts, when that makes any part of it this much nearer
 WAY_WALL = 0.625          # map units: about half a wall's line, which stands on the edge of that floor
+WAY_ON = 8.0              # map units: a wall that goes on for longer than this past the end of a way is not only its side
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_GRID = 1024         # px: the grid of the smooth tone in the open
+TONE_EVEN = 2.0          # yalm: over this the heights of a town or dungeon are evened out before they are parted in steps
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
 HIDDEN_OPACITY = '0.8'     # of the walls under a bridge
@@ -176,6 +181,9 @@ COVERED_OPACITY = '0.75'   # of the sides of a covered way past an exit, as the 
 WAY_SNAP = 2.5             # map units (10 px): the side of a way past an exit goes on from the end of a wall this near
 WAY_BLEND = 6.0            # map units: over this length it moves over to where that wall ends
 PAST_GRID = 0.5            # map units: a line that ends no farther than this outside the grid ends at its outer line
+LIGHT_BORDER = 'rm-c-one_way_light'        # the class of the group in a stencil that lightens what is under it
+BARE = 5.0                 # map units (20 px): so much of a coast along the floor may fade with the water at its end
+CURVE = 24                 # pieces of a drawn curve, 4 times as many for a full circle: with 8 a round wall had corners
 HAND_HEAD = 5.0            # map units: a hand-drawn arrowhead is no longer than this
 
 
@@ -420,7 +428,7 @@ class Drawing:
         for el in self.groups.get(group, []):
             for sub in el.iter():
                 if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES:
-                    out.append((sub, SR.lines_of(SR.element_rings(sub))))
+                    out.append((sub, SR.lines_of(SR.element_rings(sub, CURVE))))
         return out
 
     def stencils(self):
@@ -816,14 +824,15 @@ def tone_regions(floor, walls, Y):
     return [p for p in polygons(cut) if p.area > 0.05 * Y * Y]
 
 
-def level_low_raises(bands, h, mask, small=0, apart=None):
+def level_low_raises(bands, h, mask, small=0, apart=None, low_raise=None):
     """The band raster with low raises and dips taken out. A patch (touching pixels of one band) gets the band of a
-    larger patch it touches whose height (median) is within MIN_DROP of its own, the smallest patches first. With such
-    neighbours both above and below, it is part of a climb and stays, and what has joined a patch must be within
-    MIN_DROP of the next one too, so slopes keep their bands. Pixels of `mask` with no height count with their nearest
-    neighbour, so walls do not part patches. A patch of fewer than `small` pixels, with all that joined it, joins the
+    larger patch it touches whose height (median) is within `low_raise` yalm of its own (MIN_DROP when not given), the
+    smallest patches first. With such neighbours both above and below, it is part of a climb and stays, and what has
+    joined a patch must be within as much of the next one too, so slopes keep their bands. Pixels of `mask` with no
+    height count with their nearest neighbour, so walls do not part patches. A patch of fewer than `small` pixels, with all that joined it, joins the
     larger one nearest in height whatever the difference: the steps of a slope add up until they are large enough.
     Patches do not touch across `apart`, the pixels of drawn walls; those pixels take the band of the nearest patch."""
+    least = low_raise or MIN_DROP
     solid = mask & np.isfinite(h)
     if apart is not None and (solid & ~apart).any():
         solid &= ~apart
@@ -847,9 +856,9 @@ def level_low_raises(bands, h, mask, small=0, apart=None):
     total = area.copy()
     into, low, high = np.arange(n + 1), med.copy(), med.copy()           # low, high: of all that joined a patch
     for i in sorted(touch, key=lambda i: (area[i], i)):
-        diff = {j: med[j] - med[i] for j in touch[i] if abs(med[j] - med[i]) < MIN_DROP}
+        diff = {j: med[j] - med[i] for j in touch[i] if abs(med[j] - med[i]) < least}
         larger = [j for j in diff if (area[j], j) > (area[i], i)
-                  and max(high[i] - med[j], med[j] - low[i]) < MIN_DROP]
+                  and max(high[i] - med[j], med[j] - low[i]) < least]
         climb = diff and min(diff.values()) < 0 < max(diff.values())
         if not larger and total[i] < small:
             diff = {j: med[j] - med[i] for j in touch[i]}
@@ -923,6 +932,29 @@ def cliffs(h, inside, climb):
         d = h[hi] - h[lo]
         out[hi] |= both & (d > climb)
         out[lo] |= both & (d < -climb)
+    return out
+
+
+def sure_cliffs(h, inside, sure, climb, least):
+    """`cliffs` of `h`, in which the nearest height stands where one is missing: out there, off `sure`, a jump smaller than
+    `least` is no drop but where two filled parts of a slope meet (205/16, 205/17)."""
+    return cliffs(h, inside, max(climb, least)) | cliffs(h, inside & sure, climb)
+
+
+def seen_through(h, known, deep, small):
+    """The pixels of `known` that show a storey below, through a shaft or a gap in the floor (158/1's lift): pieces of fewer
+    than `small`, more than `deep` lower than the largest piece of floor, with drops as high all round and no line there."""
+    out, n, near, far = np.zeros(h.shape, bool), np.cumsum(known.ravel()).reshape(h.shape) - 1, [], False
+    for a, b in ((np.s_[1:], np.s_[:-1]), (np.s_[:, 1:], np.s_[:, :-1])):
+        both, same = known[a] & known[b], np.abs(h[a] - h[b]) <= deep
+        far |= (both & ~same).any()
+        near.append(np.stack([n[a][both & same], n[b][both & same]]))
+    if not far:
+        return out
+    pairs = np.concatenate(near, axis=1)
+    _, part = connected_components(coo_matrix((np.ones(pairs.shape[1], bool), pairs), (known.sum(),) * 2), directed=False)
+    count, med = np.bincount(part), ndimage.median(h[known], part, np.arange(part.max() + 1))
+    out[known] = ((count < small) & (med < med[count.argmax()] - deep))[part]
     return out
 
 
@@ -1128,17 +1160,25 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             inside = m[win]
             use = next((u for u in (clear[win] & inside, known[win] & inside) if u.any()), None)
             apart = lines[win]                   # a tone ends at a drawn wall, also where its region goes on past the end
+            if town and use is not None:
+                use = use & ~seen_through(raster[win], use & ~apart, heights.step(), MIN_PATCH * (Y * size / 512) ** 2)
             filled = np.full(inside.shape, np.median(v)) if use is None else nearest_side(raster[win], use, inside, apart)
             b = heights.band(float(np.median(v)))
-            p = [heights.band(float(t)) for t in np.percentile(v, (1, 10, 90, 99))]
-            split = not town or p[1] != p[2]
+            lowest, highest = [heights.band(float(t)) for t in np.percentile(v, (1, 99))]     # a climb may be a small part
+            split = not town or lowest != highest
             h[win][inside] = filled[inside]      # holes and the pixels beside walls: the nearest height in the region
             raw[win][inside] = b
             levels = False
-            cliff = cliffs(filled, inside, climb) if town else None
-            if split or (town and (p[0] != p[3] or cliff.any())):
+            cliff = None
+            if town:
+                cliff = sure_cliffs(filled, inside, known[win] | grow(apart, 3 * Y * size / 512), climb, heights.step() / 3)
+            if split or (town and cliff.any()):
                 small = MIN_PATCH * (Y * size / 512) ** 2
-                steps = level_low_raises(heights.band(filled), filled, inside, small, apart)
+                if town:                         # else a step's edge follows every bump, and the rise along the walls
+                    even = evened(np.nan_to_num(filled), apart | cliff | ~inside, TONE_EVEN * Y * size / 512)
+                    filled = np.where(inside, even, filled)
+                low = max(heights.step() / 3, MIN_DROP) if town else MIN_DROP    # a mound much lower than a step has none
+                steps = level_low_raises(heights.band(filled), filled, inside, small, apart, low)
                 # levels joined by a stair or a ramp with no wall between (and decks over a street, parted from it by
                 # a cliff no wall follows) keep their own tone: the region is shaded step by step, as in fields
                 levels = town and len(level_bands(steps, filled, inside, cliff, small, level_flat)) > 1
@@ -1153,9 +1193,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
         for grown, m, b, split, levels in regions:
             steps = np.unique(raw[m])
             if split:
-                # in towns steps lighter than the region's own do not show: its flat tone lies over them, unless the
-                # region holds levels of different steps
-                b = b if town and not levels else int(steps.max())
+                b = int(steps.max())             # the whole region in its lightest step, the darker ones on top
                 info['isoband_regions'] += 1
                 info['level_regions'] += levels
                 below = [int(b2) for b2 in steps[steps < b]]
@@ -1683,6 +1721,41 @@ def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
     return len(uses), V.Shade(1 - (paper(uses) if labels else taken), HALO_GRID) if uses and addon else None
 
 
+def light_under(root, hidden=()):
+    """The light border of the red arrows lightens the ground and no line (style guide L-06, E-09): it leaves their
+    symbols and goes into `steps.gen.light`, over floor, water and shades and under every line; the red stays where it
+    is. What is `hidden` has none. How many."""
+    defs, uses = root.find('svg:defs', NS), []
+    for symbol in defs.findall('svg:symbol', NS):
+        if not any(LIGHT_BORDER in cls_of(g) for g in symbol):
+            continue
+        light = copy.deepcopy(symbol)
+        light.set('id', symbol.get('id') + '.light')
+        for own, out in ((symbol, True), (light, False)):
+            for g in [g for g in own if (LIGHT_BORDER in cls_of(g)) == out]:
+                own.remove(g)
+        uses += [(u, light.get('id')) for gid in ('decorations.gen', 'buildings.gen')
+                 for u in by_id(root, gid).iter(f'{SVG}use')
+                 if (u.get('href') or u.get(SR.XLINK)) == f'#{symbol.get("id")}'
+                 and not any(a.get('id') in hidden for a in (u, *u.iterancestors()))]
+        symbol.addnext(light)
+    if not uses:
+        return 0
+    group = etree.Element(f'{SVG}g', id='steps.gen.light')
+    steps = by_id(root, 'steps.gen')
+    steps.insert(int(len(steps) > 0 and steps[0].get('id') == 'steps.gen.ways'), group)
+    for use, name in uses:
+        own = {k: v for k, v in use.attrib.items() if k in ('x', 'y', 'width', 'height', 'transform', 'opacity')}
+        new = etree.Element(use.tag, own, href=f'#{name}')
+        for a in use.iterancestors():             # the groups round it, as far as they change its place or strength
+            if marks := {k: v for k, v in a.attrib.items() if k in ('transform', 'opacity')}:
+                around = etree.Element(a.tag, marks)
+                around.append(new)
+                new = around
+        group.append(new)
+    return len(uses)
+
+
 def fade_unreached(root, tokens):
     """The lines round what nobody can reach (`data-unreached` on a piece or a shape), at `unreached.opacity` of their
     own (style guide F-03, S-02). The floor inside keeps its colour. How many."""
@@ -1900,14 +1973,23 @@ def halfway(a, b):
 
 def close_treads(decor):
     """Draws a line halfway between neighbouring treads of a flight that are farther apart than the style guide says
-    (F-08; `TREADS`), as in decor from before 2026-12-23. How many."""
-    treads, pairs = tread_lines(decor), {}
+    (F-08; `TREADS`), as in decor from before 2026-12-23. Only in a flight that is drawn so all along: a wide gap beside
+    a narrow one is a landing, and one alone is a step of the rock. How many."""
+    treads, pairs, close = tread_lines(decor), {}, set()
     for i, (_, a) in enumerate(treads):
         for j in range(i + 1, len(treads)):
             if a.distance(treads[j][1]) <= TREADS[1] / 4:
                 got = neighbours(a, treads[j][1])
                 if got and got[0] >= TREADS[0] / 4:
                     pairs[i, j] = halfway(a, got[1])
+                elif got:
+                    close |= {i, j}
+    flight = list(range(len(treads)))             # of each tread, the lowest number of those joined by wide gaps
+    for i, j in pairs:
+        lo, hi = sorted((flight[i], flight[j]))
+        flight = [lo if f == hi else f for f in flight]
+    wide = {f for f in set(flight) if flight.count(f) >= WIDE_FLIGHT} - {flight[i] for i in close}
+    pairs = {(i, j): line for (i, j), line in pairs.items() if flight[i] in wide}
     n = 0
     for (i, j), line in pairs.items():
         if any(ln.distance(line.interpolate(0.5, normalized=True)) < TREADS[0] / 8 for _, ln in treads):
@@ -2041,13 +2123,21 @@ def end_at_grid(root, tokens):
     return len(out)
 
 
-def coast_ends(walls, tapers, decor):
-    """The ids of the lines that end in the open at the shore of the open sea: they fade there with it."""
+def coast_ends(walls, tapers, decor, floor, fade, size):
+    """The ids of the lines that end in the open at the shore of the open sea: they fade there with it. Not one that would
+    pale for more than BARE along the floor, which stays as it is (54/10). `fade`: the water's, (window, grey) on `size` px."""
     sea = open_sea(water_of(decor))
     if not sea:
         return []
     shore = shapely.union_all([p.boundary for p in sea])
-    return sorted({el.get('id') for el, lns in walls for i, ln in enumerate(lns) if el.get('id')
+    full = np.full((size, size), 255, np.uint8)
+    full[fade[0]] = fade[1]
+
+    def bare(ln):
+        pts = shapely.line_interpolate_point(ln, np.arange(0, ln.length, 0.5))
+        c, r = np.clip((shapely.get_coordinates(pts) * size / 512).astype(int), 0, size - 1).T
+        return ((full[r, c] < 0.7 * 255) & (shapely.distance(floor, pts) < 1)).sum() * 0.5 > BARE
+    return sorted({el.get('id') for el, lns in walls for i, ln in enumerate(lns) if el.get('id') and not bare(ln)
                    for side, free in enumerate(tapers.get((id(el), i), ())) if free
                    and Point(ln.coords[-side]).distance(shore) <= SHORE_NEAR and ln.intersection(shore.buffer(SHORE_NEAR)).length > ln.length / 2})
 
@@ -2323,6 +2413,8 @@ def ways(drawing, floor, walls, frame, tokens):
         rim = ndimage.distance_transform_edt(~ok) <= WAY_RIM * WAY_GRID / 512
         grey = nearest(grey, ok, rim & ~at)                        # on the lines beside it, not on the floor's
         grey[at] = 1
+        for ln in walls_past(way, walls, away, win, end):          # a wall of the map that goes on: no side of the way alone
+            grey[poly_part(ln.buffer(0.4), WAY_GRID, win)[1]] = 1           # its ink, no floor beside it
         fades.append((win, np.rint(grey * 255).astype(np.uint8)))
         line = way.boundary.difference(ground).difference(drawn)
         line = shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line
@@ -2335,6 +2427,20 @@ def ways(drawing, floor, walls, frame, tokens):
 
 def way_near(frame):
     return max(0.5 * frame['s'], LINE_NEAR)
+
+
+def walls_past(way, walls, away, win, end):
+    """The drawn walls beside a way that run on for more than WAY_ON past the place `end` where it has faded out (`away`, see
+    outward): the wall of a hall that the way leads into, say (9/14)."""
+    rim, out = way.buffer(WAY_RIM), []
+    for ln in walls:
+        on = ln.difference(rim) if ln.intersects(rim) else None
+        for part in getattr(on, 'geoms', [on]) if on is not None and not on.is_empty else ():
+            for x, y in (part.coords[0], part.coords[-1]) if part.length > WAY_ON else ():
+                r, c = int(y * WAY_GRID / 512) - win[0].start, int(x * WAY_GRID / 512) - win[1].start
+                if Point(x, y).distance(rim) < 0.1 and 0 <= r < away.shape[0] and 0 <= c < away.shape[1] and away[r, c] >= end:
+                    out.append(ln)
+    return out
 
 
 def turns_away(way, walls, ground, near, away, win):
@@ -2833,18 +2939,19 @@ def straight(lines, tokens):
     element, as joints.plan set their ends: round where they meet another line, tapered in the open, else as their class
     has it."""
     main, fill, corners = [], [], []
-    caps = {c for ln in lines if not ln.closed for c in ln.cap}
     token = tokens['strokes'][lines[0].stroke]['cap']
-    alike = 'round' if caps == {'round'} else token if caps <= {'square', ''} else None
-    for ln in lines:
+    ends = [['butt' if t else token if c == 'square' else c for c, t in zip(ln.cap, ln.taper)] for ln in lines]
+    caps = {c for ln, own in zip(lines, ends) if not ln.closed for c in own} or {token}
+    alike = caps.pop() if len(caps) == 1 else None         # a cap before a tip would stand out over it on both sides
+    for ln, own in zip(lines, ends):
         pts = [tuple(p) for p in ln.pts]
         corners += ln.corners
         if not ln.closed and alike is None:       # no two caps on one stroke: they are drawn on their own
             for side in (0, 1):
                 p, r = pts[-side], ln.wide
-                if ln.cap[side] == 'round':
+                if own[side] == 'round':
                     fill.append(f'M{p[0] - r:.3f},{p[1]:.3f} a{r:g},{r:g} 0 1 0 {2 * r:g},0 a{r:g},{r:g} 0 1 0 {-2 * r:g},0 Z')
-                elif ln.cap[side] == 'square' and token == 'square':
+                elif own[side] == 'square':
                     pts[-side] = tuple(np.array(p) + J._out(pts, side, 0.5) * r)
         if any(ln.taper):
             d, tips = D.tapered(LineString(pts), tokens, ln.stroke, ln.taper)
@@ -2880,7 +2987,7 @@ def drawn_lines(drawing, decor, coast, land, tapers, frame, tokens):
     for el in shapes:
         stroke = next((c[len('rm-m-'):] for c in cls_of(el) if c in ('rm-m-room', 'rm-m-room_below', 'rm-m-building')), None)
         if stroke and not any(a.get('transform') for a in (el, *el.iterancestors())):
-            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens) for i, ln in enumerate(SR.lines_of(SR.element_rings(el)))]
+            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens) for i, ln in enumerate(SR.lines_of(SR.element_rings(el, CURVE)))]
     done = J.plan(out, tokens)
     ours = {id(el) for el, _ in coast + land}
     for el in shapes:                             # rooms and buildings are drawn from their elements
@@ -3250,7 +3357,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     beside = [ln for el in decor.get('decorations', []) for sub in el.iter() if isinstance(sub.tag, str) and id(sub) not in shore      # kerbs, garden edges
               and etree.QName(sub).localname in SR.SHAPES and any(c.startswith('rm-m-') for c in cls_of(sub))
               for ln in SR.lines_of(SR.element_rings(sub))]
-    tapers = RL.open_ends(drawing.lines('walls') + coast + land, others, floor_all, frame, tokens, beside)
+    tapers = RL.open_ends(drawing.lines('walls') + coast + land, others, floor_all, frame, tokens, beside,
+                          shows(drawing, 'rm-f-floor_field').difference(shapely.union_all([way.buffer(LINE_NEAR) for way, _ in exits])))
     lines = drawn_lines(drawing, decor, coast, land, tapers, frame, tokens)
     place_drawing(root, drawing, tokens, walls, lines)
     for el, _ in coast + land:
@@ -3283,7 +3391,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             f'clip-path="url(#{clip})"/>')
     if fade:
         by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
-        for i in coast_ends(drawing.lines('walls') + coast, tapers, decor):
+        for i in coast_ends(drawing.lines('walls') + coast, tapers, decor, floor_all, fade, fine):
             for part in root.xpath('//*[@id=$a or @id=$b]', a=i, b=f'{i}.bank'):
                 part.set('mask', 'url(#rm-water-fade)')
     seams = PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'])
@@ -3328,6 +3436,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     tinted = tinted_labels(root, texts, tokens) if texts else []
     halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
     glow_labels(root, tokens, tinted, glows)
+    light_under(root, hidden)
     place_live(root, live)                        # last: nothing else may know of them
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
