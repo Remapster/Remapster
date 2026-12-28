@@ -12,6 +12,7 @@ import tempfile
 
 import shapely
 import zstandard
+from shapely import affinity
 from shapely.geometry import Point
 
 from tools import zonedata
@@ -41,9 +42,10 @@ PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'w
 CELL = 32                     # map units in a grid cell
 PLACE = {'maps', 'x', 'y'}
 # What moving.json must say of each, and what it can.
-FIELDS = {'bridge': ({'door', 'move', 'size', 'under', 'seconds'}, PLACE), 'gate': ({'door'}, PLACE | {'size', 'turn', 'seconds'}),
-          'lift': ({'door'}, PLACE | {'size', 'floors', 'round'})}
+FIELDS = {'bridge': ({'door', 'move', 'size', 'under', 'seconds'}, PLACE), 'lever': ({'door', 'move'}, PLACE),
+          'lift': ({'door'}, PLACE | {'size', 'floors', 'round'}), 'gate': ({'door'}, PLACE | {'size', 'turn', 'seconds'})}
 GATE_SECONDS = 0.5
+THICK, ROOM = 1.7, 1.75        # map units: how thick a gate is at least, and the free square around a lever (crates/core/src/moving.rs)
 SHIPS = {'airship', 'ferry', 'manaclipper'}      # crates/core/src/pack.rs
 MANY, SECONDS = 200, 60        # as many on a map, and as long, as the addon takes (crates/core/src/pack.rs)
 
@@ -194,8 +196,13 @@ def moving(atlas, m):
             continue
         at, size = m.frame.units(p['x'], p['y']), [m.frame.scale * v for v in p['size']]
         there = {'door': door, 'at': [round(v, 2) for v in at], 'size': [round(v, 2) for v in size]}
-        if kind != 'bridge' and not (all(0 <= v <= UNITS for v in at) and all(0 < v <= UNITS for v in there['size'])):
-            raise Stop(f'{m.key}: {door} is off the map or has no size')
+        if kind != 'bridge' and not all(0 <= v <= UNITS for v in at):
+            raise Stop(f'{m.key}: {door} is off the map')
+        if kind == 'lever':
+            out.append({'door': door, 'at': there['at'], 'move': 'lever'})
+            continue
+        if not all(0 < v <= UNITS for v in there['size']):
+            raise Stop(f'{m.key}: {door} has no size')
         if kind == 'lift':
             floors = p['floors'].get(str(m.id))
             if not floors:
@@ -219,7 +226,38 @@ def moving(atlas, m):
                     'arm': round(m.frame.scale * max(found[door]['size']) / 2, 2)})
     if len(out) > MANY:
         raise Stop(f'{m.key}: more than {MANY} things move')
-    return out
+    make_room(m, out)
+    return sorted(out, key=lambda one: list(FIELDS).index(one['move']))        # the last one lies on top
+
+
+def make_room(m, all_of_them):
+    """Moves each lever away from the gate or lift that it touches on the map: from a gate along the way, from a lift straight."""
+    def square(at):
+        return shapely.box(*(v - ROOM / 2 for v in at), *(v + ROOM / 2 for v in at))
+
+    levers = [one for one in all_of_them if one['move'] == 'lever']
+    taken = []
+    for one in all_of_them:
+        if one['move'] not in ('gate', 'lift'):
+            continue
+        (x, y), (w, h) = one['at'], one['size']
+        h = max(h, THICK) if one['move'] == 'gate' else h
+        body = affinity.rotate(shapely.box(x - w / 2, y - h / 2, x + w / 2, y + h / 2), one['turn'], use_radians=True)
+        taken.append(body)
+        for lever in levers:
+            start, step = lever['at'], 0
+            right, down = start[0] - x, start[1] - y
+            if one['move'] == 'gate':
+                sin, cos = math.sin(one['turn']), math.cos(one['turn'])
+                right, down = (-sin, cos) if down * cos >= right * sin else (sin, -cos)
+            far = math.hypot(right, down) or 1
+            while square(lever['at']).intersects(body) and step < 100:
+                step += 1
+                lever['at'] = [round(v + step / 20 * by / far, 2) for v, by in zip(start, (right, down))]
+    for lever in levers:
+        if any(square(lever['at']).intersects(other) for other in taken) or not all(0 <= v <= UNITS for v in lever['at']):
+            raise Stop(f'{m.key}: the lever {lever["door"]} has no room of its own on the map')
+        taken.append(square(lever['at']))
 
 
 def ships(atlas, m):
