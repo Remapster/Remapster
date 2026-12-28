@@ -13,6 +13,7 @@ use crate::{
     guard,
     hide_compass::{Game, Hider, WRITES},
     hooks, keys,
+    movers::{self, Movers},
     parts::{Core, Folders},
     people::{self, Watcher},
     present::{Fail, Part, Renderer},
@@ -23,7 +24,7 @@ use rm_core::{
     input::{Answer, Full, Hits, KeyEvent, Keyboard, Mouse, MouseEvent, MouseKind, Source, Turn},
     packets::{self, Order, Packet},
     scan::{Heard, Job},
-    state::{Action, Chord, Crowd, Key, Snapshot, ViewKind, World},
+    state::{Action, Chord, Crowd, Key, Moving, Snapshot, ViewKind, World},
     swap::{Latest, Receiver, Sender, queue},
     work::{Done, Wanted},
 };
@@ -56,6 +57,8 @@ const NOWHERE: u64 = u64::MAX;
 static PAD_BACK: AtomicU8 = AtomicU8::new(0);
 /// Somebody asked for the list of characters, from this one on; 0 for nobody.
 static WHO: AtomicUsize = AtomicUsize::new(0);
+/// The same for the doors.
+static DOORS: AtomicUsize = AtomicUsize::new(0);
 /// Goes up when the launcher's side was here.
 static HEARD: AtomicU32 = AtomicU32::new(0);
 /// If it does not come for so long and in so many frames, the addon was stopped without a word. It comes with every frame, also while
@@ -150,6 +153,9 @@ struct Session {
     watcher: Watcher,
     /// The newest list of characters. It stays here, as whoever reads them and the core are on the same thread.
     crowd: Crowd,
+    movers: Movers,
+    /// How the doors stand, as the core got it last.
+    moving: Moving,
     /// A bad list is in the log.
     reported: bool,
 }
@@ -394,6 +400,7 @@ pub fn command(line: &str) {
             act(Action::ToggleLayer(view, layer));
         }
         Command::Who(from) => WHO.store(from.max(1), Relaxed),
+        Command::Doors(from) => DOORS.store(from.max(1), Relaxed),
         Command::Version => Line::Launcher.say(report::version()),
         Command::Stats => {
             stats::report().into_iter().for_each(|line| Line::Launcher.say(line));
@@ -520,6 +527,8 @@ impl Launcher {
             list: DrawList::default(),
             watcher: Watcher::default(),
             crowd: Crowd { who: Vec::with_capacity(1024), ..Default::default() }, // as many as the core has room for
+            movers: Movers::default(),
+            moving: Moving::default(),
             reported: false,
         });
         self.waiting = self.new.send(session).err();
@@ -797,14 +806,16 @@ impl Session {
         }
     }
 
-    /// Gives the core a new list of characters when it is time for one. See `crowd` for why this belongs at the end of the frame.
+    /// Gives the core a new list of characters when it is time for one, and in every frame how the doors stand. See `crowd` for
+    /// why this belongs at the end of the frame.
     fn look_around(&mut self, d: Device) {
-        let start = Instant::now();
+        let (start, seconds, zone) = (Instant::now(), self.started.elapsed().as_secs_f64(), self.snapshot.zone);
         let mut table = self.snapshot.visible.then(|| Table::new(d)).flatten();
-        let game = table.as_mut().map(|t| (self.snapshot.zone, t));
-        if self.watcher.look(self.started.elapsed().as_secs_f64(), game, &mut self.crowd) {
+        if self.watcher.look(seconds, table.as_mut().map(|t| (zone, t)), &mut self.crowd) {
             self.core.crowd(&self.crowd);
         }
+        self.movers.look(seconds, table.as_ref().map(|t| (zone, t)), &mut self.moving);
+        self.core.moving(&self.moving);
         if let Some(table) = &table {
             self.core.name(|index| table.name(index));
         }
@@ -815,6 +826,12 @@ impl Session {
                 let on = |map, at| self.core.map_at(self.crowd.zone, map, at);
                 people::report(&self.crowd, &self.snapshot, from, on).for_each(|line| Line::Drawing.say(line));
             }
+        }
+        // Without a table nobody hears anything, as in the menu before the game.
+        if let Some(table) = &table
+            && let from @ 1.. = DOORS.swap(0, Relaxed)
+        {
+            movers::report(table, self.snapshot.at, from).into_iter().for_each(|line| Line::Drawing.say(line));
         }
     }
 

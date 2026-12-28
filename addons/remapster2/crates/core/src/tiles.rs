@@ -1,6 +1,7 @@
 //! Which tiles a view needs, which are there, and what stands in for one that is missing.
 use crate::{
     draw::{Pixels, Rect, Tex, Upload},
+    pack::UNITS,
     work::{LEVELS, MapId, TILE, TILE_MAP, TileKey},
 };
 
@@ -223,6 +224,29 @@ impl Tiles {
         })
     }
 
+    /// How large a pixel of the current level is, in map units.
+    pub fn pixel(&self) -> f32 {
+        UNITS / (TILE_MAP << self.level) as f32
+    }
+
+    /// The pictures that a part of the map, in map units, has at the current level: each with the piece that it shows. Also where the
+    /// view does not reach.
+    pub fn pieces(&self, of: Rect) -> impl Iterator<Item = (Rect, Tex, Rect)> {
+        let last = (1u8 << self.level) - 1;
+        let side = UNITS / f32::from(last + 1);
+        // A number too large for u8 becomes the nearest one there is.
+        let range = move |from: f32, long: f32| (from / side) as u8..=((from + long) / side) as u8;
+        let cells = range(of.y, of.h).flat_map(move |y| range(of.x, of.w).map(move |x| Cell { x, y, far: 0.0 }));
+        cells.filter(move |c| c.x <= last && c.y <= last).filter_map(move |c| {
+            let (tex, part) = self.picture(c)?;
+            let cell = Rect { x: f32::from(c.x) * side, y: f32::from(c.y) * side, w: side, h: side };
+            let (piece, share) = (cell.and(of), part.w / side);
+            let [x, y] = [part.x + (piece.x - cell.x) * share, part.y + (piece.y - cell.y) * share];
+            let part = Rect { x, y, w: piece.w * share, h: piece.h * share };
+            (piece.w > 0.0 && piece.h > 0.0).then_some((piece, tex, part))
+        })
+    }
+
     pub fn picture(&self, c: Cell) -> Option<(Tex, Rect)> {
         self.find(c).map(|(place, part)| (Tex::Tile(place as u16), part))
     }
@@ -317,6 +341,44 @@ mod tests {
         // 0.3 * 16 = 4.8, 0.6 * 16 = 9.6, and 200 pixels are 0.4 tiles.
         let view: Vec<_> = t.wanted[17..].iter().map(|w| (w.x, w.y)).collect();
         assert_eq!(view, [(4, 9), (5, 9), (4, 10)]);
+    }
+
+    #[test]
+    fn a_part_of_the_map_comes_from_all_tiles_that_it_touches() {
+        let mut t = Tiles::default();
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
+        settle(&mut t, look([0.3, 0.6], 8000.0));
+        assert_eq!(t.level, 4);
+        // Where on the map a place of a texture is.
+        let shows = |t: &Tiles, tex: Tex, [u, v]: [f32; 2]| {
+            let Tex::Tile(place) = tex else { panic!() };
+            let tile = t.places[usize::from(place)].tile.unwrap();
+            let side = UNITS / (1u32 << tile.level) as f32;
+            let at = |n: u8, uv: f32| (f32::from(n) + (uv * TILE as f32 - 1.0) / TILE_MAP as f32) * side;
+            (tile.level, [at(tile.x, u), at(tile.y, v)])
+        };
+        // Over the border between two tiles that are there, at 160, and one that only level 2 has.
+        for (of, levels) in [
+            (Rect { x: 150.0, y: 300.0, w: 20.0, h: 15.0 }, vec![4, 4]),
+            (Rect { x: 125.0, y: 300.0, w: 10.0, h: 15.0 }, vec![2, 4]),
+            (Rect { x: 400.0, y: 20.0, w: 10.0, h: 5.0 }, vec![2]),
+            // Beyond the edge of the map.
+            (Rect { x: 500.0, y: -20.0, w: 40.0, h: 25.0 }, vec![2]),
+            (Rect { x: 600.0, y: 0.0, w: 40.0, h: 25.0 }, vec![]),
+        ] {
+            let (mut found, mut area) = (Vec::new(), 0.0);
+            for (piece, tex, part) in t.pieces(of) {
+                for (at, uv) in piece.corners().into_iter().zip(part.corners()) {
+                    let (_, there) = shows(&t, tex, uv);
+                    assert!((there[0] - at[0]).hypot(there[1] - at[1]) < 0.01, "{at:?} shows {there:?}");
+                }
+                found.push(shows(&t, tex, [part.x, part.y]).0);
+                area += piece.w * piece.h;
+            }
+            assert_eq!(found, levels, "{of:?}");
+            let on_map = of.and(Rect { x: 0.0, y: 0.0, w: UNITS, h: UNITS });
+            assert!((area - on_map.w * on_map.h).abs() < 0.01, "{of:?}: {area}");
+        }
     }
 
     #[test]

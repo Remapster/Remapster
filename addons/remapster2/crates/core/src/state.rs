@@ -8,6 +8,7 @@ use crate::{
     widget::Widget,
     work::MapId,
 };
+use serde::Deserialize;
 use std::fmt;
 
 /// A position in the world, in yalms. The launcher parts know which of the game's axes is which; nobody else does.
@@ -161,6 +162,28 @@ pub struct Crowd {
     /// The zone they are in. In any other one the list is worth nothing.
     pub zone: u16,
     pub who: Vec<Someone>,
+}
+
+/// The name of a door or a lift in the game's files. No two in a zone have the same.
+#[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
+#[serde(try_from = "String")]
+pub struct Door(pub [u8; 4]);
+
+impl TryFrom<String> for Door {
+    type Error = &'static str;
+
+    fn try_from(name: String) -> Result<Self, Self::Error> {
+        name.as_bytes().try_into().map(Self).map_err(|_| "not four letters")
+    }
+}
+
+/// How the doors near the player stand, in every frame. Only those of which the game knows it now.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Moving {
+    /// The zone they are in.
+    pub zone: u16,
+    /// Each with whether the way is free there: a gate that is open, or a bridge that is down.
+    pub doors: Vec<(Door, bool)>,
 }
 
 /// What can be switched on and off in each view, in the order of the switches.

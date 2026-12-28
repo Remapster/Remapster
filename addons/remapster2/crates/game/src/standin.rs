@@ -5,7 +5,7 @@ use rm_core::{
     draw::{DrawList, Pixels, Tex, Upload},
     packets::Order,
     scan::Heard,
-    state::{Action, Crowd, Name, Snapshot, World},
+    state::{Action, Crowd, Moving, Name, Snapshot, World},
     widget::Widget,
 };
 use std::{
@@ -287,6 +287,25 @@ pub fn note_crowd(crowd: &Crowd) {
     if let Ok(mut last) = CROWD.lock() {
         (last.number, last.zone) = (crowd.number, crowd.zone);
         last.who.clone_from(&crowd.who); // keeps the memory it has
+    }
+}
+
+/// How the doors stand, as the core got it in the last frame: the name of each and whether its way is free. Returns how many.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_moving(to: &mut [([u8; 4], u32); 8], zone: &mut u32) -> u32 {
+    let Ok(now) = MOVING.lock() else { return 0 };
+    for (to, (door, free)) in to.iter_mut().zip(&now.doors) {
+        *to = (door.0, (*free).into());
+    }
+    *zone = now.zone.into();
+    now.doors.len() as u32
+}
+static MOVING: Mutex<Moving> = Mutex::new(Moving { zone: 0, doors: Vec::new() });
+
+pub fn note_moving(now: &Moving) {
+    if let Ok(mut last) = MOVING.lock() {
+        last.zone = now.zone;
+        last.doors.clone_from(&now.doors); // keeps the memory it has
     }
 }
 

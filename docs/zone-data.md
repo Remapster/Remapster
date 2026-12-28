@@ -12,6 +12,8 @@ What stands where in each zone, and where its exits lead. One file per kind of d
 | `zones/<zone>/markers.generated.json` | the same for what is not an exit. No zone has one until there are captures | the gatherers |
 | `zones/<zone>/seen.json` | what the old addon's debug mode saw in the game (`metadata/debug/auto_data.json`) | nobody now |
 | `zones/<zone>/floors.json` | the floor boxes made by hand, where a zone has them | people |
+| `zones/<zone>/moving.json` | the things of a zone that move and that the addon draws as they stand in the game, such as a drawbridge | people |
+| `zones/<zone>/moving.generated.json` | where each of them is, from the game's files | [`tools/gatherers/moving.py`](../tools/gatherers/README.md#moving-things); a new run replaces it, so never edit it |
 | `zones/world.json` | the tree of regions, the zones' names, and the `theme` of a zone whose maps have colours of their own (`shadowreign`, `abyssea`, `dynamis`, `escha`, `woe`; SPEC 47) | people |
 
 A zone without a map to draw has only these files, and no `zone.json`. A zone that has none of a kind has no such file.
@@ -88,6 +90,25 @@ v = 2 * (-scale * y + y_offset)
 ```
 
 The boxes of zone 5 that only separate its floors have no scale.
+
+## Moving things
+
+`moving.json` says which doors of the game the addon draws on the map as they stand in the game, and how:
+
+```json
+{"door": "_6ke", "move": "bridge", "size": [13, 48.1], "under": [-1, 0], "seconds": 5.1}
+```
+
+| field | what it is |
+|---|---|
+| `door` | its name in the game's files, four letters. `//rmap who doors` prints the names of those nearby, and `python -m tools.gatherers.moving --list <zone>` those of a zone |
+| `move` | `bridge`: two halves that open from the middle |
+| `size` | the part of it that moves on the map, east by north, in yalms. The longer side is the one that opens |
+| `under` | from how many grid cells away, right and down, the ground comes that shows under the open bridge |
+| `seconds` | how long it moves |
+| `maps`, `x`, `y` | can be left out: in place of the tool's, where the drawing needs others |
+
+`moving.generated.json` has for each `door` its place (`x`, `y`, `z`), its `turn` clockwise in radians, its `size` east by north before the turn, and the `maps` it lies on: those with drawn floor beside it, at its height. After a change in `moving.json` run `python -m tools.gatherers.moving <zone>`. The map pack stops for a door that the generated file does not have.
 
 ## World
 

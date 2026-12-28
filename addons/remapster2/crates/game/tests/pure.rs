@@ -6,6 +6,8 @@ mod command;
 mod error_text;
 #[path = "../src/hide_compass.rs"]
 mod hide_compass;
+#[path = "../src/movers.rs"]
+mod movers;
 #[path = "../src/people.rs"]
 mod people;
 #[path = "../src/search.rs"]

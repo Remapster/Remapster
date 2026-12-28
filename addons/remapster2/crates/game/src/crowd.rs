@@ -1,5 +1,5 @@
 //! Reads the characters near the player, and the player's target, from the game's own memory. Only reads. `people` decides who
-//! of them shows, and asks for the floors.
+//! of them shows, and asks for the floors. The doors, lifts and ships of the zone are in the same table, see `movers`.
 //!
 //! All of it runs inside our hooks on Direct3D: the list at Present, the target where the map is drawn. The game calls both on its
 //! own thread, in both launchers: the function that runs one frame of the game moves the characters, then draws, then calls
@@ -8,9 +8,10 @@
 use crate::{
     client::{self, People},
     d3d8::Device,
+    movers::{Thing, Things},
     people::{Character, Game, Me, PLACES, known_name},
 };
-use rm_core::state::{Name, World};
+use rm_core::state::{Door, Name, World};
 
 /// Places in the game's character, `entity_t` in Ashita's entity.h. The game's code uses each of them in the same way.
 mod character {
@@ -21,6 +22,8 @@ mod character {
     pub const ACTOR: usize = 0xA0;
     pub const DISTANCE: usize = 0xD8;
     pub const MADE: usize = 0xEE;
+    /// The name of a door in the game's files.
+    pub const DOOR: usize = 0xF8;
     pub const MODEL: usize = 0xFC;
     pub const FLAGS: usize = 0x120;
     pub const STATUS: usize = 0x170;
@@ -133,6 +136,26 @@ fn name_in_zone(index: u16) -> Option<Name> {
     // SAFETY: the list has that many entries, as the game's own loop has it, each of a name and a number.
     let entry = entries.find(|at| unsafe { read::<u32>(at + NUMBER) } & 0xFFF == u32::from(index))?;
     known_name(&unsafe { read(entry) })
+}
+
+impl Things for Table {
+    fn thing(&self, index: u16) -> Option<Thing> {
+        use character::*;
+        let c = self.place(index)?;
+        // SAFETY: as in `character` below.
+        unsafe {
+            let [east, down, north]: [f32; 3] = read(c + AT);
+            Some(Thing {
+                made: read(c + MADE),
+                door: Door(read(c + DOOR)),
+                status: read(c + STATUS),
+                flags: read(c + FLAGS),
+                actor: read(c + ACTOR),
+                name: read(c + NAME),
+                at: World { east, north, height: -down },
+            })
+        }
+    }
 }
 
 impl Game for Table {

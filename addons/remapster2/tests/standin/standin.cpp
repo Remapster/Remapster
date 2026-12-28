@@ -646,6 +646,8 @@ static void(__stdcall* action)(char*);
 struct Row { int index, kind, group, map; float east, north, height; char name[24]; };
 struct List { UINT number, zone, count; };
 static void(__stdcall* get_crowd)(Row*, List*);
+struct Stands { char door[4]; UINT free; };
+static UINT(__stdcall* get_moving)(Stands*, UINT*);
 static UINT(__stdcall* get_heard)(char*);
 static float(__stdcall* scanned)();
 static void(__stdcall* get_names)(char (*)[24]);
@@ -666,6 +668,7 @@ static void load() {
     get_me = launcher->get<decltype(get_me)>("standin_me");
     action = launcher->get<decltype(action)>("standin_action");
     get_crowd = launcher->get<decltype(get_crowd)>("standin_crowd");
+    get_moving = launcher->get<decltype(get_moving)>("standin_moving");
     get_heard = launcher->get<decltype(get_heard)>("standin_heard");
     scanned = launcher->get<decltype(scanned)>("standin_scanned");
     get_names = launcher->get<decltype(get_names)>("standin_names");
@@ -996,6 +999,88 @@ static void test_people() {
     clear_people();
     state = {};
     state.facing = -3.14159265f / 2;
+    frame();
+}
+
+// ---- Doors ----
+
+static void name_door(entity_t& e, const char* door) { memcpy(&e.DoorId, door, 4); }
+static entity_t& add_door(int index, const char* door, UINT status) {
+    entity_t& e = add(index, "Door");
+    e.Type = 3, e.Status = status, e.Render.Flags0 = 0x40400200, e.Render.Flags1 = 0x880;
+    name_door(e, door);
+    return e;
+}
+// How a door stands after the next frame: 1 its way is free, 0 it is not, -1 the core does not hear of it.
+static int stands(const char* door) {
+    static Stands all[8];
+    UINT zone = 0;
+    frame();
+    const UINT count = get_moving(all, &zone);
+    for (UINT i = 0; i < min(count, 8u); ++i) if (!memcmp(all[i].door, door, 4) && zone == state.zone) return all[i].free;
+    return -1;
+}
+static bool door_comes(const char* door) { return soon([&] { return stands(door) >= 0; }); }
+
+static void test_doors() {
+    CHECK(stands("_6ke") == -1, "nobody is in the world yet: no doors");
+    *own_index = ME, add(ME, "Myself", 0xD);
+    entity_t& bridge = add_door(90, "_6ke", 8);
+    CHECK(door_comes("_6ke") && stands("_6ke") == 1, "a door comes, and its way is free");
+    bridge.Status = 9;
+    CHECK(stands("_6ke") == 0, "the core hears that it closes in the same frame");
+    bridge.Status = 0;
+    CHECK(stands("_6ke") == -1, "a status that no door has");
+    bridge.Status = 8, bridge.Render.Flags1 |= 0x1000;
+    CHECK(stands("_6ke") == -1, "out of date");
+    bridge.Render.Flags1 &= ~0x1000, bridge.ActorPointer = 0;
+    CHECK(stands("_6ke") == -1, "too far away");
+    bridge.ActorPointer = 0xDEADBEEF;
+    CHECK(stands("_6ke") == 1, "nobody looks at what is drawn for it");
+    name_door(bridge, "_6kt");
+    CHECK(stands("_6ke") == -1, "another door at its place");
+    name_door(bridge, "_6ke"), table[90] = nullptr;
+    CHECK(stands("_6ke") == -1, "it vanishes");
+    table[90] = &bridge;
+    CHECK(door_comes("_6ke"), "and is there again");
+
+    launcher->chat.clear();
+    launcher->command("who doors");
+    frame(), frame(), frame();
+    CHECK(launcher->chat.size() == 2 && launcher->said("90 door _6ke \"Door\" status 8 known"), "\"rmap who doors\" lists it");
+
+    // Random bytes. They are no characters, as those have a number.
+    static UINT noise[0x200][(sizeof(entity_t) + 3) / 4];
+    srand(1);
+    for (int round = 0; round < 40; ++round) {
+        for (int i = 0; i < 0x200; ++i) {
+            for (UINT& n : noise[i]) n = rand() << 17 ^ rand() << 5 ^ rand();
+            entity_t& e = *(entity_t*)noise[i];
+            e.ServerId = 0, e.Type = 3 + i % 3;
+            table[0x700 + i] = &e;
+        }
+        for (int i = 0; i < 5; ++i) frame(), Sleep(10);
+        if (round % 10 == 5) launcher->command("who doors"), launcher->command("who doors 400");
+    }
+    CHECK(stands("_6ke") == 1, "a table full of noise does no harm");
+    std::fill(table + 0x700, table + 0x900, nullptr);
+
+    state.zone = 100;
+    CHECK(stands("_6ke") == -1, "none comes along to another zone");
+    CHECK(door_comes("_6ke"), "which has its own a moment later");
+    state.visible = false;
+    frame(), frame();
+    CHECK(stands("_6ke") == -1, "none in a cutscene");
+    state = {};
+    state.facing = -3.14159265f / 2;
+    for (int i = 0; i < 60; ++i) add_door(100 + i, "_6kx", 8 + i % 2);
+    CHECK(door_comes("_6ke"), "and back");
+    for (int i = 0; i < 40; ++i) frame(), Sleep(10);
+    const UINT before = allocations();
+    for (int i = 0; i < 100; ++i) bridge.Status ^= 1, frame(), Sleep(10);
+    CHECK(allocations() == before, "100 frames with doors allocate nothing: %u", allocations() - before);
+    launcher->chat.clear();
+    clear_people();
     frame();
 }
 
@@ -2123,6 +2208,7 @@ int main(int argc, char** argv) {
     test_quiet_frames();
     test_commands();
     test_people();
+    test_doors();
     test_target();
     test_event();
     test_hide_compass();

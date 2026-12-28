@@ -16,6 +16,8 @@ pub enum Command {
     Pad(u8),
     /// For developers: whom the map got from the game, from this one on.
     Who(usize),
+    /// The same for the doors, lifts and ships that the game has in its table.
+    Doors(usize),
     Stats,
     Version,
     Help,
@@ -83,12 +85,19 @@ fn read(line: &str) -> Command {
         ("watch", _) if !name(rest).is_empty() => Command::Act(Action::Watch(name(rest), true)),
         ("unwatch", _) => Command::Act(Action::Watch(name(rest), false)),
         ("pad", n) => n.parse().map_or(Command::Unknown, Command::Pad),
-        ("who", "") => Command::Who(1),
-        ("who", n) => n.parse().map_or(Command::Unknown, Command::Who),
+        ("who", _) => who(rest),
         ("stats", "") => Command::Stats,
         ("version", "") => Command::Version,
         _ => Command::Unknown,
     }
+}
+
+fn who(text: &str) -> Command {
+    let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
+    let doors = first.eq_ignore_ascii_case("doors");
+    let from = if doors { rest.trim() } else { text };
+    let from = if from.is_empty() { Some(1) } else { from.parse().ok() };
+    from.map_or(Command::Unknown, if doors { Command::Doors } else { Command::Who })
 }
 
 fn theme(text: &str) -> Command {
@@ -136,6 +145,7 @@ mod tests {
         assert_eq!((parse("stats"), parse("version")), (Command::Stats, Command::Version));
         assert_eq!((parse("reset"), parse("RESET All")), (Command::Act(Action::Reset), Command::Act(Action::ResetAll)));
         assert_eq!((parse("who"), parse("who 11")), (Command::Who(1), Command::Who(11)));
+        assert_eq!((parse("who doors"), parse("Who Doors 11")), (Command::Doors(1), Command::Doors(11)));
         for help in ["", " ", "help", "HELP"] {
             assert_eq!(parse(help), Command::Help);
         }
@@ -153,6 +163,7 @@ mod tests {
             "pad x",
             "pad 300",
             "who me",
+            "who doors me",
             "watch",
             "watch \"\"",
             "layer",

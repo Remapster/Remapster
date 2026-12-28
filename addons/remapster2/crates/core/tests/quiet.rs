@@ -48,6 +48,7 @@ fn quiet(g: &mut Game, frames: impl Iterator<Item = Snapshot> + Clone) -> usize 
     for (i, now) in frames.enumerate() {
         g.clock += 1.0 / 60.0;
         let before = COUNT.get();
+        g.core.moving(&g.moving);
         g.core.frame(g.clock, g.screen, &now, &mut g.list);
         let nothing_new = g.core.wanted().is_none();
         changes += usize::from(g.core.hits(&mut hits));
@@ -97,6 +98,22 @@ fn nor_does_one_of_the_full_map() {
     };
     g.core.act(Action::Hold(Hold::Map, [900.0, 500.0]));
     assert!(quiet(&mut g, (0..400).map(dragged)) > 200, "the exits move with the map");
+}
+
+/// A bridge goes up, on the minimap while that turns, and on the full map.
+#[test]
+fn nor_does_one_with_a_bridge() {
+    for (act, turns) in [(Action::Nothing, 0.05), (Action::ToggleFull, 0.0)] {
+        let mut g = Game::new(PAPER);
+        let still = snapshot(1, 0.0, 112.0, 0.0);
+        g.settle(&still);
+        g.core.act(act);
+        g.settle(&still);
+        let without = g.list.vertices.len();
+        g.moving = bridge(false);
+        quiet(&mut g, (0..400).rev().map(|i| Snapshot { heading: i as f32 * turns, ..still }));
+        assert!(g.list.vertices.len() > without);
+    }
 }
 
 /// The settings and the edit mode, with the mouse going over them, in both looks and with everything on the minimap.

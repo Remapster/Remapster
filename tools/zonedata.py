@@ -7,7 +7,9 @@ ZONES = 'zones'
 WORLD = 'world.json'
 MARKERS, EXITS, SEEN, FLOORS = 'markers.json', 'exits.json', 'seen.json', 'floors.json'
 GENERATED_EXITS, GENERATED_MARKERS = 'exits.generated.json', 'markers.generated.json'
-LISTS = {MARKERS: 'markers', EXITS: 'exits', SEEN: 'markers', FLOORS: 'floors', GENERATED_EXITS: 'exits', GENERATED_MARKERS: 'markers'}
+MOVING, GENERATED_MOVING = 'moving.json', 'moving.generated.json'
+LISTS = {MARKERS: 'markers', EXITS: 'exits', SEEN: 'markers', FLOORS: 'floors', GENERATED_EXITS: 'exits', GENERATED_MARKERS: 'markers',
+         MOVING: 'parts', GENERATED_MOVING: 'parts'}
 
 
 def path(zone, name, repo='.'):

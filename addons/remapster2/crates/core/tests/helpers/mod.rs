@@ -99,6 +99,14 @@ fn index_of(tones: &str) -> Done {
     )
 }
 
+/// On 9-0, from 170 to 230 down the map. It takes five seconds.
+const BRIDGE: &str = r#"{ "door": "_9ab", "move": "bridge", "at": [256, 200], "size": [20, 60], "under": [-1, 0], "arm": 40, "seconds": 5 }"#;
+
+/// How that bridge stands: whether it is down.
+pub fn bridge(down: bool) -> Moving {
+    Moving { zone: 9, doors: vec![(Door(*b"_9ab"), down)] }
+}
+
 /// From 9-0 a named way leads to 10-0 and an icon to zone 11, and from 10-0 a named way back to 9-0.
 fn data(map: MapId) -> MapData {
     let way = |label: &str, x: f32, zone: u16, map: &str| {
@@ -116,8 +124,10 @@ fn data(map: MapId) -> MapData {
         (9, 0) => [mark("homepoint_1", 240.0), mark("inn", 280.0), mark("unheard_of", 256.0)].join(","),
         _ => String::new(),
     };
-    let text =
-        format!(r#"{{ "format": 4, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}] }}"#);
+    let moving = if (map.zone, map.map) == (9, 0) { BRIDGE } else { "" };
+    let text = format!(
+        r#"{{ "format": 4, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}], "moving": [{moving}] }}"#
+    );
     serde_json::from_str(&text).unwrap()
 }
 
@@ -349,9 +359,10 @@ impl Renderer {
 
     /// The map, the level and the map units that the tiles show at a place of the screen.
     pub fn shown(&self, list: &DrawList, at: [f32; 2]) -> Option<(MapId, u8, [f32; 2])> {
-        tiles(list).find_map(|b| {
+        // What was drawn last lies on top.
+        tiles(list).rev().find_map(|b| {
             let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
-            let uv = corners.chunks(3).find_map(|t| inside(t, at))?;
+            let uv = corners.chunks(3).rev().find_map(|t| inside(t, at))?;
             Some(self.units(b.tex, uv))
         })
     }
@@ -410,7 +421,7 @@ impl Renderer {
     }
 }
 
-fn tiles(list: &DrawList) -> impl Iterator<Item = &Batch> {
+fn tiles(list: &DrawList) -> impl DoubleEndedIterator<Item = &Batch> {
     list.batches.iter().filter(|b| matches!(b.tex, Tex::Tile(_)))
 }
 
@@ -521,6 +532,8 @@ pub struct Game {
     pub wanted: Wanted,
     pub list: DrawList,
     pub clock: f64,
+    /// How the doors stand in every frame.
+    pub moving: Moving,
     pub screen: [u32; 2],
     /// How many frames each piece of work takes. The tile thread only looks at what is wanted when it has finished one.
     pub slow: u32,
@@ -539,6 +552,7 @@ impl Game {
             wanted: Wanted::default(),
             list: DrawList::default(),
             clock: 100.0,
+            moving: Moving::default(),
             screen: SCREEN,
             slow: 0,
             work: None,
@@ -555,6 +569,7 @@ impl Game {
     /// One frame, and some work after it. True while there is more to do.
     pub fn frame(&mut self, now: &Snapshot) -> bool {
         self.clock += 1.0 / 60.0;
+        self.core.moving(&self.moving);
         self.core.frame(self.clock, self.screen, now, &mut self.list);
         let uploads = !self.list.uploads.is_empty();
         self.renderer.draw(&mut self.list, usize::MAX);

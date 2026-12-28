@@ -11,7 +11,7 @@
 //! Map places are map units: 0 to 512 across the map, x right, y down.
 use crate::{
     map_look::Tone,
-    state::{Layer, World},
+    state::{Door, Layer, World},
     work::MapId,
 };
 use serde::{Deserialize, Deserializer, de::IgnoredAny};
@@ -166,6 +166,59 @@ pub struct MapData {
     /// The drawn walls near the places whose names have a leader, as lines. A pack from before has none.
     #[serde(default)]
     pub walls: Vec<Vec<[f32; 2]>>,
+    /// What moves here, such as a drawbridge. Empty in a pack from before, and when the list makes no sense.
+    #[serde(default, deserialize_with = "moving")]
+    pub moving: Vec<Mover>,
+}
+
+/// A thing that the map shows as it stands in the game. In the picture of the map its way is free.
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Mover {
+    pub door: Door,
+    /// The middle of the part that moves.
+    pub at: [f32; 2],
+    /// Its width and height.
+    pub size: [f32; 2],
+    /// How long it moves.
+    pub seconds: f32,
+    #[serde(flatten)]
+    pub kind: MoverKind,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+#[serde(tag = "move", rename_all = "lowercase")]
+pub enum MoverKind {
+    /// Its two halves open from the middle of the longer side. `under`: the ground that shows then is what the map has so many
+    /// grid cells away. `arm`: how long a half is in the game.
+    Bridge { under: [f32; 2], arm: f32 },
+}
+
+/// The map is all there without them, so a bad list costs no more than what moves.
+fn moving<'de, D: Deserializer<'de>>(from: D) -> Result<Vec<Mover>, D::Error> {
+    /// Each is looked at in every frame.
+    const MANY: usize = 200;
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Read {
+        Good(Vec<Mover>),
+        Bad(IgnoredAny),
+    }
+    Ok(match Read::deserialize(from)? {
+        Read::Good(all) if all.len() <= MANY && all.iter().all(Mover::is_sound) => all,
+        Read::Good(_) | Read::Bad(_) => Vec::new(),
+    })
+}
+
+impl Mover {
+    fn is_sound(&self) -> bool {
+        let on_map = |v: &f32| (0.0..=UNITS).contains(v);
+        let MoverKind::Bridge { under, arm } = &self.kind;
+        self.at.iter().chain(&self.size).chain([arm]).all(on_map)
+            && self.size.iter().all(|v| *v > 0.0)
+            && self.seconds > 0.0
+            && self.seconds <= 60.0
+            && under.iter().all(|v| v.abs() <= 16.0)
+    }
 }
 
 /// As `mg compose-addon` writes it.
@@ -337,6 +390,47 @@ mod tests {
                 assert_eq!(on(zone, said, [0.0, 0.0, 2.0]), said);
             }
         }
+    }
+
+    #[test]
+    fn a_bad_list_of_what_moves_costs_nothing_else() {
+        let read = |moving: &str| {
+            let rest = r#""labels": [], "leaders": [], "exits": [], "markers": [{ "kind": "inn", "x": 1, "y": 2 }]"#;
+            let data: MapData = serde_json::from_str(&format!(r#"{{ "format": 4, {rest}{moving} }}"#)).unwrap();
+            assert_eq!(data.markers.len(), 1);
+            data.moving
+        };
+        let good = r#"{ "door": "_6ke", "move": "bridge", "at": [320, 304], "size": [10.4, 37], "under": [-1, 0], "arm": 32.4, "seconds": 5.1 }"#;
+        let list = |one: &str| format!(r#", "moving": [{one}]"#);
+        let bridge = Mover {
+            door: Door(*b"_6ke"),
+            at: [320.0, 304.0],
+            size: [10.4, 37.0],
+            seconds: 5.1,
+            kind: MoverKind::Bridge { under: [-1.0, 0.0], arm: 32.4 },
+        };
+        assert_eq!(read(&list(good)), [bridge]);
+        assert_eq!(read(""), [], "a pack from before");
+        for (from, to) in [
+            ("_6ke", "_6k"),
+            ("_6ke", "_6kex"),
+            ("\"bridge\"", "\"ladder\""),
+            ("[320, 304]", "[320]"),
+            ("[320, 304]", "[320, -1]"),
+            ("[320, 304]", "[320, 1e39]"),
+            ("[10.4, 37]", "[0, 37]"),
+            ("[-1, 0]", "[-1, 99]"),
+            ("32.4", "null"),
+            ("32.4", "-1"),
+            ("5.1", "0"),
+            ("5.1", "61"),
+        ] {
+            assert!(good.contains(from));
+            assert_eq!(read(&list(&good.replacen(from, to, 1))), [], "{to}");
+        }
+        assert_eq!(read(r#", "moving": "all of it""#), []);
+        assert_eq!(read(&list(&vec![good; 200].join(","))).len(), 200);
+        assert_eq!(read(&list(&vec![good; 201].join(","))), []);
     }
 
     #[test]

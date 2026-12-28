@@ -18,6 +18,7 @@ use crate::{
     marks::Marks,
     menu::Menu,
     minimap::Layout,
+    moving::Moving,
     names::{self, Names},
     open::Open,
     pack,
@@ -30,7 +31,7 @@ use crate::{
     settings::{Choice, Settings},
     sheet::Pictures,
     sheets::Sheets,
-    state::{Crowd, Name, Snapshot, World},
+    state::{self, Crowd, Name, Snapshot, World},
     theme::Theme,
     tiles::{Reach, Tiles, Viewed},
     view::{View, Zoom},
@@ -111,6 +112,7 @@ pub struct Core {
     target: Option<u16>,
     dots: Dots,
     marks: Marks,
+    moving: Moving,
     scan: Scan,
     pins: Board,
     /// Of the last snapshot: the game would open its own widescan here.
@@ -179,6 +181,11 @@ impl Core {
     pub fn crowd(&mut self, crowd: &Crowd) {
         let index = &self.index;
         self.dots.take(crowd, |s| index.map_at(crowd.zone, s.map, s.at), |id| index.has(id));
+    }
+
+    /// How the doors near the player stand, before each frame.
+    pub fn moving(&mut self, now: &state::Moving) {
+        self.moving.take(self.clock, now);
     }
 
     /// The map that somebody is on, from the game's own number and their place. See `Index::map_at`.

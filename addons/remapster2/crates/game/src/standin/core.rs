@@ -5,7 +5,7 @@ use rm_core::{
     input::{Area, Button, Full, Hits, Typed},
     packets::Order,
     scan::Heard,
-    state::{Action, Cell, Chord, Crowd, Hold, Key, Name, Snapshot, World},
+    state::{Action, Cell, Chord, Crowd, Hold, Key, Moving, Name, Snapshot, World},
     widget::{PerWidget, Widget},
     work::{ArtRequest, Done, MapId, TILE, TileKey, Wanted},
 };
@@ -177,6 +177,9 @@ impl Core {
     }
     pub fn crowd(&mut self, crowd: &Crowd) {
         crate::standin::note_crowd(crowd);
+    }
+    pub fn moving(&mut self, now: &Moving) {
+        crate::standin::note_moving(now);
     }
     pub fn hear(&mut self, heard: &Heard) {
         crate::standin::note_heard(heard);

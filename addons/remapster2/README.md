@@ -147,6 +147,16 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 
 **The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once. A theme can make all of them larger or smaller, put a plate under them (`[markers]`), and have other pictures in some zones, in folders such as `icons-dynamis`. Only a theme that has such a folder is drawn again when the zone changes.
 
+## What moves
+
+The drawbridge of Port Bastok is on the maps as it stands in the game: when it goes up, its halves open and the water shows between them. The finished map has it down, and nothing is drawn over it then, nor while nobody knows how it stands. It has no switch, as it is a part of the map.
+
+**What is where** comes with the pack, `moving` in the data of a map, from [`zones/<zone>/moving.json`](../../docs/zone-data.md#moving-things). A list that makes no sense counts as empty.
+
+**How a door stands** is in the game's own table, as the characters are. `game/src/movers.rs` looks for the doors in it five times a second and at their state in every frame: 8 is a free way and 9 a closed one. It counts only while the game knows it, which is when the door is in the world and not out of date. The core puts the two together by the door's four letters, and keeps the last state for one second.
+
+**The bridge** (`core/src/moving.rs`) moves by the clock, as its door only tells the state: it waits 0.45 seconds and then turns evenly up to 45 degrees in 5.1, as measured in the game. The picture is the map's own. Each half is drawn back towards its end, as far as it gets shorter from above, and what shows between them is the ground from one grid cell further west. So it fits every theme.
+
 ## Turning and the view cone
 
 **What is up on the minimap** is the player's choice: north, where the character faces, or where the camera looks. It is north at the start. It is on the page "Minimap" of the settings, in the menu of the minimap's button "Layers" (our theme has that button off, and the settings turn it on), in the right-click menu and in `//rmap rotate`. The arrow always shows where the character looks, so with the camera it can point to any side. The full map always has north up. The settings file has it as `turns` below `[minimap]`: `"north"`, `"you"` or `"camera"`. The `true` and `false` of earlier versions still count, as `"you"` and `"north"`.
@@ -355,6 +365,7 @@ core.scanned(ago: f64)                                 // a scan before this cor
 core.name(impl Fn(u16) -> Option<Name>)                // what the game calls the ones that a scan has found
 core.order() -> Option<Order>                          // what a click wants to send to the server
 core.crowd(&Crowd)                                     // each new list of the characters that the game shows, before `frame`
+core.moving(&Moving)                                   // how the doors stand, before each `frame`
 core.device_lost()                                     // every texture is gone: ask for all of it again
 core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)
 core.wanted() -> Option<Wanted>                        // only when it changed
@@ -371,6 +382,6 @@ worker.step(&Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done>   // on
 worker.finish(&Wanted)                                 // the last step: writes the settings
 ```
 
-For developers, `rmap who` lists the characters on your map that the core got from the game: index, kind, group, distance, map and name, ten at a time. `rmap who 11` goes on from the eleventh. It says nothing about who was left out, on another floor or hidden.
+For developers, `rmap who` lists the characters on your map that the core got from the game: index, kind, group, distance, map and name, ten at a time. `rmap who 11` goes on from the eleventh. It says nothing about who was left out, on another floor or hidden. `rmap who doors` does the same for the doors, lifts and ships of the zone that the game has in its table, the nearest first: index, kind, the name in the game's files, name, status, whether the game knows it now, and distance.
 
 After an upload the renderer sends the pixels' memory back to the tile thread, where `spare` hands it out again.
