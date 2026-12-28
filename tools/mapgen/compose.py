@@ -1153,9 +1153,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
         for grown, m, b, split, levels in regions:
             steps = np.unique(raw[m])
             if split:
-                # in towns steps lighter than the region's own do not show: its flat tone lies over them, unless the
-                # region holds levels of different steps
-                b = b if town and not levels else int(steps.max())
+                b = int(steps.max())             # the whole region in its lightest step, the darker ones on top
                 info['isoband_regions'] += 1
                 info['level_regions'] += levels
                 below = [int(b2) for b2 in steps[steps < b]]

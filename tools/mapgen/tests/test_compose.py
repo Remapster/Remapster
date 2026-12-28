@@ -704,17 +704,31 @@ class ComposeTests(unittest.TestCase):
     def test_wall_less_stairway_keeps_the_levels_apart(self):
         """Tone (c), plan E: a lower terrace with most of the street and an upper one 6 yalm above, joined by a stair
         with no wall: the region's median is the lower terrace, and the upper one is still lighter, its own level,
-        with the stair between in steps. A long slope with no level at its top keeps one flat tone, as before."""
+        with the stair between in steps."""
         _, b = self.shades(lambda x, y: np.clip((x - 150) * 0.6, 0, 6))
         png = os.path.join(b.zone, 'map.png')
         low, stair, high = lum(png, 60, 70), lum(png, 155.5, 70), lum(png, 200, 70)
         self.assertGreater(high, low + 10)
         self.assertTrue(low < stair < high, (low, stair, high))
         self.assertEqual(b.read_json('compose', 'compose.json')['tone']['level_regions'], 1)
-        _, b = self.shades(lambda x, y: (x - 20) / 200 * 3)                 # 3 yalm up over 200: no level
-        self.assertEqual(b.read_json('compose', 'compose.json')['tone']['level_regions'], 0)
-        png = os.path.join(b.zone, 'map.png')
-        self.assertAlmostEqual(lum(png, 210, 70), lum(png, 120, 70), delta=2)
+
+    def tones(self, fn, drawing=PLAIN):
+        """The steps of the height tone of a street with the heights fn(x, y), on the scale of the finished maps: {step: its shape}."""
+        b = self.repo.bundle(drawing, {0: street(fn)})
+        d, fr = compose.Drawing(os.path.join(b.zone, 'drawing.svg'), self.repo.root), b.frame()
+        walls = compose.walls_index(d, fr['s'])
+        paths, _, _ = compose.tone(d, walls, compose.heights_of(b, d, walls, fr, TOKENS)[0], fr, TOKENS)
+        from lxml import etree
+        return {int(e.get('id').split('.b')[1]): SR.area_of(SR.element_rings(e), True) for e in map(etree.fromstring, paths)}
+
+    def test_a_long_ramp_goes_from_shade_to_shade(self):
+        """H-02 (212/1, 68/7): up as well as down, also with no level part at its top. Its own flat tone lay over the lighter steps."""
+        from shapely.geometry import Point
+        got = self.tones(lambda x, y: (x - 20) / 200 * 80)
+        at = [min(b for b, g in got.items() if g.contains(Point(x, 70))) for x in (30, 60, 120, 180, 210)]
+        self.assertEqual(at, sorted(at))
+        self.assertEqual((at[0] < 0, at[2], at[-1] > 1), (True, 0, True), at)
+        self.assertGreater(len(set(at)), 3)
 
     def test_deck_parted_by_a_drop_no_wall_follows(self):
         """Tone (b), plan E: a deck 6 yalm over the street, too small to move the region's percentiles, with no wall
