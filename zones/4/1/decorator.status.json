@@ -74,6 +74,11 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "pending: the ship at the Sunset Docks taken out by hand, as remark ship-not-drawn asks"
   }
  ],
  "handoff": [
@@ -86,8 +91,8 @@
      934
     ]
    },
-   "id": "ferry-drawn",
-   "text": "The ferry is a landmark in paper colour, south of the pier. The game map does not draw it and its model is not in the data. Its shape is a simple outline of the deck in walkable.geojson.",
+   "id": "ferry-not-drawn",
+   "text": "No ship is drawn south of the pier: ships are not drawn on the map; the addon shows them live (feedback ship-not-drawn). Water shows there, and the pier is open at 1060 to 1068, y 906, for the way onto the ship.",
    "for": [
     "reviewer"
    ],
@@ -252,6 +257,24 @@
    },
    "outputs": {
     "decor.svg": "ecf9fce208578541dd11e90e72b215b2360ca055",
+    "labels.json": "14a4d1d646d5b428dc8c5aaa39f037919d5a1320"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "the ship at the Sunset Docks taken out by hand, as remark ship-not-drawn asks",
+   "inputs": {
+    "decorator.feedback.json": "25dd28ba03502f2b6e58115fa2abaf79aa82a4b3",
+    "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   },
+   "outputs": {
+    "decor.svg": "83131b824faba967edc969133080a5b426296ac7",
     "labels.json": "14a4d1d646d5b428dc8c5aaa39f037919d5a1320"
    }
   }
