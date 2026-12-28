@@ -162,6 +162,27 @@ class DecorTests(unittest.TestCase):
         self.assertEqual(now(), [*first[1:], first[0]])
         self.assertEqual(self.marks(), {'shape-1': '1', 'shape-2': '1'})
 
+        self.put('decor.svg', self.data()['decor.svg'].decode().replace(tree(4), '<g data-layer="decorations"><path id="shape-4" class="rm-s-decoration" d="M1,1 L2,2"/></g>\n'))
+        self.assertNotIn('shape-4', dict((i['id'], 0) for i in self.state()['decor']['items']))         # a part has it
+
+    def test_moves_after_a_commit_keep_the_ids_and_a_mark(self):
+        """Many moves, each saved: whatever has git's own line again, the marks say what stands elsewhere, and no shape takes another's id."""
+        tree = lambda x, more='': f'<use {more}data-layer="decorations" href="#rm-tree" x="{x}" y="100" width="44" height="52"/>\n'
+        self.put('decor.svg', LY.prepared('', []).replace('</svg>', '<g id="docks" data-name="Docks">\n' + tree(0, 'id="t" ') + ''.join(map(tree, range(1, 5))) + '</g>\n</svg>'))
+        self.commit()
+        first, rng = self.data()['decor.svg'].decode(), random.Random(7)
+        order = lambda: [(i['id'], i['attrs']['x']) for i in self.state()['decor']['items']]
+        start = order()
+        for moves in [[(0, 4), (0, 4)], *([(rng.randrange(5), rng.randrange(5)) for _ in range(4)] for _ in range(40))]:
+            self.put('decor.svg', first)
+            want = list(start)
+            for frm, to in moves:
+                self.save(lambda items, _: items.insert(to, items.pop(frm)))
+                want.insert(to, want.pop(frm))
+                self.assertEqual(order(), want, moves)
+                left = [i for i, _ in want if i not in self.marks()]
+                self.assertEqual(left, [i for i, _ in start if i in left], moves)
+
     def test_a_changed_item(self):
         self.assertEqual(self.save(lambda items, _: items[2]['attrs'].update(x='140.5', transform='rotate(20 160 150)')), [
             '- <use id="tree-1" data-layer="decorations" href="#rm-tree" x="100" y="100" width="44" height="52" transform="translate(244 0) scale(-1 1)"/>',

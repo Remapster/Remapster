@@ -150,12 +150,12 @@ def _read(data):
         raise editdoc.Wrong(f'decor.svg cannot be read: {e}') from None
     groups = _elements(root)
     rows, areas, used = [], [], {'area': set(), 'shape': set()}
-    there = {'area': {g.get('id') for g, _ in groups}, 'shape': {e.get('id') for _, els in groups for e in els}}
+    there = {e.get('id') for e in root.iter()}
 
     def own(what, name):
         base, n = name or what, 1 if name else 0
         if not name or name in used[what]:
-            while not n or (name := f'{base}-{n}') in used[what] | there[what]:
+            while not n or (name := f'{base}-{n}') in there | used['area'] | used['shape']:
                 n += 1
         used[what].add(name)
         return name
@@ -257,8 +257,10 @@ def save(bundle, data, state):
     git_areas, there = git or ([], {})
     for a, ids in order.items():
         elsewhere = _moved(ids, [i for i, r in there.items() if r.item['area'] == a], stirred | moved)
+        if not moved & set(ids):                  # nobody moved anything here now: an order that git has not is no reason for a mark
+            elsewhere &= changed
         for i in ids:
-            if i not in changed | moved:
+            if i not in changed | moved | elsewhere:
                 continue
             g = there.get(i)
             if g and g.mark != REMOVED and i not in elsewhere and _same(items[i], g.item):

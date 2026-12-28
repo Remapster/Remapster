@@ -41,6 +41,11 @@ luac.out
 
 
 temp/
+# the first addon's pictures and metadata: not in this repository, also when somebody puts them back for a script
+addons/remapster/*
+!addons/remapster/metadata/
+addons/remapster/metadata/*
+!addons/remapster/metadata/zones/
 # Machine settings (the FFXI install folder): never committed
 local.settings.json
 
