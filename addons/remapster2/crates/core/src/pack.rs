@@ -111,15 +111,21 @@ pub type Side = [Option<f32>; 2];
 fn decks<'de, D: Deserializer<'de>>(from: D) -> Result<Vec<Deck>, D::Error> {
     /// Everybody near the player is looked for in each, five times a second. The pack tool stops at more.
     const MANY: usize = 100;
+    let all = or_none::<D, Vec<Deck>>(from)?.filter(|all| all.len() <= MANY && all.iter().all(Deck::is_sound));
+    Ok(all.unwrap_or_default())
+}
+
+/// What cannot be read counts as not there.
+fn or_none<'de, D: Deserializer<'de>, T: Deserialize<'de>>(from: D) -> Result<Option<T>, D::Error> {
     #[derive(Deserialize)]
     #[serde(untagged)]
-    enum Read {
-        Good(Vec<Deck>),
+    enum Read<T> {
+        Good(T),
         Bad(IgnoredAny),
     }
     Ok(match Read::deserialize(from)? {
-        Read::Good(all) if all.len() <= MANY && all.iter().all(Deck::is_sound) => all,
-        Read::Good(_) | Read::Bad(_) => Vec::new(),
+        Read::Good(it) => Some(it),
+        Read::Bad(_) => None,
     })
 }
 
@@ -169,6 +175,17 @@ pub struct MapData {
     /// What moves here, such as a drawbridge. Empty in a pack from before, and when the list makes no sense.
     #[serde(default, deserialize_with = "moving")]
     pub moving: Vec<Mover>,
+    /// What the ships look like that come here. `None`: this map shows none.
+    #[serde(default, deserialize_with = "or_none")]
+    pub ships: Option<ShipKind>,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+#[serde(rename_all = "lowercase")]
+pub enum ShipKind {
+    Airship,
+    Ferry,
+    Manaclipper,
 }
 
 /// A thing that the map shows as it stands in the game. In the picture of the map its way is free.
@@ -197,16 +214,8 @@ pub enum MoverKind {
 fn moving<'de, D: Deserializer<'de>>(from: D) -> Result<Vec<Mover>, D::Error> {
     /// Each is looked at in every frame.
     const MANY: usize = 200;
-    #[derive(Deserialize)]
-    #[serde(untagged)]
-    enum Read {
-        Good(Vec<Mover>),
-        Bad(IgnoredAny),
-    }
-    Ok(match Read::deserialize(from)? {
-        Read::Good(all) if all.len() <= MANY && all.iter().all(Mover::is_sound) => all,
-        Read::Good(_) | Read::Bad(_) => Vec::new(),
-    })
+    let all = or_none::<D, Vec<Mover>>(from)?.filter(|all| all.len() <= MANY && all.iter().all(Mover::is_sound));
+    Ok(all.unwrap_or_default())
 }
 
 impl Mover {
@@ -401,6 +410,14 @@ mod tests {
             data.moving
         };
         let good = r#"{ "door": "_6ke", "move": "bridge", "at": [320, 304], "size": [10.4, 37], "under": [-1, 0], "arm": 32.4, "seconds": 5.1 }"#;
+        let ships = |of: &str| -> Option<ShipKind> {
+            let rest = r#""labels": [], "leaders": [], "exits": [], "markers": []"#;
+            serde_json::from_str::<MapData>(&format!(r#"{{ "format": 4, {rest}{of} }}"#)).unwrap().ships
+        };
+        assert_eq!(ships(r#", "ships": "ferry""#), Some(ShipKind::Ferry));
+        for none in ["", r#", "ships": null"#, r#", "ships": "canoe""#, r#", "ships": 7"#] {
+            assert_eq!(ships(none), None);
+        }
         let list = |one: &str| format!(r#", "moving": [{one}]"#);
         let bridge = Mover {
             door: Door(*b"_6ke"),

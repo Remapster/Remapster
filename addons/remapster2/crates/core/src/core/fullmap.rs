@@ -130,12 +130,15 @@ impl Core {
         {
             self.map_drawn = true;
             window.grid(&mut picture, view, papered);
-            let parts = moving::On { list: picture.list, clip: window.map, view, tiles: &self.tiles, mask: None };
+            let map = &self.index.zones[&id.zone].maps[&id.map];
+            // A ship can come from beyond the sheet, where the window has something else.
+            let ([x, y], side) = (view.place([0.0; 2]), pack::UNITS * view.pixels_per_unit);
+            let (clip, tiles) = (window.map.and(Rect { x, y, w: side, h: side }), &self.tiles);
+            let parts = moving::On { list: picture.list, clip, view, map, tiles, sheet, mask: None };
             self.moving.draw(parts, *id, self.names.data_of(*id), self.clock);
             window.beside(&mut picture, view);
             window.shade(&mut picture);
             let here = player.filter(|(home, _)| home == id);
-            let map = &self.index.zones[&id.zone].maps[&id.map];
             let scene = Scene { view, id: *id, map, layers, target: now.target, height: now.at.height };
             if here.is_some() && self.behaviour.tracking_continuity {
                 hand_over(&mut self.scan, &mut self.dots, &scene, self.clock, |at| window.open_map(at, view));

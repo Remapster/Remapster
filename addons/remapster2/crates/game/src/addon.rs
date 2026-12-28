@@ -241,6 +241,9 @@ pub fn look_for_people() {
     if !client::knows_widescan() {
         Line::Launcher.say("The map has no widescan: it does not know this version of the game.");
     }
+    if client::ship().is_none() {
+        Line::Launcher.say("The map shows no ships: it does not know this version of the game.");
+    }
 }
 
 /// The game's state, once per frame of the launcher.

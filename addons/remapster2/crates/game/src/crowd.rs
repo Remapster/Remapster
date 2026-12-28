@@ -10,6 +10,7 @@ use crate::{
     d3d8::Device,
     movers::{Thing, Things},
     people::{Character, Game, Me, PLACES, known_name},
+    win,
 };
 use rm_core::state::{Door, Name, World};
 
@@ -36,6 +37,9 @@ mod character {
 const ACTOR_HIDDEN: usize = 0xB2;
 /// A byte of what is drawn for the player: whether it stands on something that moves, such as a lift.
 const ACTOR_MOVED: usize = 0x5E2;
+/// Of what is drawn for a ship: east, down and north, and how it is turned. `client::SHIP_PLACES` has the same.
+const SHIP_AT: usize = 0x734;
+const SHIP_TURN: usize = 0x748;
 /// Places in the game's target, `target_t` in Ashita's target.h: two entries, and what holds for both.
 mod target {
     pub const INDEX: usize = 0x00;
@@ -155,6 +159,17 @@ impl Things for Table {
                 at: World { east, north, height: -down },
             })
         }
+    }
+
+    fn ship(&self, actor: usize) -> Option<[f32; 4]> {
+        // Not everything that is drawn is a ship, and this one is not checked by the game's own code. So Windows reads it, which
+        // says no where nothing is.
+        let class = client::ship()?;
+        let mut all = [0; SHIP_TURN + 4];
+        win::read_into(actor, &mut all)?;
+        let word = |at: usize| u32::from_le_bytes([0, 1, 2, 3].map(|n| all[at + n]));
+        (word(0) as usize == class)
+            .then(|| [SHIP_AT, SHIP_AT + 4, SHIP_AT + 8, SHIP_TURN].map(|at| f32::from_bits(word(at))))
     }
 }
 

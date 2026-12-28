@@ -177,13 +177,22 @@ impl TryFrom<String> for Door {
     }
 }
 
-/// How the doors near the player stand, in every frame. Only those of which the game knows it now.
+/// A ship as the game draws it now.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Ship {
+    pub at: World,
+    /// As that of `Snapshot`.
+    pub heading: f32,
+}
+
+/// How the doors near the player stand and where the zone's ships are, in every frame. Only what the game knows now.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Moving {
     /// The zone they are in.
     pub zone: u16,
     /// Each with whether the way is free there: a gate that is open, or a bridge that is down.
     pub doors: Vec<(Door, bool)>,
+    pub ships: Vec<Ship>,
 }
 
 /// What can be switched on and off in each view, in the order of the switches.

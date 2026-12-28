@@ -8,6 +8,7 @@
 #include <cmath>
 #include <cstdio>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "Ashita.h"
@@ -648,6 +649,8 @@ struct List { UINT number, zone, count; };
 static void(__stdcall* get_crowd)(Row*, List*);
 struct Stands { char door[4]; UINT free; };
 static UINT(__stdcall* get_moving)(Stands*, UINT*);
+struct Ship { float east, north, up, heading; };
+static UINT(__stdcall* get_ships)(Ship*);
 static UINT(__stdcall* get_heard)(char*);
 static float(__stdcall* scanned)();
 static void(__stdcall* get_names)(char (*)[24]);
@@ -669,6 +672,7 @@ static void load() {
     action = launcher->get<decltype(action)>("standin_action");
     get_crowd = launcher->get<decltype(get_crowd)>("standin_crowd");
     get_moving = launcher->get<decltype(get_moving)>("standin_moving");
+    get_ships = launcher->get<decltype(get_ships)>("standin_ships");
     get_heard = launcher->get<decltype(get_heard)>("standin_heard");
     scanned = launcher->get<decltype(scanned)>("standin_scanned");
     get_names = launcher->get<decltype(get_names)>("standin_names");
@@ -1080,6 +1084,58 @@ static void test_doors() {
     for (int i = 0; i < 100; ++i) bridge.Status ^= 1, frame(), Sleep(10);
     CHECK(allocations() == before, "100 frames with doors allocate nothing: %u", allocations() - before);
     launcher->chat.clear();
+    clear_people();
+    frame();
+}
+
+// What the game draws for a ship, of which the DLL reads all up to the direction.
+static float ship_actor[0x74C / 4];
+static UINT ships_seen(Ship& first) {
+    static Ship all[8];
+    frame();
+    const UINT count = get_ships(all);
+    first = all[0];
+    return count;
+}
+static entity_t& add_ship() {
+    entity_t& ship = add_door(99, "", 0x12);
+    ship.Type = 5, ship.ActorPointer = (uintptr_t)ship_actor;
+    *(void**)ship_actor = in_game<void*>("ship_class");
+    ship_actor[0x734 / 4] = -36, ship_actor[0x738 / 4] = 2, ship_actor[0x73C / 4] = -77, ship_actor[0x748 / 4] = 0;
+    return ship;
+}
+static void test_ships() {
+    Ship s;
+    *own_index = ME, add(ME, "Myself", 0xD);
+    entity_t& ship = add_ship();
+    CHECK(soon([&] { return ships_seen(s) == 1; }) && s.east == -36 && s.north == -77 && s.up == -2, "a ship comes: %.0f %.0f %.0f", s.east, s.north, s.up);
+    CHECK(fabs(s.heading - 1.5708f) < 0.001f, "its bow points east: %.3f", s.heading);
+    ship_actor[0x734 / 4] = -35;
+    CHECK(ships_seen(s) == 1 && s.east == -35, "the core has it in each frame");
+    ship.Render.Flags0 |= 0x4000;
+    CHECK(ships_seen(s) == 0, "gone");
+    ship.Render.Flags0 &= ~0x4000, *(void**)ship_actor = ship_actor;
+    CHECK(ships_seen(s) == 0, "something else is drawn for it");
+    for (uintptr_t bad : {(uintptr_t)0, (uintptr_t)1, (uintptr_t)0xDEADBEEF, (uintptr_t)-8}) {
+        ship.ActorPointer = bad;
+        CHECK(ships_seen(s) == 0, "drawn at the address %08x, where nothing is", UINT(bad));
+    }
+    // At the very end of what can be read.
+    BYTE* pages = (BYTE*)VirtualAlloc(nullptr, 0x2000, MEM_RESERVE, PAGE_NOACCESS);
+    VirtualAlloc(pages, 0x1000, MEM_COMMIT, PAGE_READWRITE);
+    *(void**)(pages + 0xF00) = in_game<void*>("ship_class"), ship.ActorPointer = (uintptr_t)pages + 0xF00;
+    CHECK(ships_seen(s) == 0, "one that ends where no memory is");
+    VirtualFree(pages, 0, MEM_RELEASE);
+    ship.ActorPointer = (uintptr_t)ship_actor, *(void**)ship_actor = in_game<void*>("ship_class");
+    for (float bad : {NAN, INFINITY, -1e30f}) for (int at : {0x734, 0x738, 0x73C, 0x748}) {
+        const float good = std::exchange(ship_actor[at / 4], bad);
+        CHECK(ships_seen(s) == 0, "%f at %x", bad, at);
+        ship_actor[at / 4] = good;
+    }
+    CHECK(ships_seen(s) == 1, "and there again");
+    const UINT before = allocations();
+    for (int i = 0; i < 100; ++i) ship_actor[0x734 / 4] += 1, frame(), Sleep(10);
+    CHECK(allocations() == before, "100 frames with a ship allocate nothing: %u", allocations() - before);
     clear_people();
     frame();
 }
@@ -2144,6 +2200,11 @@ static void test_unknown_game() {
     lines = 0;
     for (auto& line : launcher->chat) lines += line.find("no widescan") != std::string::npos;
     CHECK(lines == 1 && !can_scan(), "nor a widescan, which it says once too: %d", lines);
+    lines = 0;
+    for (auto& line : launcher->chat) lines += line.find("no ships") != std::string::npos;
+    Ship ship;
+    add_ship(), frames_of(60);
+    CHECK(lines == 1 && ships_seen(ship) == 0, "nor a ship, also said once: %d", lines);
     BYTE* c = make_compass(0x100);
     launcher->chat.clear(), frames_of(3);
     CHECK(!can_hide() && launcher->chat.empty(), "nor can the game's compass be hidden");
@@ -2209,6 +2270,7 @@ int main(int argc, char** argv) {
     test_commands();
     test_people();
     test_doors();
+    test_ships();
     test_target();
     test_event();
     test_hide_compass();

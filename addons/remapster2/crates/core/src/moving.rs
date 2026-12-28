@@ -1,9 +1,10 @@
 //! Draws what moves on a map as it stands in the game, over the finished map, which has every way open.
 use crate::{
     draw::{DrawList, Rect, WHITE},
-    pack::{MapData, Mover, MoverKind},
+    pack::{Map, MapData, Mover, MoverKind, ShipKind},
     paint::{Paint, quad},
-    state::{self, Cell, Door},
+    sheet::{Icon, Pictures, Sheet},
+    state::{self, Cell, Door, Ship},
     tiles::Tiles,
     view::View,
     work::MapId,
@@ -23,9 +24,11 @@ pub struct Moving {
     /// What moves on the minimap's map. It is remembered while the full map shows others.
     of: Option<MapId>,
     all: Vec<Mover>,
+    kind: Option<ShipKind>,
     zone: u16,
     /// By name.
     doors: Vec<Known>,
+    ships: Vec<Ship>,
 }
 
 struct Known {
@@ -41,7 +44,9 @@ pub struct On<'a> {
     pub list: &'a mut DrawList,
     pub clip: Rect,
     pub view: &'a View,
+    pub map: &'a Map,
     pub tiles: &'a Tiles,
+    pub sheet: &'a Sheet,
     pub mask: Option<Rect>,
 }
 
@@ -49,7 +54,7 @@ impl Moving {
     /// The player is on this map.
     pub fn see(&mut self, map: MapId, data: &MapData) {
         if self.of != Some(map) {
-            (self.of, self.all) = (Some(map), data.moving.clone());
+            (self.of, self.all, self.kind) = (Some(map), data.moving.clone(), data.ships);
         }
     }
 
@@ -71,6 +76,7 @@ impl Moving {
             }
         }
         self.doors.retain(|d| clock - d.seen <= KEPT);
+        self.ships.clone_from(&now.ships);
     }
 
     /// `data`: that of the map, for one that is not the minimap's.
@@ -78,7 +84,11 @@ impl Moving {
         if map.zone != self.zone {
             return;
         }
-        let all = if self.of == Some(map) { &self.all } else { data.map_or(&[][..], |data| &data.moving) };
+        let (all, kind) = if self.of == Some(map) {
+            (&self.all[..], self.kind)
+        } else {
+            data.map_or((&[][..], None), |data| (&data.moving, data.ships))
+        };
         for one in all {
             let Ok(i) = self.doors.binary_search_by_key(&one.door, |d| d.door) else { continue };
             let MoverKind::Bridge { under, arm } = one.kind;
@@ -86,6 +96,9 @@ impl Moving {
             if closed > 0.0 && on.shows(one) {
                 on.bridge(one, under, arm * (1.0 - (closed * FRAC_PI_4).cos()));
             }
+        }
+        if let Some(kind) = kind {
+            self.ships.iter().for_each(|ship| on.ship(ship, kind));
         }
     }
 }
@@ -103,6 +116,19 @@ impl On<'_> {
         let far = one.size[0].hypot(one.size[1]) / 2.0 * self.view.pixels_per_unit;
         let ([x, y], c) = (self.view.place(one.at), self.clip.grown(far));
         (c.x..=c.x + c.w).contains(&x) && (c.y..=c.y + c.h).contains(&y)
+    }
+
+    fn ship(&mut self, ship: &Ship, kind: ShipKind) {
+        // How many yalms one side of the picture is.
+        let (icon, long) = match kind {
+            ShipKind::Airship => (Icon::ShipAirship, 64.0),
+            ShipKind::Ferry => (Icon::ShipFerry, 62.0),
+            ShipKind::Manaclipper => (Icon::ShipManaclipper, 48.0),
+        };
+        let Some(at) = self.map.place(ship.at) else { return };
+        let mut pictures = Pictures { list: self.list, clip: self.clip, sheet: self.sheet };
+        let size = long * self.map.scale * self.view.pixels_per_unit;
+        pictures.sized(icon, self.view.place(at), size, ship.heading + self.view.turn(), WHITE, self.mask);
     }
 
     /// Draws a part of the map, in map units, at another place of it.

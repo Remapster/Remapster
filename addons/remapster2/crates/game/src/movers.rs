@@ -1,7 +1,8 @@
 //! What moves in the zone, and of which things the game knows now how they stand. Nothing here reads memory or asks Windows, so its
 //! tests run everywhere, as those of `people`. `crowd` has the reading.
 use crate::people::PLACES;
-use rm_core::state::{Door, Moving, World};
+use rm_core::state::{Door, Moving, Ship, World};
+use std::f32::consts::{FRAC_PI_2, TAU};
 
 /// What the game keeps about a door, a lift or a ship.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -21,6 +22,7 @@ pub struct Thing {
 }
 
 const DOOR: u8 = 3;
+const SHIP: u8 = 5;
 /// From `DOOR` on.
 const KINDS: [&str; 3] = ["door", "lift", "ship"];
 /// The two values of `status` that a door has when its way is free, and when it is not.
@@ -43,31 +45,49 @@ impl Thing {
         };
         (self.made == DOOR && self.is_known()).then_some(free)
     }
+
+    /// A ship on its way or at its dock.
+    fn sails(&self, game: &impl Things) -> Option<Ship> {
+        // Between two voyages the game hides it.
+        if self.made != SHIP || !self.is_known() || self.flags[0] & 0x4000 != 0 {
+            return None;
+        }
+        let all = game.ship(self.actor)?;
+        let [east, down, north, turn] = all;
+        all.iter()
+            .all(|v| v.abs() <= FAR)
+            .then(|| Ship { at: World { east, north, height: -down }, heading: (turn + FRAC_PI_2).rem_euclid(TAU) })
+    }
 }
 
 /// The game, as this needs it.
 pub trait Things {
     /// `None` for an empty place.
     fn thing(&self, index: u16) -> Option<Thing>;
+    /// Of what is drawn for a ship: east, down, north and its direction, clockwise from east. `None`: it is no ship.
+    fn ship(&self, actor: usize) -> Option<[f32; 4]>;
 }
 
 /// Seconds between two looks at the whole table.
 const PERIOD: f64 = 0.2;
-/// As many doors as we look at in each frame. No zone has nearly as many.
+/// As many doors and ships as we look at in each frame. No zone has nearly as many.
 const MANY: usize = 500;
+/// No zone reaches as far, in yalms.
+const FAR: f32 = 10_000.0;
 
-/// Finds the doors in the game's table five times a second, and says in every frame how they stand.
+/// Finds the doors and ships in the game's table five times a second, and says in every frame how they stand.
 #[derive(Default)]
 pub struct Movers {
     next: f64,
-    /// Where they are in the table.
-    places: Vec<(u16, Door)>,
+    /// Where they are in the table, and what is there.
+    places: Vec<(u16, u8, Door)>,
 }
 
 impl Movers {
     /// Once a frame. `game` has the zone and the game in it, `None` while the map is hidden, as in a cutscene.
     pub fn look(&mut self, seconds: f64, game: Option<(u16, &impl Things)>, now: &mut Moving) {
         now.doors.clear();
+        now.ships.clear();
         let Some((zone, game)) = game else { return };
         if zone != now.zone {
             // The first look waits a little, until the game has filled its table.
@@ -78,13 +98,15 @@ impl Movers {
         if seconds >= self.next {
             self.next = seconds + PERIOD;
             self.places.clear();
-            let doors =
-                (0..PLACES as u16).filter_map(|i| game.thing(i).filter(|t| t.made == DOOR).map(|t| (i, t.door)));
-            self.places.extend(doors.take(MANY));
+            let all = (0..PLACES as u16).filter_map(|i| game.thing(i).map(|t| (i, t.made, t.door)));
+            self.places.extend(all.filter(|(_, made, _)| [DOOR, SHIP].contains(made)).take(MANY));
         }
-        // Something else can have come to the place since then.
-        let there = self.places.iter().filter_map(|(i, door)| game.thing(*i).filter(|t| t.door == *door));
-        now.doors.extend(there.filter_map(|t| Some((t.door, t.is_free()?))));
+        for &(index, made, door) in &self.places {
+            // Something else can have come to the place since then.
+            let Some(t) = game.thing(index).filter(|t| (t.made, t.door) == (made, door)) else { continue };
+            now.doors.extend(t.is_free().map(|free| (door, free)));
+            now.ships.extend(t.sails(game));
+        }
     }
 }
 
@@ -155,6 +177,36 @@ mod tests {
         fn thing(&self, index: u16) -> Option<Thing> {
             self.0.get(&index).copied()
         }
+
+        /// The one with the number 1 lies at its dock with the bow to the north, 2 has numbers that are none, 3 is no ship.
+        fn ship(&self, actor: usize) -> Option<[f32; 4]> {
+            [[10.0, -5.0, 20.0, -FRAC_PI_2], [f32::NAN, 0.0, 0.0, 0.0]].get(actor - 1).copied()
+        }
+    }
+
+    #[test]
+    fn a_ship_where_it_is() {
+        let (mut movers, mut now, mut port) =
+            (Movers::default(), Moving { zone: 236, ..Default::default() }, Port::default());
+        let ship = Thing { made: SHIP, door: Door([0; 4]), status: 0x12, ..bridge() };
+        let mut ships = |change: fn(&mut Thing)| {
+            port.0.insert(99, ship);
+            change(port.0.get_mut(&99).unwrap());
+            movers.look(1.0, Some((236, &port)), &mut now);
+            assert_eq!(now.doors, []);
+            now.ships.clone()
+        };
+        let docked = [Ship { at: World { east: 10.0, north: 20.0, height: 5.0 }, heading: 0.0 }];
+        assert_eq!(ships(|_| ()), docked);
+        assert_eq!(ships(|t| t.status = 0x13), docked, "whatever it does");
+        assert_eq!(ships(|t| t.flags = [0x40D1_4200, 0]), [], "gone");
+        assert_eq!(ships(|t| t.flags[1] |= 0x1000), [], "out of date");
+        assert_eq!(ships(|t| t.actor = 0), []);
+        assert_eq!(ships(|t| t.actor = 2), [], "no numbers");
+        assert_eq!(ships(|t| t.actor = 3), [], "something else is drawn for it");
+        assert_eq!(ships(|_| ()), docked);
+        movers.look(1.1, None::<(u16, &Port)>, &mut now);
+        assert_eq!(now.ships, [], "in a cutscene");
     }
 
     const BRIDGE: Door = Door(*b"_6ke");

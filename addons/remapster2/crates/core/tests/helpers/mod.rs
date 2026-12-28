@@ -104,7 +104,7 @@ const BRIDGE: &str = r#"{ "door": "_9ab", "move": "bridge", "at": [256, 200], "s
 
 /// How that bridge stands: whether it is down.
 pub fn bridge(down: bool) -> Moving {
-    Moving { zone: 9, doors: vec![(Door(*b"_9ab"), down)] }
+    Moving { zone: 9, doors: vec![(Door(*b"_9ab"), down)], ships: Vec::new() }
 }
 
 /// From 9-0 a named way leads to 10-0 and an icon to zone 11, and from 10-0 a named way back to 9-0.
@@ -126,7 +126,7 @@ fn data(map: MapId) -> MapData {
     };
     let moving = if (map.zone, map.map) == (9, 0) { BRIDGE } else { "" };
     let text = format!(
-        r#"{{ "format": 4, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}], "moving": [{moving}] }}"#
+        r#"{{ "format": 4, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}], "moving": [{moving}], "ships": "ferry" }}"#
     );
     serde_json::from_str(&text).unwrap()
 }

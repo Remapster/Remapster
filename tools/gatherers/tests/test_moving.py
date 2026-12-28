@@ -89,6 +89,7 @@ class Moving(unittest.TestCase):
             return moving.made(client, 7, self.repo)
         self.assertEqual(made({'door': '_abc'}), [{'door': '_abc', 'maps': [1], 'x': 1.235, 'y': 0, 'z': -10, 'turn': 0, 'size': [10, 40]}])
         self.assertEqual(made({'door': '@abc', 'maps': [1]})[0]['maps'], [])
+        self.assertEqual(made({'ship': 'ferry'}), [])
         with self.assertRaisesRegex(SystemExit, 'zone 7: @abc lies on no drawn map'):
             made({'door': '@abc'})
         with self.assertRaisesRegex(SystemExit, 'zone 7: the game\'s files have no _abe'):

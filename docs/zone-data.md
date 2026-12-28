@@ -108,6 +108,8 @@ The boxes of zone 5 that only separate its floors have no scale.
 | `seconds` | how long it moves |
 | `maps`, `x`, `y` | can be left out: in place of the tool's, where the drawing needs others |
 
+Ships have no name in the game. An entry `{"ship": "airship"}` puts every ship of the zone on its maps, or only on those in `maps`. It says what they look like: `airship`, `ferry` or `manaclipper`. The game says where each is, so a ship is not in the generated file.
+
 `moving.generated.json` has for each `door` its place (`x`, `y`, `z`), its `turn` clockwise in radians, its `size` east by north before the turn, and the `maps` it lies on: those with drawn floor beside it, at its height. After a change in `moving.json` run `python -m tools.gatherers.moving <zone>`. The map pack stops for a door that the generated file does not have.
 
 ## World

@@ -244,6 +244,18 @@ For pictures of your own:
 
 Draw the pins that players put on the maps, `pin-*.svg`, and their numbers all on the same square, with the symbol in the middle and the number at the bottom right. `fill-pin` and `stroke-pin` are the colour that the player chose: `pin-red`, `pin-green`, `pin-blue` or `pin-purple` in `[colours]`.
 
+### Ships
+
+`ship-airship.svg`, `ship-ferry.svg` and `ship-manaclipper.svg` are the ships in the ports, seen from above. Draw them with the bow up. The map draws them in their true size, so fill the picture as ours do:
+
+| picture | its side | the ship is long | and wide |
+|---|---|---|---|
+| `ship-airship.svg` | 64 yalms | 62, 67 with the propellers | 28, 39 with the propellers |
+| `ship-ferry.svg` | 62 yalms | 60 | 22 |
+| `ship-manaclipper.svg` | 48 yalms | 46, 60 with the bowsprit | 26, 42 with the paddles |
+
+They are on the map, so they have its colours: besides those above, `building`, `floor`, `wall`, `drawing` and `one-way` of `map.toml` work in every picture.
+
 ### You, and what the camera sees
 
 `arrow.svg` is you, on both maps. Draw it pointing up: the map turns it to where your character looks. It does not have to be an arrow. A boat, a chocobo or a round face works too, as long as one can see which way is its front.

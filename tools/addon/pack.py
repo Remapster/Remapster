@@ -40,6 +40,7 @@ PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'w
 CELL = 32                     # map units in a grid cell
 BRIDGE = {'door', 'move', 'size', 'under', 'seconds'}      # what moving.json must say of one
 PLACE = {'maps', 'x', 'y'}    # and what it can
+SHIPS = {'airship', 'ferry', 'manaclipper'}      # crates/core/src/pack.rs
 MANY, SECONDS = 200, 60        # as many on a map, and as long, as the addon takes (crates/core/src/pack.rs)
 
 
@@ -165,7 +166,7 @@ def map_data(atlas, m, svg, composed, kinds):
     marks = [(kinds.of_marker(m.zone, p.doc), p) for p in m.markers if not is_exit(p.doc)]
     return {'format': FORMAT, 'labels': labels, 'leaders': composed['leaders'], 'exits': [placed(e) for e in exits],
             'markers': [placed({'kind': kind, 'x': p.x, 'y': p.y}) for kind, p in marks if kind],
-            'walls': walls_near(svg, composed['leaders'], exits), 'moving': moving(atlas, m)}
+            'walls': walls_near(svg, composed['leaders'], exits), 'moving': moving(atlas, m), 'ships': ships(atlas, m)}
 
 
 def moving(atlas, m):
@@ -173,6 +174,8 @@ def moving(atlas, m):
     found = {p['door']: p for p in zonedata.read(m.zone, zonedata.GENERATED_MOVING, atlas.repo)}
     out = []
     for said in zonedata.read(m.zone, zonedata.MOVING, atlas.repo):
+        if 'ship' in said:
+            continue
         door = said['door']
         if door not in found:
             raise Stop(f'zone {m.zone}: moving.generated.json has no {door}: run `python -m tools.gatherers.moving {m.zone}`')
@@ -194,6 +197,14 @@ def moving(atlas, m):
     if len(out) > MANY:
         raise Stop(f'{m.key}: more than {MANY} things move')
     return out
+
+
+def ships(atlas, m):
+    """What the ships look like that a map shows, None when it shows none."""
+    said = [s for s in zonedata.read(m.zone, zonedata.MOVING, atlas.repo) if 'ship' in s]
+    if len(said) > 1 or any(s['ship'] not in SHIPS or not s.keys() <= {'ship', 'maps'} for s in said):
+        raise Stop(f'zone {m.zone}: moving.json says something of ships that the pack tool does not know')
+    return next((s['ship'] for s in said if m.id in s.get('maps', [m.id])), None)
 
 
 def drawn_part(m, data):
