@@ -1,0 +1,59 @@
+finish: NOT OK, 1 of 4 checks to look at
+  lint: OK: nothing found but 6 the approved original has too
+  reach: OK: nothing but 1 place the approved original has too
+  doors: OK: nothing but 5 the approved original has too
+  drops: NOT OK, 2 beside walked floor with no drawn line, the tallest 1.1 yalm (0 more with a line just off, 0 elsewhere); 4 more the approved original has too
+
+== lint ==
+gap the approved original has too: wall-tffbd6 ends 7.0 px from wall-tc369d: they nearly meet (join them, or open it to a door's width)  at 981,1560
+gap the approved original has too: wall-1 ends 7.0 px from wall-tc369d: they nearly meet (join them, or open it to a door's width)  at 1069,1560
+gap the approved original has too: wall-t87139 ends 36.1 px from wall-2: they nearly meet (join them, or open it to a door's width)  at 902,1630
+gap the approved original has too: wall-t87139 ends 36.9 px from wall-2: they nearly meet (join them, or open it to a door's width)  at 1147,1630
+sliver the approved original has too: floor-3: a floor piece of 2520.0 px² (under 2621)  at 999,1595
+sliver the approved original has too: floor-4: a floor piece of 2520.0 px² (under 2621)  at 1051,1595
+drawing.svg: nothing found but 6 the approved original has too
+
+== reach ==
+reach: OK: nothing but 1 place the approved original has too
+  the approved original has too: no drawn floor at the way to 46/0 (Main Deck) at F-6/d3
+drawing.svg: reach from the exits (openings under 25.6 px count as shut)
+  way to 46/0 (Main Deck): NO drawn floor there  at 824,770 F-6/d3
+  way to 46/0 (Main Deck): drawn  at 878,1561 G-12/b3
+  way to 46/0 (Main Deck): drawn  at 939,1634 G-13/d2
+  way to 46/0 (Main Deck): drawn  at 978,1474 H-12/a1
+  way to 46/0 (Main Deck): drawn  at 1019,1631 H-13/b1
+  ink: judged by map.svg
+  0 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: OK: nothing but 5 the approved original has too
+door _1ax at 1140.4,900.1 I-7/b3: wall through by wall-tef87f, opening 128.0 of 76.8 px; wall-tef87f (walls, across)
+door _1av at 894.9,1085.1 G-8/b4: no line, opening 153.6 of 102.4 px; -
+door _1a0 at 1024.8,1176.8 H-9/c3: no line, opening 123.0 of 71.8 px; -
+door _1a2 at 937.3,1434.9 G-11/d3: no line, opening 123.0 of 71.8 px; -
+door _1a1 at 1112,1434.9 I-11/a3: no line, opening 123.0 of 71.8 px; -
+door _1a5 at 1024.3,845.9 H-7/c1: open, opening 119.9 of 68.7 px; wall-tef87f (walls, across), wall-t4538f (walls, across)
+door _1ay at 1153,944.4 I-7/c4: open, opening 102.4 of 51.2 px; wall-tef87f (walls, across)
+door _1au at 908.4,956.4 G-7/c4: open, opening 225.3 of 174.1 px; wall-t4538f (walls, across)
+door _1aw at 872.8,1142.3 G-9/b2: open, opening 102.4 of 51.2 px; wall-t4538f (walls, across)
+door _1a4 at 883.6,1307.4 G-10/b3: open, opening 119.9 of 68.7 px; wall-t4538f (walls, across), wall-t9869f (walls, across)
+door _1a3 at 1166.1,1307.4 I-10/c3: open, opening 119.9 of 68.7 px; wall-tef87f (walls, across), wall-t9869f (walls, across)
+drawing.svg: 11 doors: 4 no line, 6 open, 1 wall through
+  the approved original has too: _1ax wall through at I-7/b3
+  the approved original has too: _1av no line at G-8/b4
+  the approved original has too: _1a0 no line at H-9/c3
+  the approved original has too: _1a2 no line at G-11/d3
+  the approved original has too: _1a1 no line at I-11/a3
+
+== drops ==
+layers cabins, under-crates, box 0 0 2048 2048: 2 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in drawing.svg; 4 more the approved original has too; beside walked floor 2, 0 of them with a line just off, the tallest other 1.1 yalm
+beside walked floor, tallest first:
+    1.1 yalm down (3.1 to 2.1), 1.6 long  (1124, 1428) -> (1166, 1428)  cabins
+    1.1 yalm down (3.1 to 2.1), 1.5 long  (1128, 1450) -> (1166, 1450)  cabins
+the approved original has too, tallest first:
+    2.8 yalm down (4.8 to 2.1), 3.3 long  (1138, 1088) -> (1166, 1170)  cabins  traced here, not drawn: wall-t9aa1b  a drawn line 2.2 yalm off
+    2.8 yalm down (4.8 to 2.1), 3.2 long  (1138, 986) -> (1138, 1066)  cabins  traced here, not drawn: wall-t99d04  a drawn line 2.2 yalm off
+    2.5 yalm down (4.5 to 2.1), 2.2 long  (906, 982) -> (914, 1036)  cabins  traced here, not drawn: wall-t57813  a drawn line 2.4 yalm off
+    2.5 yalm down (4.5 to 2.1), 1.6 long  (914, 926) -> (906, 966)  cabins  traced here, not drawn: wall-t568f6  a drawn line 2.4 yalm off
+  left out: 11 yalm of drops that an earlier trim shows too
+  3.1 yalm in all

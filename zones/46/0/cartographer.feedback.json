@@ -1,0 +1,22 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "cabin-dashed",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "The cabin on the main deck (height 7.2) lies under the upper deck (11.2), aft, about px (842, 1149) to (1213, 1712). Draw it dashed: the walls of the cabin as hidden walls under the upper deck, which is drawn as usual.",
+   "why": "Akaden, 2026-12-27: yes to \"the cabin under the upper deck is drawn dashed\". Main deck and upper deck are one map, and both must be readable. This holds for this map only."
+  },
+  {
+   "id": "west-flight",
+   "by": "Bev",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "The way down in the cabin is not that of 220. In this zone's data the wide stairs go down to a landing at height 4.0, about px (981, 1563) to (1076, 1626). From it one flight goes down west to a second landing at 2.93, about px (847, 1563) to (938, 1626), partly under the cabin floor, and from there steps go north into the Lower Deck. There is no flight to the east: a parapet closes the landing at x 1076 to 1084, and behind it the cabin floor (7.2) goes on. The outline of the stairwell (dashed) has its west arm only, and its east side runs straight down at x 1076 to y 1626. The west end of the arm at x 923 stays open, since people walk on there to the Lower Deck; the floor goes on a short way as a way past. The parapet along the south side of the stairwell, y 1626 to 1633, goes on west from the arm to the wall of the cabin at about x 865: draw it there too, dashed like the rest of the cabin, so that no gap shows between the stairwell and the cabin's west wall.",
+   "why": "read in the game's data and in the 3D view of this zone; mapgen's list of differences from 220 leaves out what lies nearer than 2 yalms"
+  }
+ ]
+}

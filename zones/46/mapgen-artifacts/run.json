@@ -1,0 +1,23 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "46",
+ "run": "2026-12-27T22:36:49",
+ "ended": "2026-12-27T22:45:00",
+ "outcome": "ended",
+ "end": null,
+ "mapgen": "dfdf5d98",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "zone-reviewer", "round": 0, "part": 1, "why": null, "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-27T22:43:45", "s": 64.0, "api_s": 48.0, "turns": 19, "tokens": {"input": 18, "cache_write": 80457, "cache_read": 377743, "output": 5175, "thinking": 1130}, "cost_usd": 0.8229, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-27T22:43:44", "s": 0.6},
+  {"step": "debrief", "start": "2026-12-27T22:44:49", "s": 10.5, "ok": true, "cost_usd": 0.045628, "sessions": 1, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 2, "round": 0, "maps_sent_back": []}
+ ],
+ "files": {
+  "zone-reviewer": {"run": "2026-12-27T22:36:49", "files": {}, "left_out": {}, "left_out_n": 0}
+ }
+}
