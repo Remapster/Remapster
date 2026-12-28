@@ -179,6 +179,7 @@ WAY_SNAP = 2.5             # map units (10 px): the side of a way past an exit g
 WAY_BLEND = 6.0            # map units: over this length it moves over to where that wall ends
 PAST_GRID = 0.5            # map units: a line that ends no farther than this outside the grid ends at its outer line
 LIGHT_BORDER = 'rm-c-one_way_light'        # the class of the group in a stencil that lightens what is under it
+BARE = 5.0                 # map units (20 px): so much of a coast along the floor may fade with the water at its end
 CURVE = 24                 # pieces of a drawn curve, 4 times as many for a full circle: with 8 a round wall had corners
 HAND_HEAD = 5.0            # map units: a hand-drawn arrowhead is no longer than this
 
@@ -2092,13 +2093,21 @@ def end_at_grid(root, tokens):
     return len(out)
 
 
-def coast_ends(walls, tapers, decor):
-    """The ids of the lines that end in the open at the shore of the open sea: they fade there with it."""
+def coast_ends(walls, tapers, decor, floor, fade, size):
+    """The ids of the lines that end in the open at the shore of the open sea: they fade there with it. Not one that would
+    pale for more than BARE along the floor, which stays as it is (54/10). `fade`: the water's, (window, grey) on `size` px."""
     sea = open_sea(water_of(decor))
     if not sea:
         return []
     shore = shapely.union_all([p.boundary for p in sea])
-    return sorted({el.get('id') for el, lns in walls for i, ln in enumerate(lns) if el.get('id')
+    full = np.full((size, size), 255, np.uint8)
+    full[fade[0]] = fade[1]
+
+    def bare(ln):
+        pts = shapely.line_interpolate_point(ln, np.arange(0, ln.length, 0.5))
+        c, r = np.clip((shapely.get_coordinates(pts) * size / 512).astype(int), 0, size - 1).T
+        return ((full[r, c] < 0.7 * 255) & (shapely.distance(floor, pts) < 1)).sum() * 0.5 > BARE
+    return sorted({el.get('id') for el, lns in walls for i, ln in enumerate(lns) if el.get('id') and not bare(ln)
                    for side, free in enumerate(tapers.get((id(el), i), ())) if free
                    and Point(ln.coords[-side]).distance(shore) <= SHORE_NEAR and ln.intersection(shore.buffer(SHORE_NEAR)).length > ln.length / 2})
 
@@ -3334,7 +3343,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             f'clip-path="url(#{clip})"/>')
     if fade:
         by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
-        for i in coast_ends(drawing.lines('walls') + coast, tapers, decor):
+        for i in coast_ends(drawing.lines('walls') + coast, tapers, decor, floor_all, fade, fine):
             for part in root.xpath('//*[@id=$a or @id=$b]', a=i, b=f'{i}.bank'):
                 part.set('mask', 'url(#rm-water-fade)')
     seams = PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'])

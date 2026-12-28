@@ -644,6 +644,16 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(by_id(root, 'coast').get('mask'), 'url(#rm-water-fade)')
         self.assertGreaterEqual(b.read_json('compose', 'compose.json')['tapered_ends'], 1)
 
+    def test_a_coast_along_the_floor_keeps_its_ink(self):
+        """54/10, 54/3, 56/10: the water beside it fades toward its open end, the floor does not."""
+        sea = '<path id="sea" class="rm-f-water" d="M100,120 L512,120 L512,512 L100,512 Z"/>'
+        ring = RING.replace('M20,20 L220,20 L220,120 L20,120 Z', 'M100,120 L20,120 L20,20 L220,20 L220,60')
+        shore = '<path id="shore" class="rm-m-wall" d="M104,120 L220,120 L300,122 L400,119 L496,121"/>'
+        b = self.repo.bundle(PLAIN.replace(RING, ring + shore), {0: street(lambda x, y: np.zeros_like(x))}, decor=decor('', sea.replace('100,', '104,')))
+        root = parse(compose.build(b, self.repo.root))
+        self.assertIsNotNone(by_id(root, 'rm-water-fade'))
+        self.assertIsNone(by_id(root, 'shore').get('mask'))
+
     def test_a_small_sea_at_the_edge_is_no_box(self):
         """103: its short open edges run off the grid, so they are open sea and no gap in a shore: strength falls slowly
         towards them, and its corner stays emptier than the middle of its edge."""
