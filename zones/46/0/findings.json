@@ -1,0 +1,260 @@
+{
+ "format": "remapster-findings/2",
+ "map": "46/0",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-28T04:19Z",
+   "reviewed": {
+    "decor.svg": "a4cc17bf5004abc9c5c14fe2fd3d9e83efbe424c",
+    "drawing.svg": "cc2c257f0f69fa21fd1df381a31a44e45c664d84",
+    "labels.json": "1a074e2a9a297eeb819650f70c8e50a37a9dbec5",
+    "map.svg": "1b809b8e71964f76d6e70cb0b02362a92b9b2df9"
+   },
+   "coverage": {
+    "whole": "Same shapes, labels and title (FERRY) as the original; hull, chimneys, tarpaulin, hatches, outer stairs, wheelhouse and cabin fit the texture. No exits, so no arrows. Door _1a0 is flagged shut only because the upper deck's outline floor-6 runs over it; the dashed cabin wall is open there. The other door flags are Lower Deck doors or open ones, as on the original. The cabin stairs in H-12 and I-12 have an east flight that the data lacks; the original has it too and the brief lists no difference there, so it is in the report and no finding."
+   },
+   "remarks": {
+    "surveyor:wheelhouse-roof": "followed: the roof is out of the floor and the picture; the inside of the wheelhouse and the upper deck show",
+    "cartographer:cabin-dashed": "followed: the cabin's walls and its stairs (wall-t2baad, wall-t2e6bb) are dashed under the upper deck, whose own lines are solid",
+    "decorator:no-sea": "followed: no water, waves or shore; the paper round the ship is plain",
+    "decorator:four-labels": "followed: Main Deck, Upper Deck, Cabin and Wheelhouse are there, each at its thing and clear of lines"
+   },
+   "summary": "The map is shape for shape its approved original 220/0; the brief lists no place where the game differs, and the texture shows none. The editors' four remarks are followed and all checks are clear. One doubt about the original itself, the east flight of the cabin stairs, is in the report for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-28T04:30Z",
+   "reviewed": {
+    "decor.svg": "b5642d43e773a6d255a43225c7b8ee6af986167f",
+    "drawing.svg": "971a1c72afb3542573c299e6cc6944b3cfb537e9",
+    "labels.json": "1a074e2a9a297eeb819650f70c8e50a37a9dbec5",
+    "map.svg": "e637a3cf07541eab2e0014ed9904f46f9063b97c"
+   },
+   "coverage": {
+    "H-12": "stairs dashed down both sides, wall-t2e6bb runs straight on past the landing; no east flight left",
+    "I-12": "clean: the false east branch is gone without a trace, wheelhouse and cabin wall whole",
+    "H-13": "the landing's south side meets the east side in a clean corner; Upper Deck clear of lines",
+    "I-13": "clean: cabin wall dashed inside the solid hull",
+    "F-12": "clean: hull line only",
+    "G-12": "the west flight is open at x 923, both dashed sides end level; floor-4 goes on without a seam",
+    "F-13": "clean: paper outside the hull",
+    "G-13": "south side of the flight ends open at x 923; hull and cabin wall whole",
+    "H-10": "clean: helm and its plate as before",
+    "I-10": "clean: outer stairs, wheelhouse wall solid, cabin wall dashed",
+    "H-11": "stairs open at their head, sides dashed evenly; Wheelhouse clear of lines",
+    "I-11": "clean: wheelhouse door open, cabin corner joined",
+    "G-10": "clean: outer stairs between hull and wheelhouse, cabin wall dashed",
+    "F-11": "clean: hull line only",
+    "G-11": "clean: cabin corner joined, wheelhouse door open",
+    "J-11": "clean: hull line, plain paper outside",
+    "J-12": "clean: hull bends in without a gap",
+    "J-13": "clean: only the hull's corner and paper",
+    "H-14": "clean: the hull's stern line, paper below"
+   },
+   "summary": "The cabin stairs now go down to a landing and on to the west only, as in the game, and the way to the Lower Deck is open. F001, F002 and F003 are fixed, nothing else on the map changed, and all checks are clear."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-28T04:43Z",
+   "reviewed": {
+    "decor.svg": "69c61b8ccc8b1f0b4905c9cec05173fd69f160bb",
+    "drawing.svg": "800315829fc0d9752135a489812b298a85b9af96",
+    "labels.json": "1a074e2a9a297eeb819650f70c8e50a37a9dbec5",
+    "map.svg": "513a00efd84ae91afa5e150e090737c255ede7e1"
+   },
+   "coverage": {
+    "S1": "west flight open at x 923; treads at x 938 to 980 fit the heights; the parapet at y 1626 meets the dashed cabin wall with no gap; every change comes from the remark west-flight",
+    "S2": "no east flight: the stairwell's east side runs straight to the corner at (1076, 1626), as the parapet in the heights and in 3D; floor-5 and the nine treads are gone as asked",
+    "whole": "apart from the cabin stairs it is the same as the original; the texture shows no further way, wall or building that differs; no exits, no water by the remark no-sea, all four labels clear; the title reads FERRY; there is no game map to compare"
+   },
+   "remarks": {
+    "cartographer:west-flight": "followed: wall-t2e6bb runs straight down at x 1076 to y 1626 and on west as the parapet to the cabin wall at x 862; the arm is open at x 923, and floor-4 goes on to x 883",
+    "decorator:west-flight": "followed: the wide stairs and the treads of the west flight at x 938 to 980 are drawn, none in the east; the landing at 2.93 stays plain"
+   },
+   "summary": "The cabin stairs now follow the data and the remark west-flight: down to the landing, then west only, open to the Lower Deck, with the parapet drawn on to the cabin's west wall. Everything else is as in the approved original 220/0, and all checks are clear."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Checked in 3D: the landing has a closed rail and a wall on its east side. floor-5 is out, and wall-t2e6bb runs straight down at x 1076 to y 1626, with no bulge.",
+     "changed": [
+      "floor-5",
+      "wall-t2e6bb"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5 is out and wall-t2e6bb runs straight down at x 1076 to a clean corner at y 1626; this fits the closed rail in the heights and in 3D"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-12",
+   "box": [
+    1076,
+    1563,
+    1127,
+    1626
+   ],
+   "ids": [
+    "wall-t2e6bb",
+    "floor-5"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "The cabin stairs have an east branch that does not exist",
+   "text": "From the landing at the foot of the cabin stairs, about (1025, 1595), the map shows a way down to the west and another to the east. In 3D (mg view 46 0 --at 1025,1400 --yaw 180 --pitch -35 --height 10 --of zone) only the west one exists: the landing has a closed rail and a wall on its east side, traced as wall-tec78a at x 1069. A player who turns east meets a wall. Right: take out floor-5, and let wall-t2e6bb run straight down the east side of the stairs and landing to y 1626, with no bulge to x 1127. 46/101 draws the same false branch and has its own finding.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Checked in 3D: the landing has a closed rail and a wall on its east side, and the only way on is west. The nine stair.cabin-east lines are out; the stair.cabin and stair.cabin-west lines are as they were.",
+     "changed": [
+      "stair.cabin-east.1076",
+      "stair.cabin-east.1082",
+      "stair.cabin-east.1088",
+      "stair.cabin-east.1094",
+      "stair.cabin-east.1100",
+      "stair.cabin-east.1106",
+      "stair.cabin-east.1112",
+      "stair.cabin-east.1118",
+      "stair.cabin-east.1124"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the nine stair.cabin-east lines are gone, the stair.cabin and stair.cabin-west lines are all still there"
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-12",
+   "box": [
+    1076,
+    1563,
+    1127,
+    1626
+   ],
+   "ids": [
+    "stair.cabin-east.1076",
+    "stair.cabin-east.1082",
+    "stair.cabin-east.1088",
+    "stair.cabin-east.1094",
+    "stair.cabin-east.1100",
+    "stair.cabin-east.1106",
+    "stair.cabin-east.1112",
+    "stair.cabin-east.1118",
+    "stair.cabin-east.1124"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "Stair lines on an east branch that does not exist",
+   "text": "The nine lines stair.cabin-east.1076 to stair.cabin-east.1124 draw a flight east of the landing. In 3D there is only a rail and a wall there; the stairs to the Lower Deck go west only. Right: take out these nine lines and keep the stair.cabin-west and stair.cabin lines.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Checked in 3D: the west flight walks on to a small landing. The piece of wall-t2e6bb at x 923 is out, so its sides at y 1563 and 1626 end open there. floor-4 now goes on 40 px west, to x 883. It has the colour of the cabin floor round it, so on the finished map the way past shows as the opening, not as a shape of its own. The sides stop at x 923 on purpose: the way turns north from the landing, and a longer north side would close it.",
+     "changed": [
+      "wall-t2e6bb",
+      "floor-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "nothing crosses the foot of the west flight at x 923 any more and floor-4 goes on 40 px west. Ending the sides at x 923 is right: in 3D the way turns north from the small landing, so a longer north side would close it"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-12",
+   "box": [
+    915,
+    1563,
+    931,
+    1626
+   ],
+   "ids": [
+    "wall-t2e6bb",
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "wall-t2e6bb closes the way down to the Lower Deck at its west end",
+   "text": "The dashed wall-t2e6bb runs across the foot of the west flight at x 923, from y 1563 to 1626. This is the passage to the Lower Deck: people walk on west there, down to a small landing at about (880, 1595), and 46/101 is open at the same place. E-01 wants a passage open on both maps. Right: leave out the piece at x 923, so that the two sides at y 1563 and 1626 end open and the floor goes on a short way west as a way past (E-02).",
+   "status": "fixed"
+  }
+ ]
+}

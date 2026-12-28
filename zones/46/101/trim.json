@@ -1,0 +1,181 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cabins",
+   "why": "the one deck of this map: cabin, hold and engine room, all on one height",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 4.8,
+     "why": "the ceilings, their beams and the lintels of the doorways; the highest floor of the map lies at 4.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      206,
+      217,
+      230,
+      293
+     ],
+     "h": [
+      2.9,
+      4.6
+     ],
+     "why": "the tops of the crates stacked along the west side of the hold"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282,
+      217,
+      300,
+      243
+     ],
+     "h": [
+      2.9,
+      4.6
+     ],
+     "why": "the tops of the crates stacked in the north-east corner of the hold"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      175,
+      312,
+      432
+     ],
+     "h": [
+      5.2,
+      7.4
+     ],
+     "why": "the upper sides of beams, lintels and wall tops above the ceilings of the cabins; no floor of this map is higher than 4.5"
+    }
+   ],
+   "tracing": {
+    "city_shortest_line_yalm": 2
+   },
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      213,
+      218,
+      229,
+      242.5
+     ],
+     "h": [
+      2.0,
+      2.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      207,
+      245,
+      229,
+      292.5
+     ],
+     "h": [
+      2.0,
+      2.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      283,
+      218,
+      299,
+      242.5
+     ],
+     "h": [
+      2.0,
+      2.8
+     ]
+    }
+   ]
+  },
+  {
+   "name": "under-crates",
+   "why": "the floor of the hold under the crate stacks, which cabins shows with the crates standing",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      213,
+      218,
+      229,
+      242.5
+     ],
+     "h": [
+      2.0,
+      2.8
+     ],
+     "level": 0
+    },
+    {
+     "source": "main",
+     "box": [
+      207,
+      245,
+      229,
+      292.5
+     ],
+     "h": [
+      2.0,
+      2.8
+     ],
+     "level": 0
+    },
+    {
+     "source": "main",
+     "box": [
+      283,
+      218,
+      299,
+      242.5
+     ],
+     "h": [
+      2.0,
+      2.8
+     ],
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 4.8,
+     "why": "the ceilings, their beams and the lintels of the doorways; the highest floor of the map lies at 4.5"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:215",
+      "0:216",
+      "0:217"
+     ],
+     "why": "the three crate stacks of the hold; the game has them as doors, so its floor runs on under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "rope01",
+      "rope02",
+      "rope03"
+     ],
+     "why": "the ropes that tie the crates down"
+    }
+   ]
+  }
+ ]
+}
