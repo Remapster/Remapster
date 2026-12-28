@@ -72,9 +72,9 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 
 The code of the addon is under the [Apache License 2.0](../../LICENSE). Whoever passes it on, changed or not, passes on [`NOTICE`](../../NOTICE) too, which names the project.
 
-The maps, the markers, the paper, our five themes and the map data are under [the licence of the art](../../ART-LICENCE.md). **A changed version of the addon may not have them in it without permission of Akaden or Spalose.** The DLL has our five themes in it, the zips in `themes`, so a changed version needs themes of its own there too.
+The maps, the markers, the paper, our five themes and the map data are under [the licence of the art](../../ART-LICENCE.md). **A changed version of the addon may not have them in it without permission of Akaden or Spalose.** Only a theme that somebody made from `midnight`, `blueprint`, `dark-clean` or `game` needs no permission there, if it names us. The DLL has our five themes in it, the zips in `themes`, so a changed version needs other themes there too.
 
-Authors of themes may put pieces of `paper` into a theme of their own, and may begin with a copy of `midnight`, `blueprint`, `dark-clean` or `game`, if the theme names us. The pictures of ships (`ship-*.svg` in `paper`) are made from the stencils and are under the licence of the code, as those are. Some positions of markers come from a community mapping effort, and we do not claim them: the licence of the art says which.
+Authors of themes may put pieces of `paper` into a theme of their own, and may begin with a copy of `midnight`, `blueprint`, `dark-clean` or `game`, if the theme names us. The pictures of ships (`ship-*.svg` in `paper`) are made from the stencils and are under the licence of the code, as those are. Some positions of markers come from a community mapping effort, and so do the boxes that chose the map of some exits. We do not claim them: the licence of the art says which.
 
 The fonts and the crates keep their own licences. Microsoft's libraries for the DLL, as xwin unpacks them, never belong in git: they come under Microsoft's terms, which you accept when you run xwin.
 

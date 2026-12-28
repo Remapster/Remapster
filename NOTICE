@@ -4,10 +4,17 @@ Copyright 2020-2026 Akaden and the Remapster project
 This product includes software of the Remapster project, by Akaden and Spalose.
 
 The maps, the markers, the paper, the themes and the map data of Remapster are not under the Apache License. The file ART-LICENCE says what
-you may do with them. A changed version of the software may not have them in it without permission.
+you may do with them. A changed version of the software may not have them in it without permission. One thing needs none: a theme that
+somebody made from our themes midnight, blueprint, dark-clean or game, if it names us as ART-LICENCE asks.
 
 The pictures of ships in the theme "paper" and the scripts in the folder "zones" are under the Apache License.
 
 893 positions of markers come from a community mapping effort of about ten years ago. The Remapster project does not claim them. They are the
 entries with "source": "community" in the files zones/<zone>/markers.json, the comments with positions in addons/remapster/metadata/zones, and
 the places of the same markers in the maps of the packages.
+
+The 1,290 boxes in tools/gatherers/bounds.json, which say what map a part of a zone belongs to, come from the same effort. The project
+gave some of them another map number, and added or changed 14. It does not claim any of them. The entries with "map_by": "community boxes"
+in the files zones/<zone>/exits.generated.json have a map number that was chosen with them, and so have some exits in the maps of the
+packages. Three boxes in zones/9/floors.json and addons/remapster/metadata/zones/9.json are the same as three that the effort
+had. The packages do not have the boxes.

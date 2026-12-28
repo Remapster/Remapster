@@ -106,8 +106,10 @@ class OurOwn(unittest.TestCase):
         for name in [*leaks.THEMES, *ships]:
             self.assertIn(f'`{name}`', art)
         n = sum(m.get('source') == 'community' for path in glob.glob(os.path.join(leaks.REPO, 'zones/*/markers.json')) for m in json.loads(read(path))['markers'])
+        boxes = len(json.loads(read('tools/gatherers/bounds.json')))
         for text in (art, notice, read('README.md')):
             self.assertIn(f'{n} positions', text)
+            self.assertIn(f'{boxes:,} boxes', text)
 
 
 def of_repository(path):

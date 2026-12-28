@@ -8,8 +8,9 @@ Remapster has two licences. The code is under the Apache License 2.0, in the fil
 
 | what | where |
 |---|---|
-| the maps, hand-drawn ones and those that mapgen draws | `map.svg` and the other drawings in `zones/` |
-| the map data: markers, exits, positions and shapes | everything else in `zones/` but the scripts, and `addons/remapster/metadata`. Some positions are not ours: see "What is not ours" below |
+| the hand-drawn maps | wherever the project publishes them |
+| the maps that mapgen draws | `map.svg` and the other drawings in `zones/` |
+| the map data: markers, exits, positions and shapes | everything else in `zones/` but the scripts, and `addons/remapster/metadata`. The data and text files in the folders `mapgen-artifacts` are part of it. Some positions and boxes are not ours: see "What is not ours" below |
 | the markers | the PNG files in `addons/remapster2/themes/paper/paper/icons` |
 | the paper | `assets/paper` |
 | the themes | `paper`, `midnight`, `blueprint`, `dark-clean` and `game`: their folders in `addons/remapster2/themes`, and the zip that is made of each |
@@ -31,11 +32,19 @@ The fonts in the themes have licences of their own, which lie beside them.
 
 ## What is not ours
 
-893 positions of markers come from a community mapping effort of about ten years ago. We thank everybody who took part. We do not claim these positions, and this licence does not cover them. They are:
+A community mapping effort of about ten years ago gave us two things. We thank everybody who took part. We do not claim either of them, and this licence does not cover them.
+
+**893 positions of markers.** They are:
 
 - in `zones/<zone>/markers.json`, the entries with `"source": "community"`
 - in `addons/remapster/metadata/zones`, the positions in the world that stand in comments beside the markers
 - in the packages of the addon, the places of those markers in the files of the maps
+
+**The 1,290 boxes in `tools/gatherers/bounds.json`.** Each box says which map a part of a zone belongs to. We gave some of them another map number, and added or changed 14. We do not claim those either. This is where they end up:
+
+- in `zones/<zone>/exits.generated.json`, the entries with `"map_by": "community boxes"` have the number of a map that was chosen with a box. Their positions do not come from the boxes
+- in `zones/9/floors.json` and `addons/remapster/metadata/zones/9.json`, three boxes are the same as three that the effort had for that zone
+- the packages of the addon do not have the boxes. Some exits are on their map there because a box chose it
 
 ## What you may do
 
@@ -46,12 +55,13 @@ The fonts in the themes have licences of their own, which lie beside them.
 - Use our maps from BG-Wiki, as "Who has permission" below says.
 - Put pieces of our theme `paper` into a theme of your own, and share that. It has to be a theme for Remapster, and it has to name us, for example with this line in `package.toml`: `# With pieces of the theme paper of Remapster, by Akaden and Spalose.`
 - Copy our themes `midnight`, `blueprint`, `dark-clean` and `game`, change them, and share what you made as a theme of your own. That too has to be a theme for Remapster and has to name us, for example with this line in `package.toml`: `# Made from the theme midnight of Remapster, by Akaden and Spalose.` This does not go for the theme `paper`: of that one only pieces, as above.
+- Put a theme that you or somebody else made from `midnight`, `blueprint`, `dark-clean` or `game` into a changed version of the addon, if the theme names us in that way.
 
 ## What you have to ask for
 
 Everything else. For example:
 
-- a changed version of the addon that has our maps, markers, paper, theme or map data in it. The code allows you to publish a changed version. The art in it does not come along: put your own in, or ask.
+- a changed version of the addon that has any other art of ours in it: our maps, markers, paper, map data, one of our five themes as it is, or a theme with pieces of `paper`. The code allows you to publish a changed version. The art in it does not come along: put your own in, or ask.
 - our maps or our map data in another addon, a tool, a website or a book.
 - a changed version of a map.
 
