@@ -110,7 +110,8 @@ impl Core {
         let with_pins = layers.has(Layer::Pins);
         let pins_of = self.pins_of[Widget::Fullmap];
         let wanted = shown.as_ref().map(|(id, _)| (*id, true)).filter(|_| with_pins);
-        self.pins.want(wanted, self.pictures_of(pins_of), theme, window.scale);
+        let pictures = self.pictures_of(pins_of);
+        self.pins.want(wanted, pictures, theme, window.scale);
         self.names.labels.show(layers);
         self.map_drawn = false;
         let Some(sheet) = &self.sheets.ready[Widget::Fullmap] else { return };
@@ -134,8 +135,8 @@ impl Core {
             // A ship can come from beyond the sheet, where the window has something else.
             let ([x, y], side) = (view.place([0.0; 2]), pack::UNITS * view.pixels_per_unit);
             let (clip, tiles) = (window.map.and(Rect { x, y, w: side, h: side }), &self.tiles);
-            let parts = moving::On { list: picture.list, clip, view, map, tiles, sheet, mask: None };
-            self.moving.draw(parts, *id, self.names.data_of(*id), self.clock);
+            let parts = moving::On { list: picture.list, clip, view, map, tiles, mask: None };
+            self.moving.draw(parts, *id, self.names.data_of(*id), self.clock, pictures, theme);
             window.beside(&mut picture, view);
             window.shade(&mut picture);
             let here = player.filter(|(home, _)| home == id);

@@ -54,7 +54,7 @@ fn index() -> Index {
 fn places(request: &ArtRequest) -> Vec<OnSheet> {
     let place = |art: &Art| match art {
         Art::None => OnSheet::default(),
-        Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
+        Art::Icon { size, .. } | Art::Ship { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
             OnSheet { w: *size, h: *size, ..Default::default() }
         }
         Art::Text { text, size, .. } => {

@@ -158,7 +158,7 @@ fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[OnShee
     let solid: Vec<_> = (request.items.iter().zip(places))
         .filter(|(art, p)| match art {
             Art::Icon { name, .. } | Art::Marker { name, .. } => name != "label-line",
-            Art::Pin { .. } | Art::None => false,
+            Art::Pin { .. } | Art::Ship { .. } | Art::None => false,
             Art::Text { style, .. } => !style.contains("stroke-paper") && p.w > 0,
         })
         .map(|(_, p)| (share(p), [p.w as f32 / sheet.w as f32, p.h as f32 / sheet.h as f32]))

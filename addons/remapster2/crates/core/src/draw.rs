@@ -63,6 +63,8 @@ pub enum Tex {
     Labels,
     /// The symbols of the pins that show, and what lies around the letters of their names.
     Pins,
+    /// The ships that come to the map.
+    Ship,
     /// The shape of a map view: white, premultiplied, so its alpha cuts the map.
     Mask,
     /// The border around a map view.

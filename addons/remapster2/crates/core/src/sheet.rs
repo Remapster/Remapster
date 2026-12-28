@@ -183,10 +183,6 @@ pub enum Icon {
     /// In windows like those of the game: under each entry of a menu, stretched, and behind a title.
     MenuBar,
     TitleBar,
-    /// On the maps, the bow up.
-    ShipAirship,
-    ShipFerry,
-    ShipManaclipper,
 }
 
 /// The names of the pictures of the game's own windows.
@@ -217,13 +213,11 @@ fn around(s: &Theme) -> f32 {
 impl Icon {
     /// On a map, and not on a window or at its edge.
     fn is_on_map(self) -> bool {
-        self == Self::Arrow
-            || (Self::Npc as usize..=Self::EdgeTracked as usize).contains(&(self as usize))
-            || self as usize >= Self::ShipAirship as usize
+        self == Self::Arrow || (Self::Npc as usize..=Self::EdgeTracked as usize).contains(&(self as usize))
     }
 
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 129] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 126] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -350,9 +344,6 @@ impl Icon {
         (Self::GameFrame, GAME[1], |_| 80.0, ALL),
         (Self::MenuBar, "menu-bar", |s| s.menu.row_corners, MAPS),
         (Self::TitleBar, "title-bar", |_| 64.0, F),
-        (Self::ShipAirship, "ship-airship", |_| 96.0, MAPS),
-        (Self::ShipFerry, "ship-ferry", |_| 96.0, MAPS),
-        (Self::ShipManaclipper, "ship-manaclipper", |_| 64.0, MAPS),
     ];
 }
 
@@ -603,6 +594,14 @@ impl Pictures<'_> {
             let corners = Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c));
             self.masked(p, [0.0, 0.0, w, h], corners, color, mask);
         }
+    }
+
+    /// The only picture of the sheet, an `Art::Ship`, `by` times as large as it is there.
+    pub fn ship(&mut self, middle: [f32; 2], by: f32, turn: f32, mask: Option<Rect>) {
+        let p = self.sheet.places[0];
+        let (view, [w, h]) = (View::new([-p.dx, -p.dy], middle, by, turn), [p.w as f32, p.h as f32]);
+        let corners = Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c));
+        self.masked(p, [0.0, 0.0, w, h], corners, WHITE, mask);
     }
 
     /// A dot of the compass in any size up to its own, from the picture that has to shrink less.

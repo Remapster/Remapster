@@ -5,8 +5,7 @@ use helpers::*;
 use rm_core::{
     draw::{Batch, Tex},
     state::{Action, Moving, Ship, Snapshot, World},
-    widget::Widget,
-    work::MapId,
+    work::{Art, MapId},
 };
 
 struct Bridge {
@@ -78,11 +77,11 @@ fn it_opens_from_the_middle_and_closes_again() {
     }
 }
 
-/// The quads of pictures around a place of the map that are this long, each with its corners and mask.
-fn pictures(b: &Bridge, [u, v]: [f32; 2], long: f32) -> Vec<([[f32; 2]; 4], bool)> {
+/// The quads of ships around a place of the map that are this wide, each with its corners and mask.
+fn ships(b: &Bridge, [u, v]: [f32; 2], wide: f32) -> Vec<([[f32; 2]; 4], bool)> {
     let at = [(u - b.corner[0]) * b.scale, (v - b.corner[1]) * b.scale];
     let list = &b.g.list;
-    let sheets = list.batches.iter().filter(|b| matches!(b.tex, Tex::Sheet(Widget::Minimap | Widget::Fullmap)));
+    let sheets = list.batches.iter().filter(|b| b.tex == Tex::Ship);
     let quads = sheets.flat_map(|b| {
         let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
         corners.chunks(6).map(|q| ([0, 1, 2, 5].map(|n| [q[n].x, q[n].y]), b.mask.is_some()))
@@ -90,21 +89,21 @@ fn pictures(b: &Bridge, [u, v]: [f32; 2], long: f32) -> Vec<([[f32; 2]; 4], bool
     let fits = |q: &[[f32; 2]; 4]| {
         let middle = [0, 1].map(|n| (q[0][n] + q[2][n]) / 2.0);
         let side = (q[1][0] - q[0][0]).hypot(q[1][1] - q[0][1]);
-        (middle[0] - at[0]).hypot(middle[1] - at[1]) < 0.5 && (side - long * b.scale).abs() < 0.5
+        (middle[0] - at[0]).hypot(middle[1] - at[1]) < 0.5 && (side - wide * b.scale).abs() < 0.5
     };
     quads.filter(|(q, _)| fits(q)).collect()
 }
 
-/// The picture of a ferry is 62 yalms wide and high, which are 31 units there.
+/// The picture of a ferry is 62 yalms long, which are 31 units there, and in these tests half as wide.
 #[test]
 fn a_ship_is_where_it_is_and_as_long_as_it_is() {
     for full in [false, true] {
         let mut b = Bridge::new(full, bridge(true));
-        assert_eq!(pictures(&b, [266.0, 206.0], 31.0), []);
+        assert_eq!(ships(&b, [266.0, 206.0], 15.5), []);
         let ship = Ship { at: World { east: 20.0, north: 100.0, height: 3.0 }, heading: std::f32::consts::FRAC_PI_2 };
         b.g.moving.ships = vec![ship];
-        b.g.frame(&b.now);
-        let [(corners, cut)] = pictures(&b, [266.0, 206.0], 31.0)[..] else { panic!("no ship") };
+        b.g.settle(&b.now);
+        let [(corners, cut)] = ships(&b, [266.0, 206.0], 15.5)[..] else { panic!("no ship") };
         assert_eq!(cut, !full, "the round minimap cuts it");
         // The top of the picture, where the bow is, looks to the east.
         let ([left, _], [right, _]) = (corners[0], corners[2]);
@@ -113,14 +112,41 @@ fn a_ship_is_where_it_is_and_as_long_as_it_is() {
             // The sheet ends at 512, so of the ship's 31 units there it shows the 15.5 on this side.
             b.g.moving.ships[0].at.east = 512.0;
             b.g.frame(&b.now);
-            let [(corners, _)] = pictures(&b, [504.25, 206.0], 15.5)[..] else { panic!("it ends with the sheet") };
+            let [(corners, _)] = ships(&b, [504.25, 206.0], 15.5)[..] else { panic!("it ends with the sheet") };
             assert!((corners[0][0].max(corners[2][0]) - (512.0 - b.corner[0]) * b.scale).abs() < 0.5, "{corners:?}");
         }
         b.g.moving.ships[0].at.east = f32::MAX;
         b.g.frame(&b.now);
         b.g.moving = Moving { zone: 10, ships: vec![ship], ..Default::default() };
         b.g.frame(&b.now);
-        assert_eq!(pictures(&b, [266.0, 206.0], 31.0), [], "one of another zone");
+        assert_eq!(ships(&b, [266.0, 206.0], 15.5), [], "one of another zone");
+    }
+}
+
+#[test]
+fn a_ship_is_as_sharp_as_the_map() {
+    for (full, sharp) in [(false, 0.69..1.42), (true, 0.82..1.69)] {
+        let mut b = Bridge::new(full, bridge(true));
+        let mut ship = Ship { at: World { east: 2000.0, north: 112.0, height: 3.0 }, heading: 0.0 };
+        b.g.moving.ships = vec![ship];
+        b.g.frame(&b.now);
+        assert_eq!(b.g.wanted.ship_art.version, 0, "nobody needs one so far away");
+        ship.at.east = 0.0;
+        b.g.moving.ships = vec![ship];
+        b.g.settle(&b.now);
+        for closer in [vec![false; 9], vec![true; 12]].concat() {
+            b.g.core.act(if closer { Action::ZoomIn } else { Action::ZoomOut });
+            while b.g.frame(&b.now) {
+                assert!(b.g.list.batches.iter().any(|b| b.tex == Tex::Ship), "the last one stays until then");
+            }
+            let on_screen = 31.0 * b.g.renderer.view(&b.g.list).unwrap().2;
+            let [Art::Ship { size, .. }] = b.g.wanted.ship_art.items[..] else { panic!("no ship") };
+            assert!(sharp.contains(&(size as f32 / on_screen)), "{size} pixels for {on_screen}, full map: {full}");
+        }
+        b.g.core.device_lost();
+        b.g.renderer.lose_everything();
+        b.g.settle(&b.now);
+        assert!(b.g.list.batches.iter().any(|b| b.tex == Tex::Ship), "and it comes again");
     }
 }
 
