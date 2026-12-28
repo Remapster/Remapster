@@ -74,7 +74,8 @@ class RemarksTests(unittest.TestCase):
         for path in glob.glob('zones/*/*/*.feedback.json'):
             b = Bundle('/'.join(path.replace(os.sep, '/').split('/')[1:3]))
             data = {f: editdoc.data_of(os.path.join(b.zone, f)) for f in R.files}
-            state = json.loads(json.dumps(R.load(b, data)).replace('.0,', ',').replace('.0]', ']'))       # as JavaScript writes numbers
+            whole = lambda s: int(float(s)) if float(s).is_integer() else float(s)       # as JavaScript writes numbers; a text keeps its 4.0
+            state = json.loads(json.dumps(R.load(b, data)), parse_float=whole)
             self.assertEqual({f: d for f, d in R.save(b, data, state).items() if d != data[f]}, {}, path)
             n += 1
         self.assertGreater(n, 0)

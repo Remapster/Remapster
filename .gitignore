@@ -41,12 +41,13 @@ luac.out
 
 
 temp/
-# the addon's own settings, also of the addon from before it moved to addons/remapster/
-data/settings.xml
-addons/remapster/data/settings.xml
+# the first addon's pictures and metadata: not in this repository, also when somebody puts them back for a script
+addons/remapster/*
+!addons/remapster/metadata/
+addons/remapster/metadata/*
+!addons/remapster/metadata/zones/
 # Machine settings (the FFXI install folder): never committed
 local.settings.json
-addons/remapster/img/maps/110_tmp31633
 
 # Python bytecode
 __pycache__/

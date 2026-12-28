@@ -12,7 +12,7 @@ Remapster is moving to SVG maps generated from the game's own data. Scripts prod
 | [`../../assets/stencils/`](../../assets/stencils/) | One SVG per stencil (tree, palm, compass...), `patterns.svg` for hatching, and `stencils.svg` with everything (generated). |
 | [`preview.svg`](../../assets/style/preview.svg) | Source of the preview. Generated. |
 | [`build.py`](../../tools/style/build.py) | Rebuilds `tokens.css`, the style block in every stencil, `stencils.svg`, the reference crops in `assets/examples/style/` and the preview. |
-| [`measure.py`](../../tools/style/measure.py), [`measured.json`](../../assets/style/measured.json) | How the colours and line widths were measured off `addons/remapster/img/maps`, and the result. |
+| [`measure.py`](../../tools/style/measure.py), [`measured.json`](../../assets/style/measured.json) | How the colours and line widths were measured off `addons/remapster/img/maps`, which is not in this repository, and the result. |
 
 ## What to look at first
 

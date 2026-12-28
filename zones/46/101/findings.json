@@ -1,0 +1,471 @@
+{
+ "format": "remapster-findings/2",
+ "map": "46/101",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-28T04:25Z",
+   "reviewed": {
+    "decor.svg": "376b6e7dcb857ae6dd6afe10d1e57af768e20b59",
+    "drawing.svg": "eaf54c5b05cf040d61896b88758a5b5e67cf373f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "912cf3be603a71cdd02ef16bbdbba2fc8796a312"
+   },
+   "coverage": {
+    "S1": "the wall closes the corridor at the shut door at x 855, its corners join, and nothing is drawn behind it: no floor, name or arrow",
+    "whole": "same walls, floor, stairs, crates, racks and banner as the original; no water, plain paper round the ship; no exits, so no arrows or names. The two drops of 1.1 yalm that finish reports are the shop counter, which gets no ledge (W-05). Missing against the original: the soft shadow at the aft stairs"
+   },
+   "remarks": {
+    "cartographer:shut-door": "followed",
+    "decorator:no-sea": "followed"
+   },
+   "summary": "The map has the same ways, walls, floor and things as its approved original 220/101, and the brief lists no difference in the game. The north-west corridor is closed at its shut door and no water is drawn, as the editors want. Only the faint shadow at the foot of the aft stairs, which the original has, is missing."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-28T04:34Z",
+   "reviewed": {
+    "decor.svg": "de090d42f32f8c03def7a38d1b9cf52bc346895e",
+    "drawing.svg": "345ccfad726d8d36f87c3b9363cbf6feb0bc03aa",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "11c75747613ed0c1ee5cde43240261dcf178f664"
+   },
+   "coverage": {
+    "G-12": "lower steps climb south to the landing, open to the north; the rail wall-tffbd6 and the flight east match the 3D view",
+    "H-12": "landing closed on its east side by wall-tc369d, cabin stairs go on north and fade; no east flight",
+    "G-13": "wall-t87139 closes the landing to the south, the ship's side joins it; stern floor and pipes behind it are paler, as nobody gets there",
+    "H-13": "south wall of the landing unbroken above the engine pit; pit, pipes and shaft as on the original",
+    "I-12": "the shop has its back wall wall-t34161 at y 1563 from the stairs' wall to the ship's side; the closed block behind it is plain paper, and no east flight is left",
+    "I-13": "the ship's side runs on round the closed block; the stern floor is closed to the north by the paler wall-t55997, which meets the side",
+    "H-11": "open floor in front of the wall with the notice board, as in 3D; the two false counters are gone",
+    "I-11": "one shop counter in the paper colour with its slanted corner and short arm; it closes the front but for about 8 px beside the stairs' wall, too narrow to read as a way",
+    "F-11": "plain paper outside the ship",
+    "F-12": "plain paper outside the ship, no water (remark no-sea)",
+    "G-11": "open floor along the straight ship's side, down to the lower steps",
+    "J-11": "straight ship's side, plain paper outside; the counter's end stops 5 px short of it, which reads as closed",
+    "J-12": "the ship's side bends in, the shop's back wall meets it cleanly; plain paper outside",
+    "F-9": "the ship's side with its step west, plain paper outside",
+    "F-10": "the ship's side straight and unbroken, plain paper outside",
+    "G-9": "the south-west crates stand against the ship's side, floor clear beside them",
+    "G-10": "the west way from the hold to the hall is open at the door _1a4, its corners join",
+    "H-9": "post in the middle of the hold, floor clear round it",
+    "I-9": "barrel rack with its barrels inside its outline, against the ship's side",
+    "H-10": "the closed block between hold and hall has unbroken walls",
+    "I-10": "the east way from the hold to the hall is open at the door _1a3, its corners join",
+    "J-9": "the ship's side with its step east, joined to the rack's outline inside; plain paper outside",
+    "J-10": "the ship's side straight, the corner by the east way joins; plain paper outside"
+   },
+   "summary": "The aft now matches the game in 3D: one way up to the Main Deck, by a few steps south, a flight east and the cabin stairs north, and a closed shop with its counter. F002 to F007 are fixed. Only the faint shadow at the aft stairs (F001, low, for compose) is still missing."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-13/d2",
+   "box": [
+    899,
+    1518,
+    1150,
+    1673
+   ],
+   "ids": [
+    "shading.gen.drops"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "no shadow at the foot of the aft stairs",
+   "text": "The original 220/101 has a faint shadow on the lower floor beside the walls of the two aft flights (H-06), strongest near 944,1645 and 1106,1645. Here the group shading.gen.drops in map.svg is empty, though the walls are the same. The height map of the trim cabins has no data where the flights are (900,1571 to 900,1632), which may be why compose finds no drop there. Right is the same soft shadow as on the original. Also in: G-12, H-12, H-13, I-12, I-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The group shading.gen.drops in map.svg is still empty. The east flight is gone, so it now concerns only the lower floor beside the west flight (wall-tffbd6) and the stern floor behind wall-t87139."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Checked in 3D: the landing is closed on its east side. floor-4 and wall-1 are out, the landing is floor up to its east side, closed there by wall-tc369d, and wall-t87139 ends there. One difference from your text: that side stands at x 1076, not 1069, so that the cabin wall runs straight down without a jog of 7 px (W-07). From the landing the way goes on north up the cabin stairs, so floor-3 now leads and fades that way. The solid block between the shop and the stern has no floor. The stern floor behind it stays, as floor-5, closed to the north by wall-t55997.",
+     "changed": [
+      "floor-4",
+      "wall-1",
+      "floor-3",
+      "floor-1",
+      "floor-5",
+      "wall-t87139",
+      "wall-tc369d",
+      "wall-t55997"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-4 and wall-1 are out. In 3D a rail and a plank wall close the landing's east side, as wall-tc369d now does at x 1076, and the way goes on north. The block behind the shop has no floor."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-12",
+   "box": [
+    1033,
+    1560,
+    1147,
+    1630
+   ],
+   "ids": [
+    "wall-1",
+    "wall-t87139",
+    "floor-4",
+    "floor-1"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "An east way up to the Main Deck is drawn that does not exist",
+   "text": "The map shows two ways up, west and east of the landing at (1025, 1595). In 3D only the west one exists (mg view 46 101 --at 890,1640 --yaw 60 --pitch -25 --height 4.8 --of zone). East of the stairs is the shop, whose back wall is at y 1563 (wall-t34161 in walls.svg). A player who goes up here meets the shop's wall. Right: take out floor-4 and wall-1, end wall-t87139 at the landing's east side, x 1069, close that side, and end the floor of floor-1 east of the stairs at the shop's back wall. 46/0 draws the same false branch and has its own finding.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The fourteen lines are out. The view in 3D from above the landing shows its east side closed.",
+     "changed": [
+      "stair.east.1",
+      "stair.east.2",
+      "stair.east.3",
+      "stair.east.4",
+      "stair.east.5",
+      "stair.east.6",
+      "stair.east.7",
+      "stair.east.8",
+      "stair.east.9",
+      "stair.east.10",
+      "stair.east.11",
+      "stair.east.12",
+      "stair.east.13",
+      "stair.east.14"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The fourteen lines are out, and no line is left east of x 1076."
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-12",
+   "box": [
+    1072,
+    1562,
+    1137,
+    1628
+   ],
+   "ids": [
+    "stair.east.1",
+    "stair.east.2",
+    "stair.east.3",
+    "stair.east.4",
+    "stair.east.5",
+    "stair.east.6",
+    "stair.east.7",
+    "stair.east.8",
+    "stair.east.9",
+    "stair.east.10",
+    "stair.east.11",
+    "stair.east.12",
+    "stair.east.13",
+    "stair.east.14"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "Stair lines on an east flight that does not exist",
+   "text": "The fourteen lines stair.east.1 to stair.east.14 draw a flight up to the Main Deck at x 1072 to 1137. In 3D the shop's back wall and the closed side of the landing are there. The only flight is the west one. Right: take out these fourteen lines.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "The stairs now begin with the turn, open to the north. Its east rail is wall-tffbd6, from y 1508 to 1560 and on along the flight; its south rail is wall-t87139, now from the ship's side at x 857. The west rail has no line of its own: it runs only about 8 to 14 px inside the ship's side, and two lines so close would read as one thick one, so the ship's side (wall-t4538f) is the edge there (W-07). The gap between them is not walked.",
+     "changed": [
+      "wall-tffbd6",
+      "wall-t87139",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The stairs begin with the turn, open to the north, with the east rail and the south side drawn. Leaving out the west rail is right: it runs 8 to 14 px inside the ship's side, and two lines there would read as one thick one."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-12",
+   "box": [
+    842,
+    1519,
+    981,
+    1630
+   ],
+   "ids": [
+    "wall-tffbd6",
+    "wall-t87139",
+    "floor-1",
+    "floor-3"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The west stairs lack their lower part, which turns north",
+   "text": "The map ends the stairs at x 902 with an open side to the west. In 3D (mg view 46 101 --at 900,1400 --yaw 180 --pitch -15 --height 4.5 --of zone, and --at 890,1640 --yaw 60 --pitch -25 --height 4.8) people enter them from the north, between two rails at x 847 and 916, about y 1535: a few steps up south, a small landing at about (880, 1595), then the flight east to the landing under the cabin stairs. A rail closes the small landing on its west and south sides. Right: draw that turn, open to the north at y 1535 and with the rail as its edge on the west and south, up to the flight between y 1560 and 1626.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Seven lines across the climb, x 847 to 916, y 1534 to 1570, 6 px apart, draw the lower steps (stair.lower.1 to 7). stair.west.1 and stair.west.2 are out, so the flight to the east begins at x 923.",
+     "changed": [
+      "stair.lower.1",
+      "stair.lower.2",
+      "stair.lower.3",
+      "stair.lower.4",
+      "stair.lower.5",
+      "stair.lower.6",
+      "stair.lower.7",
+      "stair.west.1",
+      "stair.west.2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seven lines cross the climb from x 847 to 916, and the flight east begins at x 923, past the small landing, as in 3D."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-12",
+   "box": [
+    847,
+    1535,
+    916,
+    1572
+   ],
+   "ids": [
+    "stair.west.1",
+    "stair.west.2"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The lowest steps of the west stairs are not drawn",
+   "text": "The stairs to the Main Deck begin with a few steps that climb south, about x 847 to 916 and y 1535 to 1572 (heights 2.1 to 3.0 on heightmap.cabins). The map has only the flight that runs east to west. Right: draw these steps as lines across the climb, from x 847 to 916, and let the lines of the flight to the east begin where the small landing ends, at about x 920: stair.west.1 and stair.west.2 lie on the landing.",
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The shop has its back wall at y 1563 (wall-t34161), from the stairs to the ship's side, and the floor ends there. Its west side is the wall of the stairs, wall-tc369d. The shelves at x 1084 to 1104 stand against that wall and have no line of their own. The front is open for the decorator's counter.",
+     "changed": [
+      "wall-t34161",
+      "wall-tc369d",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shop has its back wall at y 1563 from the stairs' wall to the ship's side, and no way leads from it to the stern."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-12",
+   "box": [
+    1076,
+    1428,
+    1217,
+    1563
+   ],
+   "ids": [
+    "floor-1",
+    "wall-tc369d"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "title": "The shop in the south-east is drawn as open floor",
+   "text": "South of y 1428, east of the stairs, is a shop: a counter across the whole width from x 1088 to 1217 at y 1428 to 1451, storage behind it, and a back wall at y 1563 (wall-t34161 and wall-tf7d72 in walls.svg). See mg view 46 101 --at 1150,1370 --yaw 180 --pitch -15 --height 4.5 --of zone. walkable.geojson ends at the counter. The map lets a player walk from the hall through to the stern here, towards the east flight that does not exist. Right: draw the shop's own walls, with its back wall at y 1563 and its side against the stairs, and leave its front to the counter, which the decorator draws.",
+   "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both shapes are out: the height map and the 3D view show bare floor there. The shop's counter is drawn as one shape with the paper colour, counter.shop. Its west end stands at x 1084, not 1088, as the texture and height maps have it.",
+     "changed": [
+      "counter.west",
+      "counter.east",
+      "counter.shop"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The two false counters are out, and in 3D the floor there is bare. counter.shop has the place and shape of the real counter in the texture and height maps, in the paper colour."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-11",
+   "box": [
+    951,
+    1335,
+    1099,
+    1445
+   ],
+   "ids": [
+    "counter.west",
+    "counter.east"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Two counters stand on open floor, and the shop's counter is missing",
+   "text": "counter.west and counter.east stand at x 951 to 974 and 1076 to 1099, y 1335 to 1445. In 3D (mg view 46 101 --at 900,1360 --yaw 100 --pitch -25 --height 4.5 --of zone) the floor there is empty and people walk across it. The real counter is the shop's, from about (1088, 1451) and (1106, 1428) to (1212, 1451), with a short arm south at x 1088 to 1104 to y 1476. Right: take out the two shapes and draw this one counter, filled with the paper colour (R-05).",
+   "status": "fixed"
+  }
+ ]
+}

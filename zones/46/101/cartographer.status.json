@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5f8d2719aad338333e9e6cea696c69257b1ff2d0",
+    "edges.geojson": "b7734dd75439b6bba36fb78392bfc1ab370868e5",
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "trim.json": "cee642fbb4dab1fa2523cf811b3ed5ac7858324b",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5f8d2719aad338333e9e6cea696c69257b1ff2d0",
+    "edges.geojson": "b7734dd75439b6bba36fb78392bfc1ab370868e5",
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "trim.json": "cee642fbb4dab1fa2523cf811b3ed5ac7858324b",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shut-door",
+   "text": "The corridor in the north-west ends at a shut door, and the wall closes it there on purpose (remark shut-door). The passage to the Main Deck that brief.md lists at 824,770 does not exist: draw no way, name or arrow there.",
+   "applies_to": {
+    "box": [
+     820,
+     720,
+     864,
+     816
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crate-stacks",
+   "text": "The stacks of crates along the west side and in the north-east corner of the hold, and the barrel racks on its east side, have no outline: the floor runs on under them, as on the approved original 220/101. The doors _1au, _1av, _1aw, _1ax and _1ay in brief.md are these crates, so no openings are drawn for them.",
+   "applies_to": {
+    "box": [
+     828,
+     872,
+     1224,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shop-counter",
+   "text": "The shop is open to the north on purpose: its counter closes it, and the decorator draws that (F007). The counter runs from about 1088,1451 and 1106,1428 to 1212,1451, with a short arm south at x 1088 to 1104 to y 1476. The two drops of 1.1 yalm that svgq finish reports here are its front and back; counters get no ledge (W-05).",
+   "applies_to": {
+    "box": [
+     1076,
+     1426,
+     1217,
+     1563
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "aft-stairs",
+   "text": "One way leads up to the Main Deck. A few steps climb south between x 847 and 916, y about 1528 to 1572, to a small landing. A flight climbs east from about x 920 to the landing under the cabin stairs, x 981 to 1076. From there the cabin stairs climb north, between x 974 and 1076 from y 1560 up, and the floor fades there. There is no flight east of x 1076.",
+   "applies_to": {
+    "box": [
+     833,
+     1500,
+     1076,
+     1630
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-rail",
+   "text": "The west rail of the lower steps has no line: it runs about 8 to 14 px inside the ship's side, which is the edge here.",
+   "applies_to": {
+    "box": [
+     830,
+     1508,
+     866,
+     1630
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "original-differs",
+   "text": "The aft stairs and the shop differ from the approved original 220/101 on purpose, because of F002, F004 and F006. The game does not differ there according to brief.md, so 220/101 probably has the same mistakes.",
+   "applies_to": {
+    "box": [
+     830,
+     1428,
+     1217,
+     1706
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "block-behind-shop",
+   "text": "Between the back wall of the shop and the stern there is no floor: the space is closed off. The ship's side is still drawn along it, so that the hull stays whole.",
+   "applies_to": {
+    "box": [
+     1076,
+     1563,
+     1214,
+     1630
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5f8d2719aad338333e9e6cea696c69257b1ff2d0",
+    "edges.geojson": "b7734dd75439b6bba36fb78392bfc1ab370868e5",
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "trim.json": "cee642fbb4dab1fa2523cf811b3ed5ac7858324b",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   },
+   "outputs": {
+    "drawing.svg": "eaf54c5b05cf040d61896b88758a5b5e67cf373f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5f8d2719aad338333e9e6cea696c69257b1ff2d0",
+    "edges.geojson": "b7734dd75439b6bba36fb78392bfc1ab370868e5",
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "trim.json": "cee642fbb4dab1fa2523cf811b3ed5ac7858324b",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   },
+   "outputs": {
+    "drawing.svg": "345ccfad726d8d36f87c3b9363cbf6feb0bc03aa"
+   }
+  }
+ ]
+}

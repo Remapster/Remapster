@@ -1,25 +1,23 @@
-# West Ronfaure, decorator, round r1
+# West Ronfaure, decorator, round r0
 
-## Round r1
-- F001: fixed, the wall arm's way has its own arrow to the one name Northern San d'Oria.
-- F006: fixed, the arrow to La Theine Plateau stands 5 px farther east, clear of the cliff.
-- The pond Knightwell and its edge follow the cartographer's new, rounder cut-out.
+There were no remarks and no findings for me. I went on from the last run's decor. The ground south of the hills is now left out of the floorplan (south-ground), and the changes follow from that.
 
-In r0 there were no remarks and no findings.
+## Changed
+- Knightwell's name is back at its given place, where the game map prints it, with the game map's leader. Before, hills lay there.
+- The arrow to La Theine Plateau starts below the end of the drawn way, as on the game map, and the name is centred under it. It no longer stands between the cliffs (F006).
+- One tree (tree.37) stands south-west of the pond again, near its place on the game map. It had been moved for Knightwell's old name.
 
-## Drawn
-- Water: the pond Knightwell, with a thin edge.
-- Landmarks: the two stone towers (dark, as on the game map), the Outpost house, and the east side of the city wall.
-- Decorations: the roads of the game map, placed and shaped from the texture, and the 39 trees of the game map. Some trees are moved a little to keep clear of roads, walls and Knightwell's name.
-- Labels: seven exit labels, Outpost, Knightwell, The Kingdom of San d'Oria.
-- No stairs, one-way drops or woods: the game map shows single trees only. I saw no stairs in the texture, but did not search the height map for drops one by one.
+## Kept
+- Water: the pond Knightwell with a thin edge; it fits the cut-out in the floor.
+- Landmarks: two towers, the Outpost house, the east side of the city wall.
+- Decorations: the roads and the other 38 trees. All compared with the game map and the texture again.
+- The other labels, with the second arrow to Northern San d'Oria (F001).
 
 ## Unsure
-- Knightwell's name is not at its given place; the reason is in the handoff.
+- Knightwell has a leader although N-08 names ponds without one; the reason is in the handoff.
 - The east side of the city wall is mirrored from the west side, not measured.
 - The two arrows to Northern San d'Oria are long (170 and 183 px), as the name does not fit inside the city.
 - The roads are faint on the pale high ground in the north.
+- Some trees stand a little off their game map places, to keep clear of roads and ruined walls.
+- No stairs show in the texture. I did not check the height map for one-way drops one by one.
 - The crest of San d'Oria on the game map is left out (P-01: not built yet).
-
-## A file outside the sandbox
-I ran `mg extract view 100/0 --trim none`, which brief.md names for the tree places. It wrote `survey-in/views/none-tex-110-120-280.png`, outside this sandbox. I did not open or remove that file. The trees come from the game map.

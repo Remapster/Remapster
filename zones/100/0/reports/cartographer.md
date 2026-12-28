@@ -1,34 +1,30 @@
-# West Ronfaure, 100/0, rounds r0 and r1
+# West Ronfaure, 100/0, round r0
 
-r0 was the first drawing, with no remarks and no findings. r1 answers four findings.
+This round takes the ground in the south out, as the editors decided, and answers one finding. The rest of the drawing is as before.
 
-## Changed in r1
-- F004: the hole for Knightwell follows the water in the texture, with soft bends.
-- F002: the short lines on the necks between the small hills lie on the steep rock, on every row of hills, with a gap of about 7 px where people can walk.
-- F005: the west corner of the long field wall is at x 1040.
-- F007: the two hills cut off by the end of the data are closed outlines without floor inside.
+## The remarks
+- south-ground: the ground south of the hills is gone, with its hills, field walls and arches. One cliff line closes the zone from G-11 to J-12, as on the game map. It follows the north foot of the low hills and goes straight over the saddles between them.
+- south-ground-1 to south-ground-4: nothing is drawn in the four boxes.
+- The way to La Theine Plateau at F-12 stays, with a cliff on each side. Past the zone line at y 1483 its floor goes on to y 1540 and fades.
 
-## What I drew
-- The cliffs as natural lines along the foot of the rock, where the walkable floor ends, simplified by hand. The floor's edge runs on the same points.
-- The city wall as built lines, inner and outer side as on the game map, open at both gates and at the arch to East Ronfaure.
-- The hills inside the field, each with its own outline.
-- The Outpost, two towers with their doors, and the larger ruined field walls.
-- The floor is cut out round Knightwell for the decorator's pond.
+## The finding
+- F008: both loose strokes are gone, and so are wall-4 and wall-16 beside them, as their hills are left out.
+
+## Left out besides
+- The land west of the way to La Theine Plateau, x 736 to 752. It was reached only past the exit, and the game map has none.
+- The field wall at (1201, 1424) to (1232, 1455). It stands south of the long field wall, and the game map has none there.
 
 ## Different from the game map, on purpose
-- The field south of the hills is drawn: the data reaches it through gaps between the hills. Its straight outer sides are the end of the data and have no wall.
-- The rows of low hills are not closed ridges: people can walk over the saddles.
+- The rows of low hills inside the field are not closed ridges: people can walk over the saddles.
 - The hall in the wall arm is open to Northern San d'Oria only.
 - The land east of the two exits to East Ronfaure is left out, except the short ways.
-- Ruined walls under about 24 px in all are left out.
+- The larger ruined field walls north of the long one are drawn. Those under about 24 px in all are left out.
 
 ## Unsure
-- Whether players really get into the south field. It rests on the walkable data alone. If not, the map should end at the hills, as the game map does.
-- The exit to La Theine Plateau has no separate way past it, as the floor there belongs to that south field.
-- Two field wall corners, at (1040, 1424) and (1201, 1424), show in the pictures, but the walkable floor runs through them. Both are drawn as walls.
+- The strip between the long field wall and the new cliff has no way in on the map. In the data players come in over the saddles in the south, now left out, or through the west end of the field wall, x 1040 to 1083. The wall stands there in the pictures, but the walkable floor runs through it. It is closed, as on the game map. If players can pass there in the game, the wall should be open.
 - Whether the ruined walls the game map leaves out are too many.
 
 ## Checks
-- reach: every exit is reached except z2sa, which is meant.
-- lint names free wall ends: ends of ruined walls, tower doors, the cut ends of the city wall and lines on steep necks. They are meant.
-- drops still lists many places with no line: small steps inside the rock and on steep slopes, and the small ruins. I looked at the tallest of them, not at each one.
+- reach: every exit is reached except z2sa. That one, the Outpost and the strip in the south are listed as meant.
+- lint names free wall ends: ruined walls, tower doors, the cut ends of the city wall and lines on steep necks. They are meant.
+- drops still lists many places with no line. I looked again only at the south this round.

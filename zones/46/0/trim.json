@@ -1,0 +1,93 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "upper-deck",
+   "why": "the open deck with the upper deck aft and the inside of the wheelhouse",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      10.3,
+      15.3
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      180,
+      60,
+      335,
+      285
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      228.0,
+      290.4,
+      284.1,
+      397.6
+     ],
+     "h": [
+      15.35,
+      17.5
+     ],
+     "why": "wheelhouse-roof: the roof of the wheelhouse is not floor, no stair or ladder leads up"
+    },
+    {
+     "op": "cut",
+     "h": 14.0,
+     "why": "wheelhouse-roof: the roof of the wheelhouse, its ceiling, and the mast, sails and ropes over the upper deck; the walls of the wheelhouse stay up to 14"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "nuno"
+     ],
+     "why": "the tarpaulin over the crates on the bow, at 9.7: canopy and crate tops are not floor; it stays in the picture"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:149",
+      "0:150",
+      "0:151"
+     ],
+     "why": "a crate and two barrels in the wheelhouse, tops at 12.2 to 12.4: not floor; they stay in the picture"
+    }
+   ]
+  },
+  {
+   "name": "main-deck",
+   "why": "the main deck with the cabin under the upper deck",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      3.0,
+      10.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 10.4,
+     "why": "the upper deck at 11.2 and the wheelhouse on it, over the cabin at 7.2"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:1",
+      "0:2"
+     ],
+     "why": "the two chimneys on the bow, up to 13.9: cut open they look like rings with floor inside"
+    }
+   ]
+  }
+ ]
+}
