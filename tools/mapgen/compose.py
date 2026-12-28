@@ -1711,7 +1711,8 @@ def light_under(root, hidden=()):
     if not uses:
         return 0
     group = etree.Element(f'{SVG}g', id='steps.gen.light')
-    by_id(root, 'steps.gen').insert(0, group)
+    steps = by_id(root, 'steps.gen')
+    steps.insert(int(len(steps) > 0 and steps[0].get('id') == 'steps.gen.ways'), group)
     for use, name in uses:
         own = {k: v for k, v in use.attrib.items() if k in ('x', 'y', 'width', 'height', 'transform', 'opacity')}
         new = etree.Element(use.tag, own, href=f'#{name}')

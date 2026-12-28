@@ -22,9 +22,9 @@ class PassageTests(unittest.TestCase):
     def setUp(self):
         self.repo = self.enterContext(TempRepo())
 
-    def map(self, drawing=OPEN, things='', landmarks='', heights=lambda x, y: 0 * x):
+    def map(self, drawing=OPEN, things='', landmarks='', heights=lambda x, y: 0 * x, theme='field'):
         dec = decor('').replace('<g id="decorations"/>', f'<g id="decorations">{things}</g>')
-        b = self.repo.bundle(drawing, {0: street(heights)}, dec.replace('<g id="landmarks"/>', f'<g id="landmarks">{landmarks}</g>'), theme='field')
+        b = self.repo.bundle(drawing, {0: street(heights)}, dec.replace('<g id="landmarks"/>', f'<g id="landmarks">{landmarks}</g>'), theme=theme)
         root = parse(compose.build(b, self.repo.root))
         png = subprocess.run(['rsvg-convert', '-w', '2048', '-h', '2048', os.path.join(b.zone, 'map.svg')], stdout=subprocess.PIPE, check=True).stdout
         return root, np.asarray(Image.open(io.BytesIO(png)).convert('L')).astype(int)
@@ -47,13 +47,20 @@ class PassageTests(unittest.TestCase):
         k = 4
         self.assertAlmostEqual(im[int(70 * k), int(299 * k)], im[int(200 * k), int(408 * k)], delta=2)       # nothing at its end
 
+    def test_no_darker_band_on_the_seam(self):
+        """208/4, 161/2, 160/1: the picture of the way has the floor's shades in it, and they are not laid over it again."""
+        _, im = self.map(heights=lambda x, y: (20 - x) / 200 * 80, theme='dungeon')
+        line = im[70 * 4, 214 * 4:228 * 4]
+        self.assertLess(line.max(), im[70 * 4, 60 * 4] - 5)                # low ground, darker than the rest
+        self.assertGreaterEqual(line[20:28].min(), min(line[:16].min(), line[32:].min()) - 1)
+
     def test_the_light_border_of_a_red_arrow_takes_nothing_from_a_line(self):
         """L-06, E-09 (68/2, 195/16): the walls and the ledge beside it keep their ink, the ground gets the light, the red stays on top."""
         ledge = SIDES + '<path id="ledge" class="rm-m-wall_built" d="M120,20 L120,120"/>'
         arrow = '<g transform="translate(4 0)" opacity="0.99"><use id="arrow" href="#rm-one-way" x="105" y="65" width="28" height="10"/></g>'
         _, bare = self.map(OPEN.replace(SIDES, ledge))
         root, im = self.map(OPEN.replace(SIDES, ledge), arrow)
-        self.assertEqual(by_id(root, 'steps.gen')[0].get('id'), 'steps.gen.light')
+        self.assertEqual([g.get('id') for g in by_id(root, 'steps.gen')][:2], ['steps.gen.ways', 'steps.gen.light'])
         self.assertEqual(self.arrows(root, 'steps.gen.light'), ['#rm-one-way.light'])
         self.assertEqual(self.arrows(root, 'decorations.gen'), ['#rm-one-way'])
         line = lambda a, y: a[int(y * 4), 478:482].min()
