@@ -8,7 +8,7 @@ description: Installs mapgen on a computer, Windows or Linux, from nothing but C
 You prepare a person's own computer for mapgen. They may be no programmer: do the work yourself, say in plain words what happens, and ask little. Afterwards they say "draw Rabao" and it works.
 
 `docs/mapgen/INSTALL.md` has the commands for each system; this skill has the order, the questions and the traps. Before there is a checkout, read it with
-`gh api -H "Accept: application/vnd.github.raw" repos/AkadenTK/Remapster/contents/docs/mapgen/INSTALL.md`.
+`gh api -H "Accept: application/vnd.github.raw" repos/Remapster/Remapster/contents/docs/mapgen/INSTALL.md`.
 
 ## Always
 
@@ -38,9 +38,9 @@ and on Linux put `$HOME/.local/bin` first on `PATH`.
 
 ## 2. The repository
 
-Look: are you in a checkout of it (`mg` and `tools/mapgen` are there)? Then don't clone. Bring it up to date with `git pull --ff-only`, but only on `master`, without changes (`git status`) and without a session at work (`./mg config`); otherwise leave it as it is and say so.
+Look: are you in a checkout of it (`mg` and `tools/mapgen` are there)? Then don't clone, unless `git remote get-url origin` still names `AkadenTK/Remapster`, the repository of before 2026-12-27: that one gets a new clone beside it, with its `local.settings.json` and `build/edit/drafts` copied over (INSTALL.md, step 0). Bring any other up to date with `git pull --ff-only`, but only on `master`, without changes (`git status`) and without a session at work (`./mg config`); otherwise leave it as it is and say so.
 
-- Clone it as INSTALL.md, step 0 says, into the home folder: `~/Remapster`, `%USERPROFILE%\Remapster` on Windows. It is about 150 MB without the hand-drawn maps.
+- Clone it as INSTALL.md, step 0 says, into the home folder: `~/Remapster`, `%USERPROFILE%\Remapster` on Windows. It is about 1.1 GB.
 - A checkout the person has for other things, such as the addon's in Windower's folder, stays untouched: mapgen gets its own. If the name is taken by something else, take `Remapster-mapgen`.
 
 **Then a new window.** The skills, the roles and the new programs are only found by a Claude that starts in the repository. Tell the person, with the real path:

@@ -26,13 +26,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-        with:
-          # The hand-drawn maps are not needed.
-          sparse-checkout: |
-            /*
-            !/addons/remapster/img/
-            !/img/
-          sparse-checkout-cone-mode: false
       - uses: astral-sh/setup-uv@v7
       - name: All finished maps
         run: |

@@ -15,7 +15,7 @@ On Windows that is so far:
   - `bake.exe`, built by `mg install` with `-mcpu=baseline` and `-ffp-contract=off`, bakes the same bytes as on Linux on four made-up terrains, up to 950,000 spans. No real map was tried, because no game files may be on that VM.
   - rsvg-convert draws 48/0, 231/0 and 246/0 at 2048 px into the same PNG files as on Linux, with `PANGOCAIRO_BACKEND=fc`.
   - The doctor's checks of Git Bash beside `git.exe`, of a `claude.exe` in `.local\bin` but not on `PATH`, of the `claude.cmd` of npm, of the memory, and of a work root longer than 60 characters, on a network share, or on a drive that is not there.
-- tried on GitHub's Windows runner (2026-12-27), and works: the clone with the sparse checkout (step 0), and `compose` and `picture` without the game, claude or Recast. The `renders/map.webp` of 16 maps of all kinds have the same bytes as on Linux. In five of the `map.svg` some corners of the shading lie up to 0.15 map units elsewhere, and in a sixth one path begins at another corner. The picture does not show it.
+- tried on GitHub's Windows runner (2026-12-27), and works: a clone, and `compose` and `picture` without the game, claude or Recast. The `renders/map.webp` of 16 maps of all kinds have the same bytes as on Linux. In five of the `map.svg` some corners of the shading lie up to 0.15 map units elsewhere, and in a sixth one path begins at another corner. The picture does not show it.
 - **not tried**:
   - a user without administrator rights;
   - the skill `remapster-install`, with NEW-COMPUTER.md;
@@ -92,14 +92,14 @@ gh auth setup-git
 
 Without it, git asks for a password over https, and GitHub does not take one. On Linux git fails that way on this repository, and with gh as its credential helper it reads it (2026-12-22). Git for Windows has its own sign-in window, which may do instead **(not tried)**.
 
-Then clone the repository. The hand-drawn maps are large, and mapgen does not need them, so leave them out. `--filter=blob:none` leaves out their old versions too: about 150 MB instead of over 4 GB (Linux, 2026-12-22). git fetches an old file from GitHub when something asks for it:
+Then clone the repository, about 1.1 GB. `--filter=blob:none` leaves out the old versions of the files; git fetches one from GitHub when something asks for it:
 
 ```
-git clone --filter=blob:none --no-checkout https://github.com/AkadenTK/Remapster.git
+git clone --filter=blob:none https://github.com/Remapster/Remapster.git
 cd Remapster
-git sparse-checkout set --no-cone '/*' '!/img/maps/' '!/addons/remapster/img/maps/'
-git checkout master
 ```
+
+**A clone from before 2026-12-27** belongs to the old repository, `AkadenTK/Remapster`. Make a new clone; never pull into the old one or push from it, as the two histories have nothing in common. Copy over `local.settings.json` (its `editorEmail`, if it is there, has to be your GitHub no-reply address) and the unsaved drafts of the map editor, the folder `build/edit/drafts`.
 
 Every later command runs from this folder, the repository root.
 
@@ -301,4 +301,4 @@ Then the tests:
 ./mgpy -m unittest discover -s tools/mapgen/tests -t .
 ```
 
-Tests that need OpenGL or `rsvg-convert` skip without them, and the two that look at the hand-drawn maps skip in a checkout without them (step 0). The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `mg install recast` and `setup 245` first, or expect those three to fail in a fresh checkout.
+Tests that need OpenGL or `rsvg-convert` skip without them. The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `mg install recast` and `setup 245` first, or expect those three to fail in a fresh checkout.

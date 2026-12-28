@@ -42,19 +42,15 @@ git config --global user.name "$(gh api user --jq .login)"
 git config --global user.email "$(gh api user --jq .id)+$(gh api user --jq .login)@users.noreply.github.com"
 ```
 
-**3. The maps.** This makes the folder `Remapster` in your user folder. It leaves out the old hand-drawn maps, which are several GB.
+**3. The maps.** This makes the folder `Remapster` in your user folder, about 1.1 GB.
 
 ```
 cd ~
-git clone --filter=blob:none --no-checkout https://github.com/AkadenTK/Remapster.git
+git clone --filter=blob:none https://github.com/Remapster/Remapster.git
 cd Remapster
-git sparse-checkout set --no-cone '/*' '!/img/maps/' '!/addons/remapster/img/maps/'
-git checkout master
 ```
 
-The last line ends with `Your branch is up to date with 'origin/master'`.
-
-*You have a full clone already?* You can use it as it is, the old maps are not in the way: `cd` into its folder, then `git switch master` and `git pull`. Is it the folder that Windower loads the addon from, or does `git status` list changes that you want to keep apart? Then make a second one with the lines above, but with another name: put a space and `Remapster-maps` at the end of the `git clone` line, and type `cd Remapster-maps` after it.
+*You have a folder from before 2026-12-27?* The repository has moved, and the old folder cannot be updated. Rename it, for example to `Remapster-old`, and make a new one with the lines above. Then copy two things from the old folder to the same place in the new one: `local.settings.json`, and the folder `build/edit/drafts` with the changes you have not saved yet. If `local.settings.json` has a line `editorEmail`, it must be your no-reply address from step 2. Maps that you saved but did not send are not in the drafts: ask Akaden before you delete the old folder.
 
 **4. Start.** Open the folder:
 

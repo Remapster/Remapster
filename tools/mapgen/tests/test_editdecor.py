@@ -114,9 +114,15 @@ class DecorTests(unittest.TestCase):
         there (one goes along with the item that it stands before). And no element's line moves when it is written anew."""
         rng = random.Random(3)
 
-        def rest(data, ours):
+        def named(data):
+            """(the root, {id: element}), those without an id by the one that the editor gives them."""
             root = etree.fromstring(data)
-            there = [e for g in root for e in (g if LY.local(g) == 'g' else [g]) if not (isinstance(e.tag, str) and e.get('id') in ours)]
+            return root, dict(zip([r.item['id'] for r in E._read(data)[2]], [e for _, els in E._elements(root) for e in els], strict=True))
+
+        def rest(data, ours):
+            root, names = named(data)
+            mine = [names[i] for i in ours if i in names]
+            there = [e for g in root for e in (g if LY.local(g) == 'g' else [g]) if e not in mine]
             told = lambda comments: [etree.tostring(e, with_tail=False) for e in there if (e.tag is etree.Comment) == comments]
             return dict(root.attrib), told(False), sorted(told(True))
 
@@ -126,7 +132,7 @@ class DecorTests(unittest.TestCase):
             b = Bundle('/'.join(path.split('/')[1:3]))
             data = {'decor.svg': editdoc.data_of(path)}
             decor = json.loads(json.dumps(E.load(b, data)))['decor']
-            items, there = decor['items'], {e.get('id'): e for e in etree.fromstring(data['decor.svg']).iter() if isinstance(e.tag, str)}
+            items, there = decor['items'], named(data['decor.svg'])[1]
             for i in items:
                 anew = etree.fromstring(f'<svg xmlns="{E.NS}">'.encode() + E._line(i, {}) + b'</svg>')[0]
                 self.assertEqual(points(anew), points(there[i['id']]), (path, i['id']))
@@ -142,6 +148,19 @@ class DecorTests(unittest.TestCase):
             new = E.save(b, data, {'decor': decor})['decor.svg']
             self.assertEqual(rest(new, ours), rest(data['decor.svg'], ours), path)
             self.assertLessEqual(ours, {e.get('id') for e in etree.fromstring(new).iter() if isinstance(e.tag, str)}, path)
+
+    def test_a_shape_without_an_id_keeps_the_one_it_gets(self):
+        """Also when another one before it was moved, and none takes the id of a shape that has one."""
+        tree = lambda x, more='': f'<use {more}data-layer="decorations" href="#rm-tree" x="{x}" y="100" width="44" height="52"/>\n'
+        self.put('decor.svg', LY.prepared('', []).replace('</svg>', '<g id="docks" data-name="Docks">\n' + tree(1) + tree(2) + tree(3, 'id="shape-1" ') + tree(4) + '</g>\n</svg>'))
+        now = lambda: [(i['id'], i['attrs']['x']) for i in self.state()['decor']['items']]
+        first = now()
+        self.assertEqual(first, [('shape-2', '1'), ('shape-3', '2'), ('shape-1', '3'), ('shape-4', '4')])
+        self.save(lambda items, _: items.append(items.pop(0)))
+        self.assertEqual(now(), [*first[1:], first[0]])
+        self.save(lambda items, _: items[1]['attrs'].update(y='90'))
+        self.assertEqual(now(), [*first[1:], first[0]])
+        self.assertEqual(self.marks(), {'shape-1': '1', 'shape-2': '1'})
 
     def test_a_changed_item(self):
         self.assertEqual(self.save(lambda items, _: items[2]['attrs'].update(x='140.5', transform='rotate(20 160 150)')), [

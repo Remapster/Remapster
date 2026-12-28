@@ -142,21 +142,24 @@ def _blank(bundle):
 
 def _read(data):
     """(whether it is in px, its areas for the state, [row] in the order of the file). A row: `item`; `mark`, its data-by-hand; `text`, its
-    bytes; `lead`, what stands before it. A second area or shape of an id gets another one here, so that a file with such can be saved."""
+    bytes; `lead`, what stands before it. One without an id gets one here, and so does the second of an id, so that a file with such can be
+    saved. Never an id that another in the file has: a save writes these for what was changed, and every other keeps its own."""
     try:
         root = etree.fromstring(data, etree.XMLParser(resolve_entities=False, no_network=True, huge_tree=True))
     except etree.XMLSyntaxError as e:
         raise editdoc.Wrong(f'decor.svg cannot be read: {e}') from None
+    groups = _elements(root)
     rows, areas, used = [], [], {'area': set(), 'shape': set()}
+    there = {'area': {g.get('id') for g, _ in groups}, 'shape': {e.get('id') for _, els in groups for e in els}}
 
     def own(what, name):
         base, n = name or what, 1 if name else 0
-        while name in used[what] or not name:
-            n += 1
-            name = f'{base}-{n}'
+        if not name or name in used[what]:
+            while not n or (name := f'{base}-{n}') in used[what] | there[what]:
+                n += 1
         used[what].add(name)
         return name
-    for (g, els), (inside, _, spans) in zip(_elements(root), Split(data).areas):
+    for (g, els), (inside, _, spans) in zip(groups, Split(data).areas):
         areas.append({'id': own('area', g.get('id')), 'name': g.get('data-name') or g.get('id')})
         for e, (a, b), before in zip(els, spans, [inside, *(b for _, b in spans)]):
             rows.append(SimpleNamespace(item=_item(e, areas[-1]['id'], own('shape', e.get('id'))), mark=e.get(BY_HAND), text=data[a:b], lead=data[before:a]))

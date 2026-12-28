@@ -2,6 +2,8 @@
 
 Reference material for Remapster contributors. Nothing here is loaded by the addon.
 
+The first addon's pictures (`addons/remapster/img`) and most of its metadata are not in this repository. So `inventory.py`, `scan_art.py`, `make_examples.py` and `tools/style/measure.py`, which read them, run only where somebody has put those folders back, outside git. What they made is here.
+
 | file | what it is for |
 |---|---|
 | [`icons/coverage.md`](icons/coverage.md) | Sweep of every marker icon: category, usage counts, what the retail DATs and LandSandBoat hold, mismatches, gaps and rule hit counts. Read this first. |
