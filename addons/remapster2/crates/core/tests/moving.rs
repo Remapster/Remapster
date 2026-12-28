@@ -264,6 +264,46 @@ fn a_gate_is_seen_from_far_away_and_as_sharp_as_the_map() {
     }
 }
 
+/// It is 8 pixels large at every zoom from the one on at which it has room.
+#[test]
+fn a_lever_stands_as_somebody_left_it() {
+    for full in [false, true] {
+        let mut b = at_the_gate(full, &[]);
+        let zoom = |b: &mut Bridge, action| {
+            b.g.core.act(action);
+            b.g.settle(&b.now);
+            (_, b.corner, b.scale) = b.g.renderer.view(&b.g.list).unwrap();
+        };
+        (0..12).for_each(|_| zoom(&mut b, Action::ZoomIn));
+        let lever = |b: &Bridge| {
+            let all = moving_shapes(&b.g.list, &b.g.wanted).into_iter().filter(|s| s.0.starts_with("lever"));
+            let place = |v: f32, n: usize| (v / b.scale + b.corner[n]).round();
+            all.map(|(name, r, color)| {
+                assert!((r.w - 8.0).abs() < 0.01 && (r.h - 8.0).abs() < 0.01, "{r:?}");
+                (name, (color >> 24) * 100 / 255, [place(r.x + 4.0, 0), place(r.y + 4.0, 1)])
+            })
+            .collect::<Vec<_>>()
+        };
+        let whole = |name: &str| vec![(name.to_string(), 100, [259.0, 198.0])];
+        assert_eq!(lever(&b), whole("lever-unknown"));
+        for (pulled, name) in [(false, "lever"), (true, "lever-pulled"), (false, "lever")] {
+            b.g.moving.doors = vec![(Door(*b"_9lv"), pulled)];
+            assert_eq!(lever(b.after(0.4)), whole(name));
+        }
+        let mut seen = [false; 2];
+        for closer in [vec![false; 12], vec![true; 12]].concat() {
+            zoom(&mut b, if closer { Action::ZoomIn } else { Action::ZoomOut });
+            let room = 1.5 * b.scale >= 10.0;
+            seen[room as usize] = true;
+            assert_eq!(lever(&b), if room { whole("lever") } else { vec![] });
+        }
+        assert_eq!(seen, [true; 2]);
+        b.g.moving.doors.clear();
+        assert_eq!(lever(b.after(1.15)).len(), 2, "it changes over");
+        assert_eq!(lever(b.after(0.3)), whole("lever-unknown"));
+    }
+}
+
 /// The picture of a ferry is 62 yalms long, which are 31 units there, and in these tests half as wide.
 #[test]
 fn a_ship_is_where_it_is_and_as_long_as_it_is() {

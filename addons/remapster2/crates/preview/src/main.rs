@@ -65,7 +65,8 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --type TEXT      and types a name there
   --ship EAST,NORTH,HEADING  a ship is there, on a map to which ships come
   --lift DOOR,HEIGHT,WAY   a lift such as @6l0 is so high, in yalms, and runs up, down or not at all: 1, -1 or 0
-  --close DOOR,AGE a door of the game such as _6ke, open until then, has closed so many seconds ago: a bridge goes up, a gate closes
+  --close DOOR,AGE a door of the game such as _6ke, open until then, has closed so many seconds ago: a bridge goes up, a gate closes. The last AGE is that of all
+  --free DOOR      a door of the game such as _47v whose way is free, or a lever that is pulled
   --layer NAME     switches a layer on or off, in both views";
 
 static GAME: OnceLock<PathBuf> = OnceLock::new();
@@ -98,7 +99,8 @@ fn run() -> Result<(), String> {
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let (mut camera, mut sees, mut menu_open) = (None, None, false);
     let (mut pins, mut has_pins, mut chooses, mut types) = (0, false, false, None::<String>);
-    let (mut game_window, mut closes, mut doors, mut lifts, mut ships) = (0, None, Vec::new(), Vec::new(), Vec::new());
+    let (mut frees, mut game_window, mut closes, mut doors, mut lifts, mut ships) =
+        (Vec::new(), 0, None, Vec::new(), Vec::new(), Vec::new());
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
@@ -188,6 +190,7 @@ fn run() -> Result<(), String> {
                 doors.push((Door::try_from(name.to_string())?, true));
                 closes = Some(age.parse::<f64>().map_err(|_| USAGE)?);
             }
+            "--free" => frees.push((Door::try_from(all.next().ok_or(USAGE)?)?, true)),
             "--layer" => {
                 let layer = Layer::from_name(&all.next().ok_or(USAGE)?).ok_or(USAGE)?;
                 then.extend([ViewKind::Minimap, ViewKind::Full].map(|view| Action::ToggleLayer(view, layer)));
@@ -246,7 +249,8 @@ fn run() -> Result<(), String> {
     while quiet < 60 {
         now.number += 1;
         core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone() });
-        core.moving(&Moving { zone: now.zone, doors: doors.clone(), lifts: lifts.clone(), ships: ships.clone() });
+        let all = doors.iter().chain(&frees).copied().collect();
+        core.moving(&Moving { zone: now.zone, doors: all, lifts: lifts.clone(), ships: ships.clone() });
         core.frame((now.number as f64 / 30.0 + clock).min(end), screen, &now, &mut list);
         painter.paint(&list, &mut nothing)?;
         list.uploads.clear();

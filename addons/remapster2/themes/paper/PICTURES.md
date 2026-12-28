@@ -18,6 +18,8 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `platform`, `platform-round` | the platform of a lift, as large as the picture |
 | `lift-arrow` | on it while it moves. It points up in the picture, and the map turns it for the way down |
 | `gate` | a gate or boulder that closes the way. The map makes it as long as the real one, see the guide |
+| `lever`, `lever-pulled` | a lever that nobody has pulled, and one that somebody has |
+| `lever-unknown` | one that the game does not tell about, as it is too far away: only its foot |
 | `gate-unknown` | the mark for one that the game does not tell about, as it is too far away |
 | `scan` | the button of the widescan |
 | `found-npc`, `found-monster` | what a widescan found |
