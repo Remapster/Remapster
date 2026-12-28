@@ -1,0 +1,103 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cave-closed",
+   "meant": true,
+   "text": "The cave is one closed floor with no opening in its wall. It is entered by warps only, one in the small north chamber at (988, 764) and one in the small south-west chamber at (922, 1210). It is ordinary floor, not a part players cannot reach, so its lines keep full strength.",
+   "applies_to": {
+    "box": [
+     780,
+     735,
+     1260,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-level",
+   "text": "One level only. The level 1 and 2 pieces of the brief, P86 among them, lie along the cave walls: roots and rock shelves. No bridge and no dashed line is drawn for them.",
+   "applies_to": {
+    "box": [
+     780,
+     735,
+     1260,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceiling-tips",
+   "text": "The drops report names 4.5 yalm drops in the middle of three tunnels, at (988, 811), (876, 956) and (1163, 1020). The 3D view at the first two shows rock hanging from the ceiling over clear floor; the third has the same size and heights. No line is meant there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map draws the cave a little larger: its walls lie up to about 12 px east and south of the measured ones, most at the rock islands and the south-east. The drawing follows the measured rock edge, so place things by the drawing and not by the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   },
+   "outputs": {
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb"
+   }
+  }
+ ]
+}
