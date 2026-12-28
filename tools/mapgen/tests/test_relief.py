@@ -103,6 +103,14 @@ class Drops(unittest.TestCase):
         stall = GROUND % '<path id="stall" class="rm-m-wall_built" d="M100,60 L108,60 L108,68 L100,68 Z"/>'
         self.assertIsNone(self.shadow(stall, street(lambda x, y: np.where((x > 100) & (x < 108) & (y > 60) & (y < 68), 6.0, 0.0))))
 
+    def test_a_balcony_in_a_dungeon_is_no_thing(self):
+        """161/15, 164/3, 174/1: a small raised part of a dungeon is a balcony or the head of a stair. A low one is a stone or a crate (142/1)."""
+        part = GROUND % '<path id="part" class="rm-m-wall_built" d="M100,60 L108,60 L108,68 L100,68 Z"/>'
+        shadow = lambda up, theme: self.shadow(part, street(lambda x, y: np.where((x > 100) & (x < 108) & (y > 60) & (y < 68), up, 0.0)), theme)
+        self.assertGreater(at(shadow(4.0, 'dungeon'), 104, 69), 0.3)
+        self.assertIsNone(shadow(1.8, 'dungeon'))
+        self.assertIsNone(shadow(4.0, 'town'))
+
     def test_none_in_a_room(self):
         room = FIELD.replace('<g id="walls">', '<g id="interiors"><path id="room" class="rm-m-detail" '
                              'd="M100,71 L140,71 L140,110 L100,110 Z"/></g><g id="walls">')

@@ -31,6 +31,8 @@ TIERS = (0.0, 0.2, 0.4, 0.55, 0.7, 0.85)      # shares of strength: at each, the
 RUN = 12.0                                   # px: a drop shorter than this along its line is noise
 SMALL = 120.0                                # square yalm: raised floor closed in by lines and smaller than this is a thing
                                              # on the floor or a stall, no drop (235's stalls: 100)
+LOW = 2.5                                    # yalm: in a dungeon only if it is lower than this too (142's stones). What is higher
+                                             # there is a balcony, a platform or the head of a stair (161/15, 164/3, 174/1)
 AHEAD = 40.0                                 # degrees: how far off a line's own direction the other side of an opening may lie
 
 
@@ -132,6 +134,7 @@ def drops(drawing, heights, frame, tokens):
     lines = [ln for el, lns in drawing.lines('walls') if set(CO.cls_of(el)) & set(WALLS) for ln in lns if ln.length > 0]
     blocked = CO.line_mask(lines, GRID)
     filled = CO.nearest_side(high, known, floor, blocked)          # the floor between lines the data has no height for
+    stands = LOW if frame['params'].get('theme_kind') == 'dungeon' else np.inf
     part = ndimage.label(floor & ~CO.line_mask(drawn_lines(drawing), GRID))[0]
     small = np.bincount(part.ravel()) < SMALL * Y * Y
     tree = shapely.STRtree(lines)
@@ -155,7 +158,8 @@ def drops(drawing, heights, frame, tokens):
         (a, a2, _), (b, b2, _) = sides
         d = np.where(np.isfinite(a), a, a2) - np.where(np.isfinite(b), b, b2)     # > 0: the low side is along `normal`
         d[np.isnan(a) & np.isnan(b)] = 0                           # the data has neither
-        d[np.isnan(d) | np.where(d > 0, sides[0][2], sides[1][2])] = 0          # what stands on the floor casts none
+        thing = np.where(d > 0, sides[0][2], sides[1][2]) & (np.abs(d) < stands)
+        d[np.isnan(d) | thing] = 0                                 # what stands on the floor casts none
         run = max(int(RUN / STEP) | 1, 3)
         d = ndimage.median_filter(d, run, mode='nearest')
         d = ndimage.gaussian_filter1d(d, run / 2, mode='nearest')
