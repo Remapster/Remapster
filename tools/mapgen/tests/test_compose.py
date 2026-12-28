@@ -730,6 +730,14 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual((at[0] < 0, at[2], at[-1] > 1), (True, 0, True), at)
         self.assertGreater(len(set(at)), 3)
 
+    def test_the_edge_of_a_step_runs_straight_across_a_way(self):
+        """160/4, 62/3, 274/1: heights that rise toward the walls and waver do not make it run along the way or ragged."""
+        got = self.tones(lambda x, y: (x - 20) / 200 * 80 + 0.8 * np.sin(x * 2.1) * np.sin(y * 1.7)
+                         + 4 * np.clip((abs(y - 70) - 44) / 6, 0, 1))
+        rim = got[1].boundary.intersection(box(170, 25, 215, 115))
+        self.assertFalse(rim.is_empty)
+        self.assertLess(rim.length, 1.15 * 90)
+
     def test_a_raise_much_lower_than_a_step_has_no_tone(self):
         """63/7, 143/2, 147/15: floor a little under the edge of a step, with a mound of 2.5 yalm that reaches over it."""
         def fn(x, y):

@@ -169,6 +169,7 @@ WAY_BEHIND = 2.0          # map units: floor beside a way behind a wall of its o
 WAY_WALL = 0.625          # map units: about half a wall's line, which stands on the edge of that floor
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_GRID = 1024         # px: the grid of the smooth tone in the open
+TONE_EVEN = 2.0          # yalm: over this the heights of a town or dungeon are evened out before they are parted in steps
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
 HIDDEN_OPACITY = '0.8'     # of the walls under a bridge
@@ -1139,6 +1140,9 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             cliff = cliffs(filled, inside, climb) if town else None
             if split or (town and (p[0] != p[3] or cliff.any())):
                 small = MIN_PATCH * (Y * size / 512) ** 2
+                if town:                         # else a step's edge follows every bump, and the rise along the walls
+                    even = evened(np.nan_to_num(filled), apart | cliff | ~inside, TONE_EVEN * Y * size / 512)
+                    filled = np.where(inside, even, filled)
                 low = max(heights.step() / 3, MIN_DROP) if town else MIN_DROP    # a mound much lower than a step has none
                 steps = level_low_raises(heights.band(filled), filled, inside, small, apart, low)
                 # levels joined by a stair or a ramp with no wall between (and decks over a street, parted from it by
