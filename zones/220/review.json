@@ -1,0 +1,120 @@
+{
+ "format": "remapster-findings/2",
+ "map": "220",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T23:06Z",
+   "reviewed": {
+    "220/0": "bbb5d37fa901d369268f4429914aa0368e66d4cc",
+    "220/101": "152ea84163d97750107ab7e9badb5a417f9e4a3e"
+   },
+   "summary": "Main Deck and Lower Deck lie exactly over each other, and their hull, walls and level of detail look like one hand. Two things mislead a player who goes from one to the other: the only way between them, the stairs in the cabin, cannot be recognised on the Main Deck, and the Lower Deck shows an open way in the north-west that ends at a shut door.",
+   "taken": 1,
+   "sent": {
+    "220/0": 2,
+    "220/101": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T23:09Z",
+   "reviewed": {
+    "220/0": "7625eae71b84417e0e7992f5807dd8334faad80d",
+    "220/101": "cef30cf23c54eddb68f77115b5f45a906bce7060"
+   },
+   "summary": "The two decks fit together. The shut door in the north-west of the Lower Deck is a wall now, and the stairs between the maps can be recognised on both. On the Main Deck the wide flight above the landing still does not show, because compose leaves it out; the map's own reviewer has passed that on to compose.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "220/0",
+   "role": "decorator",
+   "cell": "H-12/c1",
+   "box": [
+    923,
+    1432,
+    1127,
+    1626
+   ],
+   "ids": [
+    "wall-t2e6bb",
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stairs down to the Lower Deck are not drawn",
+   "text": "The way to the Lower Deck (220/101) is the stairs in the cabin: a wide flight goes down south from about y 1432 to y 1563, between x 974 and 1076, to a landing at y 1563 to 1626. From there one flight goes down west and one east. The main deck heightmap shows the steps of the first flight, and so does mg view 220 0 --at 1025,1390 --yaw 180 --pitch -25 --height 9 --of zone. The map has only the dashed outline wall-t2e6bb there, which reads as one more room, so a player does not see where to go down. 220/101 does draw its two side flights, at x 913 to 978 and 1072 to 1137. The style guide has a flight drawn that leads in or out of a building, and this one leads out of the cabin to the other map. Right: thin stair lines inside the dashed outline, across the climb: level ones on the wide flight, upright ones on the two side flights (x 923 to 974 and 1076 to 1127, y 1563 to 1626), in the same place and style as on 220/101. The landing between them stays plain. The outline itself is the rope rail round the stairwell and can stay as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both side flights show on 220/0 now, at x 926 to 974 and 1076 to 1124, y 1563 to 1626, in line with those of 220/101, with a plain landing between them. So a player sees where the way down is. The wide flight, y 1435 to 1555, is still missing on the finished map: its lines are drawn, but compose leaves them out. The decorator can do no more about it. The map's reviewer says it goes on as a finding of its own for compose, so I raise it no second time."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "220/101",
+   "role": "cartographer",
+   "cell": "G-6/a3",
+   "box": [
+    807,
+    728,
+    855,
+    810
+   ],
+   "ids": [
+    "floor-2",
+    "wall-tef87f",
+    "wall-t4538f"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north-west way is drawn open, but a shut door ends it",
+   "text": "At its west end the corridor goes on past x 855 with dashed sides and fades out, as a passage does. In the game a heavy shut door fills its whole width there: see mg view 220 101 --at 960,770 --yaw 270 --of zone. The walkable floor ends at x 855, and outside the hull there is nothing to walk on. passages.json lists a passage to 220/0 at (824, 770), at height 2.2, but the main deck above lies at about 7.2, has no way down there, and 220/0 rightly draws none. No exit is listed there either, and the door is not among those in doors.md. A player would look for a way to the Main Deck that does not exist. Right: take out floor-2 and close the corridor with a built wall at x 855, from (855, 728) to (855, 810), that joins wall-tef87f and wall-t4538f.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridor on 220/101 ends at a wall at x 855, from y 728 to 810, joined at both corners. Nothing is drawn beyond it any more, and 220/0 has no way there either."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "220/0",
+  "220/101"
+ ]
+}

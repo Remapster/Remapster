@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cabins 1.000; all floor 1.000); marked not floor, in none of these shares: 745 m.u.² of reached floor: cabins.ops[1] 256 (the tops of the crates stacked along the west side of the hold); cabins.ops[2] 48.6 (the tops of the crates stacked in the north-east corner of the hold); cabins.ops[3] 440.3 (the upper sides of beams, lintels and wall tops above the ceilings of the cabins; no floor of this map is higher than 4.5); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crates-not-doors",
+   "text": "The brief takes _64u, _64v, _64w, _64x and _64y for doors and five small pieces for floor behind them. The pictures show no door there, only stacked crates against the hull; the pieces between height 2.9 and 4.6 are crate tops, marked as not floor. Draw no openings and no rooms there: the hold's floor runs on under the crates to the hull.",
+   "applies_to": {
+    "box": [
+     206,
+     217,
+     300,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crates-and-barrel-racks",
+   "text": "Crates stay in the picture on the west side of the hold and in its north-east corner, two barrel racks on the east side. They give wall lines round and between them that are no walls; the hull behind them is the wall. The racks are cut open at height 4.8, so their boards or barrels show.",
+   "applies_to": {
+    "box": [
+     206,
+     217,
+     306,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors-across-the-ways",
+   "text": "Closed door leaves stand across the way north of the hold (y 211.5) and the two ways south of it (y 327). They are doors _643, _641 and _642: any wall line across the way there is the leaf, and the way is open.",
+   "applies_to": {
+    "box": [
+     212,
+     211,
+     301,
+     328
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors-of-the-main-deck",
+   "text": "Doors _640, _644 and _645 start at height 7.2 and 11.2. They belong to the Main Deck above, not to this map: no openings for them.",
+   "applies_to": {
+    "box": [
+     230,
+     290,
+     282,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shop-counters",
+   "text": "Between the two aft cabins is one shop space, open to both, with a counter on its west and its east side. Nobody can walk behind the counters, but the floor there is floor. The preview draws the counters only in part.",
+   "applies_to": {
+    "box": [
+     237,
+     333,
+     275,
+     363
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-to-main-deck",
+   "text": "Two flights of stairs climb inwards from the aft cabins, from height 2.1 to 4, to the Main Deck. Their inner ends are open passages, their long sides railings. The white strips beside them are the thickness of the sides, not gaps in the floor.",
+   "applies_to": {
+    "box": [
+     226,
+     390,
+     286,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "engine-room",
+   "text": "South of the stairs lies the engine space with its pipes and machine, roped off at both sides (y 409). Nobody reaches it; it is visible in the picture. The preview has no line along its slanting outer walls, so take them from the edge of the picture.",
+   "applies_to": {
+    "box": [
+     214,
+     408,
+     299,
+     427
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sliding-door-west-end",
+   "text": "A closed sliding door stands across the west end of the northern way, at x 213. The brief lists the passage to the Main Deck there, at x 206, and floor nobody reaches lies behind the door. Lines at x 213 and x 206 are the door and the end of the data, not walls: leave the way open if the passage is drawn. The dark strip running north (x 212 to 214, y 170 to 182) is the slot the door slides into, not floor.",
+   "applies_to": {
+    "box": [
+     205,
+     165,
+     218,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-ceilings",
+   "text": "Everything over height 4.8 is removed: ceilings, beams, lintels, the shop's hanging goods and the lamps. No floor of this map lies that high; the pieces the data has at 5.4 to 7.2 are upper sides of beams and wall tops. The brief's upper-level piece P4 is one of them: no floor-L1 is needed. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     200,
+     175,
+     312,
+     432
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   },
+   "outputs": {
+    "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d"
+   }
+  }
+ ]
+}

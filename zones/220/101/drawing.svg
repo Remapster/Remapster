@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="north-way" data-name="Northern way">
+<path id="wall-tef87f" class="rm-s-wall_built" data-layer="walls" d="M855,810 L855,728 L1070,728 L1070,875 L1196,875 L1196,1128 L1220,1128 L1220,1281 L1205,1281 L1205,1333 L1217,1333 L1217,1537 L1214,1563 L1208,1588 L1199,1614 L1193,1630"/>
+<path id="wall-t4538f" class="rm-s-wall_built" data-layer="walls" d="M855,810 L986,810 L986,875 L854,875 L854,1128 L830,1128 L830,1281 L845,1281 L845,1333 L833,1333 L833,1537 L835,1563 L841,1588 L851,1614 L857,1630"/>
+</g>
+<g id="hold" data-name="Hold">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" d="M855,728 L1070,728 L1070,875 L1196,875 L1196,1128 L1220,1128 L1220,1281 L1205,1281 L1205,1333 L1217,1333 L1217,1537 L1214,1563 L1208,1588 L1199,1614 L1193,1630 L1158,1677 L1102,1706 L1076,1706 L1076,1632 L974,1632 L974,1706 L948,1706 L892,1677 L857,1630 L851,1614 L841,1588 L835,1563 L833,1537 L833,1333 L845,1333 L845,1281 L830,1281 L830,1128 L854,1128 L854,875 L986,875 L986,810 L855,810 Z M922,1281 L922,1333 L1127,1333 L1127,1281 Z M974,1447 L974,1560 L981,1560 L981,1630 L1069,1630 L1069,1560 L1076,1560 L1076,1447 Z"/>
+<path id="wall-t9869f" class="rm-s-wall_built" data-layer="walls" d="M922,1281 L1127,1281 L1127,1333 L922,1333 Z"/>
+</g>
+<g id="aft-cabins" data-name="Aft cabins and shop">
+<path id="floor-3" class="rm-f-floor_built" data-layer="context" d="M981,1560 L1017,1560 L1017,1630 L981,1630 Z"/>
+<path id="floor-4" class="rm-f-floor_built" data-layer="context" d="M1069,1560 L1033,1560 L1033,1630 L1069,1630 Z"/>
+<path id="wall-tffbd6" class="rm-s-wall_built" data-layer="walls" d="M902,1560 L981,1560"/>
+<path id="wall-tc369d" class="rm-s-wall_built" data-layer="walls" d="M974,1560 L974,1447 L1076,1447 L1076,1560"/>
+<path id="wall-1" class="rm-s-wall_built" data-layer="walls" d="M1069,1560 L1147,1560"/>
+<path id="wall-t87139" class="rm-s-wall_built" data-layer="walls" d="M902,1630 L1147,1630"/>
+</g>
+<g id="engine" data-name="Engine space">
+<path id="wall-2" class="rm-s-wall_built" data-layer="walls" data-unreached="1" d="M857,1630 L892,1677 L948,1706 L1102,1706 L1158,1677 L1193,1630"/>
+<path id="wall-t783b8" class="rm-s-wall_built" data-layer="walls" data-pit="1" data-unreached="1" d="M974,1632 L1076,1632 L1076,1706 L974,1706 Z"/>
+</g>
+</svg>

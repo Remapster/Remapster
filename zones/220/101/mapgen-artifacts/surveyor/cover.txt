@@ -1,0 +1,27 @@
+trim: out/trim.json
+Floor no picture shows: 13 places of 20 m.u.² or more, 965 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+7 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 886,1123 px (box [867, 1085, 906, 1162]): 179.2 m.u.², height 3.2 to 4.2, under it nothing; the data says players reach it; marked as not floor
+  at 1021,874 px (box [867, 874, 1181, 874]): 128 m.u.², height 7.2, under it nothing; the data says players reach it; marked as not floor
+  at 854,1283 px (box [829, 1206, 931, 1328]): 120.3 m.u.², height 5.5 to 6.6, under it nothing; the data says players reach it; marked as not floor
+  at 1200,1283 px (box [1123, 1213, 1219, 1328]): 115.2 m.u.², height 5.5 to 6.6, under it nothing; the data says players reach it; marked as not floor
+  at 893,1059 px (box [874, 1046, 912, 1072]): 66.6 m.u.², height 3.3 to 4.2, under it nothing; the data says players reach it; marked as not floor
+  at 1149,950 px (box [1136, 944, 1162, 963]): 48.6 m.u.², height 3.2 to 3.3, under it nothing; the data says players reach it; marked as not floor
+  at 925,1309 px (box [918, 1290, 925, 1328]): 23 m.u.², height 5.5, under it nothing; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+6 that nobody reaches, 284.1 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1027,1674 px (box [1008, 1642, 1053, 1699]): 81.9 m.u.², height 0.3, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1136,1558 px (box [1117, 1558, 1149, 1565]): 23 m.u.², height 4.3 to 4.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 918,1558 px (box [906, 1558, 931, 1565]): 20.5 m.u.², height 4.3 to 4.5, under it nothing; something is drawn over it (a cave, a room, or trees)
+  and 3 more, which are smaller still, marked as not floor or not drawn at all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+cabins | 12922.9 | 28.2 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 2603.5
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 12894.7 m.u.² (bare 28.2 left out), visible in a layer 1.0000, in no trim's target 0.0000; by bake {'main': 1.0}; unreached floor visible in a trim 0.8489
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  cabins.ops[1] | box [206, 217, 230, 293] h [2.9, 4.6] | 256.0 | the tops of the crates stacked along the west side of the hold
+  cabins.ops[2] | box [282, 217, 300, 243] h [2.9, 4.6] | 48.6 | the tops of the crates stacked in the north-east corner of the hold
+  cabins.ops[3] | box [200, 175, 312, 432] h [5.2, 7.4] | 440.3 | the upper sides of beams, lintels and wall tops above the ceilings of the cabins; no floor of this map is higher than 4.5
+passed (each layer and all floor at least 0.98): True
+cover run 5 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 5` brings it back); this text is in scratch/cover-history/005/cover.txt: read or grep it there rather than run cover again

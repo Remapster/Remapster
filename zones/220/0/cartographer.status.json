@@ -1,0 +1,181 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c5609069d61fe54ad080c7ab924832eed2be1b34",
+    "edges.geojson": "d43839eac4a1920682fc715507d899d106ac307d",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "f10a2fb30cac30b02d0f31bfa96e6ea565a26375",
+    "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+    "walkable.geojson": "9428561fa416d77bd54d400479b4b35ba203a193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cabin-dashed-lines",
+   "text": "Remark cabin-dashed: the dashed lines aft are the cabin at 7.2 under the upper deck (11.2), and inside it the rail round its stairwell. The upper deck and the wheelhouse on it are solid. The cabin's walls run close inside the rail of the upper deck on purpose: they do so in the data.",
+   "applies_to": {
+    "box": [
+     836,
+     1152,
+     1214,
+     1713
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cabin-door",
+   "text": "Door _640 leads from the main deck south into the cabin. The gap between the two short dashed lines is that door. The solid curve across it is the wheelhouse one storey up, which has no door there, so svgq.py doors calls _640 shut; that is meant. A label for the cabin would help players see that they go in here.",
+   "applies_to": {
+    "box": [
+     985,
+     1148,
+     1065,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs, left as plain floor: two flights from the main deck up to the upper deck, x 820 to 923 and x 1127 to 1230, both y 1178 (7.2, foot) to 1332 (11.2, top), climbing south. In the cabin a flight goes down south from y 1435 (7.2) to 1563 (4.1), x 981 to 1069; from the landing at its foot steps go on west and east to the Lower Deck. These lie wholly under the upper deck.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairwell-passages",
+   "text": "The two passages to the Lower Deck (220/101) are at the landing in the cabin's stairwell, west and east. Their floor is on context but lies under the upper deck, so nothing of it shows. The dashed rail round the stairwell stays closed: it stands on the cabin floor, and the steps go down below it.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     923,
+     1563,
+     1127,
+     1626
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boarding-door",
+   "text": "The passage to the Lower Deck at (824, 770) is a boarding door in the hull at 2.2, below the main deck. Nobody reaches it from here, so the rail stays closed and nothing is drawn. It needs no link.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     749,
+     730,
+     832,
+     806
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hull-left-out",
+   "text": "The hull outside the rail (about 4.8 and lower, in the brief's Floor nobody walks) is not drawn: the surveyor's note hull-ledge-no-floor says it is not floor of the decks. The map ends at the rail, with the sea round it.",
+   "applies_to": {
+    "box": [
+     749,
+     262,
+     1299,
+     1787
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bow-things",
+   "text": "On the bow the floor is plain under three things players walk round: the two chimneys, about 92 px across, centred on (820, 565) and (1230, 565), and the tarpaulin over crates, (960, 389) to (1088, 466). They need landmarks. The step of the bow deck (0.5 yalm) is walked over and has no line.",
+   "applies_to": {
+    "box": [
+     774,
+     384,
+     1276,
+     613
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-deck-doors",
+   "text": "Doors _641, _642, _643, _64u, _64v, _64w, _64x and _64y stand at about 2 yalm, on the Lower Deck. They need no opening on this map.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c5609069d61fe54ad080c7ab924832eed2be1b34",
+    "edges.geojson": "d43839eac4a1920682fc715507d899d106ac307d",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "f10a2fb30cac30b02d0f31bfa96e6ea565a26375",
+    "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+    "walkable.geojson": "9428561fa416d77bd54d400479b4b35ba203a193"
+   },
+   "outputs": {
+    "drawing.svg": "4948bec541d7c591fdefdb239eb45bf60626d6d8"
+   }
+  }
+ ]
+}
