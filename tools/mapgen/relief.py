@@ -267,7 +267,8 @@ def open_ends(walls, others, floor, frame, tokens, beside=()):
     t = tokens['taper']
     k = tokens['units']['px_per_map_unit']
     join, gap = t['join_px'] / k, max(t['opening_yalm'] * frame['s'], 4 * t['join_px'] / k)
-    door = t['door_yalm'] * frame['s']
+    town = frame.get('params', {}).get('theme_kind') == 'town'      # there it is mostly the side of a stair or a gate
+    door, line = t['door_yalm'] * frame['s'], gap if town else max(t['line_yalm'] * frame['s'], 2 * join)
     mine = [(el, i, ln) for el, lns in walls for i, ln in enumerate(lns) if ln.length > 0]
     every = np.array([ln for _, _, ln in mine] + [ln for ln in others if ln.length > 0], dtype=object)
     met = np.array([*every, *(ln for ln in beside if ln.length > 0)], dtype=object)
@@ -285,14 +286,17 @@ def open_ends(walls, others, floor, frame, tokens, beside=()):
             free[n, side] = end
             if 'rm-m-wall' not in CO.cls_of(el):
                 built[n, side] = end
+    # a short piece of wall that stands free on the floor is a ruin's: only what is as near as a door's other side counts
+    piece = {n for n, side in built if not town and (n, 1 - side) in built
+             and mine[n][2].length < t['piece_yalm'] * frame['s'] and mine[n][2].distance(rim) > join}
     kept = set()
     for (n, side), end in built.items():
         view = ahead(mine[n][2], side, gap)
-        if end.distance(rim) <= join or any(j != n for j in tree.query(view, 'intersects')):
+        if end.distance(rim) <= join or any(j != n for j in tree.query(ahead(mine[n][2], side, line), 'intersects')):
             kept.add((n, side))
         for key, other in built.items():          # the other side of the opening keeps its width too
             way = end.distance(other)
-            if key != (n, side) and way <= gap and (key[0] != n or mine[n][2].length > 2 * way) and (way <= door or view.intersects(other)):
+            if key != (n, side) and way <= (line if piece & {n, key[0]} else gap) and (key[0] != n or mine[n][2].length > 2 * way) and (way <= door or view.intersects(other)):
                 kept |= {(n, side), key}
     out = {}
     for n, side in free.keys() - kept:
