@@ -341,8 +341,8 @@ impl Mouse {
             }
             MouseKind::RightDown if self.right != RightPress::Game => self.right = RightPress::Ours,
             MouseKind::LeftDown | MouseKind::RightDown => {}
-            // Beside it the wheel turns as always, and that closes it.
-            MouseKind::Wheel(turn) if inside || !open => {
+            // Beside it the wheel turns as always, and that closes it. On the title it is for the list that has just opened there.
+            MouseKind::Wheel(turn) if inside || !open || hits.button(e.at).is_some() => {
                 let action = (open && hits.scrolls && turn != 0).then_some(Action::Scroll { down: turn < 0 });
                 return Some(Answer { used: true, action });
             }

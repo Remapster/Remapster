@@ -267,6 +267,17 @@ fn a_long_list_opens_at_the_chosen_entry_and_every_other_one_can_be_reached() {
 }
 
 #[test]
+fn the_wheel_over_the_title_is_for_the_list_that_opened_there() {
+    let mut p = Player::with(many(150), SCREEN);
+    p.click_on(ZONE);
+    let (title, zoom) = (p.place(ZONE).unwrap(), p.g.renderer.view(&p.g.list));
+    let first = p.choices()[0];
+    assert!(p.event(MouseKind::Wheel(-120), title));
+    p.frames(3);
+    assert!(p.choices()[0] != first && p.g.renderer.view(&p.g.list) == zoom);
+}
+
+#[test]
 fn the_bar_of_a_long_list_goes_with_the_mouse() {
     let mut p = Player::with(many(150), SCREEN);
     p.act(ZONE);

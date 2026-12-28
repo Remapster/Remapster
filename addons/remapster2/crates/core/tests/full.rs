@@ -572,6 +572,33 @@ fn it_follows_until_it_is_dragged_and_the_button_takes_it_back() {
 }
 
 #[test]
+fn the_button_puts_the_player_in_the_middle_at_every_zoom_and_nothing_jumps_after_it() {
+    for zooms in [0, 2, 5] {
+        // In a corner of the map, where it could not be dragged so far.
+        let mut p = Player::new(SCREEN, 480.0, -480.0);
+        (0..zooms).for_each(|_| p.act(Action::ZoomIn));
+        p.after(Action::Centre);
+        let (_, at, scale) = p.view();
+        near(at, [496.0, 496.0], 0.1);
+        let m = p.middle();
+        p.now.mouse = Some(m);
+        p.act(Action::Hold(Hold::Map, m));
+        for step in 1..=10 {
+            p.now.mouse = Some([m[0] + 4.0 * step as f32, m[1]]);
+            p.frame();
+            near(p.view().1, [496.0 - 4.0 * step as f32 / scale, 496.0], 0.1);
+        }
+        // The other way it does not go beyond where it was let in.
+        p.now.mouse = Some([m[0] - 3000.0, m[1] - 3000.0]);
+        p.frame();
+        assert!(p.view().1.iter().all(|v| *v < 512.0 + 260.0 / scale), "{:?}", p.view());
+        p.act(Action::Drop(m));
+        p.settle();
+        p.check();
+    }
+}
+
+#[test]
 fn a_hold_without_its_end_does_no_harm() {
     // Zoning, a menu, a key that closes it, the map switched off.
     let ends: [fn(&mut Player, bool); 4] = [

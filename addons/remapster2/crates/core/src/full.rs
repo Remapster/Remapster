@@ -36,8 +36,7 @@ const OPENS: Look = Look::Player { middle: false };
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Look {
-    /// At the player, on whichever map that is. `middle`: they are in the middle of the window, or as near to it as the map can be
-    /// dragged. Else they are only in the window, with as much as it can hold of what is drawn.
+    /// At the player, on whichever map that is. `middle`: they are in the middle of the window. Else they are only in the window, with as much as it can hold of what is drawn.
     Player { middle: bool },
     /// At a place of a map, in map units.
     Place(MapId, [f32; 2]),
@@ -416,18 +415,25 @@ impl Full {
             self.zoom.jump(opening(window, drawn));
         }
         let zoom = self.zoom.advance(seconds) * window.scale;
-        let last = before.filter(|(shown, _)| *shown == map).map(|(_, view)| view.at);
+        let before = before.filter(|(shown, _)| *shown == map).map(|(_, view)| view);
+        let last = before.map(|view| view.at);
         let middle = window.map.middle();
         // A map that is smaller than the window stays inside it, a larger one fills it, both but for the slack.
+        let far = |zoom: f32| [w, h].map(|side| ((side - UNITS * zoom).abs() / 2.0 + SLACK * w.min(h)) / zoom);
+        // With the player in the middle it can be farther out. From there it goes on without a jump, and not farther.
+        let out = before.map_or([0.0; 2], |view| {
+            let far = far(view.pixels_per_unit);
+            [0, 1].map(|i| ((view.at[i] - MIDDLE[i]).abs() - far[i]).max(0.0))
+        });
         let near = |at: [f32; 2]| {
-            let far = [w, h].map(|side| ((side - UNITS * zoom).abs() / 2.0 + SLACK * w.min(h)) / zoom);
-            [0, 1].map(|i| at[i].clamp(MIDDLE[i] - far[i], MIDDLE[i] + far[i]))
+            let far = far(zoom);
+            [0, 1].map(|i| at[i].clamp(MIDDLE[i] - far[i] - out[i], MIDDLE[i] + far[i] + out[i]))
         };
         let at = match self.look {
             Look::Player { middle } => {
                 let player = player.and_then(|(_, at)| at).or(last);
                 let to = match player.filter(|at| middle && finite(*at)) {
-                    Some(at) => near(at),
+                    Some(at) => at.map(|v| v.clamp(0.0, UNITS)),
                     None => framed(window, zoom, drawn, player),
                 };
                 self.joined(last, to, seconds, zoom)
