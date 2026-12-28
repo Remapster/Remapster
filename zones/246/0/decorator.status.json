@@ -59,6 +59,11 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "pending: the ships drawn at the docks by hand, as remark ships asks"
   }
  ],
  "handoff": [
@@ -198,7 +203,25 @@
      1515
     ]
    },
-   "text": "labels-larger-again: San d'Oria, Kazham, Bastok and Windurst have the type of a place, not of a water name, at the places the remark gives. It says that this is meant and goes before N-06 and N-08. The ends of San d'Oria and Windurst lie where the water fades. Kazham stands left of the grid line at x 1216 (F016).",
+   "text": "labels-larger-again: San d'Oria, Kazham, Bastok and Windurst have the type of a place, not of a water name. The remark says that this is meant and goes before N-06 and N-08. Their places are those of remark ships, on the decks of the airships. Kazham stands left of the grid line at x 1216 (F016).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ships",
+   "text": "Remark ships: the airships at the docks are there on purpose, though the game map draws none. The place, the size and the direction are those of the game. Each stencil carries data-live=\"ship\", so the addon's map has none. The names of the docks lie on the decks, as Akaden wants, and the stern crosses none.",
+   "applies_to": {
+    "box": [
+     890,
+     547,
+     1306,
+     1501
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -260,6 +283,24 @@
    "outputs": {
     "decor.svg": "7d9dcabd7f4c7d840b81fd40b663ef4e2faee692",
     "labels.json": "8ec4997b6b07ccf1bc9baecbc16495e469fe75ce"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "the ships drawn at the docks by hand, as remark ships asks",
+   "inputs": {
+    "decorator.feedback.json": "eaf90fe713254cbebec1a102d175544c75fbe830",
+    "drawing.svg": "b1ff459879965961b202419bf3a486a13ca03582",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   },
+   "outputs": {
+    "decor.svg": "772398455aba08e1e4da843b1a9d5cdfa8323763",
+    "labels.json": "8d96098afcc566f716d847ae609dedc3c9efac69"
    }
   }
  ]

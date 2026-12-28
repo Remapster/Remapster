@@ -2,8 +2,8 @@
 
 map.svg holds each picture, mask and blur twice, once as it is and once as shapes (vectors.py). This keeps the shapes,
 takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops the title,
-the compass and the letters of the grid, which the addon has in its own way, the paper sheet (SPEC 47), the torn edge (SPEC 49), and what no renderer reads. It needs nothing
-but the map.svg, and its output is not committed."""
+the compass and the letters of the grid, which the addon has in its own way, the paper sheet (SPEC 47), the torn edge (SPEC 49), what the addon shows live (`data-live`, a ship at its dock), and what no
+renderer reads. It needs nothing but the map.svg, and its output is not committed."""
 import argparse
 import json
 import os
@@ -117,6 +117,13 @@ def whole_lines(root):
                 drop(e)
 
 
+def without_live(root):
+    """Drops what the addon shows where it is in the game now, such as a ship, and draws by itself."""
+    for e in elements(root):
+        if e.get('data-live'):
+            drop(e)
+
+
 def one_version(root):
     """The shapes in place of what they stand for, and nothing an editor hid."""
     for e in elements(root):
@@ -193,6 +200,7 @@ def built(path):
     for i in ('ornaments.gen', 'grid.letters', 'texture'):       # the addon has the name in its header, letters of its own at the window's edges, and draws no pictures
         if (el := by_id(root, i)) is not None:
             drop(el)
+    without_live(root)
     whole_lines(root)
     one_version(root)
     data['labels'] = labels(root)

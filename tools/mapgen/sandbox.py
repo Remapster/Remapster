@@ -20,7 +20,7 @@ canvas of 2048 x 2048 px, so every position in their sandboxes is in px (SPEC 25
 converted from map units, and so is a drawing from before that. Their sandboxes also hold:
 - ximap.py (the viewer, SPEC 26), measure.py and svgedit.py (svgq's path editing) from tools/mapgen/agent/, style/
   (assets/stencils/), pinned like the skill,
-  tokens.css with the px classes only, and stencils.json, each stencil's size and anchor;
+  tokens.css with the px classes only, and stencils.json, each stencil's size and anchor, and `live` for a ship;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
   labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder;
 - features.geojson (RID boxes and markers) and the texture and height map of each extracted layer
@@ -1441,7 +1441,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
         place('style/tokens.css', LY.role_css(fh.read(), LY.without_styles(_read(had)) if os.path.exists(had) else ''))
     with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
         sizes = json.load(fh)['stencils']
-    place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px') if n in v}
+    place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px', 'live') if n in v}
                                             for k, v in sizes.items() if k != 'note' and k not in NO_STENCILS}))
     if R.draws:
         os.makedirs(os.path.join(folder, 'gallery'))

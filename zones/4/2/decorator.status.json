@@ -61,6 +61,11 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the ship at the pier taken out by hand, as remark ship-not-drawn asks"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "pending: the ship drawn at the dock by hand, as remark ships asks"
   }
  ],
  "handoff": [
@@ -137,14 +142,14 @@
    "at": "2026-12-24"
   },
   {
-   "id": "ferry-not-drawn",
-   "text": "No ship is drawn north of the pier: ships are not drawn on the map; the addon shows them live (feedback ship-not-drawn). Water shows there, and the pier is open at 994 to 1002, y 916, for the way onto the ship.",
+   "id": "ships",
+   "text": "Remark ships: the Manaclipper at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "applies_to": {
     "box": [
      980,
-     883,
-     1016,
-     918
+     880,
+     1018,
+     919
     ]
    },
    "for": [
@@ -152,7 +157,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -222,6 +227,24 @@
    },
    "outputs": {
     "decor.svg": "2eda227c426dc761e682bcbc1a3e095b479e7a8c",
+    "labels.json": "9c6c9f1492efc50da7ca86d0b282b23a3d1d5a59"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "the ship drawn at the dock by hand, as remark ships asks",
+   "inputs": {
+    "decorator.feedback.json": "0b4eb1932f142eca854a1d2842992d9c22362dc9",
+    "drawing.svg": "cb1f29555248714523d2f123dda805b03eace9c2",
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   },
+   "outputs": {
+    "decor.svg": "b5feac9a645b30ad7546079a584c4886f422ea17",
     "labels.json": "9c6c9f1492efc50da7ca86d0b282b23a3d1d5a59"
    }
   }

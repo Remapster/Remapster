@@ -17,6 +17,23 @@
    "kind": "draw",
    "text": "Six names get back the size and place they had before the drawing of 2026-12-23 (the labels.json before commit fcb3801de): both Air Travel Agency and the four cities at the docks. Every other label stays where it is today. Positions in px; offsets and leader points count from the anchor, which is where a leader's dot stands. A \" / \" in a name is a line break. Keep the ids of today's labels.json.\n- Air / Travel / Agency: id agency.north, type region, anchor [1097.5, 896], offset [0, 0], align center, valign middle\n- Air / Travel / Agency: id agency.south, type region, anchor [1097.5, 1152], offset [0, 0], align center, valign middle\n- San d'Oria: id dock.sandoria, type place, anchor [994, 600], offset [0, 0], align center, valign middle, rotate -90\n- Kazham: id dock.kazham, type place, anchor [1194, 640], offset [0, 0], align center, valign middle, rotate -90\n- Bastok: id dock.bastok, type place, anchor [990, 1433], offset [0, 0], align center, valign middle, rotate -90\n- Windurst: id dock.windurst, type place, anchor [1194, 1440], offset [0, 0], align center, valign middle, rotate -90\nEach place was tried on today's drawing. The names of the cities on the water of the docks, in the type of a place and not of a water name, are meant, and this goes before N-06 and N-08.",
    "why": "Spalose, 2026-12-26, on the label sweep (Port Jeuno): \"After, with the Air Travel and City Names from Before\" After is today's map."
+  },
+  {
+   "id": "ships",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "Four airships lie at their docks on the map: the stencil ship-airship with data-live=\"ship\", on landmarks, in its true size. `ship.sandoria` in H-5, its middle at px 998.4, 649.6, turned 180 degrees; `ship.kazham` in I-5, its middle at px 1203.2, 649.6, turned 180 degrees; `ship.bastok` in H-11, its middle at px 992, 1398.4, turned 0 degrees; `ship.windurst` in I-11, its middle at px 1196.8, 1398.4, turned 0 degrees. Place and direction are read in the game. Keep them as they are, and draw no gangway or outline beside them. The addon leaves out what has this mark and shows ships live (L-01). Akaden wants the four names of the docks wholly on the decks, so that the stern line crosses no letter (2026-12-27). So they stand along their ships at the same place on each, the middle of the name 15 px from the middle of the ship towards the stern: San d'Oria at [996, 635], Kazham at [1194, 635], Bastok at [990, 1414] and Windurst at [1194, 1415]. For these places that goes before remark labels-larger-again, which still gives their size, type and direction.",
+   "why": "asked for by Akaden, 2026-12-27: a picture of the map is to show the ship at its dock, and the addon shows the ship where it is in the game",
+   "applies_to": {
+    "box": [
+     222.4,
+     136.8,
+     326.4,
+     375.2
+    ]
+   },
+   "units": "map"
   }
  ]
 }

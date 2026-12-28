@@ -589,6 +589,15 @@ class Parts(Drive):
         self.shot('stencil-new')
         t = js('itemsOf(tab.state).filter(i => i.attrs.href === "#rm-tower" && i.id.startsWith("hand."))')
         self.ok(f'two towers: {t[0]["id"]}', len(t) == 2 and js('itemsOf(tab.state).length') == n + 2)
+        self.button('Ferry')
+        b.click(self.at('[250, 1850]'))
+        self.button('Tower')                       # the steps after this one use the last stencil again
+        b.key('v')
+        self.ship = js('itemsOf(tab.state).find(i => i.attrs.href === "#rm-ship-ferry").id')
+        js(f"commit(tab, setItem(tab.state, '{self.ship}', i => writeUse(i, {{ ...formOf(i).use, turn: 90 }})), [])")
+        self.quiet_frame()
+        self.shot('ship')
+        self.ok('a ship has the mark that the addon shows it live, also when it is turned', js(f"item(tab, '{self.ship}').attrs['data-live']") == 'ship' and 'rotate' in js(f"item(tab, '{self.ship}').attrs.transform"))
         b.key('p')
         js("keepLast({kind: 'pond'}); panelSync()")
         corners = ['[400, 1700]', '[700, 1680]', '[740, 1800]', '[420, 1820]']
@@ -655,7 +664,11 @@ class Parts(Drive):
         with open(os.path.join(self.repo, 'zones/104/0/decor.svg'), encoding='utf-8') as fh:
             text = fh.read()
         hand = re.findall(r'<[^>]*data-by-hand="1"[^>]*>', text)
-        self.ok(f'{len(hand)} by hand in the file', len(hand) == 6 and all(re.search(r' id="([^"]+)"', h)[1] in want for h in hand))
+        self.ok(f'{len(hand)} by hand in the file', len(hand) == 7 and all(re.search(r' id="([^"]+)"', h)[1] in want for h in hand))
+        with open(os.path.join(self.repo, 'zones/104/0/map.svg'), encoding='utf-8') as fh:
+            shown = fh.read()
+        mark = re.compile(f'<use (?=[^>]*id="{self.ship}")(?=[^>]*data-live="ship")')
+        self.ok('the ship is on the map, and its mark is in both files', bool(mark.search(text)) and bool(mark.search(shown)))
         diff = subprocess.run(['git', '-C', self.repo, 'diff', '--numstat', '--', 'zones/104/0/decor.svg'], stdout=subprocess.PIPE, encoding='utf-8').stdout.split()
         self.ok(f'the other lines are as they were: {diff[:2]}', int(diff[1]) <= 3)
 
