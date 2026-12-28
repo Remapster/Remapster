@@ -159,6 +159,8 @@ The drawbridge of Port Bastok is on the maps as it stands in the game: when it g
 
 **Lifts** are on the maps where their platform is. It is solid when it is within 2 yalms of your height, and from 5 yalms on only its trace is left. On another map of the zone than yours, the height of the ground there counts, `floors` in the pack. While the platform moves it has an arrow, up or down. Both are pictures of the theme, as sharp as the walls in the way of a ship. The height comes from the object that the game draws, which has to be of the class of lifts (`client::lift`). Without that class there are no lifts, and chat says so. The place comes from the pack, as the game's table can have the wrong one.
 
+**Gates** close their way on the maps while they do so in the game: the boulder of Kuftal Tunnel and eight Brass Doors of Castle Oztroja. A closed one is a bar from wall to wall, at least 3 pixels thick. While the way is free it draws back to one end until a fifth is left, in as many seconds as the pack says. The game knows a gate only near you, on our test server within 50 yalms. Farther away its place has a mark in dashes instead, which says that there is a gate and that nobody knows how it stands. A map of another zone than yours has neither. Both are pictures of the theme, as sharp as the walls.
+
 **The bridge** (`core/src/moving.rs`) moves by the clock, as its door only tells the state: it waits 0.45 seconds and then turns evenly up to 45 degrees in 5.1, as measured in the game. The picture is the map's own. Each half is drawn back towards its end, as far as it gets shorter from above, and what shows between them is the ground from one grid cell further west. So it fits every theme.
 
 ## Turning and the view cone

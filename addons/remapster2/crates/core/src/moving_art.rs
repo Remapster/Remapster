@@ -1,12 +1,13 @@
-//! The pictures of what moves on a map: ships, the platforms of lifts and their arrows. They are as sharp as the tiles beside them,
-//! so they are drawn anew when those have another level, and have a small sheet of their own. Until that is there, the ones from
-//! before show in the new size.
+//! The pictures of what moves on a map: ships, the platforms of lifts and their arrows, gates. They are as sharp as the tiles beside
+//! them, so they are drawn anew when those have another level, and have a small sheet of their own. Until that is there, the ones
+//! from before show in the new size.
 use crate::{
     draw::{Argb, Pixels, Tex, Upload},
     map_look::Tone,
     moving::On,
     sheet::{Pictures, Sheet},
     theme::Theme,
+    view::View,
     widget::Widget,
     work::{Art, ArtRequest, OnSheet},
 };
@@ -24,10 +25,24 @@ pub enum Part {
     Platform,
     RoundPlatform,
     LiftArrow,
+    Gate,
+    GateUnknown,
 }
 
 /// The files, in the order of `Part`.
-const FILES: [&str; 6] = ["ship-airship", "ship-ferry", "ship-manaclipper", "platform", "platform-round", "lift-arrow"];
+const FILES: [&str; 8] = [
+    "ship-airship",
+    "ship-ferry",
+    "ship-manaclipper",
+    "platform",
+    "platform-round",
+    "lift-arrow",
+    "gate",
+    "gate-unknown",
+];
+
+/// The ends of a picture that a bar is made of are this share of it. What is between them can be stretched or come again.
+const END: f32 = 0.25;
 
 /// How many pixels a side of each picture has. 0: this map has no use for it.
 pub type Sizes = [u32; FILES.len()];
@@ -109,5 +124,28 @@ impl MovingArt {
             let by = size.map(|v| v / sizes[n] as f32);
             Pictures { list: on.list, clip: on.clip, sheet }.cut(n, middle, by, turn, color, on.mask);
         }
+    }
+
+    /// A bar `size` long and thick on the screen, of a square picture: the two ends of that, and between them the rest `times`
+    /// times. A bar shorter than the ends has the outer part of each.
+    pub fn bar(&self, on: &mut On, part: Part, [long, thick]: [f32; 2], times: usize, view: &View, color: Argb) {
+        let n = part as usize;
+        let Some(((sizes, _), sheet)) = &self.ready else { return };
+        if sizes[n] == 0 {
+            return;
+        }
+        let (side, by) = (sizes[n] as f32, thick / sizes[n] as f32);
+        let (mask, mut pictures) = (on.mask, Pictures { list: on.list, clip: on.clip, sheet });
+        let mut slice = |from, onto| pictures.slice(n, from, onto, by, view, color, mask);
+        // An end is a pixel longer than it is, for its soft edge.
+        let (out, end) = (side / 2.0 + 1.0, (END * side).min(long / by / 2.0));
+        let (edge, inner) = (long / 2.0 + by, long / 2.0 - end * by);
+        slice([-out, end + 1.0 - out], [-edge, -inner]);
+        let (rest, each) = (side * (0.5 - END), 2.0 * inner / times as f32);
+        for i in 0..if inner > 0.0 { times } else { 0 } {
+            let start = i as f32 * each - inner;
+            slice([-rest, rest], [start, start + each]);
+        }
+        slice([out - end - 1.0, out], [inner, edge]);
     }
 }

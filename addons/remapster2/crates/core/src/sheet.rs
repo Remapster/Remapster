@@ -599,9 +599,33 @@ impl Pictures<'_> {
     /// The one with this number, an `Art::Moving`, `by` times as wide and high as it is there. `mask`: what cuts it, besides `clip`.
     pub fn cut(&mut self, n: usize, middle: [f32; 2], by: [f32; 2], turn: f32, color: Argb, mask: Option<Rect>) {
         let p = self.sheet.places[n];
-        let (view, [w, h]) = (View::new([0.0; 2], middle, 1.0, turn), [p.w as f32, p.h as f32]);
-        let corners = Rect { x: p.dx, y: p.dy, w, h }.corners().map(|[x, y]| view.place([x * by[0], y * by[1]]));
-        self.masked(p, [0.0, 0.0, w, h], corners, color, mask);
+        let from = [p.dx, p.dx + p.w as f32];
+        self.slice(n, from, from.map(|x| x * by[0]), by[1], &View::new([0.0; 2], middle, 1.0, turn), color, mask);
+    }
+
+    /// What such a picture has between two places from its left to its right, `from`, in its own pixels from its middle. `view` puts
+    /// it between the places `onto`, `by` times as high.
+    #[allow(clippy::too_many_arguments)]
+    pub fn slice(
+        &mut self,
+        n: usize,
+        from: [f32; 2],
+        onto: [f32; 2],
+        by: f32,
+        view: &View,
+        color: Argb,
+        mask: Option<Rect>,
+    ) {
+        let (p, long) = (self.sheet.places[n], (onto[1] - onto[0]) / (from[1] - from[0]));
+        // Beyond its edge the sheet has other pictures.
+        let [left, right] = from.map(|x| x.clamp(p.dx, p.dx + p.w as f32));
+        if left >= right {
+            return;
+        }
+        let at = |x: f32| onto[0] + (x - from[0]) * long;
+        let whole = Rect { x: at(left), y: p.dy * by, w: at(right) - at(left), h: p.h as f32 * by };
+        let part = [left - p.dx, 0.0, right - p.dx, p.h as f32];
+        self.masked(p, part, whole.corners().map(|at| view.place(at)), color, mask);
     }
 
     /// A dot of the compass in any size up to its own, from the picture that has to shrink less.

@@ -103,6 +103,18 @@ class Pack(unittest.TestCase):
             with self.subTest(why), self.assertRaisesRegex(Stop, why):
                 self.bridge(found, **{**said, **more})
 
+    def test_a_gate(self):
+        found = {'door': '_abc', 'size': [0.5, 10], 'turn': 0.5}
+        said = {'move': None, 'size': None, 'under': None, 'seconds': None}
+        there = {'door': '_abc', 'move': 'gate', 'at': [200, 300], 'size': [8, 0.4], 'turn': 2.0708, 'seconds': 0.5}
+        self.assertEqual(self.bridge(found, **said), [there])
+        self.assertEqual(self.bridge(found, **{**said, 'size': [10, 5], 'turn': 0, 'seconds': 2.5}), [{**there, 'size': [8, 4], 'turn': 0, 'seconds': 2.5}])
+        self.assertEqual(self.bridge({**found, 'maps': [3]}, **said), [])
+        for why, more in (('does not know', {'move': 'gate'}), ('does not know', {'floors': {'1': [0]}}), ('off the map', {'x': 900}),
+                          ('no size', {'size': [7, 0]}), ('no size', {'size': [900, 1]}), ('cannot take 0 seconds', {'seconds': 0})):
+            with self.subTest(why), self.assertRaisesRegex(Stop, why):
+                self.bridge(found, **{**said, **more})
+
     def test_ships(self):
         def ships(*rows):
             self.repo.text(f'zones/7/{zonedata.MOVING}', zonedata.text(zonedata.MOVING, 7, rows))

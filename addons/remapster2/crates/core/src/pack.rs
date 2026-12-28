@@ -213,6 +213,9 @@ pub enum MoverKind {
         #[serde(default)]
         round: bool,
     },
+    /// A door, a boulder. The first of `size` is how long it lies across the way, the other how thick it is. `turn`: clockwise,
+    /// in radians. `seconds`: how long it moves.
+    Gate { turn: f32, seconds: f32 },
 }
 
 /// A lift has fewer landings on one map.
@@ -229,15 +232,17 @@ fn moving<'de, D: Deserializer<'de>>(from: D) -> Result<Vec<Mover>, D::Error> {
 impl Mover {
     fn is_sound(&self) -> bool {
         let on_map = |v: &f32| (0.0..=UNITS).contains(v);
+        let lasts = |seconds: &f32| *seconds > 0.0 && *seconds <= 60.0;
         self.at.iter().chain(&self.size).all(on_map)
             && self.size.iter().all(|v| *v > 0.0)
             && match &self.kind {
                 MoverKind::Bridge { under, arm, seconds } => {
-                    on_map(arm) && *seconds > 0.0 && *seconds <= 60.0 && under.iter().all(|v| v.abs() <= 16.0)
+                    on_map(arm) && lasts(seconds) && under.iter().all(|v| v.abs() <= 16.0)
                 }
                 MoverKind::Lift { turn, floors, .. } => {
                     turn.is_finite() && floors.len() <= FLOORS && floors.iter().all(|v| v.is_finite())
                 }
+                MoverKind::Gate { turn, seconds } => turn.is_finite() && lasts(seconds),
             }
     }
 }
@@ -445,6 +450,13 @@ mod tests {
             assert_eq!(read(&list(&lift.replacen(from, to, 1))), [], "{to}");
         }
         assert_eq!(read(&list(&lift.replacen("32", &["32"; 10].join(","), 1))), [], "more floors than there can be");
+        let gate =
+            r#"{ "door": "_4u0", "move": "gate", "at": [226, 293], "size": [5.8, 2.8], "turn": 0.5, "seconds": 2.5 }"#;
+        assert_eq!(read(&list(gate))[0].kind, MoverKind::Gate { turn: 0.5, seconds: 2.5 });
+        for (from, to) in [("0.5", "null"), ("0.5", "1e39"), ("2.5", "0"), ("2.5", "61"), ("5.8", "0"), ("226", "513")]
+        {
+            assert_eq!(read(&list(&gate.replacen(from, to, 1))), [], "{to}");
+        }
         assert_eq!(read(&list(good)), [bridge]);
         assert_eq!(read(""), [], "a pack from before");
         for (from, to) in [

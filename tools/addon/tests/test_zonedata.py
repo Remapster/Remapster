@@ -12,7 +12,7 @@ SAID = {'tooltip', 'layer', 'color', 'note'}
 MADE = {'gatherer', 'tier', 'source', 'ref', 'entity', 'map_by'}
 FIELDS = {D.MARKERS: PLACE | SAID, D.EXITS: PLACE | SAID | {'to', 'way'}, D.SEEN: {'marker', 'map', 'x', 'y', 'z', 'old_floor'},
           D.GENERATED_EXITS: PLACE - {'old_floor', 'old_x', 'old_y'} | MADE | {'to'}, D.GENERATED_MARKERS: PLACE | MADE,
-          D.MOVING: {'door', 'ship', 'move', 'size', 'under', 'seconds', 'maps', 'x', 'y', 'floors', 'round'},
+          D.MOVING: {'door', 'ship', 'move', 'size', 'turn', 'under', 'seconds', 'maps', 'x', 'y', 'floors', 'round'},
           D.GENERATED_MOVING: {'door', 'maps', 'x', 'y', 'z', 'turn', 'size', 'floors'}}
 BOX = {'scale', 'x_offset', 'y_offset', 'x1', 'x2', 'y1', 'y2', 'z1', 'z2', 'note'}
 
