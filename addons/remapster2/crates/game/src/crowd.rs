@@ -37,6 +37,9 @@ mod character {
 const ACTOR_HIDDEN: usize = 0xB2;
 /// A byte of what is drawn for the player: whether it stands on something that moves, such as a lift.
 const ACTOR_MOVED: usize = 0x5E2;
+/// Of what is drawn for a lift: its height, and the first of its two ends. `client::LIFT_HEIGHTS` has the same.
+const LIFT_HEIGHT: usize = 0x5EC;
+const LIFT_ENDS: usize = 0x5D0;
 /// Of what is drawn for a ship: east, down and north, and how it is turned. `client::SHIP_PLACES` has the same.
 const SHIP_AT: usize = 0x734;
 const SHIP_TURN: usize = 0x748;
@@ -161,16 +164,24 @@ impl Things for Table {
         }
     }
 
-    fn ship(&self, actor: usize) -> Option<[f32; 4]> {
-        // Not everything that is drawn is a ship, and this one is not checked by the game's own code. So Windows reads it, which
-        // says no where nothing is.
-        let class = client::ship()?;
-        let mut all = [0; SHIP_TURN + 4];
-        win::read_into(actor, &mut all)?;
-        let word = |at: usize| u32::from_le_bytes([0, 1, 2, 3].map(|n| all[at + n]));
-        (word(0) as usize == class)
-            .then(|| [SHIP_AT, SHIP_AT + 4, SHIP_AT + 8, SHIP_TURN].map(|at| f32::from_bits(word(at))))
+    fn lift(&self, actor: usize) -> Option<[f32; 3]> {
+        drawn_for(actor, client::lift()?, [LIFT_HEIGHT, LIFT_ENDS, LIFT_ENDS + 4])
     }
+
+    fn ship(&self, actor: usize) -> Option<[f32; 4]> {
+        drawn_for(actor, client::ship()?, [SHIP_AT, SHIP_AT + 4, SHIP_AT + 8, SHIP_TURN])
+    }
+}
+
+/// The numbers at these places of the object that is drawn for something. `None`: it is of another class.
+fn drawn_for<const N: usize>(actor: usize, class: usize, at: [usize; N]) -> Option<[f32; N]> {
+    // The game's own code does not check this one, and not everything that is drawn is a lift or a ship. So Windows reads it,
+    // which says no where nothing is.
+    let mut all = [0; SHIP_TURN + 4];
+    let all = &mut all[..at.into_iter().max()? + 4];
+    win::read_into(actor, all)?;
+    let word = |at: usize| u32::from_le_bytes([0, 1, 2, 3].map(|n| all[at + n]));
+    (word(0) as usize == class).then(|| at.map(|at| f32::from_bits(word(at))))
 }
 
 impl Game for Table {

@@ -31,7 +31,7 @@ impl Core {
         self.files = Some(files);
         self.names_of_themes = PerWidget::new(|widget| self.name_of(widget));
         self.pins.draw_again(false);
-        self.moving.picture.draw_again(false);
+        self.moving.art.draw_again(false);
         self.put_together();
         if first {
             self.ask_for_art(true);
@@ -130,7 +130,7 @@ impl Core {
             self.dress();
             // The edges of their numbers have the colour of the paper.
             self.pins.draw_again(false);
-            self.moving.picture.draw_again(false);
+            self.moving.art.draw_again(false);
             // A theme can have other pictures for these zones.
             self.ask_for_art(false);
         }
@@ -231,7 +231,7 @@ impl Core {
             self.lay_out();
             self.names.draw_again();
             self.pins.draw_again(false);
-            self.moving.picture.draw_again(false);
+            self.moving.art.draw_again(false);
         }
     }
 
@@ -243,7 +243,7 @@ impl Core {
             self.sheets.forget(files.worn.clone());
             self.names.forget();
             self.pins.draw_again(true);
-            self.moving.picture.draw_again(true);
+            self.moving.art.draw_again(true);
             self.find_places();
         }
         let Some(files) = &self.files else { return };

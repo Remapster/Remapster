@@ -649,6 +649,8 @@ struct List { UINT number, zone, count; };
 static void(__stdcall* get_crowd)(Row*, List*);
 struct Stands { char door[4]; UINT free; };
 static UINT(__stdcall* get_moving)(Stands*, UINT*);
+struct Lift { char door[4]; float height; int way; };
+static UINT(__stdcall* get_lifts)(Lift*);
 struct Ship { float east, north, up, heading; };
 static UINT(__stdcall* get_ships)(Ship*);
 static UINT(__stdcall* get_heard)(char*);
@@ -672,6 +674,7 @@ static void load() {
     action = launcher->get<decltype(action)>("standin_action");
     get_crowd = launcher->get<decltype(get_crowd)>("standin_crowd");
     get_moving = launcher->get<decltype(get_moving)>("standin_moving");
+    get_lifts = launcher->get<decltype(get_lifts)>("standin_lifts");
     get_ships = launcher->get<decltype(get_ships)>("standin_ships");
     get_heard = launcher->get<decltype(get_heard)>("standin_heard");
     scanned = launcher->get<decltype(scanned)>("standin_scanned");
@@ -1088,6 +1091,54 @@ static void test_doors() {
     frame();
 }
 
+// What the game draws for a lift, of which the DLL reads all up to the height.
+static float lift_actor[0x5F0 / 4];
+static UINT lifts_seen(Lift& first) {
+    static Lift all[8];
+    frame();
+    const UINT count = get_lifts(all);
+    first = all[0];
+    return count;
+}
+// On its way up from 2 yalms below to 10 above.
+static entity_t& add_lift() {
+    entity_t& lift = add_door(67, "@6l0", 0xB);
+    lift.Type = 4, lift.ActorPointer = (uintptr_t)lift_actor;
+    *(void**)lift_actor = in_game<void*>("lift_class");
+    lift_actor[0x5D0 / 4] = 2, lift_actor[0x5D4 / 4] = -10, lift_actor[0x5EC / 4] = -4;
+    return lift;
+}
+static void test_lifts() {
+    Lift l;
+    *own_index = ME, add(ME, "Myself", 0xD);
+    entity_t& lift = add_lift();
+    CHECK(soon([&] { return lifts_seen(l) == 1; }) && !memcmp(l.door, "@6l0", 4) && l.height == 4 && l.way == 1, "a lift on its way up: %.0f %d", l.height, l.way);
+    lift_actor[0x5EC / 4] = -10;
+    CHECK(lifts_seen(l) == 1 && l.height == 10 && l.way == 0, "at its end");
+    lift.Status = 0xA;
+    CHECK(lifts_seen(l) == 1 && l.way == -1, "and down again");
+    *(void**)lift_actor = in_game<void*>("ship_class");
+    CHECK(lifts_seen(l) == 0, "a ship is drawn for it");
+    *(void**)lift_actor = in_game<void*>("lift_class");
+    for (uintptr_t bad : {(uintptr_t)0, (uintptr_t)1, (uintptr_t)0xDEADBEEF, (uintptr_t)-8}) {
+        lift.ActorPointer = bad;
+        CHECK(lifts_seen(l) == 0, "drawn at the address %08x, where nothing is", UINT(bad));
+    }
+    lift.ActorPointer = (uintptr_t)lift_actor;
+    for (UINT bad : {0u, 9u, 0xCu, ~0u}) {
+        lift.Status = bad;
+        CHECK(lifts_seen(l) == 0, "the status %x", bad);
+    }
+    lift.Status = 0xA;
+    for (float bad : {NAN, INFINITY, -1e30f}) for (int at : {0x5D0, 0x5EC}) {
+        const float good = std::exchange(lift_actor[at / 4], bad);
+        CHECK(lifts_seen(l) == 0, "%f at %x", bad, at);
+        lift_actor[at / 4] = good;
+    }
+    CHECK(lifts_seen(l) == 1, "and there again");
+    clear_people();
+    frame();
+}
 // What the game draws for a ship, of which the DLL reads all up to the direction.
 static float ship_actor[0x74C / 4];
 static UINT ships_seen(Ship& first) {
@@ -2201,10 +2252,11 @@ static void test_unknown_game() {
     for (auto& line : launcher->chat) lines += line.find("no widescan") != std::string::npos;
     CHECK(lines == 1 && !can_scan(), "nor a widescan, which it says once too: %d", lines);
     lines = 0;
-    for (auto& line : launcher->chat) lines += line.find("no ships") != std::string::npos;
+    for (auto& line : launcher->chat) lines += line.find("no lifts") != std::string::npos || line.find("no ships") != std::string::npos;
+    Lift lift;
     Ship ship;
-    add_ship(), frames_of(60);
-    CHECK(lines == 1 && ships_seen(ship) == 0, "nor a ship, also said once: %d", lines);
+    add_lift(), add_ship(), frames_of(60);
+    CHECK(lines == 2 && lifts_seen(lift) + ships_seen(ship) == 0, "nor lifts and ships, each also said once: %d", lines);
     BYTE* c = make_compass(0x100);
     launcher->chat.clear(), frames_of(3);
     CHECK(!can_hide() && launcher->chat.empty(), "nor can the game's compass be hidden");
@@ -2270,6 +2322,7 @@ int main(int argc, char** argv) {
     test_commands();
     test_people();
     test_doors();
+    test_lifts();
     test_ships();
     test_target();
     test_event();

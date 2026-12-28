@@ -42,8 +42,8 @@ pub enum Art {
     None,
     /// `icons/<name>.svg`, drawn `size` pixels wide and high. `on_map`: in the colours of what lies on the maps.
     Icon { name: String, size: u32, on_map: bool },
-    /// A ship: `icons/<name>.svg`, drawn as an icon on the maps, but only the part of it that is not empty.
-    Ship { name: String, size: u32 },
+    /// Of what moves on the maps: `icons/<name>.svg`, drawn as an icon on the maps, but only the part of it that is not empty.
+    Moving { name: String, size: u32 },
     /// The picture of a marker: `icons/<name>.svg`, drawn as an icon is, or `icons/<name>.png`, pixel for pixel. A large PNG is
     /// drawn at half its size, unless `whole`. `scale`: what a PNG is drawn at by that size; `size` has it already. `plate`: what lies
     /// under it, and how large that is by the longer side of the picture.
@@ -191,7 +191,7 @@ pub struct OnSheet {
     pub h: u32,
     /// Text only: from the start of the line on its base line to the picture's top left corner, and the width to the next
     /// text on the same line. Of a marker: how far its plate goes beyond it on each side.
-    /// Of a ship: from its middle to the picture's top left corner.
+    /// Of `Art::Moving`: from its middle to the picture's top left corner.
     pub dx: f32,
     pub dy: f32,
     pub advance: f32,
@@ -208,8 +208,8 @@ pub struct Wanted {
     pub labels: Arc<ArtRequest>,
     /// The pictures of the pins, as with `labels`.
     pub pin_art: Arc<ArtRequest>,
-    /// The picture of the ships on the map that shows, as with `labels`.
-    pub ship_art: Arc<ArtRequest>,
+    /// The pictures of what moves on the map that shows, as with `labels`.
+    pub moving_art: Arc<ArtRequest>,
     /// What the player did with the pins, in its order, and is not known to be in the file. The same number with something else is the
     /// same change grown larger.
     pub pins: Arc<Vec<Change>>,
@@ -282,7 +282,7 @@ pub enum Done {
         sheet: Pixels,
         places: Vec<OnSheet>,
     },
-    ShipArt {
+    MovingArt {
         version: u32,
         sheet: Pixels,
         places: Vec<OnSheet>,

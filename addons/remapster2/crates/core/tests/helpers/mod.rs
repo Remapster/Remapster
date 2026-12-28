@@ -102,9 +102,13 @@ fn index_of(tones: &str) -> Done {
 /// On 9-0, from 170 to 230 down the map. It takes five seconds.
 const BRIDGE: &str = r#"{ "door": "_9ab", "move": "bridge", "at": [256, 200], "size": [20, 60], "under": [-1, 0], "arm": 40, "seconds": 5 }"#;
 
+/// Beside it, and turned a little. The ground there is 10 yalms up.
+const LIFT: &str =
+    r#"{ "door": "@9ab", "move": "lift", "at": [276, 206], "size": [12, 8], "turn": 0.5, "floors": [10] }"#;
+
 /// How that bridge stands: whether it is down.
 pub fn bridge(down: bool) -> Moving {
-    Moving { zone: 9, doors: vec![(Door(*b"_9ab"), down)], ships: Vec::new() }
+    Moving { zone: 9, doors: vec![(Door(*b"_9ab"), down)], ..Default::default() }
 }
 
 /// From 9-0 a named way leads to 10-0 and an icon to zone 11, and from 10-0 a named way back to 9-0.
@@ -124,7 +128,11 @@ fn data(map: MapId) -> MapData {
         (9, 0) => [mark("homepoint_1", 240.0), mark("inn", 280.0), mark("unheard_of", 256.0)].join(","),
         _ => String::new(),
     };
-    let moving = if (map.zone, map.map) == (9, 0) { BRIDGE } else { "" };
+    let moving = match (map.zone, map.map) {
+        (9, 0) => [BRIDGE, LIFT].join(","),
+        (9, 1) => LIFT.replace("[10]", "[10], \"round\": true"),
+        _ => String::new(),
+    };
     let text = format!(
         r#"{{ "format": 4, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}], "moving": [{moving}], "ships": "ferry" }}"#
     );
@@ -192,7 +200,7 @@ pub struct Worker {
     paper: u32,
     papers: u8,
     pin_art: u32,
-    ship_art: u32,
+    moving_art: u32,
     /// The file of the pins: `None` until it was read for the first time. While it is no `good` nothing is written to it.
     pins: Option<Vec<Pin>>,
     pub start: Vec<Pin>,
@@ -249,10 +257,10 @@ impl Worker {
             let (sheet, places) = sheet(&wanted.pin_art);
             return Some(Done::PinArt { version: self.pin_art, sheet, places });
         }
-        if self.ship_art != wanted.ship_art.version {
-            self.ship_art = wanted.ship_art.version;
-            let (sheet, places) = sheet(&wanted.ship_art);
-            return Some(Done::ShipArt { version: self.ship_art, sheet, places });
+        if self.moving_art != wanted.moving_art.version {
+            self.moving_art = wanted.moving_art.version;
+            let (sheet, places) = sheet(&wanted.moving_art);
+            return Some(Done::MovingArt { version: self.moving_art, sheet, places });
         }
         if self.data != wanted.data {
             self.data = wanted.data;
@@ -313,13 +321,14 @@ fn sheet(request: &ArtRequest) -> (Pixels, Vec<OnSheet>) {
     for item in &request.items {
         let mut p = match item {
             Art::None => OnSheet::default(),
+            Art::Moving { name, size } => {
+                // A ship is half as wide as it is long.
+                let w = if name.starts_with("ship") { size / 2 } else { *size };
+                let [dx, dy] = [w, *size].map(|v| v as f32 / -2.0);
+                OnSheet { w, h: *size, dx, dy, ..Default::default() }
+            }
             Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
                 OnSheet { w: *size, h: *size, ..Default::default() }
-            }
-            // Half as wide as it is long, as on a real one.
-            Art::Ship { size, .. } => {
-                let [dx, dy] = [0.25, 0.5].map(|half| -half * *size as f32);
-                OnSheet { w: size / 2, h: *size, dx, dy, ..Default::default() }
             }
             Art::Text { text, size, .. } => {
                 let w = text.len() as f32 * size * 0.6;
@@ -485,6 +494,16 @@ pub fn shapes(list: &DrawList, wanted: &Wanted, of: Widget) -> Vec<(String, Rect
         _ => String::new(),
     };
     all_of(list, &wanted.art[of], Tex::Sheet(of)).into_iter().map(|(art, at, color)| (name(art), at, color)).collect()
+}
+
+/// The same of what moves on the map.
+pub fn moving_shapes(list: &DrawList, wanted: &Wanted) -> Vec<(String, Rect, Argb)> {
+    let all = all_of(list, &wanted.moving_art, Tex::Moving).into_iter();
+    all.map(|(art, at, color)| {
+        let Art::Moving { name, .. } = art else { panic!("{art:?}") };
+        (name.clone(), at, color)
+    })
+    .collect()
 }
 
 /// The letters of the names of pins and their colours, without the glow under each.

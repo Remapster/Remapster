@@ -172,7 +172,8 @@ impl Core {
             self.marks.see(id, data, &self.index);
             self.moving.see(id, data);
         }
-        let parts = moving::On { list, clip, view: &view, map, tiles: &self.tiles, mask: Some(mask) };
+        let (tiles, height, scale) = (&self.tiles, Some(now.at.height), layout.scale);
+        let parts = moving::On { list, clip, view: &view, map, tiles, mask: Some(mask), height, scale };
         let of = self.pictures_of(self.pins_of[Widget::Minimap]);
         self.moving.draw(parts, id, None, self.clock, of, theme);
         let layers = self.behaviour.layers.minimap;

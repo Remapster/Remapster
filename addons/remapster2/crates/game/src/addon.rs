@@ -241,8 +241,10 @@ pub fn look_for_people() {
     if !client::knows_widescan() {
         Line::Launcher.say("The map has no widescan: it does not know this version of the game.");
     }
-    if client::ship().is_none() {
-        Line::Launcher.say("The map shows no ships: it does not know this version of the game.");
+    for (what, class) in [("lifts", client::lift()), ("ships", client::ship())] {
+        if class.is_none() {
+            Line::Launcher.say(format!("The map shows no {what}: it does not know this version of the game."));
+        }
     }
 }
 

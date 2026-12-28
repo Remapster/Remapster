@@ -1,7 +1,7 @@
 //! What moves in the zone, and of which things the game knows now how they stand. Nothing here reads memory or asks Windows, so its
 //! tests run everywhere, as those of `people`. `crowd` has the reading.
 use crate::people::PLACES;
-use rm_core::state::{Door, Moving, Ship, World};
+use rm_core::state::{Door, Lift, Moving, Ship, World};
 use std::f32::consts::{FRAC_PI_2, TAU};
 
 /// What the game keeps about a door, a lift or a ship.
@@ -22,12 +22,17 @@ pub struct Thing {
 }
 
 const DOOR: u8 = 3;
+const LIFT: u8 = 4;
 const SHIP: u8 = 5;
 /// From `DOOR` on.
 const KINDS: [&str; 3] = ["door", "lift", "ship"];
 /// The two values of `status` that a door has when its way is free, and when it is not.
 const FREE: u32 = 8;
 const CLOSED: u32 = 9;
+/// The one that a lift has on its way to the first of its ends, and afterwards. The next one is that of the second.
+const TO_FIRST: u32 = 10;
+/// A lift that is so close to its end, in yalms, is there.
+const THERE: f32 = 0.01;
 
 impl Thing {
     /// Whether the game knows it now. What it does not know any more stays in its table as it was.
@@ -44,6 +49,22 @@ impl Thing {
             _ => return None,
         };
         (self.made == DOOR && self.is_known()).then_some(free)
+    }
+
+    /// How a lift stands.
+    fn lifts(&self, game: &impl Things) -> Option<Lift> {
+        if self.made != LIFT || !self.is_known() {
+            return None;
+        }
+        // The game counts them down.
+        let [height, ends @ ..] = game.lift(self.actor)?.map(|v| -v);
+        let to = ends.get(self.status.checked_sub(TO_FIRST)? as usize)?;
+        let far = to - height;
+        (height.abs() <= FAR && to.abs() <= FAR).then_some(Lift {
+            door: self.door,
+            height,
+            rises: (far.abs() > THERE).then_some(far > 0.0),
+        })
     }
 
     /// A ship on its way or at its dock.
@@ -64,18 +85,20 @@ impl Thing {
 pub trait Things {
     /// `None` for an empty place.
     fn thing(&self, index: u16) -> Option<Thing>;
+    /// Of what is drawn for a lift: how far down it is, and its two ends. `None`: it is no lift.
+    fn lift(&self, actor: usize) -> Option<[f32; 3]>;
     /// Of what is drawn for a ship: east, down, north and its direction, clockwise from east. `None`: it is no ship.
     fn ship(&self, actor: usize) -> Option<[f32; 4]>;
 }
 
 /// Seconds between two looks at the whole table.
 const PERIOD: f64 = 0.2;
-/// As many doors and ships as we look at in each frame. No zone has nearly as many.
+/// As many doors, lifts and ships as we look at in each frame. No zone has nearly as many.
 const MANY: usize = 500;
 /// No zone reaches as far, in yalms.
 const FAR: f32 = 10_000.0;
 
-/// Finds the doors and ships in the game's table five times a second, and says in every frame how they stand.
+/// Finds the doors, lifts and ships in the game's table five times a second, and says in every frame how they stand.
 #[derive(Default)]
 pub struct Movers {
     next: f64,
@@ -87,6 +110,7 @@ impl Movers {
     /// Once a frame. `game` has the zone and the game in it, `None` while the map is hidden, as in a cutscene.
     pub fn look(&mut self, seconds: f64, game: Option<(u16, &impl Things)>, now: &mut Moving) {
         now.doors.clear();
+        now.lifts.clear();
         now.ships.clear();
         let Some((zone, game)) = game else { return };
         if zone != now.zone {
@@ -99,12 +123,13 @@ impl Movers {
             self.next = seconds + PERIOD;
             self.places.clear();
             let all = (0..PLACES as u16).filter_map(|i| game.thing(i).map(|t| (i, t.made, t.door)));
-            self.places.extend(all.filter(|(_, made, _)| [DOOR, SHIP].contains(made)).take(MANY));
+            self.places.extend(all.filter(|(_, made, _)| (DOOR..=SHIP).contains(made)).take(MANY));
         }
         for &(index, made, door) in &self.places {
             // Something else can have come to the place since then.
             let Some(t) = game.thing(index).filter(|t| (t.made, t.door) == (made, door)) else { continue };
             now.doors.extend(t.is_free().map(|free| (door, free)));
+            now.lifts.extend(t.lifts(game));
             now.ships.extend(t.sails(game));
         }
     }
@@ -178,10 +203,45 @@ mod tests {
             self.0.get(&index).copied()
         }
 
+        /// The one with the number 1 is on its way between 2 yalms below and 10 above, 2 has numbers that are none, 3 is
+        /// all the way up, 4 is no lift.
+        fn lift(&self, actor: usize) -> Option<[f32; 3]> {
+            [[-4.0, 2.0, -10.0], [f32::NAN, 2.0, -10.0], [-10.0, 2.0, -10.0]].get(actor - 1).copied()
+        }
+
         /// The one with the number 1 lies at its dock with the bow to the north, 2 has numbers that are none, 3 is no ship.
         fn ship(&self, actor: usize) -> Option<[f32; 4]> {
             [[10.0, -5.0, 20.0, -FRAC_PI_2], [f32::NAN, 0.0, 0.0, 0.0]].get(actor - 1).copied()
         }
+    }
+
+    #[test]
+    fn a_lift_as_high_as_it_is() {
+        let (mut movers, mut now, mut port) =
+            (Movers::default(), Moving { zone: 237, ..Default::default() }, Port::default());
+        let door = Door(*b"@6l0");
+        let mut lifts = |change: fn(&mut Thing)| {
+            port.0.insert(67, Thing { made: LIFT, door, status: 0xB, ..bridge() });
+            change(port.0.get_mut(&67).unwrap());
+            movers.look(1.0, Some((237, &port)), &mut now);
+            assert_eq!((now.doors.len(), now.ships.len()), (0, 0));
+            now.lifts.clone()
+        };
+        let at = |rises: bool| [Lift { door, height: 4.0, rises: Some(rises) }];
+        assert_eq!(lifts(|_| ()), at(true));
+        assert_eq!(lifts(|t| t.status = 0xA), at(false));
+        assert_eq!(lifts(|t| t.status = 0), [], "a status that no lift has");
+        assert_eq!(lifts(|t| t.status = 0xC), []);
+        assert_eq!(lifts(|t| t.flags[1] |= 0x1000), [], "out of date");
+        assert_eq!(lifts(|t| t.actor = 0), []);
+        assert_eq!(lifts(|t| t.actor = 2), [], "no numbers");
+        assert_eq!(lifts(|t| t.actor = 4), [], "something else is drawn for it");
+        assert_eq!(lifts(|t| t.actor = 3), [Lift { door, height: 10.0, rises: None }]);
+        assert_eq!(
+            lifts(|t| (t.actor, t.status) = (3, 0xA)),
+            [Lift { door, height: 10.0, rises: Some(false) }],
+            "it starts"
+        );
     }
 
     #[test]

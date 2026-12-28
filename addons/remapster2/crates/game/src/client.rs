@@ -69,7 +69,8 @@ struct Found {
     compass: Option<usize>,
     /// The address of the global with the object that has the settings.
     settings: Option<usize>,
-    /// The address that a ship begins with.
+    /// The addresses that a lift and a ship begin with.
+    lift: Option<usize>,
     ship: Option<usize>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
@@ -88,7 +89,8 @@ fn found() -> Option<&'static Found> {
             names: find_names(&code),
             compass: find_compass(&code),
             settings: find_settings(&code),
-            ship: find_ship(&code),
+            lift: find_class(&code, MAKES_LIFT, 11, LIFT_HEIGHTS),
+            ship: find_class(&code, MAKES_SHIP, 27, SHIP_PLACES),
         });
     }
     FOUND.get()
@@ -295,20 +297,31 @@ pub fn names() -> Option<Names> {
     FOUND.get()?.names
 }
 
-// ---- Ships ----
+// ---- Lifts and ships ----
 
-/// Makes what is drawn for a ship: the object begins with the address of the functions of its class.
+/// Makes what is drawn for a lift: the object begins with the address of the functions of its class.
+const MAKES_LIFT: &str = "33 C0 68 00 00 80 3F 8B CE C7 06 ?? ?? ?? ?? 89 86 C4 05 00 00 88 86 CC 05 00 00 89 86 C8 05 00 00 \
+                          89 86 F0 05 00 00";
+/// Two of these functions, one behind the other: they give one of its two ends and its height, from the places where `crowd` reads them.
+const LIFT_HEIGHTS: &str = "8B 44 24 04 D9 84 81 D0 05 00 00 C2 04 00 90 90 D9 81 EC 05 00 00 C3";
+/// The same for a ship.
 const MAKES_SHIP: &str = "8B F1 E8 ?? ?? ?? ?? 8D 8E 7C 07 00 00 E8 ?? ?? ?? ?? 8B 44 24 08 8B CE 50 C7 06 ?? ?? ?? ?? \
                           C7 86 C4 05 00 00 00 00 00 00";
-/// Two of these functions, one behind the other: they give the places in it where `crowd` finds where it is and its direction.
+/// They give the places in it where `crowd` finds where it is and its direction.
 const SHIP_PLACES: &str = "8D 81 34 07 00 00 C3 90 90 90 90 90 90 90 90 90 8D 81 44 07 00 00 C3";
 
-fn find_ship(code: &[u8]) -> Option<usize> {
-    let ([makes], [_]) = (&find(code, MAKES_SHIP)[..], &find(code, SHIP_PLACES)[..]) else { return None };
-    number(code, makes + 27)
+/// What the objects of a class begin with, which stands so far into what makes them.
+fn find_class(code: &[u8], makes: &str, at: usize, places: &str) -> Option<usize> {
+    let ([makes], [_]) = (&find(code, makes)[..], &find(code, places)[..]) else { return None };
+    number(code, makes + at)
 }
 
-/// What the object that is drawn for a ship begins with, if this version of the game has ships as we know them.
+/// What the object that is drawn for a lift begins with, if this version of the game has lifts as we know them.
+pub fn lift() -> Option<usize> {
+    FOUND.get()?.lift
+}
+
+/// The same for a ship.
 pub fn ship() -> Option<usize> {
     FOUND.get()?.ship
 }

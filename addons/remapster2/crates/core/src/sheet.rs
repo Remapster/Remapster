@@ -585,23 +585,23 @@ impl Pictures<'_> {
         self.turned(self.sheet.place(icon as usize), middle, turn, color);
     }
 
-    /// The same in another size. `mask`: what cuts it, besides `clip`.
-    pub fn sized(&mut self, icon: Icon, middle: [f32; 2], size: f32, turn: f32, color: Argb, mask: Option<Rect>) {
+    /// The same in another size.
+    pub fn sized(&mut self, icon: Icon, middle: [f32; 2], size: f32, turn: f32, color: Argb) {
         let p = self.sheet.place(icon as usize);
         let (w, h) = (p.w as f32, p.h as f32);
         if w > 0.0 {
             let view = View::new([w / 2.0, h / 2.0], middle, size / w, turn);
             let corners = Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c));
-            self.masked(p, [0.0, 0.0, w, h], corners, color, mask);
+            self.put(p, [0.0, 0.0, w, h], corners, color);
         }
     }
 
-    /// The only picture of the sheet, an `Art::Ship`, `by` times as large as it is there.
-    pub fn ship(&mut self, middle: [f32; 2], by: f32, turn: f32, mask: Option<Rect>) {
-        let p = self.sheet.places[0];
-        let (view, [w, h]) = (View::new([-p.dx, -p.dy], middle, by, turn), [p.w as f32, p.h as f32]);
-        let corners = Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c));
-        self.masked(p, [0.0, 0.0, w, h], corners, WHITE, mask);
+    /// The one with this number, an `Art::Moving`, `by` times as wide and high as it is there. `mask`: what cuts it, besides `clip`.
+    pub fn cut(&mut self, n: usize, middle: [f32; 2], by: [f32; 2], turn: f32, color: Argb, mask: Option<Rect>) {
+        let p = self.sheet.places[n];
+        let (view, [w, h]) = (View::new([0.0; 2], middle, 1.0, turn), [p.w as f32, p.h as f32]);
+        let corners = Rect { x: p.dx, y: p.dy, w, h }.corners().map(|[x, y]| view.place([x * by[0], y * by[1]]));
+        self.masked(p, [0.0, 0.0, w, h], corners, color, mask);
     }
 
     /// A dot of the compass in any size up to its own, from the picture that has to shrink less.
@@ -609,7 +609,7 @@ impl Pictures<'_> {
         let party =
             if icon == Icon::CompassMember { self.size(icon) / self.size(Icon::CompassMonster).max(1.0) } else { 1.0 };
         let (size, second) = (size * party, Icon::ALL[icon as usize + 1].0);
-        self.sized(if size <= self.size(second) { second } else { icon }, middle, size, 0.0, color, None);
+        self.sized(if size <= self.size(second) { second } else { icon }, middle, size, 0.0, color);
     }
 
     /// How wide it is.

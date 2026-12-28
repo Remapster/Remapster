@@ -196,8 +196,6 @@ pub struct Mover {
     pub at: [f32; 2],
     /// Its width and height.
     pub size: [f32; 2],
-    /// How long it moves.
-    pub seconds: f32,
     #[serde(flatten)]
     pub kind: MoverKind,
 }
@@ -206,9 +204,19 @@ pub struct Mover {
 #[serde(tag = "move", rename_all = "lowercase")]
 pub enum MoverKind {
     /// Its two halves open from the middle of the longer side. `under`: the ground that shows then is what the map has so many
-    /// grid cells away. `arm`: how long a half is in the game.
-    Bridge { under: [f32; 2], arm: f32 },
+    /// grid cells away. `arm`: how long a half is in the game. `seconds`: how long they move.
+    Bridge { under: [f32; 2], arm: f32, seconds: f32 },
+    /// A platform. `turn`: clockwise, in radians. `floors`: how high the ground of this map is where one gets on, in yalms.
+    Lift {
+        turn: f32,
+        floors: Vec<f32>,
+        #[serde(default)]
+        round: bool,
+    },
 }
+
+/// A lift has fewer landings on one map.
+const FLOORS: usize = 10;
 
 /// The map is all there without them, so a bad list costs no more than what moves.
 fn moving<'de, D: Deserializer<'de>>(from: D) -> Result<Vec<Mover>, D::Error> {
@@ -221,12 +229,16 @@ fn moving<'de, D: Deserializer<'de>>(from: D) -> Result<Vec<Mover>, D::Error> {
 impl Mover {
     fn is_sound(&self) -> bool {
         let on_map = |v: &f32| (0.0..=UNITS).contains(v);
-        let MoverKind::Bridge { under, arm } = &self.kind;
-        self.at.iter().chain(&self.size).chain([arm]).all(on_map)
+        self.at.iter().chain(&self.size).all(on_map)
             && self.size.iter().all(|v| *v > 0.0)
-            && self.seconds > 0.0
-            && self.seconds <= 60.0
-            && under.iter().all(|v| v.abs() <= 16.0)
+            && match &self.kind {
+                MoverKind::Bridge { under, arm, seconds } => {
+                    on_map(arm) && *seconds > 0.0 && *seconds <= 60.0 && under.iter().all(|v| v.abs() <= 16.0)
+                }
+                MoverKind::Lift { turn, floors, .. } => {
+                    turn.is_finite() && floors.len() <= FLOORS && floors.iter().all(|v| v.is_finite())
+                }
+            }
     }
 }
 
@@ -423,9 +435,16 @@ mod tests {
             door: Door(*b"_6ke"),
             at: [320.0, 304.0],
             size: [10.4, 37.0],
-            seconds: 5.1,
-            kind: MoverKind::Bridge { under: [-1.0, 0.0], arm: 32.4 },
+            kind: MoverKind::Bridge { under: [-1.0, 0.0], arm: 32.4, seconds: 5.1 },
         };
+        let lift = r#"{ "door": "@3z0", "move": "lift", "at": [399, 206], "size": [4.9, 4.1], "turn": 0.5, "floors": [-1, 32] }"#;
+        let kind = |round| MoverKind::Lift { turn: 0.5, floors: vec![-1.0, 32.0], round };
+        assert_eq!(read(&list(&format!("{good}, {lift}")))[1].kind, kind(false));
+        assert_eq!(read(&list(&lift.replacen("0.5", "0.5, \"round\": true", 1)))[0].kind, kind(true));
+        for (from, to) in [("0.5", "null"), ("0.5", "1e39"), ("[-1, 32]", "7"), ("[-1, 32]", "[1e39]"), ("4.9", "-1")] {
+            assert_eq!(read(&list(&lift.replacen(from, to, 1))), [], "{to}");
+        }
+        assert_eq!(read(&list(&lift.replacen("32", &["32"; 10].join(","), 1))), [], "more floors than there can be");
         assert_eq!(read(&list(good)), [bridge]);
         assert_eq!(read(""), [], "a pack from before");
         for (from, to) in [

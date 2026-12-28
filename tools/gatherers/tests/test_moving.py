@@ -44,7 +44,7 @@ class Moving(unittest.TestCase):
             json.dump({'record': {'scale': 5, 'off_x': -256, 'off_y': -256}}, fh)
 
     def under(self, b):
-        return moving.Floors(7, self.repo).under(b)
+        return sorted(moving.Floors(7, self.repo).under(b))
 
     def test_the_floor_has_the_height_of_the_box(self):
         self.map(1)
@@ -79,16 +79,26 @@ class Moving(unittest.TestCase):
         self.assertEqual(self.under(box(x=400)), [])
         self.assertEqual(self.under(box(x=-400, north=400)), [])
 
+    def test_where_one_gets_on_a_lift(self):
+        lift = box('@abc', height=-15, size=(10, 40, 10))
+        self.map(1, rows=slice(0, 256), height=4)
+        self.map(1, level=1, rows=slice(256, None), height=20)
+        self.map(1, level=2, rows=slice(249, 250), columns=slice(249, 256), height=12)                  # a step
+        self.map(2, height=20)
+        self.map(2, level=1, rows=slice(251, 261), columns=slice(251, 261), height=1)                   # the bottom of the shaft
+        self.assertEqual(moving.entry(lift, moving.Floors(7, self.repo).under(lift))['floors'], {'1': [-20, -4], '2': [-20]})
+
     def test_the_entries(self):
         self.map(1)
-        client = Client(box('z7e1'), box('_abd'), box(x=1.23456), box('@abc', x=900))
+        client = Client(box('z7e1'), box('_abd'), box(x=1.23456), box('@abc', x=900), box('@abd'))
 
         def made(*parts):
             with open(zonedata.path(7, zonedata.MOVING, self.repo), 'w', encoding='utf-8') as fh:
                 fh.write(zonedata.text(zonedata.MOVING, 7, parts))
             return moving.made(client, 7, self.repo)
         self.assertEqual(made({'door': '_abc'}), [{'door': '_abc', 'maps': [1], 'x': 1.235, 'y': 0, 'z': -10, 'turn': 0, 'size': [10, 40]}])
-        self.assertEqual(made({'door': '@abc', 'maps': [1]})[0]['maps'], [])
+        self.assertEqual({k: v for k, v in made({'door': '@abc', 'maps': [1]})[0].items() if k in ('maps', 'floors')}, {'maps': [], 'floors': {}})
+        self.assertEqual(made({'door': '@abd'})[0]['floors'], {'1': [-10]})
         self.assertEqual(made({'ship': 'ferry'}), [])
         with self.assertRaisesRegex(SystemExit, 'zone 7: @abc lies on no drawn map'):
             made({'door': '@abc'})

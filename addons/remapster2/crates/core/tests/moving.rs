@@ -3,8 +3,9 @@
 mod helpers;
 use helpers::*;
 use rm_core::{
-    draw::{Batch, Tex},
-    state::{Action, Moving, Ship, Snapshot, World},
+    draw::{Batch, Rect, Tex, Vertex},
+    state::{Action, Door, Lift, Moving, Ship, Snapshot, World},
+    widget::Widget,
     work::{Art, MapId},
 };
 
@@ -81,7 +82,7 @@ fn it_opens_from_the_middle_and_closes_again() {
 fn ships(b: &Bridge, [u, v]: [f32; 2], wide: f32) -> Vec<([[f32; 2]; 4], bool)> {
     let at = [(u - b.corner[0]) * b.scale, (v - b.corner[1]) * b.scale];
     let list = &b.g.list;
-    let sheets = list.batches.iter().filter(|b| b.tex == Tex::Ship);
+    let sheets = list.batches.iter().filter(|b| b.tex == Tex::Moving);
     let quads = sheets.flat_map(|b| {
         let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
         corners.chunks(6).map(|q| ([0, 1, 2, 5].map(|n| [q[n].x, q[n].y]), b.mask.is_some()))
@@ -92,6 +93,94 @@ fn ships(b: &Bridge, [u, v]: [f32; 2], wide: f32) -> Vec<([[f32; 2]; 4], bool)> 
         (middle[0] - at[0]).hypot(middle[1] - at[1]) < 0.5 && (side - wide * b.scale).abs() < 0.5
     };
     quads.filter(|(q, _)| fits(q)).collect()
+}
+
+/// What is drawn of the lift: how strong its platform is, in percent, how wide and high that is in map units, and the arrow on it.
+fn lift(b: &Bridge) -> (u32, [f32; 2], usize) {
+    let all = moving_shapes(&b.g.list, &b.g.wanted);
+    let of = |name: &str| all.iter().filter(|s| s.0.starts_with(name)).collect::<Vec<_>>();
+    let platform = of("platform");
+    let ends = |least: fn(&Rect) -> f32, most: fn(&Rect) -> f32| {
+        let from = platform.iter().map(|p| least(&p.1)).fold(f32::INFINITY, f32::min);
+        let to = platform.iter().map(|p| most(&p.1)).fold(f32::NEG_INFINITY, f32::max);
+        ((to - from) / b.scale).round()
+    };
+    let strong = platform.first().map_or(0, |p| (p.2 >> 24) * 100 / 255);
+    (strong, [ends(|r| r.x, |r| r.x + r.w), ends(|r| r.y, |r| r.y + r.h)], of("lift-arrow").len())
+}
+
+fn runs(height: f32, rises: Option<bool>) -> Moving {
+    Moving { zone: 9, lifts: vec![Lift { door: Door(*b"@9ab"), height, rises }], ..Default::default() }
+}
+
+/// The corners that are drawn around the lift, seen from its middle, in map units.
+fn corners(b: &Bridge) -> Vec<[f32; 2]> {
+    let sheets = b.g.list.batches.iter().filter(|b| b.tex == Tex::Moving);
+    let all = sheets.flat_map(|of| &b.g.list.vertices[of.first as usize..(of.first + of.count) as usize]);
+    let from = |v: &Vertex| [v.x / b.scale + b.corner[0] - 276.0, v.y / b.scale + b.corner[1] - 206.0];
+    all.map(from).filter(|[x, y]| x.hypot(*y) < 8.0).collect()
+}
+
+/// It is 12 by 8 units large and turned a little. The player stands at the height 0.
+#[test]
+fn a_lift_is_solid_where_the_player_is() {
+    for full in [false, true] {
+        let mut b = Bridge::new(full, bridge(true));
+        assert_eq!(lift(&b).0, 0, "nobody knows where it is");
+        for (height, strong) in [(0.0, 100), (-2.0, 100), (3.5, 67), (5.0, 34), (10.0, 34), (-99.0, 34)] {
+            b.g.moving = runs(height, None);
+            b.g.settle(&b.now);
+            assert_eq!(lift(&b), (strong, [14.0, 13.0], 0), "{height}");
+        }
+        let top = corners(&b).into_iter().min_by(|a, b| a[1].total_cmp(&b[1])).unwrap();
+        assert!((top[0] + 3.35).abs() < 0.2 && (top[1] + 6.4).abs() < 0.2, "clockwise: {top:?}");
+        for (up, tip) in [(true, -1.0), (false, 1.0)] {
+            b.g.moving = runs(10.0, Some(up));
+            b.g.frame(&b.now);
+            assert_eq!(lift(&b).2, 1, "it moves");
+            // The arrow comes last, and begins with a corner at its tip.
+            let all = corners(&b);
+            assert_eq!(all[all.len() - 6][1].signum(), tip, "up: {up}");
+        }
+        b.now.at.height = 9.0;
+        b.g.frame(&b.now);
+        assert_eq!(lift(&b).0, 100, "the player is up there too");
+        b.g.moving.lifts.clear();
+        assert_eq!(lift(b.after(0.9)).0, 100, "for a moment it stays");
+        assert_eq!(lift(b.after(0.2)).0, 0);
+    }
+}
+
+/// The ground beside it is 10 yalms up on the map 1, and the player stands at the height 0.
+#[test]
+fn on_another_map_a_lift_is_solid_at_the_ground_of_that_map() {
+    let mut b = Bridge::new(true, runs(10.0, None));
+    let strong = |b: &mut Bridge| {
+        (0..60).for_each(|_| {
+            b.now.number += 1;
+            b.g.frame(&b.now);
+        });
+        lift(b).0
+    };
+    assert_eq!(strong(&mut b), 34);
+    b.g.core.act(Action::Go(MapId { zone: 9, map: 1 }));
+    assert_eq!(strong(&mut b), 100);
+    assert_eq!(moving_shapes(&b.g.list, &b.g.wanted)[0].0, "platform-round");
+    b.g.moving = runs(0.0, None);
+    assert_eq!(strong(&mut b), 34);
+    // The player goes there while the full map is open, and the minimap has not seen it.
+    b.now.map = Some(1);
+    assert_eq!(strong(&mut b), 100, "the player's map now");
+    b.g.core.act(Action::Go(MapId { zone: 9, map: 0 }));
+    assert_eq!(strong(&mut b), 34, "from the map 1");
+}
+
+#[test]
+fn without_the_minimap_a_lift_is_as_solid() {
+    let mut b = Bridge::new(true, runs(10.0, None));
+    b.g.core.act(Action::ToggleWidget(Widget::Minimap));
+    b.after(1.0);
+    assert_eq!(lift(&b).0, 34);
 }
 
 /// The picture of a ferry is 62 yalms long, which are 31 units there, and in these tests half as wide.
@@ -130,23 +219,48 @@ fn a_ship_is_as_sharp_as_the_map() {
         let mut ship = Ship { at: World { east: 2000.0, north: 112.0, height: 3.0 }, heading: 0.0 };
         b.g.moving.ships = vec![ship];
         b.g.frame(&b.now);
-        assert_eq!(b.g.wanted.ship_art.version, 0, "nobody needs one so far away");
+        assert_eq!(b.g.wanted.moving_art.version, 0, "nobody needs one so far away");
         ship.at.east = 0.0;
         b.g.moving.ships = vec![ship];
         b.g.settle(&b.now);
         for closer in [vec![false; 9], vec![true; 12]].concat() {
             b.g.core.act(if closer { Action::ZoomIn } else { Action::ZoomOut });
             while b.g.frame(&b.now) {
-                assert!(b.g.list.batches.iter().any(|b| b.tex == Tex::Ship), "the last one stays until then");
+                assert!(b.g.list.batches.iter().any(|b| b.tex == Tex::Moving), "the last one stays until then");
             }
             let on_screen = 31.0 * b.g.renderer.view(&b.g.list).unwrap().2;
-            let [Art::Ship { size, .. }] = b.g.wanted.ship_art.items[..] else { panic!("no ship") };
+            let sizes = b.g.wanted.moving_art.items.iter().filter_map(|art| match art {
+                Art::Moving { name, size } => Some((&name[..], *size)),
+                _ => None,
+            });
+            let [("ship-ferry", size)] = sizes.collect::<Vec<_>>()[..] else { panic!("no ship") };
             assert!(sharp.contains(&(size as f32 / on_screen)), "{size} pixels for {on_screen}, full map: {full}");
         }
         b.g.core.device_lost();
         b.g.renderer.lose_everything();
         b.g.settle(&b.now);
-        assert!(b.g.list.batches.iter().any(|b| b.tex == Tex::Ship), "and it comes again");
+        assert!(b.g.list.batches.iter().any(|b| b.tex == Tex::Moving), "and it comes again");
+    }
+}
+
+#[test]
+fn a_lift_is_as_sharp_as_the_map() {
+    let mut b = Bridge::new(true, runs(0.0, None));
+    for _ in 0..12 {
+        b.g.core.act(Action::ZoomIn);
+        b.g.moving = runs(0.0, None);
+        b.g.settle(&b.now);
+        let asked = b.g.wanted.moving_art.clone();
+        b.g.moving = runs(5.0, Some(true));
+        b.g.settle(&b.now);
+        assert_eq!(b.g.wanted.moving_art.version, asked.version, "the arrow is there before it moves");
+        let scale = b.g.renderer.view(&b.g.list).unwrap().2;
+        for (picture, on_screen) in [("platform", 12.0 * scale), ("lift-arrow", (0.6 * 8.0 * scale).max(8.0))] {
+            let is_it = |art: &&Art| matches!(art, Art::Moving { name, .. } if name == picture);
+            let Some(Art::Moving { size, .. }) = asked.items.iter().find(is_it) else { panic!("no {picture}") };
+            let sharp = *size as f32 / on_screen;
+            assert!((0.8..1.7).contains(&sharp), "{picture}: {size} pixels for {on_screen}");
+        }
     }
 }
 

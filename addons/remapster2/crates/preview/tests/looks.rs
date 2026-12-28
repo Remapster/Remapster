@@ -41,11 +41,13 @@ const NAMED: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 51
     <path class=\"stroke-wall\" fill='none' stroke='#432206' stroke-width='3' d='M440 280H400V130H120V360H400V340H440'/>\
     <path class=\"fill-one_way stroke-one_way_edge\" fill='#9c2f2a' stroke='#fff3cf' d='M330 320V270H320L335 245L350 270H340V320Z'/>\
     <g id='grid' class=\"stroke-grid\" stroke='#d8d0bb' stroke-width='1.5'><path d='M0 170H512M0 305H512M190 0V512M335 0V512'/></g></svg>";
-/// A bridge over water, which goes up in the middle, with the grid over both.
+/// A bridge over water, which goes up in the middle, with the grid over both, and two lifts.
 const PORT: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path class=\"fill-water\" fill='#bcae76' d='M0 0H512V512H0Z'/>\
     <path class=\"fill-floor stroke-wall\" fill='#f5e1b1' stroke='#432206' stroke-width='1' d='M190 180H310V212H258V292H310V330H190V292H246V212H190Z'/>\
     <path class=\"stroke-grid\" stroke='#a4965f' stroke-width='1' d='M0 188H512M0 220H512M0 252H512M0 284H512M0 316H512M216 0V512M248 0V512M280 0V512'/></svg>";
-const BRIDGE: &str = r#", "moving": [{ "door": "_1br", "move": "bridge", "at": [252, 252], "size": [13, 76], "under": [-1, 0], "arm": 60, "seconds": 5.1 }], "ships": "airship" }"#;
+const BRIDGE: &str = r#", "moving": [{ "door": "_1br", "move": "bridge", "at": [252, 252], "size": [13, 76], "under": [-1, 0], "arm": 60, "seconds": 5.1 },
+    { "door": "@1la", "move": "lift", "at": [212, 196], "size": [16, 12], "turn": 0.3, "floors": [0] },
+    { "door": "@1lb", "move": "lift", "at": [252, 228], "size": [10, 10], "turn": 0, "floors": [0], "round": true }], "ships": "airship" }"#;
 const NAMES: &str = r##"{ "format": 4, "labels": [
         { "id": "a", "class": "rm-mt-exit", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 3,
           "style": { "font-size": "12px" }, "lines": [{ "text": "The Fields", "x": 80, "y": 230, "font-size": null }] },
@@ -70,7 +72,7 @@ const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
 /// begins with "named" the map with the names of its colours. "bridge" has a bridge: after four seconds it is on its way up.
-const LOOKS: [(&str, &str); 27] = [
+const LOOKS: [(&str, &str); 30] = [
     ("bridge", "--turn you --close _1br,4"),
     ("bridge-full", "--full --close _1br,9"),
     ("bridge-dark", "--turn you --theme dark-clean/dark-clean --close _1br,9"),
@@ -79,6 +81,10 @@ const LOOKS: [(&str, &str); 27] = [
     ("bridge-ship", "--turn you --ship 100,30,300"),
     ("bridge-ship-dark", "--theme dark-clean/dark-clean --ship 20,-10,30"),
     ("bridge-ship-full", "--full --ship -20,60,75 --ship 490,-60,270"),
+    // A lift that is there, and one that is up and on its way.
+    ("bridge-lift", "--turn you --lift @1la,1,0 --lift @1lb,9,-1"),
+    ("bridge-lift-full", "--full --lift @1la,9,0 --lift @1lb,1,1"),
+    ("bridge-lift-blueprint", "--full --theme blueprint/blueprint --lift @1la,9,1 --lift @1lb,1,0"),
     ("bridge-ship-blueprint", "--full --theme blueprint/blueprint --ship 20,30,200"),
     ("decks", "--full"),
     ("old-full", "--full --crowd 9 --eye 6,43"),
