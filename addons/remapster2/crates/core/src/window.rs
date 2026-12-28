@@ -294,7 +294,8 @@ impl Window {
         }
         let p = Pictures { list, clip: all, sheet };
         let mouse = content.mouse.filter(|_| !full.holding());
-        let mut c = Controls { p, sizes: &self.sizes, tool: self.sizes.tool * s, mouse, hits, tip: None };
+        let tool = self.sizes.tool * s;
+        let mut c = Controls { p, sizes: &self.sizes, tool, high: tool, mouse, hits, tip: None };
 
         let line = self.line();
         let band = (self.sizes.band * s).round();
@@ -318,6 +319,8 @@ impl Window {
         c.tool(Icon::Pin, [pin, middle], Some(Action::TogglePin), full.pinned(), word);
         c.tool(Icon::Close, [close, middle], Some(Action::CloseFull), false, Word::Close);
 
+        // In a strip without room they are close to each other.
+        c.high = tool.min(self.step);
         self.layers(&mut c, content.layers, thin);
         self.controls(&mut c, full);
         self.scan(&mut c, content.scan);
@@ -423,7 +426,9 @@ impl Window {
 struct Controls<'a> {
     p: Pictures<'a>,
     sizes: &'a theme::Window,
+    /// The size of a button, and how much of its height can be clicked.
     tool: f32,
+    high: f32,
     mouse: Option<[f32; 2]>,
     hits: &'a mut Hits,
     /// What the button under the mouse is called, and its middle.
@@ -433,11 +438,15 @@ struct Controls<'a> {
 impl Controls<'_> {
     /// Says what this one is called while the mouse is on it, though it does nothing now.
     fn name(&mut self, middle: [f32; 2], name: Word) {
-        let area = Area { middle, half: [self.tool / 2.0; 2], round: false };
+        let area = self.area(middle);
         if self.over(area) {
             self.tip = Some((name, middle));
         }
         self.hits.buttons.push(Button { does: Action::Nothing, area });
+    }
+
+    fn area(&self, middle: [f32; 2]) -> Area {
+        Area { middle, half: [self.tool / 2.0, self.high / 2.0], round: false }
     }
 
     fn over(&self, area: Area) -> bool {
@@ -447,7 +456,7 @@ impl Controls<'_> {
     /// A button of the header or the strip; paler and dead when it does nothing now. A switch that is
     /// off is paler too.
     fn tool(&mut self, icon: Icon, middle: [f32; 2], does: Option<Action>, on: bool, name: Word) {
-        let area = Area { middle, half: [self.tool / 2.0; 2], round: false };
+        let area = self.area(middle);
         let over = does.is_some() && self.over(area);
         if on || over {
             self.p.icon(Icon::Chosen, middle, 0.0, faint(WHITE, if on { 1.0 } else { self.sizes.hover }));

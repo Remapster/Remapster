@@ -32,7 +32,7 @@ impl Core {
             window.field = None;
         }
         match action {
-            // Its own scrolling leaves a list as it is. So does what a click that was already on its way does to the map under it.
+            // Its own scrolling leaves a list open.
             Action::Scroll { .. } | Action::Hold(Hold::List, _) => {
                 self.list = list;
                 if let Some(list) = &mut self.list {

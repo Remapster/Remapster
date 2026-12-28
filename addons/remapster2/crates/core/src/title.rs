@@ -31,7 +31,7 @@ pub struct Title {
     lists: [Option<Choose>; 3],
 }
 
-/// The parts that are there.
+/// Whether two lists are those of the same part, whatever region they are for.
 pub fn is_same(a: Choose, b: Choose) -> bool {
     std::mem::discriminant(&a) == std::mem::discriminant(&b)
 }

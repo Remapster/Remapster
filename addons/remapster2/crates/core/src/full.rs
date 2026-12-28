@@ -219,7 +219,8 @@ impl Full {
     /// To the player, at the same zoom. `home` is their map.
     pub fn centre(&mut self, home: Option<MapId>) {
         self.release();
-        if self.shown.is_some_and(|(shown, _)| Some(shown) != home) {
+        // Not by what shows: the line of a command in chat hides that.
+        if matches!(self.look, Look::Place(map, _) if Some(map) != home) {
             self.remember();
         }
         self.chosen = true;

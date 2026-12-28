@@ -599,6 +599,22 @@ fn the_button_puts_the_player_in_the_middle_at_every_zoom_and_nothing_jumps_afte
 }
 
 #[test]
+fn a_command_in_chat_remembers_the_map_that_its_line_hides() {
+    for menu in [false, true] {
+        let mut p = Player::new(SCREEN, 0.0, 0.0);
+        p.after(Action::Go(JEUNO));
+        p.now.menu_open = menu;
+        p.frame();
+        p.act(Action::Centre);
+        p.now.menu_open = false;
+        p.settle();
+        assert_eq!(p.view().0, HERE);
+        p.after(Action::Back);
+        assert_eq!(p.view().0, JEUNO, "{menu}");
+    }
+}
+
+#[test]
 fn a_hold_without_its_end_does_no_harm() {
     // Zoning, a menu, a key that closes it, the map switched off.
     let ends: [fn(&mut Player, bool); 4] = [
@@ -858,6 +874,22 @@ fn what_can_be_clicked_in_each_state() {
     check(&p, &[&here[..], &[Action::Back]].concat());
     p.drag(Hold::Map, p.middle(), [50.0, 0.0]);
     check(&p, &[&here[..], &[Action::Back, Action::Centre]].concat());
+}
+
+#[test]
+fn in_a_strip_without_room_no_button_lies_on_another_one() {
+    let look = PAPER.replacen("margin = 43", "margin = 300", 1);
+    assert_ne!(look, PAPER);
+    let mut p = Player::of(Game::new(&look), SCREEN, 0.0, 0.0);
+    p.after(Action::ToggleFull);
+    let strip: Vec<_> =
+        p.hits.buttons.iter().map(|b| rect(b.area)).filter(|r| r.x + r.w <= p.window().x + 1.0).collect();
+    assert!(strip.len() > 9, "{strip:?}");
+    for (n, a) in strip.iter().enumerate() {
+        for b in &strip[..n] {
+            assert!(a.x != b.x || a.y + a.h <= b.y + 1.0 || b.y + b.h <= a.y + 1.0, "{a:?} {b:?}");
+        }
+    }
 }
 
 #[test]

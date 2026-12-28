@@ -233,8 +233,9 @@ pub(super) fn leads_to(from: MapId, index: &Index, e: &pack::Exit, words: &Words
         if map == from.map {
             return words.get(Word::HereToo).into();
         }
-        let (id, word) = (MapId { zone: e.zone, map }, words.get(Word::Map));
-        return index.map_name(id, word).unwrap_or_else(|| format!("{word} {map}"));
+        // The game's number of one that is not drawn yet could be the number of another one here.
+        let name = index.map_name(MapId { zone: e.zone, map }, words.get(Word::Map));
+        return name.unwrap_or_else(|| words.get(Word::NoMap).into());
     }
     index.names.get(&e.zone).cloned().unwrap_or_else(|| format!("{} {}", words.get(Word::Zone), e.zone))
 }

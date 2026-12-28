@@ -265,7 +265,8 @@ impl Core {
                 open.drag(at, Some(now.number));
             }
             let (within, up) = window.lists();
-            let place = list::Place { theme, scale: window.scale, over: title.unwrap_or(clip), within, up };
+            let place =
+                list::Place { theme, scale: window.scale, over: title.unwrap_or(Rect { w: 0.0, ..clip }), within, up };
             open.draw(&mut Pictures { list, clip: window.all, sheet }, &place, now.mouse, &mut self.hits);
         }
         // Whoever types has to see it. The map stays under the game's menu.
