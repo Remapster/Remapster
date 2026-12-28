@@ -1,10 +1,10 @@
-# Review r1 of map 100/0, West Ronfaure
+# Review r0 of map 100/0, West Ronfaure
 
-Six of the seven findings are fixed. Open are two low ones: square ends on short walls (F003, for compose) and two loose strokes in J-12 (new). Nothing sends the map back.
+The editors' remarks on the south are followed: one cliff line closes the zone from G-11 to J-12, nothing is drawn below it, and the way to La Theine Plateau stays open. F008 is fixed. Open are two low findings: square ends on short walls (F003, for compose) and two ruined field walls that are left out though others of their size are drawn (new). Nothing sends the map back.
 
 Unsure of:
 
-- **The long field wall (I-11).** The walkable floor runs through its west end, x 1040 to 1083. In the 3D view the wall is whole there and about 6 to 8 yalms high, and the game map draws it closed. I left it closed. If people can walk through in the game, it needs a gap there, and the wall at (1201, 1424) to (1232, 1455) needs a look too.
-- **The land south of the game map's edge.** With the field wall closed, the drawing reaches this land only through the corridor to La Theine Plateau, past the zone line. The cartographer drew it because the data has walkable floor there. An editor may prefer to end the map where the game map ends.
-- **Small hills.** The game map draws them as closed ridges, ours as small outlines with gaps, since the data lets people walk over the saddles. At normal size the short lines between them look a little like dashes.
-- **Short ruined walls in the south.** The game map has only the long one. They stand in the data, and I raised none of them.
+- **The long field wall (I-11).** The walkable floor runs through its west end, x 1040 to 1083, but the heights and the game map show it closed. It stays closed. With the south left out, the strip behind it now has no way in on our map, as on the game map.
+- **The south cliff.** It runs straight over saddles that people can walk in the data. That follows the remark south-ground; a player there can go farther than the map shows.
+- **The two ruined walls.** They are at the limit of what the style guide calls small. The game map has neither, and I missed them in earlier reviews.
+- **Small hills.** The game map draws closed ridges, ours has small outlines with gaps, since the data lets people walk over the saddles.

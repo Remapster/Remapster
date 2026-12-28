@@ -149,6 +149,108 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "why": "the editors added feedback",
+   "new_remarks": [
+    "cartographer:south-ground",
+    "cartographer:south-ground-1",
+    "cartographer:south-ground-2",
+    "cartographer:south-ground-3",
+    "cartographer:south-ground-4"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "615f13512ca1b826f1d1503f25228c9a9519171e",
+      "drawing.svg": "5745522e43aac20d4130ce56db5376c8285c0f94",
+      "labels.json": "9cde54383afd3699b34b5cfe5c8d52e1a8411725",
+      "map.svg": "5dba0ddbff5d83643775f0e247fd10da3b5d654f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-10/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "short free walls end square instead of in a point"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "I-10/a4",
+       "severity": "low",
+       "category": "missing",
+       "title": "two ruined field walls are left out, though others of their size are drawn"
+      }
+     ],
+     "remarks": {
+      "cartographer:south-ground": "9f60f1db83f7",
+      "cartographer:south-ground-1": "4915332690a1",
+      "cartographer:south-ground-2": "88804327d7f1",
+      "cartographer:south-ground-3": "163c64291741",
+      "cartographer:south-ground-4": "354480e592f1"
+     }
+    }
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:south-ground",
+     "cartographer:south-ground-1",
+     "cartographer:south-ground-2",
+     "cartographer:south-ground-3",
+     "cartographer:south-ground-4"
+    ],
+    "remarks": {
+     "cartographer:south-ground": "9f60f1db83f7",
+     "cartographer:south-ground-1": "4915332690a1",
+     "cartographer:south-ground-2": "88804327d7f1",
+     "cartographer:south-ground-3": "163c64291741",
+     "cartographer:south-ground-4": "354480e592f1"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+      "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+      "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "559f5095167a0567692e58826e2cb80580adf9b0",
+      "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+      "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+      "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+      "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+      "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+     },
+     "decorator": {
+      "drawing.svg": "5745522e43aac20d4130ce56db5376c8285c0f94",
+      "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+      "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+      "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+      "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+      "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -171,6 +273,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "what": "loop 2 started: the editors added feedback; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
