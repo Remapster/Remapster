@@ -32,7 +32,12 @@ KINDS = [
     (r'remapster2-install\.txt', 'text'),
     (rf'{WINDOWER}/remapster2\.lua', 'text'),
     (rf'({WINDOWER}|plugins)/remapster2\.dll', 'dll'),
-    (r'FOLDER/licences/(LICENCES\.txt|rust-standard-library\.html)', 'text'),
+    (r'FOLDER/licences/LICENCES\.txt', 'text'),
+    (r'FOLDER/licences/rust-standard-library\.html', 'text'),
+    # Our own three, each of them: a package without one of them may not go out.
+    (r'FOLDER/licences/LICENSE\.txt', 'text'),
+    (r'FOLDER/licences/NOTICE\.txt', 'text'),
+    (r'FOLDER/licences/ART-LICENCE\.txt', 'text'),
     (r'FOLDER/maps/SHA256SUMS', 'text'),
     (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
     (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),

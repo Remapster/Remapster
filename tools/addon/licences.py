@@ -102,8 +102,12 @@ def collect(workspace, fonts):
         same.setdefault(text.strip(), []).append(f'the font {name}')
     line = '=' * 100
     parts = [
+        'Remapster is made by Akaden and Spalose. Its code is under the Apache License 2.0 (LICENSE.txt, NOTICE.txt). Its maps, markers, '
+        'paper, themes and map data are not: ART-LICENCE.txt says what you may do with them. The pictures of ships in the theme paper '
+        'are under the licence of the code.\n\n'
         'The map is drawn with the work of many others. These are their licences. Those of Rust\'s own library are in '
-        'rust-standard-library.html.\nThe DLL also has parts of Microsoft\'s C library in it, as every program made with Visual C++.',
+        'rust-standard-library.html.\nThe DLL also has parts of Microsoft\'s C library in it, as every program made with Visual C++. Those '
+        'parts belong to Microsoft and come under its terms for Visual C++, not under a licence in this file.',
         *(f'{line}\n{chr(10).join(sorted(set(who)))}\n{line}\n\n{text}' for text, who in sorted(same.items(), key=lambda t: sorted(t[1]))),
     ]
     return '\n\n'.join(parts) + '\n'
