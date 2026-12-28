@@ -2,7 +2,7 @@
 
 ## By hand, 2026-12-27
 
-The airship lies at its dock, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. Air Travel Agency moved to the other side of its leader, on two lines, since the airship lies where it stood. The rest is as before.
+The airship lies at its dock, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. Air Travel Agency moved to the other side of its leader, on three lines, since the airship lies where it stood. The rest is as before.
 
 ## Remarks
 - labels-as-before: followed. The 11 names have the places, types and leaders of the remark, to the px. The exits, Blacktea River and Shiva's Gate are untouched.
