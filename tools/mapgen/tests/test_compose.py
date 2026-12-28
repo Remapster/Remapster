@@ -452,6 +452,18 @@ class ComposeTests(unittest.TestCase):
             if text == wide:
                 self.assertEqual(xs, [40 + i for i in range(11)])
 
+    def test_a_round_wall_has_no_corners(self):
+        """9/2, 196/14, 237/0: an open arc of a wall or a building stays round: no piece of it turns by more than 6 degrees, and not 11."""
+        arc = lambda cls, x: f'<path id="{cls}" class="rm-m-{cls}" d="M{x - 14.5},70 A14.5,14.5 0 0 1 {x + 14.5},70"/>'
+        plain = PLAIN.replace(RING, RING + arc('wall_built', 80)).replace('<g id="walls">', '<g id="interiors">' + arc('room', 160) + '</g><g id="walls">')
+        root = parse(compose.build(self.repo.bundle(plain, {0: street(lambda x, y: np.zeros_like(x))}), self.repo.root))
+        for i in ('wall_built', 'room'):
+            el = by_id(root, i)
+            pts = max((ln for e in el.iter() for ln in SR.lines_of(SR.element_rings(e, compose.CURVE))), key=lambda ln: ln.length).coords
+            d = np.diff(np.asarray(pts), axis=0)
+            turn = np.degrees(np.abs(np.diff(np.unwrap(np.arctan2(d[:, 1], d[:, 0])))))
+            self.assertTrue(len(turn) > 30 and turn.max() < 6, (i, len(turn), turn.max()))
+
     def test_only_the_outline_of_the_land_becomes_a_wall(self):
         """236: decoration round land with the open outside beyond it is a natural wall; what parts two pieces of land,
         a closed shape and a line that stands alone stay."""

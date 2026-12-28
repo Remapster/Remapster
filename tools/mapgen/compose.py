@@ -179,6 +179,7 @@ WAY_SNAP = 2.5             # map units (10 px): the side of a way past an exit g
 WAY_BLEND = 6.0            # map units: over this length it moves over to where that wall ends
 PAST_GRID = 0.5            # map units: a line that ends no farther than this outside the grid ends at its outer line
 LIGHT_BORDER = 'rm-c-one_way_light'        # the class of the group in a stencil that lightens what is under it
+CURVE = 24                 # pieces of a drawn curve, 4 times as many for a full circle: with 8 a round wall had corners
 HAND_HEAD = 5.0            # map units: a hand-drawn arrowhead is no longer than this
 
 
@@ -423,7 +424,7 @@ class Drawing:
         for el in self.groups.get(group, []):
             for sub in el.iter():
                 if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES:
-                    out.append((sub, SR.lines_of(SR.element_rings(sub))))
+                    out.append((sub, SR.lines_of(SR.element_rings(sub, CURVE))))
         return out
 
     def stencils(self):
@@ -2929,7 +2930,7 @@ def drawn_lines(drawing, decor, coast, land, tapers, frame, tokens):
     for el in shapes:
         stroke = next((c[len('rm-m-'):] for c in cls_of(el) if c in ('rm-m-room', 'rm-m-room_below', 'rm-m-building')), None)
         if stroke and not any(a.get('transform') for a in (el, *el.iterancestors())):
-            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens) for i, ln in enumerate(SR.lines_of(SR.element_rings(el)))]
+            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens) for i, ln in enumerate(SR.lines_of(SR.element_rings(el, CURVE)))]
     done = J.plan(out, tokens)
     ours = {id(el) for el, _ in coast + land}
     for el in shapes:                             # rooms and buildings are drawn from their elements
