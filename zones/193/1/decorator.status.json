@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "785b99c7ef320dd0c0628ce2e8a80c7930b6552c",
+    "edges.geojson": "360d50a9e25310fa6dbbaf1b980eac4c10904090",
+    "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+    "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+    "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c",
+    "walkable.geojson": "c293e3328659eeca86ec8e33e8944e8ea1b519d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stepped-slopes",
+   "text": "The bends near the passages have rough natural steps in the rock, with lines across the climb in the texture and risers in the 3D view. By F-08 they are drawn as stairs, eight flights, though the game map shows none and the cartographer calls them a natural slope. If they should stay plain floor, remove every stair-* element.",
+   "applies_to": {
+    "box": [
+     916,
+     1150,
+     1068,
+     1274
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-arrow-shifted",
+   "text": "The stencil's anchor lies about 14 px south of the ledge, and it is turned 94 degrees instead of 90. The tunnel north of the ledge is only 16 px wide, narrower than the arrow's head; so placed, the head lies mostly on the lower floor in the wider part. The arrow still crosses the ledge from south to north, but its light border pales the walls beside the head, and its tail lies on the faded way of the passage.",
+   "applies_to": {
+    "box": [
+     846,
+     1018,
+     890,
+     1124
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-shores",
+   "text": "The shores of both pools follow the cartographer's cut in the floor, so they are more angular than the walls. The water of the north pool also fills the mouth of the east tunnel: people wade through there, so the way is open.",
+   "applies_to": {
+    "box": [
+     916,
+     356,
+     988,
+     922
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "785b99c7ef320dd0c0628ce2e8a80c7930b6552c",
+    "edges.geojson": "360d50a9e25310fa6dbbaf1b980eac4c10904090",
+    "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+    "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+    "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c",
+    "walkable.geojson": "c293e3328659eeca86ec8e33e8944e8ea1b519d0"
+   },
+   "outputs": {
+    "decor.svg": "58a789f9ec603ee629de0c30fbc4bd744dd18fee",
+    "labels.json": "f4dfa0014d43bbc36da7d3d418b8007f1a5ea5dd"
+   }
+  }
+ ]
+}

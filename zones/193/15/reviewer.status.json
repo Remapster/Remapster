@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c157b17d8ae5549d71e5237f4b3b2c0cb29bfc27",
+      "drawing.svg": "792c7f5d957b32372f9a9a68459268a16874ec8e",
+      "labels.json": "85163c9c0b970d63014d0096d578673eec4b628b",
+      "map.svg": "0cd4228e8bcdf004a2122958e005a6456ea22554"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "F-11/d4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Rock stands across the west tunnel at two spots where the map shows it open"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-4/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The climbs to 193/1 have no height tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5ab113f5c2376c78f661d2950abff9d86f8153d8",
+      "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+      "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+     },
+     "cartographer": {
+      "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+      "features.geojson": "5ab113f5c2376c78f661d2950abff9d86f8153d8",
+      "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+      "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+      "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+     },
+     "decorator": {
+      "drawing.svg": "792c7f5d957b32372f9a9a68459268a16874ec8e",
+      "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+      "features.geojson": "5ab113f5c2376c78f661d2950abff9d86f8153d8",
+      "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+      "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+      "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

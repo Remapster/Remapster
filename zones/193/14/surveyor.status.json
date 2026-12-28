@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (chamber 0.987; all floor 0.987); marked not floor, in none of these shares: 30.4 m.u.² of reached floor: chamber.ops[0] 27.1 (sills of the wall bays round the chamber and the anteroom, about 4 yalm over the floor with a sheer wall below: wall relief nobody can reach); chamber.ops[1] 4.6 (the monument in the middle of the chamber: its sloping sides and top are no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ring-gap",
+   "text": "The wall lines lack the north-east quarter of the round chamber, from about px (608,1478) to px (641,1492). The wall is there: it mirrors the south-east quarter about y = 1504 px. The pillars and wall bays give the ring its scalloped edge; the game map draws a plain circle.",
+   "applies_to": {
+    "box": [
+     151,
+     368,
+     161,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-mouth",
+   "text": "The chamber and the anteroom are open to each other through a narrow gap at about px (634,1504), roughly 6 px wide. The game map draws the same narrow neck. Leave it open; no wall line crosses it.",
+   "applies_to": {
+    "box": [
+     157,
+     374,
+     161,
+     378
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bay-sills",
+   "text": "Level 1 of the brief (P2, P3, P6 to P12) is the sills of the wall bays, about 4 yalm over the floor, marked as no floor: draw no floor-L1 for them. The strips of low floor at the outer rim of the bays in the picture lie behind the wall face, under the sills, and are not walked. The wall stands at the inner side of these strips.",
+   "applies_to": {
+    "box": [
+     144,
+     368,
+     166,
+     384
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "monument",
+   "text": "The shape in the middle of the chamber is a solid stone monument, about 10 yalm tall, with two arms to the east and a dark basin at its east foot. The trim cuts it at height -27, so the picture shows only its foot as a thin outline with floor inside. It is a landmark standing on the floor, not a room or a wall with a way in. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     149.6,
+     373.8,
+     153.9,
+     378.4
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5d1",
+   "text": "Door _5d1 of the brief, 0.5 yalm wide at px (612,1504), lies inside the monument. No wall or room outline is there, so it needs no opening. Door _5d0 at px (662,1504) is the real one, between the anteroom and the tunnel.",
+   "applies_to": {
+    "box": [
+     152,
+     375,
+     154,
+     377
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ground-kinds",
+   "text": "The chamber has a patterned stone floor and the anteroom pale smooth stone; east of door _5d0 the tunnel is rough cave rock. The straight end of the tunnel at x = 704 px is the passage to 193/15, where the data is cut, not a wall.",
+   "applies_to": {
+    "box": [
+     144,
+     368,
+     176,
+     384
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outside-markers",
+   "text": "The seven chest markers of the brief, x 819 to 1105 px, lie east of this map's floor, which ends at x = 704 px. No floor is missing for them here. The ways the game map draws faintly beyond the passage are not in this map's data either.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape the game map draws: only the domed ceilings, the upper walls, the tunnel's roof and the upper part of the monument.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   },
+   "outputs": {
+    "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc"
+   }
+  }
+ ]
+}

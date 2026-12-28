@@ -1,0 +1,124 @@
+{
+ "format": "remapster-findings/2",
+ "map": "193/15",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:13Z",
+   "reviewed": {
+    "decor.svg": "c157b17d8ae5549d71e5237f4b3b2c0cb29bfc27",
+    "drawing.svg": "792c7f5d957b32372f9a9a68459268a16874ec8e",
+    "labels.json": "85163c9c0b970d63014d0096d578673eec4b628b",
+    "map.svg": "0cd4228e8bcdf004a2122958e005a6456ea22554"
+   },
+   "coverage": {
+    "G-4": "passage to 193/1 open and fading, stair lines at the bend, walls join",
+    "H-4": "tunnel bend with stair lines, both walls run on, clean",
+    "K-3": "way to La Theine Plateau open and fading, arrow starts just past its end, label clear beside it",
+    "J-4": "tunnel with two whole walls, no gap, clean",
+    "K-4": "tunnel bend, both walls run on, clean",
+    "G-5": "tunnel loop with stair lines at its bend, walls whole",
+    "H-5": "bend with stair lines and the way east, walls whole, no gap",
+    "G-6": "passage to 193/1 at (960, 800) open and fading",
+    "H-6": "two bends with stair lines, way open through, walls whole",
+    "I-5": "chamber with its three ways open; passage to 193/1 below it fades before the chamber, so they do not read as joined",
+    "J-5": "tunnel to the chamber, both walls whole, clean",
+    "I-6": "two stair bends, passage to 193/1 open to the north",
+    "J-6": "tunnel south, both walls whole, clean",
+    "F-7": "north-west corner of the hall, walls join, clean",
+    "G-7": "north side of the hall and the tunnel mouth, open, clean",
+    "F-8": "west side of the hall, one rock column with floor all round it",
+    "G-8": "hall's east side and the way to the middle hall, open; the side chamber stands apart as in the data",
+    "H-7": "small hall with both tunnel mouths open, one rock column, clean",
+    "I-7": "east end of the small hall and the tunnel east, open, clean",
+    "H-8": "side chamber and its curved way to the middle hall, open at both ends, rock between as in the data",
+    "I-8": "north-east corner of the middle hall, wall whole",
+    "J-7": "tunnel bend with stair lines, walls join, clean",
+    "F-9": "winding tunnel between the halls, open both ends, walls whole",
+    "G-9": "south end of the upper hall and of the side chamber, closed as in the data, clean",
+    "F-10": "tunnel mouth into the west hall open, one rock column, clean",
+    "G-10": "west hall's north-east part, two rock columns, tip of the red arrow on open floor",
+    "H-9": "passage to 193/1 at (1056, 1152) open and fading, one rock column, clean",
+    "I-9": "tunnel from the middle hall to the east hall, walls whole",
+    "H-10": "north-west part of the east hall, two rock columns, clean",
+    "I-10": "tunnel mouth into the east hall open, one rock column, tip of the red arrow on open floor",
+    "H-11": "ledge of the east hall runs from wall to wall, two rock columns, shadow on the low side, clean",
+    "I-11": "red arrow crosses the ledge from high to low, passage to 193/2 open and fading",
+    "H-12": "south end of the east hall closed, one rock column, clean",
+    "I-12": "south-east corner of the east hall, walls join",
+    "G-11": "ledge of the west hall runs from wall to wall, arrow points down to the low part, two rock columns",
+    "G-12": "south end of the west hall closed, one rock column, clean",
+    "F-11": "covered way (E-08) meets the west hall with an open mouth; a rock wall is seen across it in 3D, raised for data; hall walls and ledge join",
+    "F-12": "covered way with its closed south end as in the data; a second rock wall is seen across the passage to 193/14, raised with the mouth",
+    "I-14": "rightly empty: the game map has only its title banner here, and the data has no floor; our banner stands at the top left"
+   },
+   "summary": "The map follows the data and the game map closely: all tunnels, halls, the six passages and the exit are there, open and joined, and the ledges and stair lines are in place. Open for the editors: whether people can walk through the rock at two spots of the west tunnel, and why the climbs to 193/1 have no height tone. Nothing is asked of the three roles."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "F-11/d4",
+   "box": [
+    724,
+    1428,
+    808,
+    1518
+   ],
+   "ids": [
+    "wall-tbcb15.1",
+    "wall-t5f5cb.1",
+    "floor-10"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Rock stands across the west tunnel at two spots where the map shows it open",
+   "text": "The covered way west of the west hall is drawn open to the hall near (802, 1440) and to the passage to 193/14 near (728, 1504). In 3D a closed rock wall stands across both, seen from either side: from (818, 1440) and (788, 1440), and from (740, 1504) and (712, 1504). At the same spot in the east hall, near (1118, 1440), the way is visibly open. The walkable floor runs through both rocks without a break, so they may be rock that people can walk through, but the files here do not prove it. Please check in the game or in its collision data. If people can pass, the drawing is right as it is (E-08). If they cannot, each closed spot needs a line across it. Also in: F-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-4/a4",
+   "box": [
+    916,
+    512,
+    1004,
+    640
+   ],
+   "ids": [
+    "terrain.gen.tone"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The climbs to 193/1 have no height tone",
+   "text": "The floor has the same colour, #eac883, at about -8.5 yalm by the passage at (928, 512) as in the halls at about -32. mg tone gives the main floor as -32.01 and one step as 15 yalm, so the floor above about -17 lies a full step higher, but the group terrain.gen.tone in map.svg is empty. By H-01 and H-02 these long ramps should get lighter towards their upper ends. If the tone is left out on purpose in narrow tunnels, this can be accepted. Also in: G-4, H-5, H-6, G-6, I-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

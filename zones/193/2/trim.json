@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the cave's ways and halls, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the whole cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.8,
+      336.9,
+      269.7,
+      339.1
+     ],
+     "h": [
+      31.4,
+      34.6
+     ],
+     "why": "knobs on the side of a rock pillar from floor to ceiling, 3 yalm and more over the hall: no floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272.9,
+      322.3,
+      275.1,
+      324.2
+     ],
+     "h": [
+      31.4,
+      34.6
+     ],
+     "why": "knobs on the side of the other rock pillar from floor to ceiling: no floor"
+    }
+   ]
+  }
+ ]
+}

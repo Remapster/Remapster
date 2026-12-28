@@ -1,0 +1,225 @@
+{
+ "format": "remapster-findings/2",
+ "map": "193/2",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:05Z",
+   "reviewed": {
+    "decor.svg": "a22a348e32851988acca2e2e3031438bf24301c8",
+    "drawing.svg": "e8a373cb3abb6a0d39ed15e513bbea1b4e6207da",
+    "labels.json": "a6e1ab7a661802335fab5d1900b1650c5308eccc",
+    "map.svg": "7278657ae727e2d2a7a4bd00740b03b84c102434"
+   },
+   "coverage": {
+    "H-5": "The way to 193/1 is open and fades out as on the game map, walls follow the rock; a tone seam at the passage and a ragged tone edge between the bends, see the findings.",
+    "H-6": "The bend joins the north hall with both walls whole; stair lines only where the texture has rock steps.",
+    "I-6": "North hall and the opening to the east way match data and game map; the stalagmite mound has no line, rightly, as the game map draws none.",
+    "H-7": "The way from the north hall turns south into the long hall, open all along, corners joined.",
+    "I-7": "South end of the north hall closes at its corner, no gap in the walls of the east way; a stair line and a ragged tone edge that compose made, see the findings.",
+    "J-7": "The long sloping way keeps its width and its small bumps; the drops the check lists at its foot are rock edges at the wall, no ledge.",
+    "K-7": "The double bend follows the data; stair lines on the stepped parts only.",
+    "J-8": "The way to 193/15 is open and fades out westward as on the game map; a stair line and a seam that compose made, see the findings.",
+    "H-8": "The long hall keeps its shape and its pointed south corner; the way out to the east is open.",
+    "I-8": "The bend from the hall is open at full width, walls joined.",
+    "H-9": "The fork is open to the west and to the south, both walls join at the corners.",
+    "I-9": "The lower half of the bend follows the data, no gap and no wall across.",
+    "G-9": "North-west part of the small chamber, its corner closed as in the data.",
+    "G-10": "The way to La Theine Plateau runs out south and fades; the arrow starts below its end and points south as on the game map.",
+    "H-10": "The south hall opens to the way north at full width; the tall rock pillar in H-10/c4 has no outline, see the finding.",
+    "I-10": "East side of the south hall follows the data; the pillar outline wall-1 stands where the rock does, open floor round it.",
+    "H-11": "South wall and its bump match the game map, pillar outline wall-2 is right, the label keeps clear of the hall.",
+    "I-11": "The south-east corner of the hall is closed, nothing else here."
+   },
+   "summary": "The map is clean and close to the game map: every way is open, the walls follow the rock, and the exit and both passages are right. One rock pillar in the south hall has no outline though two like it have one. The rest are small blemishes in what compose adds."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:11Z",
+   "reviewed": {
+    "decor.svg": "a22a348e32851988acca2e2e3031438bf24301c8",
+    "drawing.svg": "1dc95a9b22ac3f04464f5f78d694890dde4768f7",
+    "labels.json": "a6e1ab7a661802335fab5d1900b1650c5308eccc",
+    "map.svg": "464b30cb7f42492a919abc239f66366eb3379179"
+   },
+   "coverage": {
+    "H-10": "The third pillar now has its outline, wall-3, right on the rock; floor open all round it, nothing else moved.",
+    "I-10": "Pillar wall-1 and the east wall as before, clean.",
+    "H-11": "Pillar wall-2, the south wall and the label as before, clean.",
+    "I-11": "The corner of the hall is closed, as before.",
+    "G-9": "The corner of the small chamber as before, clean.",
+    "G-10": "The way out to La Theine Plateau is open and fades, the arrow below it as before.",
+    "H-9": "The fork is open both ways, walls unchanged.",
+    "I-9": "The bend is open at full width, unchanged.",
+    "H-5": "Unchanged: the way is open and fades out; the faint seam at y 641 (F002) and the ragged tone edge between the bends (F004) are still there.",
+    "I-6": "North hall and the east opening unchanged and clean.",
+    "I-7": "Hall and east way unchanged, walls whole; the single stair line at y 833 (F003) and the ragged tone edge near x 1215 (F004) are still there."
+   },
+   "summary": "The third rock pillar of the south hall now has its outline, and nothing else moved. Every way is open, the walls follow the rock, and the exit and both passages are right. Only three low blemishes in what compose adds are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-10/c4",
+   "box": [
+    1038,
+    1322,
+    1051,
+    1332
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The third rock pillar of the south hall has no outline",
+   "text": "At (1045, 1327) a rock column stands in the hall and the map shows plain floor. In the height map it rises from about 28 to 44.5 yalm, and in 3D (mg view 193/2 --at 1025,1345 --yaw 45 --height 30) it is a thick column people walk round, unlike the low stalagmites near it. Over 30 yalm it is about 9 by 7 px, some 20 square yalms by my estimate, so over the 9 of W-08 and as large as the two pillars drawn as wall-1 and wall-2. walkable.geojson counts it as floor, which is probably why it was missed. Right: one closed natural outline (rm-s-wall) round it, about x 1040 to 1049 and y 1323 to 1331, with its inside taken out of the floor as at the other two. No hole or pit mark. The low stalagmites stay without a line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The column is outlined as wall-3, a closed natural line, and its inside is taken out of the floor. In the height map it rises from about 28 to 44.5 yalm; the outline follows its foot, about 20 square yalms. No hole or pit mark. I measured six other mounds, four in this hall and one each in the north and middle halls: none rises over 34 yalm, so they stay without a line.",
+     "changed": [
+      "wall-3",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 is one closed natural outline right on the rock at (1045, 1327), its inside is out of the floor, and the floor is open all round it."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-5/b3",
+   "box": [
+    982,
+    636,
+    1002,
+    646
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A seam crosses the floor at both passages",
+   "text": "At y 641 the floor of the way to 193/1 changes tone in a straight edge from wall to wall. At x 1280 to 1281, y 985 to 998, a darker strip crosses the way to 193/15. E-02 asks for floor that goes on without a seam. Right: the tone runs on over the edge of the map's floor and only then fades. Also in: J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The straight tone edge at y 641 and the darker strip at x 1280 to 1281 are still in map.svg. It is for compose, no role can mend it."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "I-7/d1",
+   "box": [
+    1178,
+    830,
+    1191,
+    836
+   ],
+   "ids": [
+    "stairs-d.half0",
+    "stairs-h.half1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two stair lines on slopes without steps",
+   "text": "map.svg has two lines that decor.svg does not: stairs-d.half0 at y 832 to 834 and stairs-h.half1 at y 962, each alone between two flights. The texture shows no steps there and the decorator left these straight parts plain on purpose (handoff rock-steps); a slope without steps is plain floor (F-08). Right: no line there. Also in: J-7, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "stairs-d.half0 and stairs-h.half1 are still in map.svg and not in decor.svg. It is for compose."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "H-5/b4",
+   "box": [
+    1012,
+    662,
+    1032,
+    682
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Edges of the height tone do not reach the walls",
+   "text": "Between the first two bends the darker shade ends in a cut corner near (1029, 678) and leaves a lighter strip along the north wall near (1022, 666). In the east way the same shows at (1209 to 1223, 859 to 870). It reads as a patch on the floor. Right: a change of shade crosses the way from wall to wall in one clean line. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The shade still ends in a cut corner near (1029, 678) with a lighter strip at the north wall, and the same near (1210, 865). It is for compose."
+    }
+   ]
+  }
+ ]
+}
