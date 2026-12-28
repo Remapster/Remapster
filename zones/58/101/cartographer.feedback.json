@@ -1,0 +1,31 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "shut-door",
+   "by": "Bev",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "The corridor in the north-west ends at a shut door at about 855,770 px. There is no passage: brief.md lists one to the Main Deck there, but behind the door is only the outside of the ship. Close the corridor with a wall at the door and draw no way past it.",
+   "why": "seen in 3D on this ship, as on 220/101, where it cost an extra round; the data lists no door there and the Main Deck lies 5 yalms above",
+   "applies_to": {
+    "box": [
+     205.0,
+     180.0,
+     216.0,
+     204.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "west-flight",
+   "by": "Bev",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "The way down in the cabin is not that of 220. In this zone's data the wide stairs go down to a landing at height 4.0, about px (981, 1563) to (1076, 1626). From it one flight goes down west to a second landing at 2.93, about px (847, 1563) to (938, 1626), partly under the cabin floor, and from there steps go north into the Lower Deck. There is no flight to the east: a parapet closes the landing at x 1076 to 1084, and behind it the cabin floor (7.2) goes on. Seen from the Lower Deck: the steps climb south between two rails at x 847 and 922, about y 1535 to 1563, to the landing at 2.93; from there the west flight climbs east to the landing at 4.0, and the wide stairs go up north from it. The landing at 4.0 is closed in the east: draw the wall at x 1076 on down from y 1563 to the wall at y 1630, so that nothing looks open to the east. The landing is floor, and the way past it is the wide stairs going up north, about x 974 to 1076, y 1560 to 1520.",
+   "why": "read in the game's data and in the 3D view of this zone; mapgen's list of differences from 220 leaves out what lies nearer than 2 yalms"
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+alternate 58/101 of 220/101, layout 1
+drawing.svg   from bdaf9e3f8a30b4eb06a50cf7e96788ec2a647eeb gives 446a0193daba362e7198bc58c4469a15d12cfe5a
+decor.svg     from 20204f32e4556de3075363690cb7a520092b9134 gives 7e89b43e371d703fd65dca7126eb5c90c14af549
+labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
+--- 220/101/drawing.svg
++++ 58/101/drawing.svg
+@@ -65,14 +65,9 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" d="
+ L1217,1333
+ L1217,1537
+ L1214,1563
+-L1208,1588
+-L1199,1614
+-L1193,1630
+-L1158,1677
+-L1102,1706
+-L1076,1706
+-L1076,1632
+-L974,1632
++L1076,1563
++L1076,1630
++L974,1630
+ L974,1706
+ L948,1706
+ L892,1677
+@@ -99,12 +94,14 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" d="
+ Z
+ M974,1447
+ L974,1560
+-L981,1560
+-L981,1630
+-L1069,1630
+-L1069,1560
+ L1076,1560
+ L1076,1447
++Z
++M1076,1630
++L1193,1630
++L1158,1677
++L1102,1706
++L1076,1706
+ Z
+ "/>
+ <path id="wall-t9869f" data-layer="walls" class="rm-s-wall_built" d="
+@@ -117,28 +114,25 @@ <path id="wall-t9869f" data-layer="walls" class="rm-s-wall_built" d="
+ </g>
+ <g id="aft-cabins" data-name="Aft cabins and shop">
+ <path id="floor-3" data-layer="context" class="rm-f-floor_built" d="
+-M981,1560
+-L1017,1560
+-L1017,1630
+-L981,1630
++M974,1560
++L974,1520
++L1076,1520
++L1076,1560
+ Z
+ "/>
+-<path id="floor-4" data-layer="context" class="rm-f-floor_built" d="
+-M1069,1560
+-L1033,1560
+-L1033,1630
+-L1069,1630
+-Z
++<path id="wall-t5181b" data-layer="walls" class="rm-s-wall_built" d="
++M922,1519
++L922,1556
++L974,1556
+ "/>
+-<path id="wall-tffbd6" data-layer="walls" class="rm-s-wall_built" d="M902,1560 L981,1560"/>
+ <path id="wall-tc369d" data-layer="walls" class="rm-s-wall_built" d="
+-M974,1560
++M974,1556
+ L974,1447
+ L1076,1447
+-L1076,1560
++L1076,1630
+ "/>
+-<path id="wall-1" data-layer="walls" class="rm-s-wall_built" d="M1069,1560 L1147,1560"/>
+-<path id="wall-t87139" data-layer="walls" class="rm-s-wall_built" d="M902,1630 L1147,1630"/>
++<path id="wall-t1963d" data-layer="walls" class="rm-s-wall_built" d="M1076,1563 L1214,1563"/>
++<path id="wall-t87139" data-layer="walls" class="rm-s-wall_built" d="M857,1630 L1193,1630"/>
+ </g>
+ <g id="engine" data-name="Engine space">
+ <path id="wall-2" data-layer="walls" class="rm-s-wall_built" data-unreached="1" d="
+--- 220/101/decor.svg
++++ 58/101/decor.svg
+@@ -307,56 +307,39 @@ <g id="aft-cabins" data-name="Aft cabins and shop">
+ <g id="aft-cabins" data-name="Aft cabins and shop">
+ <circle id="post.west" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="954" cy="1541" r="10"/>
+ <circle id="post.east" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="1095" cy="1541" r="10"/>
+-<path id="counter.west" data-layer="decorations" class="rm-f-paper rm-s-decoration" d="
+-M951,1351
+-L970,1335
+-L974,1335
+-L974,1445
+-L970,1445
+-L951,1429
+-Z
+-"/>
+-<path id="counter.east" data-layer="decorations" class="rm-f-paper rm-s-decoration" d="
+-M1099,1351
+-L1080,1335
+-L1076,1335
+-L1076,1445
+-L1080,1445
+-L1099,1429
+-Z
+-"/>
+-<path id="stair.west.1" data-layer="stairs" class="rm-s-stair" d="M913,1562 L913,1628"/>
+-<path id="stair.west.2" data-layer="stairs" class="rm-s-stair" d="M918,1562 L918,1628"/>
+-<path id="stair.west.3" data-layer="stairs" class="rm-s-stair" d="M923,1562 L923,1628"/>
+-<path id="stair.west.4" data-layer="stairs" class="rm-s-stair" d="M928,1562 L928,1628"/>
+-<path id="stair.west.5" data-layer="stairs" class="rm-s-stair" d="M933,1562 L933,1628"/>
+-<path id="stair.west.6" data-layer="stairs" class="rm-s-stair" d="M938,1562 L938,1628"/>
+-<path id="stair.west.7" data-layer="stairs" class="rm-s-stair" d="M943,1562 L943,1628"/>
+-<path id="stair.west.8" data-layer="stairs" class="rm-s-stair" d="M948,1562 L948,1628"/>
+-<path id="stair.west.9" data-layer="stairs" class="rm-s-stair" d="M953,1562 L953,1628"/>
+-<path id="stair.west.10" data-layer="stairs" class="rm-s-stair" d="M958,1562 L958,1628"/>
+-<path id="stair.west.11" data-layer="stairs" class="rm-s-stair" d="M963,1562 L963,1628"/>
+-<path id="stair.west.12" data-layer="stairs" class="rm-s-stair" d="M968,1562 L968,1628"/>
+-<path id="stair.west.13" data-layer="stairs" class="rm-s-stair" d="M973,1562 L973,1628"/>
+-<path id="stair.west.14" data-layer="stairs" class="rm-s-stair" d="M978,1562 L978,1628"/>
+-<path id="stair.east.1" data-layer="stairs" class="rm-s-stair" d="M1137,1562 L1137,1628"/>
+-<path id="stair.east.2" data-layer="stairs" class="rm-s-stair" d="M1132,1562 L1132,1628"/>
+-<path id="stair.east.3" data-layer="stairs" class="rm-s-stair" d="M1127,1562 L1127,1628"/>
+-<path id="stair.east.4" data-layer="stairs" class="rm-s-stair" d="M1122,1562 L1122,1628"/>
+-<path id="stair.east.5" data-layer="stairs" class="rm-s-stair" d="M1117,1562 L1117,1628"/>
+-<path id="stair.east.6" data-layer="stairs" class="rm-s-stair" d="M1112,1562 L1112,1628"/>
+-<path id="stair.east.7" data-layer="stairs" class="rm-s-stair" d="M1107,1562 L1107,1628"/>
+-<path id="stair.east.8" data-layer="stairs" class="rm-s-stair" d="M1102,1562 L1102,1628"/>
+-<path id="stair.east.9" data-layer="stairs" class="rm-s-stair" d="M1097,1562 L1097,1628"/>
+-<path id="stair.east.10" data-layer="stairs" class="rm-s-stair" d="M1092,1562 L1092,1628"/>
+-<path id="stair.east.11" data-layer="stairs" class="rm-s-stair" d="M1087,1562 L1087,1628"/>
+-<path id="stair.east.12" data-layer="stairs" class="rm-s-stair" d="M1082,1562 L1082,1628"/>
+-<path id="stair.east.13" data-layer="stairs" class="rm-s-stair" d="M1077,1562 L1077,1628"/>
+-<path id="stair.east.14" data-layer="stairs" class="rm-s-stair" d="M1072,1562 L1072,1628"/>
++<path id="counter.shop" data-layer="decorations" class="rm-f-paper rm-s-decoration" d="
++M1079,1451
++L1102,1428
++L1214,1428
++L1214,1451
++L1104,1451
++L1104,1475
++L1079,1475
++Z
++"/>
++<path id="stair.west-foot.1" data-layer="stairs" class="rm-s-stair" d="M845,1536 L918,1536"/>
++<path id="stair.west-foot.2" data-layer="stairs" class="rm-s-stair" d="M845,1542 L918,1542"/>
++<path id="stair.west-foot.3" data-layer="stairs" class="rm-s-stair" d="M845,1548 L918,1548"/>
++<path id="stair.west-foot.4" data-layer="stairs" class="rm-s-stair" d="M845,1554 L918,1554"/>
++<path id="stair.west-foot.5" data-layer="stairs" class="rm-s-stair" d="M845,1560 L918,1560"/>
++<path id="stair.west-foot.6" data-layer="stairs" class="rm-s-stair" d="M845,1566 L918,1566"/>
++<path id="stair.west.1" data-layer="stairs" class="rm-s-stair" d="M938,1558 L938,1628"/>
++<path id="stair.west.2" data-layer="stairs" class="rm-s-stair" d="M943,1558 L943,1628"/>
++<path id="stair.west.3" data-layer="stairs" class="rm-s-stair" d="M948,1558 L948,1628"/>
++<path id="stair.west.4" data-layer="stairs" class="rm-s-stair" d="M953,1558 L953,1628"/>
++<path id="stair.west.5" data-layer="stairs" class="rm-s-stair" d="M958,1558 L958,1628"/>
++<path id="stair.west.6" data-layer="stairs" class="rm-s-stair" d="M963,1558 L963,1628"/>
++<path id="stair.west.7" data-layer="stairs" class="rm-s-stair" d="M968,1558 L968,1628"/>
++<path id="stair.west.8" data-layer="stairs" class="rm-s-stair" d="M973,1558 L973,1628"/>
++<path id="stair.west.9" data-layer="stairs" class="rm-s-stair" d="M978,1563 L978,1628"/>
++<path id="stair.wide.1" data-layer="stairs" class="rm-s-stair" d="M977,1560 L1073,1560"/>
++<path id="stair.wide.2" data-layer="stairs" class="rm-s-stair" d="M977,1554 L1073,1554"/>
++<path id="stair.wide.3" data-layer="stairs" class="rm-s-stair" d="M977,1548 L1073,1548"/>
++<path id="stair.wide.4" data-layer="stairs" class="rm-s-stair" d="M977,1542 L1073,1542"/>
++<path id="stair.wide.5" data-layer="stairs" class="rm-s-stair" d="M977,1536 L1073,1536"/>
++<path id="stair.wide.6" data-layer="stairs" class="rm-s-stair" d="M977,1530 L1073,1530"/>
+ </g>
+ <g id="engine" data-name="Engine space">
+-<path id="rope.west" data-layer="decorations" class="rm-s-decoration" d="M865,1635 L902,1635"/>
+-<path id="rope.east" data-layer="decorations" class="rm-s-decoration" d="M1147,1635 L1184,1635"/>
+ <path id="engine.pipes" data-layer="decorations" class="rm-f-paper rm-s-decoration" data-unreached="1" d="
+ M976,1641
+ L1015,1641

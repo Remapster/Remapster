@@ -1,0 +1,212 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cabins",
+   "why": "the one deck of this map: cabin, hold and engine room, all on one height",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 4.8,
+     "why": "the ceilings, their beams and the lintels of the doorways; the highest floor of the map lies at 4.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      206,
+      217,
+      230,
+      293
+     ],
+     "h": [
+      2.9,
+      4.6
+     ],
+     "why": "the tops of the crates stacked along the west side of the hold"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282,
+      217,
+      300,
+      243
+     ],
+     "h": [
+      2.9,
+      4.6
+     ],
+     "why": "the tops of the crates stacked in the north-east corner of the hold"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      175,
+      312,
+      432
+     ],
+     "h": [
+      5.2,
+      7.4
+     ],
+     "why": "the upper sides of beams, lintels and wall tops above the ceilings of the cabins; no floor of this map is higher than 4.5"
+    }
+   ],
+   "tracing": {
+    "city_shortest_line_yalm": 2
+   },
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213,
+      218,
+      229.5,
+      242.5
+     ],
+     "h": [
+      2.0,
+      2.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213,
+      246,
+      229.5,
+      257.5
+     ],
+     "h": [
+      2.0,
+      2.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      207,
+      282.5,
+      216.5,
+      293
+     ],
+     "h": [
+      2.0,
+      2.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      283,
+      218,
+      299,
+      242.5
+     ],
+     "h": [
+      2.0,
+      2.4
+     ]
+    }
+   ]
+  },
+  {
+   "name": "under-crates",
+   "why": "the hold's floor under its three stacks of crates, which cabins shows with the crates standing",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213,
+      218,
+      229.5,
+      242.5
+     ],
+     "h": [
+      2.0,
+      2.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213,
+      246,
+      229.5,
+      257.5
+     ],
+     "h": [
+      2.0,
+      2.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      207,
+      282.5,
+      216.5,
+      293
+     ],
+     "h": [
+      2.0,
+      2.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      283,
+      218,
+      299,
+      242.5
+     ],
+     "h": [
+      2.0,
+      2.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 4.8,
+     "why": "the ceilings and beams, as in cabins"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:206",
+      "0:207",
+      "0:208"
+     ],
+     "why": "the three stacks of crates (cubu001 to cubu003), solid boxes standing on the floor of the hold"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "rope01",
+      "rope02",
+      "rope03"
+     ],
+     "why": "the ropes that tie the crates down"
+    }
+   ]
+  }
+ ]
+}
