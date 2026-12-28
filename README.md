@@ -45,3 +45,17 @@ Then `//lua load remapster` in the game, and `//map help`.
 1. Unload the addon and move the repository out of Windower's `addons` folder, if it is there. A folder `addons\Remapster` is in the link's way: Windows does not tell upper from lower case.
 2. Make the link.
 3. Take your settings along by hand: copy `data/settings.xml` from the old addon folder to `addons/remapster/data/settings.xml`. git ignores the file, so a pull does not move it. Without it the addon starts with its defaults and asks you to agree again.
+
+## Licences
+
+Remapster is made by Akaden and Spalose.
+
+| what | licence |
+|---|---|
+| the code: all scripts and programs, with the examples that mapgen works from (`assets/examples`, `assets/style`) and the stencils, ornaments and the torn edge that it draws with (`assets/stencils`, `assets/ornaments`, `assets/edge`) | [Apache License 2.0](LICENSE). Whoever passes it on, changed or not, passes on [`NOTICE`](NOTICE) too, which names the project |
+| the art: the maps, the markers, the paper, the themes, and the map data in `zones/` and `addons/remapster/metadata` | [the licence of the art](ART-LICENCE.md). All rights stay with Akaden and Spalose. Screenshots, streams and videos of the game with the map in them need no permission |
+| the work of others: fonts, crates, libraries, code that says so in the file | their own. For mapgen they are in [`THIRD_PARTY.md`](tools/mapgen/THIRD_PARTY.md). The packages of `remapster2` have those of all that is built into the DLL |
+
+Anyone may publish a changed version of the addon. It may not have our art or our map data in it unless Akaden or Spalose said yes.
+
+Remapster is not made or approved by Square Enix. FINAL FANTASY XI is a trademark of Square Enix. Use Remapster at your own risk.

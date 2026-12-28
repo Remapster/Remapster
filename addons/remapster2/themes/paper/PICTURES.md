@@ -98,3 +98,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 ## The markers
 
 Home points, shops and the like are PNG files. Their names say what they are, and `markers.toml` in the folder `data` of the addon has the name that players see for each.
+
+## Who made them
+
+All markers, and the templates of the hand-drawn Remapster maps, are custom-made. Spalose drew nearly all of them, and Akaden a very few. The old paper under the maps is one of these templates. Both editors may do with them whatever they want. What you may do with them is in `ART-LICENCE.txt`, in the folder `licences` of the addon.

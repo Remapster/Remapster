@@ -47,6 +47,10 @@ def build_maps():
     return packed, count
 
 
+# {name in the packages: ours in the repository}. The first is the Apache License, word for word.
+OURS = {'LICENSE.txt': 'LICENSE', 'NOTICE.txt': 'NOTICE', 'ART-LICENCE.txt': 'ART-LICENCE.md'}
+
+
 def lines_of_windows(text):
     return text.replace('\r\n', '\n').replace('\n', '\r\n').encode()
 
@@ -102,7 +106,8 @@ def main(argv=None):
     # is in the DLL.
     data = of_commit(commit, 'data') | {f'data/{path}': b for path, b in of_commit(commit, 'themes').items() if leaks.ships(path)}
     fonts = [(os.path.basename(p).removesuffix('-OFL.txt'), b.decode()) for p, b in data.items() if p.endswith('-OFL.txt')]
-    legal = {'LICENCES.txt': lines_of_windows(licences.collect(WORKSPACE, fonts)), 'rust-standard-library.html': licences.of_rust(WORKSPACE)}
+    legal = {name: lines_of_windows(git('cat-file', 'blob', f'{commit}:{path}').decode()) for name, path in OURS.items()}
+    legal |= {'LICENCES.txt': lines_of_windows(licences.collect(WORKSPACE, fonts)), 'rust-standard-library.html': licences.of_rust(WORKSPACE)}
     dll = build_dll(version)
     maps, count = build_maps()
     lua = of_commit(commit, 'windower')['windower/remapster2.lua']

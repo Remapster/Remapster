@@ -66,7 +66,17 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 - **Install and update are the same:** unpack over the launcher's folder. The zip has no file in the players' folder, and none in their folder `themes`, so what players made stays.
 - **An update needs a restart of the game,** as the DLL stays loaded. On Windower the Lua file and the DLL compare their versions, commit included, and chat says so.
 - **Nothing leaves that must not:** [`tools/addon/leaks.py`](../../tools/addon/leaks.py) looks into both zips, the DLL too, and there is no zip when it finds something. A new kind of file has to be added there.
-- **Licences** come from the crates' own files, by [`tools/addon/licences.py`](../../tools/addon/licences.py). A crate without one that fits stops the build.
+- **Licences** come from the crates' own files, by [`tools/addon/licences.py`](../../tools/addon/licences.py). A crate without one that fits stops the build. Our own three lie beside them, in the folder `licences`.
+
+## Licences
+
+The code of the addon is under the [Apache License 2.0](../../LICENSE). Whoever passes it on, changed or not, passes on [`NOTICE`](../../NOTICE) too, which names the project.
+
+The maps, the markers, the paper, the theme `paper` and the map data are under [the licence of the art](../../ART-LICENCE.md). **A changed version of the addon may not have them in it without permission of Akaden or Spalose.** The DLL has the theme in it as `themes/paper.zip`, so a changed version needs a theme of its own there too.
+
+The fonts and the crates keep their own licences. Microsoft's libraries for the DLL, as xwin unpacks them, never belong in git: they come under Microsoft's terms, which you accept when you run xwin.
+
+Remapster is not made or approved by Square Enix.
 
 ## Errors
 

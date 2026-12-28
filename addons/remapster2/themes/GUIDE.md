@@ -20,7 +20,7 @@ This one has two small text files and changes one colour.
 
    ```toml
    name = "moss"
-   author = "Spalose"
+   author = "Your name"
    version = "1.0"
    format = 1
    ```
@@ -416,6 +416,8 @@ If something is there several times, the nearest one counts: first the folder of
 They put it into their own folder `themes`, as it is. They do not have to unpack it or restart the game. Then they choose it in the settings, or type `//rmap theme moss`.
 
 When you change something later, write a higher `version` into `package.toml`, such as `1.1`, and make a new zip. The addon never writes over one that is there. If somebody has both zips, the newer file counts.
+
+**Whose pictures are they?** What you drew is yours. You may also put pieces of our theme `paper` into a theme for Remapster and share it, if you name us. This line in your `package.toml` is enough: `# With pieces of the theme paper of Remapster, by Akaden and Spalose.` Our pictures are not for anything else unless we say yes: `ART-LICENCE.txt` in the folder `licences` of the addon has the rules.
 
 You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB, and a `.toml` 16 KB.
 

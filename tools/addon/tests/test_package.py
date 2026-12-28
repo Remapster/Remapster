@@ -1,4 +1,5 @@
 """The packages: which licences count, and that nothing gets out that must not."""
+import hashlib
 import json
 import os
 import struct
@@ -79,6 +80,21 @@ class Licences(unittest.TestCase):
             self.assertEqual(len(licences.texts(folder, 'x', 'MIT AND Unicode-3.0', ['MIT', 'Unicode-3.0'])), 4)
 
 
+class OurOwn(unittest.TestCase):
+    def test_the_apache_license_is_word_for_word(self):
+        # As https://www.apache.org/licenses/LICENSE-2.0.txt has it. Whoever changes a word has another licence.
+        with open(os.path.join(leaks.REPO, package.OURS['LICENSE.txt']), encoding='utf-8') as fh:
+            text = fh.read()
+        self.assertEqual(hashlib.sha256(text.encode()).hexdigest(), 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
+
+    def test_who_made_it(self):
+        for path in (package.OURS['NOTICE.txt'], package.OURS['ART-LICENCE.txt']):
+            with open(os.path.join(leaks.REPO, path), encoding='utf-8') as fh:
+                text = fh.read()
+            self.assertIn('Remapster', text)
+            self.assertIn('Akaden and Spalose', text)
+
+
 def of_repository(path):
     return path.removeprefix('data/') if path.startswith('data/themes/') else path
 
@@ -96,7 +112,7 @@ class Package(unittest.TestCase):
         self.maps = {'1-2.svg.zst': packed(SVG), '1-2.json.zst': packed(b'{"a":1}'), 'index.json.zst': packed(b'{}'), 'SHA256SUMS': b'0  x\n'}
         self.sheets = {'paper-default.jpg': b'\xff\xd8\xffpaper'}
         self.maps['paper-default.jpg.zst'] = packed(self.sheets['paper-default.jpg'])
-        self.legal = {'LICENCES.txt': b'MIT\r\n', 'rust-standard-library.html': b'<p>MIT</p>'}
+        self.legal = {'LICENCES.txt': b'MIT\r\n', 'rust-standard-library.html': b'<p>MIT</p>'} | {name: b'ours\r\n' for name in package.OURS}
         self.install = {f'install/{name}.txt': b'Version VERSION\n' for name in ('windower', 'ashita')}
 
     def files(self, launcher='windower', library=None):
@@ -159,7 +175,7 @@ class Package(unittest.TestCase):
         for name, picture in [('default', b'\xff\xd8\xffmap'), ('other', self.sheets['paper-default.jpg'])]:
             self.refused('is not the paper', self.files() | {base + f'maps/paper-{name}.jpg.zst': packed(picture)})
         self.refused('is not themes/GUIDE.md of the commit', self.files() | {base + 'data/themes/GUIDE.md': b'other'})
-        for name in ['data/themes/paper/paper/icons/gear.svg', 'remapster2.lua', 'maps/1-2.svg.zst']:
+        for name in ['data/themes/paper/paper/icons/gear.svg', 'remapster2.lua', 'maps/1-2.svg.zst', *(f'licences/{n}' for n in package.OURS)]:
             files = self.files()
             del files[base + name]
             self.refused('is missing' if 'data' in name else 'nothing is like', files)
