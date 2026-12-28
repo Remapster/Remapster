@@ -260,6 +260,8 @@ They are on the map, so they have its colours: besides those above, `building`, 
 
 `platform.svg` is the platform of a lift from above, and `platform-round.svg` one that is a disc. The map draws them as large as the real one, so fill the picture. Most platforms are 5 to 8 yalms wide, four rooms in Pso'Xja 16. `lift-arrow.svg` lies on it while it moves. Draw it pointing up: the map turns it for the way down. Both can have the same colours as the ships.
 
+`gate.svg` lies across a way that is closed: a gate of a castle, or a boulder. While the way is free only a short piece of it is left. `gate-unknown.svg` is there while you are too far away for the game to know. Draw both square. The map makes them as long as the real gate: the quarters at the left and right stay as they are, and it stretches the middle of `gate.svg` and repeats that of `gate-unknown.svg`. So dashes have to fit together where the middle begins and ends. They can have the same colours as the ships.
+
 ### You, and what the camera sees
 
 `arrow.svg` is you, on both maps. Draw it pointing up: the map turns it to where your character looks. It does not have to be an arrow. A boat, a chocobo or a round face works too, as long as one can see which way is its front.

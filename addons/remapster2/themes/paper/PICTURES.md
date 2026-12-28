@@ -17,6 +17,8 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `ship-airship`, `ship-ferry`, `ship-manaclipper` | a ship, from above and as long as the picture. It points up in the picture |
 | `platform`, `platform-round` | the platform of a lift, as large as the picture |
 | `lift-arrow` | on it while it moves. It points up in the picture, and the map turns it for the way down |
+| `gate` | a gate or boulder that closes the way. The map makes it as long as the real one, see the guide |
+| `gate-unknown` | the mark for one that the game does not tell about, as it is too far away |
 | `scan` | the button of the widescan |
 | `found-npc`, `found-monster` | what a widescan found |
 | `exit`, `portal` | a way to another map |
