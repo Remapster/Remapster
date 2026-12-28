@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f845fdb0f2796b91bea6ac6121ad57df44361362",
+      "drawing.svg": "d484e19cfba9ef94f5633acd91284b23f0e33211",
+      "labels.json": "8cb3e8c3d3d7d5e2248b36f48d35a49fc68a4e1d",
+      "map.svg": "5f932b300c7fb40a4ef7208aa722cb6a5eb0861f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "O-2/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Water fades to paper and a wall thins out at the east frame"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "O-6/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Halls and tunnels are cut off by the east frame"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "C-6/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "Pale lines show dark spots where they overlap"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-6/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Grid line y 704 cuts the tall letters of Adoulin"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+      "frame.json": "62b777dce9f39bf6d631d051faa64038bcd7d0e8",
+      "walkable.geojson": "f3f1f828b9ba17c63b04e3e002dc4f5f916afd10"
+     },
+     "cartographer": {
+      "edges.geojson": "411771c5cdaf5ac6a676e6c52b54a0d6fa2e15fd",
+      "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+      "frame.json": "62b777dce9f39bf6d631d051faa64038bcd7d0e8",
+      "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+      "walkable.geojson": "f3f1f828b9ba17c63b04e3e002dc4f5f916afd10"
+     },
+     "decorator": {
+      "drawing.svg": "d484e19cfba9ef94f5633acd91284b23f0e33211",
+      "edges.geojson": "411771c5cdaf5ac6a676e6c52b54a0d6fa2e15fd",
+      "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+      "frame.json": "62b777dce9f39bf6d631d051faa64038bcd7d0e8",
+      "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+      "walkable.geojson": "f3f1f828b9ba17c63b04e3e002dc4f5f916afd10"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

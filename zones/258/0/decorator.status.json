@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d484e19cfba9ef94f5633acd91284b23f0e33211",
+    "edges.geojson": "411771c5cdaf5ac6a676e6c52b54a0d6fa2e15fd",
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "62b777dce9f39bf6d631d051faa64038bcd7d0e8",
+    "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+    "walkable.geojson": "f3f1f828b9ba17c63b04e3e002dc4f5f916afd10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channel-water",
+   "meant": true,
+   "text": "The channels beside the walkways and the openings in the cross-shaped halls are filled as water. The data flags only small parts of them; the game map colours them green all along. The halls the game map leaves out are filled the same way.",
+   "applies_to": {
+    "box": [
+     280,
+     264,
+     2048,
+     1488
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "label-on-grid-line",
+   "text": "Eastern Adoulin at the north-east exit stands in the only gap near it. A grid line (y 576) runs through its second line; anywhere else near by it would lie on walls. At the exits at 944,748 and 1712,1260 the grid line runs between the two lines of the name. Its letters are clear of every wall in the preview; the check counts the empty margin of its box.",
+   "applies_to": {
+    "box": [
+     1364,
+     504,
+     1512,
+     592
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-steps-left-out",
+   "text": "The few steps at the outer ends of the five exit tunnels are not drawn: they lie where the way fades out.",
+   "applies_to": {
+    "box": [
+     840,
+     1448,
+     848,
+     1456
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pale-water-at-frame",
+   "text": "At the east frame, by y 285 and y 510, compose fades the water a little, as it does near the edge of the map. The shape itself is filled up to the frame at x 1984.",
+   "applies_to": {
+    "box": [
+     1960,
+     264,
+     1984,
+     530
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d484e19cfba9ef94f5633acd91284b23f0e33211",
+    "edges.geojson": "411771c5cdaf5ac6a676e6c52b54a0d6fa2e15fd",
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "62b777dce9f39bf6d631d051faa64038bcd7d0e8",
+    "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+    "walkable.geojson": "f3f1f828b9ba17c63b04e3e002dc4f5f916afd10"
+   },
+   "outputs": {
+    "decor.svg": "f845fdb0f2796b91bea6ac6121ad57df44361362",
+    "labels.json": "8cb3e8c3d3d7d5e2248b36f48d35a49fc68a4e1d"
+   }
+  }
+ ]
+}
