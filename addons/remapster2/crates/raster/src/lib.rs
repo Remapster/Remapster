@@ -67,8 +67,9 @@ pub struct Worker {
     maps: Maps,
     /// The same for the names.
     labels: u32,
-    /// And for the pins.
+    /// And for the pins and the ships.
     pin_art: u32,
+    ship_art: u32,
     /// The map whose data was sent last, while it is still wanted.
     data: Option<MapId>,
     /// Maps that were read once: whether they can be drawn.
@@ -94,6 +95,7 @@ impl Worker {
             maps: Maps::new(look::compose(Widget::Fullmap, None).look.fonts),
             labels: 0,
             pin_art: 0,
+            ship_art: 0,
             data: None,
             good: BTreeMap::new(),
             papered: (0, PAPER_PARTS),
@@ -192,6 +194,11 @@ impl Worker {
             if self.labels != 0 {
                 return Some(self.drawn(&wanted.labels, art::labels));
             }
+        }
+        // As sharp as the tiles that come next.
+        if wanted.ship_art.version != self.ship_art && coarse_is_there {
+            self.ship_art = wanted.ship_art.version;
+            return Some(self.drawn(&wanted.ship_art, art::ships));
         }
         let (key, look) = next?;
         if let Some(bad) = self.load(&index, key.map, look) {

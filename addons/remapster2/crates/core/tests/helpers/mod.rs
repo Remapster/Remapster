@@ -104,7 +104,7 @@ const BRIDGE: &str = r#"{ "door": "_9ab", "move": "bridge", "at": [256, 200], "s
 
 /// How that bridge stands: whether it is down.
 pub fn bridge(down: bool) -> Moving {
-    Moving { zone: 9, doors: vec![(Door(*b"_9ab"), down)] }
+    Moving { zone: 9, doors: vec![(Door(*b"_9ab"), down)], ships: Vec::new() }
 }
 
 /// From 9-0 a named way leads to 10-0 and an icon to zone 11, and from 10-0 a named way back to 9-0.
@@ -126,7 +126,7 @@ fn data(map: MapId) -> MapData {
     };
     let moving = if (map.zone, map.map) == (9, 0) { BRIDGE } else { "" };
     let text = format!(
-        r#"{{ "format": 4, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}], "moving": [{moving}] }}"#
+        r#"{{ "format": 4, "labels": [{label}], "leaders": [], "exits": [{exits}], "markers": [{markers}], "moving": [{moving}], "ships": "ferry" }}"#
     );
     serde_json::from_str(&text).unwrap()
 }
@@ -192,6 +192,7 @@ pub struct Worker {
     paper: u32,
     papers: u8,
     pin_art: u32,
+    ship_art: u32,
     /// The file of the pins: `None` until it was read for the first time. While it is no `good` nothing is written to it.
     pins: Option<Vec<Pin>>,
     pub start: Vec<Pin>,
@@ -247,6 +248,11 @@ impl Worker {
             self.pin_art = wanted.pin_art.version;
             let (sheet, places) = sheet(&wanted.pin_art);
             return Some(Done::PinArt { version: self.pin_art, sheet, places });
+        }
+        if self.ship_art != wanted.ship_art.version {
+            self.ship_art = wanted.ship_art.version;
+            let (sheet, places) = sheet(&wanted.ship_art);
+            return Some(Done::ShipArt { version: self.ship_art, sheet, places });
         }
         if self.data != wanted.data {
             self.data = wanted.data;
@@ -309,6 +315,11 @@ fn sheet(request: &ArtRequest) -> (Pixels, Vec<OnSheet>) {
             Art::None => OnSheet::default(),
             Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
                 OnSheet { w: *size, h: *size, ..Default::default() }
+            }
+            // Half as wide as it is long, as on a real one.
+            Art::Ship { size, .. } => {
+                let [dx, dy] = [0.25, 0.5].map(|half| -half * *size as f32);
+                OnSheet { w: size / 2, h: *size, dx, dy, ..Default::default() }
             }
             Art::Text { text, size, .. } => {
                 let w = text.len() as f32 * size * 0.6;

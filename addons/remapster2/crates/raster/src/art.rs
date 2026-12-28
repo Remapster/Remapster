@@ -56,6 +56,11 @@ pub fn pins(request: &ArtRequest, look: &Look) -> (Done, Lacks) {
     (Done::PinArt { version: request.version, sheet, places }, lacks)
 }
 
+pub fn ships(request: &ArtRequest, look: &Look) -> (Done, Lacks) {
+    let (sheet, places, lacks) = sheet(request, look.icons(request.tone), &look.fonts);
+    (Done::ShipArt { version: request.version, sheet, places }, lacks)
+}
+
 fn pin(
     symbol: &[u8],
     number: Option<&[u8]>,
@@ -100,6 +105,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
             let key = match item {
                 Art::None => return n,
                 Art::Icon { name, size, on_map } => (name, format!("{size} {on_map}"), ""),
+                Art::Ship { name, size } => (name, format!("{size} ship"), ""),
                 Art::Marker { name, size, whole, scale, .. } => (name, format!("{size} {whole} {scale}"), ""),
                 Art::Text { text, size, style } => (text, format!("{size} text"), style.as_str()),
                 Art::Pin { symbol, css, number, size } => (symbol, format!("{size} pin {number}"), css.as_str()),
@@ -127,13 +133,11 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
                     String::new()
                 })
             }
-            Art::Icon { name, size, on_map } => match icons.get(name) {
-                Ok(svg) => guarded(|| icon(svg, *size, if *on_map { map_css } else { css }, fonts)),
-                Err(e) => {
-                    missing.extend((!e.is_empty()).then(|| format!("{name}.svg")));
-                    Err(e)
-                }
-            },
+            Art::Icon { name, size, on_map } => file(icons, name, &mut missing)
+                .and_then(|svg| guarded(|| icon(svg, *size, if *on_map { map_css } else { css }, fonts))),
+            Art::Ship { name, size } => {
+                file(icons, name, &mut missing).and_then(|svg| guarded(|| cut(svg, *size, map_css, fonts)))
+            }
             Art::Marker { name, size, whole, scale, plate } => {
                 let drawn = match icons.marker(name) {
                     Ok(png) if marker::is_png(png) => guarded(|| marker::draw(png, *whole, *scale)).map(|picture| {
@@ -147,11 +151,8 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
                     }
                 };
                 // Without its plate it is there all the same.
-                let under = plate.as_ref().and_then(|(name, by)| {
-                    let svg = icons.get(name);
-                    let svg = svg.map_err(|e| missing.extend((!e.is_empty()).then(|| format!("{name}.svg"))));
-                    svg.ok().map(|svg| (svg, *by))
-                });
+                let under =
+                    plate.as_ref().and_then(|(name, by)| file(icons, name, &mut missing).ok().map(|svg| (svg, *by)));
                 match (drawn, under) {
                     (Ok(marker), Some((svg, by))) => {
                         Ok(guarded(|| on_plate(&marker, svg, by, map_css, fonts)).unwrap_or(marker))
@@ -161,11 +162,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
             }
             Art::Text { text, size, style } => guarded(|| line(text, *size, style, css, fonts)),
             Art::Pin { symbol, css: own, number, size } => {
-                let mut find = |name: String| {
-                    let svg =
-                        icons.get(&name).map_err(|e| missing.extend((!e.is_empty()).then(|| format!("{name}.svg"))));
-                    svg.ok()
-                };
+                let mut find = |name: String| file(icons, &name, &mut missing).ok();
                 // Without the picture of its number it is there all the same.
                 let number = (*number > 0).then(|| find(format!("pin-number-{number}"))).flatten();
                 let symbol = find(format!("pin-{symbol}")).ok_or_else(String::new);
@@ -186,12 +183,36 @@ fn empty(w: u32, h: u32) -> Pixels {
     Pixels { w, h, data: vec![0; (w * h * 4) as usize] }
 }
 
+/// The file of an icon. `missing`: gets its name if there is none.
+fn file<'a>(icons: &'a Icons, name: &str, missing: &mut Vec<String>) -> Result<&'a [u8], String> {
+    icons.get(name).inspect_err(|e| missing.extend((!e.is_empty()).then(|| format!("{name}.svg"))))
+}
+
 fn icon(svg: &[u8], size: u32, css: &str, fonts: &FontdbResolver) -> Result<(OnSheet, Pixels), String> {
     check(size as f32, size as f32)?;
     let tree = svg::parse(svg, css, fonts)?;
     let scale = [size as f32 / tree.size().width(), size as f32 / tree.size().height()];
     let pixels = svg::draw(&tree, scale, [0, 0], size, size, Vec::new());
     Ok((OnSheet { w: size, h: size, ..Default::default() }, pixels))
+}
+
+/// An icon without what is empty around it, but for one pixel on each side, where filtering makes its edge soft.
+fn cut(svg: &[u8], size: u32, css: &str, fonts: &FontdbResolver) -> Result<(OnSheet, Pixels), String> {
+    let side = size as f32;
+    check(side, side)?;
+    let tree = svg::parse(svg, css, fonts)?;
+    let scale = [side / tree.size().width(), side / tree.size().height()];
+    let ink = tree.root().abs_layer_bounding_box().ok_or("nothing to see")?;
+    let inside = |from: f32, to: f32, by: f32| {
+        [(from * by).floor() - 1.0, (to * by).ceil() + 1.0].map(|v| v.clamp(-1.0, side + 1.0))
+    };
+    let [[left, right], [top, bottom]] =
+        [inside(ink.left(), ink.right(), scale[0]), inside(ink.top(), ink.bottom(), scale[1])];
+    let (w, h) = (right - left, bottom - top);
+    check(w, h)?;
+    let (w, h) = (w as u32, h as u32);
+    let pixels = svg::draw(&tree, scale, [left as i32, top as i32], w, h, Vec::new());
+    Ok((OnSheet { w, h, dx: left - side / 2.0, dy: top - side / 2.0, ..Default::default() }, pixels))
 }
 
 /// A marker in the middle of its plate, which is `by` times as large as the longer side of it.
@@ -284,10 +305,12 @@ fn find_text(group: &Group) -> Option<&Text> {
 fn pack_sheet(places: &mut [OnSheet], pictures: &[Pixels], left_out: &mut usize) -> Pixels {
     let mut order: Vec<usize> = (0..places.len()).filter(|i| places[*i].w > 0).collect();
     order.sort_by_key(|i| std::cmp::Reverse(places[*i].h));
-    let (mut w, mut h) = (64, 64);
+    // Not smaller than the widest and the highest one.
+    let least = |side: fn(&OnSheet) -> u32| places.iter().map(side).max().unwrap_or(0).next_power_of_two().max(64);
+    let (mut w, mut h) = (least(|p| p.w), least(|p| p.h));
     while !arrange(places, &order, w, h) {
-        if h < SIDE {
-            if w == h {
+        if w.min(h) < SIDE {
+            if w <= h {
                 w *= 2
             } else {
                 h *= 2

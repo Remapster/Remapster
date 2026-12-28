@@ -544,9 +544,10 @@ fn art_is_drawn_with_the_theme_and_can_be_put_together() {
         text("H", 32.0, "transform=\"scale(2 1)\""),
         text("H", 5000.0, ""),
         Art::Icon { name: "none".into(), size: 24, on_map: false },
+        Art::Ship { name: "ship-airship".into(), size: 320 },
     ];
     let (sheet, places, mask, frame) = art(items, "text{fill:#ff0000}.glow{stroke:#00f;stroke-width:6}");
-    let [whole, open, h, space, g, uncial, glow, escaped, wide, huge, missing] = places[..] else { panic!() };
+    let [whole, open, h, space, g, uncial, glow, escaped, wide, huge, missing, ship] = places[..] else { panic!() };
 
     assert!(sheet.w.is_power_of_two() && sheet.h.is_power_of_two());
     for (i, a) in places.iter().enumerate().filter(|(_, a)| a.w > 0) {
@@ -575,6 +576,14 @@ fn art_is_drawn_with_the_theme_and_can_be_put_together() {
         "{wide:?}"
     );
     assert_eq!((huge.w, missing.w), (0, 0));
+    // A ship is long and thin. Of what is beside it only one empty pixel is on the sheet, and its middle is still known.
+    let rows = alpha(&sheet, ship);
+    let last = [rows.len() - 1, ship.w as usize - 1];
+    let ends = [0, 1, last[0] - 1, last[0]].map(|y| rows[y].iter().any(|a| *a > 0));
+    let sides = [0, 1, last[1] - 1, last[1]].map(|x| rows.iter().any(|row| row[x] > 0));
+    assert_eq!([ends, sides], [[false, true, true, false]; 2]);
+    assert!(ship.h > 300 && ship.h <= 322 && ship.w < 210, "{ship:?}");
+    assert!((ship.dx + ship.w as f32 / 2.0).abs() <= 1.0 && ship.dy < -150.0, "{ship:?}");
 
     assert_eq!((mask.w, mask.h, at(&mask, 99, 63), at(&mask, 100, 63)), (128, 64, [255; 4], [0; 4]));
     assert_eq!(frame, Pixels { w: 1, h: 1, data: vec![0; 4] });

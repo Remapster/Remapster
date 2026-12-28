@@ -105,6 +105,11 @@ impl View {
         Self { at, middle, pixels_per_unit, sin, cos }
     }
 
+    /// How far the map is turned, clockwise in radians.
+    pub fn turn(&self) -> f32 {
+        self.sin.atan2(self.cos)
+    }
+
     pub fn place(&self, units: [f32; 2]) -> [f32; 2] {
         let [x, y] = [units[0] - self.at[0], units[1] - self.at[1]].map(|v| v * self.pixels_per_unit);
         [self.middle[0] + x * self.cos - y * self.sin, self.middle[1] + x * self.sin + y * self.cos]

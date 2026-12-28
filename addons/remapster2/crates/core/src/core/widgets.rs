@@ -172,12 +172,12 @@ impl Core {
             self.marks.see(id, data, &self.index);
             self.moving.see(id, data);
         }
-        let parts = moving::On { list, clip, view: &view, tiles: &self.tiles, mask: Some(mask) };
-        self.moving.draw(parts, id, None, self.clock);
+        let parts = moving::On { list, clip, view: &view, map, tiles: &self.tiles, mask: Some(mask) };
+        let of = self.pictures_of(self.pins_of[Widget::Minimap]);
+        self.moving.draw(parts, id, None, self.clock, of, theme);
         let layers = self.behaviour.layers.minimap;
-        let of = self.pins_of[Widget::Minimap];
         let wanted = layers.has(Layer::Pins).then_some((id, false));
-        self.pins.want(wanted, self.pictures_of(of), theme, layout.scale);
+        self.pins.want(wanted, of, theme, layout.scale);
         let dot = theme.sizes.dots * layout.scale;
         let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
         let holds = |at| layout.holds(at, dot / 2.0);

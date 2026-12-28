@@ -454,7 +454,8 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
     let px = |size: f32| (even(size * scale) as u32).max(1);
     let icon = |name: &str, size: u32, on_map: bool| Art::Icon { name: name.into(), size, on_map };
     let icons = Icon::ALL.iter().map(|(one, name, size, needs)| {
-        let is_there = theme.game.window > 0.0 || (*one as usize) < Icon::GamePattern as usize;
+        let is_there = theme.game.window > 0.0
+            || !(Icon::GamePattern as usize..=Icon::TitleBar as usize).contains(&(*one as usize));
         let side = match one {
             Icon::Dot => 4,
             // The pieces of a frame begin at whole pixels.
@@ -584,14 +585,23 @@ impl Pictures<'_> {
         self.turned(self.sheet.place(icon as usize), middle, turn, color);
     }
 
-    /// The same in another size.
-    pub fn sized(&mut self, icon: Icon, middle: [f32; 2], size: f32, turn: f32, color: Argb) {
+    /// The same in another size. `mask`: what cuts it, besides `clip`.
+    pub fn sized(&mut self, icon: Icon, middle: [f32; 2], size: f32, turn: f32, color: Argb, mask: Option<Rect>) {
         let p = self.sheet.place(icon as usize);
         let (w, h) = (p.w as f32, p.h as f32);
         if w > 0.0 {
             let view = View::new([w / 2.0, h / 2.0], middle, size / w, turn);
-            self.put(p, [0.0, 0.0, w, h], Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c)), color);
+            let corners = Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c));
+            self.masked(p, [0.0, 0.0, w, h], corners, color, mask);
         }
+    }
+
+    /// The only picture of the sheet, an `Art::Ship`, `by` times as large as it is there.
+    pub fn ship(&mut self, middle: [f32; 2], by: f32, turn: f32, mask: Option<Rect>) {
+        let p = self.sheet.places[0];
+        let (view, [w, h]) = (View::new([-p.dx, -p.dy], middle, by, turn), [p.w as f32, p.h as f32]);
+        let corners = Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c));
+        self.masked(p, [0.0, 0.0, w, h], corners, WHITE, mask);
     }
 
     /// A dot of the compass in any size up to its own, from the picture that has to shrink less.
@@ -599,7 +609,7 @@ impl Pictures<'_> {
         let party =
             if icon == Icon::CompassMember { self.size(icon) / self.size(Icon::CompassMonster).max(1.0) } else { 1.0 };
         let (size, second) = (size * party, Icon::ALL[icon as usize + 1].0);
-        self.sized(if size <= self.size(second) { second } else { icon }, middle, size, 0.0, color);
+        self.sized(if size <= self.size(second) { second } else { icon }, middle, size, 0.0, color, None);
     }
 
     /// How wide it is.

@@ -4,7 +4,7 @@ mod helpers;
 use helpers::*;
 use rm_core::{
     input::Hits,
-    state::{Action, Crowd, Eye, Hold, Snapshot, Someone},
+    state::{Action, Crowd, Eye, Hold, Ship, Snapshot, Someone},
 };
 use rm_core::{theme::Theme, widget::Widget, words::Words};
 use std::{
@@ -100,7 +100,7 @@ fn nor_does_one_of_the_full_map() {
     assert!(quiet(&mut g, (0..400).map(dragged)) > 200, "the exits move with the map");
 }
 
-/// A bridge goes up, on the minimap while that turns, and on the full map.
+/// A bridge goes up and a ship comes, on the minimap while that turns, and on the full map.
 #[test]
 fn nor_does_one_with_a_bridge() {
     for (act, turns) in [(Action::Nothing, 0.05), (Action::ToggleFull, 0.0)] {
@@ -111,6 +111,7 @@ fn nor_does_one_with_a_bridge() {
         g.settle(&still);
         let without = g.list.vertices.len();
         g.moving = bridge(false);
+        g.moving.ships.push(Ship { at: still.at, heading: 1.0 });
         quiet(&mut g, (0..400).rev().map(|i| Snapshot { heading: i as f32 * turns, ..still }));
         assert!(g.list.vertices.len() > without);
     }

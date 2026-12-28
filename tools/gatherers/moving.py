@@ -70,6 +70,8 @@ def made(client, zone, repo='.'):
     """The entries for what the zone's moving.json names."""
     found, floors, out = boxes(client, zone), Floors(zone, repo), []
     for part in zonedata.read(zone, zonedata.MOVING, repo):
+        if 'ship' in part:
+            continue                                            # the game says where it is, and its files do not
         name = part['door']
         if name not in found:
             raise SystemExit(f'zone {zone}: the game\'s files have no {name}')
@@ -93,8 +95,10 @@ def main(argv=None):
             floors = Floors(zone, a.repo)
             print(zone, *(json.dumps(entry(b, floors.under(b))) for b in boxes(client, zone).values()), sep='\n  ')
             continue
-        rows = made(client, zone, a.repo)
-        with open(zonedata.path(zone, zonedata.GENERATED_MOVING, a.repo), 'w', encoding='utf-8', newline='\n') as fh:
+        rows, path = made(client, zone, a.repo), zonedata.path(zone, zonedata.GENERATED_MOVING, a.repo)
+        if not rows and not os.path.exists(path):
+            continue
+        with open(path, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(zonedata.text(zonedata.GENERATED_MOVING, zone, rows, generator='tools/gatherers/moving.py',
                                    inputs={'client_tables': client.tables_date}))
 

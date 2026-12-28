@@ -45,7 +45,7 @@ const NAMED: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 51
 const PORT: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path class=\"fill-water\" fill='#bcae76' d='M0 0H512V512H0Z'/>\
     <path class=\"fill-floor stroke-wall\" fill='#f5e1b1' stroke='#432206' stroke-width='1' d='M190 180H310V212H258V292H310V330H190V292H246V212H190Z'/>\
     <path class=\"stroke-grid\" stroke='#a4965f' stroke-width='1' d='M0 188H512M0 220H512M0 252H512M0 284H512M0 316H512M216 0V512M248 0V512M280 0V512'/></svg>";
-const BRIDGE: &str = r#", "moving": [{ "door": "_1br", "move": "bridge", "at": [252, 252], "size": [13, 76], "under": [-1, 0], "arm": 60, "seconds": 5.1 }] }"#;
+const BRIDGE: &str = r#", "moving": [{ "door": "_1br", "move": "bridge", "at": [252, 252], "size": [13, 76], "under": [-1, 0], "arm": 60, "seconds": 5.1 }], "ships": "airship" }"#;
 const NAMES: &str = r##"{ "format": 4, "labels": [
         { "id": "a", "class": "rm-mt-exit", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 3,
           "style": { "font-size": "12px" }, "lines": [{ "text": "The Fields", "x": 80, "y": 230, "font-size": null }] },
@@ -70,11 +70,16 @@ const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
 /// begins with "named" the map with the names of its colours. "bridge" has a bridge: after four seconds it is on its way up.
-const LOOKS: [(&str, &str); 23] = [
+const LOOKS: [(&str, &str); 27] = [
     ("bridge", "--turn you --close _1br,4"),
     ("bridge-full", "--full --close _1br,9"),
     ("bridge-dark", "--turn you --theme dark-clean/dark-clean --close _1br,9"),
     ("bridge-dark-full", "--full --theme dark-clean/dark-clean --close _1br,4"),
+    // A ship at the edge of the round minimap, one that comes from outside the map, and one in other colours.
+    ("bridge-ship", "--turn you --ship 100,30,300"),
+    ("bridge-ship-dark", "--theme dark-clean/dark-clean --ship 20,-10,30"),
+    ("bridge-ship-full", "--full --ship -20,60,75 --ship 490,-60,270"),
+    ("bridge-ship-blueprint", "--full --theme blueprint/blueprint --ship 20,30,200"),
     ("decks", "--full"),
     ("old-full", "--full --crowd 9 --eye 6,43"),
     ("paper", "--crowd 9 --mouse 100,100 --eye 6,43 --camera 300"),

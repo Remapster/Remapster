@@ -101,7 +101,7 @@ pub(crate) use named;
 
 named! {
     /// A colour of the theme. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 44:
+    Tint, 49:
     Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", OnButton "on-button", Panel "panel", Cream "cream",
     Party "party", Alliance "alliance", Pet "pet", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked",
     Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark", Ring "ring",
@@ -109,13 +109,14 @@ named! {
     // Those of the maps, which `MapLook` has.
     Paper "paper", Grid "grid", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Cone "cone", ConeEdge "cone-edge",
     Name "name", NameWater "name-water", WayOut "way-out", WayHome "way-home",
+    Building "building", Floor "floor", Wall "wall", Drawing "drawing", OneWay "one-way",
 }
 
 /// The names of what a picture can use besides those of `Tint`.
 pub const MORE_COLOURS: [&str; 2] = ["white", "pin"];
 
 /// Those that are in map.toml and not in theme.toml.
-const OF_THE_MAPS: [(Tint, MapTint); 12] = [
+const OF_THE_MAPS: [(Tint, MapTint); 17] = [
     (Tint::Paper, MapTint::Paper),
     (Tint::Grid, MapTint::Grid),
     (Tint::Ruler, MapTint::Ruler),
@@ -128,6 +129,11 @@ const OF_THE_MAPS: [(Tint, MapTint); 12] = [
     (Tint::NameWater, MapTint::NameWater),
     (Tint::WayOut, MapTint::WayOut),
     (Tint::WayHome, MapTint::WayHome),
+    (Tint::Building, MapTint::Building),
+    (Tint::Floor, MapTint::Floor),
+    (Tint::Wall, MapTint::Wall),
+    (Tint::Drawing, MapTint::Drawing),
+    (Tint::OneWay, MapTint::OneWay),
 ];
 
 impl Tint {

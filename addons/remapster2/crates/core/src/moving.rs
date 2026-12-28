@@ -1,11 +1,15 @@
 //! Draws what moves on a map as it stands in the game, over the finished map, which has every way open.
 use crate::{
     draw::{DrawList, Rect, WHITE},
-    pack::{MapData, Mover, MoverKind},
+    map_look::Tone,
+    pack::{Map, MapData, Mover, MoverKind, ShipKind},
     paint::{Paint, quad},
-    state::{self, Cell, Door},
+    ships::Ships,
+    state::{self, Cell, Door, Ship},
+    theme::Theme,
     tiles::Tiles,
     view::View,
+    widget::Widget,
     work::MapId,
 };
 use std::f32::consts::FRAC_PI_4;
@@ -23,9 +27,12 @@ pub struct Moving {
     /// What moves on the minimap's map. It is remembered while the full map shows others.
     of: Option<MapId>,
     all: Vec<Mover>,
+    kind: Option<ShipKind>,
     zone: u16,
     /// By name.
     doors: Vec<Known>,
+    ships: Vec<Ship>,
+    pub picture: Ships,
 }
 
 struct Known {
@@ -41,6 +48,7 @@ pub struct On<'a> {
     pub list: &'a mut DrawList,
     pub clip: Rect,
     pub view: &'a View,
+    pub map: &'a Map,
     pub tiles: &'a Tiles,
     pub mask: Option<Rect>,
 }
@@ -49,7 +57,7 @@ impl Moving {
     /// The player is on this map.
     pub fn see(&mut self, map: MapId, data: &MapData) {
         if self.of != Some(map) {
-            (self.of, self.all) = (Some(map), data.moving.clone());
+            (self.of, self.all, self.kind) = (Some(map), data.moving.clone(), data.ships);
         }
     }
 
@@ -71,21 +79,40 @@ impl Moving {
             }
         }
         self.doors.retain(|d| clock - d.seen <= KEPT);
+        self.ships.clone_from(&now.ships);
     }
 
-    /// `data`: that of the map, for one that is not the minimap's.
-    pub fn draw(&self, mut on: On, map: MapId, data: Option<&MapData>, clock: f64) {
+    /// `data`: that of the map, for one that is not the minimap's. `of`: whose pictures, as for the pins.
+    pub fn draw(
+        &mut self,
+        mut on: On,
+        map: MapId,
+        data: Option<&MapData>,
+        clock: f64,
+        of: (Widget, u32, Tone),
+        theme: &Theme,
+    ) {
         if map.zone != self.zone {
             return;
         }
-        let all = if self.of == Some(map) { &self.all } else { data.map_or(&[][..], |data| &data.moving) };
+        let (all, kind) = if self.of == Some(map) {
+            (&self.all[..], self.kind)
+        } else {
+            data.map_or((&[][..], None), |data| (&data.moving, data.ships))
+        };
         for one in all {
             let Ok(i) = self.doors.binary_search_by_key(&one.door, |d| d.door) else { continue };
             let MoverKind::Bridge { under, arm } = one.kind;
             let closed = self.doors[i].closed(clock - BRIDGE_WAITS, one.seconds);
-            if closed > 0.0 && on.shows(one) {
+            if closed > 0.0 && on.shows(one.at, one.size[0].hypot(one.size[1])) {
                 on.bridge(one, under, arm * (1.0 - (closed * FRAC_PI_4).cos()));
             }
+        }
+        let Some(kind) = kind else { return };
+        let long = kind.picture().1 * on.map.scale;
+        if self.ships.iter().any(|ship| on.map.place(ship.at).is_some_and(|at| on.shows(at, long))) {
+            self.picture.want(kind, on.map.scale / on.tiles.pixel(), of, theme);
+            self.picture.draw(&mut on, kind, &self.ships);
         }
     }
 }
@@ -99,9 +126,9 @@ impl Known {
 }
 
 impl On<'_> {
-    fn shows(&self, one: &Mover) -> bool {
-        let far = one.size[0].hypot(one.size[1]) / 2.0 * self.view.pixels_per_unit;
-        let ([x, y], c) = (self.view.place(one.at), self.clip.grown(far));
+    /// Whether any of what is there can be in view. `across`: how large it is at most, in map units.
+    fn shows(&self, at: [f32; 2], across: f32) -> bool {
+        let ([x, y], c) = (self.view.place(at), self.clip.grown(across / 2.0 * self.view.pixels_per_unit));
         (c.x..=c.x + c.w).contains(&x) && (c.y..=c.y + c.h).contains(&y)
     }
 

@@ -38,6 +38,7 @@ pub mod scan;
 pub mod settings;
 pub mod sheet;
 mod sheets;
+mod ships;
 pub mod state;
 pub mod swap;
 pub mod theme;

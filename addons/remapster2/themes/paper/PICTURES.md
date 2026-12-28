@@ -14,6 +14,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `above`, `below` | beside a dot: it is higher up or farther down than you |
 | `target`, `watched`, `tracked` | around a dot: your target, a name that you watch, and the one that you track |
 | `edge`, `edge-target`, `edge-tracked` | at the rim of the minimap: somebody farther away. It points up in the picture |
+| `ship-airship`, `ship-ferry`, `ship-manaclipper` | a ship, from above and as long as the picture. It points up in the picture |
 | `scan` | the button of the widescan |
 | `found-npc`, `found-monster` | what a widescan found |
 | `exit`, `portal` | a way to another map |

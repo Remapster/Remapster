@@ -65,7 +65,7 @@ class Pack(unittest.TestCase):
             'format': 4, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None},
                       {'label': None, 'kind': 'ferry', 'x': 20, 'y': 30, 'zone': 6, 'map': None}],
-            'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': [], 'moving': []})
+            'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': [], 'moving': [], 'ships': None})
 
     def bridge(self, found=None, **said):
         """Zone 7 with a bridge of 13 by 81 yalms at 200, 300 units, of which 50 yalms move."""
@@ -87,6 +87,19 @@ class Pack(unittest.TestCase):
                                  ('is turned', {'turn': 0.5}, {}), ('off the map', {'x': 900}, {}), ('off the map', {}, {'under': [-7, 0]})):
             with self.subTest(why), self.assertRaisesRegex(Stop, why):
                 self.bridge(found, **said)
+
+    def test_ships(self):
+        def ships(*rows):
+            self.repo.text(f'zones/7/{zonedata.MOVING}', zonedata.text(zonedata.MOVING, 7, rows))
+            data = json.loads(self.build()['7-1.json'])
+            self.assertEqual(data['moving'], [])
+            return data['ships']
+        self.assertEqual(ships({'ship': 'ferry'}), 'ferry')
+        self.assertEqual(ships({'ship': 'ferry', 'maps': [1]}), 'ferry')
+        self.assertEqual(ships({'ship': 'ferry', 'maps': [3]}), None)
+        for rows in ([{'ship': 'canoe'}], [{'ship': 'ferry', 'x': 1}], [{'ship': 'ferry'}, {'ship': 'airship'}]):
+            with self.subTest(rows), self.assertRaisesRegex(Stop, 'zone 7: moving.json says something of ships'):
+                ships(*rows)
 
     def test_the_paper_of_each_theme(self):
         files = self.build()
