@@ -25,6 +25,7 @@ Where to look in `crates/core/src`:
 | `core/` | `act.rs`: what somebody asks for. `apply.rs`: what new files and settings change. `widgets.rs`, `fullmap.rs`: one frame. `themes.rs`: choosing a theme. |
 | `minimap.rs`, `parts.rs` | Where the parts of the minimap are, and which there are. |
 | `full.rs`, `window.rs` | The full map: what it shows, and its window. |
+| `title.rs`, `list.rs` | The region, the zone and the map in its title, and the lists that open from them. |
 | `labels/` | The names on the maps: made, given a picture, given a place, drawn. |
 | `sheets.rs`, `names.rs`, `board.rs`, `paper.rs`, `tiles.rs` | The textures: `asked` of the tile thread, `coming` from it, `ready` in the game. |
 | `open.rs` | Which of the settings window and the edit mode is open. |
@@ -93,7 +94,7 @@ Each entry has the time, the version, the launcher, the seconds since the start,
 | | |
 |---|---|
 | Alt+M | opens and closes the full map |
-| Escape | ends the typing of a name and takes back what was typed; closes the right-click menu; without one, the window of a pin, the settings or the edit mode; without those, the full map, unless it is pinned |
+| Escape | ends the typing of a name and takes back what was typed; closes the right-click menu or a list of the title; without one, the window of a pin, the settings or the edit mode; without those, the full map, unless it is pinned |
 | right click on the full map | opens a menu for what is under the mouse |
 | the gamepad's back button, only on Ashita | the same as Escape |
 
@@ -106,7 +107,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `full` | opens and closes the full map |
 | `close` | closes the full map |
 | `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map. Somebody who opens the map while a menu of the game stays open gets it pinned, as another one would not show |
-| `center`, `back` | shows where you are in the full map, or the map that it showed before |
+| `center`, `back` | puts you in the middle of the full map, on your own map and at the same zoom, or shows the map that it showed before |
 | `in`, `out` | zooms the map that you see |
 | `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you face, or `camera` for where the camera looks. Alone it goes to the next one |
 | `cone`, `cone you` | shows the view cone on both maps or not; `cone camera` and `cone you` say where it starts |
@@ -153,7 +154,9 @@ The game's own memory says who is there, in the same way for both launchers. A c
 
 The letters and numbers of the map's cells stay at the edges of the full map while it moves. They come from the same code as the position (`Cell` in `core/src/state.rs`), and `core/src/ruler.rs` places them. They look as those on the finished maps ([SPEC 44](../../docs/mapgen/SPEC.md)). The minimap has none. Your own cell is marked, and so is the one under the mouse.
 
-**Which map somebody is on** is the game's own number, for you and for everybody else. On the ferries and airships the game says 0 on every deck, and at one step a map that does not exist. There the pack has a list of boxes, `decks`, and the place says the map (`Index::map_at` in `core/src/pack.rs`): the first box that holds it, or else map 0. The full map then lists the decks by their names instead of their numbers. A list that makes no sense counts as none.
+**Which map somebody is on** is the game's own number, for you and for everybody else. On the ferries and airships the game says 0 on every deck, and at one step a map that does not exist. There the pack has a list of boxes, `decks`, and the place says the map (`Index::map_at` in `core/src/pack.rs`): the first box that holds it, or else map 0. The decks have names instead of numbers, and the title of the full map shows those. A list that makes no sense counts as none.
+
+**The title of the full map** has the region, the zone and the map, and each opens a list. The regions with their zones come from [`zones/world.json`](../../zones/world.json), in `regions` of the pack's index. An older pack has none, and then the title has no list for the region and the zone. A map is called by its name or by the number in the title of the finished map, `number` in the index, which is another one than the game's. The list of maps is there only for a zone with several. Names that are too long for the window get shorter, that of the region first. A list is made when it opens and only its rows that show are drawn, so a closed one costs nothing. `core/tests/lists.rs` holds the rules.
 
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
@@ -222,7 +225,7 @@ A bar with the directions 90 degrees to each side of where the camera looks (`co
 
 ## Widescan and tracking
 
-The full map has a button for the game's widescan, beside "Back to you". **This is the only thing that the addon ever sends to the server:**
+The full map has a button for the game's widescan, above "Locate me". **This is the only thing that the addon ever sends to the server:**
 
 | packet | when |
 |---|---|
