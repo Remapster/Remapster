@@ -37,10 +37,6 @@ const LEFT: f32 = 0.2;
 const FADES: f64 = 0.3;
 /// More dashes than this on one side of a gate become longer ones.
 const DASHES: f32 = 40.0;
-/// How large a lever is, in pixels on a screen 1080 high. The map pack has a square of `ROOM` map units free around each, so they
-/// show from the zoom on at which they fit in there.
-const LEVER: f32 = 12.0;
-const ROOM: f32 = 1.75;
 /// How large the arrow of a lift is beside its platform.
 const ARROW: f32 = 0.6;
 /// And at least, in pixels on a screen 1080 high.
@@ -144,8 +140,7 @@ impl Moving {
         };
         let mut pictures = false;
         for one in all {
-            let least = LEVER * on.scale / on.view.pixels_per_unit;
-            if !on.shows(one.at, one.size[0].hypot(one.size[1]).max(least)) {
+            if !on.shows(one.at, one.size[0].hypot(one.size[1])) {
                 continue;
             }
             match &one.kind {
@@ -193,20 +188,6 @@ impl Moving {
                     }
                     pictures = true;
                 }
-                MoverKind::Lever if ROOM * on.view.pixels_per_unit < LEVER * on.scale => {}
-                MoverKind::Lever => {
-                    let (at, size) = (on.view.place(one.at), [LEVER * on.scale; 2]);
-                    let known = known(&self.doors, one.door);
-                    let sure = known.map_or(0.0, |d| d.sure);
-                    if let Some(known) = known {
-                        let part = if known.free { Part::LeverPulled } else { Part::Lever };
-                        self.art.draw(&mut on, part, at, size, 0.0, faint(WHITE, sure));
-                    }
-                    if sure < 1.0 {
-                        self.art.draw(&mut on, Part::LeverUnknown, at, size, 0.0, faint(WHITE, 1.0 - sure));
-                    }
-                    pictures = true;
-                }
             }
         }
         let (mut sizes, pixel) = (Sizes::default(), on.tiles.pixel());
@@ -227,11 +208,6 @@ impl Moving {
                         let thin = thick.min(THICK_FAR * on.scale);
                         enlarge(&mut sizes, Part::GateFar, thin);
                         enlarge(&mut sizes, Part::GateUnknownFar, thin);
-                    }
-                    MoverKind::Lever => {
-                        for part in [Part::Lever, Part::LeverPulled, Part::LeverUnknown] {
-                            enlarge(&mut sizes, part, LEVER * on.scale);
-                        }
                     }
                 }
             }

@@ -173,8 +173,6 @@ The drawbridge of Port Bastok is on the maps as it stands in the game: when it g
 
 **Gates** close their way on the maps while they do so in the game: the boulder of Kuftal Tunnel and eight Brass Doors of Castle Oztroja. A closed one is a bar from wall to wall, at least 3 pixels thick. Below 6 pixels, as at the usual zoom of the minimap, it is a plain line in the colour of the walls. While the way is free it draws back to one end until a fifth is left, in as many seconds as the pack says. The game knows a gate only near you, on our test server within 50 yalms. Farther away its place has a mark in dashes instead, which says that there is a gate and that nobody knows how it stands. A map of another zone than yours has neither. Both are pictures of the theme, as sharp as the walls.
 
-**Levers** that open a gate or call a lift are small pictures of the theme in Castle Oztroja, Fort Ghelsba, Palborough Mines and Davoi. They show once the map is close enough for them to stand clear of the gate or lift and of each other, which is four steps of the wheel in from the usual zoom of the minimap. A lever stands on one side or, while somebody has pulled it, on the other. One too far away has no stick, and changes over as gates do.
-
 **The bridge** (`core/src/moving.rs`) moves by the clock, as its door only tells the state: it waits 0.45 seconds and then turns evenly up to 45 degrees in 5.1, as measured in the game. The picture is the map's own. Each half is drawn back towards its end, as far as it gets shorter from above, and what shows between them is the ground from one grid cell further west. So it fits every theme.
 
 ## Turning and the view cone

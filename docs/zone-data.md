@@ -102,7 +102,7 @@ The boxes of zone 5 that only separate its floors have no scale.
 | field | what it is |
 |---|---|
 | `door` | its name in the game's files, four letters. `//rmap who doors` prints the names of those nearby, and `python -m tools.gatherers.moving --list <zone>` those of a zone |
-| `move` | `bridge`: two halves that open from the middle. `lever`: see below |
+| `move` | `bridge`: two halves that open from the middle |
 | `size` | the part of it that moves on the map, east by north, in yalms. The longer side of a bridge is the one that opens, that of a gate lies across the way |
 | `turn` | only for a gate, in place of the tool's: how far it is turned, clockwise in radians |
 | `under` | from how many grid cells away, right and down, the ground comes that shows under the open bridge |
@@ -111,9 +111,7 @@ The boxes of zone 5 that only separate its floors have no scale.
 
 A lift is a door whose name begins with `@`. It needs nothing but its name: `{"door": "@6l0"}`. `maps`, `x`, `y`, `size` and `floors` can be there in place of the tool's. `floors` then has all maps of the lift. `"round": true` says that the platform is a disc: the game's files have only its box.
 
-A door without `move` is a gate: a bar that lies across the way while it is closed. Most need nothing but their name: `{"door": "_472"}`. `seconds` is 0.5 if it is not there. `maps`, `x`, `y`, `turn` and `size` can be there in place of the tool's, for example where the way on the map is wider than the door. A gate goes in only after somebody has seen in the game that its status changes: it is 8 while the way is free and 9 while it is closed. One that lets a single player through, for a key item or a mission, stays out.
-
-A lever is `{"door": "_47v", "move": "lever"}`. Only `maps`, `x` and `y` can be there in place of the tool's, as its picture has the same size everywhere. Its status is 8 while it is pulled and 9 at rest. Each has a square of 1.75 map units to itself, so that a player can tell it apart. The map pack moves a lever out of the gate or lift beside it, and stops if two levers are still closer together than that. Such levers stay out, as the four that open `_471` of Castle Oztroja together.
+A door without `move` is a gate: a bar that lies across the way while it is closed. Most need nothing but their name: `{"door": "_472"}`. `seconds` is 0.5 if it is not there. `maps`, `x`, `y`, `turn` and `size` can be there in place of the tool's, for example where the way on the map is wider than the door. A gate goes in only after somebody has seen in the game that its status changes: it is 8 while the way is free and 9 while it is closed. One that lets a single player through, for a key item or a mission, stays out. So do levers and switches: one that matters to players gets a marker.
 
 Ships have no name in the game. An entry `{"ship": "airship"}` puts every ship of the zone on its maps, or only on those in `maps`. It says what they look like: `airship`, `ferry` or `manaclipper`. The game says where each is, so a ship is not in the generated file.
 
