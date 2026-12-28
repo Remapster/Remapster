@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "67d2bd51b8c2e0b27c80a5d8aea5a54accd53caa",
+    "edges.geojson": "76f2fa1a7de02fa4f587521db9d9d67f72f9d49e",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f540ec6f537afc38542ec341d44dfb2e74eccbf9",
+    "trim.json": "e93c6220301770e10855652c2bc409e525298085",
+    "walkable.geojson": "cb096132dc928f664d75fa3ab05562b188348ee3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-sea-meant",
+   "text": "No water is drawn round the ship, though the brief lists a water surface: the editors' remark no-sea asks for plain paper there.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bow-steps-true",
+   "text": "The bow steps are three lines, at y 787, 812 and 838, 25 px apart: the real edges in the height map. F-08 asks for 4 to 6 px between lines, but that would show some ten steps where there are two treads. The slopes on both sides and the ramp amidships are planked without steps, so they stay plain floor.",
+   "applies_to": {
+    "box": [
+     922,
+     787,
+     1126,
+     838
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the map has no game map, no exits and no named place in the data, so there is no source for a name (N-01).",
+   "applies_to": {
+    "box": [
+     666,
+     470,
+     1382,
+     1574
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-off-the-deck",
+   "text": "Left out on purpose: the white squares painted at the bow and the dashed white lines amidships (paint; a square would read as a hatch, dashes mean a covered line), the barrels and rope coils, and the funnel and bell frame on the cabin's roof, which is cut away here.",
+   "applies_to": {
+    "box": [
+     666,
+     531,
+     1382,
+     1402
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "67d2bd51b8c2e0b27c80a5d8aea5a54accd53caa",
+    "edges.geojson": "76f2fa1a7de02fa4f587521db9d9d67f72f9d49e",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f540ec6f537afc38542ec341d44dfb2e74eccbf9",
+    "trim.json": "e93c6220301770e10855652c2bc409e525298085",
+    "walkable.geojson": "cb096132dc928f664d75fa3ab05562b188348ee3"
+   },
+   "outputs": {
+    "decor.svg": "3e180b8b0fde44a3e84d3b57523c6cebc9255638",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

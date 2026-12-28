@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (deck 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f540ec6f537afc38542ec341d44dfb2e74eccbf9",
+    "walkable.geojson": "cb096132dc928f664d75fa3ab05562b188348ee3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ship-is-the-map",
+   "text": "The whole map is one ship, so its deck is floor. There is no game map to compare with. The round logs along both sides, the beams that stick out and the two white squares at the bow are parts or paint of the ship; nobody walks on the logs and beams. The data gives no exits.",
+   "applies_to": {
+    "box": [
+     168,
+     116,
+     346,
+     395
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-cabin",
+   "text": "The cabin is closed: its only door, on the west side at about (286, 312), is a picture on the wall, and the data finds no way in. With the roof cut its inside shows, a step at 3.25 yalm in the north and floor at 2.05 in the south. It is a part nobody reaches: paler lines, no door gap.",
+   "applies_to": {
+    "box": [
+     286,
+     280,
+     329,
+     351
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cabin-walkway",
+   "text": "A walkway at 3.5 yalm runs round the cabin on the west, north and east, about 1.5 over the deck at 2. The data reaches the east side only down to y 297; the same planks go on to about y 353 without a step or a barrier that can be seen. The pictures show no edge at y 297.",
+   "applies_to": {
+    "box": [
+     278,
+     273,
+     336,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-over-cabin",
+   "text": "The trim removes the cabin roof with what stands on it (chimney, bell frame, crates, ropes), and the tops of the lamp posts. Nobody reaches the roof. The roof hid the walkway round the cabin.",
+   "applies_to": {
+    "box": [
+     278,
+     268,
+     336,
+     354
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "paddle-wheel",
+   "text": "The paddle wheel at the stern, its two side frames and the wall behind the cabin are kept whole. It is a landmark, no floor. The wall lines in the preview trace its blades and slots too; those are no walls.",
+   "applies_to": {
+    "box": [
+     224,
+     325,
+     326,
+     395
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lines-of-steps",
+   "text": "In the preview, double lines run at about x 230 and x 281, and a second line lies about 3 inside the deck's edge at the bow. The deck shows no wall there: at x 234 the floor is 2.75 at y 140 and y 170 and 2.0 at y 260. The middle of the deck rises to 3.25 towards the stern as a ramp. Check each of these lines against the heights before drawing it.",
+   "applies_to": {
+    "box": [
+     192,
+     132,
+     321,
+     350
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f540ec6f537afc38542ec341d44dfb2e74eccbf9",
+    "walkable.geojson": "cb096132dc928f664d75fa3ab05562b188348ee3"
+   },
+   "outputs": {
+    "trim.json": "e93c6220301770e10855652c2bc409e525298085"
+   }
+  }
+ ]
+}

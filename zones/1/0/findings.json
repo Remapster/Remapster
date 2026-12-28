@@ -1,0 +1,104 @@
+{
+ "format": "remapster-findings/2",
+ "map": "1/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T22:55Z",
+   "reviewed": {
+    "decor.svg": "3e180b8b0fde44a3e84d3b57523c6cebc9255638",
+    "drawing.svg": "67d2bd51b8c2e0b27c80a5d8aea5a54accd53caa",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2650e1c1819d687920cae8e3d09b98bf30d816ba"
+   },
+   "coverage": {
+    "F-4": "bow corner joins; the west log stops at the deck wall, post at its place",
+    "G-4": "bow wall straight, short log ends on it",
+    "F-5": "west wall and log parallel, beam-1 joins the log",
+    "G-5": "plain bow deck; painted square rightly left out",
+    "H-4": "bow wall straight and whole",
+    "I-4": "short log ends on the bow wall, clean",
+    "H-5": "plain bow deck, even tone",
+    "I-5": "plain bow deck; painted square rightly left out",
+    "J-4": "bow corner joins; the east log mirrors the west one",
+    "J-5": "east wall, log and beam-5 clean",
+    "F-6": "west wall, log and post-3 clean",
+    "E-7": "north-west corner of the west side deck joins",
+    "F-7": "side deck corner joins, log ends on the wall, post-5 at its place",
+    "G-6": "bow steps start at x 922 as in the height map; 25 px apart, the real edges, so accepted against F-08",
+    "H-6": "bow steps thin and faint, on the real edges",
+    "G-7": "lowest bow step, then flat deck",
+    "H-7": "lowest bow step, then flat deck, even tone",
+    "I-6": "bow steps end at x 1126 as in the height map",
+    "J-6": "east wall, log and post-4 clean",
+    "I-7": "end of the lowest bow step, else flat deck",
+    "J-7": "side deck corner joins, log and beam-6 end on their lines, post-6 at its place",
+    "K-7": "north-east corner of the east side deck joins",
+    "E-8": "west edge of the side deck straight and closed, as the data has no exit",
+    "F-8": "flat deck, even tone",
+    "E-9": "south-west corner of the side deck joins",
+    "F-9": "stern log starts on the wall, beam-3 joins it, post-7 at its place",
+    "G-8": "flat deck, even tone",
+    "H-8": "flat deck, even tone",
+    "G-9": "ledge-t7cf6a starts where the ramp is 1 yalm up, right place; its free end is cut off square, raised for compose",
+    "H-9": "ramp without steps, rightly plain floor",
+    "I-8": "drop shadow along the foot of the walkway, soft",
+    "J-8": "drop shadow along the foot of the walkway, soft",
+    "I-9": "walkway ledge and paler cabin right; opening to the ramp south of y 1136 is meant; the free end of ledge-1 is cut off square, raised for compose with G-9",
+    "J-9": "ledge, cabin corner and stern wall join",
+    "K-8": "east edge straight and closed; the drop shadow fades out softly",
+    "K-9": "south-east corner of the side deck and the stern wall join",
+    "F-10": "west wall, log and beam-4 clean",
+    "G-10": "ledge-t7cf6a joins the stern wall, shadow on the low side",
+    "F-11": "stern corner joins, log end on the wall, post-8 at its place",
+    "G-11": "stern wall and the wheel frame join at x 922",
+    "H-10": "stern wall closes the ramp; wheel and frame behind it, off the floor",
+    "I-10": "stern wall meets the cabin; the nook of walkway behind it is 20 px wide and may go (W-07)",
+    "I-11": "cabin corner joins the stern wall; frame lines are landmark, no floor",
+    "J-10": "paler cabin wall and the east walkway clean; floor goes on to the stern as the planks do",
+    "K-10": "east wall straight, plain paper outside",
+    "J-11": "cabin and walkway close on the stern wall; the stern frame ends on it",
+    "K-11": "stern corner joins, plain paper outside"
+   },
+   "remarks": {
+    "decorator:no-sea": "followed"
+   },
+   "summary": "The map shows the ship's deck clearly: the outline is closed and joined, and the ramp, the walkway round the closed cabin and the paddle wheel are at their true places. No water is drawn, as the editors want. One blemish is left, for compose: two ledges end in the open cut off square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-9/c3",
+   "box": [
+    904,
+    1164,
+    940,
+    1204
+   ],
+   "ids": [
+    "ledge-t7cf6a",
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two ledges end in the open cut off square",
+   "text": "The free north end of ledge-t7cf6a at (922, 1172) is cut off square at full width. W-10 wants a wall line that ends in the open to taper to a point over its last 28 px, and compose does that. In map.svg both ledges are plain strokes with a butt end. The lines themselves are right: they stop where the drop falls under 1 yalm. Right: both free ends run out to a point. Also in: I-9, the south end of ledge-1 at (1114, 1136).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

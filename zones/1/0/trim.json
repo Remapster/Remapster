@@ -1,0 +1,32 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "deck",
+   "why": "the open deck of the ship and the rooms at its stern",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cabin roof and the bell frame on it, which hide the ways around the cabin and the cabin floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:62",
+      "0:46",
+      "0:47",
+      "0:45"
+     ],
+     "why": "the paddle wheel at the stern with its frames and the stern wall: landmark of the ship, hides no floor people walk on"
+    }
+   ]
+  }
+ ]
+}
