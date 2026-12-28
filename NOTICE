@@ -7,14 +7,19 @@ The maps, the markers, the paper, the themes and the map data of Remapster are n
 you may do with them. A changed version of the software may not have them in it without permission. One thing needs none: a theme that
 somebody made from our themes midnight, blueprint, dark-clean or game, if it names us as ART-LICENCE asks.
 
-The pictures of ships in the theme "paper" and the scripts in the folder "zones" are under the Apache License.
+These lie among the art or are made from it, but are under the Apache License: the pictures of ships in the theme "paper", the scripts in the
+folder "zones", and in the folder "assets" the examples, the stencils, the ornaments and the torn edge.
 
 893 positions of markers come from a community mapping effort of about ten years ago. The Remapster project does not claim them. They are the
-entries with "source": "community" in the files zones/<zone>/markers.json, the comments with positions in addons/remapster/metadata/zones, and
-the places of the same markers in the maps of the packages.
+entries with "source": "community" in the files zones/<zone>/markers.json. Comments in addons/remapster/metadata/zones have them too, with a
+few more that are not the project's either, and the files features.geojson in zones have the places of many of the same markers on the map.
 
-The 1,290 boxes in tools/gatherers/bounds.json, which say what map a part of a zone belongs to, come from the same effort. The project
-gave some of them another map number, and added or changed 14. It does not claim any of them. The entries with "map_by": "community boxes"
-in the files zones/<zone>/exits.generated.json have a map number that was chosen with them, and so have some exits in the maps of the
-packages. Three boxes in zones/9/floors.json and addons/remapster/metadata/zones/9.json are the same as three that the effort
-had. The packages do not have the boxes.
+The 1,290 boxes in tools/gatherers/bounds.json, which say what map a part of a zone belongs to, come from the same effort. 1,276 of them have
+the corners that the effort gave them, and 14 the project added or changed. Some also got another map number from the project. It does not
+claim any of them. In the files zones/<zone>/exits.generated.json the entries with "map_by": "community boxes" have a map number that was
+chosen with a box, and a box may have chosen the map that any exit there leads to. Three boxes in zones/9/floors.json and
+addons/remapster/metadata/zones/9.json are the same as three that the effort had.
+
+The packages of the addon have neither these positions nor the boxes. A box may have chosen the map that an exit there leads to.
+
+Files and folders are named here as they are in the repository on GitHub.
