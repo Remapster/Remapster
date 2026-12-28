@@ -57,7 +57,7 @@ class Pack(unittest.TestCase):
         self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json', 'paper-default.jpg', 'paper-past.jpg'])
         one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'box': [0, 0, 110, 100]}
         self.assertEqual(json.loads(files['index.json']), {'format': 4, 'tones': {},
-            'names': {'7': 'Z', '9': 'Z'}, 'zones': {
+            'names': {'7': 'Z', '9': 'Z'}, 'regions': [], 'zones': {
             '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}},
             'kinds': {'ferry': {'icon': 'boat', 'layer': 'travel', 'name': 'Ferry Dock'},
                       'hatter': {'icon': 'boat', 'layer': 'shops', 'name': 'Hatter'}}})
@@ -66,6 +66,61 @@ class Pack(unittest.TestCase):
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None},
                       {'label': None, 'kind': 'ferry', 'x': 20, 'y': 30, 'zone': 6, 'map': None}],
             'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': [], 'moving': [], 'ships': None})
+
+    def test_the_number_of_a_map_is_that_in_its_title(self):
+        def numbers(*lines, names=()):
+            maps = {i: {'file': f'7-{i}', 'name': dict(names).get(i)} for i in range(len(lines))}
+            atlas = self.repo.atlas()
+            pack.add_numbers(atlas, 7, maps, {f'7/{i}': n for i, n in enumerate(lines)})
+            return [a.get('number') for a in maps.values()], dict(atlas.notes)
+        free, twice = 'maps with a number that their title does not say', 'numbers that two maps of a zone have'
+        self.assertEqual(numbers(3, 1, 2), ([3, 1, 2], {}))
+        self.assertEqual(numbers(None, 4, None), ([5, 4, 6], {free: ['7/0: Map 5', '7/2: Map 6']}))
+        self.assertEqual(numbers(2, 2), ([2, 2], {twice: ['7: 2']}))
+        self.assertEqual(numbers(None, 1, names=[(0, 'Main Deck')]), ([None, 1], {}))
+        self.assertEqual(numbers(None), ([None], {}))
+
+    def test_the_line_of_a_title(self):
+        self.repo.zone(7, m1={}, m3={})
+        self.repo.drawn(7, 3, square(0, 0, 100, 100))
+        self.repo.put('composed/7-3.json', {'format': 2, 'map': '7/3', 'scale': 0.8, 'off_x': 0, 'off_y': 0, 'labels': [], 'leaders': []})
+        self.repo.text('composed/7-3.svg', SVG)
+
+        def map_of(title):
+            self.repo.put('zones/7/1/title.json', title)
+            of = json.loads(self.build()['index.json'])['zones']['7']['maps']['1']
+            return of['name'], of.get('number')
+        self.assertEqual(map_of({'generated': {'line': 'Map #4'}}), (None, 4))
+        self.assertEqual(map_of({'generated': {'line': 'Map #4'}, 'by_hand': {'line': 'Map #6 - North'}}), (None, 6))
+        self.assertEqual(map_of({'generated': None, 'by_hand': {'line': 'Upper Level'}}), ('Upper Level', None))
+
+    def test_the_regions(self):
+        def leaf(zone, **more):
+            return {'zone': zone, 'name': 'x', **more}
+
+        def group(key, label, *children):
+            return {'group': key, 'label': label, 'children': [leaf(c) if isinstance(c, int) else c for c in children]}
+
+        def region(name, *zones):
+            return {'name': name, 'zones': [*zones]}
+        areas = [group('a', 'West', group('b', 'Hills', 1, 2), group('c', 'Lakes', 3)),
+                 group('d', 'The Past', group('', '', 4), group('', '', 5)), group('e', 'Alone', 6)]
+        self.repo.put('zones/world.json', {'regions': areas, 'other': [leaf(8, region='b')]})
+        atlas = self.repo.atlas()
+        self.assertEqual(pack.regions(atlas, {1: {}, 7: {}}), [
+            {'name': 'West', 'regions': [region('Hills', 1, 2, 8), region('Lakes', 3)]},
+            {'name': 'The Past', 'regions': [region('The Past', 4, 5)]}, {'name': 'Alone', 'regions': [region('Alone', 6)]}])
+        self.assertEqual(atlas.notes['zones with a map that are in no region'], ['7'])
+        for wrong in ({}, {'region': 'z'}):
+            self.repo.put('zones/world.json', {'regions': areas, 'other': [leaf(8, **wrong)]})
+            with self.assertRaisesRegex(Stop, 'zone 8'):
+                pack.regions(self.repo.atlas(), {})
+
+    def test_every_zone_of_the_repository_is_in_one_region(self):
+        atlas = pack.Atlas(pack.REPO)
+        zones = [z for area in pack.regions(atlas, atlas.zones) for region in area['regions'] for z in region['zones']]
+        self.assertEqual(sorted(zones), sorted(atlas.listed))
+        self.assertNotIn('zones with a map that are in no region', atlas.notes)
 
     def bridge(self, found=None, **said):
         """Zone 7 with a bridge of 13 by 81 yalms at 200, 300 units, of which 50 yalms move."""
@@ -138,7 +193,8 @@ class Pack(unittest.TestCase):
             np.testing.assert_allclose(got[:, 20:].mean((0, 1)), light, atol=2)
 
     def test_a_drawing_in_the_colours_of_another_theme(self):
-        self.repo.put('zones/world.json', {'regions': [], 'other': [{'zone': 7, 'name': 'Z', 'theme': 'past'}, {'zone': 8, 'name': 'Y', 'theme': 'past'}]})
+        self.repo.put('zones/world.json', {'regions': [{'group': 'a', 'label': 'A', 'children': [
+            {'zone': 7, 'name': 'Z', 'theme': 'past'}, {'zone': 8, 'name': 'Y', 'theme': 'past'}]}], 'other': []})
         with self.assertRaisesRegex(Stop, 'the theme of its zone is past'):
             self.build()
         self.repo.text('zones/7/1/map.svg', square(0, 0, 100, 100, theme='past'))
@@ -237,7 +293,8 @@ class Pack(unittest.TestCase):
         # zone.json's first, then the list of zones. Nothing names 6 and 8, where the exits lead
         self.repo.zone(9, m1={'same_as': '7/1'}, name=None)
         self.repo.zone(10, name=None)
-        self.repo.put('zones/world.json', {'regions': [{'children': [{'zone': 7, 'name': 'Other'}]}], 'other': [{'zone': 10, 'name': "Dragon's Aery"}]})
+        self.repo.put('zones/world.json', {'regions': [{'group': 'a', 'label': 'A', 'children': [
+            {'zone': 7, 'name': 'Other'}, {'zone': 10, 'name': "Dragon's Aery"}]}], 'other': []})
         atlas = self.repo.atlas()
         files = pack.build(atlas, os.path.join(self.repo.root, 'composed'))
         self.assertEqual(json.loads(files['index.json'])['names'], {'7': 'Z', '10': "Dragon's Aery"})

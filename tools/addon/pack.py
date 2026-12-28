@@ -45,6 +45,7 @@ FIELDS = {'bridge': ({'door', 'move', 'size', 'under', 'seconds'}, PLACE), 'gate
           'lift': ({'door'}, PLACE | {'size', 'floors', 'round'})}
 GATE_SECONDS = 0.5
 SHIPS = {'airship', 'ferry', 'manaclipper'}      # crates/core/src/pack.rs
+NUMBER = re.compile(r'Map #(\d+)')     # how the title of a map begins that has a number, tools/mapgen/title.py
 MANY, SECONDS = 200, 60        # as many on a map, and as long, as the addon takes (crates/core/src/pack.rs)
 
 
@@ -257,7 +258,7 @@ def compose_and_build(atlas):
 
 def build(atlas, folder):
     """{file name: its bytes, not packed yet} of the pack."""
-    files, zones, drawn, kinds, wrong = {}, {}, {}, Kinds(atlas.repo), []
+    files, zones, numbers, drawn, kinds, wrong = {}, {}, {}, {}, Kinds(atlas.repo), []
     for m in in_order(atlas):
         try:
             got = read_composed(folder, m) if m.frame else None
@@ -285,14 +286,19 @@ def build(atlas, folder):
         named = home if ship not in (None, m.zone) and home.zone == ship else m
         # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
         own = named.entry['name'] if named.entry['name'] != atlas.zones[named.zone]['name'] else None
-        zone['maps'][m.id] = {'file': name, 'name': own, 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y,
+        line = title_line(home)
+        numbers[m.key] = int(said[1]) if (said := NUMBER.match(line)) else None
+        zone['maps'][m.id] = {'file': name, 'name': own or (None if numbers[m.key] else line or None), 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y,
                               'box': drawn_part(home, data)}
     if not drawn:
         raise Stop('no composed map, so no pack')
+    for zone, about in zones.items():
+        add_numbers(atlas, zone, about['maps'], numbers)
     sheet, tokens = paper.read(atlas.repo)
     files |= paper.make(sheet, tokens)
     files['index.json'] = text({'format': FORMAT, 'tones': {z: said['theme'] for z, said in sorted(atlas.listed.items()) if 'theme' in said},
                                 'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()]),
+                                'regions': regions(atlas, zones),
                                 'kinds': dict(sorted(kinds.shown.items()))})
     if kinds.left:
         atlas.notes['kinds of markers that are left out'] = [f'{kind}: {n} ({why})' for (kind, why), n in sorted(kinds.left.items())]
@@ -306,6 +312,60 @@ def names(atlas, drawn):
     if without := [str(z) for z in zones if not found[z]]:
         atlas.notes['zones without a name'] = without
     return {z: n for z, n in found.items() if n}
+
+
+def title_line(m):
+    """The second line of the title on the finished map, such as "Map #4". Empty when it has none."""
+    if not os.path.exists(os.path.join(m.folder, 'title.json')):
+        return ''
+    title = m.read('title.json')
+    return {**(title.get('generated') or {}), **(title.get('by_hand') or {})}.get('line') or ''
+
+
+def add_numbers(atlas, zone, maps, numbers):
+    """Gives each map without a name the number in its title. One whose title has none gets the next number that is free in the zone,
+    as the game's own number could be that of another map. The only map of a zone needs none."""
+    if len({about['file'] for about in maps.values()}) == 1:
+        return
+    last = max((n for i in maps if (n := numbers[f'{zone}/{i}'])), default=0)
+    for i, about in sorted(maps.items()):
+        if about['name']:
+            continue
+        number = numbers[f'{zone}/{i}']
+        if not number:
+            # Two that show the same drawing are one map
+            number = next((other['number'] for other in maps.values() if other['file'] == about['file'] and 'number' in other), None)
+        if not number:
+            number = last = last + 1
+            atlas.notes['maps with a number that their title does not say'].append(f'{zone}/{i}: Map {number}')
+        about['number'] = number
+    said = [(a['file'], a['number']) for a in maps.values() if 'number' in a]
+    if twice := sorted({n for file, n in said if any(n == other and file != its for its, other in said)}):
+        atlas.notes['numbers that two maps of a zone have'].append(f'{zone}: {", ".join(map(str, twice))}')
+
+
+def regions(atlas, zones):
+    """The areas of zones/world.json with their regions, each with the numbers of its zones. The groups of an area that have no name
+    are one region with the name of the area, and so are the zones that are in no group. `zones`: those with a map."""
+    doc = zonedata.world(atlas.repo)
+    areas, groups = [], {}
+    for area in doc['regions']:
+        found = {}
+        for child in area['children']:
+            name = child.get('label') or area['label']
+            region = found.setdefault(name, {'name': name, 'zones': []})
+            region['zones'] += [z['zone'] for z in child.get('children', [child])]
+            if child.get('group'):
+                groups[child['group']] = region
+        areas.append({'name': area['label'], 'regions': list(found.values())})
+    for zone in doc['other']:
+        if zone.get('region') not in groups:
+            raise Stop(f'zone {zone["zone"]}: `other` of zones/world.json has it in the region {zone.get("region")!r}, which is none of its groups')
+        groups[zone['region']]['zones'].append(zone['zone'])
+    there = {z for area in areas for region in area['regions'] for z in region['zones']}
+    if nowhere := [str(z) for z in sorted(zones) if z not in there]:
+        atlas.notes['zones with a map that are in no region'] = nowhere
+    return areas
 
 
 def in_order(atlas):
