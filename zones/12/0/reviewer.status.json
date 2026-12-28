@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "154bc5632b9fb70cc8fd6d40b1bfdacdcb765ad5",
+      "drawing.svg": "e7bbd304ef302487dab85ae9efce9a0b15fb21ea",
+      "labels.json": "b7ec14c0838b2ebed5df3ad8446b9493d87cc910",
+      "map.svg": "0b7b28b77b84b4eb4f263c360221c4aab1fe3f7c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-7/d4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The drop on the north walk at y 959 has no ledge"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-7/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two one-way arrows start off the floor people come from"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-8/d1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrow is too long for narrow decks, and its light border fades walls and ledges"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "F-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Small jogs where a built wall goes over into a natural one"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "D-11/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Doubled line between walkway and lower platform"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "L-9/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "South arm of the cross hall follows the clutter"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "0d7593f2d83f6f6e3f2723a6685d18478e6c9642",
+      "drawing.svg": "4c2df04af250c6493ab769eec908e95379afcc22",
+      "labels.json": "b7ec14c0838b2ebed5df3ad8446b9493d87cc910",
+      "map.svg": "325cb7542d5dd5f3f46ca6fd3e0f3dfa046d6dfc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-8/d1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrow is too long for narrow decks, and its light border fades walls and ledges"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+      "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+      "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+     },
+     "cartographer": {
+      "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+      "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+      "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+      "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+      "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+     },
+     "decorator": {
+      "drawing.svg": "4c2df04af250c6493ab769eec908e95379afcc22",
+      "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+      "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+      "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+      "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+      "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

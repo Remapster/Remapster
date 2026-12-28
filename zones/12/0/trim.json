@@ -1,0 +1,48 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the whole mine on its single level: tunnels, halls and the round gear rooms",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel ceilings, hall roofs and boiler tops over the only level"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:174",
+      "0:204"
+     ],
+     "why": "the plank way at -16 to exit z0ce (Mine Shaft), 4 yalms over the platform; the game map draws it"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:164",
+      "0:106"
+     ],
+     "box": [
+      320,
+      196,
+      332,
+      204
+     ],
+     "h": [
+      -18.5,
+      -14.3
+     ],
+     "why": "the floor of the tunnel the plank way runs into, at -16, without its roof"
+    }
+   ]
+  }
+ ]
+}

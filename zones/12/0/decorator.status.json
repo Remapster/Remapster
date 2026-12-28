@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e7bbd304ef302487dab85ae9efce9a0b15fb21ea",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4c2df04af250c6493ab769eec908e95379afcc22",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "deck-ledge-one-way",
+   "text": "ledge-3 at y 1046 is a drop of about 3 yalms, one way northwards, as the cartographer's deck-ledge says too. Its arrow is tilted by 10 degrees and moved 10 px forward, so that its tail starts on the deck and its head lies in the corridor.",
+   "applies_to": {
+    "box": [
+     870,
+     1030,
+     904,
+     1060
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The slopes at (512,1387), (768,1237), (1216,1106), (970,1100) and (1160,1120), and those into the two small octagons, are ramps of mesh or planks. Their bars and planks run along the climb and they have no treads, as the 3D views show. So they stay plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     480,
+     820,
+     1400,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shared-exit-name",
+   "text": "Exits z0c2, z0c4, z0c6 and z0c8 lead to the same zone, each within 160 px of the next, and share one name (E-05). z0c4, z0c6 and z0c8 are entries with an empty text, so that each road's end has its own arrow.",
+   "applies_to": {
+    "box": [
+     340,
+     1020,
+     780,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-game-map-only",
+   "text": "The pillars at (839,842) and (1445,1022) are only on the game map; the data has no rock there. The other six stand where the data has them.",
+   "applies_to": {
+    "box": [
+     820,
+     820,
+     1465,
+     1042
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e7bbd304ef302487dab85ae9efce9a0b15fb21ea",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   },
+   "outputs": {
+    "decor.svg": "154bc5632b9fb70cc8fd6d40b1bfdacdcb765ad5",
+    "labels.json": "b7ec14c0838b2ebed5df3ad8446b9493d87cc910"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4c2df04af250c6493ab769eec908e95379afcc22",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   },
+   "outputs": {
+    "decor.svg": "0d7593f2d83f6f6e3f2723a6685d18478e6c9642",
+    "labels.json": "b7ec14c0838b2ebed5df3ad8446b9493d87cc910"
+   }
+  }
+ ]
+}

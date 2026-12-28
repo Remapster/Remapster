@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (mine 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "way-to-mine-shaft",
+   "text": "A plank way at height -16 leads from the platform end at (312,216) round to (321,203) and into the tunnel to exit z0ce. The data says nobody reaches it, because it starts 4 yalms above the platform (-20), so the walkable floor and the wall lines leave it out. The game map draws it as a way joined to the platform, with a line across at (311,216). Draw it as floor from the picture (planks 0:174 and 0:204, then the tunnel), not as a gap. People coming from the exit probably jump down at (312,216); from the geometry it looks one way, down to the west, but that is not confirmed in the data.",
+   "applies_to": {
+    "box": [
+     311,
+     186,
+     339,
+     219
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-bottom",
+   "text": "The black rectangles are plates at the bottom of the pit, at -48 to -56, about 30 to 40 yalms under the walkways. They are no floor of the map and their straight sides are no walls: wall lines along them are stray. The game map draws uneven cavern outlines there instead.",
+   "applies_to": {
+    "box": [
+     103,
+     175,
+     409,
+     353
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scaffolds",
+   "text": "The ragged planks and grids beside the walkways are scaffolding nobody reaches, and the game map does not draw them. The floor is the plain walkways and platforms of walkable.floor-L0.png. An upper scaffold deck at -17 to -19 over the hall at (389,289) is cut away for the floor under it at -26; the game map does not draw that deck.",
+   "applies_to": {
+    "box": [
+     110,
+     155,
+     412,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-halls",
+   "text": "Three round halls, centres (176,216), (192,328) and (320,264), have a tall machine in the middle. The trim cuts its top away, since it hid the whole hall. The game map draws a small ring in the centre: the foot of the machine, a landmark, no hole. The ways through the halls' gates are street, as the game map draws them, not rooms.",
+   "applies_to": {
+    "box": [
+     168,
+     208,
+     328,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rings",
+   "text": "The large rings off the walkways, at about (146,215), (209,262), (216,273), (283,259), (298,253) and (309,243), are rock pillars cut open by the trim; the game map draws them as small rings. It also draws rings at about (209,210) and (361,256), where this map's data has no pillar: take those from the game map or leave them out.",
+   "applies_to": {
+    "box": [
+     139,
+     200,
+     368,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "roofed-tunnel-ends",
+   "text": "Past the exits the far tunnel ends keep their roof in the picture (dark grey): beyond (337,187), at (128..145, 288..310) and beyond x 432 in the east. The far ends near (104,184) are cut away. The game map draws only the near part of these ways, which shows.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   },
+   "outputs": {
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41"
+   }
+  }
+ ]
+}
