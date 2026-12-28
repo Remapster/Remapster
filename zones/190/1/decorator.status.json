@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "094159a4a11eaefb3d484147d0a60293bbe6e841",
+    "edges.geojson": "53ddbff5c34e556b9698ba63a1da3ac2614214c7",
+    "features.geojson": "3bd519e20d634338daa50a1822224edd81e3dfad",
+    "frame.json": "bc05abcb12b81d37599c7f11e56bf37d6e6d2a15",
+    "trim.json": "603451dfd47332f0b72a197e61bdfe3e48aafa00",
+    "walkable.geojson": "24caa4b841ca201f1e71ed90319f404de485672f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "jugner-arrow-east",
+   "text": "exits.json and the brief give the exit to Jugner Forest as 180 degrees (west). The drawn way runs on to the east and the game map's arrow and name are east of it, so the arrow points east. The generated direction is wrong.",
+   "applies_to": {
+    "box": [
+     1489,
+     520,
+     1895,
+     575
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-east-ronfaure",
+   "text": "The game map prints East Ronfaure once between its two arrows. The two exits are 304 px apart, over the 160 px of E-05, so each has its own name.",
+   "applies_to": {
+    "box": [
+     755,
+     400,
+     1310,
+     626
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "decor-not-on-game-map",
+   "text": "Not on the game map, drawn from the data because they help people find their way: the tomb and the gravestone on their plinths, the pillars of the two chambers, and five trees that stand inside the walls (T-01, L-09). Three of the trees are giant trunks. Each symbol is centred on its trunk; the south one is moved about 14 px south, to keep clear of the walls.",
+   "applies_to": {
+    "box": [
+     818,
+     674,
+     1472,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-under-courts-left-out",
+   "text": "The lower part of the three court stairs runs under the court and has no treads (F-08); only the part open to the sky has them. The corridors to the south court are stepped all the way; their treads are drawn 5 px apart, the real ones are about 3 px.",
+   "applies_to": {
+    "box": [
+     850,
+     730,
+     1290,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-no-label",
+   "text": "The platform over the way to map 190/2 has no label: the game map prints none, and E-04 says that nothing on a map tells which map a passage leads to.",
+   "applies_to": {
+    "box": [
+     945,
+     1233,
+     972,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "094159a4a11eaefb3d484147d0a60293bbe6e841",
+    "edges.geojson": "53ddbff5c34e556b9698ba63a1da3ac2614214c7",
+    "features.geojson": "3bd519e20d634338daa50a1822224edd81e3dfad",
+    "frame.json": "bc05abcb12b81d37599c7f11e56bf37d6e6d2a15",
+    "trim.json": "603451dfd47332f0b72a197e61bdfe3e48aafa00",
+    "walkable.geojson": "24caa4b841ca201f1e71ed90319f404de485672f"
+   },
+   "outputs": {
+    "decor.svg": "5f4a1892ef1ce1bf14e97cd0f7cc56018491bb6d",
+    "labels.json": "53d58c29a3b777de79eff28a242addda3b003b2c"
+   }
+  }
+ ]
+}

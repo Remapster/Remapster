@@ -1,0 +1,190 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "courtyard-over-tunnels",
+   "meant": true,
+   "text": "The courtyard lies on floor-L1 over the tunnels, with a wall all the way round. The only way up is the flight of stairs from the north tunnel: it runs under the courtyard's north wall and comes out in the paved square. svgq reach calls the courtyard an island because that wall lies over the flight; people walk under it.",
+   "applies_to": {
+    "box": [
+     1008,
+     992,
+     1104,
+     1119
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "courtyard-walls-drawn",
+   "text": "The free-standing stone walls in the courtyard are 8 yalms high and change how people walk, so they are drawn (W-08). The game map leaves them out. All the courtyard's walls are laid stone, so they are straight, though the ground is grass.",
+   "applies_to": {
+    "box": [
+     1008,
+     992,
+     1104,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs, left as plain floor. 1: x 1050 to 1062, from about y 1000 up to y 1031, climbing south; only y 1018 to 1031 is open to the sky, the rest lies under the courtyard. The three-sided line round it is the drop beside the flight, open at the south, where people step out. 2: x 888 to 901, from about y 834 up to y 792, climbing north to map 1.",
+   "applies_to": {
+    "box": [
+     1048,
+     990,
+     1064,
+     1036
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-way-open",
+   "text": "The way south of the courtyard is a part players cannot reach (F-03): the courtyard's south wall stands across it at full height, with only a shallow niche on the courtyard's side. So it is a floor of its own on floor-L1 with paler walls. It is left open at y 1214, where the data ends; the data lists no exit there, so nothing is drawn beyond and it has no name.",
+   "applies_to": {
+    "box": [
+     1024,
+     1116,
+     1052,
+     1216
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plugged-ends-left-out",
+   "text": "Two short cave ends, at 941 to 960, 928 and at 1216 to 1236, 1120, are left out and the wall closes at the rock in their mouth. Seen in 3D there is rock across each mouth and nothing behind the end, on any map of the zone. The game map draws neither. The same rock stands at the way to 190/14, but there a corridor does go on, so that one is drawn open. Whether the rock opens in the game is not settled.",
+   "applies_to": {
+    "box": [
+     938,
+     916,
+     962,
+     942
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-roof",
+   "text": "The rock in the courtyard's south-east corner is the roof of the cave below. The jagged line of the game map there is the cave's wall, drawn dashed under the courtyard.",
+   "applies_to": {
+    "box": [
+     1068,
+     1094,
+     1104,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   },
+   "outputs": {
+    "drawing.svg": "bfceaf549bebba88c2c01c3672f397603b38e8ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   },
+   "outputs": {
+    "drawing.svg": "e1131bf8b2bd3302fd27a3cf2b764ef101a356f8"
+   }
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tomb 0.994, lower 0.986; all floor 0.994); marked not floor, in none of these shares: 352.5 m.u.² of reached floor: tomb.ops[1] 294.5 (ledges and top of the high cliff north of the south court; nobody gets up there); tomb.ops[2] 57.9 (trees: flat faces of branches and crowns); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3bd519e20d634338daa50a1822224edd81e3dfad",
+    "frame.json": "bc05abcb12b81d37599c7f11e56bf37d6e6d2a15",
+    "walkable.geojson": "24caa4b841ca201f1e71ed90319f404de485672f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnel-under-se-court",
+   "text": "A tunnel at about -7 runs under the south-east court (ground at 0): from the cave north of it to the cave south of it, with a branch east that comes back out to the north. The trim lower shows it, tomb shows the court over it. The game map draws both.",
+   "applies_to": {
+    "box": [
+     320,
+     235,
+     347,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-under-courts",
+   "text": "Three courts are entered from the caves by a stair that starts under the court's ground (about -7) and comes up inside it at the paved platform (1 yalm high): at map units 312-320, 246-252; 312-320, 182-186; and 214-218, 189-200. The way is open from cave to platform, no wall across. The foot of each stair is in the trim lower, its top in tomb; the straight end of the stairs in lower is only where that trim's cut stops.",
+   "applies_to": {
+    "box": [
+     205,
+     180,
+     347,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-to-190-2",
+   "text": "The paved platform in the west half of the south court, 1 yalm high, is where the brief puts the passage to map 190/2. This map's data shows only the platform's top.",
+   "applies_to": {
+    "box": [
+     236,
+     307,
+     244,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-cliff-removed",
+   "text": "The strip north of the south court (y 281 to 295) is a cliff up to 40 yalm high. Its ledges are no floor and are cut away. Under it only the two stepped corridors run on to the court; the game map draws those. The trim leaves the foot of the cliff as the court's north wall.",
+   "applies_to": {
+    "box": [
+     222,
+     281,
+     290,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mountains-removed",
+   "text": "The mountains round the zone (meshes yama_*) are removed. They lay over the caves in the picture and have no counted floor. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     140,
+     95,
+     425,
+     305
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beyond-exits",
+   "text": "Floor goes on past the zone lines in the data: a walled yard north of exit z5a0 (box 217-246, 137-168), and the tunnels past z5a2 and z5a4. The game map draws only a short way past each. The pictures show all of it; exits.html E-02 says how far to draw.",
+   "applies_to": {
+    "box": [
+     217,
+     132,
+     388,
+     168
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-stubs",
+   "text": "Two short stubs of floor at the north cave (247, 175 and 270, 184) end straight and lead nowhere in this map's data. The game map does not draw them. The brief lists no exit or passage there.",
+   "applies_to": {
+    "box": [
+     244,
+     175,
+     273,
+     187
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees-by-courts",
+   "text": "The dark branch shapes in and round the courts are trees cut 3 yalm over the ground, not walls or floor. Real trees grow in the courts.",
+   "applies_to": {
+    "box": [
+     195,
+     150,
+     385,
+     345
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "court-inner-walls",
+   "text": "The thin white slits in the courts are the hollow insides of the stone walls, cut open 3 yalm up. They are walls, not gaps in the floor.",
+   "applies_to": {
+    "box": [
+     204,
+     168,
+     346,
+     329
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-is-partial",
+   "text": "Use the trim lower only under the courts. Elsewhere it repeats tomb, with the courts removed.",
+   "applies_to": {
+    "box": [
+     204,
+     168,
+     347,
+     261
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3bd519e20d634338daa50a1822224edd81e3dfad",
+    "frame.json": "bc05abcb12b81d37599c7f11e56bf37d6e6d2a15",
+    "walkable.geojson": "24caa4b841ca201f1e71ed90319f404de485672f"
+   },
+   "outputs": {
+    "trim.json": "603451dfd47332f0b72a197e61bdfe3e48aafa00"
+   }
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d11d7a47a37f54560f2067bc1f0cbec42f756ebb",
+    "edges.geojson": "0d9063d563359abf17374b22d008051ed67f91cf",
+    "features.geojson": "cf8c6cf97b1c35a1eea3775b9c0d588fc21763f1",
+    "frame.json": "cf883e9d986c472fe1982fd4913ef03dfd4f0072",
+    "trim.json": "0fdf5af5d2f213ae01f2dc619fc8f4f5642e1d3c",
+    "walkable.geojson": "6acb9696a8b804450ab596ddab741eea5dfca2da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "monument-shown",
+   "text": "The game map does not draw the stone monument in the round chamber. It is drawn here as a small landmark in the paper colour, because it is about 10 yalm high, people walk round it, and it is the only thing in the chamber to find one's way by. Its hollow foot in the texture is a cut through the stone, so the shape is closed.",
+   "applies_to": {
+    "box": [
+     598,
+     852,
+     618,
+     871
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "There are no labels on purpose. The game map prints no name but the title, the brief lists no exit to another zone, and nothing on a map says where a passage to another map of the zone leads (E-04).",
+   "applies_to": {
+    "box": [
+     576,
+     832,
+     702,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-corner",
+   "text": "South of the passage the drawing shows an inner corner of the cave at about (627, 1011), where the game map shows only open floor fading out. The zone's geometry seen from above has this corner: one way goes south, one east. The floorplan is right.",
+   "applies_to": {
+    "box": [
+     584,
+     960,
+     702,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d11d7a47a37f54560f2067bc1f0cbec42f756ebb",
+    "edges.geojson": "0d9063d563359abf17374b22d008051ed67f91cf",
+    "features.geojson": "cf8c6cf97b1c35a1eea3775b9c0d588fc21763f1",
+    "frame.json": "cf883e9d986c472fe1982fd4913ef03dfd4f0072",
+    "trim.json": "0fdf5af5d2f213ae01f2dc619fc8f4f5642e1d3c",
+    "walkable.geojson": "6acb9696a8b804450ab596ddab741eea5dfca2da"
+   },
+   "outputs": {
+    "decor.svg": "2a082f1ba4d5f414e80658bec3ed2aa3a0704242",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

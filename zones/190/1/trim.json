@@ -1,0 +1,185 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tomb",
+   "why": "the whole tomb from above: tunnels, walled courts and chambers",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      320.5,
+      235.0,
+      346.5,
+      260.7
+     ],
+     "h": [
+      -9,
+      -2.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      311.5,
+      246.0,
+      318.7,
+      252.6
+     ],
+     "h": [
+      -9,
+      -2.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      311.5,
+      182.0,
+      318.7,
+      185.9
+     ],
+     "h": [
+      -9,
+      -2.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      214.0,
+      193.3,
+      218.0,
+      200.4
+     ],
+     "h": [
+      -9,
+      -2.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the tunnels and chambers, upper part of the court walls and trees"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      280,
+      292,
+      295.6
+     ],
+     "h": [
+      5,
+      42
+     ],
+     "why": "ledges and top of the high cliff north of the south court; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_ron_w*"
+     ],
+     "why": "trees: flat faces of branches and crowns"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yama_*"
+     ],
+     "why": "mountain scenery outside the walls, no floor on it; it lies across the tunnels in the picture"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the ways under the courts: the tunnel under the south-east court and the foot of the stairs up into three courts",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      320.5,
+      235.0,
+      346.5,
+      260.7
+     ],
+     "h": [
+      -9,
+      -2.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      311.5,
+      246.0,
+      318.7,
+      252.6
+     ],
+     "h": [
+      -9,
+      -2.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      311.5,
+      182.0,
+      318.7,
+      185.9
+     ],
+     "h": [
+      -9,
+      -2.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      214.0,
+      193.3,
+      218.0,
+      200.4
+     ],
+     "h": [
+      -9,
+      -2.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel ceilings and the courts over them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yama_*"
+     ],
+     "why": "mountain scenery outside the walls, as in tomb"
+    },
+    {
+     "op": "cut",
+     "h": -0.5,
+     "why": "the courts stand at height 0 on top of these ways; their ground and walls go, the tunnels stay"
+    }
+   ]
+  }
+ ]
+}
