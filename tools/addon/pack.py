@@ -13,6 +13,7 @@ import shapely
 import zstandard
 from shapely.geometry import Point
 
+from tools import zonedata
 from tools.mapgen import paper as mapgen_paper
 
 from . import paper
@@ -36,6 +37,10 @@ ARROW_NEAR = 40               # how far a tip can be from the name it belongs to
 PATH = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'Q': 4, 'A': 7, 'Z': 0}
 # The label that stays when two overlap: ways out first, since a click on them leads somewhere, then what covers more ground.
 PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'water': 2, 'sea': 2, 'door': 1}
+CELL = 32                     # map units in a grid cell
+BRIDGE = {'door', 'move', 'size', 'under', 'seconds'}      # what moving.json must say of one
+PLACE = {'maps', 'x', 'y'}    # and what it can
+MANY, SECONDS = 200, 60        # as many on a map, and as long, as the addon takes (crates/core/src/pack.rs)
 
 
 def compose(maps, folder):
@@ -160,7 +165,35 @@ def map_data(atlas, m, svg, composed, kinds):
     marks = [(kinds.of_marker(m.zone, p.doc), p) for p in m.markers if not is_exit(p.doc)]
     return {'format': FORMAT, 'labels': labels, 'leaders': composed['leaders'], 'exits': [placed(e) for e in exits],
             'markers': [placed({'kind': kind, 'x': p.x, 'y': p.y}) for kind, p in marks if kind],
-            'walls': walls_near(svg, composed['leaders'], exits)}
+            'walls': walls_near(svg, composed['leaders'], exits), 'moving': moving(atlas, m)}
+
+
+def moving(atlas, m):
+    """The things on a map that move: what moving.json says of each, over what the tool found in the game's files."""
+    found = {p['door']: p for p in zonedata.read(m.zone, zonedata.GENERATED_MOVING, atlas.repo)}
+    out = []
+    for said in zonedata.read(m.zone, zonedata.MOVING, atlas.repo):
+        door = said['door']
+        if door not in found:
+            raise Stop(f'zone {m.zone}: moving.generated.json has no {door}: run `python -m tools.gatherers.moving {m.zone}`')
+        if said.get('move') != 'bridge' or not BRIDGE <= said.keys() <= BRIDGE | PLACE:
+            raise Stop(f'zone {m.zone}: moving.json says something of {door} that the pack tool does not know, or not enough')
+        if not 0 < said['seconds'] <= SECONDS:
+            raise Stop(f'zone {m.zone}: {door} cannot take {said["seconds"]} seconds')
+        p = {**found[door], **said}
+        if m.id not in p['maps']:
+            continue
+        if p['turn']:
+            raise Stop(f'{m.key}: the bridge {door} is turned, which the addon cannot draw')
+        at, size = m.frame.units(p['x'], p['y']), [m.frame.scale * v for v in p['size']]
+        for far in ([0, 0], p['under']):
+            if not all(v / 2 <= a + CELL * cells <= UNITS - v / 2 for a, v, cells in zip(at, size, far)):
+                raise Stop(f'{m.key}: the bridge {door}, or the ground that shows under it, is off the map')
+        out.append({'door': door, 'move': 'bridge', 'seconds': p['seconds'], 'at': [round(v, 2) for v in at], 'size': [round(v, 2) for v in size],
+                    'under': p['under'], 'arm': round(m.frame.scale * max(found[door]['size']) / 2, 2)})
+    if len(out) > MANY:
+        raise Stop(f'{m.key}: more than {MANY} things move')
+    return out
 
 
 def drawn_part(m, data):

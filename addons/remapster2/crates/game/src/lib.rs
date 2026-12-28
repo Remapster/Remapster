@@ -27,6 +27,7 @@ mod hide_compass;
 mod hooks;
 #[allow(unsafe_code)]
 mod keys;
+mod movers;
 /// What the DLL runs.
 #[cfg(not(feature = "standin"))]
 mod parts {

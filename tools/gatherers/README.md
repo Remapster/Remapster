@@ -40,6 +40,10 @@ A run writes the files of every zone it covers, removes one that has nothing any
 
 Dependencies: Python 3.8+ and PyYAML (`pip install pyyaml`, or `uv run --with pyyaml python3 -m tools.gatherers`). Nothing else.
 
+## Moving things
+
+`python -m tools.gatherers.moving [ZONE ...]` is a tool of its own. It writes `zones/<zone>/moving.generated.json`, the place of each door that the zone's `moving.json` names ([docs/zone-data.md](../../docs/zone-data.md#moving-things)), from the RID boxes. A door is on a map when floor of its heightmap, at a height that the box has, covers more than 5 percent of the ground from the box to 2.5 yalms around it. The tool stops for a door that the game's files do not have or that lies on no map. `--list` prints every door (`_`) and lift (`@`) of the zones instead, with size and maps. It also needs what mapgen needs, so run it with `./mgpy`.
+
 ## Data sources and tiers
 
 The owner's policy (2026-12-14) is to depend on neither LandSandBoat (LSB) nor GordianXI. Every marker records the tier and source that produced it:
@@ -130,5 +134,6 @@ Zone-line "moved" results are mostly the art's convention: the icon sits at the 
 | [`gatherers.py`](gatherers.py) | `zonelines` and `travel` |
 | [`output.py`](output.py), [`report.py`](report.py) | the files of `zones/` and the validation report |
 | [`cli.py`](cli.py) | the command line |
+| [`moving.py`](moving.py) | the places of moving things |
 
 New gatherers add a function to `gatherers.py` and an entry to `GATHERERS` in `cli.py`.

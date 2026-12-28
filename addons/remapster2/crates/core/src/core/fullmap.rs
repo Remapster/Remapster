@@ -8,7 +8,7 @@ use crate::{
     full::Pointer,
     input::Area,
     menu::{self, Menu, Thing},
-    pack,
+    moving, pack,
     pin_window::Around,
     scan::{Sight, Tip},
     sheet::{Icon, Pictures},
@@ -130,6 +130,8 @@ impl Core {
         {
             self.map_drawn = true;
             window.grid(&mut picture, view, papered);
+            let parts = moving::On { list: picture.list, clip: window.map, view, tiles: &self.tiles, mask: None };
+            self.moving.draw(parts, *id, self.names.data_of(*id), self.clock);
             window.beside(&mut picture, view);
             window.shade(&mut picture);
             let here = player.filter(|(home, _)| home == id);

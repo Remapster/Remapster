@@ -12,6 +12,7 @@ import numpy as np
 import zstandard
 from PIL import Image
 
+from tools import zonedata
 from tools.addon import kinds, pack, paper
 from tools.addon.rules import Stop
 from tools.addon.tests.test_rules import Repo, label, mark, square
@@ -64,7 +65,28 @@ class Pack(unittest.TestCase):
             'format': 4, 'labels': [{**text('agent:exit'), 'priority': 6}], 'leaders': [],
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None},
                       {'label': None, 'kind': 'ferry', 'x': 20, 'y': 30, 'zone': 6, 'map': None}],
-            'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': []})
+            'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': [], 'moving': []})
+
+    def bridge(self, found=None, **said):
+        """Zone 7 with a bridge of 13 by 81 yalms at 200, 300 units, of which 50 yalms move."""
+        found = {'door': '_abc', 'maps': [1], 'x': (200 - 3) / 0.8, 'y': -(300 + 4) / 0.8, 'z': 3, 'turn': 0.0, 'size': [13, 81], **(found or {})}
+        said = {'door': '_abc', 'move': 'bridge', 'size': [13, 50], 'under': [-1, 0], 'seconds': 5.1, **said}
+        for name, row in ((zonedata.MOVING, said), (zonedata.GENERATED_MOVING, found)):
+            self.repo.text(f'zones/7/{name}', zonedata.text(name, 7, [{k: v for k, v in row.items() if v is not None}]))
+        return json.loads(self.build()['7-1.json'])['moving']
+
+    def test_a_bridge(self):
+        there = {'door': '_abc', 'move': 'bridge', 'seconds': 5.1, 'at': [200, 300], 'size': [10.4, 40], 'under': [-1, 0], 'arm': 32.4}
+        self.assertEqual(self.bridge(), [there])
+        self.assertEqual(self.bridge({'maps': [3]}), [])
+        self.assertEqual(self.bridge({'maps': [3]}, maps=[1]), [there])
+
+    def test_a_bridge_that_cannot_be_drawn(self):
+        for why, found, said in (('has no _abd', {}, {'door': '_abd'}), ('does not know', {}, {'move': 'fly'}), ('does not know', {}, {'speed': 2}),
+                                 ('not enough', {}, {'size': None}), ('cannot take 0 seconds', {}, {'seconds': 0}), ('cannot take 61', {}, {'seconds': 61}),
+                                 ('is turned', {'turn': 0.5}, {}), ('off the map', {'x': 900}, {}), ('off the map', {}, {'under': [-7, 0]})):
+            with self.subTest(why), self.assertRaisesRegex(Stop, why):
+                self.bridge(found, **said)
 
     def test_the_paper_of_each_theme(self):
         files = self.build()

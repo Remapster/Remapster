@@ -9,7 +9,10 @@ use rm_core::{
     pins::{Look, Pin, PinColour, Symbol},
     read::find,
     scan::Heard,
-    state::{Action, Crowd, Eye, Group, Kind, Layer, Name, Snapshot, Someone, Tab, Time, ViewKind, Weather, World},
+    state::{
+        Action, Crowd, Door, Eye, Group, Kind, Layer, Moving, Name, Snapshot, Someone, Tab, Time, ViewKind, Weather,
+        World,
+    },
     widget::Widget,
     work::{Done, MapId, Wanted},
 };
@@ -60,6 +63,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --pins COUNT     so many pins around the player, one of each symbol and then again, most of them with a name
   --pin-at X,Y     opens the window for the pin here on the full map, in pixels, or for a new one
   --type TEXT      and types a name there
+  --close DOOR,AGE a door of the game such as _6ke, open until then, has closed so many seconds ago: a bridge goes up
   --layer NAME     switches a layer on or off, in both views";
 
 static GAME: OnceLock<PathBuf> = OnceLock::new();
@@ -92,7 +96,7 @@ fn run() -> Result<(), String> {
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let (mut camera, mut sees, mut menu_open) = (None, None, false);
     let (mut pins, mut has_pins, mut chooses, mut types) = (0, false, false, None::<String>);
-    let mut game_window = 0;
+    let (mut game_window, mut closes, mut doors) = (0, None, Vec::new());
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
@@ -158,6 +162,12 @@ fn run() -> Result<(), String> {
             }
             "--type" => types = Some(all.next().ok_or(USAGE)?),
             "--moved" => moved = place(&all.next().ok_or(USAGE)?)?,
+            "--close" => {
+                let of = all.next().ok_or(USAGE)?;
+                let (name, age) = of.split_once(',').ok_or(USAGE)?;
+                doors.push((Door::try_from(name.to_string())?, true));
+                closes = Some(age.parse::<f64>().map_err(|_| USAGE)?);
+            }
             "--layer" => {
                 let layer = Layer::from_name(&all.next().ok_or(USAGE)?).ok_or(USAGE)?;
                 then.extend([ViewKind::Minimap, ViewKind::Full].map(|view| Action::ToggleLayer(view, layer)));
@@ -216,6 +226,7 @@ fn run() -> Result<(), String> {
     while quiet < 60 {
         now.number += 1;
         core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone() });
+        core.moving(&Moving { zone: now.zone, doors: doors.clone() });
         core.frame((now.number as f64 / 30.0 + clock).min(end), screen, &now, &mut list);
         painter.paint(&list, &mut nothing)?;
         list.uploads.clear();
@@ -258,6 +269,13 @@ fn run() -> Result<(), String> {
         {
             core.act(Action::PinName);
             core.paste(&text);
+            quiet = 0;
+        } else if quiet > 1
+            && let Some(age) = closes.take()
+        {
+            doors.iter_mut().for_each(|(_, free)| *free = false);
+            clock = age;
+            end = now.number as f64 / 30.0 + age;
             quiet = 0;
         } else if quiet > 1
             && let Some(age) = scan.take()

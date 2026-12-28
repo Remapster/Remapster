@@ -41,6 +41,11 @@ const NAMED: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 51
     <path class=\"stroke-wall\" fill='none' stroke='#432206' stroke-width='3' d='M440 280H400V130H120V360H400V340H440'/>\
     <path class=\"fill-one_way stroke-one_way_edge\" fill='#9c2f2a' stroke='#fff3cf' d='M330 320V270H320L335 245L350 270H340V320Z'/>\
     <g id='grid' class=\"stroke-grid\" stroke='#d8d0bb' stroke-width='1.5'><path d='M0 170H512M0 305H512M190 0V512M335 0V512'/></g></svg>";
+/// A bridge over water, which goes up in the middle, with the grid over both.
+const PORT: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path class=\"fill-water\" fill='#bcae76' d='M0 0H512V512H0Z'/>\
+    <path class=\"fill-floor stroke-wall\" fill='#f5e1b1' stroke='#432206' stroke-width='1' d='M190 180H310V212H258V292H310V330H190V292H246V212H190Z'/>\
+    <path class=\"stroke-grid\" stroke='#a4965f' stroke-width='1' d='M0 188H512M0 220H512M0 252H512M0 284H512M0 316H512M216 0V512M248 0V512M280 0V512'/></svg>";
+const BRIDGE: &str = r#", "moving": [{ "door": "_1br", "move": "bridge", "at": [252, 252], "size": [13, 76], "under": [-1, 0], "arm": 60, "seconds": 5.1 }] }"#;
 const NAMES: &str = r##"{ "format": 4, "labels": [
         { "id": "a", "class": "rm-mt-exit", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 3,
           "style": { "font-size": "12px" }, "lines": [{ "text": "The Fields", "x": 80, "y": 230, "font-size": null }] },
@@ -64,8 +69,12 @@ const DECKS: [(&str, &str); 2] = [
 const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
-/// begins with "named" the map with the names of its colours.
-const LOOKS: [(&str, &str); 19] = [
+/// begins with "named" the map with the names of its colours. "bridge" has a bridge: after four seconds it is on its way up.
+const LOOKS: [(&str, &str); 23] = [
+    ("bridge", "--turn you --close _1br,4"),
+    ("bridge-full", "--full --close _1br,9"),
+    ("bridge-dark", "--turn you --theme dark-clean/dark-clean --close _1br,9"),
+    ("bridge-dark-full", "--full --theme dark-clean/dark-clean --close _1br,4"),
     ("decks", "--full"),
     ("old-full", "--full --crowd 9 --eye 6,43"),
     ("paper", "--crowd 9 --mouse 100,100 --eye 6,43 --camera 300"),
@@ -119,11 +128,16 @@ fn the_looks_are_as_they_were() {
     // As the maps of Dynamis are in the pack: on the ground of their paper.
     let brown = MAP.replacen("#edd08e", "#b99e80", 1);
     let ship = DECKS.into_iter().fold(INDEX.to_string(), |index, (from, to)| index.replace(from, to));
-    for (pack, index, map) in
-        [("pack", INDEX, MAP), ("old", &old, &brown), ("named", INDEX, NAMED), ("decks", &ship, MAP)]
-    {
+    let moving = NAMES.replace(" }] }", &format!(" }}]{BRIDGE}"));
+    for (pack, index, map, data) in [
+        ("pack", INDEX, MAP, NAMES),
+        ("old", &old, &brown, NAMES),
+        ("named", INDEX, NAMED, NAMES),
+        ("decks", &ship, MAP, NAMES),
+        ("bridge", INDEX, PORT, &moving),
+    ] {
         fs::create_dir_all(folder.join(pack)).unwrap();
-        for (name, text) in [("index.json", index), ("1-0.svg", map), ("1-0.json", NAMES)] {
+        for (name, text) in [("index.json", index), ("1-0.svg", map), ("1-0.json", data)] {
             fs::write(folder.join(pack).join(format!("{name}.zst")), compress_to_vec(text.as_bytes(), Fastest))
                 .unwrap();
         }
@@ -145,7 +159,10 @@ fn the_looks_are_as_they_were() {
                 copy(&Path::new(THEMES).join("chalk"), &player.join("themes/chalk")); // the map writes its own themes beside it
                 let mut tool = Command::new(env!("CARGO_BIN_EXE_rm-preview"));
                 tool.current_dir(folder); // where it leaves its own theme
-                let pack = ["old", "named", "decks"].into_iter().find(|pack| name.starts_with(pack)).unwrap_or("pack");
+                let pack = ["old", "named", "decks", "bridge"]
+                    .into_iter()
+                    .find(|pack| name.starts_with(pack))
+                    .unwrap_or("pack");
                 tool.arg(folder.join(pack)).args("1-0 -10 10 20 0 960x540".split(' ')).arg(&new);
                 if options.contains("--theme ") || name.starts_with("test") {
                     tool.arg("--themes").arg(player.join("themes"));

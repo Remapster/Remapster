@@ -20,6 +20,7 @@ pub mod map_look;
 mod marks;
 mod menu;
 mod minimap;
+mod moving;
 mod names;
 mod open;
 pub mod pack;

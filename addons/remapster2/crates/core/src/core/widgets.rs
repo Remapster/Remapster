@@ -8,6 +8,7 @@ use crate::{
     draw::{self, DrawList, Rect, Tex, WHITE},
     input::Button,
     minimap::Layout,
+    moving,
     paint::{Paint, quad},
     panel::part_name,
     parts::{Part, Shape},
@@ -167,6 +168,12 @@ impl Core {
             quad(list, clip, mask.corners(), Paint { tex: Tex::Mask, part: whole, color, mask: None });
         }
         draw_tiles(list, clip, &self.tiles, &view, Some(mask));
+        if let Some(data) = self.names.data_of(id) {
+            self.marks.see(id, data, &self.index);
+            self.moving.see(id, data);
+        }
+        let parts = moving::On { list, clip, view: &view, tiles: &self.tiles, mask: Some(mask) };
+        self.moving.draw(parts, id, None, self.clock);
         let layers = self.behaviour.layers.minimap;
         let of = self.pins_of[Widget::Minimap];
         let wanted = layers.has(Layer::Pins).then_some((id, false));
@@ -184,9 +191,6 @@ impl Core {
         cone::draw(&mut on_map, theme, layout.scale, m, now, &scene, Some(mask));
         self.scan.draw_range(&mut on_map, &sight, range, width, Some(mask));
         let mut picture = Pictures { list, clip: layout.screen, sheet };
-        if let Some(data) = self.names.data_of(id) {
-            self.marks.see(id, data, &self.index);
-        }
         self.marks.draw(&mut picture, &view, id, layers, mask, |at, half| layout.holds(at, half));
         let mouse = mouse.filter(|at| holds(*at) && !layout.items.iter().any(|item| item.area().has(*at)));
         let found = self.scan.draw_found(&mut picture, &sight, holds, mouse, None);
