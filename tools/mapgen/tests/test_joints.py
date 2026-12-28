@@ -84,6 +84,9 @@ class Joints(unittest.TestCase):
         self.assertEqual(ends(*mouth), [(60, 100), (100, 100), (101, 101), (101, 140)])
         jambs = [line(1, [(60, 100), (140, 100)], 'built'), line(2, [(90, 130), (90, 99.1)], 'room'), line(3, [(90, 80), (90, 96)], 'room')]
         self.assertEqual(ends(*jambs)[2:4], [(90, 130), (90, 99.1)])
+        short = [line(1, [(60, 100), (140, 100)], 'built'), line(2, [(60, 103), (140, 103)], 'built'),                       # 194/1, 155/3: 2 px
+                 line(3, [(90, 90), (90, 100.5)], 'built'), line(4, [(90, 113), (90, 102.5)], 'built')]
+        self.assertEqual(ends(*short)[4:], [(90, 90), (90, 100.5), (90, 113), (90, 102.5)])
 
     def test_a_straight_line_is_never_turned(self):
         for near in (0.8, -0.8, 0.1):
