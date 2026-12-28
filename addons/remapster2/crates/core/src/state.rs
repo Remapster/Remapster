@@ -185,13 +185,23 @@ pub struct Ship {
     pub heading: f32,
 }
 
-/// How the doors near the player stand and where the zone's ships are, in every frame. Only what the game knows now.
+/// A lift, by its platform.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Lift {
+    pub door: Door,
+    pub height: f32,
+    /// Whether it is on its way up. `None`: it is at its end.
+    pub rises: Option<bool>,
+}
+
+/// How the doors near the player stand and where the zone's lifts and ships are, in every frame. Only what the game knows now.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Moving {
     /// The zone they are in.
     pub zone: u16,
     /// Each with whether the way is free there: a gate that is open, or a bridge that is down.
     pub doors: Vec<(Door, bool)>,
+    pub lifts: Vec<Lift>,
     pub ships: Vec<Ship>,
 }
 

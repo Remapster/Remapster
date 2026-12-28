@@ -56,9 +56,9 @@ pub fn pins(request: &ArtRequest, look: &Look) -> (Done, Lacks) {
     (Done::PinArt { version: request.version, sheet, places }, lacks)
 }
 
-pub fn ships(request: &ArtRequest, look: &Look) -> (Done, Lacks) {
+pub fn moving(request: &ArtRequest, look: &Look) -> (Done, Lacks) {
     let (sheet, places, lacks) = sheet(request, look.icons(request.tone), &look.fonts);
-    (Done::ShipArt { version: request.version, sheet, places }, lacks)
+    (Done::MovingArt { version: request.version, sheet, places }, lacks)
 }
 
 fn pin(
@@ -105,7 +105,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
             let key = match item {
                 Art::None => return n,
                 Art::Icon { name, size, on_map } => (name, format!("{size} {on_map}"), ""),
-                Art::Ship { name, size } => (name, format!("{size} ship"), ""),
+                Art::Moving { name, size } => (name, format!("{size} moving"), ""),
                 Art::Marker { name, size, whole, scale, .. } => (name, format!("{size} {whole} {scale}"), ""),
                 Art::Text { text, size, style } => (text, format!("{size} text"), style.as_str()),
                 Art::Pin { symbol, css, number, size } => (symbol, format!("{size} pin {number}"), css.as_str()),
@@ -135,7 +135,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
             }
             Art::Icon { name, size, on_map } => file(icons, name, &mut missing)
                 .and_then(|svg| guarded(|| icon(svg, *size, if *on_map { map_css } else { css }, fonts))),
-            Art::Ship { name, size } => {
+            Art::Moving { name, size } => {
                 file(icons, name, &mut missing).and_then(|svg| guarded(|| cut(svg, *size, map_css, fonts)))
             }
             Art::Marker { name, size, whole, scale, plate } => {

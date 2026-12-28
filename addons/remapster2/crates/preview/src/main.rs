@@ -10,7 +10,7 @@ use rm_core::{
     read::find,
     scan::Heard,
     state::{
-        Action, Crowd, Door, Eye, Group, Kind, Layer, Moving, Name, Ship, Snapshot, Someone, Tab, Time, ViewKind,
+        Action, Crowd, Door, Eye, Group, Kind, Layer, Lift, Moving, Name, Ship, Snapshot, Someone, Tab, Time, ViewKind,
         Weather, World,
     },
     widget::Widget,
@@ -64,6 +64,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --pin-at X,Y     opens the window for the pin here on the full map, in pixels, or for a new one
   --type TEXT      and types a name there
   --ship EAST,NORTH,HEADING  a ship is there, on a map to which ships come
+  --lift DOOR,HEIGHT,WAY   a lift such as @6l0 is so high, in yalms, and runs up, down or not at all: 1, -1 or 0
   --close DOOR,AGE a door of the game such as _6ke, open until then, has closed so many seconds ago: a bridge goes up
   --layer NAME     switches a layer on or off, in both views";
 
@@ -97,7 +98,7 @@ fn run() -> Result<(), String> {
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let (mut camera, mut sees, mut menu_open) = (None, None, false);
     let (mut pins, mut has_pins, mut chooses, mut types) = (0, false, false, None::<String>);
-    let (mut game_window, mut closes, mut doors, mut ships) = (0, None, Vec::new(), Vec::new());
+    let (mut game_window, mut closes, mut doors, mut lifts, mut ships) = (0, None, Vec::new(), Vec::new(), Vec::new());
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
@@ -170,6 +171,17 @@ fn run() -> Result<(), String> {
                 let [east, north, heading] = numbers[..] else { return Err(USAGE.into()) };
                 ships.push(Ship { at: World { east, north, height: 0.0 }, heading: heading.to_radians() });
             }
+            "--lift" => {
+                let of = all.next().ok_or(USAGE)?;
+                let [name, height, way] = of.split(',').collect::<Vec<_>>()[..] else { return Err(USAGE.into()) };
+                let [height, way] = [height, way].map(str::parse::<f32>);
+                let (height, way) = (height.map_err(|_| USAGE)?, way.map_err(|_| USAGE)?);
+                lifts.push(Lift {
+                    door: Door::try_from(name.to_string())?,
+                    height,
+                    rises: (way != 0.0).then_some(way > 0.0),
+                });
+            }
             "--close" => {
                 let of = all.next().ok_or(USAGE)?;
                 let (name, age) = of.split_once(',').ok_or(USAGE)?;
@@ -234,7 +246,7 @@ fn run() -> Result<(), String> {
     while quiet < 60 {
         now.number += 1;
         core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone() });
-        core.moving(&Moving { zone: now.zone, doors: doors.clone(), ships: ships.clone() });
+        core.moving(&Moving { zone: now.zone, doors: doors.clone(), lifts: lifts.clone(), ships: ships.clone() });
         core.frame((now.number as f64 / 30.0 + clock).min(end), screen, &now, &mut list);
         painter.paint(&list, &mut nothing)?;
         list.uploads.clear();

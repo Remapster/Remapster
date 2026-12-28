@@ -169,7 +169,7 @@ impl Core {
             }
             Done::Labels { version, sheet, places } => self.names.drawn(version, sheet, places),
             Done::PinArt { version, sheet, places } => self.pins.drawn(version, sheet, places),
-            Done::ShipArt { version, sheet, places } => self.moving.picture.drawn(version, sheet, places),
+            Done::MovingArt { version, sheet, places } => self.moving.art.drawn(version, sheet, places),
             Done::Pins { pins, applied, good } => self.pins.read(pins, &applied, good),
             Done::Data(map, data) => self.names.data(map, data),
             Done::NoMap(map) => {
@@ -322,7 +322,7 @@ impl Core {
         if !self.tiles.has_first() {
             self.names.upload(&mut list.uploads, self.behaviour.layers.full);
             self.pins.upload(&mut list.uploads);
-            self.moving.picture.upload(&mut list.uploads);
+            self.moving.art.upload(&mut list.uploads);
             self.paper.upload(&mut list.uploads);
         }
 
@@ -445,7 +445,7 @@ impl Core {
             && told.zip.0 == self.zip.0
             && told.labels.version == self.names.asked.version
             && told.pin_art.version == self.pins.asked.version
-            && told.ship_art.version == self.moving.picture.asked.version
+            && told.moving_art.version == self.moving.art.asked.version
             && Arc::ptr_eq(&told.pins, self.pins.changes())
             && told.paper == self.paper.asked
             && Arc::ptr_eq(&told.looks, &self.numbers.known)
@@ -465,7 +465,7 @@ impl Core {
             zip: self.zip,
             labels: self.names.asked.clone(),
             pin_art: self.pins.asked.clone(),
-            ship_art: self.moving.picture.asked.clone(),
+            moving_art: self.moving.art.asked.clone(),
             pins: self.pins.changes().clone(),
             looks: self.numbers.known.clone(),
             paper: self.paper.asked,

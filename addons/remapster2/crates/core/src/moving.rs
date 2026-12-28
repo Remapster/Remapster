@@ -2,25 +2,34 @@
 use crate::{
     draw::{DrawList, Rect, WHITE},
     map_look::Tone,
+    moving_art::{MovingArt, Part, Sizes, enlarge},
     pack::{Map, MapData, Mover, MoverKind, ShipKind},
     paint::{Paint, quad},
-    ships::Ships,
-    state::{self, Cell, Door, Ship},
+    sheet::faint,
+    state::{self, Cell, Door, Lift, Ship},
     theme::Theme,
     tiles::Tiles,
     view::View,
     widget::Widget,
     work::MapId,
 };
-use std::f32::consts::FRAC_PI_4;
+use std::f32::consts::{FRAC_PI_4, PI};
 
-/// A door that the game does not know any more keeps its last state for so many seconds, so that one at the edge of what it
+/// A door or lift that the game does not know any more keeps its last state for so many seconds, so that one at the edge of what it
 /// knows does not flicker.
 const KEPT: f64 = 1.0;
 /// So many seconds after its state a bridge begins to move.
 const BRIDGE_WAITS: f64 = 0.45;
 /// The hole under a bridge is so many pixels of the map wider on both sides, as the lines beside it end softly.
 const SOFT: f32 = 1.5;
+/// A platform is solid within `SOLID` yalms of the ground that counts, and from `FAINT` on it has only this share of its strength.
+const SOLID: f32 = 2.0;
+const FAINT: f32 = 5.0;
+const SHARE: f32 = 0.35;
+/// How large the arrow of a lift is beside its platform.
+const ARROW: f32 = 0.6;
+/// And at least, in pixels on a screen 1080 high.
+const ARROW_LEAST: f32 = 8.0;
 
 #[derive(Default)]
 pub struct Moving {
@@ -31,8 +40,10 @@ pub struct Moving {
     zone: u16,
     /// By name.
     doors: Vec<Known>,
+    /// Each with when the game knew it last.
+    lifts: Vec<(Lift, f64)>,
     ships: Vec<Ship>,
-    pub picture: Ships,
+    pub art: MovingArt,
 }
 
 struct Known {
@@ -51,6 +62,10 @@ pub struct On<'a> {
     pub map: &'a Map,
     pub tiles: &'a Tiles,
     pub mask: Option<Rect>,
+    /// How high the player is, on this map. `None`: they are on another one.
+    pub height: Option<f32>,
+    /// Of the window.
+    pub scale: f32,
 }
 
 impl Moving {
@@ -65,6 +80,7 @@ impl Moving {
         if self.zone != now.zone {
             self.zone = now.zone;
             self.doors.clear();
+            self.lifts.clear();
         }
         for &(door, free) in &now.doors {
             match self.doors.binary_search_by_key(&door, |d| d.door) {
@@ -79,6 +95,8 @@ impl Moving {
             }
         }
         self.doors.retain(|d| clock - d.seen <= KEPT);
+        self.lifts.retain(|(l, seen)| clock - seen <= KEPT && now.lifts.iter().all(|n| n.door != l.door));
+        self.lifts.extend(now.lifts.iter().map(|l| (*l, clock)));
         self.ships.clone_from(&now.ships);
     }
 
@@ -100,21 +118,77 @@ impl Moving {
         } else {
             data.map_or((&[][..], None), |data| (&data.moving, data.ships))
         };
+        let mut lifts = false;
         for one in all {
-            let Ok(i) = self.doors.binary_search_by_key(&one.door, |d| d.door) else { continue };
-            let MoverKind::Bridge { under, arm } = one.kind;
-            let closed = self.doors[i].closed(clock - BRIDGE_WAITS, one.seconds);
-            if closed > 0.0 && on.shows(one.at, one.size[0].hypot(one.size[1])) {
-                on.bridge(one, under, arm * (1.0 - (closed * FRAC_PI_4).cos()));
+            if !on.shows(one.at, one.size[0].hypot(one.size[1])) {
+                continue;
+            }
+            match &one.kind {
+                &MoverKind::Bridge { under, arm, seconds } => {
+                    let Ok(i) = self.doors.binary_search_by_key(&one.door, |d| d.door) else { continue };
+                    let closed = self.doors[i].closed(clock - BRIDGE_WAITS, seconds);
+                    if closed > 0.0 {
+                        on.bridge(one, under, arm * (1.0 - (closed * FRAC_PI_4).cos()));
+                    }
+                }
+                MoverKind::Lift { turn, floors, round } => {
+                    let Some((lift, _)) = self.lifts.iter().find(|(l, _)| l.door == one.door) else { continue };
+                    let grounds = on.height.as_ref().map_or(&floors[..], std::slice::from_ref);
+                    let away = grounds.iter().map(|g| (g - lift.height).abs()).fold(f32::INFINITY, f32::min);
+                    let (at, size) = (on.view.place(one.at), one.size.map(|v| v * on.view.pixels_per_unit));
+                    let (part, turn) = (platform(*round), turn + on.view.turn());
+                    self.art.draw(&mut on, part, at, size, turn, faint(WHITE, strength(away)));
+                    if let Some(up) = lift.rises {
+                        let size = arrow(size, on.scale);
+                        self.art.draw(&mut on, Part::LiftArrow, at, [size; 2], if up { 0.0 } else { PI }, WHITE);
+                    }
+                    lifts = true;
+                }
             }
         }
-        let Some(kind) = kind else { return };
-        let long = kind.picture().1 * on.map.scale;
-        if self.ships.iter().any(|ship| on.map.place(ship.at).is_some_and(|at| on.shows(at, long))) {
-            self.picture.want(kind, on.map.scale / on.tiles.pixel(), of, theme);
-            self.picture.draw(&mut on, kind, &self.ships);
+        let (mut sizes, pixel) = (Sizes::default(), on.tiles.pixel());
+        if lifts {
+            // For all that are on the map, so that it does not matter which of them are in view.
+            for one in all {
+                if let MoverKind::Lift { round, .. } = one.kind {
+                    let size = one.size.map(|v| v / pixel);
+                    enlarge(&mut sizes, platform(round), size[0].max(size[1]));
+                    enlarge(&mut sizes, Part::LiftArrow, arrow(size, on.scale));
+                }
+            }
+        }
+        if let Some((part, long)) = kind.map(ship) {
+            let long = long * on.map.scale;
+            for ship in &self.ships {
+                let Some(at) = on.map.place(ship.at).filter(|at| on.shows(*at, long)) else { continue };
+                enlarge(&mut sizes, part, long / pixel);
+                let (at, size) = (on.view.place(at), long * on.view.pixels_per_unit);
+                let turn = ship.heading + on.view.turn();
+                self.art.draw(&mut on, part, at, [size; 2], turn, WHITE);
+            }
+        }
+        if sizes != Sizes::default() {
+            self.art.want(sizes, of, theme);
         }
     }
+}
+
+/// The picture, and how many yalms one side of it is.
+fn ship(kind: ShipKind) -> (Part, f32) {
+    match kind {
+        ShipKind::Airship => (Part::Airship, 64.0),
+        ShipKind::Ferry => (Part::Ferry, 62.0),
+        ShipKind::Manaclipper => (Part::Manaclipper, 48.0),
+    }
+}
+
+fn platform(round: bool) -> Part {
+    if round { Part::RoundPlatform } else { Part::Platform }
+}
+
+/// How large the arrow on a platform of this size is.
+fn arrow([w, h]: [f32; 2], scale: f32) -> f32 {
+    (ARROW * w.min(h)).max(ARROW_LEAST * scale)
 }
 
 impl Known {
@@ -123,6 +197,11 @@ impl Known {
         let done = ((clock - self.since) / f64::from(seconds)).clamp(0.0, 1.0) as f32;
         if self.free { 1.0 - done } else { done }
     }
+}
+
+/// How strong a platform is that is so many yalms above or below the ground.
+fn strength(away: f32) -> f32 {
+    1.0 - (1.0 - SHARE) * ((away - SOLID) / (FAINT - SOLID)).clamp(0.0, 1.0)
 }
 
 impl On<'_> {

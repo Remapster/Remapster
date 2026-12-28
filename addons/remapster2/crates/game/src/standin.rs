@@ -300,7 +300,17 @@ pub extern "system" fn standin_moving(to: &mut [([u8; 4], u32); 8], zone: &mut u
     *zone = now.zone.into();
     now.doors.len() as u32
 }
-static MOVING: Mutex<Moving> = Mutex::new(Moving { zone: 0, doors: Vec::new(), ships: Vec::new() });
+static MOVING: Mutex<Moving> = Mutex::new(Moving { zone: 0, doors: Vec::new(), lifts: Vec::new(), ships: Vec::new() });
+
+/// The same of the lifts: the name of each, its height, and 1 on its way up, -1 on its way down or 0.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_lifts(to: &mut [([u8; 4], f32, i32); 8]) -> u32 {
+    let Ok(now) = MOVING.lock() else { return 0 };
+    for (to, lift) in to.iter_mut().zip(&now.lifts) {
+        *to = (lift.door.0, lift.height, lift.rises.map_or(0, |up| if up { 1 } else { -1 }));
+    }
+    now.lifts.len() as u32
+}
 
 /// The same of the ships: east, north, up and the heading of each.
 #[unsafe(no_mangle)]
@@ -316,6 +326,7 @@ pub fn note_moving(now: &Moving) {
     if let Ok(mut last) = MOVING.lock() {
         last.zone = now.zone;
         last.doors.clone_from(&now.doors); // keeps the memory it has
+        last.lifts.clone_from(&now.lifts);
         last.ships.clone_from(&now.ships);
     }
 }

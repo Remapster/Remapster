@@ -256,6 +256,10 @@ Draw the pins that players put on the maps, `pin-*.svg`, and their numbers all o
 
 They are on the map, so they have its colours: besides those above, `building`, `floor`, `wall`, `drawing` and `one-way` of `map.toml` work in every picture.
 
+### Lifts
+
+`platform.svg` is the platform of a lift from above, and `platform-round.svg` one that is a disc. The map draws them as large as the real one, so fill the picture. Most platforms are 5 to 8 yalms wide, four rooms in Pso'Xja 16. `lift-arrow.svg` lies on it while it moves. Draw it pointing up: the map turns it for the way down. Both can have the same colours as the ships.
+
 ### You, and what the camera sees
 
 `arrow.svg` is you, on both maps. Draw it pointing up: the map turns it to where your character looks. It does not have to be an arrow. A boat, a chocobo or a round face works too, as long as one can see which way is its front.

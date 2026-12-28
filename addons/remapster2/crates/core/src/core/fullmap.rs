@@ -135,7 +135,8 @@ impl Core {
             // A ship can come from beyond the sheet, where the window has something else.
             let ([x, y], side) = (view.place([0.0; 2]), pack::UNITS * view.pixels_per_unit);
             let (clip, tiles) = (window.map.and(Rect { x, y, w: side, h: side }), &self.tiles);
-            let parts = moving::On { list: picture.list, clip, view, map, tiles, mask: None };
+            let (height, scale) = (player.filter(|(home, _)| home == id).map(|_| now.at.height), window.scale);
+            let parts = moving::On { list: picture.list, clip, view, map, tiles, mask: None, height, scale };
             self.moving.draw(parts, *id, self.names.data_of(*id), self.clock, pictures, theme);
             window.beside(&mut picture, view);
             window.shade(&mut picture);

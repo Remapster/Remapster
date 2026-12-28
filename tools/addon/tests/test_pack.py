@@ -88,6 +88,21 @@ class Pack(unittest.TestCase):
             with self.subTest(why), self.assertRaisesRegex(Stop, why):
                 self.bridge(found, **said)
 
+    def test_a_lift(self):
+        found = {'door': '@abc', 'size': [5, 10], 'turn': 0.5, 'floors': {'1': [-20, 2.5]}}
+        said = {'door': '@abc', 'move': None, 'size': None, 'under': None, 'seconds': None}
+        there = {'door': '@abc', 'move': 'lift', 'at': [200, 300], 'size': [4, 8], 'turn': 0.5, 'floors': [20, -2.5]}
+        self.assertEqual(self.bridge(found, **said), [there])
+        self.assertEqual(self.bridge({**found, 'maps': []}, **said, maps=[1]), [there])
+        by_hand = {'size': [2.5, 5], 'floors': {'1': [-20]}}
+        self.assertEqual(self.bridge(found, **{**said, **by_hand}), [{**there, 'size': [2, 4], 'floors': [20]}])
+        self.assertEqual(self.bridge(found, **said, round=True), [{**there, 'round': True}])
+        self.assertEqual(self.bridge({**found, 'maps': [3]}, **said), [])
+        for why, more in (('does not know', {'move': 'bridge'}), ('does not know', {'seconds': 5}), ('off the map', {'x': 900}),
+                          ('nobody knows how high', {'floors': {'3': [-20]}})):
+            with self.subTest(why), self.assertRaisesRegex(Stop, why):
+                self.bridge(found, **{**said, **more})
+
     def test_ships(self):
         def ships(*rows):
             self.repo.text(f'zones/7/{zonedata.MOVING}', zonedata.text(zonedata.MOVING, 7, rows))

@@ -38,8 +38,9 @@ PATH = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'Q': 4, 'A': 7, 'Z': 0}
 # The label that stays when two overlap: ways out first, since a click on them leads somewhere, then what covers more ground.
 PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'water': 2, 'sea': 2, 'door': 1}
 CELL = 32                     # map units in a grid cell
-BRIDGE = {'door', 'move', 'size', 'under', 'seconds'}      # what moving.json must say of one
-PLACE = {'maps', 'x', 'y'}    # and what it can
+BRIDGE, LIFT = {'door', 'move', 'size', 'under', 'seconds'}, {'door'}       # what moving.json must say of one
+PLACE = {'maps', 'x', 'y'}    # and what it can, a lift also the next ones
+LIFT_CAN = PLACE | {'size', 'floors', 'round'}
 SHIPS = {'airship', 'ferry', 'manaclipper'}      # crates/core/src/pack.rs
 MANY, SECONDS = 200, 60        # as many on a map, and as long, as the addon takes (crates/core/src/pack.rs)
 
@@ -179,21 +180,34 @@ def moving(atlas, m):
         door = said['door']
         if door not in found:
             raise Stop(f'zone {m.zone}: moving.generated.json has no {door}: run `python -m tools.gatherers.moving {m.zone}`')
-        if said.get('move') != 'bridge' or not BRIDGE <= said.keys() <= BRIDGE | PLACE:
+        lift = door.startswith('@')
+        needs, can = (LIFT, LIFT_CAN) if lift else (BRIDGE, PLACE)
+        if said.get('move') != (None if lift else 'bridge') or not needs <= said.keys() <= needs | can:
             raise Stop(f'zone {m.zone}: moving.json says something of {door} that the pack tool does not know, or not enough')
-        if not 0 < said['seconds'] <= SECONDS:
+        if not lift and not 0 < said['seconds'] <= SECONDS:
             raise Stop(f'zone {m.zone}: {door} cannot take {said["seconds"]} seconds')
         p = {**found[door], **said}
         if m.id not in p['maps']:
             continue
+        at, size = m.frame.units(p['x'], p['y']), [m.frame.scale * v for v in p['size']]
+        there = {'door': door, 'at': [round(v, 2) for v in at], 'size': [round(v, 2) for v in size]}
+        if lift:
+            if not all(0 <= v <= UNITS for v in at):
+                raise Stop(f'{m.key}: the lift {door} is off the map')
+            floors = p['floors'].get(str(m.id))
+            if not floors:
+                raise Stop(f'{m.key}: nobody knows how high the floor beside the lift {door} is. Say so with `floors`')
+            # The game's heights count down, those of the addon up.
+            out.append({**there, 'move': 'lift', 'turn': p['turn'], 'floors': [0 - v for v in floors],
+                        **({'round': True} if p.get('round') else {})})
+            continue
         if p['turn']:
             raise Stop(f'{m.key}: the bridge {door} is turned, which the addon cannot draw')
-        at, size = m.frame.units(p['x'], p['y']), [m.frame.scale * v for v in p['size']]
         for far in ([0, 0], p['under']):
             if not all(v / 2 <= a + CELL * cells <= UNITS - v / 2 for a, v, cells in zip(at, size, far)):
                 raise Stop(f'{m.key}: the bridge {door}, or the ground that shows under it, is off the map')
-        out.append({'door': door, 'move': 'bridge', 'seconds': p['seconds'], 'at': [round(v, 2) for v in at], 'size': [round(v, 2) for v in size],
-                    'under': p['under'], 'arm': round(m.frame.scale * max(found[door]['size']) / 2, 2)})
+        out.append({**there, 'move': 'bridge', 'seconds': p['seconds'], 'under': p['under'],
+                    'arm': round(m.frame.scale * max(found[door]['size']) / 2, 2)})
     if len(out) > MANY:
         raise Stop(f'{m.key}: more than {MANY} things move')
     return out

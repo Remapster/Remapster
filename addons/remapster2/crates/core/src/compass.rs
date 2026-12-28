@@ -278,7 +278,7 @@ impl One {
             (Icon::CompassTarget, self.target, around),
         ] {
             if on {
-                p.sized(icon, at, size, 0.0, white, None);
+                p.sized(icon, at, size, 0.0, white);
             }
         }
         if self.end != 0.0 {

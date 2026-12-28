@@ -45,7 +45,7 @@ pub struct Renderer {
     mask: Option<Texture>,
     frame: Option<Texture>,
     pins: Option<Texture>,
-    ship: Option<Texture>,
+    moving: Option<Texture>,
     paper: [Option<Texture>; PAPER_PARTS as usize],
     /// Every tile goes through one of these, in turn. A new one each time costs several times as much, most of it for fresh
     /// memory, and managed textures would keep a second copy of every tile in the game's 2 GB. With a single one the next write
@@ -147,7 +147,7 @@ impl Renderer {
             mask: None,
             frame: None,
             pins: None,
-            ship: None,
+            moving: None,
             paper: Default::default(),
             staging: vec![staging],
             turn: 0,
@@ -178,7 +178,7 @@ impl Renderer {
             Tex::Mask => &mut self.mask,
             Tex::Frame => &mut self.frame,
             Tex::Pins => &mut self.pins,
-            Tex::Ship => &mut self.ship,
+            Tex::Moving => &mut self.moving,
             Tex::Paper(n) => &mut self.paper[usize::from(n % PAPER_PARTS)],
         }
     }
@@ -191,7 +191,7 @@ impl Renderer {
             Tex::Mask => self.mask.as_ref(),
             Tex::Frame => self.frame.as_ref(),
             Tex::Pins => self.pins.as_ref(),
-            Tex::Ship => self.ship.as_ref(),
+            Tex::Moving => self.moving.as_ref(),
             Tex::Paper(n) => self.paper.get(usize::from(n))?.as_ref(),
         }
     }
