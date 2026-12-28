@@ -161,7 +161,7 @@ def plan(lines, tokens):
                 at = whole.project(h)
                 at = whole.length - at if side else at
                 best = max(best or (0, j), (at, j))
-        if best and best[0] > 2 * SAME and _jamb(np.array(line.end(side)), _out(line.pts, side), [ends_at[i] for i in end_tree.query(p, 'dwithin', DOOR)]):
+        if best and best[0] > SAME and _jamb(np.array(line.end(side)), _out(line.pts, side), [ends_at[i] for i in end_tree.query(p, 'dwithin', DOOR)]):
             continue
         if best and best[0] > 0.02:
             _cut(line, side, best[0])

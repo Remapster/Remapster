@@ -1,11 +1,12 @@
 """relief.py (SPEC 39): the edge of natural ground, the shadow at drops, open line ends, and how compose draws them."""
 import copy
 import os
+import re
 import unittest
 
 import numpy as np
 import shapely
-from shapely.geometry import LineString, box
+from shapely.geometry import LineString, Polygon, box
 
 from .. import compose, draw, relief
 from .. import svgread as SR
@@ -103,6 +104,35 @@ class Drops(unittest.TestCase):
         stall = GROUND % '<path id="stall" class="rm-m-wall_built" d="M100,60 L108,60 L108,68 L100,68 Z"/>'
         self.assertIsNone(self.shadow(stall, street(lambda x, y: np.where((x > 100) & (x < 108) & (y > 60) & (y < 68), 6.0, 0.0))))
 
+    def test_a_balcony_in_a_dungeon_is_no_thing(self):
+        """161/15, 164/3, 174/1: a small raised part of a dungeon is a balcony or the head of a stair. A low one is a stone or a crate (142/1)."""
+        part = GROUND % '<path id="part" class="rm-m-wall_built" d="M100,60 L108,60 L108,68 L100,68 Z"/>'
+        shadow = lambda up, theme: self.shadow(part, street(lambda x, y: np.where((x > 100) & (x < 108) & (y > 60) & (y < 68), up, 0.0)), theme)
+        self.assertGreater(at(shadow(4.0, 'dungeon'), 104, 69), 0.3)
+        self.assertIsNone(shadow(1.8, 'dungeon'))
+        self.assertIsNone(shadow(4.0, 'town'))
+
+    def test_balconies_do_not_fill_a_small_room(self):
+        """161/15: the shadow beside one is no wider than a share of the ground before it; in a wide room it is as elsewhere."""
+        up = street(lambda x, y: np.where((x > 100) & (x < 108) & (y > 60) & (y < 68), 4.0, 0.0))
+        part = '<path id="part" class="rm-m-wall_built" d="M100,60 L108,60 L108,68 L100,68 Z"/>'
+        wide = self.shadow(GROUND % part, up, 'dungeon')
+        small = self.shadow(GROUND % (part + '<path id="wall" class="rm-m-wall_built" d="M90,74 L118,74"/>'), up, 'dungeon')
+        self.assertGreater(at(wide, 104, 71), 0.2)
+        self.assertGreater(at(small, 104, 69), 0.3)
+        self.assertLess(at(small, 104, 71), 0.05)
+
+    def test_only_a_balcony_s_shadow_is_narrower(self):
+        """245/0, 130/0: in towns and in the open a drop beside a stall keeps the whole width of its shadow."""
+        lines = GROUND % ('<path id="cut" class="rm-m-wall_built" d="M20,70 L220,70"/><path id="stall" class="rm-m-wall_built" d="M100,70 L100,62 L108,62 L108,70"/>'
+                          '<path id="wall" class="rm-m-wall_built" d="M20,75 L220,75"/>')
+        up = street(lambda x, y: np.where(y < 70, 6.0, 0.0))
+        whole = copy.deepcopy(TOKENS)
+        whole['shading']['drops']['room_share'] = 100
+        for theme in ('town', 'field', 'dungeon'):
+            now, then = (self.shadow(lines, up, theme, tokens) for tokens in (TOKENS, whole))
+            self.assertEqual(np.array_equal(now[1], then[1]), theme != 'dungeon', theme)
+
     def test_none_in_a_room(self):
         room = FIELD.replace('<g id="walls">', '<g id="interiors"><path id="room" class="rm-m-detail" '
                              'd="M100,71 L140,71 L140,110 L100,110 Z"/></g><g id="walls">')
@@ -129,10 +159,10 @@ class Drops(unittest.TestCase):
 class Ends(unittest.TestCase):
     FLOOR = box(20, 20, 220, 120)
 
-    def ends(self, walls, others=(), beside=()):
+    def ends(self, walls, others=(), beside=(), wild=Polygon()):
         """{id: (start, end)} of the open ends of [(id, class, [points])]."""
         els = [(compose.fragment(f'<path id="{i}" class="{c}"/>')[0], [LineString(p)]) for i, c, p in walls]
-        got = relief.open_ends(els, list(others), self.FLOOR, {'s': 1.0}, TOKENS, beside)
+        got = relief.open_ends(els, list(others), self.FLOOR, {'s': 1.0}, TOKENS, beside, wild)
         return {el.get('id'): got.get((id(el), 0), (False, False)) for el, _ in els}
 
     def test_open_and_joined(self):
@@ -171,7 +201,21 @@ class Ends(unittest.TestCase):
         wall = [('a', 'rm-m-wall_built', [(40, 70), (100, 70)])]
         self.assertEqual(self.ends(wall, beside=[LineString([(100, 70), (150, 70)])])['a'], (True, False))
         self.assertEqual(self.ends(wall, beside=[LineString([(110, 60), (110, 80)])])['a'], (True, True))
-        self.assertEqual(self.ends(wall, [LineString([(110, 60), (110, 80)])])['a'], (True, False))
+        self.assertEqual(self.ends(wall, [LineString([(106, 60), (106, 80)])])['a'], (True, False))
+
+    def test_a_far_line_is_no_door(self):
+        """W-10 (61/0, 184/2): the end of a wall on natural ground that points at a far line tapers. On laid floor it is a gate or a stair (234)."""
+        wall, far = [('a', 'rm-m-wall_built', [(40, 70), (100, 70)])], [LineString([(114, 60), (114, 80)])]
+        self.assertEqual(self.ends(wall, far, wild=self.FLOOR)['a'], (True, True))
+        self.assertEqual(self.ends(wall, far)['a'], (True, False))
+
+    def test_the_walls_of_a_ruin(self):
+        """18/0, 20/0, 22/0: short pieces that stand free on the floor taper, though others end 12 yalm away."""
+        w = 'rm-m-wall_built'
+        ruin = [('a', w, [(60, 70), (80, 70)]), ('b', w, [(92, 70), (110, 70)])]
+        self.assertEqual(self.ends(ruin, wild=self.FLOOR), {'a': (True, True), 'b': (True, True)})
+        self.assertEqual(self.ends(ruin), {'a': (True, False), 'b': (False, True)})
+        self.assertEqual(self.ends([ruin[0], ('b', w, [(85, 70), (110, 70)])], wild=self.FLOOR), {'a': (True, False), 'b': (False, True)})     # a door
 
     def test_a_built_wall_at_an_exit(self):
         got = self.ends([('a', 'rm-m-wall_built', [(200, 60), (220, 60)]), ('n', 'rm-m-wall', [(200, 90), (220, 90)])])
@@ -193,6 +237,18 @@ class Ends(unittest.TestCase):
         for tip in tips:
             g = shapely.Polygon(SR.element_rings(compose.fragment(f'<path d="{tip}"/>')[0])[0][0]).buffer(0)
             self.assertAlmostEqual(g.bounds[2] - g.bounds[0], far, delta=0.1)
+
+    def test_no_step_where_the_taper_begins(self):
+        """18/0, 101/0: the cap of the line's middle stood out over the narrowing tip on both sides."""
+        from tools.mapgen import joints
+        for stroke, far_end in (('wall_built', 'square'), ('wall', 'round')):
+            for taper in ((True, True), (True, False)):
+                ln = joints.Line('a', [(0, 0), (40, 0)], stroke, TOKENS, taper=taper)
+                d, style, fill, _ = compose.straight([ln], TOKENS)
+                self.assertEqual(style, 'stroke-linecap:butt')
+                ends = [float(p.split(',')[0]) for p in re.findall(r'[ML]([-\d.,]+)', d)]
+                self.assertEqual(max(ends) > 40, taper == (True, False) and far_end == 'square')      # the other end keeps its own
+                self.assertEqual(' a' in fill, taper == (True, False) and far_end == 'round')
 
 
 class Composed(unittest.TestCase):
