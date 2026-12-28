@@ -1,5 +1,9 @@
 # Port Jeuno, decorator, round r0
 
+## By hand, 2026-12-27
+
+The four airships lie at their docks, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. The rest is as before.
+
 ## Remarks
 - **labels-larger-again**: done. Both Air Travel Agency (region, on three lines) and San d'Oria, Kazham, Bastok and Windurst (place) have the type, place and line breaks the remark gives. The ids are the same. No other label was touched.
 - **terminal-counters**: done in the run of 2026-12-23 and unchanged: four counters in each of the eight terminal rooms.

@@ -59,6 +59,11 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "pending: the ships drawn at the docks by hand, as remark ships asks"
   }
  ],
  "handoff": [
@@ -99,22 +104,22 @@
    "at": "2026-12-24"
   },
   {
+   "id": "ships",
+   "text": "Remark ships: the two ferries at the docks are there on purpose, though the game map draws none. The place, the size and the direction are those of the game. Each stencil carries data-live=\"ship\", so the addon's map has none. The arrows at the pier ends lie on the ships.",
    "applies_to": {
     "box": [
-     1118,
-     560,
-     1136,
-     630
+     922,
+     495,
+     1254,
+     1681
     ]
    },
-   "id": "ferries-not-drawn",
-   "text": "The two ferries are not on the game map, so they are left out (L-01). The arrows at the pier ends stand for them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
    "applies_to": {
@@ -278,6 +283,24 @@
    },
    "outputs": {
     "decor.svg": "c50698c2932351b69085ea4c19d8cd440bd6f3c9",
+    "labels.json": "01f396e15deb27c6c30df8499e48a06d58ef039b"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "the ships drawn at the docks by hand, as remark ships asks",
+   "inputs": {
+    "decorator.feedback.json": "da889461b5334c807ad3c5c8ecb13c68f48770e0",
+    "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+    "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
+    "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
+    "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+    "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+    "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
+   },
+   "outputs": {
+    "decor.svg": "2cbe95457741ee18604237418b2b0921d0bb7e65",
     "labels.json": "01f396e15deb27c6c30df8499e48a06d58ef039b"
    }
   }
