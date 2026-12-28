@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "deck",
+   "why": "the ship is the map; its deck and the two gangways",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "mast, sail, yard and ropes over the deck"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:0"
+     ],
+     "why": "the cabin roof (yane): the cut alone leaves its eaves standing over the deck"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:6"
+     ],
+     "why": "the sail (ho_move): the cut alone leaves the ends of its two ropes beside the gangways"
+    }
+   ]
+  }
+ ]
+}

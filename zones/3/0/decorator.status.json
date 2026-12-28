@@ -1,0 +1,134 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "100ac0c12f485708d33680ab9e4e55911df38935",
+    "edges.geojson": "d69b2e0de92333d527410d964ac29a0a79d2916b",
+    "features.geojson": "be4cf73a73fb1964422f8f50609a7b9ab423b723",
+    "frame.json": "65ff8ebfbc63761668566e2c19c3787ff81bc486",
+    "trim.json": "03bc06ed1fb73491e3f955a263fe67e5f1a9b359",
+    "walkable.geojson": "f671eebac6da8268ab7b48ee53a981fe8e21b4e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "cecf25b4b7b357ea37543a6b5362a824d9d903ee",
+    "edges.geojson": "d69b2e0de92333d527410d964ac29a0a79d2916b",
+    "features.geojson": "be4cf73a73fb1964422f8f50609a7b9ab423b723",
+    "frame.json": "65ff8ebfbc63761668566e2c19c3787ff81bc486",
+    "trim.json": "03bc06ed1fb73491e3f955a263fe67e5f1a9b359",
+    "walkable.geojson": "f671eebac6da8268ab7b48ee53a981fe8e21b4e4"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-water",
+   "text": "No water is drawn round the ship, as remark no-sea asks. The data has a flat water surface over the whole map and a small patch under the bow; both are left out on purpose.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beams-over-rail",
+   "text": "The four side beams and the beams at the bow and the stern lie on top of the rail in the game, and nobody walks on them. Their paper fill covers the wall line there on purpose, which decor-check lists 8 times. The way is not open there: the beam's own outline closes it.",
+   "applies_to": {
+    "box": [
+     488,
+     252,
+     1560,
+     1796
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the map has no game map, no exits and no named place in its data, so there is no source for a name (N-01).",
+   "applies_to": {
+    "box": [
+     488,
+     252,
+     1560,
+     1796
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-deck-slopes",
+   "text": "The slopes down to the low side decks (y about 820 to 870 and 1235 to 1280 px) and those at the inner ends of the gangways are ramps: the texture shows only the deck's wide cross planks, no treads. No stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     716,
+     815,
+     1332,
+     1285
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "100ac0c12f485708d33680ab9e4e55911df38935",
+    "edges.geojson": "d69b2e0de92333d527410d964ac29a0a79d2916b",
+    "features.geojson": "be4cf73a73fb1964422f8f50609a7b9ab423b723",
+    "frame.json": "65ff8ebfbc63761668566e2c19c3787ff81bc486",
+    "trim.json": "03bc06ed1fb73491e3f955a263fe67e5f1a9b359",
+    "walkable.geojson": "f671eebac6da8268ab7b48ee53a981fe8e21b4e4"
+   },
+   "outputs": {
+    "decor.svg": "db24814782e89a14814d17b72b36b9a49ec341ca",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

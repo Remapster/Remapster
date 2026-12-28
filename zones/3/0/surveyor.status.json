@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (deck 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "be4cf73a73fb1964422f8f50609a7b9ab423b723",
+    "frame.json": "65ff8ebfbc63761668566e2c19c3787ff81bc486",
+    "walkable.geojson": "f671eebac6da8268ab7b48ee53a981fe8e21b4e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shut-cabin",
+   "text": "The cabin in front of the mast is a room with a door in its west and its east wall, both at about y 723 px and about 1 yalm wide (measured by eye from the 3D view). A sign hangs on each. The data has floor inside at 3.05 yalm, the height of the deck, but no path reaches it: it is a part players cannot reach (F-03). The trim takes its roof off, so its walls and floor show.",
+   "applies_to": {
+    "box": [
+     230,
+     141,
+     282,
+     217
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bow-corner",
+   "text": "The bit of deck between the cabin's north wall and the bow is closed off by a brace on each side and by the beam of the bow. No path reaches it.",
+   "applies_to": {
+    "box": [
+     230,
+     126,
+     282,
+     143
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "placeholder-door",
+   "text": "Door _030 of the brief is at the exact middle of the map, 1 by 1 by 1 yalm, with its foot at -2.6 yalm, under the deck. The pictures show open deck there and no wall. It looks like a placeholder: no opening belongs to it.",
+   "applies_to": {
+    "box": [
+     252,
+     252,
+     260,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gangways",
+   "text": "The two wide planks to the west and east are walkable floor of level 0 and end in the air at the edge of the data. The brief has no exit there. The preview of the wall lines closes their outer ends; E-01 leaves the wall open where floor ends at the data's edge.",
+   "applies_to": {
+    "box": [
+     122,
+     223,
+     390,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beams-and-baskets",
+   "text": "The four narrow beams with a pair of round baskets hanging from each, and the long beams at the bow and the stern, are parts of the ship and no floor people reach. They stay in the pictures. The rail around the deck is about 0.9 yalm over it and gives two lines side by side.",
+   "applies_to": {
+    "box": [
+     122,
+     63,
+     390,
+     448
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-rigging",
+   "text": "The trim removes the mast above 3 yalm over the deck with its lamp, the yard, the sail and its ropes, and the cabin's roof. The foot of the mast stays, at about (1024, 896) px. The game has no map of this ship to compare with.",
+   "applies_to": {
+    "box": [
+     153,
+     90,
+     359,
+     429
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "be4cf73a73fb1964422f8f50609a7b9ab423b723",
+    "frame.json": "65ff8ebfbc63761668566e2c19c3787ff81bc486",
+    "walkable.geojson": "f671eebac6da8268ab7b48ee53a981fe8e21b4e4"
+   },
+   "outputs": {
+    "trim.json": "03bc06ed1fb73491e3f955a263fe67e5f1a9b359"
+   }
+  }
+ ]
+}
