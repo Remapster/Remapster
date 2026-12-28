@@ -1,0 +1,123 @@
+{
+ "format": "remapster-findings/2",
+ "map": "223",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T22:58Z",
+   "reviewed": {
+    "223/0": "5a5f092f810b392da155d3a87b8e3cf33f82047c",
+    "223/101": "ff6d6eddf1cfbe2d91c1f792ed242a61c9f8653f"
+   },
+   "summary": "The two decks fit together: the stairs lie at the same place on both maps, open at the north end on the Main Deck and at the south end on the Lower Deck, and walls, stairs and level of detail look like one hand. One fault: on the Lower Deck the top of the stairs to the Main Deck runs into the landing below it, as if people could walk from one to the other.",
+   "taken": 1,
+   "sent": {
+    "223/101": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T23:00Z",
+   "reviewed": {
+    "223/0": "5a5f092f810b392da155d3a87b8e3cf33f82047c",
+    "223/101": "e333cd67f739e1ceb223a10246a4391b659650bd"
+   },
+   "summary": "The two decks fit together. The stairs between them lie at the same place on both maps, and on the Lower Deck they no longer look open to the landing below their top. Nothing is open.",
+   "taken": 2,
+   "end": "no open medium+"
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T23:06Z",
+   "reviewed": {
+    "223/0": "71f1a54ec22ab97a4b6133617563f1503ef2a9e6",
+    "223/101": "a1d53ae0e07619a7f0360bd463c6aff32bd701e7"
+   },
+   "summary": "The two decks fit together. The stairs between them lie at the same place on both maps, open at the top on the Main Deck and at the foot on the Lower Deck, and walls, stairs and level of detail look like one hand. One blemish: on the Main Deck a darker patch with hard edges lies in the stairs to the Lower Deck.",
+   "taken": 1,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "223/101",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    965,
+    797,
+    1083,
+    900
+   ],
+   "ids": [
+    "floor-5",
+    "wall-9",
+    "wall-10",
+    "wall-t15504"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stairs to the Main Deck look open to the landing under them",
+   "text": "At y 869 the top of the deck stairs (floor-5, height 3.07) meets the landing (floor-3, height -2.06) with no line between them, both in the same tone. The map reads as one straight way from the bridge stairs over the landing onto the deck stairs. In the game the landing is about 5 yalms below the top step and ends at a wall at y 891 (wall-t15504); in 3D from 1024,790 looking south there is only that wall. People get from the landing to the deck stairs by the side stairs, the side rooms and the corridor, and climb from the south end at y 1055. On the Main Deck (223/0) the same stairs open north onto the deck at y 869, not onto a landing. Right: the upper flight has a solid edge where it lies over the landing (W-05, F-07), so a wall line from 973,869 to 1075,869 that joins wall-9 and wall-10. The dashed wall-t15504 stays as the landing's wall below. This line is the edge of the drop to the landing; it does not close the passage, which goes on at the Main Deck's level. Keep the south end at y 1055 open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-13 runs solid along the top step from 973,869 to 1075,869 and meets wall-9 and wall-10 at both corners, so the landing and the stairs read as apart. The dashed wall-t15504 is still below it, and the foot of the stairs at y 1055 is open."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "223/0",
+   "role": "compose",
+   "cell": "H-8",
+   "box": [
+    977,
+    940,
+    1071,
+    1013
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "A darker patch with hard edges lies in the stairs to the Lower Deck",
+   "text": "The lower part of the stairwell (floor-2, a passage's floor on the context layer) fades to the paper colour, but only in a smaller shape inside it. The patch ends in hard edges at its sides and at y 1012, and a strip of light floor about 10 px wide stays between it and the walls (wall-t85be2). It reads as an object on the steps. The same stairs on the Lower Deck (223/101) have one even tone. Right: the fade reaches the walls on all sides, or the stairs keep an even tone, as this well is closed by the deck's edge at y 1024 and has no open end there to fade out at (E-02). The drawing itself is right: the walls, the steps and the opening at y 869 stay as they are.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "223/0",
+  "223/101"
+ ]
+}

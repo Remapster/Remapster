@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="hull" data-name="Hull">
+<path id="wall-tcea24" class="rm-s-wall_built" data-layer="walls" data-unreached="1" d="M1024,197 L991,215 L960,239 L863,359 L826,441 L809,509 L791,616 L736,721 L698,832 L680,936 L674,1048 L680,1154 L696,1259 L727,1366 L770,1464 L780,1570 L810,1684 L900,1774 L1024,1807 L1148,1774 L1238,1684 L1268,1570 L1278,1464 L1321,1366 L1352,1259 L1368,1154 L1374,1048 L1368,936 L1350,832 L1312,721 L1257,616 L1239,509 L1222,441 L1185,359 L1088,239 L1057,215 Z"/>
+</g>
+<g id="main-deck" data-name="Main Deck">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" fill-rule="evenodd" d="M1024,340 L955,376 L907,426 L877,482 L855,540 L843,589 L829,638 L802,691 L771,738 L739,843 L722,942 L714,1048 L722,1154 L738,1253 L766,1357 L789,1406 L801,1458 L809,1560 L838,1668 L916,1746 L1024,1775 L1132,1746 L1210,1668 L1239,1560 L1247,1458 L1259,1406 L1282,1357 L1310,1253 L1326,1154 L1334,1048 L1326,942 L1309,843 L1277,738 L1246,691 L1219,638 L1205,589 L1193,540 L1171,482 L1141,426 L1093,376 Z M1078,547 L1078,691 L1062,725 L1024,742 L986,725 L970,691 L970,547 L986,514 L1024,496 L1062,514 Z M965,869 L965,953 L987,1024 L1061,1024 L1083,953 L1083,869 Z"/>
+<path id="wall-t6e90c" class="rm-s-wall_built" data-layer="walls" d="M722,942 L714,1048 L722,1154"/>
+<path id="wall-t1e1fd" class="rm-s-wall_built" data-layer="walls" d="M1326,942 L1334,1048 L1326,1154"/>
+<path id="wall-tb59fd" class="rm-s-wall_built" data-layer="walls" d="M722,1154 L738,1253 L766,1357 L789,1406 L801,1458 L809,1560 L838,1668 L916,1746 L1024,1775 L1132,1746 L1210,1668 L1239,1560 L1247,1458 L1259,1406 L1282,1357 L1310,1253 L1326,1154"/>
+</g>
+<g id="foredeck" data-name="Foredeck">
+<path id="wall-td85e3" class="rm-s-wall_built" data-layer="walls" d="M1024,340 L955,376 L907,426 L877,482 L855,540 L843,589 L829,638 L802,691 L771,738 L739,843 L722,942"/>
+<path id="wall-t5e805" class="rm-s-wall_built" data-layer="walls" d="M1024,340 L1093,376 L1141,426 L1171,482 L1193,540 L1205,589 L1219,638 L1246,691 L1277,738 L1309,843 L1326,942"/>
+<path id="wall-t11c28" class="rm-s-wall_built" data-layer="walls" d="M1078,547 L1078,691 L1062,725 L1024,742 L986,725 L970,691 L970,547 L986,514 L1024,496 L1062,514 Z"/>
+</g>
+<g id="stairs-down" data-name="Stairs to the Lower Deck">
+<path id="floor-2" class="rm-f-floor_built" data-layer="context" data-covered="no" d="M965,869 L965,953 L987,1024 L1061,1024 L1083,953 L1083,869 Z"/>
+<path id="wall-t85be2" class="rm-s-wall_built" data-layer="walls" d="M965,869 L965,953 L987,1024 L1061,1024 L1083,953 L1083,869"/>
+</g>
+<g id="cabin" data-name="Raised cabin">
+<path id="wall-tccbee" class="rm-s-wall_built" data-layer="walls" d="M964,1176 L964,1433 L899,1489 L878,1560 L899,1631 L953,1685 L1024,1703 L1095,1685 L1149,1631 L1170,1560 L1149,1489 L1084,1433 L1084,1176"/>
+<path id="wall-t61d59" class="rm-s-wall_built" data-layer="walls" d="M1024,1454 L972,1468 L932,1508 L918,1560 L932,1612 L972,1652 L1024,1666 L1076,1652 L1116,1612 L1130,1560 L1116,1508 L1076,1468 Z"/>
+</g>
+</svg>

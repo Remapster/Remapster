@@ -1,0 +1,46 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "deck",
+   "why": "the open deck and the raised cabin at the stern, seen without propellers, cabin roof and awning",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the propellers, the mast and the carved top of the cabin roof, over the deck"
+    },
+    {
+     "op": "cut",
+     "h": 7.6,
+     "box": [
+      214,
+      356,
+      298,
+      428
+     ],
+     "why": "the roof and painted frieze of the stern cabin; its floor is at 6.5 to 7.2 yalms, the roof starts at about 7.9"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "flag"
+     ],
+     "why": "the cloth awning at the stern, a canopy top"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "flag"
+     ],
+     "why": "the cloth awning hides the deck that runs round behind the cabin at 3.3"
+    }
+   ]
+  }
+ ]
+}
