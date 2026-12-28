@@ -1,0 +1,260 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "thicket-edges",
+   "text": "Where a way climbs to the height of the hills there is no bank in the data. There the walls follow the rows of thicket seen in 3D and the edges on the game map: the north and south sides of the field at (985,860), the field at (1150,1000), the north side of the big room at (1035,1030), the top of the west watchtower room and its corridor.",
+   "applies_to": {
+    "box": [
+     740,
+     815,
+     1185,
+     1115
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hills-left-out",
+   "text": "The hills between the ways are paper, as on the game map, although the data counts them as walked floor. The ledges on them are left out with them: the drops that svgq finish lists there are meant.",
+   "applies_to": {
+    "box": [
+     704,
+     704,
+     1344,
+     1344
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hidden-way-east",
+   "text": "The way to the east watchtower leaves the field at (1167,1041) through a thicket. The game map lets it fade out near (1204,1050) and shows no join. It is drawn as a covered way of 24 px on purpose.",
+   "applies_to": {
+    "box": [
+     1160,
+     1028,
+     1204,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-in-pit",
+   "text": "The closed outline is the pit with the pond. The floor has a hole there: fill it with water. It has no hole or pit mark because of the water.",
+   "applies_to": {
+    "box": [
+     930,
+     934,
+     956,
+     956
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-beach",
+   "meant": true,
+   "text": "Low shore under a cliff, not joined to the ways in the data. The game map only hints at it with pale lines. Drawn as unreached, with paler lines.",
+   "applies_to": {
+    "box": [
+     806,
+     628,
+     966,
+     732
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-beach",
+   "meant": true,
+   "text": "Low shore under a cliff, not joined to the ways in the data. The game map only hints at it with pale lines. Drawn as unreached, with paler lines.",
+   "applies_to": {
+    "box": [
+     660,
+     788,
+     766,
+     972
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast",
+   "text": "The coast comes from the game map, as the data has nearly none. It leaves the game map where the data has land or sea: round the beaches at (640-730,800-1060) and (830-962,632-780). So the sea reaches further east at Cape Mazklah than on the game map: place that name on the land. Its open ends at (1524,1262), (1640,1266), (1955,652), (1285,1955), (1520,1708) and (125,1790) fade out as on the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "alzadaal-cave",
+   "meant": true,
+   "text": "The cave to Alzadaal Undersea Ruins runs on under the small field at (865,745), which lies about 8 yalm above it. The dashes over the field are meant. The box of door _1g3 stands in the mouth of the cave; the floor listed behind it is the hilltop above, so it has no room.",
+   "applies_to": {
+    "box": [
+     808,
+     744,
+     888,
+     782
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "watchtowers",
+   "text": "The octagon at (1264,1136) is the foot of the east watchtower, open to the west at door _1g0. The west watchtower at (782,1136) has no door in the data: its floor is left plain for the landmark.",
+   "applies_to": {
+    "box": [
+     766,
+     1120,
+     1280,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "steps-in-big-field",
+   "text": "Two rock steps stand in the big field, ledge-t89cd1 and ledge-5. Each starts on a wall and ends in the open, where the step becomes a slope people walk.",
+   "applies_to": {
+    "box": [
+     1000,
+     1026,
+     1068,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   },
+   "outputs": {
+    "drawing.svg": "bcde3e52c021104b450667bf2112811098060896"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   },
+   "outputs": {
+    "drawing.svg": "79976464637d26dcb2f1eb8c12d3e8fb98f73f9d"
+   }
+  }
+ ]
+}

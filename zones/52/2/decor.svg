@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="coast" data-name="Coast">
+<path id="water-sea" data-layer="water" class="rm-f-water" fill-rule="evenodd" d="M0,0 L2048,0 L2048,150 L1856,301 L1844,309 L1840,345 L1828,357 L1800,357 L1788,369 L1784,381 L1796,397 L1800,441 L1748,493 L1708,489 L1664,513 L1628,513 L1596,485 L1588,485 L1572,501 L1568,517 L1540,545 L1532,545 L1516,557 L1516,573 L1556,617 L1560,661 L1604,705 L1616,713 L1632,713 L1640,705 L1688,705 L1700,717 L1700,745 L1696,753 L1652,793 L1656,825 L1648,853 L1596,909 L1568,917 L1548,929 L1528,929 L1508,917 L1488,913 L1448,873 L1420,877 L1396,865 L1380,865 L1364,885 L1336,897 L1316,917 L1288,929 L1232,921 L1208,945 L1188,945 L1168,953 L1136,953 L1100,941 L1084,961 L1068,965 L1048,937 L1032,937 L1020,929 L980,885 L968,893 L952,893 L928,869 L920,865 L908,869 L896,917 L916,937 L920,953 L932,965 L936,989 L960,1009 L960,1017 L976,1045 L972,1073 L948,1097 L928,1109 L920,1133 L904,1157 L904,1169 L920,1185 L924,1201 L932,1209 L936,1245 L924,1273 L904,1289 L888,1317 L896,1349 L896,1361 L888,1377 L852,1413 L820,1425 L796,1425 L780,1441 L796,1453 L792,1465 L760,1497 L752,1517 L732,1529 L720,1545 L720,1553 L732,1561 L732,1577 L748,1589 L760,1609 L760,1625 L764,1629 L760,1673 L768,1681 L784,1685 L800,1701 L816,1705 L828,1717 L836,1733 L836,1757 L852,1777 L852,1801 L836,1833 L824,1845 L820,1865 L840,1889 L840,1897 L856,1921 L860,1945 L880,2048 L0,2048 Z M172,557 L192,573 L196,589 L224,621 L228,633 L240,645 L260,649 L292,677 L316,681 L328,673 L352,673 L368,681 L400,685 L412,693 L464,705 L448,713 L416,717 L412,721 L380,717 L368,729 L336,733 L320,741 L292,741 L284,733 L256,737 L240,721 L212,717 L208,713 L204,681 L192,665 L192,641 L184,625 L168,609 L172,597 L168,581 Z M716,541 L728,553 L760,557 L768,565 L780,589 L792,601 L792,621 L808,653 L824,669 L838,669 L856,675 L884,670 L906,672 L916,684 L912,700 L890,714 L875,726 L879,741 L909,740 L926,772 L932,792 L930,814 L931,836 L922,849 L903,857 L894,866 L888,865 L888,873 L876,885 L852,865 L848,845 L828,829 L812,821 L780,821 L776,817 L704,821 L684,797 L684,789 L672,773 L656,765 L620,761 L604,733 L604,725 L592,713 L596,701 L636,681 L644,665 L644,653 L664,625 L664,609 L684,585 L684,553 L708,537 Z M1364,481 L1376,517 L1380,569 L1368,581 L1364,597 L1348,613 L1340,633 L1316,645 L1304,629 L1292,617 L1288,601 L1264,581 L1264,557 L1312,509 L1324,505 L1328,493 L1344,477 L1360,477 Z"/>
+<path id="water-south-bay" data-layer="water" class="rm-f-water" d="M1062,1962 L1074,1942 L1086,1923 L1089,1905 L1102,1898 L1115,1883 L1119,1869 L1128,1858 L1121,1842 L1109,1854 L1096,1865 L1083,1870 L1068,1870 L1055,1864 L1048,1855 L1050,1840 L1056,1825 L1066,1820 L1077,1814 L1087,1797 L1095,1793 L1103,1803 L1111,1818 L1120,1809 L1137,1801 L1146,1785 L1159,1773 L1164,1753 L1176,1729 L1188,1717 L1240,1693 L1256,1693 L1260,1697 L1272,1693 L1272,1681 L1300,1653 L1308,1633 L1280,1625 L1256,1601 L1256,1589 L1272,1573 L1272,1561 L1280,1553 L1296,1553 L1320,1529 L1364,1533 L1372,1525 L1380,1525 L1400,1513 L1416,1513 L1440,1505 L1488,1505 L1516,1517 L1556,1521 L1580,1541 L1584,1553 L1624,1569 L1660,1573 L1688,1593 L1696,1593 L1708,1589 L1720,1577 L1736,1573 L1752,1553 L1760,1553 L1768,1545 L1816,1541 L1832,1529 L1852,1529 L1856,1525 L1892,1525 L1904,1505 L1932,1485 L2048,1420 L2048,2048 L1040,2048 Z"/>
+</g>
+<g id="tandjana-islet" data-name="Tandjana Islet">
+<path id="water-pool" data-layer="water" class="rm-f-pond" d="M742,778 L745,772 L751,769 L758,770 L763,774 L764,781 L765,788 L758,792 L747,793 L742,790 Z"/>
+<path id="pool-shore" data-layer="water" class="rm-s-water_edge" d="M742,778 L745,772 L751,769 L758,770 L763,774 L764,781"/>
+<path id="thicket-i-1" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M686,606 L704,590 L728,580 L748,584 L762,600 L786,622 L768,632 L738,632 L700,628 Z"/>
+<path id="thicket-i-2" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M738,696 L750,672 L762,654 L778,646 L796,664 L814,688 L814,702 L780,704 L744,704 Z"/>
+<path id="thicket-i-3" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M614,718 L632,696 L652,672 L670,672 L684,684 L680,704 L660,732 L626,734 Z"/>
+<path id="thicket-i-4" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M830,726 L844,740 L848,764 L836,772 L824,764 Z"/>
+<path id="thicket-i-5" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M842,798 L868,798 L886,816 L884,836 L866,838 L852,824 Z"/>
+<path id="thicket-i-6" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M696,774 L710,764 L716,780 L714,800 L700,802 L690,790 Z"/>
+<use id="drop-islet" data-layer="decorations" href="#rm-one-way" x="738.4" y="749.1" width="100.8" height="36" transform="rotate(200 778 768)"/>
+</g>
+<g id="halvung-way" data-name="Way to Halvung">
+</g>
+<g id="alzadaal-way" data-name="Way to Alzadaal Undersea Ruins">
+</g>
+<g id="mamook-way-islet" data-name="Way to Mamook, islet">
+</g>
+<g id="bhaflau-valley" data-name="Bhaflau Thickets">
+<use id="mountain-1" data-layer="decorations" href="#rm-mountain" x="1130" y="1020" width="120" height="80"/>
+<use id="mountain-2" data-layer="decorations" href="#rm-mountain" x="1194.4" y="1073.32" width="127.2" height="84.8"/>
+<use id="mountain-3" data-layer="decorations" href="#rm-mountain" x="1308" y="1082" width="120" height="80" transform="translate(2736 0) scale(-1 1)"/>
+<use id="mountain-4" data-layer="decorations" href="#rm-mountain" x="1259.6" y="1222.88" width="124.8" height="83.2"/>
+<use id="camp-tent" data-layer="landmarks" href="#rm-hut" x="1005" y="1324" width="32" height="28"/>
+<path id="thicket-m-1" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M932,926 L946,908 L960,906 L980,928 L968,942 L940,940 Z"/>
+<path id="thicket-m-2" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M964,962 L984,940 L1002,960 L996,978 L972,976 Z"/>
+<path id="thicket-m-3" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M996,1000 L1012,988 L1040,972 L1056,988 L1054,1010 L1012,1012 Z"/>
+<path id="thicket-m-4" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M984,1062 L1004,1042 L1030,1030 L1052,1044 L1086,1076 L1066,1086 L1000,1084 Z"/>
+<path id="thicket-m-5" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1118,1024 L1132,1016 L1160,1016 L1166,1032 L1136,1046 L1120,1042 Z"/>
+<path id="thicket-m-6" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1226,936 L1244,930 L1272,936 L1292,940 L1290,964 L1230,964 Z"/>
+<path id="thicket-m-7" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1272,1042 L1292,1022 L1318,1016 L1344,1024 L1374,1054 L1352,1066 L1286,1064 Z"/>
+<path id="thicket-m-8" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1072,1140 L1096,1122 L1138,1102 L1154,1120 L1138,1150 L1112,1164 L1078,1166 Z"/>
+<path id="thicket-m-9" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1156,1152 L1172,1130 L1194,1154 L1180,1164 L1160,1164 Z"/>
+<path id="thicket-m-10" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M926,1164 L946,1148 L974,1132 L990,1150 L984,1172 L944,1172 Z"/>
+<path id="thicket-m-11" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M956,1238 L972,1206 L992,1192 L1012,1208 L1034,1244 L1010,1246 Z"/>
+<path id="thicket-m-12" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M900,1330 L930,1300 L956,1280 L980,1292 L996,1312 L990,1332 L940,1338 Z"/>
+<path id="thicket-m-13" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1056,1306 L1070,1284 L1088,1286 L1122,1288 L1144,1308 L1142,1326 L1108,1330 L1068,1326 Z"/>
+<path id="thicket-m-14" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1088,1240 L1114,1224 L1136,1236 L1128,1256 L1094,1262 Z"/>
+<path id="thicket-m-15" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1138,1270 L1168,1240 L1192,1222 L1220,1230 L1238,1254 L1230,1276 L1180,1280 Z"/>
+<path id="thicket-m-16" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1160,1336 L1176,1320 L1206,1306 L1222,1322 L1218,1342 L1176,1344 Z"/>
+<path id="thicket-m-17" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1100,1396 L1118,1360 L1140,1342 L1162,1366 L1162,1384 L1128,1396 Z"/>
+<path id="thicket-m-18" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1224,1382 L1242,1342 L1264,1328 L1286,1346 L1306,1378 L1276,1386 Z"/>
+<path id="thicket-m-19" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1364,1238 L1380,1220 L1414,1200 L1432,1222 L1424,1240 L1384,1244 Z"/>
+<path id="thicket-m-20" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M928,1398 L956,1382 L980,1368 L1004,1384 L1026,1400 L996,1406 L944,1406 Z"/>
+<path id="thicket-m-21" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M846,1442 L866,1428 L892,1408 L912,1428 L906,1446 L862,1448 Z"/>
+<path id="thicket-m-22" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M1002,1458 L1022,1432 L1046,1410 L1074,1436 L1092,1452 L1092,1474 L1026,1478 Z"/>
+<path id="thicket-m-23" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M916,1492 L936,1452 L958,1438 L980,1456 L998,1490 L964,1492 Z"/>
+<path id="thicket-m-24" data-layer="decorations" class="rm-s-wood" data-tree="tree" d="M792,1524 L806,1496 L836,1474 L858,1482 L878,1526 L850,1530 Z"/>
+</g>
+<g id="jade-way" data-name="Way to Jade Sepulcher">
+</g>
+<g id="mamook-way" data-name="Way to Mamook">
+</g>
+<g id="south-way" data-name="South tunnel">
+</g>
+</svg>

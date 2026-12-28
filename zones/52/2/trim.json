@@ -1,0 +1,355 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the open ground of the island and the mainland",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      271.5,
+      258,
+      281,
+      277.2
+     ],
+     "h": [
+      0,
+      16.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      286,
+      296,
+      302,
+      303
+     ],
+     "h": [
+      0,
+      16.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      258.2,
+      343.2,
+      264.5,
+      357.5
+     ],
+     "h": [
+      -8,
+      15.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      202.8,
+      170.5,
+      221.5,
+      177.2
+     ],
+     "h": [
+      5,
+      18.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      221.8,
+      194,
+      229.5,
+      201.2
+     ],
+     "h": [
+      4,
+      14
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_go_ckk01s_h",
+      "_go_ckk02s_h",
+      "_go_ckk03s_h",
+      "_go_ckk041s_h",
+      "_go_ckk04s_h",
+      "_go_ckk05s_h",
+      "_go_ckk06s_h",
+      "_go_yk_01_h",
+      "_go_yk_02_h",
+      "_go_yk_05_h",
+      "_go_ytr02_h",
+      "_go_ytr04_h",
+      "_go_ytr06_h",
+      "_go_ytr07_h",
+      "_go_ytr08_h",
+      "_go_ytr09_h",
+      "_goz_hayashi",
+      "_goz_kugr01_h",
+      "_goz_kuma01_h",
+      "_goz_kuma02_h",
+      "_goz_kure02_h",
+      "_goz_kuye01_h",
+      "_goz_kuye02_h",
+      "_goz_ll_gr03",
+      "_goz_ll_gr04",
+      "_goz_ll_ye03",
+      "_goz_ll_ye04",
+      "_goz_up_gr03",
+      "_goz_up_gr04",
+      "_goz_up_ye03",
+      "_goz_up_ye04",
+      "_go_tuta_h",
+      "_go_tuta2_h"
+     ],
+     "why": "trees and bushes over the ground"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_ana1",
+      "_ana_tu1",
+      "_ba_coi1",
+      "_ba_coo1",
+      "_ba_coo3",
+      "_ba_st1",
+      "_ba_st2",
+      "_ba_tnl_coo1",
+      "_ba_tnl_st1",
+      "_ba_tu_coi1",
+      "_ba_tu_coo1",
+      "_bk_coi1",
+      "_bk_coo1",
+      "_bk_fl1",
+      "_bk_ha_coi1",
+      "_bk_ha_coo1",
+      "_bk_ha_jo1",
+      "_bk_ha_jo2",
+      "_bk_ha_st1",
+      "_bk_st1",
+      "_dan_ana1",
+      "_dan_coo1",
+      "_dan_tu_coi",
+      "_dan_tu_coo1",
+      "_fl_coi1",
+      "_fr_coi2",
+      "_fr_coi4",
+      "_fr_coo1",
+      "_fr_jo_coi1",
+      "_fr_st2",
+      "_ka1_coi1",
+      "_ka1_coi2",
+      "_ka1_coo1",
+      "_ka1_jo1",
+      "_ka1_jo1b",
+      "_ka1_jo2a",
+      "_ka1_jo2b",
+      "_ka1_st1",
+      "_ka1_st2",
+      "_tu_coi2",
+      "_tu_coo1"
+     ],
+     "why": "undergrowth that covers each piece of ground"
+    }
+   ]
+  },
+  {
+   "name": "tunnels",
+   "why": "the tunnels that run under the high ground to the exits",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      271.5,
+      258,
+      281,
+      277.2
+     ],
+     "h": [
+      0,
+      16.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      286,
+      296,
+      302,
+      303
+     ],
+     "h": [
+      0,
+      16.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      258.2,
+      343.2,
+      264.5,
+      357.5
+     ],
+     "h": [
+      -8,
+      15.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      202.8,
+      170.5,
+      221.5,
+      177.2
+     ],
+     "h": [
+      5,
+      18.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      221.8,
+      194,
+      229.5,
+      201.2
+     ],
+     "h": [
+      4,
+      14
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_go_ckk01s_h",
+      "_go_ckk02s_h",
+      "_go_ckk03s_h",
+      "_go_ckk041s_h",
+      "_go_ckk04s_h",
+      "_go_ckk05s_h",
+      "_go_ckk06s_h",
+      "_go_yk_01_h",
+      "_go_yk_02_h",
+      "_go_yk_05_h",
+      "_go_ytr02_h",
+      "_go_ytr04_h",
+      "_go_ytr06_h",
+      "_go_ytr07_h",
+      "_go_ytr08_h",
+      "_go_ytr09_h",
+      "_goz_hayashi",
+      "_goz_kugr01_h",
+      "_goz_kuma01_h",
+      "_goz_kuma02_h",
+      "_goz_kure02_h",
+      "_goz_kuye01_h",
+      "_goz_kuye02_h",
+      "_goz_ll_gr03",
+      "_goz_ll_gr04",
+      "_goz_ll_ye03",
+      "_goz_ll_ye04",
+      "_goz_up_gr03",
+      "_goz_up_gr04",
+      "_goz_up_ye03",
+      "_goz_up_ye04",
+      "_go_tuta_h",
+      "_go_tuta2_h"
+     ],
+     "why": "trees and bushes over the ground"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_ana1",
+      "_ana_tu1",
+      "_ba_coi1",
+      "_ba_coo1",
+      "_ba_coo3",
+      "_ba_st1",
+      "_ba_st2",
+      "_ba_tnl_coo1",
+      "_ba_tnl_st1",
+      "_ba_tu_coi1",
+      "_ba_tu_coo1",
+      "_bk_coi1",
+      "_bk_coo1",
+      "_bk_fl1",
+      "_bk_ha_coi1",
+      "_bk_ha_coo1",
+      "_bk_ha_jo1",
+      "_bk_ha_jo2",
+      "_bk_ha_st1",
+      "_bk_st1",
+      "_dan_ana1",
+      "_dan_coo1",
+      "_dan_tu_coi",
+      "_dan_tu_coo1",
+      "_fl_coi1",
+      "_fr_coi2",
+      "_fr_coi4",
+      "_fr_coo1",
+      "_fr_jo_coi1",
+      "_fr_st2",
+      "_ka1_coi1",
+      "_ka1_coi2",
+      "_ka1_coo1",
+      "_ka1_jo1",
+      "_ka1_jo1b",
+      "_ka1_jo2a",
+      "_ka1_jo2b",
+      "_ka1_st1",
+      "_ka1_st2",
+      "_tu_coi2",
+      "_tu_coo1"
+     ],
+     "why": "undergrowth that covers each piece of ground"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the high ground and the tunnel roofs over them"
+    },
+    {
+     "op": "cut",
+     "h": 2.8,
+     "box": [
+      178.9,
+      154.4,
+      185.2,
+      160.1
+     ],
+     "why": "ground and roof over the first part of the tunnel to Halvung"
+    },
+    {
+     "op": "cut",
+     "h": -0.4,
+     "box": [
+      185.2,
+      154.4,
+      198,
+      160.3
+     ],
+     "why": "ground and roof over the lower part of the tunnel to Halvung"
+    }
+   ]
+  }
+ ]
+}

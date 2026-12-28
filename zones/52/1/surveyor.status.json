@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ground 0.996, caves 0.990; all floor 0.996); marked not floor, in none of these shares: 2041.8 m.u.² of reached floor: ground.ops[4] 2041.8 (the surface of the sea); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hills-between-ways",
+   "text": "The game map draws narrow ways and wooded land between them. The walkable data also counts the hills between the ways, about 8 yalm higher, as floor people reach: the banks rise at up to about 45 degrees, just under the data's limit of 50, with thickets on them. I left them as floor because the data does not prove that nobody gets up; I think players do not. Thin seams with gaps in walkable.floor-L0 and in the wall lines follow the feet of the banks on both sides of each way. Take the banks beside the ways as the walls, as the game map does. If the hills are to be no floor, send this back: they can be marked as hilltops by box.",
+   "applies_to": {
+    "box": [
+     176,
+     176,
+     336,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "four-caves",
+   "text": "The caves trim shows four caves, each a narrow tunnel under a hill: (202,186)-(222,197) to Alzadaal Undersea Ruins, (216,224)-(224,237) and on to (237,224) to Aydeewa Subterrane, (275,224)-(294,237) to Aydeewa Subterrane, (186,249)-(202,256) to Halvung. In each the zone line lies about halfway along; the tunnel goes on past it to its end in the data. The hill above is on the ground trim: the cave is a covered way there. At their mouths the caves trim also shows a little open ground, which belongs to the ground trim.",
+   "applies_to": {
+    "box": [
+     186,
+     186,
+     294,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "watchtowers",
+   "text": "The game map draws a watchtower at (195.5,284), Ahmibi Watchtower, and a building of the same shape at (316,284). The ground trim cuts both off 1.5 yalm over the ground, because they hide floor at their foot: only the ring of the base shows. They are landmarks to draw. The eastern one has a small platform inside, 8 to 12 yalm high.",
+   "applies_to": {
+    "box": [
+     192,
+     280,
+     320,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "signal-tower",
+   "text": "Ulhaba Signal Tower stands at (286,222), off the walkable land, and is kept in the ground trim.",
+   "applies_to": {
+    "box": [
+     284,
+     220,
+     288,
+     225
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-with-pond",
+   "text": "The dark yellow hole is a pit in the ground, down to about 8 yalm with the way around it at 16 to 20. Nobody reaches its bottom. The game map draws a small pond here, a little south of it, although the brief says plain ground: draw it as water.",
+   "applies_to": {
+    "box": [
+     232,
+     232,
+     239,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-and-far-scenery",
+   "text": "The surface of the sea in the west (height 13.9) is marked as no floor, though the data counts it as reached. It ends in straight edges in the data: those traced lines are no shore. Removed as far scenery: a volcano island west of x 160 and the coarse hills round the zone in the south, west and north-west. The game map draws neither; it draws a coast that the data does not have.",
+   "applies_to": {
+    "box": [
+     108,
+     180,
+     192,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "al-zahbi-wall",
+   "text": "The ground trim cuts away the city wall and gate of Al Zahbi at x 303 to 304; its exit is at (287,320). The game map shows only the arrow.",
+   "applies_to": {
+    "box": [
+     300,
+     308,
+     305,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-beaches",
+   "text": "The low ground in the north (200,157)-(240,183) and the strip along the sea (166,200)-(191,240) are pieces of floor of their own, not joined to the ways in the data. The game map draws no way there. Whether players get there is not sure.",
+   "applies_to": {
+    "box": [
+     166,
+     157,
+     240,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   },
+   "outputs": {
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88"
+   }
+  }
+ ]
+}
