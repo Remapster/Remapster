@@ -19,198 +19,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "721470ecdaf3d5139bb3fb05c50938a7bd40be47",
+    "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+    "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+    "walkable.geojson": "c1532fb3a554d879564261a8d57823c90102e322"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "channels",
-   "text": "The paper-coloured ground between the walkway edges and the outer wall of each block is the bottom of the channels, 5 to 11 yalm below the walks. The game map colours it green, so it is meant for water, up to both lines. It also lies in the small corners between a bent walkway and its hall. I drew no floor there.",
-   "applies_to": {
-    "box": [
-     280,
-     264,
-     1984,
-     1488
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "hall-openings",
    "text": "The four L-shaped openings in each cross-shaped hall show the same channel bottom below the walks. The floor has a hole there and the line carries no hole or pit mark, as I take them for water. If they get no water they should be marked as pits. In the hall at 704-752, 1332-1380 plants grow in them.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "drawbridges",
-   "text": "The 27 wide doors (_760 to _76q) are drawbridges. The texture shows a gap there because they stand raised, but the walkable floor goes over it. The walkway runs on, 8 px wide, with its two edges as the sides of the opening; svgq doors reports 'no line' there.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "crossings",
-   "text": "At 1784,620 and 1784,1004 the west-east walkway is a bridge over the north-south one. They do not meet. The game map draws a plain cross.",
-   "applies_to": {
-    "box": [
-     1764,
-     612,
-     1804,
-     1012
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "east-border",
-   "text": "Halls and tunnels run on east of the map's border at x 1984, some of them past the data frame at 2048. I cut floor and walls at 1984 and left them open there, because floor drawn further showed under the border. Only another frame could show the rest.",
-   "applies_to": {
-    "box": [
-     1960,
-     264,
-     2048,
-     1280
-    ]
-   },
-   "for": [
-    "surveyor",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "arena",
-   "text": "The round arena stands apart; the game map does not draw it. The ring round the platform is open down to 7 yalm and the data flags water in it: water belongs there. Two bridges at x 1816 cross it. Its short way in from the west has steps, about x 1732 to 1746.",
-   "applies_to": {
-    "box": [
-     1720,
-     1420,
-     1880,
-     1548
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "arena-gallery",
-   "text": "The pale-edged east part of the arena is the upper gallery nobody reaches. Its front line is moved about 2 px east, so that it stays apart from the line of the ring.",
-   "applies_to": {
-    "box": [
-     1824,
-     1420,
-     1880,
-     1548
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lone-hall",
-   "text": "This hall has no way in. It is drawn with pale lines; the game map leaves it out.",
-   "applies_to": {
-    "box": [
-     980,
-     1356,
-     1112,
-     1480
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "gilded-chamber",
-   "text": "Behind a closed stone slab at x 1752, where the wall stands. Pale lines, plain floor; the glowing oval at 1794,1324 is no hole.",
-   "applies_to": {
-    "box": [
-     1752,
-     1304,
-     1816,
-     1344
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "storage-chamber",
-   "text": "Behind a raised plank wall at x 343, where the way ends. Pale lines; the game map leaves it out.",
-   "applies_to": {
-    "box": [
-     343,
-     716,
-     398,
-     780
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "closed-door-room",
-   "text": "In this room a gatehouse with a shut double door stands on the line x 1660, with railings beside it. Nobody gets past. I kept the plain room with its stub, as on the game map.",
-   "applies_to": {
-    "box": [
-     1628,
-     720,
-     1690,
-     776
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -230,8 +62,102 @@
    "at": "2026-12-27"
   },
   {
+   "id": "only-game-map-halls",
+   "text": "Only the halls, rooms and tunnels of the game map are drawn, by the remark only-the-game-maps-halls and its boxes. Texture, heights and walkable floor show many more; they are left out on purpose, with walls and channels. Put no water, landmark or label for them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-gates",
+   "text": "Sixteen tunnels end at a gate, where the game map draws a bar: at 440,620; 632,684; 632,940; 632,1196; 824,748; 824,876; 1208,748; 1208,876; 1592,620; 1400,684; 1400,940; 1400,1196; 1784,812; 1784,1196; 1848,620; 1848,1004. One wall line closes walk and channels there. In the data these are drawbridges and the way goes on. svgq doors reports 'wall through'; that is meant.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-gates",
+   "text": "The gates at 440,1004, 632,812, 1400,812, 1592,1004 and 1784,1068 lie between halls that both stay. The walk runs through them, 8 px wide, over the raised bridge. The game map draws a bar across three of them (440,1004; 632,812; 1784,1068); I left the way open, as people walk through.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossings",
+   "text": "At 1784,620 and 1784,1004 the west-east walk is a bridge over the north-south one. They do not meet, though the game map draws a plain cross. The lower way ends in a wall at y 584 and 654 in N-5, and at y 970 in N-8, where the game map closes it. In N-5 only this short piece of it is left, so nothing on this map leads to it.",
+   "applies_to": {
+    "box": [
+     1756,
+     580,
+     1812,
+     1036
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channels",
+   "text": "The paper-coloured ground between the walk's edges and the outer wall of each block is the bottom of the channels, 5 to 11 yalm below the walks. The game map colours it green, so it is meant for water, up to both lines, also in the short pieces before the closed gates and in the small corners between a bent walk and its hall. The bare paper outside the blocks is no channel. I drew no floor there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-ends",
+   "text": "These short ways end in a wall in the data and on the game map: 343,748; 704,1424; 1688,748; 1752,1324. The chambers behind the first and the last are left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-door-room",
+   "text": "In the room at 1628-1690, 720-776 a gatehouse with a shut double door stands on the line x 1660, with railings beside it. Nobody gets past. I kept the plain room with its stub, as on the game map.",
+   "applies_to": {
+    "box": [
+     1628,
+     720,
+     1690,
+     776
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
    "id": "exit-labels",
-   "text": "In their starting places the exit labels lie over drawn halls, as this map has halls the game map leaves out.",
+   "text": "In their starting places three exit labels lie over drawn halls: Western Adoulin at C-5 and at I-6, and Eastern Adoulin at M-10. The game map has them on empty ground beside the arrows.",
    "for": [
     "decorator"
    ],
@@ -254,6 +180,22 @@
    },
    "outputs": {
     "drawing.svg": "d484e19cfba9ef94f5633acd91284b23f0e33211"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "721470ecdaf3d5139bb3fb05c50938a7bd40be47",
+    "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+    "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+    "walkable.geojson": "c1532fb3a554d879564261a8d57823c90102e322"
+   },
+   "outputs": {
+    "drawing.svg": "91c37f737b37de03e6bb4b795ac93eca29f77ea1"
    }
   }
  ]
