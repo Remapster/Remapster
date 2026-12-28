@@ -1977,8 +1977,8 @@ const pen2d = document.createElement('canvas').getContext('2d');
 const pathOf = f => f.path ||= new Path2D(f.d);
 let order = { of: null, all: [] };
 const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal'].map(n => '#rm-' + n));       // tokens.json, woods.standing
-const stands = i => i.tag === 'use' && STANDING.has(i.attrs.href);
-const STANDS = 'Trees, towers and the like lie over all other shapes, and what stands lower on the map is in front.';
+const stands = i => i.tag === 'use' && (STANDING.has(i.attrs.href) || !!i.attrs['data-live']);       // a ship at its dock: compose.place_live
+const STANDS = 'Trees, towers, ships and the like lie over all other shapes, and what stands lower on the map is in front.';
 function topFirst(t) {                                   // the items as compose lays them (woods.stand), the uppermost first
   const of = itemsOf(t.state);
   if (order.of !== of) order = { of, all: [...LAYERS.flatMap(l => of.filter(i => i.layer === l && !stands(i))), ...of.filter(stands).sort((a, b) => footOf(formOf(a).use, a)[1] - footOf(formOf(b).use, b)[1])].reverse() };
@@ -2267,7 +2267,7 @@ TOOLS.stencil = {
   down(q, p) {
     const t = tab, s = stencilNow(), [w, hh] = s.size, half = [w / 2, hh / 2];
     p = add(onMap(add(sub(p, s.anchor), half)), sub(s.anchor, half));       // its middle stays on the map
-    addItem(t, { id: newItemId(t, t.state, s.id), area: null, layer: 'decorations', tag: 'use', attrs: { href: '#rm-' + s.id, x: n2(p[0] - s.anchor[0]), y: n2(p[1] - s.anchor[1]), width: n2(w), height: n2(hh) }, inside: null });
+    addItem(t, { id: newItemId(t, t.state, s.id), area: null, layer: 'decorations', tag: 'use', attrs: { ...s.attrs, href: '#rm-' + s.id, x: n2(p[0] - s.anchor[0]), y: n2(p[1] - s.anchor[1]), width: n2(w), height: n2(hh) }, inside: null });
   },
   panel: () => [section('New stencil', h('p', { cls: 'small muted' }, 'Choose one, then click on the map. Each click sets one more.'),
     h('div', { cls: 'stencils' }, START.stencils.map(s => { const b = h('button', { tip: s.name, onclick: () => { keepLast({ stencil: s.id }); panelSync(); } }, stencilPicture(s), h('span', {}, s.name)); sync(() => { b.classList.toggle('on', stencilNow() === s); b.setAttribute('aria-pressed', String(stencilNow() === s)); }); return b; })),
@@ -2324,7 +2324,7 @@ function itemPanel(t, id) {
   }
   const way = [[-2, 'toback', 'To the back (Shift+Page down)'], [-1, 'back', 'Behind the next one that it touches (Page down)'], [1, 'fore', 'Before the next one that it touches (Page up)'], [2, 'tofront', 'To the front (Shift+Page up)']].map(([n, what, tip]) => { const b = h('button', { tip, onclick: () => reorder(t, id, n) }, icon(what)); sync(() => { b.disabled = !item(t, id) || !neighbour(t, id, n); }); return b; });
   parts.push(section('Order', !stands(first) && h('div', { cls: 'seg', role: 'group', 'aria-label': 'Order' }, way),
-    h('p', { cls: 'small muted' }, stands(first) ? STANDS : 'Among the shapes of its layer. Trees, towers and the like always lie over it.')));
+    h('p', { cls: 'small muted' }, stands(first) ? STANDS : 'Among the shapes of its layer. Trees, towers, ships and the like always lie over it.')));
   return [...parts, ...remarksPart(t)];
 }
 function shapesPanel(t) {

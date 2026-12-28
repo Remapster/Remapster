@@ -118,6 +118,8 @@ GEN_GROUPS = {
 GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors',
              'buildings': 'buildings.gen.blocks', 'walls-hidden': 'walls.gen.hidden',
              'slopes': 'steps.gen.slopes', 'decorations': 'decorations.gen.stencils'}
+# What the addon shows as it is in the game now, such as a ship at its dock: the mark in decor.svg and map.svg, and their group in map.svg
+LIVE, LIVE_GROUP = 'data-live', 'decorations.gen.live'
 # drawing.svg groups older drawings may have that the map no longer draws (2026-12-19), named in `decor_skipped`
 DRAWING_DROPPED = ('doors',)
 # decor.svg group (the decorator's, SPEC 19, 20, 23) -> map.svg group: water under the floor (its outlines, stroke-only
@@ -1481,6 +1483,29 @@ def stencils_of(decor):
                 if href.startswith('#rm-'):
                     names.add(href[4:])
     return names
+
+
+def take_live(decor):
+    """The decor's things that the addon shows live (`data-live`, style guide L-10), such as a ship at its dock, taken out of `decor`: the
+    rest of the map is made as if they were not there, since the addon's map leaves them out. Those with no id get live.<n>."""
+    out = []
+    for els in decor.values():
+        for top in list(els):
+            for el in [e for e in top.iter(f'{SVG}*') if e.get(LIVE)]:
+                if el is top:
+                    els.remove(el)
+                else:
+                    el.getparent().remove(el)
+                if not el.get('id'):
+                    el.set('id', f'live.{len(out)}')
+                out.append(el)
+    return out
+
+
+def place_live(root, live):
+    """Over all that the decorator drew and under the names, in a group of their own."""
+    if live:
+        etree.SubElement(by_id(root, 'decorations.gen'), f'{SVG}g', id=LIVE_GROUP).extend(live)
 
 
 def place_decor(root, decor):
@@ -3113,6 +3138,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     decor_skipped += drawing.dropped
     decor = read_decor(os.path.join(decor_folder, 'decor.svg'), repo, decor_skipped)
     woods = W.take(decor)
+    live = take_live(decor)
     levels = drawing.levels
     sh = tokens['shading']['height']
     walls = walls_index(drawing, frame['s'])
@@ -3159,7 +3185,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                     '<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
                     + ''.join(f'<image {image_at(win, WAY_GRID)} href="{png_uri(grey)}"/>' for win, grey in way_fade)
                     + '</mask>')
-    defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor))]
+    defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor) | stencils_of({'live': live}))]
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
     meta = {'map': frame['map'], 'zone': frame['zone'], 'map_id': frame['map_id'], **frame['record'], **({} if theme.name == PR.DEFAULT else {'theme': theme.name}),
@@ -3281,6 +3307,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     tinted = tinted_labels(root, texts, tokens) if texts else []
     halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
     glow_labels(root, tokens, tinted, glows)
+    place_live(root, live)                        # last: nothing else may know of them
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
     if not preview:
@@ -3326,7 +3353,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

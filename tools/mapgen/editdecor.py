@@ -30,11 +30,12 @@ HIDDEN = {BY_HAND: REMOVED, 'display': 'none'}
 # What the groups of map.svg hold that is from decor.svg alone; nothing of it is elsewhere, but for the paper round
 # symbols (`rm-halo`). editpic takes them out for `pics.bare`
 BARE = ('water.gen.fill', 'water.gen.edge', 'terrain.gen.roads', 'steps.gen.stairs', 'thin.decorations.gen.decor', 'thin.buildings.gen.landmarks',
-        'buildings.gen.landmarks', 'decorations.gen.decor', 'decorations.gen.stencils.standing')
+        'buildings.gen.landmarks', 'decorations.gen.decor', 'decorations.gen.stencils.standing', 'decorations.gen.live')
 
 STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'canopy': 'Jungle tree', 'tuft': 'Tuft of grass', 'hill': 'Hill',
             'mountain': 'Mountain', 'rock': 'Rock', 'crystal': 'Crystal', 'waterfall': 'Waterfall', 'geyser': 'Geyser', 'hut': 'Hut or tent',
-            'tower': 'Tower', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow'}
+            'tower': 'Tower', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
+            'ship-manaclipper': 'Manaclipper'}
 # name, layer, class, closed, more attributes
 KINDS = {
     'water': ('Sea, lake or river', 'water', 'rm-f-water', True),
@@ -63,8 +64,9 @@ FILLS = {f'rm-f-{n}' for n in ('paper', 'building', 'water', 'water_city', 'pond
                                'ink', 'ink_deco', 'label', 'sand', 'snow', 'lava')}
 LINES = {f'rm-s-{n}' for n in ('building', 'detail', 'decoration', 'water_edge', 'stair', 'wood', 'trail', 'slope', 'leader')}
 COMMON = {'id', 'class', 'fill-rule', 'data-layer', 'data-name', 'data-tree', 'data-unreached', 'data-sub-area', BY_HAND}
+LIVE = 'data-live'              # on a stencil that the addon shows live: compose.LIVE
 GEOMETRY = {**{t: set(names) for t, names in LY.LENGTHS.items()}, 'path': {'d'}, 'polygon': {'points'}, 'polyline': {'points'}, 'g': set()}
-MORE = {'use': {'href', 'transform'}, 'g': {'transform'}}
+MORE = {'use': {'href', 'transform', LIVE}, 'g': {'transform'}}
 MOVES = re.compile(rf'(?:(?:translate|rotate|scale)\s*\(\s*{LY._NUM}(?:[\s,]+{LY._NUM}){{0,2}}\s*\)\s*)+')
 SHIFT = re.compile(rf'\s*translate\s*\(\s*({LY._NUM})(?:[\s,]+({LY._NUM}))?\s*\)\s*')
 ID = re.compile(r'[A-Za-z0-9_][\w.:-]*', re.A)
@@ -427,6 +429,9 @@ def _numbers(s, tag):
         name = s.get('href', '')
         if not re.fullmatch(r'#rm-[a-z-]+', name) or name[4:] in (*NO_STENCILS, 'compass') or name[4:] not in _sizes():
             return [f'there is no stencil {name}.']
+        live = _sizes()[name[4:]].get('live')
+        if s.get(LIVE) != live:                   # without the mark the addon would show it twice, and what has it for nothing not at all
+            return [f'a stencil {name} has {LIVE}="{live}".' if live else f'a stencil {name} has no {LIVE}.']
     how = s.get('transform')
     if how is not None and not (SHIFT if tag == 'g' else MOVES).fullmatch(how):
         return ['a group can only be moved: translate(x y).' if tag == 'g' else 'it is turned in a way that compose does not know.']
@@ -480,11 +485,13 @@ def _sizes(repo='.'):
 
 
 def stencils(repo='.'):
-    """[{id, name, size, anchor, symbol}] of the stencils that finished maps use. `size` and `anchor` in px."""
+    """[{id, name, size, anchor, attrs, symbol}] of the stencils that finished maps use. `size` and `anchor` in px; `attrs`: what a new one
+    has besides its place."""
     from . import draw
     sizes = _sizes(repo)
     symbol = lambda k: re.sub(r'\s*<title>[^<]*</title>| rm:anchor="[^"]*"', '', draw.symbol(k, repo))
-    return [{'id': k, 'name': name, 'size': sizes[k]['size_px'], 'anchor': sizes[k]['anchor_px'], 'symbol': symbol(k)} for k, name in STENCILS.items()]
+    return [{'id': k, 'name': name, 'size': sizes[k]['size_px'], 'anchor': sizes[k]['anchor_px'],
+             'attrs': {LIVE: sizes[k]['live']} if 'live' in sizes[k] else {}, 'symbol': symbol(k)} for k, name in STENCILS.items()]
 
 
 def kinds():

@@ -622,18 +622,21 @@ class DecorVsDrawingTests(Labels):
             item('pond', 'water', 'M480,200 L500,200 L500,300 L480,300 Z', 'rm-f-water'),
             item('stall', 'decorations', 'M700,650 L801.5,650', thin),
             item('stall-in', 'decorations', 'M700,700 L800,700', thin),
-            item('path', 'decorations', 'M400,750 L880,750', thin))) + '</g>')
+            item('path', 'decorations', 'M400,750 L880,750', thin),
+            *(f'<use id="{i}" data-layer="landmarks" {mark}href="#rm-ship-ferry" x="700" y="200" width="198.4" height="198.4"/>'
+              for i, mark in (('ferry', ''), ('ferry-2', 'data-live="ship" '))))) + '</g>')
         with open(self.path('decor.svg'), 'w') as fh:
             fh.write(decor)
         got = self.json_q('decor-check')
         self.assertEqual([(r['kind'], r['id'], r['on']) for r in got],
-                         [('fill', 'gold', 'wall-1'), ('line', 'stall', 'floor-10')])
+                         [('fill', 'gold', 'wall-1'), ('line', 'stall', 'floor-10'), ('mark', 'ferry', 'data-live')])
         self.assertGreaterEqual(got[0]['px'], 100)
         self.assertEqual(got[1]['px'], 1.5)
         text = self.run_q('decor-check')
-        self.assertEqual(text.splitlines()[0], 'decor-check: NOT OK, 2 to look at: gold on the wall wall-1; stall out '
-                                               'of the room floor-10')                # verdict first (2026-12-21)
+        self.assertEqual(text.splitlines()[0], 'decor-check: NOT OK, 3 to look at: gold on the wall wall-1; stall out '
+                                               'of the room floor-10; ferry without data-live')                # verdict first (2026-12-21)
         self.assertIn('gold: its fill lies on the wall wall-1 for', text)
+        self.assertIn('ferry: a ship without data-live="ship", so the addon would show it twice', text)
         self.assertIn('stall: sticks 1.5 px out of the room outline floor-10', text)
         os.remove(self.path('decor.svg'))
         self.run_q('decor-check', code=2)

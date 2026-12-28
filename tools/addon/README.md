@@ -20,6 +20,7 @@ The format is `addons/remapster2/crates/core/src/pack.rs`. The same input gives 
 | `pack.py` | reads the composed files, writes the pack |
 | `package.py` | builds the zips for Windower and Ashita from one commit |
 | `paper.py` | makes the paper of each theme from `assets/paper/sheet.webp` and `assets/style/tokens.json`, with mapgen's own code: `paper-<theme>.jpg`, 1024 by 1024 |
+| `ships.py` | makes the pictures of the ships in the paper theme (`addons/remapster2/themes/paper/paper/icons/ship-*.svg`) from the stencils of the maps, `assets/stencils/ship-*.svg`: `$PACK -m tools.addon.ships`, after a stencil changed. The finished maps show a ship at its dock; their files for the addon do not ([SPEC 41](../../docs/mapgen/SPEC.md)) |
 | `leaks.py` | refuses a zip with something in it that must not leave: the game's data, pictures, names and folders of the computer that built it. `$PACK -m tools.addon.leaks ZIP...` looks into finished packages, whose commit has to be in the repository |
 | `licences.py` | collects the licences of the crates and of Rust's library |
 
