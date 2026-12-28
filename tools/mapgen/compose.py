@@ -165,7 +165,8 @@ ROOM_EDGE = 0.25          # map units: a lower room's wall this close to the edg
 LABEL_GRID = 1024         # px: the picture of what lies under the labels
 PAPER_NEAR = 3            # levels of luminance of 255: ground this little darker than the paper counts as paper
 HALO_GRID = 2048          # px: the mask of the paper round the symbols
-WAY_BEHIND = 2.0          # map units: floor beside a way behind a wall of its own is not where it starts, when that makes it this much shorter
+WAY_BEHIND = 2.0          # map units: floor beside a way behind a wall of its own is not where it starts, when that makes any part of it this much nearer
+WAY_WALL = 0.625          # map units: about half a wall's line, which stands on the edge of that floor
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_GRID = 1024         # px: the grid of the smooth tone in the open
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
@@ -1919,9 +1920,16 @@ def close_treads(decor):
     return n
 
 
-def indoor_stairs(drawing, decor):
-    """Takes out the flights that lie wholly in one room or building (style guide F-08): one that leads in or out stays.
-    How many treads."""
+def ways_to_maps(drawing, zone_lines, near):
+    """The ways past the passages to the zone's other maps: the `context` shapes with no zone line on them."""
+    areas = [SR.area_of([r for r in SR.element_rings(el) if r[1]], True) for top in drawing.groups.get('context', [])
+             for el in top.iter() if isinstance(el.tag, str) and etree.QName(el).localname in SR.SHAPES]
+    return [a for a in areas if a.area and not any(a.distance(z) <= near for z in zone_lines)]
+
+
+def indoor_stairs(drawing, decor, onward=()):
+    """Takes out the flights that lie wholly in one room or building (style guide F-08): one that leads in or out stays,
+    and so does one beside a way of `onward`, to another map of the zone. How many treads."""
     shapes = lambda els: [sub for el in els for sub in el.iter() if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES]
     homes = [room_area(el) for el in shapes(drawing.groups.get('interiors', []))]
     homes += [SR.area_of([r for r in SR.element_rings(el) if r[1]], True)
@@ -1940,7 +1948,7 @@ def indoor_stairs(drawing, decor):
     for f in set(flight):
         mine = [n for n, g in enumerate(flight) if g == f]
         whole = shapely.union_all([treads[n][1] for n in mine])
-        if any(h.covers(whole) for h in homes):
+        if any(h.covers(whole) for h in homes) and not any(whole.distance(w) <= TREADS[1] / 4 for w in onward):
             gone |= set(mine)
     for el in {id(el): el for n, (el, _) in enumerate(treads) if n in gone}.values():
         left = [ln for n, (e, ln) in enumerate(treads) if e is el and n not in gone]
@@ -2293,6 +2301,13 @@ def ways(drawing, floor, walls, frame, tokens):
             open_ = way_lengths(inside, at & poly_part(mouth.buffer(1.5 * near), WAY_GRID, win)[1])
             if open_ is not None and open_[np.isfinite(open_)].max() - length > WAY_BEHIND * k:
                 far, length = open_, open_[np.isfinite(open_)].max()
+            elif walls:                           # nor for a part of it, where the whole is no longer for that
+                beside = floor.intersection(way.buffer(2 * near)).difference(shapely.union_all(walls).buffer(0.05))
+                seam = at & poly_part(shapely.union_all([p.buffer(near) for p in polygons(beside) if p.distance(mouth) < near / 2]), WAY_GRID, win)[1]
+                open_ = way_lengths(inside, seam)
+                if open_ is not None and np.isfinite(open_[inside]).all() and (open_[inside] - far[inside]).max() > WAY_BEHIND * k:
+                    far, length = open_, open_[inside].max()
+                    at = seam | poly_part(floor.buffer(WAY_WALL), WAY_GRID, win)[1]      # the floor behind the wall, and the wall, stay as they are
         if length < WAY_LEAST * WAY_GRID / 512:
             continue
         across = min(way.area / max(way.length / 2, 1e-6) * WAY_GRID / 512, length / 2)     # about its width
@@ -3209,7 +3224,9 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                 el.set('id', f'{gid}.{n}')
     for el, _ in drawing.lines('interiors'):      # a room's outline, by its older class
         el.set('class', ' '.join('rm-m-room' if c == 'rm-m-detail' else c for c in cls_of(el)))
-    indoors, through = indoor_stairs(drawing, decor), join_hidden(drawing)
+    lines = [f['geometry'] for f in bundle.read_features('geometry', 'features.geojson')
+             if f['properties'].get('kind') == 'zone_line'] if bundle.exists('geometry', 'features.geojson') else []
+    indoors, through = indoor_stairs(drawing, decor, ways_to_maps(drawing, lines, way_near(frame))), join_hidden(drawing)
     under_gold = rooms_under_gold(drawing, decor)
     rooms = room_floors(drawing)
     zone_svg = os.path.join(bundle.zone, 'map.svg')
