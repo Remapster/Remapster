@@ -1,0 +1,263 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d976f9b88b6757a894785828036b55fa83377156",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d976f9b88b6757a894785828036b55fa83377156",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-field-open",
+   "text": "The game map ends at the hills in the south. The data has walked floor behind them, joined to the rest by gaps between the low hills (about x 1168, y 1504, and the saddles), so it is drawn as floor. Its straight outer sides are the end of the data and stay open: no wall.",
+   "applies_to": {
+    "box": [
+     736,
+     1424,
+     1312,
+     1632
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "la-theine-exit",
+   "text": "The way south to La Theine Plateau (z2sc) runs between the two ridges. The floor past the zone line is also reached through the south field, so it is floor of level 0 and no separate way past the exit. The arrow belongs in the corridor.",
+   "applies_to": {
+    "box": [
+     780,
+     1470,
+     822,
+     1580
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-arm-hall",
+   "meant": true,
+   "text": "The hall in the wall arm is entered only from Northern San d'Oria (z2sa). From the field it is closed, as on the game map; that exit is not reached from the others.",
+   "applies_to": {
+    "box": [
+     1030,
+     647,
+     1140,
+     665
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outpost-house",
+   "meant": true,
+   "text": "The Outpost is a building nobody enters: a closed outline with floor under it. It needs its landmark or icon.",
+   "applies_to": {
+    "box": [
+     873,
+     1160,
+     887,
+     1177
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "field-wall-unsure",
+   "text": "The corner of the long field wall at x 1040 to 1083 and the corner at (1201, 1424) to (1232, 1455) stand in the pictures, 6 to 8 yalms high, but the walkable floor runs through them. The first is on the game map; both are drawn as walls.",
+   "applies_to": {
+    "box": [
+     1036,
+     1420,
+     1235,
+     1462
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-ruins",
+   "text": "Ruined field walls under about 24 px in all are left out as small. The longer ones are drawn though the game map has only the long one.",
+   "applies_to": {
+    "box": [
+     800,
+     1260,
+     1240,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-of-gate",
+   "text": "East of the arch and of the east exit the data has much more land, reached only past the zone lines. It is left out except for the short ways; the cliff line east of the arch is kept from the game map.",
+   "applies_to": {
+    "box": [
+     1236,
+     800,
+     1390,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-cut-out",
+   "text": "The floor is cut out round Knightwell along the edge of the dark water in the texture, with soft bends (new in r1, F004). The hole has no edge line: set water-knightwell and edge-knightwell to this new edge.",
+   "applies_to": {
+    "box": [
+     900,
+     1316,
+     1020,
+     1372
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "markers-off-floor",
+   "text": "The hand-placed markers at (601, 508), (639, 976) and (1192, 749) lie past the end of the data's floor or at its very end; the ways there are not drawn that far.",
+   "applies_to": {
+    "box": [
+     600,
+     470,
+     1200,
+     980
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hill-gaps",
+   "text": "The game map draws the rows of low hills as closed ridges, for example at (850, 960) to (935, 1000) and (1050, 1190) to (1140, 1150). In the data people can walk over the saddles between them, so each hill has its own outline, with short lines where the neck is steep, and the saddles stay open. The faint arches (slopes) mark hillocks people can walk over. At the end of the data, at (896, 1600) and (1312, 1536), a hill is cut off: its outline is closed there and has no floor inside.",
+   "applies_to": {
+    "box": [
+     842,
+     746,
+     1312,
+     1620
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d976f9b88b6757a894785828036b55fa83377156",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   },
+   "outputs": {
+    "drawing.svg": "f539122106a4ca1709fc669c0ac7f957d83c0bd3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d976f9b88b6757a894785828036b55fa83377156",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "8c7c7720b8db7af3e0eca09dca54194a2500bd53",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "1bd33ac743876a4a8f447aca41f950c917b3101f"
+   },
+   "outputs": {
+    "drawing.svg": "536933899403af56bacecee541afa37059d51819"
+   }
+  }
+ ]
+}
