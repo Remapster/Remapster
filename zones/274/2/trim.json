@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls, corridors and round chambers; no floor people reach lies over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls of the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244,
+      243.9,
+      282.1,
+      282.1
+     ],
+     "h": [
+      -136,
+      -100.5
+     ],
+     "why": "ledges of the relief on the shaft wall below the lifts, nobody can stand there; they pull the cut down so that it takes the sill at the east lift"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244,
+      243.9,
+      282.1,
+      282.1
+     ],
+     "h": [
+      -98.9,
+      -57
+     ],
+     "why": "ledges of the relief on the shaft wall above the lifts, nobody can get there"
+    }
+   ]
+  }
+ ]
+}

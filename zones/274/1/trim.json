@@ -1,0 +1,119 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "all halls, chambers and corridors in one picture; no walkable floor lies over other floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, roofs and upper walls of the halls, chambers and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271.8,
+      196.9,
+      288.2,
+      198.6
+     ],
+     "h": [
+      140.6,
+      167
+     ],
+     "why": "ledges of the carved gate front on the north wall of the central shaft, over the way at 140; ornament nobody stands on"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271.8,
+      196.9,
+      288.2,
+      198.6
+     ],
+     "h": [
+      114,
+      139.5
+     ],
+     "why": "ledges of the same gate front below the way at 140, on the shaft's wall; ornament nobody stands on"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      402.5,
+      231.2,
+      404.5,
+      232.8
+     ],
+     "h": [
+      182.5,
+      184.2
+     ],
+     "why": "top of a door frame, 13 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      338.5,
+      199.2,
+      340.5,
+      200.8
+     ],
+     "h": [
+      172.5,
+      174.2
+     ],
+     "why": "top of a door frame, 13 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219.5,
+      231.2,
+      221.5,
+      232.8
+     ],
+     "h": [
+      172.5,
+      174.2
+     ],
+     "why": "top of a door frame, 13 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279.2,
+      91.5,
+      280.8,
+      93.5
+     ],
+     "h": [
+      182.5,
+      184.2
+     ],
+     "why": "top of a wall lamp, 13 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279.2,
+      338.5,
+      280.8,
+      340.5
+     ],
+     "h": [
+      182.5,
+      184.2
+     ],
+     "why": "top of a wall lamp, 13 yalms over the floor"
+    }
+   ]
+  }
+ ]
+}

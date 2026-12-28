@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "0a2ac3200227a51b4c48d0db069d355e41114a11",
+      "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+      "labels.json": "1eed1c8a51b151a9508868b8ad7657154dde8312",
+      "map.svg": "41eb3016945102e5b10b929a81a03e60b34c05ad"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-6/d3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "stray darker patches on the ramps to the diamond halls"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-8/c3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Elevator is faint on the brown shaft"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "D-8/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the recess round the west hall's west door is drawn straight"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+      "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+      "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+     },
+     "cartographer": {
+      "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+      "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+      "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+      "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+      "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+     },
+     "decorator": {
+      "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+      "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+      "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+      "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+      "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+      "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "0a2ac3200227a51b4c48d0db069d355e41114a11",
+      "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+      "labels.json": "8c79359d416020245c17a800441a55c558a0d123",
+      "map.svg": "c318d38f96bb6611325d9d0ee026908d52f5fd13"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-6/d3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "stray darker patches on the ramps to the diamond halls"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "D-8/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the recess round the west hall's west door is drawn straight"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+      "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+      "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+     },
+     "cartographer": {
+      "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+      "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+      "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+      "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+      "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+     },
+     "decorator": {
+      "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+      "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+      "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+      "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+      "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+      "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

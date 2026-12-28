@@ -1,0 +1,127 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "corridors-are-ramps",
+   "text": "The sloping corridors have no stair lines on purpose: the height map climbs smoothly and the texture has no lines across the climb, so they are ramps (F-08). Checked in 3D at (1052,940).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "diamond-crosses-left-out",
+   "text": "The dark red crosses in the middle of the four diamond halls are not drawn: people walk over them, and the game map leaves them out. The others are at (796,1052), (1308,1052) and (1052,1308).",
+   "applies_to": {
+    "box": [
+     1022,
+     766,
+     1082,
+     826
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-gate-no-name",
+   "text": "The niche in the east hall may be a way out (a zone marker lies behind it), but the brief lists no exit and the game map draws none, so it has no name and no arrow.",
+   "applies_to": {
+    "box": [
+     1572,
+     1028,
+     1600,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   },
+   "outputs": {
+    "decor.svg": "0a2ac3200227a51b4c48d0db069d355e41114a11",
+    "labels.json": "1eed1c8a51b151a9508868b8ad7657154dde8312"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a11360937dc0ea8c45892f0c0d76ba47b6637433",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   },
+   "outputs": {
+    "decor.svg": "0a2ac3200227a51b4c48d0db069d355e41114a11",
+    "labels.json": "8c79359d416020245c17a800441a55c558a0d123"
+   }
+  }
+ ]
+}

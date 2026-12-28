@@ -1,0 +1,209 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.999; all floor 0.999); marked not floor, in none of these shares: 54.1 m.u.² of reached floor: halls.ops[1] 20.2 (ledges of the carved gate front on the north wall of the central shaft, over the way at 140; ornament nobody stands on); halls.ops[2] 20.5 (ledges of the same gate front below the way at 140, on the shaft's wall; ornament nobody stands on); halls.ops[3] 2.8 (top of a door frame, 13 yalms over the floor); halls.ops[4] 2.8 (top of a door frame, 13 yalms over the floor); halls.ops[5] 2.8 (top of a door frame, 13 yalms over the floor); halls.ops[6] 2.5 (top of a wall lamp, 13 yalms over the floor); halls.ops[7] 2.5 (top of a wall lamp, 13 yalms over the floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, halls, shows the whole map. No walkable floor lies over other floor, so nothing needs a second picture or a walls-hidden line. The level 1 and 2 pieces in the brief (P64 to P70) are ledges on the shaft's gate front, tops of door frames and tops of wall lamps, not bridges: draw none of them in floor-L1.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "strips-behind-walls",
+   "text": "The narrow L-shaped and straight pieces the brief lists as 'Floor behind a door' along the corridors look like strips of the floor slab that stick out about 0.7 to 1 map unit behind the corridor walls. Seen from (186, 62) in 3D the strip lies behind the wall, open to the void. I looked at one closely and judge the others by their same shape. They are no back passages or rooms: draw nothing in interiors for them. The corridor's wall is the thin pale line inside the slab, not the slab's edge: the walkway is about 3.2 map units wide, the slab about 4.6.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-shaft",
+   "text": "The middle is an open shaft about 36 map units square; the data has no floor in it. The game map draws its square outline and the four ways that end in it. At the end of each way is a diamond platform at height 140 (mesh me1_elv01), level with the way. The brief's markers map_to_g, map_to_h, map_to_i and map_to_j lie one at each platform, so all four look like lifts and passages to another map: keep the wall open there. Keep the platforms and the outline of the shaft.",
+   "applies_to": {
+    "box": [
+     261,
+     197,
+     299,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-front",
+   "text": "The ledges on the shaft's north wall (u 272 to 288, v 197 to 198.6, heights 114 to 139 and 141 to 167) are carved ornament, marked as not floor. The way itself, at 140, ends at the gate (_pmg) and goes on to the platform.",
+   "applies_to": {
+    "box": [
+     272,
+     197,
+     288,
+     199
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corner-halls",
+   "text": "Each of the four corner halls has two heights: an L-shaped floor at 190 on the outer side and a square at 180 on the inner side, where the diagonal corridor leaves. Slopes or stairs join them between square blocks (top about 189), which are drops on their inner side. The preview's lines there are real edges, but broken up. The box is the north-west hall; the other three mirror it.",
+   "applies_to": {
+    "box": [
+     115,
+     51,
+     157,
+     93
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "large-halls",
+   "text": "The four large halls (north, south, west, east) have a raised part at about 178 that slopes down to 170 on the side towards the middle of the map. Two slanting walls and square piers stand beside the slope; the trim cuts them off 3 yalms over the floor, so their tops show as dark bars that run past the hall. The box is the west hall.",
+   "applies_to": {
+    "box": [
+     110,
+     193,
+     158,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-tops-outside",
+   "text": "Dark tapering bars that stick out of the halls' corners are the cut tops of sloping walls outside the room. They are no floor and no way.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-floor",
+   "text": "Six octagonal chambers have a hole broken in the floor with roots growing out of it: (232, 105), (328, 88), (168, 264), (376, 264), (200, 312) and (360, 328). The brief's markers drop_a to drop_f lie within about 3 map units of them, one each, so people most likely drop through to another map there. The hole is real and must show; the game map does not draw it.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-device",
+   "text": "The octagonal chamber at the far west has a small raised diamond platform with steps on its east side (mesh mei1_startup, about 191.5). The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     81,
+     209,
+     95,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-gate",
+   "text": "The brief's exit table is empty, but its marker 'zone' is at px (1847, 862), about 10 map units outside a gate in the east wall of the east hall, at (451, 216). In 3D the gate stands closed. It is most likely the way out: leave the wall open there, about 4 map units wide. The trim ends at the gate, as the data has no floor behind it. The chambers at the four outer corners and the far west have no marker and no opening I found: dead ends.",
+   "applies_to": {
+    "box": [
+     446,
+     211,
+     452,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-patches",
+   "text": "The cover lists 12 patches at heights 186 and 216 that no picture shows. They lie over the ceilings of the long halls and corner halls, have nothing drawn on them even untrimmed, and nobody reaches them. The game map draws nothing there.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes ceilings and upper walls only. I saw no shape of the game map that it takes away.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   },
+   "outputs": {
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8"
+   }
+  }
+ ]
+}

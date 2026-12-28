@@ -1,0 +1,293 @@
+{
+ "format": "remapster-findings/2",
+ "map": "274",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:30Z",
+   "reviewed": {
+    "274/1": "31b92446a3c3143cea84cba13903d262bc9f64b7",
+    "274/2": "41eb3016945102e5b10b929a81a03e60b34c05ad"
+   },
+   "summary": "The two maps fit together: same scale, same lift shaft, no floor on both and none missing. They do not yet look like one hand: the square halls, the corridors and the lift's labels are drawn in two ways, and six pits of 274/1 are marked as holes that lead on.",
+   "taken": 1,
+   "sent": {
+    "274/1": 2,
+    "274/2": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:43Z",
+   "reviewed": {
+    "274/1": "e6f43cb40fa5f26b81243e9d69b9ffd67c846e0a",
+    "274/2": "c318d38f96bb6611325d9d0ee026908d52f5fd13"
+   },
+   "summary": "The square halls and the lift's labels now match on both maps. What still differs is the width of the corridors and chambers, where 274/2 is the one that is too wide. The east gate of 274/1 seems to be an exit whose name is missing from the data.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "274/1",
+   "role": "cartographer",
+   "cell": "I-4",
+   "box": [
+    1160,
+    520,
+    1272,
+    632
+   ],
+   "ids": [
+    "floor-8",
+    "wall-44",
+    "wall-45",
+    "wall-46",
+    "wall-47",
+    "floor-4",
+    "wall-20",
+    "wall-21",
+    "wall-22",
+    "wall-23",
+    "floor-12",
+    "wall-67",
+    "wall-68",
+    "wall-69",
+    "wall-70",
+    "floor-16",
+    "wall-91",
+    "wall-92",
+    "wall-93",
+    "wall-94"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four square halls are plain squares, but notched on 274/2",
+   "text": "The square halls of 274/1 have the same shape in the data as the square halls in the corners of 274/2 (such as 274/2 D-4, x 520-624, y 520-624): in the middle of each side the wall comes in, and the walkable floor stops there. 274/2 draws these four notches, 274/1 draws a plain square, so one kind of hall looks like two (Z-01), and floor shows where nobody can walk. In this hall the walkable floor comes in to about y 537 in the north, y 615 in the south, x 1177 in the west and x 1256 in the east, 10 to 12 px or 6 to 7 yalms, far more than a nook that may go (W-07). Right is a notch in the middle of each side, in floor and wall, drawn as on 274/2: about 26 px wide at the wall and 13 px at its tip, about 9 px deep. The openings stay. Also in: F-6 (floor-4), K-7 (floor-12), H-9 (floor-16).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four square halls (F-6, I-4, K-7, H-9) now have a notch in the middle of each side, in floor and wall, of the same size as in the square halls of 274/2. The openings are open."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "274/1",
+   "role": "cartographer",
+   "cell": "G-3",
+   "box": [
+    920,
+    413,
+    936,
+    430
+   ],
+   "ids": [
+    "wall-116",
+    "wall-138",
+    "wall-160",
+    "wall-161",
+    "wall-184",
+    "wall-185"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "accepted",
+   "loop": 1,
+   "raised": 0,
+   "title": "Six broken floors are marked as holes, but no floor lies below on either map",
+   "text": "The six small openings have data-hole, which tells a player that they can drop in and walk on below (W-11). The walkable floor has nothing under any of them on this map, and 274/2 lies more than 1000 yalms to the east, so it is not below either. In 3D this one shows roots and black. That makes them pits (W-12): right is data-pit=\"1\" in place of data-hole, with the same outlines, filled like the lift shaft. If you know of a floor they lead to, say which. Also in: J-3 (wall-138), L-8 (wall-160), K-10 (wall-161), E-8 (wall-184), F-10 (wall-185).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "accepted",
+     "text": "The outlines are still holes, and that is fine. By the cartographer's reply, confirmed by the map's reviewer, a marker at each opening leads to this zone, so people go on from there. I judged only by the floor straight below, which does not show where the game moves people. I cannot see the markers myself."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "274/2",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1005,
+    1005,
+    1100,
+    1040
+   ],
+   "ids": [
+    "lift.elevator"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "One faint Elevator label in the shaft, where 274/1 names each platform",
+   "text": "The lift shaft is the same on both maps, with four platforms. 274/1 has an \"Elevator\" label on the paper beside each platform's way. 274/2 has a single one in the middle of the dark shaft, where it is hard to read and seems to name the shaft, not the platforms (E-10, Z-01). Right is as on 274/1: four labels of the type door on the paper, one beside each way. There is room centred at about (1109, 941), (1178, 1020), (1109, 1150) and (926, 1020), clear of the grid lines at y 960 and 1088.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Four labels stand on the paper, one beside the way to each platform, as on 274/1. They are clear of the walls and of the horizontal grid lines."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "274/1",
+   "role": "cartographer",
+   "cell": "G-3",
+   "box": [
+    896,
+    385,
+    956,
+    450
+   ],
+   "ids": [
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "withdrawn",
+   "loop": 1,
+   "raised": 0,
+   "title": "Corridors and octagonal chambers are narrower than the same ones on 274/2",
+   "text": "Both maps are at 1.6 px to the yalm and use the same corridor and chamber pieces, but 274/1 draws corridors 14 px wide and chambers about 48 px across, 274/2 18 px and 54 px. 274/2 follows the edge of the floor in the texture, 274/1 the walkable floor inside it. So the doorways, 12 px wide in the data, show as narrower gaps on 274/2 and hardly at all on 274/1 (R-06 of the dungeon page, Z-01). Right is the width of 274/2: corridors 18 px on the same middle line, chambers out to the texture's edge, and each doorway of doors.md 12 px wide. The walls to move are those round floor-17 to floor-20. The halls keep their outlines, apart from the width of their doorways.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong about which map to change. The traced walls on both maps stand about 12 px apart, inside the slab I measured, so 274/1 is right. The difference is still there; it is now a new low finding on 274/2, which carries its points."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "274/2",
+   "role": "cartographer",
+   "cell": "F-4",
+   "box": [
+    704,
+    446,
+    888,
+    632
+   ],
+   "ids": [
+    "floor-13",
+    "floor-14",
+    "floor-15",
+    "floor-16",
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20",
+    "floor-21",
+    "floor-22",
+    "floor-23",
+    "floor-24",
+    "floor-25"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Corridors and octagonal chambers are drawn out to the slab behind their walls, wider than on 274/1",
+   "text": "This takes the place of F004, which asked the wrong map. Both maps use the same corridor and chamber pieces at the same scale, but 274/2 draws corridors 18 px wide and chambers 54 px across, 274/1 14 px and about 46 to 48 px (Z-01). The walls in the data stand where 274/1 draws them: here the traced walls of the corridor at x 760 to 832 lie at y 470 and 482, while the map has them at y 467 and 485, and the walkable floor ends at the traced ones too. The chamber at (732, 476) is traced from x 709 and y 453, and drawn from x 705 and y 449. What lies outside is floor slab behind the walls, where nobody walks (M-03). Right is as on 274/1: corridors 14 px wide on the same middle line, chambers in to their traced walls, doorways still at their true width of 12 px. The same goes for the corridors and chambers of every floor named here; the outlines of the halls stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "274/1",
+   "role": "data",
+   "cell": "N-7",
+   "box": [
+    1786,
+    850,
+    1840,
+    878
+   ],
+   "ids": [
+    "floor-99"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The way out at the east gate has no exit label",
+   "text": "The way at the east gate is drawn open and fades out like an exit, but has no name and no arrow, and exits.json is empty on both maps. The cartographer of this map says, in the reply to F002, that features.geojson has a marker 'zone' at this gate that leads to zone 267. I cannot see that file, so please check it. If it holds, the exit is missing from the list the labels are made from, and a player finds no way out of the zone named on either map. Right is an exit label with the name of zone 267 from the data and its arrow, east of the gate (E-04, E-05). If it is no exit, the way should end at a wall (E-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "274/1",
+  "274/2"
+ ]
+}
