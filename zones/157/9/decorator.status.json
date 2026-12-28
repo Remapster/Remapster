@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d41e6281845c13d789e9638cd7297355162823bb",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f2fb8d2ab7de499bd0b5538161b5c6361adc72df",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "570b1dba74d78fd24bfb49f9286db57ec3a75cfe",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline",
+   "text": "The faint scalloped line round the floor is the outline of the whole tower, as the game map draws it. The data has no wall there. Its shape follows the game map, made even on all four sides; its middle is that of the hall, (1024, 1024), as on 157/4, 157/5 and 157/8 (F005). The game map prints it about 8 px farther northwest. It has half opacity because nobody gets there.",
+   "applies_to": {
+    "feature": "tower.outline"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basin-colour",
+   "text": "The basin has the colour of lakes and rivers, not the greener one of ponds, because the game map fills it with that grey-green. The data flags it as water, but holds no water surface. Its far end follows the drawn walls, blunt since F002.",
+   "applies_to": {
+    "box": [
+     1111,
+     1111,
+     1175,
+     1175
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "treads-under-quarter",
+   "text": "The treads of the three spiral stairs go on over the quarter whose floor belongs to 157/8, up to the curved ledge. With --of zone the steps are seen to go on there. The game map has one full line at the top of each flight; here it is the first tread, thin as all stairs (F-08).",
+   "applies_to": {
+    "box": [
+     1161,
+     777,
+     1271,
+     887
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-label",
+   "text": "Ninth Floor is the only label on purpose: the game map prints no other name, the map has no exits, and a passage gets no name (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d41e6281845c13d789e9638cd7297355162823bb",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   },
+   "outputs": {
+    "decor.svg": "c8ce92dd9e810b3dca2f72411d9a5f6ec021acc1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f2fb8d2ab7de499bd0b5538161b5c6361adc72df",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   },
+   "outputs": {
+    "decor.svg": "91577463faf886b972329249408ff437d1617507",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "570b1dba74d78fd24bfb49f9286db57ec3a75cfe",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   },
+   "outputs": {
+    "decor.svg": "e5ff4ca19ccee7abdea8c8f26b1008e3f730b034",
+    "labels.json": "23bc77f547a265eabe9dbfaa418d318c704b7e47"
+   }
+  }
+ ]
+}

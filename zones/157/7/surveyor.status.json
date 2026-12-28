@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (hall 0.986, under-stairs 1.000; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+    "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+    "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spiral-stairs",
+   "text": "The round shape in the north-west is one flight of spiral stairs. It starts at the south, at about (208, 218) in map units, height 96, climbs counter-clockwise by the east and north, and ends at the straight edge at y 208, x 194 to 203, height 108. That edge is where the data was cut: the stairs go on to 157/8 over the south-west quarter, so leave it open there. The south-west quarter here is hall floor at height 95.5. The hall trim shows the stairs.",
+   "applies_to": {
+    "box": [
+     193,
+     193,
+     223,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-lines",
+   "text": "The wall lines of the hall trim are poor at the spiral stairs: the round outer wall in the north and west has gaps, and there is a stray line across the stairs at y 208 in the east. Follow the edge of the stairs in the picture and the round wall of the game map. The wall pillars there stick out over the steps.",
+   "applies_to": {
+    "box": [
+     193,
+     193,
+     223,
+     223
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-under-stairs",
+   "text": "The hall floor runs on under the first flight of the stairs (south-east quarter) and into the round space inside them. Only the under-stairs trim shows the part below the flight. The straight edges of the floor in that trim at y 208, x 214 to 220, and at x 195 to 202, y 204 to 206, are where the floor ends under the stairs, and the short arcs north of it are cut wall, not floor.",
+   "applies_to": {
+    "box": [
+     193,
+     193,
+     223,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platforms",
+   "text": "Four round platforms, height 97.9, about 2.4 yalms over the floor, each with a short ramp towards the middle of its room or hall: at (261, 187), (309, 203), (203, 309) and (309, 309) in map units. The game map draws each as a small circle with a stub. The mesh is called zil_warp, so they are probably warps. The hall trim shows them; the under-stairs trim removes them to show the floor below. The wall lines have no line for them: take their outline from the hall height picture.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The small rings all over the hall are the feet of pillars that reach the ceiling, cut through. The game map does not draw them. Lines for most of them are in the under-stairs trim only.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "centre-void",
+   "text": "The middle of the hall is a closed block with no floor in the data. The game map draws a plain square, the data has a rounded square with small pillars along its wall. Its lines are in the hall trim; the under-stairs trim has none there.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-sliver",
+   "text": "The thin strip that sticks out of the wall at about (225, 210) is a piece of the stairs' outer wall, no floor.",
+   "applies_to": {
+    "box": [
+     223,
+     208,
+     227,
+     211
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+    "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+    "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+   },
+   "outputs": {
+    "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2"
+   }
+  }
+ ]
+}

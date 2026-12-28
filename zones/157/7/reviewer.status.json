@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "6c7924ed3700962599eb8ee2f1f584218ea4cb59",
+      "drawing.svg": "561d65ae3b9becbe4a6a8717196a8cd2854316c5",
+      "labels.json": "3cd45790dfc0b5b04fadf022a67bad7171e842bd",
+      "map.svg": "857d78c10fe6af9e29d182d0fc293c4951377c13"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "F-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The stairs' walls end square past the cut"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+      "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+      "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+     },
+     "cartographer": {
+      "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+      "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+      "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+      "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+      "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+     },
+     "decorator": {
+      "drawing.svg": "561d65ae3b9becbe4a6a8717196a8cd2854316c5",
+      "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+      "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+      "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+      "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+      "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "6057da8a3060df4fad72328818b0b29d9d2f314d",
+      "drawing.svg": "887379599f55dcd63b7f44b6a3db6be2734d1be9",
+      "labels.json": "3cd45790dfc0b5b04fadf022a67bad7171e842bd",
+      "map.svg": "09347d6beeed544c319f21be6eab816be7fe7680"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "F-7/c1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "ledge-5 closes the stairs where they go on up to 157/8"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+      "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+      "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+     },
+     "cartographer": {
+      "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+      "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+      "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+      "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+      "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+     },
+     "decorator": {
+      "drawing.svg": "887379599f55dcd63b7f44b6a3db6be2734d1be9",
+      "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+      "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+      "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+      "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+      "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

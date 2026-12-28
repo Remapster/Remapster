@@ -1,0 +1,132 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tower",
+   "why": "the whole eighth floor with the spiral stairs up on top: main hall, south corridor, round room and four spiral stairs",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      289.8,
+      201.4,
+      311,
+      208.1
+     ],
+     "h": [
+      111.3,
+      113.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      307.5,
+      208,
+      317.7,
+      217
+     ],
+     "h": [
+      111.3,
+      113.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      289.8,
+      297.4,
+      311,
+      304.1
+     ],
+     "h": [
+      111.3,
+      113.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      307.5,
+      304,
+      311,
+      309
+     ],
+     "h": [
+      111.3,
+      113.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      201.4,
+      297.4,
+      208.1,
+      318.2
+     ],
+     "h": [
+      111.3,
+      113.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      208,
+      297.4,
+      213,
+      301
+     ],
+     "h": [
+      111.3,
+      113.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings over the halls, and the next turn of the stairs, which is on the map above"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "box": [
+      212,
+      313,
+      300,
+      326
+     ],
+     "why": "the walls of the south corridor lean in over the edges of its floor"
+    }
+   ]
+  },
+  {
+   "name": "ground",
+   "why": "the floor that runs on under the three spiral stairs up",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      107,
+      113.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 113.6,
+     "why": "the spiral stairs up and everything else over the ground floor"
+    }
+   ]
+  }
+ ]
+}

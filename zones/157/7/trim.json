@@ -1,0 +1,58 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the seventh floor with its bays, the four warp platforms and the spiral stairs up to 157/8",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceiling over the hall, bays and north room"
+    }
+   ]
+  },
+  {
+   "name": "under-stairs",
+   "why": "the floor that runs on under the spiral stairs and the four warp platforms",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      95,
+      97.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 98.5,
+     "why": "the ceiling, and the upper flights of the spiral stairs"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:246"
+     ],
+     "why": "the lowest flight of the spiral stairs, shown in the hall trim"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:391",
+      "0:392",
+      "0:393",
+      "0:394"
+     ],
+     "why": "the warp platforms, shown in the hall trim"
+    }
+   ]
+  }
+ ]
+}

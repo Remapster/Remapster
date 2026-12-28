@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2cda31aba9d80a9ce9504bab1b3f6846ff4e9688",
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f59eb6cd8892fad3d240cd84f054d1c67a5edb6b",
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "The one label is the floor's name. The game map prints no other name inside the map, there are no exits, and passages get no name (E-04).",
+   "applies_to": {
+    "box": [
+     464,
+     384,
+     1584,
+     1584
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-outline",
+   "text": "The thin scalloped ring round the floor is the tower's outline, as the game map draws it. This map's data has no such shape, so it is traced from the game map, made symmetric round the tower's centre at (1024, 1024).",
+   "applies_to": {
+    "feature": "tower-outline"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northwest-treads",
+   "text": "The treads of the stair down now go round to the curved edge wall-1, as its floor and outer wall do since F004. Those north of y 832 are not in this map's data; their spacing goes on from the south part.",
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     853,
+     892
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2cda31aba9d80a9ce9504bab1b3f6846ff4e9688",
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   },
+   "outputs": {
+    "decor.svg": "aff4015faaf9584143b51ad6de8039bd2cb14545",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f59eb6cd8892fad3d240cd84f054d1c67a5edb6b",
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   },
+   "outputs": {
+    "decor.svg": "ea57b3d39e6bcfd68d874483103e4aad03e914f4",
+    "labels.json": "5a8b72056b64d93c227ce41168cf1544ff766212"
+   }
+  }
+ ]
+}

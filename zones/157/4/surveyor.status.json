@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tower 0.983; all floor 0.980); marked not floor, in none of these shares: 497 m.u.² of reached floor: tower.ops[3] 344.2 (ledges on the wall ribs and door jambs, 4 yalm and more over the floor of 47.5 to 48); tower.ops[4] 148.2 (the same ledges in the eastern half, south of the stair hall); tower.ops[5] 4.6 (top of the stair's core wall, 13 yalm over the steps: the fifth floor's); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-hall",
+   "text": "Northeast hall: a winding stair. It starts at the south of the hall (304, 213 to 222, at 47.5 yalm), climbs clockwise by west and north along the outer wall and reaches 60 yalm in the east, where the data stops at v 208 (u 309 to 317): that is the passage to the fifth floor (157/5), so it stays open. The hall's low floor (47.5) lies south of that edge and inside the ring wall, 12 yalm lower: the edge at v 208 is also a drop. The ring wall (radius about 5 round 304, 208) is open to the southeast. The low floor under the stair, behind the ring wall, is closed off: no hidden way there.",
+   "applies_to": {
+    "box": [
+     289,
+     193,
+     319,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-hall-wall-gap",
+   "text": "The traced wall lines leave out the outer wall of the stair hall in the southwest, from about (290, 207) round to (303, 222). There is a wall: draw it along the edge of the floor, joined to the lines at both ends. None of the six tracing settings tried brought all of it back. The short double strokes at the ribs in the north of this hall are no walls people meet.",
+   "applies_to": {
+    "box": [
+     288,
+     205,
+     305,
+     223
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platforms",
+   "text": "Three round platforms, 2.3 yalm over the hall floor, each with a short flight of steps towards the middle of its hall; the game map draws each as a large and a small circle. People walk up onto them. Centres (212, 204), (325, 261), (204, 309), radius about 4. The trace gives each only a part of its outline, the southwest one hardly any: draw all three alike, open at the steps. Under them is only closed-off floor, no way.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lattice-gates",
+   "text": "Three lattice gates stand across corridors, at about (225, 231), (262, 288) and (320, 273). The trim removes them. The corridor runs on behind them and the game map draws none, so they are openings: no wall across.",
+   "applies_to": {
+    "box": [
+     314,
+     271,
+     326,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ribs",
+   "text": "Halls and corridors have rock ribs at even spacing and walls that bulge over the floor from about 2.5 yalm up. The wall line follows the foot of the wall; the game map smooths the ribs to plain circles and straight corridors.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-stair-hall",
+   "text": "In the stair hall the game map draws a short line at the south (about 306, 214 to 222) and a gap in the outer wall beside it. The data has the first steps there and a closed outer wall; the high end of the stair is at the east, at v 208. No shape the game map draws was removed by the trim.",
+   "applies_to": {
+    "box": [
+     298,
+     210,
+     310,
+     223
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   },
+   "outputs": {
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495"
+   }
+  }
+ ]
+}

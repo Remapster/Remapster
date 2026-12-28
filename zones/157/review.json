@@ -1,0 +1,699 @@
+{
+ "format": "remapster-findings/2",
+ "map": "157",
+ "next_id": 18,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:27Z",
+   "reviewed": {
+    "157/4": "0107930c21bf104738044ac76f17c9259b419cc8",
+    "157/5": "b262c20e671e07a420603df603af02b6dbcb8142",
+    "157/6": "e866ab31554fd36df96ac1c470707c4a56ebf689",
+    "157/7": "857d78c10fe6af9e29d182d0fc293c4951377c13",
+    "157/8": "d2d14500dc3ebe7b8b0ac54cc3e1c9284e365bd5",
+    "157/9": "7c8a7217c539b6c4b14e3e78b0793825642182ad"
+   },
+   "summary": "The six floors lie rightly over each other, and the passages by stairs meet at the same places. Three maps lack the name of their floor, and one end of the stairs between 157/7 and 157/8 is drawn wrongly on each of the two. The rest are small differences of hand: the tower's outline, the central pillar, doorways, steps and rings.",
+   "taken": 1,
+   "sent": {
+    "157/4": 2,
+    "157/6": 2,
+    "157/7": 2,
+    "157/8": 2,
+    "157/9": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:35Z",
+   "reviewed": {
+    "157/4": "1a01477663bb26958e08166dfcbba3537dec1b19",
+    "157/5": "b262c20e671e07a420603df603af02b6dbcb8142",
+    "157/6": "850651080b4d55a36809c8c7edfdf7be93971b7d",
+    "157/7": "09347d6beeed544c319f21be6eab816be7fe7680",
+    "157/8": "b8f610eeec1b779999ee6963e082565971f0d7b9",
+    "157/9": "6c41c6a3f90ba1cbcaf15b5ce57bb72639261dab"
+   },
+   "summary": "All 17 findings are fixed. The six maps now share one drawing of the tower's outline, the pillar, the doorways and the platforms, each names its floor, and the stairs between them agree. Nothing new.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "157/4",
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    930,
+    390,
+    1118,
+    446
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Fourth Floor is missing",
+   "text": "The game map prints ~Fourth Floor~ under the title, and labels.json of this map is empty. Maps 157/5 and 157/7 have theirs (Fifth Floor, Seventh Floor), so a player who changes maps loses the name of the floor (N-03, Z-01). Right: the label \"Fourth Floor\", type place, centred at x 1024, y about 422, without the tildes, as on 157/5 and 157/7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Fourth Floor stands centred under the title, in the size of the other floor names."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "157/8",
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    930,
+    390,
+    1118,
+    446
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Eighth Floor is missing",
+   "text": "The game map prints ~Eighth Floor~ under the title, and labels.json of this map is empty. Maps 157/5 and 157/7 have theirs (Fifth Floor, Seventh Floor), so a player who changes maps loses the name of the floor (N-03, Z-01). Right: the label \"Eighth Floor\", type place, centred at x 1024, y about 417, without the tildes, as on 157/5 and 157/7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Eighth Floor stands centred under the title, in the size of the other floor names."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "157/9",
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    930,
+    390,
+    1118,
+    446
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The name Ninth Floor is missing",
+   "text": "The game map prints ~Ninth Floor~ under the title, and labels.json of this map is empty. Maps 157/5 and 157/7 have theirs (Fifth Floor, Seventh Floor), so a player who changes maps loses the name of the floor (N-03, Z-01). Right: the label \"Ninth Floor\", type place, centred at x 1024, y about 417, without the tildes, as on 157/5 and 157/7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Ninth Floor stands centred under the title, in the size of the other floor names."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "157/6",
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    945,
+    395,
+    1085,
+    435
+   ],
+   "ids": [
+    "sixth-floor"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Sixth Floor is smaller and paler than the other floor names",
+   "text": "The label has the type region (32 px, 60 %) and stands at x 1015. Fifth Floor on 157/5 and Seventh Floor on 157/7 have the type place (36 px, 75 %) and stand at x 1024. The three names are the same kind of thing (Z-01). Right: type place, centred at x 1024.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Sixth Floor has the type place and is centred at x 1024, like the five others."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "157/7",
+   "role": "cartographer",
+   "cell": "F-6",
+   "box": [
+    772,
+    826,
+    834,
+    892
+   ],
+   "ids": [
+    "wall-t57898",
+    "wall-tb4951"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The head of the northwest stairs has no ledge, and a wall crosses the flat floor beside it",
+   "text": "The spiral stairs end in the west at y 832, at a height of about 107.5 yalms. The hall floor south of that line lies at about 95.7, and in 3D a sheer wall stands along it. The map draws no line there, so the head of the stairs seems to run level into the hall (W-05). Instead wall-t57898 goes on from (775,832) to (795,876), across floor of one height on both sides, where the traced walls and the 3D view show nothing past the tower's own wall at about (778,850). 157/8 draws the same kind of stairs in its northeast rightly: a ledge at the head, and open floor from there to the foot. Right: a ledge from (775,832) to (813,832), wall-tb4951 ending at (813,832), and no arc over the flat floor to (795,876). The foot of the stairs, at x 832 between y 851 and 889, stays open. The outer wall of the hall still has to meet the stairs' wall at about (777,847).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ledge closes the head from (775,832) to (813,832), along the edge in the height map. The arc over the flat floor is gone and the foot is open. It now matches the stairs on 157/4 and 157/8. Whether a ledge may cross the way on to the next map is the same question on all three maps, and one for the editors."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "157/8",
+   "role": "cartographer",
+   "cell": "F-6",
+   "box": [
+    773,
+    775,
+    838,
+    834
+   ],
+   "ids": [
+    "floor-2",
+    "wall-tc7a18"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The outer wall of the northwest stairs fades out and leaves a gap",
+   "text": "Between about (812,780) and (830,777) the round wall of the stairs fades to nothing, so the tower seems open to the outside in the northwest. The stairs coming up from 157/7 run on under this floor, inside a closed wall: 157/7 draws that wall whole here, and so does the game map of this one. 157/5 (northeast) and 157/9 (northeast, southeast and southwest) show the same kind of stairs from above with a closed circle (Z-01). Right: the outer wall runs whole from (775,832) round to (830,777), with floor inside it up to the curved edge wall-1, as on 157/5 and 157/9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outer wall runs whole from (775,832) to (830,777), with floor and steps inside, like the stairs on 157/5 and 157/9."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "157/6",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    1006,
+    816,
+    1042,
+    882
+   ],
+   "ids": [
+    "wall-tdbc8b",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Doorways are pinched on this map only",
+   "text": "Each doorway between a corridor and a round chamber or the hall has a small jog on both sides and is 20 px wide. The walkable floor is about 26 px wide there (x 1011 to 1037 at y 824 to 834), and the corridor about 32. 157/4, 157/5, 157/7 and 157/9 have the same doorways, some at the same place, and draw the corridor straight in, 26 to 28 px wide, as the game map does (R-06 of the dungeon page, W-07, Z-01). Right: the corridor walls run straight to the chamber, without the jogs. Also in: F-6, H-8, I-8, J-8, F-7, F-8, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The jogs are gone at every doorway; the corridors run straight in, 28 px wide, as on the other maps."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "157/7",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    963,
+    963,
+    1085,
+    1085
+   ],
+   "ids": [
+    "wall-tb7395"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The central pillar has another shape than on 157/6 and 157/8",
+   "text": "The pillar is the same on all floors: four gently bowed sides that meet in corners at about (974,974). 157/6 and 157/8 draw it so. Here it has twelve straight sides (Z-01: one drawing for one landmark). Right: the outline of 157/8, wall-t01488.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Four bowed sides with corners at (974,974) to (1074,1074). Compared with wall-t01488 of 157/8: same corners, sides within about 1 px."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "157/9",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    964,
+    964,
+    1084,
+    1084
+   ],
+   "ids": [
+    "wall-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The central pillar is a plain square, unlike on 157/6 and 157/8",
+   "text": "The floor's edge round the pillar is the same on all floors: four gently bowed sides that meet in corners at about (974,974). 157/6 and 157/8 draw it so. Here it is a square whose corners at 966 and 1082 lie about 8 px out on the floor (Z-01, M-03). Right: the outline of 157/8, wall-t01488.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Four bowed sides with corners at (974,974) to (1074,1074). Compared with wall-t01488 of 157/8: same corners, sides within about 2 px."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "157/4",
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    480,
+    480,
+    1560,
+    1560
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's outline is darker than on the other maps",
+   "text": "It has the class rm-s-building; 157/5, 157/6, 157/7 and 157/9 draw the same line as rm-s-decoration with data-unreached (Z-01). Right: rm-s-decoration, data-unreached kept. Its position is right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline has the class and strength of the other maps."
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "157/8",
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    480,
+    480,
+    1560,
+    1560
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's outline is at full strength",
+   "text": "The line has no data-unreached, so it is twice as strong as on 157/5, 157/6, 157/7 and 157/9, though nobody can reach it (F-03, Z-01). Right: data-unreached=\"1\". Its position is right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline has data-unreached and is as pale as on the other maps."
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "157/6",
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    480,
+    480,
+    1560,
+    1560
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's outline lies off centre",
+   "text": "Its centre is at about (1013,1016), while the tower's centre, by the pillar and the round chambers, is (1024,1024), where 157/4, 157/5 and 157/8 have the outline. It seems traced from the game map without the shift that lines the game map up with the data. The line jumps when a player changes maps (Z-01). Right: move it 11 px east and 8 px south.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline is centred on (1024,1024), as on the other maps."
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "157/7",
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    480,
+    480,
+    1560,
+    1560
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's outline lies off centre",
+   "text": "Its centre is at about (1018,1019), while the tower's centre, by the pillar and the round chambers, is (1024,1024), where 157/4, 157/5 and 157/8 have the outline. It seems traced from the game map without the shift that lines the game map up with the data. The line jumps when a player changes maps (Z-01). Right: move it 6 px east and 5 px south.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline is centred on (1024,1024), as on the other maps."
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "157/9",
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    480,
+    480,
+    1560,
+    1560
+   ],
+   "ids": [
+    "tower.outline"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's outline lies off centre",
+   "text": "Its centre is at about (1016,1016), while the tower's centre, by the pillar and the round chambers, is (1024,1024), where 157/4, 157/5 and 157/8 have the outline. It seems traced from the game map without the shift that lines the game map up with the data. The line jumps when a player changes maps (Z-01). Right: move it 8 px east and 8 px south.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline is centred on (1024,1024), as on the other maps."
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "157/7",
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    794,
+    1206,
+    844,
+    1240
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The steps up to the four small platforms are missing",
+   "text": "In 3D the short way up to the platform has steps, as on 157/4, 157/6 and 157/9, which draw three or so thin lines between its two sides. Here the four are plain floor (F-08, Z-01). Right: the same lines, class rm-s-stair, between the sides of ledge-1 to ledge-4. Also in: H-6, J-6, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four platforms have three thin lines across the way up, as on 157/4, 157/6 and 157/9."
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "157/8",
+   "role": "decorator",
+   "cell": "H-10",
+   "box": [
+    986,
+    1242,
+    1062,
+    1318
+   ],
+   "ids": [
+    "grating"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ring in the south chamber is on this map only",
+   "text": "The round floor pattern is in the texture of many round chambers: north on 157/4, 157/5, 157/6, 157/7 and 157/9, for example, and there no map draws it. The north chamber of 157/5 has the same hole in its middle and no ring. The game map shows none either (Z-01). Right: leave out the circle grating; the hole stays.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ring is gone and the hole stays, as on 157/5."
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "157/9",
+   "role": "decorator",
+   "cell": "F-6",
+   "box": [
+    799,
+    799,
+    823,
+    823
+   ],
+   "ids": [
+    "warp-pad.ring"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ring on the northwest platform is on this map only",
+   "text": "The same small platforms on 157/4, 157/6 and 157/7 have no inner ring, and the game map shows none (Z-01). Right: leave out the circle warp-pad.ring; the platform's own outline stays.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ring is gone; the platform looks like those on the other maps."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "157/4",
+  "157/5",
+  "157/6",
+  "157/7",
+  "157/8",
+  "157/9"
+ ]
+}
