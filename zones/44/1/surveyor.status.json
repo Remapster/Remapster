@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (island 0.986; all floor 0.986); marked not floor, in none of these shares: 125.8 m.u.² of reached floor: island.ops[0] 44.6 (narrow ledges high on the overhanging rock walls, about 10 yalms over the sand and with no way up); island.ops[1] 80.2 (tops of boulders with steep sides, 1 to 7 yalms over the sand); island.ops[2] 1 (the small awning over the end of the pier: a canopy top, with the deck under it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f1925a850380204ed9d3da2401799c584065ef73",
+    "frame.json": "b2dcd840c51324aff7b00e214dd00f61a1247309",
+    "walkable.geojson": "c0af542a5f0ba54ff1a967bbd328e0825c7c04dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "covered-ways",
+   "text": "The game map draws the glades as separate shapes with plain land between them. In the data they are joined: people walk from glade to glade under the overgrown rock, through short low passages. The trim opens those passages, so the picture shows one connected floor. Judge each neck between two glades as a covered way the game map does not show (exits.html, covered way). The open sky over each glade is smaller than its floor: the rock overhangs, so the outline on the game map is the rim above, and the dark band in the picture is the foot of the wall under it.",
+   "applies_to": {
+    "box": [
+     199,
+     229,
+     304,
+     349
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-roof",
+   "text": "Removed though the game map draws it as land: the overgrown rock over and round the glades (meshes rz_sima_*), because floor lies under it. The white between the ways and the mountains, and between the ways and the outer shore, is solid land and not a gap or water.",
+   "applies_to": {
+    "box": [
+     203,
+     233,
+     301,
+     349
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "palms-removed",
+   "text": "The palm crowns are cut away, as they hid floor. The untrimmed view and the game map show where palms stand. The dark round tufts left on the sand are bushes.",
+   "applies_to": {
+    "box": [
+     199,
+     229,
+     304,
+     349
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "The thin closed rings on the sand are boulders, from about 1 to 7 yalms high, with their tops cut off. People walk round them. Their inside is not a pit or a room, and their tops are marked as no floor. The largest are at (map units) 263,247; 234,256; 288,264; 281,319; 216,304. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     203,
+     243,
+     301,
+     343
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-ledges",
+   "text": "The walkable data has narrow ledges at 13 to 14 yalms on the rock walls round the glades, about 10 yalms over the sand (level 1 and 2 pieces of about 32 square yalms). They are marked as no floor: no way up was seen. They need no drawing.",
+   "applies_to": {
+    "box": [
+     199,
+     243,
+     304,
+     349
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore-lines",
+   "text": "The wall lines have none along most of the shore and the islets, which lie far from walkable floor: take them from the edge of the green land in the picture, which follows the shore on the game map. Beside the beaches the island's own cliff is cut at its foot, so there the green edge breaks off and the dark foot stands a little further inland than the cliff top; the untrimmed view has the top edge.",
+   "applies_to": {
+    "box": [
+     165,
+     180,
+     345,
+     352
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "square-edges",
+   "text": "The stepped straight edges of the green land, and the square of water at 216,320 to 224,328, are where the pieces of the data end. They are no shapes of the land. The game map draws no edge there. Straight wall lines along them can go.",
+   "applies_to": {
+    "box": [
+     140,
+     140,
+     345,
+     352
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-channel",
+   "text": "The south glade and the south beach are two pieces of floor with a strip of very shallow water between them (water surface at -0.3, sand at -0.45 yalms at 260,336). The game map runs the glade's colour across. The floor data has a gap there; whether players wade across was not checked in the game.",
+   "applies_to": {
+    "box": [
+     246,
+     330,
+     274,
+     343
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pier",
+   "text": "The dark shape on the north beach is a wooden pier with steps, its deck about 3 yalms high: floor. The small awning at its north end is removed, as it hid the deck. Two small boats lie on the sand at 252,235.",
+   "applies_to": {
+    "box": [
+     246,
+     229,
+     254,
+     237
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f1925a850380204ed9d3da2401799c584065ef73",
+    "frame.json": "b2dcd840c51324aff7b00e214dd00f61a1247309",
+    "walkable.geojson": "c0af542a5f0ba54ff1a967bbd328e0825c7c04dd"
+   },
+   "outputs": {
+    "trim.json": "c43dc6efd8213ae801b3ea5eb7da3817d895302e"
+   }
+  }
+ ]
+}
