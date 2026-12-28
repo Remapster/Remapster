@@ -23,11 +23,11 @@ Sign in when it asks.
 **2. Paste this into Claude:**
 
 ```
-Install mapgen for me. It is in the private GitHub repository AkadenTK/Remapster.
+Install mapgen for me. It is in the private GitHub repository Remapster/Remapster.
 1. If gh, the GitHub CLI, is missing, install it (Windows: winget install --id GitHub.cli -e --source winget --accept-source-agreements --accept-package-agreements; Linux: the release archive from github.com/cli/cli, checked, into ~/.local/bin, which needs no administrator). Tell me before anything asks for an administrator. This window may not find it by name afterwards: call it by its full path if so.
 2. Sign me in to GitHub in my browser: run "gh auth login --hostname github.com --git-protocol https --web" in the background and give me the code and the address it prints. Never ask me for a password or a token. Then git may use that sign-in, for my whole user (gh auth setup-git, once git is there).
 3. Read the instructions and follow them:
-gh api -H "Accept: application/vnd.github.raw" repos/AkadenTK/Remapster/contents/.claude/skills/remapster-install/SKILL.md
+gh api -H "Accept: application/vnd.github.raw" repos/Remapster/Remapster/contents/.claude/skills/remapster-install/SKILL.md
 ```
 
 Claude asks before most steps. Halfway it tells you to open a new window and what to type there.
@@ -44,5 +44,7 @@ One map at a time needs this much:
 | large outdoor map | 8 GB | 36 to 53 minutes, the very largest perhaps longer |
 
 One map is drawn by one session at a time, so allowing more sessions does not make it faster. Measured on one Linux computer; Windows has not been measured yet and may take longer.
+
+**You have mapgen from before 2026-12-27?** The repository has moved, and its history is new, so an old folder cannot be updated. Rename the old folder and do step 2: Claude makes a new one. Then tell Claude where the old folder is, and to copy its `local.settings.json` and the unsaved drafts of the map editor, `build/edit/drafts`, into the new one. Keep the old folder until that is done.
 
 If something breaks later, or to update: start `claude` in the folder `Remapster` and say "install mapgen" again.

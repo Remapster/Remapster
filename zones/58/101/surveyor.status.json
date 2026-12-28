@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cabins 0.998, under-crates 1.000; all floor 0.998); marked not floor, in none of these shares: 691.2 m.u.² of reached floor: cabins.ops[1] 233 (the tops of the crates stacked along the west side of the hold); cabins.ops[2] 43.5 (the tops of the crates stacked in the north-east corner of the hold); cabins.ops[3] 414.7 (the upper sides of beams, lintels and wall tops above the ceilings of the cabins; no floor of this map is higher than 4.5); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ae03a257a8e7ea182bc6021526067685fffec5c8",
+    "frame.json": "a069da5abbaddd60b15e7104b51cb9e03ec0be6e",
+    "walkable.geojson": "be7da039969aecdcaf2218fcf76c5d40e31985c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crate-stacks",
+   "text": "The floor behind doors _1mu, _1mv, _1mw, _1mx and _1my in brief.md is no room, yard or stair. It is the hold's own floor under and between the stacks of roped crates, seen in 3D: solid boxes, up to 2.4 yalm high, that people walk round. Do not draw interiors or door openings there. The outlines of the crates are in the wall lines of the trim cabins.",
+   "applies_to": {
+    "box": [
+     207,
+     218,
+     230,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crate-stack-north-east",
+   "text": "The same as crate-stacks, for the stack in the north-east corner of the hold (doors _1mx, _1my).",
+   "applies_to": {
+    "box": [
+     283,
+     218,
+     299,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trim-under-crates",
+   "text": "The trim under-crates is new in this run. It is the same deck as cabins with the three stacks of crates and their ropes taken away, so that the floor under them shows. It is no second storey. Draw from cabins; its wall lines are the same as before this run. The lines under-crates adds along the west side of the hold are the hull behind the crates.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed in both trims: everything over 4.8 yalm, that is ceilings, beams and lintels, with no floor of this map on them. Removed in under-crates only: the crates and their ropes. There is no game map to compare with.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stores-behind-counter",
+   "text": "The south-east room with the weapon racks lies behind a counter, seen in 3D, and the data gives no way in. Its floor shows in cabins.",
+   "applies_to": {
+    "box": [
+     270,
+     357,
+     304,
+     391
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ae03a257a8e7ea182bc6021526067685fffec5c8",
+    "frame.json": "a069da5abbaddd60b15e7104b51cb9e03ec0be6e",
+    "walkable.geojson": "be7da039969aecdcaf2218fcf76c5d40e31985c2"
+   },
+   "outputs": {
+    "trim.json": "9e81e206d784470f22b234e4e3b402591a0e4a57"
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cabins 1.000, under-crates 1.000; all floor 1.000); marked not floor, in none of these shares: 801.3 m.u.² of reached floor: cabins.ops[1] 233 (the tops of the crates stacked along the west side of the hold); cabins.ops[2] 43.5 (the tops of the crates stacked in the north-east corner of the hold); cabins.ops[3] 524.8 (the upper sides of beams, lintels and wall tops above the ceilings of the cabins; no floor of this map is higher than 4.5); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crate-stacks",
+   "text": "Three stacks of crates stand in the hold, tied down with ropes: two along the west side, one in the north-east corner. Nobody walks through them. The trim cabins shows them standing; under-crates shows the plain floor under them and is there only so that this floor shows. Take the look of the hold from cabins. The doors _1au, _1av, _1aw, _1ax and _1ay in brief.md are these stacks, not doors, and the 'floor behind a door' pieces in its warnings are the floor under them: no rooms and no openings there. The wall lines of under-crates add the wall of the ship behind the crates; the other lines are those of cabins.",
+   "applies_to": {
+    "box": [
+     207,
+     218,
+     299,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "barrel-racks",
+   "text": "The two long objects on the east side of the hold are racks of barrels (meshes tana001 and tana002), not rooms. The floor under them is not reached and stays covered.",
+   "applies_to": {
+    "box": [
+     283,
+     245,
+     306,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceilings",
+   "text": "Both trims remove everything above 4.8 yalms: the ceilings, their beams and the lintels. No floor people walk on lies there; what the data lists at 5.2 to 7.4 is the upper side of beams, lintels and wall tops. There is no game map to compare with.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   },
+   "outputs": {
+    "trim.json": "cee642fbb4dab1fa2523cf811b3ed5ac7858324b"
+   }
+  }
+ ]
+}

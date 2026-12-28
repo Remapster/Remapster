@@ -1,0 +1,195 @@
+{
+ "format": "remapster-findings/2",
+ "map": "58/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-28T04:20Z",
+   "reviewed": {
+    "decor.svg": "a4cc17bf5004abc9c5c14fe2fd3d9e83efbe424c",
+    "drawing.svg": "cc2c257f0f69fa21fd1df381a31a44e45c664d84",
+    "labels.json": "1a074e2a9a297eeb819650f70c8e50a37a9dbec5",
+    "map.svg": "e2362085ecca1337fd1d78afa41954fcaed9d711"
+   },
+   "coverage": {
+    "whole": "Same shapes and names as the original. Hull, bow, chimneys, tarpaulin, hatches, side stairs, wheelhouse and cabin fit this ship's texture. The east arm of the stairwell in H-12, I-12, H-13 and I-13 is not in this zone: two findings. Doors: _1m6 is a box of 1 by 1 yalm at the tarpaulin on the bow, with no room behind it, so it needs no opening. _1m0 counts as shut only because the solid edge of the upper deck (floor-6) passes over it; the cabin's own dashed wall is open there from x 989 to 1061, as on the original. No exits, no leaders."
+   },
+   "remarks": {
+    "surveyor:wheelhouse-roof": "followed: the pictures show the inside of the wheelhouse, and no roof is drawn as floor",
+    "cartographer:cabin-dashed": "followed: the cabin's walls are dashed under the upper deck, which is drawn solid; the stairwell inside needs a correction, see the new finding",
+    "decorator:no-sea": "followed: only plain paper round the ship",
+    "decorator:four-labels": "followed: Main Deck, Upper Deck, Cabin and Wheelhouse are there, each at a thing this ship has, and clear of every line"
+   },
+   "summary": "The map is the same drawing as its approved original, and nearly all of it fits this ship. One thing does not: below the wide cabin stairs the map shows a flight to each side, and this ship has only the west one. The four remarks of the editors are followed."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-28T04:24Z",
+   "reviewed": {
+    "decor.svg": "b5642d43e773a6d255a43225c7b8ee6af986167f",
+    "drawing.svg": "db27afb993ecdacffa4e4a3ddd0a6fffa9f6761b",
+    "labels.json": "1a074e2a9a297eeb819650f70c8e50a37a9dbec5",
+    "map.svg": "cd00ef0c9704dfc66a534ecb8576a530c9667dee"
+   },
+   "coverage": {
+    "H-12": "the wide flight ends on the landing; the east side of the stairwell is one straight dashed line at x 1076",
+    "I-12": "east arm and its step lines are gone, even floor in their place",
+    "H-13": "stairwell closed at its south-east corner (1076, 1626), the lines join; label Upper Deck clear",
+    "I-13": "dashed cabin wall and solid hull run on unbroken, floor even",
+    "F-12": "straight hull, plain paper outside",
+    "G-12": "west flight drawn. The dashed line at its foot, x 923, stays: it is the edge of the hole in the cabin floor (7.2, with a kerb to 8.0, over steps at 2.9), and the flight goes on beneath that floor. It is a drop of the upper floor, not a wall across the way below; the original draws it so too. This answers the handoff west-flight-end",
+    "F-13": "hull corner joins, rest paper",
+    "G-13": "south-west corner of the stairwell joins; dashed cabin wall follows the hull",
+    "H-10": "helm and its plate clear, as in the texture",
+    "I-10": "starboard stairs meet the wheelhouse wall, dashed cabin wall beside it",
+    "H-11": "head of the cabin stairs open to the north, label Wheelhouse clear",
+    "I-11": "wheelhouse door open at its east side, dashed cabin corner joins",
+    "G-10": "port stairs run from hull to wheelhouse wall, dashed cabin wall clear beside them",
+    "F-11": "straight hull, plain paper outside",
+    "G-11": "wheelhouse door open at its west side, dashed cabin corner joins",
+    "J-11": "straight hull, plain paper outside",
+    "J-12": "hull bends in toward the stern, joined",
+    "J-13": "plain paper, only the hull corner at its edge",
+    "H-14": "stern edge at the top, rest plain paper"
+   },
+   "summary": "The stairwell in the cabin now has the shape it has on this ship: the wide flight, the landing, and one flight west to the Lower Deck. The rest of the map is as its approved original has it. Nothing is open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-28T04:43Z",
+   "reviewed": {
+    "decor.svg": "69c61b8ccc8b1f0b4905c9cec05173fd69f160bb",
+    "drawing.svg": "783bee27ddb7f358d9dd0adf6a5893c91ee58e9d",
+    "labels.json": "1a074e2a9a297eeb819650f70c8e50a37a9dbec5",
+    "map.svg": "8dbe1bb8531a626e8a3185bd40233080c2126bd7"
+   },
+   "coverage": {
+    "S1": "The west arm is open at x 923, with the parapet dashed on to the cabin's wall and no gap there. The step lines lie between the landings at 4.0 and 2.9 in the main-deck heights.",
+    "S2": "No east arm: the dashed line runs straight down x 1076, where the heights step up from 4.6 to 8.0. floor-5 and the nine east step lines are gone, and the floor has no seam.",
+    "whole": "Only the stairwell differs from the original, by the remark west-flight. Hull, chimneys, hatches, outer stairs, wheelhouse and the four labels fit this ship's texture and heights; no water, no exits. Doors: _1m6 is a box of 1 x 1 yalm at height 9.4, at the tarpaulin over the crates on the bow, so it needs no opening; _1m0 is open in the dashed cabin outline, and the line across it is the wheelhouse front above, as on the original."
+   },
+   "remarks": {
+    "cartographer:west-flight": "followed: wall-t2e6bb runs straight down x 1076 to y 1626 and on west to the cabin's wall at x 860, dashed; the arm is open at x 923, and floor-4 goes on past it to x 883",
+    "decorator:west-flight": "followed: the wide stairs are there, the west flight has eight step lines from x 938 to 980, and there are none in the east"
+   },
+   "summary": "The stairwell in the cabin now follows the remark west-flight: the wide stairs, the landing, and one flight west that is open at its end. Everything else is as on the approved original. No new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-12/a4",
+   "box": [
+    1076,
+    1563,
+    1127,
+    1626
+   ],
+   "ids": [
+    "wall-t2e6bb"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stairwell has an east arm that this ship does not have",
+   "text": "The game has one short flight at the foot of the wide cabin stairs, to the west only. Height map main-deck along y 1596: the landing is at 4.0 yalm and the steps go down west to 2.9 at x 922; to the east the landing ends at x 1076 with a step up to 8.0, and the cabin floor (7.2) with crates and barrels goes on there. In 3D (mg view 58 0 --at 960,1590 --yaw 90 --pitch -20 --height 7.5 --of zone) a plank wall closes the east side. The brief lists ways to the Lower Deck on the west side and none on the east. Its table of differences says nothing here and the original has the same two arms, but this zone's own data goes before that. Right: the dashed outline wall-t2e6bb runs straight down its east side at x 1076, from y 1432 to 1626, then west to x 923 as now; the part from x 1076 to 1127 goes. The west arm stays as it is. The step lines in the east arm are the decorator's, in a finding of their own. Also in: H-12, H-13, I-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Checked in the main-deck heights at y 1575, 1596 and 1615 and in 3D: the landing ends at x 1076 with a step up from 4.6 to 8.0, and the way down goes west only. wall-t2e6bb now runs straight down at x 1076 from y 1432 to 1626, then west to x 923 as before. floor-5, the piece of floor past a passage that lay under the east arm, is removed too, as no way leads on there; the cabin floor (floor-2) covers the spot. The west arm is unchanged.",
+     "changed": [
+      "wall-t2e6bb",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t2e6bb runs straight down x 1076 to y 1626 and on to x 923; floor-5 is gone and the floor there has no seam"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-12/a4",
+   "box": [
+    1076,
+    1563,
+    1127,
+    1626
+   ],
+   "ids": [
+    "stair.cabin-east.1076",
+    "stair.cabin-east.1082",
+    "stair.cabin-east.1088",
+    "stair.cabin-east.1094",
+    "stair.cabin-east.1100",
+    "stair.cabin-east.1106",
+    "stair.cabin-east.1112",
+    "stair.cabin-east.1118",
+    "stair.cabin-east.1124"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Nine step lines show an east flight that this ship does not have",
+   "text": "The game has one short flight at the foot of the wide cabin stairs, to the west only. Height map main-deck along y 1596: the landing is at 4.0 yalm and the steps go down west to 2.9 at x 922; to the east the landing ends at x 1076 with a step up to 8.0, and the cabin floor (7.2) with crates and barrels goes on there. In 3D (mg view 58 0 --at 960,1590 --yaw 90 --pitch -20 --height 7.5 --of zone) a plank wall closes the east side. The brief lists ways to the Lower Deck on the west side and none on the east. Its table of differences says nothing here and the original has the same two arms, but this zone's own data goes before that. Right: these nine lines go, the ones named in ids and no others. stair.cabin.* and stair.cabin-west.* are right and stay. Also in: H-12, H-13, I-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Checked in the main-deck heights at y 1575, 1596 and 1615 and in 3D: the landing ends at x 1076 with a step up from 4.6 to 8.0, and a plank wall closes the east side. The nine lines named in ids are removed. stair.cabin.* and stair.cabin-west.* are unchanged.",
+     "changed": [
+      "stair.cabin-east.1076",
+      "stair.cabin-east.1082",
+      "stair.cabin-east.1088",
+      "stair.cabin-east.1094",
+      "stair.cabin-east.1100",
+      "stair.cabin-east.1106",
+      "stair.cabin-east.1112",
+      "stair.cabin-east.1118",
+      "stair.cabin-east.1124"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the nine stair.cabin-east lines are gone; the wide flight and the west flight are unchanged"
+    }
+   ]
+  }
+ ]
+}

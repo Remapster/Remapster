@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "eaf54c5b05cf040d61896b88758a5b5e67cf373f",
+    "edges.geojson": "b7734dd75439b6bba36fb78392bfc1ab370868e5",
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "trim.json": "cee642fbb4dab1fa2523cf811b3ed5ac7858324b",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "345ccfad726d8d36f87c3b9363cbf6feb0bc03aa",
+    "edges.geojson": "b7734dd75439b6bba36fb78392bfc1ab370868e5",
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "trim.json": "cee642fbb4dab1fa2523cf811b3ed5ac7858324b",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-water",
+   "text": "No water is drawn round the ship, and the paper outside it is plain. This is meant: remark no-sea of the editors goes before S-05 on this map.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shut-door",
+   "text": "The corridor in the north-west ends at a shut door (remark shut-door). The passage to the Main Deck that brief.md lists at 824,770 does not exist, so there is no way, name or arrow.",
+   "applies_to": {
+    "box": [
+     820,
+     720,
+     864,
+     816
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cabin-stairs",
+   "text": "New, without a finding: the drawing now lets the way go on north from the landing, up the cabin stairs to the Main Deck. stair.cabin.1 to 6 draw that flight, seen in 3D from above the landing. They end at y 1532, where the floor fades, as the lines do not fade with it.",
+   "applies_to": {
+    "box": [
+     974,
+     1520,
+     1076,
+     1560
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ropes-out",
+   "text": "Without a finding: rope.west and rope.east are out. They closed the gaps beside the stern floor, where the drawing now has walls (wall-t87139, wall-t55997) 5 px away. In 3D no rope hangs there, only the solid side of the stairs and a wall.",
+   "applies_to": {
+    "box": [
+     857,
+     1628,
+     1193,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "differs-from-original",
+   "text": "The stairs, the shop's counter and the ropes now differ from the approved original 220/101, though the game does not differ there. F003, F005 and F007 ask for the stairs and the counter. The original probably has the same faults.",
+   "applies_to": {
+    "box": [
+     833,
+     1335,
+     1217,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "eaf54c5b05cf040d61896b88758a5b5e67cf373f",
+    "edges.geojson": "b7734dd75439b6bba36fb78392bfc1ab370868e5",
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "trim.json": "cee642fbb4dab1fa2523cf811b3ed5ac7858324b",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   },
+   "outputs": {
+    "decor.svg": "376b6e7dcb857ae6dd6afe10d1e57af768e20b59",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "345ccfad726d8d36f87c3b9363cbf6feb0bc03aa",
+    "edges.geojson": "b7734dd75439b6bba36fb78392bfc1ab370868e5",
+    "features.geojson": "ce8b679e49a50cb4f86c7b945fd79bff1e09e088",
+    "frame.json": "802d381d011b8858356117c556f7f22cbf3d7121",
+    "trim.json": "cee642fbb4dab1fa2523cf811b3ed5ac7858324b",
+    "walkable.geojson": "4329ea4228bbd3c86b690a3cbc96ed10274eca42"
+   },
+   "outputs": {
+    "decor.svg": "de090d42f32f8c03def7a38d1b9cf52bc346895e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

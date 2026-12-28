@@ -1,0 +1,150 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "only-the-game-maps-halls",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "draw",
+   "text": "Only the game map's: draw only the halls, rooms and tunnels that the game map shows. All others go away, with floor, walls and channels, also those cut off at the east edge in columns N and O, the lone hall at H-11, the round arena at N-12 and the pale pieces beside C-6 and N-10. The five named exits stay. Where a tunnel that stays goes on to a hall that goes away, end it where the game map ends it, and closed as the game map closes it. What stays keeps its place and its shape from the data. This holds for this map only.",
+   "why": "decided by Akaden on 2026-12-27, asked whether to draw all halls of the data or only those of the game map: \"Only the game map's\""
+  },
+  {
+   "id": "out-north",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out everything in this box: all halls and tunnels of rows 2 to 4. The game map shows none of it (remark only-the-game-maps-halls).",
+   "why": "decided by Akaden on 2026-12-27, asked whether to draw all halls of the data or only those of the game map: \"Only the game map's\"",
+   "applies_to": {
+    "box": [
+     60.0,
+     60.0,
+     540.0,
+     146.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "out-hall-h11",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out everything in this box: the lone hall. The game map shows none of it (remark only-the-game-maps-halls).",
+   "why": "decided by Akaden on 2026-12-27, asked whether to draw all halls of the data or only those of the game map: \"Only the game map's\"",
+   "applies_to": {
+    "box": [
+     240.0,
+     335.0,
+     290.0,
+     375.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "out-arena",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out everything in this box: the round arena and its way in. The game map shows none of it (remark only-the-game-maps-halls).",
+   "why": "decided by Akaden on 2026-12-27, asked whether to draw all halls of the data or only those of the game map: \"Only the game map's\"",
+   "applies_to": {
+    "box": [
+     426.0,
+     348.0,
+     480.0,
+     390.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "out-east",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out everything in this box: the halls and tunnels at the east edge. The game map shows none of it (remark only-the-game-maps-halls).",
+   "why": "decided by Akaden on 2026-12-27, asked whether to draw all halls of the data or only those of the game map: \"Only the game map's\"",
+   "applies_to": {
+    "box": [
+     466.0,
+     146.0,
+     540.0,
+     330.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "out-middle-west",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out everything in this box: the halls and tunnels of F to H, rows 7 to 9. The game map shows none of it (remark only-the-game-maps-halls).",
+   "why": "decided by Akaden on 2026-12-27, asked whether to draw all halls of the data or only those of the game map: \"Only the game map's\"",
+   "applies_to": {
+    "box": [
+     167.0,
+     226.0,
+     294.0,
+     308.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "out-middle-east",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out everything in this box: the halls and tunnels of H to K, rows 7 to 9. The game map shows none of it (remark only-the-game-maps-halls).",
+   "why": "decided by Akaden on 2026-12-27, asked whether to draw all halls of the data or only those of the game map: \"Only the game map's\"",
+   "applies_to": {
+    "box": [
+     262.0,
+     226.0,
+     348.0,
+     308.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "out-row5-west",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out everything in this box: the halls and tunnels of F to H, row 5. The game map shows none of it (remark only-the-game-maps-halls).",
+   "why": "decided by Akaden on 2026-12-27, asked whether to draw all halls of the data or only those of the game map: \"Only the game map's\"",
+   "applies_to": {
+    "box": [
+     167.0,
+     146.0,
+     254.0,
+     176.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "out-row5-east",
+   "by": "Akaden",
+   "at": "2026-12-27",
+   "kind": "exclude",
+   "text": "Leave out everything in this box: the halls and tunnels of I and J, row 5. The game map shows none of it (remark only-the-game-maps-halls).",
+   "why": "decided by Akaden on 2026-12-27, asked whether to draw all halls of the data or only those of the game map: \"Only the game map's\"",
+   "applies_to": {
+    "box": [
+     262.0,
+     146.0,
+     345.0,
+     176.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

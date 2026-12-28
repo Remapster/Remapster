@@ -1,9 +1,9 @@
 """`mapgen q next N`: claim the N oldest free regeneration tickets and start their runs (SPEC 48). Our own code.
 
 Each map gets a checkout and a branch of its own beside this one, `../mapgen-9-3-1` on `mapgen/9-3-1`, from origin/master: a map's pull
-request holds that map alone. The hand-drawn maps are left out of it, and it uses this checkout's work root and settings. There
-`mapgen wait` runs the map to its end, as it does for any run, so the computer's limits on sessions and heavy steps hold: a run over
-them waits. Nobody else's ticket is touched, also when two computers do this at one time (mapqueue.claim).
+request holds that map alone. It uses this checkout's work root and settings. There `mapgen wait` runs the map to its end, as it does for
+any run, so the computer's limits on sessions and heavy steps hold: a run over them waits. Nobody else's ticket is touched, also when two
+computers do this at one time (mapqueue.claim).
 
 It stays until every run has ended or stopped, and can be stopped itself at any time: `mapgen wait <map>` in the map's checkout goes on.
 A run that could not start at all, before any role's session, gives its ticket back.
@@ -28,7 +28,6 @@ from . import rendered as RD
 
 BRANCH = 'mapgen'
 MAIN = 'origin/master'
-WITHOUT = ('/*', '!/addons/remapster/img/maps/')      # the checkout's files: no role needs the hand-drawn maps
 LOCKED = (.2, 1, 3)                         # seconds before another try when git's own lock is taken
 NOT_STARTED = 'its run could not start'     # on the ticket; the reason, which may name a path, is said here alone
 
@@ -72,7 +71,6 @@ def checkout(key, repo='.'):
     branch, folder = next_name(key, repo)
     _git(repo, 'worktree', 'add', '-q', '--no-checkout', '--no-track', '-b', branch, folder, MAIN)
     try:
-        _git(folder, 'sparse-checkout', 'set', '--no-cone', *WITHOUT)
         _git(folder, 'checkout', '-q')
         atomic_write(os.path.join(folder, SETTINGS), json.dumps({**local_settings(repo), WORK_KEY: os.path.abspath(work_root(repo))}, indent=1) + '\n')
         tools = os.path.join(repo, THIRD_PARTY)

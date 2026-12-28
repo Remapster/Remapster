@@ -232,7 +232,7 @@ def write_stencils_svg(t, css, symbols, patterns):
 # ---------------------------------------------------------------- reference crops and demos
 
 def write_refs():
-    if not os.path.isdir(MAPS):                   # a sparse checkout without the hand-drawn maps: the crops stay
+    if not os.path.isdir(MAPS):                   # the hand-drawn maps are not in this repository: the crops stay
         return
     out = CROPS
     os.makedirs(out, exist_ok=True)

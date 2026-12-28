@@ -359,13 +359,6 @@ class BriefTests(Sandbox):
         self.assertNotIn('Measured against the data', text)
 
 
-def skip_without_hand_drawn_maps(test):
-    """A checkout made as docs/mapgen/INSTALL.md says leaves the hand-drawn maps out (only their names are looked at)."""
-    from tools.mapgen import refs
-    if not glob.glob(os.path.join(TC.REPO, refs.ART_DIR, '*.png')):
-        test.skipTest(f'no hand-drawn maps in {refs.ART_DIR}: a sparse checkout')
-
-
 class AgentInTests(Sandbox):
     def test_files(self):
         man = sandbox.read_manifest(self.folder)
@@ -610,12 +603,9 @@ class AgentInTests(Sandbox):
         self.assertTrue(any('changed since' in p for p in problems))
         self.assertTrue(any('"art"' in p for p in problems))
 
-    def test_the_hand_drawn_maps_where_they_stand_now(self):
-        """The guards know the folders the maps and their crops are in (refs.ART_DIR), not only the img/maps of before."""
+    def test_the_hand_drawn_maps_and_their_crops(self):
+        """The guards know the folder that a checkout of old has the maps in (refs.ART_DIR), and that of their crops."""
         from tools.mapgen import refs
-        skip_without_hand_drawn_maps(self)
-        self.assertGreater(len(glob.glob(os.path.join(TC.REPO, refs.ART_DIR, '*.png'))), 400)
-        self.assertFalse(os.path.exists(os.path.join(TC.REPO, 'img')))
         crops = ['assets/examples/style/map-sandoria.jpg', 'assets/examples/ornaments/compass.jpg']
         for rel in crops:
             self.assertTrue(os.path.exists(os.path.join(TC.REPO, rel)), rel)
@@ -631,12 +621,10 @@ class AgentInTests(Sandbox):
             shutil.rmtree(self.path('scratch', rel.split('/')[0]))
 
     def test_no_role_is_given_a_hand_drawn_map(self):
-        """No document of a role comes from their folders, and no file of its sandbox is one of them."""
+        """No document of a role comes from their folders, and no file of its sandbox is one of their crops."""
         from tools.mapgen import refs
-        skip_without_hand_drawn_maps(self)
-        drawn = {sandbox.git_blob(p) for at in (refs.ART_DIR, 'assets/examples/style',
-                 'assets/examples/ornaments') for p in glob.glob(os.path.join(TC.REPO, at, '*.*'))}
-        self.assertGreater(len(drawn), 400)
+        drawn = {sandbox.git_blob(p) for at in ('style', 'ornaments') for p in glob.glob(os.path.join(TC.REPO, 'assets/examples', at, '*.*'))}
+        self.assertGreater(len(drawn), 20)
         for role, R in sandbox.ROLES.items():
             self.assertFalse([s for _, s in R.docs(TC.REPO) if refs.ART_DIR in s or any(d in s for d in sandbox.DRAWN)], role)
         for d, _, files in os.walk(self.folder):
