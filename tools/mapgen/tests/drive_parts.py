@@ -591,6 +591,7 @@ class Parts(Drive):
         self.ok(f'two towers: {t[0]["id"]}', len(t) == 2 and js('itemsOf(tab.state).length') == n + 2)
         self.button('Ferry')
         b.click(self.at('[250, 1850]'))
+        self.button('Tower')                       # the steps after this one use the last stencil again
         b.key('v')
         self.ship = js('itemsOf(tab.state).find(i => i.attrs.href === "#rm-ship-ferry").id')
         js(f"commit(tab, setItem(tab.state, '{self.ship}', i => writeUse(i, {{ ...formOf(i).use, turn: 90 }})), [])")
