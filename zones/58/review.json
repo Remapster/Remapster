@@ -1,0 +1,339 @@
+{
+ "format": "remapster-findings/2",
+ "map": "58",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-28T04:29Z",
+   "reviewed": {
+    "58/0": "cd00ef0c9704dfc66a534ecb8576a530c9667dee",
+    "58/101": "d979d66b5d2c2d54c0a753c7dc7f7b2517d4df04"
+   },
+   "summary": "The Main Deck agrees with the ship, and its one way down, in the west below the cabin, is right. The stern of the Lower Deck does not match it: it has a second passage in the east that does not exist, the west stairs end facing the wrong way, and the shop's counter is at the wrong place. The hull, scale and drawing style of the two maps go together, and the shut door in the north-west is rightly closed.",
+   "taken": 1,
+   "sent": {
+    "58/101": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-28T04:35Z",
+   "reviewed": {
+    "58/0": "cd00ef0c9704dfc66a534ecb8576a530c9667dee",
+    "58/101": "e7c0beaa26c847b8acac07a8e8665ed93986c8d8"
+   },
+   "summary": "The stern of the Lower Deck now matches the ship and the Main Deck: one passage, in the west, that turns on its landing and comes down to the north, and a closed shop in the east with its real counter. Only a blemish is left where the floor of that passage fades out.",
+   "taken": 2,
+   "end": "no open medium+"
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-28T04:44Z",
+   "reviewed": {
+    "58/0": "8dbe1bb8531a626e8a3185bd40233080c2126bd7",
+    "58/101": "9ea95dca4bd67226b30e10573189291df3a4a68a"
+   },
+   "summary": "The two decks fit together. The one passage, in the west of the stern, has the same landings and flights on both maps and is open on both; the landing is closed in the east and the shut door in the north-west is a wall, as in the game. Hull, scale and drawing style agree, and nothing new is raised.",
+   "taken": 1,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "58/101",
+   "role": "cartographer",
+   "cell": "I-12/a4",
+   "box": [
+    1033,
+    1447,
+    1220,
+    1632
+   ],
+   "ids": [
+    "floor-1",
+    "floor-4",
+    "wall-1",
+    "wall-t87139",
+    "wall-tc369d"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "A passage to the Main Deck is open in the east, where the ship has only a wall",
+   "text": "The Lower Deck has two ways up at the stern, mirrored. The ship has one, in the west. On 58/0 the wide cabin stairs end on a landing that is closed on its east side (dashed wall at x 1076) and open to the west only, and that is right: in 3D a rail and a wall close the landing in the east. On this map the east side has the shop: its back wall runs at y 1563 from x 1104 to 1198 (walls.svg wall-t1963d), its west wall at x 1104. South of that back wall, down to the wall at y 1633, the data has no floor. A player in the shop would look for stairs that are not there. Right looks like this: take out floor-4 and wall-1, close the shop with its back wall, joined to the hull in the east and to the stair core in the west, and leave no floor between y 1563 and 1633 east of the stair core. The floor behind the shop's counter stays.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The east passage is gone. The shop's back wall runs at y 1563 from the stair core to the hull, and bare paper lies south of it, in line with the closed east side of the landing on 58/0."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "58/101",
+   "role": "cartographer",
+   "cell": "G-12/b4",
+   "box": [
+    833,
+    1519,
+    981,
+    1633
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3",
+    "wall-tffbd6",
+    "wall-t87139"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The west stairs open to the west; in the game they turn and come down to the north",
+   "text": "This is the only passage to 58/0, and its foot is drawn at the wrong place. On the map the flight ends in the open at x 902, facing west. In 3D it goes down west from the cabin's landing to a second landing, about x 845 to 918, y 1572 to 1630, turns there and comes down four steps to the north, reaching the deck at about y 1528. A solid rail closes the second landing in the west and south and runs down both sides of the steps. heightmap.cabins shows these steps rising to the south at x 845 to 918, y 1535 to 1572. Right looks like this: the foot is open to the north only, about x 845 to 918 at y 1528; a wall on its east side at x 922 from y 1519 to 1556, going on east to the stair core at x 974 (walls.svg wall-t5181b); a wall round the landing in the west and south, joined to the south wall at y 1630. The flight from the Main Deck stays open at its upper end, in line with x 923 to 974, y 1563 to 1626 on 58/0.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The foot is open to the north only, with a wall on its east side at x 922. The landing is closed by the hull in the west and the wall at y 1630 in the south. The upper end is open to the east at x 974, in line with the west flight on 58/0. That the hull stands for the rail close inside it is fine."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "58/101",
+   "role": "decorator",
+   "cell": "I-12/a4",
+   "box": [
+    1070,
+    1560,
+    1139,
+    1630
+   ],
+   "ids": [
+    "stair.east.1",
+    "stair.east.2",
+    "stair.east.3",
+    "stair.east.4",
+    "stair.east.5",
+    "stair.east.6",
+    "stair.east.7",
+    "stair.east.8",
+    "stair.east.9",
+    "stair.east.10",
+    "stair.east.11",
+    "stair.east.12",
+    "stair.east.13",
+    "stair.east.14"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east flight of stairs is not on this ship",
+   "text": "stair.east.1 to stair.east.14 draw a flight up to the Main Deck in the east. 3D shows none, only the shop's back wall, and 58/0 has only the west flight below the cabin. Take these 14 lines out. The cartographer has a finding of his own for the floor and walls there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "No line of the east flight is left on the map."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "58/101",
+   "role": "decorator",
+   "cell": "G-12/b3",
+   "box": [
+    845,
+    1530,
+    918,
+    1574
+   ],
+   "ids": [
+    "stair.west.1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The last steps of the west stairs, which come down to the north, are missing",
+   "text": "The way down from 58/0 has a second, short flight that this map leaves out: four steps at about x 845 to 918, y 1535 to 1572, that climb from the deck in the north to the landing in the south (texturemap.cabins, heightmap.cabins and 3D agree). Draw it with level lines from x 845 to 918. The lines of stair.west then belong only to the upper flight between the two landings, about x 923 to 974 as on 58/0; the landing west of x 923 is plain. Fit the lines to the walls the cartographer draws there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lower flight is there, level lines from x 845 to 918, y 1536 to 1572. The upper flight runs from x 923 to 973 as on 58/0, and the landing between them is plain."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "58/101",
+   "role": "decorator",
+   "cell": "H-11/a2",
+   "box": [
+    951,
+    1335,
+    1217,
+    1475
+   ],
+   "ids": [
+    "counter.west",
+    "counter.east"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two counters are not there; the shop's real counter is missing",
+   "text": "counter.west and counter.east stand on open floor: texturemap.cabins and heightmap.cabins show bare planks at height 2.1 there, and in 3D people walk freely between the wall block and the stair core. The ship has one counter, L-shaped, in the south-east: its long part at about x 1102 to 1217, y 1428 to 1451, its short part at about x 1084 to 1104, y 1447 to 1475, with a slanted corner between them. It closes the shop, so a player sees where the way ends. Take the two out and draw this one, with paper inside. Also in: I-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both old counters are gone. The L-shaped counter stands in the south-east and reaches from the stair core to the hull, so the shop reads as closed."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "58/101",
+   "role": "decorator",
+   "cell": "G-13/b2",
+   "box": [
+    865,
+    1633,
+    1184,
+    1637
+   ],
+   "ids": [
+    "rope.west",
+    "rope.east"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two ropes at the engine space are not on this ship",
+   "text": "rope.west and rope.east draw a rope on each side at y 1635. In 3D there is none: a solid wall stands at y 1633 on both sides (walls.svg wall-tfaec0 and wall-t55997), and the stair rail lies before it in the west. Take both out once the walls there are closed.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both ropes are gone, and the wall at y 1630 closes both sides."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "58/101",
+   "role": "cartographer",
+   "cell": "H-13/b1",
+   "box": [
+    974,
+    1556,
+    1017,
+    1630
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The floor of the way up to the Main Deck is cut off at a slant",
+   "text": "floor-3, the short piece past the upper end of the west stairs, has a slanted south edge from (974, 1630) to (1017, 1614). A wedge of bare paper shows between it and the wall at y 1630. The landing on 58/0 is straight there, with its south wall at y 1626. Right looks like this: the south edge of floor-3 runs along wall-t87139 at y 1630 as far as x 1017, so that the floor goes on at its full width and only fades out in the east (E-02).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The slanted edge is gone. The landing is now part of floor-1 and reaches the walls at x 1076 and y 1630 at its full width, with no wedge of bare paper. floor-3 is now the way up the wide stairs, x 974 to 1076, and fades out to the north."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "58/0",
+  "58/101"
+ ]
+}

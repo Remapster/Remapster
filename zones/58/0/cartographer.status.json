@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "nothing to change: as in 220/0",
+   "inputs": {
+    "cartographer.feedback.json": "89823901e14bd4b04f65717b872b6453bb615e78",
+    "edges.geojson": "7905365b6eec1922c2429ef33afe9497980db264",
+    "features.geojson": "ae03a257a8e7ea182bc6021526067685fffec5c8",
+    "frame.json": "2da8a52a6e20491fe6383d5188630e79156769de",
+    "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+    "walkable.geojson": "260c39c1b120a31f3b87516729f77c8088ce9d15"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "89823901e14bd4b04f65717b872b6453bb615e78",
+    "edges.geojson": "7905365b6eec1922c2429ef33afe9497980db264",
+    "features.geojson": "ae03a257a8e7ea182bc6021526067685fffec5c8",
+    "frame.json": "2da8a52a6e20491fe6383d5188630e79156769de",
+    "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+    "walkable.geojson": "260c39c1b120a31f3b87516729f77c8088ce9d15"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "8999ac42dbe71b4f6c3b47372fc0fcd3a30fcf7f",
+    "edges.geojson": "7905365b6eec1922c2429ef33afe9497980db264",
+    "features.geojson": "ae03a257a8e7ea182bc6021526067685fffec5c8",
+    "frame.json": "2da8a52a6e20491fe6383d5188630e79156769de",
+    "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+    "walkable.geojson": "260c39c1b120a31f3b87516729f77c8088ce9d15"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "89823901e14bd4b04f65717b872b6453bb615e78",
+    "edges.geojson": "7905365b6eec1922c2429ef33afe9497980db264",
+    "features.geojson": "ae03a257a8e7ea182bc6021526067685fffec5c8",
+    "frame.json": "2da8a52a6e20491fe6383d5188630e79156769de",
+    "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+    "walkable.geojson": "260c39c1b120a31f3b87516729f77c8088ce9d15"
+   },
+   "outputs": {
+    "drawing.svg": "cc2c257f0f69fa21fd1df381a31a44e45c664d84"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "89823901e14bd4b04f65717b872b6453bb615e78",
+    "edges.geojson": "7905365b6eec1922c2429ef33afe9497980db264",
+    "features.geojson": "ae03a257a8e7ea182bc6021526067685fffec5c8",
+    "frame.json": "2da8a52a6e20491fe6383d5188630e79156769de",
+    "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+    "walkable.geojson": "260c39c1b120a31f3b87516729f77c8088ce9d15"
+   },
+   "outputs": {
+    "drawing.svg": "db27afb993ecdacffa4e4a3ddd0a6fffa9f6761b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "8999ac42dbe71b4f6c3b47372fc0fcd3a30fcf7f",
+    "edges.geojson": "7905365b6eec1922c2429ef33afe9497980db264",
+    "features.geojson": "ae03a257a8e7ea182bc6021526067685fffec5c8",
+    "frame.json": "2da8a52a6e20491fe6383d5188630e79156769de",
+    "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+    "walkable.geojson": "260c39c1b120a31f3b87516729f77c8088ce9d15"
+   },
+   "outputs": {
+    "drawing.svg": "783bee27ddb7f358d9dd0adf6a5893c91ee58e9d"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "applies_to": {
+    "box": [
+     1076,
+     1563,
+     1127,
+     1626
+    ]
+   },
+   "id": "stairwell-east",
+   "text": "On purpose different from the original 220/0, by the remark west-flight: the stairwell in the cabin has no east arm on this ship. The dashed outline runs straight down at x 1076 to y 1626. The brief's table of differences does not list this. The wide flight and the west flight are right; no step lines belong east of x 1076.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     836,
+     1149,
+     1214,
+     1713
+    ]
+   },
+   "id": "cabin-dashed",
+   "text": "The cabin's walls and its stairwell are dashed under the upper deck on purpose, by the remark cabin-dashed. The upper deck and the wheelhouse are drawn solid over them, so the lines cross.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     989,
+     1149,
+     1061,
+     1180
+    ]
+   },
+   "id": "door-1m0",
+   "text": "svgq doors calls _1m0 shut. It is the cabin's front door at height 7.1: the dashed cabin outline is open there, and the solid line across is the front of the wheelhouse above it. The original has the same.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairwell-west",
+   "text": "On purpose, by the remark west-flight: the west arm of the stairwell is open at x 923, where people walk on to the Lower Deck, so the dashed line at y 1563 ends there. The parapet at y 1626 goes on west to the cabin's wall at x 860, dashed. floor-4 is the way past, to x 883; it lies on the cabin floor, so its end hardly shows.",
+   "applies_to": {
+    "box": [
+     856,
+     1559,
+     980,
+     1632
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ]
+}
