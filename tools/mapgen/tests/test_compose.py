@@ -805,6 +805,20 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(found(3.0, inside))                                 # measured on both sides
         self.assertTrue(found(8.0, sure))                                   # so high, it is one all the same
 
+    def test_a_storey_seen_through_a_shaft_has_no_tone(self):
+        """158/1: a dark patch on flat floor, where the floor far below shows through the shaft of a lift."""
+        h, known = np.full((20, 20), 100.0), np.ones((20, 20), bool)
+        h[5:9, 5:9] = 60.0
+        self.assertEqual(np.argwhere(compose.seen_through(h, known, 15.0, 40)).tolist(), [[r, c] for r in range(5, 9) for c in range(5, 9)])
+        self.assertFalse(compose.seen_through(h, known, 45.0, 40).any())    # not so deep: a pit or a lower part of the floor
+        self.assertFalse(compose.seen_through(h, known, 15.0, 10).any())    # larger: floor of its own
+        for i in range(9, 13):                                              # a stair leads down to it
+            h[7, i] = 60 + 10 * (i - 8)
+        self.assertFalse(compose.seen_through(h, known, 15.0, 40).any())
+        h[5:9, 5:9] = 140.0                                                 # what stands higher is floor of its own
+        h[7, 9:13] = 100
+        self.assertFalse(compose.seen_through(h, known, 15.0, 40).any())
+
     def test_field(self):
         """A 6-yalm natural drop in a field: the natural wall wobbled, and no light on slopes (H-03)."""
         b = self.repo.bundle(FIELD, {0: street(lambda x, y: np.where(y < 70, 6.0, 0.0))}, theme='field')

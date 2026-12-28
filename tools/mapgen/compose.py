@@ -74,6 +74,8 @@ import shapely
 from lxml import etree
 from PIL import Image, ImageDraw
 from scipy import ndimage
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points, substring
 
@@ -939,6 +941,23 @@ def sure_cliffs(h, inside, sure, climb, least):
     return cliffs(h, inside, max(climb, least)) | cliffs(h, inside & sure, climb)
 
 
+def seen_through(h, known, deep, small):
+    """The pixels of `known` that show a storey below, through a shaft or a gap in the floor (158/1's lift): pieces of fewer
+    than `small`, more than `deep` lower than the largest piece of floor, with drops as high all round and no line there."""
+    out, n, near, far = np.zeros(h.shape, bool), np.cumsum(known.ravel()).reshape(h.shape) - 1, [], False
+    for a, b in ((np.s_[1:], np.s_[:-1]), (np.s_[:, 1:], np.s_[:, :-1])):
+        both, same = known[a] & known[b], np.abs(h[a] - h[b]) <= deep
+        far |= (both & ~same).any()
+        near.append(np.stack([n[a][both & same], n[b][both & same]]))
+    if not far:
+        return out
+    pairs = np.concatenate(near, axis=1)
+    _, part = connected_components(coo_matrix((np.ones(pairs.shape[1], bool), pairs), (known.sum(),) * 2), directed=False)
+    count, med = np.bincount(part), ndimage.median(h[known], part, np.arange(part.max() + 1))
+    out[known] = ((count < small) & (med < med[count.argmax()] - deep))[part]
+    return out
+
+
 def level_bands(bands, h, inside, cliff, small, flat):
     """The steps of the levels in a region: its connected parts of one step that cross no cliff, have at least `small`
     pixels and whose heights lie within `flat` (10th to 90th percentile). A slope's steps are not flat; a deck, a
@@ -1141,6 +1160,8 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             inside = m[win]
             use = next((u for u in (clear[win] & inside, known[win] & inside) if u.any()), None)
             apart = lines[win]                   # a tone ends at a drawn wall, also where its region goes on past the end
+            if town and use is not None:
+                use = use & ~seen_through(raster[win], use & ~apart, heights.step(), MIN_PATCH * (Y * size / 512) ** 2)
             filled = np.full(inside.shape, np.median(v)) if use is None else nearest_side(raster[win], use, inside, apart)
             b = heights.band(float(np.median(v)))
             lowest, highest = [heights.band(float(t)) for t in np.percentile(v, (1, 99))]     # a climb may be a small part
