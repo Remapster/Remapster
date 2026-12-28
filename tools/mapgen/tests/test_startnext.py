@@ -195,14 +195,13 @@ class Next(Queue):
         self.assertTrue(any(x.startswith('kept:') for x in said), said)
 
     def test_the_checkout(self):
-        self.commit('art', {'addons/remapster/img/maps/900.webp': 'x', 'tools/x.py': 'x'})
+        self.commit('a tool', {'tools/x.py': 'x'})
         self.git('fetch', '-q', 'origin')
         self.git('branch', 'mapgen/900-0-3')
         self.git('checkout', '-q', '--detach', self.start_commit)
         folder = S.checkout('900/0', self.root)
         self.assertEqual(os.path.basename(folder), 'mapgen-900-0-4')
         self.assertTrue(os.path.exists(os.path.join(folder, 'tools', 'x.py')))
-        self.assertFalse(os.path.exists(os.path.join(folder, 'addons')))
         with open(os.path.join(folder, 'local.settings.json')) as fh:
             self.assertEqual(json.load(fh)['bot'], 'Bev')
         self.assertEqual(work_root(folder), work_root(self.root))

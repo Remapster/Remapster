@@ -55,12 +55,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          # The map pack's tests read every zone, but not its pictures and largest files. The hand-drawn maps are not needed.
+          # The map pack's tests read every zone, but not its pictures and largest files.
           sparse-checkout: |
             /*
-            !/addons/remapster/img/
             !/assets/*
             /assets/paper/
+            /assets/stencils/
             /assets/style/
             !/zones/**/*.webp
             !/zones/**/edges.geojson
