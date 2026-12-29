@@ -1775,6 +1775,15 @@ def fade_unreached(root, tokens):
     return n
 
 
+def fade_landings(root, tokens):
+    """The shore where people walk into the water, `data-landing` on its line, at `landing.opacity` of a wall's ink (style
+    guide S-04), so that the crossing does not look shut. What nobody can reach stays as `fade_unreached` left it. How many."""
+    lines = [e for e in root.iter() if isinstance(e.tag, str) and e.get('data-landing') is not None and e.get('data-unreached') is None]
+    for el in lines:
+        el.set('opacity', f"{tokens['landing']['opacity']:g}")
+    return len(lines)
+
+
 def roads_of(elements, field):
     """The roads among the decorator's decorations: every rm-f-road shape, in the open an rm-f-floor_built one too."""
     return [e for top in elements for e in top.iter() if isinstance(e.tag, str)
@@ -3033,7 +3042,7 @@ def place_wall(root, el, k, lines, tokens):
     dest = by_id(root, f'walls.gen.L{k}')
     names = ''.join(f' {a}={quoteattr(v)}' for a, v in el.attrib.items() if a.startswith('data-'))
     if lines and all(ln.uneven is not None for ln in lines):
-        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached') if el.get(a) is not None)
+        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached', 'data-landing') if el.get(a) is not None)
         new = D.band(el.get('id'), ' '.join(D.outline_d(ln.middle, ln.half, ln.closed, ln.taper) for ln in lines), names)
     elif any(ln.moved or any(ln.taper) or 'round' in ln.cap for ln in lines):
         d, style, fill, bends = straight([ln for ln in lines if ln.uneven is None], tokens)
@@ -3370,6 +3379,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         lowest.insert(n, el)
     place_decor(root, decor)
     unreached = fade_unreached(root, tokens)
+    fade_landings(root, tokens)
     roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
     dashed = fit_dashes(root, tokens, water_of(decor))
     (holes, pits), bad_holes = place_holes(root, drawing, lines, tokens), hole_problems(drawing)
