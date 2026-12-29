@@ -272,6 +272,7 @@ impl Core {
         // Whoever types has to see it. The map stays under the game's menu.
         if self.pins.window.is_some() {
             list.over_from(from);
+            self.hits.over_games = [self.hits.panel, self.hits.menu];
         }
     }
 }

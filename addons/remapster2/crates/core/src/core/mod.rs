@@ -43,6 +43,8 @@ use crate::{
 };
 use std::{collections::BTreeSet, sync::Arc};
 
+/// More than any screen.
+const EVERYWHERE: Rect = Rect { x: -1e6, y: -1e6, w: 2e6, h: 2e6 };
 /// The width of the line around what a widescan reached, on a screen 1080 high.
 const RANGE_LINE: f32 = 2.5;
 
@@ -112,6 +114,8 @@ pub struct Core {
     clock: f64,
     /// Of the last snapshot.
     menu_open: bool,
+    /// Where the windows of the game are while it has a menu open.
+    games: Vec<Rect>,
     visible: bool,
     number: u32,
     target: Option<u16>,
@@ -147,7 +151,7 @@ pub struct Core {
 impl Core {
     /// It shows nothing before `Done::Files`.
     pub fn new() -> Self {
-        Self { strength: 1.0, command: "rmap", ..Self::default() }
+        Self { strength: 1.0, command: "rmap", games: vec![EVERYWHERE], ..Self::default() }
     }
 
     /// Takes what the tile thread finished.
@@ -296,6 +300,21 @@ impl Core {
         self.behaviour.over || ours && !now.menu_open
     }
 
+    /// Where the windows of the game are, before each frame in which it has a menu open. `None`: nobody knows. Then they may be anywhere,
+    /// and the game gets every click on what lies under them.
+    pub fn games_windows(&mut self, at: Option<&[Rect]>) {
+        self.games.clear();
+        self.games.extend_from_slice(at.unwrap_or(&[EVERYWHERE]));
+    }
+
+    /// Something of ours moves with the mouse until the button is up.
+    fn holds(&self) -> bool {
+        self.full.holding()
+            || self.list.as_ref().is_some_and(List::holding)
+            || self.open.edit().is_some_and(Edit::holding)
+            || self.pins.window.as_ref().is_some_and(|w| w.held.is_some())
+    }
+
     /// Every texture is gone: asks for all of it again.
     pub fn device_lost(&mut self) {
         self.lost = true;
@@ -304,8 +323,17 @@ impl Core {
     /// Fills the list for one frame. `seconds` is any clock that goes forward.
     pub fn frame(&mut self, seconds: f64, screen: [u32; 2], now: &Snapshot, list: &mut DrawList) {
         list.clear();
+        let on_top = self.on_top(now);
+        let over_games = self.hits.over_games;
         self.hits.clear();
         self.hits.menu_number = self.opened;
+        if now.menu_open && !on_top {
+            self.hits.games.extend_from_slice(&self.games);
+        }
+        // Nothing here lights up under a window of the game. What of ours lies over that is where it was in the last frame.
+        self.hits.over_games = over_games;
+        let mouse = now.mouse.filter(|at| self.holds() || !self.hits.covered(*at));
+        self.hits.over_games = Default::default();
         // After a pause the zoom goes on from where it was.
         let passed = (seconds - self.clock).clamp(0.0, 0.1);
         let passed = if passed.is_nan() { 0.0 } else { passed as f32 };
@@ -336,7 +364,7 @@ impl Core {
         if !now.me.is_empty() {
             self.turn_to(now.me);
         }
-        let now = &Snapshot { visible: now.visible && self.known(), ..*now };
+        let now = &Snapshot { visible: now.visible && self.known(), mouse, ..*now };
         (self.visible, self.menu_open, self.number) = (now.visible, now.menu_open, now.number);
         if now.visible {
             self.full.wait(passed, now.menu_open);

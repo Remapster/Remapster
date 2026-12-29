@@ -14,3 +14,5 @@ mod people;
 mod search;
 #[path = "../src/view.rs"]
 mod view;
+#[path = "../src/windows.rs"]
+mod windows;

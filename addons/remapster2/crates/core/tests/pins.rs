@@ -262,13 +262,19 @@ fn a_name_can_be_typed_over_a_menu_of_the_game() {
     let mut p = Player::new(vec![pin(OTHER, "Old")], true);
     p.act(Action::TogglePin); // or the menu would hide the map
     p.now.menu_open = true;
+    // The menu lies elsewhere, and later over all of the map.
+    p.g.core.games_windows(Some(&[]));
     p.frame();
     assert!(p.g.list.over.is_empty());
     p.add(EMPTY);
+    p.g.core.games_windows(None);
     p.write("Test pin");
     p.wait();
     assert!(p.g.core.types() && p.hits.typing && p.is_open());
     assert!(!p.g.core.on_top(&p.now), "the map stays under the menu");
+    // So the window gets its clicks, and the map around it does not.
+    let window = p.hits.panel.unwrap().middle;
+    assert!(!p.hits.covered(window) && p.hits.covered([window[0], 2.0]));
     // Nothing but the window is in the part that lies over it.
     let done = p.hits.buttons.iter().find(|b| b.does == Action::PinDone).unwrap().area.middle;
     let over = p.g.list.batches[p.g.list.over.clone()].iter();
@@ -286,8 +292,11 @@ fn a_name_can_be_typed_over_a_menu_of_the_game() {
     p.press(Action::PinDone);
     assert!(!p.is_open() && p.g.list.over.is_empty());
     // The name of an older pin too.
+    p.g.core.games_windows(Some(&[]));
+    p.frame();
     let edit = p.menu(OTHER)[0];
     p.press(edit);
+    p.g.core.games_windows(None);
     p.press(Action::PinName);
     p.write("er");
     // The game closes its menu, and later another one asks for something.
