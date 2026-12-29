@@ -1,0 +1,72 @@
+{
+ "format": "remapster-findings/2",
+ "map": "76/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:45Z",
+   "reviewed": {
+    "decor.svg": "2ea4f3827e0b4380e5532a3a29958bc7067c6840",
+    "drawing.svg": "cc5a38fab1e6d7e88d8dc43de0ec3cbf12ddef23",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "34bb2b6468c2c37d55fe00e497e77ae4f2ef9b3e"
+   },
+   "coverage": {
+    "F-7": "west hall with its platform, walls closed, outline as on the game map",
+    "G-7": "hall, bent corridor and doorways join; the way to the west hall is open",
+    "G-8": "bent corridor, doorway at y 1024 and the top of the large hall join cleanly",
+    "H-7": "both north halls and the tops of the two stair corridors join, stairs faint and across the climb",
+    "H-8": "centre hall closed at the north as in the game map; two lines overlap in its north wall at (1024, 1027), raised as low",
+    "I-7": "mirror of G-7: hall, bent corridor and stair corridor join, doorways open",
+    "J-7": "east hall with its platform, walls closed, same drawing as the west one",
+    "I-8": "bent corridor, doorway at y 1024 and the top of the large hall join cleanly",
+    "F-9": "south-west hall closed on its outer sides, doorway at the south open",
+    "G-9": "foot of the large hall, bent corridor and doorway at y 1152 join; way to the south-west hall open",
+    "F-10": "corridor turns east cleanly",
+    "G-10": "corridor with a doorway at x 864 and the flight, stairs across the climb and faint",
+    "H-9": "doors _24t and _24u are open: the wall line stands 3 px beside each door, and no seam shows on the floor there in the clean picture; stairs lie where the treads are",
+    "H-10": "the two south halls are closed and stand apart, as in the data and on the game map",
+    "I-9": "foot of the east large hall, bent corridor and doorway at y 1152 join, mirror of G-9",
+    "I-10": "corridor with a doorway at x 1184 and the flight, mirror of G-10",
+    "J-9": "south-east hall closed on its outer sides, doorway at the south open, mirror of F-9",
+    "J-10": "corridor turns west cleanly, mirror of F-10"
+   },
+   "summary": "The map is complete and clean: every hall and corridor of the game map is there at its place in the data, all doorways are open, and the two halves mirror each other. The five flights of stairs and the three platforms lie where the data has them. One very small blemish is raised: two wall lines overlap in the north wall of the centre hall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/c3",
+   "box": [
+    1018,
+    1022,
+    1030,
+    1032
+   ],
+   "ids": [
+    "wall-t03769",
+    "wall-tae9c4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north wall of the centre hall looks thicker where two lines overlap",
+   "text": "wall-t03769 and wall-tae9c4 both end at (1024, 1027), in the middle of one straight wall. Their square ends overlap by 3 px, so at normal size the soft edge of the line is darker there and shows as a small thick spot. At 16 times the size the line is even. Right is one line for the whole outline of the hall, from (1020, 1085) round to (1028, 1085), open only at the doorway in the south: let wall-t03769 run on through the points of wall-tae9c4 and take wall-tae9c4 out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
