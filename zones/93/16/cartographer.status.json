@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "17be69f20e1b36c8b2118d5297d23fcd47f33ecf",
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "terrace-ledges",
-   "text": "The two short lines that end in the open are the edges of the upper rock terraces, about 2 yalms high. Each ends on purpose where the edge becomes a slope of about 48 degrees, which the walkable floor counts as walked. The game map does not draw them.",
+   "text": "ledge-1 and ledge-2 are the edges of the upper rock terraces, about 2 yalms high. ledge-3 and ledge-4 are the steep fronts of the lower terraces under them, about 2.2 yalms high. Their free ends are meant: there the edge becomes a gentler slope, which the walkable floor counts as walked. The game map does not draw them. The north end of ledge-4 stays blunt, as the pillar and ledge-2 are too near for compose to taper it.",
    "applies_to": {
     "box": [
      1030,
@@ -43,7 +60,7 @@
   },
   {
    "id": "terrace-foot",
-   "text": "Drops left without a line on purpose: the slope of the lower terraces (-1 to 1.4 yalms, mostly about 45 degrees), the last steep 4 px at the east end of the north terrace, near (1061,989), and a strip about 2 px wide along the east wall, near (1123,1064), where a line would merge with the wall.",
+   "text": "Drops left without a line on purpose: the gentler flanks of the lower terraces beside ledge-3 and ledge-4, the last steep 4 px at the east end of the upper north terrace, near (1061,989), and a strip about 2 px wide along the east wall, near (1123,1064), where a line would merge with the wall.",
    "applies_to": {
     "box": [
      1030,
@@ -150,6 +167,21 @@
    },
    "outputs": {
     "drawing.svg": "b194af30cc177a82529cb8a8ae63bf8455333ef6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "17be69f20e1b36c8b2118d5297d23fcd47f33ecf",
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   },
+   "outputs": {
+    "drawing.svg": "4aa3c081c2742f8d68d11661d1dc34c8ebba899a"
    }
   }
  ]
