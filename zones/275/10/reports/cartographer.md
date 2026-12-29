@@ -12,10 +12,14 @@ There were no remarks and no findings.
 - The five ways to other maps are open and run on 32 px. The way west (275/0) is drawn as a straight corridor, though the chamber of the next map begins right behind the door.
 - Level 1 has no floor drawn: its pieces are tops of walls, frames and pillars.
 
-**Checks.** `lint` and `reach` are OK. `doors` names _pmh and _7mw because the corridor is open there over its whole width. `drops` still lists 82 drops without a line. I read the whole list: by place, size and symmetry they are frames, pillars, wall and floor ornaments and the red cross, each at most 12 yalm long. I gave none a line. I judged them from the list and a few 3D views, not one by one in 3D.
+**Checks.** `lint` and `reach` are OK. `doors` names _7mw because the corridor is open there over its whole width, and _pmh as "no line", though the wall that closes it (F001) is drawn at y 1173 and shows in the preview. `drops` still lists 82 drops without a line. I read the whole list: by place, size and symmetry they are frames, pillars, wall and floor ornaments and the red cross, each at most 12 yalm long. I gave none a line. I judged them from the list and a few 3D views, not one by one in 3D.
 
 **Unsure**
-- The end of the south corridor at door _pmh: open, as the brief asks for doors, but nothing lies behind it.
 - The red cross in the east hall: plain floor on the word of the walkable data and the surveyor, though it looks like a hollow.
 
 **Wall lines.** Walls run as long joined lines from opening to opening, so a line sits in one area group though it also bounds the next hall or corridor.
+
+## Round r1
+
+- F001, fixed: a wall closes the east hall's south corridor at door _pmh, joined to both side walls. Nothing else in the drawing changed.
+- The brief changed only by my own handoffs; nothing to redraw.

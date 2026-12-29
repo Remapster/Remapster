@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,7 +97,7 @@
   },
   {
    "id": "south-door-end",
-   "text": "The east hall's south corridor ends at door _pmh. No floor lies behind the door on any map of the zone, and the brief lists no exit or passage there. It is left open at the door, with nothing drawn past it. The game map closes the end with a line.",
+   "text": "The east hall's south corridor is closed by a wall at door _pmh on purpose, as on the game map (F001). No floor lies behind the door on any map of the zone, and the brief lists no exit or passage there. svgq.py doors still reports no line there, though the wall is drawn at y 1173.",
    "applies_to": {
     "box": [
      1260,
@@ -149,6 +166,21 @@
    },
    "outputs": {
     "drawing.svg": "c79029d39c8eff70b6403bbc30a502233a1c669c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   },
+   "outputs": {
+    "drawing.svg": "3d37658aeeac5ade6cd3932e9c04be1385c851b8"
    }
   }
  ]
