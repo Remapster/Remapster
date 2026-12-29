@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "129/5",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -27,5 +27,41 @@
    "summary": "The cave reads at once and its walls keep to the floor's edge and to the game map's composition. All four passages are open, both ramps to the raised middle are free, and the chasm and the small pit are drawn as pits. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    1005,
+    1090,
+    1035,
+    1160
+   ],
+   "ids": [
+    "oneway.raised-middle"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The raised middle has a red arrow; the same terraces on maps 7, 10 and 15 have none",
+   "text": "The terrace has a ramp at its north end (1011,1040) and one at its west end (970,1097), and the floor goes round it, so people walk up and down. Maps 7, 10 and 15 (three terraces) are built alike, with ledges of the same height and ramps, and have no arrow. All other arrows of the zone stand where a drop across a tunnel lets people through one way only. Right: take this arrow out, so that a red arrow means the same on every map (Z-01, E-09).",
+   "status": "open"
+  }
+ ]
 }
