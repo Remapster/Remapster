@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/8",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -71,6 +71,122 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    762,
+    685,
+    1267,
+    1326
+   ],
+   "ids": [
+    "wall-tbb5b5",
+    "wall-t1907f",
+    "wall-tc33f9",
+    "wall-t739b6",
+    "wall-t30b34",
+    "wall-t8232e",
+    "wall-t14b33"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The corridors are narrower than on the other maps",
+   "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. Right: the corridor walls on the edge of the walkable floor, about 18 px apart. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F018",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-9",
+   "box": [
+    1101,
+    1159,
+    1267,
+    1232
+   ],
+   "ids": [
+    "ledge-t4f4e6",
+    "ledge-t528c0"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The ledges of the south hall have no one-way arrows",
+   "text": "The raised sides of the south hall end in ledges that people can drop down and not climb. 275/4 has the same kind of ledge in its great hall, with a red arrow across each (948, 942 and 948, 1034). Here there is none (Z-01, E-09). Right: one rm-one-way across each ledge, from the raised side to the ramp, small if the full one does not fit. The same goes for ledge-tbb82f and ledge-t2e697 in the north-west hall (G-6).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F028",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    794,
+    645,
+    1307,
+    1286
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-23",
+    "floor-25",
+    "floor-26"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Ways past the passages are dashed, on the maps they lead to solid",
+   "text": "These ways past a passage have dashed sides. Seen from the other side, on 275/4, 275/6 and 275/9, the same passages have solid ones, and so do most maps of the zone. All are the same door with a corridor or hall behind it, so they need one style (Z-01, E-02). Right: data-covered=\"no\" on these context floors, as 275/1, 275/6 and 275/12 have it.",
+   "status": "open"
   }
  ]
 }
