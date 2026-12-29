@@ -1,0 +1,109 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/6",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:33Z",
+   "reviewed": {
+    "decor.svg": "712e2ea4941b0714c9ee7ff8f61cbf2f535a62ba",
+    "drawing.svg": "409cf32f7c9700256c62fd460220229d0ad73fbb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fbb89432efd5f1435532fca7698684ad74ebdf8a"
+   },
+   "coverage": {
+    "G-6": "west half of the hall with the roots; west passage to 275/9 open and fading; walls join. The 3 to 4 yalm drops listed at the roots are the small pit they fill, under 9 square yalms, so no line (W-08)",
+    "H-6": "north corridor climbs 150 to 160, tone goes in one step half way; both walls meet the hall corners",
+    "G-7": "west half of the south-west hall, closed where the data is closed; walls join",
+    "H-7": "south corridor and hall mouths clean, open at both ends",
+    "I-6": "hall open east to 275/0, way fades out; walls join",
+    "I-7": "bent corridor to the next hall is open all along, corners closed",
+    "J-7": "only the corridor corner at its foot, closed",
+    "F-8": "hall open north to 275/9, way fades; corridors open at hall mouths",
+    "E-9": "north wall of the west passage runs on and fades at the cut, as it should",
+    "F-9": "hall and corridors join cleanly, south-west bend closed",
+    "G-8": "north-east hall of the west loop, closed on the north and east as in the data; corridors open; the drops listed at 895,1028 are the small pit the roots fill, no line needed (W-08)",
+    "G-9": "south-east hall and bent corridor join, all mouths open",
+    "H-8": "only the west wall of the long corridor on its east edge, straight and whole",
+    "H-9": "bend, hall mouth and corridor to the great hall open; the west wall of the great hall joins at its corners",
+    "E-10": "south wall of the west passage runs on and fades at the cut to 275/8",
+    "F-10": "corner of the west corridor closed, nothing else here",
+    "G-10": "south wall of the hall west of the great hall, whole",
+    "H-10": "south wall of the corridor and south-west corner of the great hall join",
+    "I-10": "south wall of the great hall follows the slanted faces, joins",
+    "J-10": "last hall is a dead end as in the data, mouth open, walls join",
+    "I-8": "corridors west and east of the hall open; the north wall of the great hall joins; the ledge missing in I-9 starts at this wall, at 1155,1082",
+    "J-8": "east wall of the ramp and north-east corner of the great hall join; way into the hall open",
+    "I-9": "great hall: no line at the 2.7 yalm face round the lower corner, and a ragged tone edge beside it; north-west door open",
+    "J-9": "east wall follows the slanted faces; way out to the last hall open"
+   },
+   "summary": "The halls, corridors, doors and passages are true to the data and easy to follow, and no label or landmark is missing. One thing is missing: the ledge at the foot of the bank round the lower north-west corner of the great hall, which stands up about 2.7 yalm there. The edge of the height tone beside it is also ragged."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/c2",
+   "box": [
+    1080,
+    1080,
+    1158,
+    1158
+   ],
+   "ids": [
+    "wall-85",
+    "wall-88",
+    "floor-84"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No ledge at the foot of the bank in the great hall",
+   "text": "The lower north-west corner of the great hall (180 yalm) runs into the higher floor (190) with no line, so it looks as if people walk straight up. The handoff great-hall-bank says the bank is one even slope without a vertical face. It is not: its foot stands upright for about 2.7 yalm, and only above that does it slope, at about 48 degrees. `measure.py profile 1153 1120 1158 1120` reads 180.15 up to x 1154.8 and 182.91 at x 1155.0, and 1.1 yalm per yalm after it; the south arm reads the same at y 1155. In 3D the upright part shows in cross-section at the far wall: `mg view 275 6 --at 1148,1118 --yaw 0 --height 181.5 --fov 60`, right of the middle. That is over the 1 yalm people walk up, so W-05 asks for a ledge. That walkable.geojson covers the bank does not show that people can climb it: it is one flat outline, and both floors are also joined by the corridors. Right would be one built line along the foot, from the north wall (wall-85) at 1155,1082 down to 1155,1155 and west to the west wall (wall-88) at 1082,1155, as the traced wall-t651b4 has it there. Leave out that line's two short ends at 1146,1082 and 1082,1146, and the ornaments on the bank. The floor stays on both sides. If the data shows that people do climb this face, answer with where it shows that. Tell the decorator in the handoff, whose great-hall-bank note rests on the slope being walkable.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-9/c2",
+   "box": [
+    1080,
+    1080,
+    1164,
+    1164
+   ],
+   "ids": [
+    "floor-84"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Ragged edge of the height tone in the great hall",
+   "text": "The edge between the two height tones, near x 1160 and y 1160, has small scallops at about y 1104 and 1136 and at x 1104 and 1136. They follow ornaments that stick out of the bank, not the ground. It looks like a scan (M-02). Right would be a straight edge, best along the ledge at x 1155 and y 1155 once that is drawn, so that no strip of the lower tone lies on the upper side of it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

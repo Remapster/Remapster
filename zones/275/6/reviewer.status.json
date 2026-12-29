@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "712e2ea4941b0714c9ee7ff8f61cbf2f535a62ba",
+      "drawing.svg": "409cf32f7c9700256c62fd460220229d0ad73fbb",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "fbb89432efd5f1435532fca7698684ad74ebdf8a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-9/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No ledge at the foot of the bank in the great hall"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-9/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Ragged edge of the height tone in the great hall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
