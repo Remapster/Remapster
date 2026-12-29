@@ -1,0 +1,59 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:56Z",
+   "reviewed": {
+    "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "drawing.svg": "767c0815e403606246613c9f8f841b52385b506d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0e7c1574f741c9e0a3ea8aa4c9439b6f08fe76ce"
+   },
+   "coverage": {
+    "H-7": "north way runs on past the door, bends north-west as in the 3D view, open and fading; nothing else here",
+    "G-8": "west way and the west end of the main chamber follow the texture; the way is open at the door and fades out",
+    "H-8": "plateau edge matches the height map, both ramps open at foot and top; the loose ledge ends lint reports at 975,1032 and 987,1041 are the sides of the west ramp and taper, fine. Drops reported at 1052,1038, 1052,1045 and 999,1055 are a thin rock column, a plant and another column: no line needed",
+    "I-8": "way and east chamber follow the texture and the game map, south way open; shelves rightly left out. The drop reported at 1179,976 is the shelf at the wall, those at 1176,1007 and 1192,983 are plants; the one at 1192,1004 is a rock bulge with no line, raised as low",
+    "G-9": "only the end of the south-west way: open, fading, as wide as its door",
+    "H-9": "both south ways open, walls join, south-east bend as in the 3D view; the drop reported at 1005,1087 is a plant"
+   },
+   "summary": "The map is clear and true to the data: one cave with five open passages, and the rock plateau in the main chamber with its two ramps, which the game map leaves out. Walls join, the ledge follows the height map within about 1 px, and nothing is missing from the game map. One low finding: a short drop at a rock bulge in the east chamber has no line."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-8/d2",
+   "box": [
+    1188,
+    1000,
+    1200,
+    1010
+   ],
+   "ids": [
+    "wall-tcff56"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Rock bulge in the east chamber has no ledge",
+   "text": "A rock bulge stands out from the east wall of the chamber, about 8 px deep. Its west face is a drop of about 1.4 to 2.6 yalm, from 1.0 to 2.2 on top to -0.4 on the floor, along about 1191,1002 to 1191,1008 (height map; it shows in mg view from 1180,1000 at yaw 110). W-05 asks for a line at a drop over about 1 yalm, and the bulge is deeper than the nooks W-07 lets go. Right would be one short natural ledge along that west face, from about 1194,1001 by 1191,1003 to 1191,1008, tapering at its south end where the bank gets low. wall-tcff56 itself is right and stays as it is; the way south past the bulge stays open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

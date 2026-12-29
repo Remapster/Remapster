@@ -1,0 +1,60 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls, chambers and corridors of the waterways, all on one level, with the canals beside them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the vaults, their ribs and the lintels over halls, chambers and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      150,
+      180,
+      330,
+      355
+     ],
+     "h": [
+      11,
+      22.5
+     ],
+     "why": "tops of the ceiling ribs, vault hubs, wall ledges and lintels, 5 yalms and more over the floor: nobody can get up there"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "box05",
+      "box10",
+      "taru_a02",
+      "taru01",
+      "obj01",
+      "obj02"
+     ],
+     "why": "crates, chests, boxes and barrels stacked in the halls and chambers: goods, no floor and no walls; the low platforms under some of them stay"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "box05",
+      "box10",
+      "taru_a02",
+      "taru01",
+      "obj01",
+      "obj02"
+     ],
+     "why": "tops of the crates, chests, boxes and barrels: goods, no floor"
+    }
+   ]
+  }
+ ]
+}

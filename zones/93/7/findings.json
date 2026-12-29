@@ -1,0 +1,297 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/7",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:46Z",
+   "reviewed": {
+    "decor.svg": "200d739c8374e2721a2579867508077cca082ae4",
+    "drawing.svg": "8c89dc88d55037cac60dcff68d943d341ea3cb77",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8c523cf6065229c9fe98bcb70d89fd79368be599"
+   },
+   "coverage": {
+    "G-7": "north-west gate _kl4 open, its way fades out; the mound ledge-1 beside it has floor on top (finding)",
+    "H-7": "gates _kl5 and _kl6 open, the short ways on are right; the mounds inside ledge-t813ad, ledge-tfc8f8 and ledge-2 have floor on top (finding)",
+    "G-8": "tunnel to 93/0 open and fading, bridge head and west deck join well; the line of the deck's north edge stands for the shelf too, as on the game map",
+    "H-8": "the four flights can be followed from the hall to the top deck, no line across them; bridge and walkway under the top deck are right",
+    "F-8": "only the way on to 93/0 from door _2lx, open and fading out",
+    "F-9": "chamber, junction and tunnels follow the data; the ways to 93/0 and 93/18 are open and fade out",
+    "G-9": "chamber and tunnels join without gaps, the junctions are open; shapes as in the data",
+    "I-8": "tunnel and junction follow the data, walls join and the three ways are open",
+    "H-9": "chamber and tunnel walls follow the data, door _2lz is open",
+    "I-9": "chamber narrows into the tunnel as in the data, door _kl0 is open",
+    "J-8": "the dead-end chamber is closed and has the shape of the data and the game map",
+    "F-10": "the forked dead end is closed at both tips and follows the data"
+   },
+   "summary": "The map is complete and easy to follow: tunnels, decks, flights, bridge and all seven doors agree with the data and the game map. One thing misleads: the tops of the four earth mounds at the north gates are drawn as floor, though nobody can get up there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T00:53Z",
+   "reviewed": {
+    "decor.svg": "200d739c8374e2721a2579867508077cca082ae4",
+    "drawing.svg": "ebeab0c68e3654e3050e66ae2e13060f23fe1f1f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "49e82d5ea78ef6838be726e9a572834fcd53ab77"
+   },
+   "coverage": {
+    "G-7": "the outer mound shows bare paper, the way to gate _kl4 is open",
+    "H-7": "the mounds show bare paper right up to their lines, the ways to gates _kl5 and _kl6 are open",
+    "F-8": "unchanged: the way on to 93/0 is open and fades out",
+    "G-8": "mound fixed; the strip of steep rock west of the west deck is drawn as floor (low finding)",
+    "H-8": "mounds fixed, no floor pokes past their lines; bridge, flights and decks as before and right",
+    "I-8": "unchanged: tunnel and junction are open and join well",
+    "F-9": "unchanged: chamber, junction and the ways to 93/0 and 93/18 are right",
+    "G-9": "unchanged: chamber and tunnels are right",
+    "H-9": "unchanged: chamber and tunnels are right",
+    "I-9": "unchanged: chamber and tunnel are right"
+   },
+   "summary": "The four mounds at the north gates now show bare paper, and the three ways to the gates read clearly. The rest of the map is as it was and agrees with the data. Only a small strip of steep rock beside the west deck is still drawn as floor, a blemish."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:49Z",
+   "reviewed": {
+    "decor.svg": "200d739c8374e2721a2579867508077cca082ae4",
+    "drawing.svg": "76600ce3e1651c700d6274066aab35cd11e12fb0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6e085299dd8179746c9a84cdf9b216b814c3747a"
+   },
+   "coverage": {
+    "G-7": "the outer mound is floor again up to its lines, the way behind gate _kl4 is open and dashed",
+    "H-7": "the mounds are floor again, the ways behind gates _kl5 and _kl6 are open, dashed and fade out",
+    "F-8": "unchanged: the way on to 93/0 is open and fades out",
+    "G-8": "the strip beside the west deck is bare paper, its lines have not moved; mound as in G-7",
+    "H-8": "mounds are floor up to their ledges; bridge, flights and decks unchanged and right",
+    "I-8": "unchanged: tunnel and junction are open and join well",
+    "F-9": "unchanged: chamber, junction and the ways to 93/0 and 93/18 are right",
+    "G-9": "unchanged: chamber and tunnels are right",
+    "H-9": "unchanged: chamber and tunnels are right",
+    "I-9": "unchanged: chamber and tunnel are right"
+   },
+   "summary": "The three open findings are fixed: the four mounds are floor again as on the other two great halls, the ways behind the gates have dashed sides, and the steep rock beside the west deck is bare paper. The map is complete, all doors are open, and nothing new was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b4",
+   "box": [
+    932,
+    936,
+    1053,
+    983
+   ],
+   "ids": [
+    "floor-1",
+    "ledge-1",
+    "ledge-t813ad",
+    "ledge-tfc8f8",
+    "ledge-2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "withdrawn",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tops of the four mounds are drawn as floor",
+   "text": "Between the gates, floor-1 goes on over the tops of the four mounds of earth, a shade lighter than the hall, so they look like four closed chambers beside the ways to the gates. Nobody can get up there: the height map rises 2 to 3 yalm within about 1 px at the west, south and east side of the mound at (974, 962), to nearly 6 yalm, and the handoffs mound-1 to mound-4 say the same. F-05 counts hilltops nobody can reach as not floor, though walkable.geojson has a surface there. Right: keep the four outlines where they are and take the floor inside them out of floor-1, so that the bare paper shows and only the three ways to the gates and the hall read as floor. The two outer mounds then join the land outside, along wall-t1f69d and wall-t9c85a. Also in: G-7, G-8, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Took the floor inside the four mounds out of floor-1; its edge now runs along the four ledges. The outlines stay where they were, and the bare paper shows inside them. Only the hall and the three ways to the gates are floor there.",
+     "changed": [
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the floor inside the four outlines is gone, the bare paper shows right up to the lines, and the outlines and the three ways to the gates are unchanged and open"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "F003 of the zone review asks for the opposite, so that the three great halls look the same; it holds, and the floor on the mounds stays"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-8/d3",
+   "box": [
+    935,
+    1031,
+    947,
+    1056
+   ],
+   "ids": [
+    "floor-1",
+    "ledge-3"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The steep rock west of the west deck is drawn as floor",
+   "text": "Between wall-t72d90 and the west edge of the west deck (ledge-t9d73d), floor-1 fills a strip about 11 px wide, closed on all sides, in nearly the tone of the hall floor. In the height map it is a slope that falls from 14 yalm at the deck to about 6 at the cave wall within some 11 px (7 yalm), and at its north end on down to the hall. The 3D view shows bare rock there, and a railing along the whole west edge of the deck. So nobody walks there, as on the mounds of F001, though walkable.geojson covers most of it. Right: keep ledge-3, wall-t72d90 and the deck's edge where they are, and take the floor of this strip out of floor-1, so that the bare paper shows.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Took the strip between wall-t72d90 and the west deck out of floor-1. The floor's edge now runs along ledge-3 and the deck's west edge, and the bare paper shows in the strip. The lines have not moved.",
+     "changed": [
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the strip between wall-t72d90 and the west deck shows bare paper right up to its lines, which have not moved"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All four mounds have floor again, up to their ledges and the walls behind; the ledges have not moved. This takes back the change made for F001, which asked for the opposite: please keep one of the two for all three halls. From the hall nobody can climb them, so reach lists them as meant (handoffs mound-1 to mound-4).",
+     "changed": [
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all four mounds have floor up to their ledges and the walls behind, a shade lighter than the hall; the ledges are unchanged"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    930,
+    936,
+    1054,
+    984
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The four earth mounds in the hall have no floor",
+   "text": "The three great halls (93/3, 93/5, 93/7) are the same. The four long mounds between the ways to the lower doors, about 5 yalms high, are walkable in walkable.geojson on all three; 93/3 and 93/5 give them floor inside their ledges, and here they are bare paper, so they read as solid rock. Right: floor on all four, their ledges as they are (F-02, Z-01).",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Set data-covered to yes on the three ways behind the gates, so their sides are dashed. The other three passages stay solid.",
+     "changed": [
+      "floor-10",
+      "floor-11",
+      "floor-12"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides of all three ways behind the gates are dashed and fade out, their mouths are open; the 3D view shows 93/6 over them"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    928,
+    896,
+    1056,
+    937
+   ],
+   "ids": [
+    "floor-10",
+    "floor-11",
+    "floor-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The three ways under the deck of 93/6 are solid",
+   "text": "The deck of 93/6 lies over these three passages to 93/17, as that of 93/4 over the ones of 93/3, and the deck of 93/5 over its own. Both others draw the sides dashed there (E-02); here they are solid, by data-covered=\"no\". Right: data-covered=\"yes\" on floor-10, floor-11 and floor-12.",
+   "status": "fixed"
+  }
+ ]
+}

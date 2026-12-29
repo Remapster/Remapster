@@ -1,0 +1,351 @@
+alternate 171/1 of 197/15, layout 1
+drawing.svg   from b7af18225581c584297bec7ea9af999bebe8ae6c gives 02a4c3e5f72f1eb8810305ee9e2f3aef2b63d9cc
+decor.svg     from 628d700053d525cfe2621acc4a82f4c625b3b596 gives cdb285391f9754211b7e45d4586f6cce79c07a54
+labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
+--- 197/15/drawing.svg
++++ 171/1/drawing.svg
+@@ -76,6 +76,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1207,1087
+ L1221,1089
+ L1225,1086
++L1229,1098
+ L1233,1092
+ L1242,1084
+ L1241,1051
+@@ -164,13 +165,14 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1389,1030
+ L1382,1033
+ L1380,1043
+-L1382,1058
+-L1390,1065
+-L1385,1070
+-L1384,1080
+-L1388,1085
+-L1386,1090
+-L1368,1096
++L1383,1057
++L1388,1068
++L1383,1075
++L1382,1082
++L1376,1090
++L1375,1097
++L1369,1102
++L1363,1099
+ L1354,1093
+ L1338,1095
+ L1330,1090
+@@ -416,15 +418,13 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1352,1029
+ L1364,1030
+ L1367,1033
+-L1364,1041
+-L1370,1049
+-L1370,1055
+-L1365,1064
+-L1371,1067
+-L1367,1074
+-L1370,1080
+-L1366,1081
+-L1360,1076
++L1364,1040
++L1368,1050
++L1369,1062
++L1373,1069
++L1368,1076
++L1367,1082
++L1360,1084
+ L1351,1081
+ L1341,1082
+ L1330,1076
+@@ -441,55 +441,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1258,1131
+ L1251,1129
+ L1248,1117
+-Z
+-M833,1095
+-L842,1096
+-L845,1101
+-L851,1104
+-L854,1112
+-L851,1117
+-L839,1117
+-L835,1113
+-L838,1107
+-L832,1099
+-Z
+-M822,1128
+-L828,1127
+-L835,1130
+-L836,1135
+-L829,1138
+-L827,1142
+-L822,1141
+-L820,1133
+-Z
+-M1200,916
+-L1205,915
+-L1213,920
+-L1212,925
+-L1207,927
+-L1204,932
+-L1198,923
+-Z
+-M1212,1136
+-L1219,1134
+-L1221,1130
+-L1225,1131
+-L1228,1139
+-L1226,1145
+-L1220,1144
+-L1212,1141
+-Z
+-M1328,1247
+-L1338,1247
+-L1344,1245
+-L1346,1248
+-L1345,1254
+-L1351,1260
+-L1349,1265
+-L1342,1265
+-L1338,1261
+-L1332,1259
+-L1327,1252
++L1251,1109
++L1246,1105
+ Z
+ "/>
+ <path id="floor-2" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
+@@ -593,6 +546,7 @@ <path id="wall-t4b530" data-layer="walls" class="rm-s-wall" d="
+ L1207,1087
+ L1221,1089
+ L1225,1086
++L1229,1098
+ L1233,1092
+ L1242,1084
+ L1241,1051
+@@ -689,13 +643,14 @@ <path id="wall-t0d6e2" data-layer="walls" class="rm-s-wall" d="
+ L1389,1030
+ L1382,1033
+ L1380,1043
+-L1382,1058
+-L1390,1065
+-L1385,1070
+-L1384,1080
+-L1388,1085
+-L1386,1090
+-L1368,1096
++L1383,1057
++L1388,1068
++L1383,1075
++L1382,1082
++L1376,1090
++L1375,1097
++L1369,1102
++L1363,1099
+ L1354,1093
+ L1338,1095
+ L1330,1090
+@@ -947,15 +902,13 @@ <path id="wall-t33ff5" data-layer="walls" class="rm-s-wall" d="
+ L1352,1029
+ L1364,1030
+ L1367,1033
+-L1364,1041
+-L1370,1049
+-L1370,1055
+-L1365,1064
+-L1371,1067
+-L1367,1074
+-L1370,1080
+-L1366,1081
+-L1360,1076
++L1364,1040
++L1368,1050
++L1369,1062
++L1373,1069
++L1368,1076
++L1367,1082
++L1360,1084
+ L1351,1081
+ L1341,1082
+ L1330,1076
+@@ -972,82 +925,102 @@ <path id="wall-t33ff5" data-layer="walls" class="rm-s-wall" d="
+ L1258,1131
+ L1251,1129
+ L1248,1117
++L1251,1109
++L1246,1105
+ Z
+ "/>
+ </g>
+ <g id="west-chamber" data-name="West chamber">
+-<path id="wall-t91f9d" data-layer="walls" class="rm-s-wall" d="
+-M833,1095
+-L842,1096
+-L845,1101
+-L851,1104
+-L854,1112
+-L851,1117
+-L839,1117
+-L835,1113
+-L838,1107
+-L832,1099
+-Z
+-"/>
+-<path id="wall-t883f2" data-layer="walls" class="rm-s-wall" d="
+-M822,1128
+-L828,1127
+-L835,1130
+-L836,1135
+-L829,1138
+-L827,1142
+-L822,1141
+-L820,1133
+-Z
++<path id="ledge-t77362" data-layer="walls" class="rm-s-wall_built" d="M848,1124 L862,1110"/>
++<path id="ledge-4" data-layer="walls" class="rm-s-wall_built" d="
++M846,1090
++L834,1104
++L840,1110
+ "/>
+ </g>
+ <g id="north-chamber" data-name="North chamber">
+-<path id="wall-t579b9" data-layer="walls" class="rm-s-wall" d="
+-M1200,916
+-L1205,915
+-L1213,920
+-L1212,925
+-L1207,927
+-L1204,932
+-L1198,923
+-Z
+-"/>
++<path id="ledge-t87a39" data-layer="walls" class="rm-s-wall_built" d="
++M1229,934
++L1216,946
++L1222,959
++"/>
++<path id="ledge-5" data-layer="walls" class="rm-s-wall_built" d="M1237,936 L1244,944"/>
+ </g>
+ <g id="middle-chamber" data-name="Middle chamber">
+-<path id="wall-tc6712" data-layer="walls" class="rm-s-wall" d="
+-M1212,1136
+-L1219,1134
+-L1221,1130
+-L1225,1131
+-L1228,1139
+-L1226,1145
+-L1220,1144
+-L1212,1141
++<path id="floor-5" data-layer="floor-L1" class="rm-f-floor_built" d="
++M1206,1088
++L1207,1087
++L1221,1089
++L1225,1086
++L1229,1098
++L1227,1104
++L1204,1097
+ Z
+ "/>
+-<path id="ledge-1" data-layer="walls" class="rm-s-wall" d="
+-M1233,1092
+-L1228,1101
+-L1225,1106
+-L1228,1110
+-L1234,1108
++<path id="floor-6" data-layer="floor-L1" class="rm-f-floor_field" d="
++M1229,1098
++L1233,1092
++L1238,1102
++L1240,1106
++L1238,1106
++L1231,1109
++L1228,1111
++L1227,1104
++Z
++"/>
++<path id="floor-7" data-layer="floor-L1" class="rm-f-floor_built" d="
++M1227,1104
++L1224,1107
++L1219,1108
++L1217,1112
++L1218,1116
++L1222,1118
++L1226,1115
++L1228,1111
++Z
++"/>
++<path id="floor-8" data-layer="floor-L1" class="rm-f-floor_built" d="
++M1231,1109
++L1238,1106
++L1244,1123
++L1237,1126
++Z
++"/>
++<path id="ledge-t3ee6a" data-layer="walls" class="rm-s-wall_built" d="
++M1206,1088
++L1204,1097
++L1227,1104
++"/>
++<path id="ledge-t0e7dd" data-layer="walls" class="rm-s-wall_built" d="
++M1227,1104
++L1224,1107
++L1219,1108
++L1217,1112
++L1218,1116
++L1222,1118
++L1226,1115
++L1228,1111
++"/>
++<path id="ledge-1" data-layer="walls" class="rm-s-wall" d="M1228,1111 L1231,1109"/>
++<path id="ledge-2" data-layer="walls" class="rm-s-wall_built" d="M1231,1109 L1236,1124"/>
++<path id="ledge-3" data-layer="walls" class="rm-s-wall_built" d="
++M1240,1106
++L1238,1106
++L1243,1121
++"/>
++<path id="wall-1" data-layer="walls-hidden" class="rm-s-wall" d="
++M1229,1098
++L1235,1099
++L1236,1103
+ L1240,1106
+ "/>
+ </g>
+ <g id="south-east-chamber" data-name="South east chamber">
+-<path id="wall-tc00ee" data-layer="walls" class="rm-s-wall" d="
+-M1328,1247
+-L1338,1247
+-L1344,1245
+-L1346,1248
+-L1345,1254
+-L1351,1260
+-L1349,1265
+-L1342,1265
+-L1338,1261
+-L1332,1259
+-L1327,1252
+-Z
+-"/>
++<path id="ledge-t8d134" data-layer="walls" class="rm-s-wall_built" d="
++M1341,1260
++L1325,1251
++L1316,1264
++"/>
++<path id="ledge-t05a21" data-layer="walls" class="rm-s-wall_built" d="M1342,1268 L1335,1281"/>
+ </g>
+ </svg>
+--- 197/15/decor.svg
++++ 171/1/decor.svg
+@@ -92,7 +92,12 @@ <g id="north-chamber" data-name="North chamber">
+ <g id="north-chamber" data-name="North chamber">
+ </g>
+ <g id="middle-chamber" data-name="Middle chamber">
+-<use id="one-way-1" data-layer="decorations" height="40" href="#rm-one-way" width="112" x="1189" y="1075" transform="rotate(132,1233,1096)"/>
++<g id="loft-ramp-treads" data-layer="stairs">
++<path id="loft-ramp-tread-1" data-layer="stairs" class="rm-s-stair" d="M1233,1111 L1239,1109"/>
++<path id="loft-ramp-tread-2" data-layer="stairs" class="rm-s-stair" d="M1234,1115 L1241,1113"/>
++<path id="loft-ramp-tread-3" data-layer="stairs" class="rm-s-stair" d="M1236,1120 L1243,1118"/>
++</g>
++<circle id="wine-press" data-layer="landmarks" class="rm-s-detail" cx="1222" cy="1112" r="2"/>
+ </g>
+ <g id="south-east-chamber" data-name="South east chamber">
+ </g>

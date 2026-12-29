@@ -1,0 +1,77 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave, its roof taken off",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      259,
+      254.75,
+      263.75,
+      259.75
+     ],
+     "h": [
+      -21.1,
+      -19.4
+     ],
+     "why": "ground buried inside the solid boulder 0:350 (mi_iwa_01); people walk over its top, which shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      255,
+      259.75,
+      259.25,
+      262.75
+     ],
+     "h": [
+      -21.1,
+      -19.4
+     ],
+     "why": "ground buried inside the solid boulder 0:350 (mi_iwa_01); people walk over its top, which shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      255.25,
+      262.75,
+      257.75,
+      264.5
+     ],
+     "h": [
+      -21.1,
+      -19.4
+     ],
+     "why": "ground buried inside the solid boulder 0:350 (mi_iwa_01); people walk over its top, which shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      259.25,
+      259.75,
+      262.5,
+      261
+     ],
+     "h": [
+      -21.1,
+      -19.4
+     ],
+     "why": "ground buried inside the solid boulder 0:350 (mi_iwa_01); people walk over its top, which shows"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.987; all floor 0.985); marked not floor, in none of these shares: 8 m.u.² of reached floor: cave.ops[1] 8 (tops of four rock pillars that stand alone in the chasms; nobody can reach them and the game map draws none); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasms",
+   "text": "Four deep chasms cut into the cave floor (its height is about 0): two at the middle, west and east, one at the south, one at the southeast. Their bottoms are at -24 yalm, the southeast one at -16. The game map draws only their mouths, as short open lines that run out into the rock, and nothing further in. The data counts the first part of each bottom as floor players reach; I could not confirm that anyone gets down or back up. They are black in the texture because they are deep, not water.",
+   "applies_to": {
+    "box": [
+     235,
+     254,
+     287,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-rims",
+   "text": "The cut follows the floor, so over the chasm bottoms it takes away the upper chasm walls as well as the roof. The rim of the cave floor is where the brown ends. Some wall lines there are traced at the bottom (about -24), not at the rim, and pieces of the rims have no line: take the rims from the texture and height maps.",
+   "applies_to": {
+    "box": [
+     235,
+     254,
+     287,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The four round spots in the chasms are tops of lone rock pillars, at about 280,282 (8 yalm high), 263,287 (-3), 242,270 and 270,258 (both -8). They are marked as not floor: nobody can reach them and the game map draws none. walkable.geojson still lists them. In the south chasm the cut takes the top off the pillar, so only a faint ring shows.",
+   "applies_to": {
+    "box": [
+     241,
+     257,
+     282,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-closed",
+   "text": "The brief lists passages to 129/15 (west end, 224,248) and 129/17 (east end, 272,232). In the 3D view of the whole zone a rock face stands across each, and the game map draws both ends closed. The brief lists a door (_llp) at the east one, and names one (_lln) at the west one, so the rock may be a door that opens. I could not tell. The floor ends straight there because the data is cut.",
+   "applies_to": {
+    "box": [
+     223,
+     229,
+     273,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pit-northeast",
+   "text": "The dark patch in the northeast way is a small pit in the floor, about 4 yalm deep, not a rock or a shadow. The game map does not draw it, and the preview gives it no line.",
+   "applies_to": {
+    "box": [
+     277,
+     250,
+     281,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "missing-wall-lines",
+   "text": "In the preview these cave walls have no line, though the floor plainly ends there: the west side of the north way (about 262, 236 to 247), the south side of the west way (224 to 231, 250) and the north side of the east stub (268 to 272, 230).",
+   "applies_to": {
+    "box": [
+     224,
+     229,
+     273,
+     252
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-drawn-removed",
+   "text": "The trim removes the cave roof and the upper parts of walls and rocks over the cut. Apart from the upper chasm walls (see chasm-rims), it removes no shape the game map draws.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   },
+   "outputs": {
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b"
+   }
+  }
+ ]
+}

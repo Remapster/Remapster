@@ -1,0 +1,71 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/10",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:56Z",
+   "reviewed": {
+    "decor.svg": "796ed7fff488cbc79f1923622ab0ca58a7c5627a",
+    "drawing.svg": "43d9b09d2e3bd989e2ba27e56ebc65501f4f0e2e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a63a152a8aea05cc0870d559aed3aa7e1ea1b63a"
+   },
+   "coverage": {
+    "I-6": "the north passage runs on past the cut and fades, both sides there; clean",
+    "H-7": "ends of the passages at (960, 928) and (1056, 960) are open and fade; clean",
+    "I-7": "tunnel, bulge and bend follow the floor of the data; walls join; clean",
+    "F-7": "the north-west passage is open and fades; clean",
+    "G-7": "the tunnels join the chamber, walls meet; clean",
+    "F-8": "the west cleft is a filled pit in its true outline, closed against the chamber; the walls meet it",
+    "G-8": "the ledge round the raised floor matches the steps of 2 to 5 yalms in the heights, also on the north-east; the two loose ends lint lists are the sides of the south slope and are meant, but ledge-t0e3f5 curls into that opening; pit wall-8 is right",
+    "H-8": "walls follow the chamber and the crooked tunnel mouth, no gap; the pillars and stones there need no outline",
+    "I-8": "tunnel and chamber walls join; clean",
+    "J-7": "both tunnels, the bulge and the east passage follow the data and stay open; clean",
+    "J-8": "the east cleft is a filled pit in its true outline, open at its neck, and the chamber walls meet it",
+    "F-9": "the west passage is open and fades, the walls meet; clean",
+    "G-9": "the south wall runs through without a gap, the south-east tunnel is open; clean",
+    "I-9": "the ledge runs from wall to wall at the drop of about 6 yalms, the red arrow points down it with its head on the lower floor, clear of the walls",
+    "J-9": "the east passage is open and fades; clean",
+    "H-9": "the passage at (960, 1120) is open, the tunnel bend joins; clean",
+    "H-10": "both passages in the south are open and fade, the walls run through; clean",
+    "I-10": "the passage at (1088, 1248) is open and fades; clean"
+   },
+   "summary": "The cave reads at once and has the composition of the game map: all ten passages are open, the walls join, and the pits, the raised floor and the one-way drop fit the heights. Only one blemish: a ledge curls into the south way up to the raised floor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/c4",
+   "box": [
+    899,
+    1060,
+    914,
+    1078
+   ],
+   "ids": [
+    "ledge-t0e3f5"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-t0e3f5 curls into the south way up",
+   "text": "The last piece of ledge-t0e3f5, from (903, 1073) to (906, 1075), turns east across the foot of the slope up to the raised floor. The ground is flat there: at y 1074 the heights are -0.9 at x 903 and -0.4 at x 906, so there is no drop to draw. The slope lies between about x 904 and 913, but the drawn opening is only 6 px wide, from 906 to 912, and less with the ink of both lines, so the way up is easy to miss. Right: end ledge-t0e3f5 at about (903, 1073), where its drop ends, so that the slope is open over its true width.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

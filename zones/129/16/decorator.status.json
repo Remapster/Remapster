@@ -1,0 +1,127 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3e41446561ee93f01aa81bd45b6052ee71dafb36",
+    "edges.geojson": "ae904408d24e51b5dd9a868ba907c19dc226d538",
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b9127acefbb569ec8ea7f70ddc597f8517edbc42",
+    "edges.geojson": "ae904408d24e51b5dd9a868ba907c19dc226d538",
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "db1b85ec5bce7c00c287df129fb5f9b92258117e",
+    "edges.geojson": "ae904408d24e51b5dd9a868ba907c19dc226d538",
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg is empty and labels.json has no labels on purpose. The game map draws only the cave wall and the chasm mouths; its only text is the title, which mapgen adds. The data has no water and no exit to another zone, and no change of height with step lines in the texture. T-06: nothing is invented round an arena. Left out: small rocks, flat stones and plants on the cave floor, which the game map does not draw.",
+   "applies_to": {
+    "box": [
+     860,
+     890,
+     1150,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "The shelves beside the chasms have ledges people can only drop over, but no red one-way arrow. The shelves are about 10 to 35 px wide and lead nowhere; even the small arrow is 73 by 26 px, so its head would have no room on the lower level and it would cover shelf, ledge and chasm (E-09).",
+   "applies_to": {
+    "box": [
+     998,
+     1034,
+     1076,
+     1118
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-look-shut",
+   "text": "I looked at both passages in the 3D view of the whole zone: from inside the cave a full rock face stands across the west one (x 896) and the east one (x 1088), and the game map draws both ends closed. The drawing has them open because the brief lists doors there. I could not tell whether the rock faces open. If they do not, the walls should close there and the two context floors go.",
+   "applies_to": {
+    "box": [
+     860,
+     915,
+     1124,
+     1004
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3e41446561ee93f01aa81bd45b6052ee71dafb36",
+    "edges.geojson": "ae904408d24e51b5dd9a868ba907c19dc226d538",
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   },
+   "outputs": {
+    "decor.svg": "1fab87834989b08966748e00b94d6e6b61bd1cf4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 217,
+  "map": 1,
+  "map_id": 0,
+  "projection": {
+    "scale": 1,
+    "off_x": -264,
+    "off_y": -264
+  },
+  "theme": "abyssea",
+  "generator": {
+    "tool": "tools/mapgen (build step 4)",
+    "version": "4",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-28",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "anchor": {
+        "map": [
+          168,
+          155.5
+        ]
+      },
+      "id": "agent:water.ludiwa-spring",
+      "label": {
+        "align": "center",
+        "offset": [
+          -67.5,
+          15
+        ],
+        "text": "Ludiwa Spring",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -15,
+            15
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "type": "water_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "water.ludiwa-spring",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          210,
+          328
+        ]
+      },
+      "id": "agent:water.lake-jaroia",
+      "label": {
+        "align": "center",
+        "offset": [
+          -36.25,
+          -31
+        ],
+        "text": "Lake Jaroia",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "bottom",
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "type": "water_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "water.lake-jaroia",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          208,
+          399
+        ]
+      },
+      "id": "agent:water.memjar-spring",
+      "label": {
+        "align": "center",
+        "offset": [
+          -73,
+          26.75
+        ],
+        "text": "Memjar Spring",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -26.75,
+            26.75
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "type": "water_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "water.memjar-spring",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

@@ -14,28 +14,28 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "orphans": []
   },
   "generated": [
     {
-      "id": "agent:shop.baren-moren",
-      "type": "building",
       "anchor": {
         "map": [
           249.5,
           236.5
         ]
       },
+      "id": "agent:shop.baren-moren",
       "label": {
-        "text": "Baren-Moren\n- Hatter",
+        "align": "center",
         "offset": [
           -52,
           -50
         ],
-        "align": "center"
+        "text": "Baren-Moren\n- Hatter"
       },
       "leader": {
+        "attach": "right",
         "points": [
           [
             -19.5,
@@ -43,9 +43,9 @@
           ]
         ],
         "shape": "straight",
-        "attach": "right",
         "start": "dot"
       },
+      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
@@ -54,28 +54,28 @@
       }
     },
     {
-      "id": "agent:shop.federal-magic-reserve",
-      "type": "building",
       "anchor": {
         "map": [
           233.5,
           233
         ]
       },
+      "id": "agent:shop.federal-magic-reserve",
       "label": {
-        "text": "Federal Magic\nReserve",
+        "align": "center",
         "offset": [
           -15,
           55.5
         ],
-        "align": "center"
+        "text": "Federal Magic\nReserve"
       },
       "leader": {
+        "attach": "top",
         "points": [],
         "shape": "straight",
-        "attach": "top",
         "start": "dot"
       },
+      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
@@ -84,21 +84,20 @@
       }
     },
     {
-      "id": "agent:building.rhinostery",
-      "type": "building",
       "anchor": {
         "map": [
           316,
           250.5
         ]
       },
+      "id": "agent:building.rhinostery",
       "label": {
-        "text": "Rhinostery",
+        "align": "left",
         "offset": [
           19,
           -64.25
         ],
-        "align": "left"
+        "text": "Rhinostery"
       },
       "leader": {
         "points": [
@@ -110,6 +109,7 @@
         "shape": "straight",
         "start": "dot"
       },
+      "type": "building",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
@@ -118,23 +118,23 @@
       }
     },
     {
-      "id": "agent:place.gingerberry-grove",
-      "type": "place",
       "anchor": {
         "map": [
           106,
           261.5
         ]
       },
+      "id": "agent:place.gingerberry-grove",
       "label": {
-        "text": "Gingerberry\nGrove",
+        "align": "center",
         "offset": [
           0,
           0
         ],
-        "align": "center",
+        "text": "Gingerberry\nGrove",
         "valign": "middle"
       },
+      "type": "place",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",

@@ -1,0 +1,18 @@
+usage: svgq add [-h] [-f FILE] [--json] [--after AFTER] [--dry-run] area xml
+
+positional arguments:
+  area             the area group (or flight group) it goes in
+  xml              the element(s), e.g. '<polyline id="wall-400" class="rm-s-
+                   wall_built" points="10,10 20,10"/>'; id="auto" takes the
+                   next free id ("ledge-auto" for a ledge)
+
+options:
+  -h, --help       show this help message and exit
+  -f, --file FILE  an SVG to read (repeatable); default the placed ones
+  --json           print JSON
+  --after AFTER    put it after this element (default: at the end of the
+                   group)
+  --dry-run        print what would be added, write nothing
+
+    svgq add    AREA 'XML' [--after ID] [--dry-run]                       add an element to an area group; id="auto"
+                                                                          gives it the next free id

@@ -1,0 +1,74 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "island",
+   "why": "the whole island in one picture: forest floor, paths, river bed, bridges, ruin and shrine; no floor lies over other floor except under the small bridges",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree canopy and hill sides over the forest floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_ba_hst_fl2_h",
+      "_ba_hst_fl_h",
+      "_bah2_f",
+      "_bah2_s",
+      "_bah2sp_h",
+      "_bah3_m",
+      "_bah3s_h",
+      "_bah4_m",
+      "_bah5_m",
+      "_bah_f2_h",
+      "_bah_f_h",
+      "_bah_s_h",
+      "_bah_sp_h",
+      "_bahp_m",
+      "_bamboo1_h",
+      "_bamboo2_h",
+      "_bamboo3_h"
+     ],
+     "why": "bamboo leaves: on slopes they hang lower than 3 yalms over the ground and still hide it"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1448",
+      "0:1449",
+      "0:1452"
+     ],
+     "why": "the tops of the three dark domes (tama), up to 60 yalms over the ground: nobody can get there"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:590"
+     ],
+     "why": "eventball: a black ball in empty space east of the island, not on the game map"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "en_ya_co",
+      "en_ya_co_u",
+      "en_ya_coi",
+      "en_ya_coi_u",
+      "en_ya_st2",
+      "en_ya_st2_u",
+      "en_ya_st_a",
+      "en_ya_st_a1_u"
+     ],
+     "why": "the hills far round the island (en_ya): the cut leaves only slivers of them, and nobody walks there"
+    }
+   ]
+  }
+ ]
+}

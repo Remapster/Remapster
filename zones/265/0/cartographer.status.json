@@ -1,0 +1,251 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+    "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "big-rocks",
+   "text": "17 big rocks, about 25 px wide and 16 to 20 yalms high, stand on the field at (px): (716, 1077), (876, 1173), (748, 790), (1004, 692), (1004, 756), (780, 885), (1132, 1365), (1132, 1237), (908, 1237), (1260, 693), (972, 1077), (1132, 820), (1132, 948), (1095, 888), (844, 1044), (780, 1236), (1032, 820). The game map draws most of them as brown rocks. They are plain floor in the drawing, without an outline: each needs a rock as a landmark.",
+   "applies_to": {
+    "box": [
+     700,
+     670,
+     1280,
+     1380
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lava-cracks-as-pits",
+   "text": "The lava cracks, brown ridges on the game map, are drawn as pits (data-pit): several yalms deep, no floor to walk on in them. They are drawn a little wider than they are, about 8 px, so that the fill shows between the lines. The seven gaps, each about 17 px wide, are the crossings at the doors (824, 756), (1016, 980), (1112, 1076), (728, 1140), (824, 1204), (968, 1252) and (920, 1364).",
+   "applies_to": {
+    "box": [
+     640,
+     680,
+     1200,
+     1380
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "Five ramps lead along the terrace edges, and the ledge is open there on purpose, with its two ends side by side: (772, 686), (684, 1040), (1160, 985), (1070, 1142) and (869, 1295). The loose ends there are meant. No stairs seen.",
+   "applies_to": {
+    "box": [
+     660,
+     660,
+     1180,
+     1310
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "climbed-terraces-north",
+   "text": "No path in the data reaches the two terraces between the high north-west and the low middle, but the game's climbing markers stand at their edges: (907, 795), (814, 903), (852, 935), (879, 967), (951, 887), (980, 824). I take it that players climb there, so their lines keep full strength (F-03 not used).",
+   "applies_to": {
+    "box": [
+     805,
+     655,
+     1200,
+     1082
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "climbed-canyon",
+   "text": "The low strip in the south-east is reached only by climbing too, markers (1165, 1371) and (1194, 1344). Its lines keep full strength.",
+   "applies_to": {
+    "box": [
+     1128,
+     1160,
+     1226,
+     1430
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "unreached-plateau",
+   "text": "High ground with no path and no climbing marker: its ledge is pale (F-03).",
+   "applies_to": {
+    "box": [
+     1186,
+     1098,
+     1260,
+     1152
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-rock",
+   "text": "The low rock between the two halves of the north-west pond is floor nobody reaches. A small cone with lava stands on it at about (674, 794); the game map draws a brown rock there.",
+   "applies_to": {
+    "box": [
+     644,
+     782,
+     688,
+     822
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-west-spur",
+   "text": "The spur at (680, 675) leads to a basin no path reaches, and rubble lies across its mouth at (678, 693). As on the game map only the start of the way is drawn, open and fading. It is no listed exit: no exit label.",
+   "applies_to": {
+    "box": [
+     668,
+     650,
+     692,
+     698
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ponds",
+   "text": "The floor has a hole for each pond and for the two small pools at (776, 1109) and (937, 1268), along the traced shore. They have no water line of mine.",
+   "applies_to": {
+    "box": [
+     612,
+     655,
+     1100,
+     1336
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-east-dead-end",
+   "text": "The way east at (1330, 818) and the clearing at (1385, 787) are not on the game map. The ground lies flat at the height of the other ways and the data reaches it, so it is drawn.",
+   "applies_to": {
+    "box": [
+     1300,
+     755,
+     1415,
+     828
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hillocks",
+   "text": "Small steep mounds about 12 to 18 px wide, such as (1248, 748), (1181, 950) and (1290, 902), are left as plain floor. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     640,
+     640,
+     1300,
+     1430
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+    "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+   },
+   "outputs": {
+    "drawing.svg": "222522db7dec20ed40183199e4e86a1f8b816891"
+   }
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the halls, tunnels and chambers, with the terraces and log bridges in the halls",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel ceilings, treetops and the cliffs over the halls"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "e_coi"
+     ],
+     "why": "the hilltops over the corners of the halls; the cut leaves scraps of them between the halls"
+    },
+    {
+     "op": "cut",
+     "h": 5,
+     "box": [
+      254.2,
+      237,
+      257.6,
+      238.6
+     ],
+     "why": "ledge over the north tunnel mouth of the middle hall (floor at 1)"
+    },
+    {
+     "op": "cut",
+     "h": 5,
+     "box": [
+      254.6,
+      273.4,
+      257.4,
+      275
+     ],
+     "why": "ledge over the south tunnel mouth of the middle hall (floor at 1)"
+    },
+    {
+     "op": "cut",
+     "h": 5,
+     "box": [
+      237,
+      254.6,
+      238.6,
+      257.4
+     ],
+     "why": "ledge over the west tunnel mouth of the middle hall (floor at 1)"
+    },
+    {
+     "op": "cut",
+     "h": 5,
+     "box": [
+      273.4,
+      254.6,
+      275,
+      257.6
+     ],
+     "why": "ledge over the east tunnel mouth of the middle hall (floor at 1)"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      225.4,
+      254.6,
+      227,
+      257.4
+     ],
+     "why": "ledge over the east tunnel mouth of the west hall (floor at -5)"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      285,
+      254.6,
+      286.6,
+      257.4
+     ],
+     "why": "ledge over the west tunnel mouth of the east hall (floor at -5)"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      254.6,
+      285,
+      257.4,
+      286.6
+     ],
+     "why": "ledge over the north tunnel mouth of the south hall (floor at -5)"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "rogoku_base_h",
+      "_tank_base",
+      "tank_tubo_futa"
+     ],
+     "why": "tops of the jar-shaped cell and of the clay jar: objects standing on the floor"
+    }
+   ]
+  }
+ ]
+}

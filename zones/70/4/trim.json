@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "hall", "why": "the whole map: the entrance hall, the corridor and the east room, all on one floor at height 0",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "notfloor", "box": [240, 238, 290, 280], "h": [1.3, 9], "why": "tops of cornices, pillars, capitals, lamp rails, mantels and things standing on the counter; the only floor is at height 0"},
+           {"op": "cut", "h": 3, "why": "ceilings, beams, cornices and the hanging rail over the rooms and the corridor; one fixed height, since the whole map is one flat floor"}]}]}

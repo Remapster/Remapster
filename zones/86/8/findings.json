@@ -1,0 +1,59 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/8",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:59Z",
+   "reviewed": {
+    "decor.svg": "5296e40e969538fd6ddd659597e86b169aaf7c16",
+    "drawing.svg": "de8e5ca47ce99bb557239a3d5f3e3e288a70740a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d623bd82de2cc769c131e8727eeeb17978739254"
+   },
+   "coverage": {
+    "H-7": "north passage to 86/6 is open and fades out, sides join the walls; clean",
+    "H-8": "walls follow the data; the burrow holes at the east end are rightly walled past. The bulge at (1011, 1069) is missing, see the finding. The 3.2 yalm drop at (979, 1003) is the side of a boulder against the wall, which the game map does not draw; the other drops are short steps in the banks that people walk round. No line needed",
+    "I-8": "north-east and east passages are open and fade out, the rock between them has its shape; clean",
+    "G-9": "west end of the south chamber closed past the two burrow holes, as on the game map; clean",
+    "H-9": "south chamber and south passage to 86/13 follow the data, passage open and fading; the boulder at (982, 1112) has no line on the game map either; clean"
+   },
+   "summary": "The cave is right and easy to read: two chambers and the tunnels between them follow the data and the game map, and all four passages are open and fade out. One small blemish: the south wall of the middle tunnel runs straight past a rock that the game map draws as a bulge."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b4",
+   "box": [
+    998,
+    1062,
+    1020,
+    1076
+   ],
+   "ids": [
+    "wall-tefd85",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south wall misses the bulge of rock at (1011, 1069)",
+   "text": "wall-tefd85 runs nearly straight from (994, 1073) over (1008, 1072) to (1020, 1074). The game map draws a small bulge to the north here, and the height map and texture show the rock grown together with the wall, about 8 px wide, with its foot at about y 1065. It is larger than the nooks W-07 lets go. Right would be a soft bend of the wall round the rock, up to about y 1066 between x 1006 and 1016, with the edge of floor-1 on the same points. The decorator's handoff rock-notch says the same.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

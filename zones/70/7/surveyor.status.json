@@ -1,0 +1,203 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (track 0.989, upper 1.000; all floor 0.982); marked not floor, in none of these shares: 7638.9 m.u.² of reached floor: track.ops[3] 3978.2 (hilltops nobody can reach: the backdrop mountains); track.ops[4] 966.8 (roofs, awnings and window sills of the closed building opposite the grandstand); track.ops[5] 625.6 (ground sheet inside that closed building, behind shut doors); track.ops[6] 1509.5 (ground sheet inside the solid base of the grandstand, closed by its walls); track.ops[7] 383.1 (wall tops, door roofs and canopies of the grandstand); track.ops[8] 175.8 (tree tops); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnel",
+   "text": "The track runs through a rock tunnel here (floor 0, roof about 9 yalm). The track trim cuts the rock away. The game map draws no way here: the track just ends at both mouths. It is a covered way, so the style guide's two dashed sides fit.",
+   "applies_to": {
+    "box": [
+     310,
+     215,
+     392,
+     246
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bridge",
+   "text": "The track trim removes the bridge so that the track under it shows; the upper trim has it (floor 13.5 to 15). It leads from a door in the north rock to a door in the south rock. The game map draws it.",
+   "applies_to": {
+    "box": [
+     171,
+     300,
+     178,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "grandstand",
+   "text": "Two floors, one over the other. The track trim shows the long terrace at 4.5 yalm, with five door niches at its back. The upper trim shows the five boxes (11.5, rising to 14.5) that hang over the back of the terrace. Take the terrace from track and the boxes from upper. The dividing walls between the boxes are cut off, with openings near v 346 to 351. The gold canopies are in no trim; the game map draws five plain panels in this place.",
+   "applies_to": {
+    "box": [
+     182,
+     326,
+     258,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "green-under-buildings",
+   "text": "In the track trim the grass south of the terrace (from v 336) and the grass between v 296.8 and 305.4 north of the track is a ground sheet inside closed buildings. Nobody walks there: do not draw it as floor. The traced lines at v 292 and v 348 are only the ends of that sheet.",
+   "applies_to": {
+    "box": [
+     183,
+     292,
+     257,
+     349
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gold-building",
+   "text": "Closed building the game map fills with gold; its doors are shut. Its roof is in the upper trim, there with the cones and bells of its four round towers cut off. In the track trim its foot shows instead, because its upper wall hangs over a walkable porch (v 305.5 to 308).",
+   "applies_to": {
+    "box": [
+     183,
+     293,
+     257,
+     311
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pits",
+   "text": "Two deep pits, floor about 13 yalm under the track, no water in the data. The game map paints both green. The track hangs over their edge, so a strip of the pit floor (about 134 square map units) shows in no trim; the track has to win there. The preview has no wall line along most of the pits' edge beside the track: a ledge is missing there.",
+   "applies_to": {
+    "box": [
+     355,
+     275,
+     424,
+     347
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "backdrop",
+   "text": "The mountains in the east (sal_back meshes, about 25 to 80 yalm up) are dropped from both trims and marked as not floor: backdrop, not joined to the track's floor, and not on the game map.",
+   "applies_to": {
+    "box": [
+     383,
+     254,
+     505,
+     475
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lake-west",
+   "text": "Water at -22. The land west and south-west of it ends in straight lines where the data ends; those are no walls. The game map draws neither this western land nor its shore.",
+   "applies_to": {
+    "box": [
+     0,
+     128,
+     184,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "box-corridors",
+   "text": "Each of the five boxes has a short corridor south (14.5) that ends in black. The brief lists no exit there. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     188,
+     355,
+     252,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   },
+   "outputs": {
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819"
+   }
+  }
+ ]
+}

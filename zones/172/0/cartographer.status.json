@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d037e3278cc1a16adf0abcb286537ccb85989eef",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "southwest-pool-water",
-   "text": "The game map fills the hollow at the west end of the southwest tunnel green, as water, and the ground falls away there to -13. The cartographer cut it out of the floor, so it shows bare paper until the decorator draws the pool up to the walls. Its edge towards the tunnel, x 1005 to 1010, has no wall line: that edge is the decorator's.",
    "applies_to": {
     "box": [
      985,
@@ -33,6 +49,8 @@
      1452
     ]
    },
+   "id": "southwest-pool-water",
+   "text": "The game map fills the hollow at the west end of the southwest tunnel green, as water, and the ground falls away there to -13. The cartographer cut it out of the floor, so it shows bare paper until the decorator draws the pool up to the walls. Its edge towards the tunnel, x 1005 to 1010, has no wall line: that edge is the decorator's.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "canal-water",
-   "text": "The canal between the two thin shore lines has no floor and waits for its water, which runs on under the bridge (971 to 1013, 859 to 869) and round the brick water work. The canal is open at y 512 and y 1152 on purpose: the data ends there and the game map fades the water out.",
    "applies_to": {
     "box": [
      967,
@@ -52,6 +68,8 @@
      1152
     ]
    },
+   "id": "canal-water",
+   "text": "The canal between the two thin shore lines has no floor and waits for its water, which runs on under the bridge (971 to 1013, 859 to 869) and round the brick water work. The canal is open at y 512 and y 1152 on purpose: the data ends there and the game map fades the water out.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "canal-shore-moved",
-   "text": "At the narrowest spots the shore lines are moved up to 2 px into the water, so that the bank stays visible between its two lines. People can wade there.",
    "applies_to": {
     "box": [
      960,
@@ -71,6 +87,8 @@
      1152
     ]
    },
+   "id": "canal-shore-moved",
+   "text": "At the narrowest spots the shore lines are moved up to 2 px into the water, so that the bank stays visible between its two lines. People can wade there.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "water-work-wheels",
-   "text": "The brick water work is drawn with its two arms, as on the game map. The two wheels in the slots (979 to 985 and 995 to 1001, 781 to 793) and the two beams north of them are no floor in the drawing. The walkable data counts the tops of the wheels as floor. A landmark may show them.",
    "applies_to": {
     "box": [
      976,
@@ -89,6 +105,8 @@
      797
     ]
    },
+   "id": "water-work-wheels",
+   "text": "The brick water work is drawn with its two arms, as on the game map. The two wheels in the slots (979 to 985 and 995 to 1001, 781 to 793) and the two beams north of them are no floor in the drawing. The walkable data counts the tops of the wheels as floor. A landmark may show them.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "water-work-upper-strip",
-   "text": "The south strip of the water work stands 2 yalm above its deck, so a ledge at y 806 closes it off. The data counts its north part as walkable, but no step leads up to it in the height map. The game map draws no line there.",
    "applies_to": {
     "box": [
      978,
@@ -108,7 +124,9 @@
      817
     ]
    },
+   "id": "water-work-upper-strip",
    "meant": true,
+   "text": "The south strip of the water work stands 2 yalm above its deck, so a ledge at y 806 closes it off. The data counts its north part as walkable, but no step leads up to it in the height map. The game map draws no line there.",
    "for": [
     "reviewer"
    ],
@@ -117,26 +135,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-loop-open",
-   "text": "The west way of the small loop is drawn open, as on the game map. Rocks up to 2 yalm high lie across it at y 1334 to 1340, and the walkable data has a gap there: whether people can pass is not certain.",
    "applies_to": {
     "box": [
-     1048,
+     1046,
      1328,
-     1064,
+     1066,
      1344
     ]
    },
+   "id": "small-loop-closed",
+   "text": "The west way of the small loop is closed on purpose, by the remark small-loop-rocks-closed: rocks shut it in the game. It ends from the north at y 1332 and from the south at y 1340, with bare paper and no floor between. The game map draws it open. Both ends are reached by the rest of the loop. This replaces small-loop-open and answers F002.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-28"
   },
   {
-   "id": "rock-pillar-drawn",
-   "text": "The small closed outline in the great chamber is a rock pillar from floor to ceiling, no pit. The game map does not draw it; it is larger than 9 square yalms.",
    "applies_to": {
     "box": [
      1128,
@@ -145,6 +162,8 @@
      1108
     ]
    },
+   "id": "rock-pillar-drawn",
+   "text": "The small closed outline in the great chamber is a rock pillar from floor to ceiling, no pit. The game map does not draw it; it is larger than 9 square yalms.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +173,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chamber-clutter-left-out",
-   "text": "Sheds, crates, the rubble heap and the low rock steps in the great chamber are left out, as on the game map. The traced lines there are not used. The same goes for the shelves in the four cells and the block in the hall at (1059, 792).",
    "applies_to": {
     "box": [
      1047,
@@ -164,6 +181,8 @@
      1193
     ]
    },
+   "id": "chamber-clutter-left-out",
+   "text": "Sheds, crates, the rubble heap and the low rock steps in the great chamber are left out, as on the game map. The traced lines there are not used. The same goes for the shelves in the four cells and the block in the hall at (1059, 792).",
    "for": [
     "decorator",
     "reviewer"
@@ -187,6 +206,22 @@
    },
    "outputs": {
     "drawing.svg": "0de67cb62bb880f7842f0cd62d0e7d798d619851"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d037e3278cc1a16adf0abcb286537ccb85989eef",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   },
+   "outputs": {
+    "drawing.svg": "a143c0350617735c042a0da0ade2e90debd837fe"
    }
   }
  ]

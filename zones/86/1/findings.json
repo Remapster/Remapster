@@ -1,0 +1,103 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:38Z",
+   "reviewed": {
+    "decor.svg": "5296e40e969538fd6ddd659597e86b169aaf7c16",
+    "drawing.svg": "451893ccd01f4742955ba3d35098775b9e46ed84",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9b61dee2b31fbe0f0e356467cb5ecb30a3eda7b2"
+   },
+   "coverage": {
+    "H-7": "the north chamber and its neck follow the rock edge in the heights and texture and the game map's outline; it is open to the south only, nothing missing",
+    "G-8": "the west loop round the rock pillar wall-tef01f is open on all sides, walls join, shape as in the data and on the game map",
+    "H-8": "ledge-1 meets the wall at both ends and stands on the 9 yalm rise, as on the game map; the two bumps in b2 and b4 are the boulders of the wall-boulders handoff; the short drops the tool lists here are rock rims that people walk round",
+    "G-9": "the south-west passage to 86/6 is open, its floor goes on without a seam and fades; the climb is plain sand, a ramp",
+    "I-8": "the upper cave and the hook of rock follow the data; the east passage to 86/2 is open and fades; the short drop at (1091,1067) is a rock rim, not a ledge",
+    "H-9": "door _2e3 at c1 is open: the walls run along both sides of the way and none crosses it, the tool's 'wall through' comes from the door's box reaching into the rock; the rock bulge at (1028,1102) is rightly part of the wall",
+    "I-9": "the south-east tunnel joins the two levels, open at its full width; the texture shows no steps, so plain floor is right"
+   },
+   "summary": "The cave has its true shape: walls, two rock pillars, the ledge and both passages agree with the heights, the texture and the game map. Every part can be reached, the walls join, and nothing the game map draws is missing. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:22Z",
+   "reviewed": {
+    "decor.svg": "de1cc6af19579532c4dc2c95d75214a5e0d0e69e",
+    "drawing.svg": "451893ccd01f4742955ba3d35098775b9e46ed84",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7671fdf97930abf555afa775c1e7e1ed7b793b2f"
+   },
+   "coverage": {
+    "H-7": "unchanged: the north chamber and its neck follow the data, open to the south only",
+    "G-8": "unchanged: the loop round the rock pillar wall-tef01f is open on all sides, the walls join",
+    "H-8": "the red arrow crosses ledge-1 near its middle; its head lies on the lower floor in the west with clear floor all round",
+    "G-9": "unchanged: the south-west passage to 86/6 is open and fades",
+    "I-8": "the arrow's tail stands on the upper floor, clear of the walls and of the hook of rock; the east passage to 86/2 is open and fades",
+    "H-9": "unchanged: door _2e3 is open, no wall crosses the way; the tool's 'wall through' comes from the door's box reaching into the rock",
+    "I-9": "unchanged: the south-east tunnel is open at its full width, a ramp"
+   },
+   "summary": "The cave has its true shape, and the drop at ledge-1 now has its red one-way arrow, pointing west from the upper floor to the lower. The rest of the map is as it was and clean. No new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "One rm-one-way now crosses ledge-1 at (1074, 1055), pointing west: the tail on the upper floor in the east, the head on the lower floor in the west, clear of the walls. It has the small size (65 %), as the tail of the full one would nearly touch the rock wall at (1112, 1056). The jump itself is not checked in the game.",
+     "changed": [
+      "ledge-1.one-way"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One red one-way arrow crosses ledge-1 at (1074,1055): the tail on the higher floor in the east, the head on the lower floor in the west, clear of the walls. The small size is fine, as the tail of the full one would nearly touch the rock at (1112,1056). That people can jump here is not checked in the game."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/d3",
+   "box": [
+    1062,
+    1037,
+    1078,
+    1072
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The drop at ledge-1 has no red arrow",
+   "text": "ledge-1 lies right across the way. The height map falls there from about 0 yalm in the east to about -10 in the west, so people can jump down to the west and not climb back. On 86/10, 86/11, 86/12 and 86/14 every such drop has the red one-way arrow (E-09); here there is none, and the line reads as a wall that closes the way. Right: one rm-one-way across ledge-1 near (1073,1056), the tail on the floor to the east, the head on the floor to the west, clear of the walls.",
+   "status": "fixed"
+  }
+ ]
+}

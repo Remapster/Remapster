@@ -1,0 +1,183 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.989, under-mound 1.000; all floor 0.989); marked not floor, in none of these shares: 7 m.u.² of reached floor: cave.ops[1] 4.3 (top of a rock spire in the south-east rift, nobody can reach it); cave.ops[2] 1.6 (top of a rock spire in the east rift, nobody can reach it); cave.ops[3] 1.1 (top of a rock spire in the north rift, nobody can reach it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "mound-no-bridge",
+   "text": "Piece P5 in brief.md is no bridge and does not cross the floor. It is a round rock mound (0:2504) with a spiral ledge, top about 2 to 4 yalms over the ground, which the data says people can walk on. Its sides reach the ground all round, seen from five sides: there is no way under it. Draw its ledge on the main floor, with no dashed walls below. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     239,
+     242,
+     250,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "under-mound-only-data",
+   "text": "The trim under-mound exists only because the data counts the ground inside the closed mound as floor. Draw nothing from it and drop its wall lines; the trim cave is the map.",
+   "applies_to": {
+    "box": [
+     239,
+     242,
+     250,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rifts",
+   "text": "Three rifts open in the east side of the main chamber: north (244-262, 222-238), east (258-285, 241-256), south-east (258-271, 258-273). They are black chasms, bottoms at -54 and -46 against a chamber floor near -30. walkable.geojson joins parts of their bottoms, such as (262-266, 244-252), to the chamber floor; no way down was seen. The game map draws only short cracks in the wall there. Many wall lines inside the rifts are of the deep rock.",
+   "applies_to": {
+    "box": [
+     244,
+     222,
+     285,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "spire-tops",
+   "text": "The three small loose pieces of floor at (264, 266.7), (270.8, 248.8) and (253.7, 226.4) are tops of rock spires standing in the rifts. Nobody can reach them; marked notfloor. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     252,
+     225,
+     272,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-shelves",
+   "text": "Beside the north and east rifts lie shelves about 3 to 4 yalms under the chamber floor, near (244, 230) and (260, 247). They are ground with plants, with a ledge above and the chasm beyond.",
+   "applies_to": {
+    "box": [
+     242,
+     226,
+     264,
+     253
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-pit",
+   "text": "The dark spot in the north-east tunnel is a small pit, bottom at about -34.4 with the tunnel floor round it higher. It has no wall line in the preview. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     261.5,
+     218.5,
+     265,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "missing-wall-lines",
+   "text": "The preview has no wall line on the east side of the tunnel south of the chamber (250, 266 to 278), on the north side of the two west tunnels near x 208 to 216, and on part of the west side of the north-east tunnel. The rock wall is there: take it from the texture and height maps.",
+   "applies_to": {
+    "box": [
+     208,
+     217,
+     264,
+     295
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The game map closes the five tunnel ends that brief.md lists as passages to other maps, and they are open in the data. The straight ends of the floor there are the cut of the data. The north-east tunnel (260, 214) is a real dead end.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove the ceiling of the cave and, in under-mound only, the rock mound. Nothing the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   },
+   "outputs": {
+    "trim.json": "bf4d5e7adc230a55ac7860de09adeb5d13b245a8"
+   }
+  }
+ ]
+}

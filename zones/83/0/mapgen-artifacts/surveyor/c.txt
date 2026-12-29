@@ -1,0 +1,54 @@
+trim: out/trim.json
+Floor no picture shows: 37 places of 20 m.u.² or more, 13216.9 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+7 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 952,1378 px (box [480, 978, 1248, 1664]): 3619 m.u.², height 58.1 to 80.1, under it nothing; the data says players reach it; marked as not floor
+  at 891,577 px (box [640, 480, 1065, 744]): 938.2 m.u.², height 54.1 to 65.1, under it nothing; the data says players reach it; marked as not floor
+  at 825,1440 px (box [721, 1303, 969, 1519]): 828.9 m.u.², height 62.6 to 73.1, under it nothing; the data says players reach it; marked as not floor
+  at 854,736 px (box [759, 663, 971, 812]): 335.2 m.u.², height 54.1 to 57.1, under it nothing; the data says players reach it; marked as not floor
+  at 768,679 px (box [695, 631, 811, 744]): 183.5 m.u.², height 54.1 to 57.1, under it nothing; the data says players reach it; marked as not floor
+  at 984,1027 px (box [946, 975, 1038, 1065]): 160.4 m.u.², height 58.1 to 64.7, under it nothing; the data says players reach it; marked as not floor
+  at 1394,678 px (box [1376, 672, 1417, 686]): 26.2 m.u.², height 54.1 to 64, under it other floor at -0.9; nobody reaches it, but it crosses from ground to ground; marked as not floor
+30 that nobody reaches, 7125.5 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1153,800 px (box [982, 617, 1343, 919]): 1392.3 m.u.², height -0.9 to 1.3, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1117,982 px (box [864, 937, 1418, 1024]): 1142.9 m.u.², height -0.9 to 1.3, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1000,745 px (box [864, 672, 1111, 823]): 659.7 m.u.², height -0.9 to 1.3, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1478,634 px (box [1427, 576, 1520, 688]): 292.5 m.u.², height -0.9 to -0.5, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1572,573 px (box [1522, 544, 1622, 609]): 241.1 m.u.², height -0.9, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1388,727 px (box [1376, 672, 1431, 799]): 235.8 m.u.², height -0.9 to 1.9, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 775,918 px (box [736, 896, 823, 960]): 187.4 m.u.², height -0.9, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1512,800 px (box [1456, 774, 1554, 824]): 175.8 m.u.², height -0.9, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1029,819 px (box [977, 747, 1095, 880]): 117.6 m.u.², height -0.9 to 0.5, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1160,929 px (box [1050, 871, 1260, 985]): 102.3 m.u.², height -0.9 to 0.5, under it nothing; something is drawn over it (a cave, a room, or trees)
+  smaller, place in px and m.u.²: 1618,675 95.6; 1578,658 85.3; 1393,731 26.6; 1572,654 23.1
+  and 16 more, which are smaller still, marked as not floor or not drawn at all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+field | 12040.4 | 0.0 | 0.9998 | 0.0002 | 0.0000 | 0.0000 | 25782.9
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 12040.4 m.u.² (bare 0.0 left out), visible in a layer 0.9998, in no trim's target 0.0000; by bake {'main': 0.9998}; unreached floor visible in a trim 0.8106
+
+field: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:4258 gia_mo_iwa3_h 0.5 [161.0, 223.0, 162.4, 224.1] floor [31.3, 33.5] surface [38.8, 39.8]
+  0:64 nr_24a_tu_st1 0.2 [234.6, 172.9, 235.5, 173.1] floor [45.9, 47.4] surface [52.6, 53.7]
+  0:201 nr_24a_tu_st1 0.2 [194.6, 180.9, 195.5, 181.1] floor [45.9, 47.4] surface [52.6, 53.7]
+  0:454 nr_24a_tu_st1 0.2 [284.9, 260.5, 285.1, 261.3] floor [53.9, 55.4] surface [60.6, 61.7]
+  0:479 nr_24a_tu_st1 0.2 [220.9, 146.6, 221.1, 147.5] floor [45.9, 47.4] surface [52.6, 53.7]
+  0:6468 kog_lump_h 0.2 [161.3, 223.0, 162.0, 223.7] floor [31.5, 31.8] surface [40.4, 42.8]
+  0:145 nr_tnl_co1 0.1 [130.7, 329.1, 131.7, 332.3] floor [66.7, 68.9] surface [69.4, 71.3]
+  0:180 nr_tnl_co1 0.1 [177.3, 394.7, 180.3, 395.7] floor [58.8, 60.9] surface [61.4, 63.3]
+  0:215 nr_tnl_co1 0.1 [242.7, 137.1, 243.7, 140.3] floor [50.7, 52.9] surface [53.4, 55.3]
+  0:265 nr_24a_tu_st1 0.1 [236.9, 378.8, 237.0, 379.3] floor [61.9, 62.5] surface [68.6, 69.7]
+  0:266 nr_24a_tu_st1 0.1 [266.8, 355.0, 267.3, 355.1] floor [62.0, 62.5] surface [68.6, 69.7]
+  0:330 nr_24a_tu_st1 0.1 [195.0, 362.8, 195.1, 363.3] floor [62.0, 62.5] surface [68.6, 69.7]
+  0:361 nr_24a_tu_st1 0.1 [188.9, 330.8, 189.0, 331.3] floor [61.9, 62.5] surface [68.6, 69.7]
+  0:393 nr_tnl_co1 0.1 [185.3, 114.7, 188.3, 115.7] floor [50.8, 52.9] surface [53.4, 55.3]
+  0:447 nr_24a_tu_st1 0.1 [180.6, 372.9, 181.2, 373.0] floor [61.9, 62.5] surface [68.6, 69.7]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  field.ops[5] | box [120, 110, 360, 232] h [54, 95] | 1461.3 | north: hilltops at 55 and 63 yalms above the cliffs; the ways and tunnels stay under 54
+  field.ops[6] | box [120, 232, 360, 304] h [58, 95] | 744.9 | middle: hilltops at 63 and 71 yalms above the cliffs; the ways stay under 58
+  field.ops[7] | box [143, 304, 340, 420] h [62.5, 95] | 3410.0 | south: hilltops at 64 and 71 yalms above the cliffs; the ways and tunnels stay under 62.5
+  field.ops[8] | box [120, 304, 143, 340] h [69.5, 95] | 85.9 | south-west: hilltops above the tunnel to Jugner Forest [S], which itself climbs to 69
+  field.ops[9] | box [120, 340, 143, 420] h [62.5, 95] | 381.9 | south: hilltops at 64 and 71 yalms above the cliffs; the ways and tunnels stay under 62.5
+passed (each layer and all floor at least 0.98): True
+cover run 7 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 7` brings it back); this text is in scratch/cover-history/007/cover.txt: read or grep it there rather than run cover again

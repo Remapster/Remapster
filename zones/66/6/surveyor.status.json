@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caves 0.989; all floor 0.989); marked not floor, in none of these shares: 216 m.u.² of reached floor: caves.ops[1] 62 (south-west hall: overgrown rock shelves in the cliff, about 8 yalm over the terrace (5 to 6), with no way up); caves.ops[2] 62 (north hall: the same rock shelves, about 8 yalm over the terrace (14 to 15)); caves.ops[3] 54.3 (east hall: the same rock shelves, about 8 yalm over the terrace (-1 to 0)); caves.ops[4] 26.3 (east hall, north part: the same rock shelves); caves.ops[5] 2.7 (the top of the hanging kettle in the tunnel and of the rock wall behind it); caves.ops[8] 8.6 (the lintels and beams of the four door frames, 3 to 9 yalm over the tunnel floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "footbridges",
+   "text": "26 short wooden footbridges (8 in the south-west hall, 8 in the north hall, 10 in the east hall), each about 8 yalm long and 2 to 3 wide, join the corner terraces to the side terraces, about 4 yalm over a low gap that belongs to the hall floor. The trim keeps them, since people walk over them; the floor under each is the red patch in the cover and runs on at both sides. In the texture they are the short brown planks. They are not in the brief's list of upper-level pieces. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces",
+   "text": "Each hall has a floor and, along its cliff, terraces about 8 yalm higher (floor to terrace: south-west -3 to 5, north 6 to 14, east -9 to -1). The lines inside the halls are the drops at the terrace edges. In the middle of the south side one terrace runs down to the floor as a ramp. The wall preview leaves gaps in these edges.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-shelves",
+   "text": "Overgrown rock shelves in the cliffs round the halls, about 8 yalm over the terraces, are marked as no floor and cut away: I saw no way up to them. walkable.geojson and walkable.floor-L0.png still show them as floor, as bulges past the terrace edge, and the level 1 pieces P34, P35 and P36 are of the same kind. Follow the texture and height maps for the outline of the halls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doors-open",
+   "text": "The four closed doors with their frames are removed, so the tunnel looks open there. At _1uh (992, 1088 px) the way goes on within this map: leave it open, at the width of the door. The other three (_1uc, _1ug, _1uu) are passages to other maps. The wall preview still has a line across the mouth at _1uc (928, 1216 px); it must be open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The straight tunnel ends at (1022, 673), (1278, 928) and (1086, 1248) px are open passages. The rounded ends at about (1036, 800), (1036, 1120), (888, 1184), (1248, 1034) and (1012, 1248) px are dead ends of rock in this map's data, with no passage in the brief.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "kettle",
+   "text": "In the tunnel at (929, 980) px a kettle hangs on a stand between two ornate posts. The trim removes the kettle, since it hid the floor. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     228,
+     243,
+     235,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape that the game map draws: only tunnel ceilings, trees, cliffs, doors and the kettle go.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   },
+   "outputs": {
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c"
+   }
+  }
+ ]
+}

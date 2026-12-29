@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "42e2acd523d9c9b2b5e9739e56fce00d33d1d6b9",
+    "edges.geojson": "adc0c2d4a79402d914b3321bc9fdbab265e87b40",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0db432541c6d3a4abd494fae7d07a1ff5893032e",
+    "trim.json": "839bf1dbe810200a0ecdc044d014bb1379636b55",
+    "walkable.geojson": "58e7ec32bfd46793377b8cc65f8bf636a660f714"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty-on-purpose",
+   "text": "decor.svg and labels.json are empty on purpose. The game map shows only the rim and two pillars: no water, no landmark, no name but the title, which mapgen adds. The brief lists no exits. A battlefield shows only the scenery its game map draws (T-06).",
+   "applies_to": {
+    "box": [
+     908,
+     956,
+     1076,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "flowers-and-rocks-left-out",
+   "text": "The texture shows clumps of low flowers and small flat rocks on the sand. The game map draws none of them, and a dungeon has no stencils of the open land (L-09), so they are left out. The slopes in the floor have no lines across them in the texture: they are ramps, so there are no stairs (F-08).",
+   "applies_to": {
+    "box": [
+     908,
+     956,
+     1076,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-look-shut",
+   "text": "In this map's own 3D view rock stands behind both passages, north at (1056, 960) and east at (1024, 1120), and the game map closes both with a line. The brief lists both as doors to maps 8 and 14, so the floorplan leaves them open. I added no mark or name there (E-04, R-07).",
+   "applies_to": {
+    "box": [
+     1000,
+     924,
+     1076,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "42e2acd523d9c9b2b5e9739e56fce00d33d1d6b9",
+    "edges.geojson": "adc0c2d4a79402d914b3321bc9fdbab265e87b40",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0db432541c6d3a4abd494fae7d07a1ff5893032e",
+    "trim.json": "839bf1dbe810200a0ecdc044d014bb1379636b55",
+    "walkable.geojson": "58e7ec32bfd46793377b8cc65f8bf636a660f714"
+   },
+   "outputs": {
+    "decor.svg": "183a24c8464f2cb57efe1bbd5cda7b1f9f76453c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

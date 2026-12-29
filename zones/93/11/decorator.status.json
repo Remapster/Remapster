@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "33dad6678b83fb7ca4584e6edce2c1ef9e21743c",
+    "edges.geojson": "0ec2f08700bc2f68d46fa74c0d54fea4776cbc56",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b5210a86979cf1a3ec8bbafee1c423534728b4b6",
+    "edges.geojson": "0ec2f08700bc2f68d46fa74c0d54fea4776cbc56",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-tongue-end",
+   "text": "The pool's tongue has no wall across its north end, on purpose: the game map lets the green fade out there. It ends in a plain rounded edge at about y 913, 6 px past the end of the measured water at y 919, as the game map shows green that far and the cartographer's two lines run to y 914.",
+   "applies_to": {
+    "box": [
+     1015,
+     908,
+     1034,
+     924
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints only the title, the map has no exits to other zones, and nothing on a map says which map a passage leads to (E-04).",
+   "applies_to": {
+    "box": [
+     900,
+     900,
+     1150,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "scenery-left-out",
+   "text": "The rubble heap, the boulders and the wooden scaffold in the cavern are not drawn. The game map shows none of them, and an arena gets no scenery the game map does not draw (T-06).",
+   "applies_to": {
+    "box": [
+     990,
+     955,
+     1060,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "33dad6678b83fb7ca4584e6edce2c1ef9e21743c",
+    "edges.geojson": "0ec2f08700bc2f68d46fa74c0d54fea4776cbc56",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   },
+   "outputs": {
+    "decor.svg": "dfe2cc4e375ec4d9c93b1b02f8702f4867310999",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

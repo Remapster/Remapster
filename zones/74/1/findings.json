@@ -1,0 +1,398 @@
+{
+ "format": "remapster-findings/2",
+ "map": "74/1",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:11Z",
+   "reviewed": {
+    "decor.svg": "88531f60960d6cbb59c7c35001d29692f52967ce",
+    "drawing.svg": "ddfd6132d7dbe6912bceeb2817bde81407a361d0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c2fb27115db159b9732f173ac33e7fde07962e1f"
+   },
+   "coverage": {
+    "G-6": "west half of the north corridor: its end is a closed wall as on the game map, corner joined",
+    "H-6": "east half of the same corridor end, closed and joined; low floor a shade darker",
+    "F-7": "north-west hall, two doorways at true width, stairs to the east and south; walls join",
+    "G-7": "hall, stairs, L-shaped way to the teleporter hall and three door frames of the north corridor, all open; the drops listed at the corridor columns are their round feet, no line needed",
+    "F-8": "hall with its centre column, stairs to the east; dummy door of the teleporter hall is closed wall as handed on",
+    "G-8": "hall at (896, 1024) open on all four true doorways, dummy door shut, walls join",
+    "H-7": "hall with centre column (one of four drawn, see the finding), door frames of the north corridor open, walls join; the 1.4 yalm drops listed here are the round feet of corridor columns, which need no line",
+    "I-7": "north-east hall with two true doorways, stairs west and south, closed elsewhere",
+    "H-8": "hall at (1024, 1024) open north and south only, as on the game map; corridor corner joined",
+    "I-8": "L-shaped way joins teleporter hall and east hall, both doorways open",
+    "F-9": "south-west hall, L-shaped way to the teleporter hall and stairs south, all doorways open",
+    "G-9": "hall at (896, 1152) open on three sides as on the game map, west side closed, walls join",
+    "F-10": "corner hall with stairs north and east, walls join",
+    "G-10": "hall with centre column, doorways north and west open, walls join",
+    "H-9": "hall at (1024, 1152) open north, west and east, south closed as on the game map; walls join",
+    "I-9": "east hall with centre column, stairs west and south, dummy door drawn as wall",
+    "H-10": "L-shaped way to the teleporter hall open at both ends, stairs east, walls join",
+    "I-10": "corner hall with stairs north and west, walls join, nothing in the way"
+   },
+   "summary": "The map has the layout of the game map: every hall, corridor and turn is there, all five doors are open, and the walls join. Stairs and teleporters add what the game map leaves out. Only a small inconsistency in the hall columns is left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:22Z",
+   "reviewed": {
+    "decor.svg": "602dd0df33e3d41446e10d5f80528fc5e58f5350",
+    "drawing.svg": "10faefbc0e498f6b09972deed0d33cb26ba061ab",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "12f9a5af06fe8a255b3a699b1a07a878c17a8b20"
+   },
+   "coverage": {
+    "G-6": "unchanged: the corridor end is a closed wall as on the game map",
+    "H-6": "unchanged: closed corridor end, corners joined",
+    "F-7": "plain hall, stairs as before; teleporter now a square with disc and corner posts, clear of the walls",
+    "G-7": "wide column drawn as a circle; the two corridor doorways are now necks like the rest, open",
+    "F-8": "plain column is a light circle, the octagon wall is gone and the floor closed",
+    "G-8": "wide column drawn as a circle, all four doorways open; third corridor neck joins its walls",
+    "H-7": "octagon wall replaced by a light circle, floor closed; the two corridor necks are open and join",
+    "I-7": "plain hall without a column, stairs and doorways as before; teleporter with its posts is clear of the walls",
+    "H-8": "wide column drawn as a circle, third corridor neck open, walls join",
+    "I-8": "wide column drawn as a circle, L-shaped way open at both ends",
+    "F-9": "wide column drawn as a circle, L-shaped way and south stairs open",
+    "G-9": "wide column drawn as a circle, three doorways open, walls join; teleporter posts in place",
+    "F-10": "plain hall without a column, stairs north and east, walls join",
+    "G-10": "plain column is a light circle, octagon wall gone and floor closed",
+    "H-9": "wide column drawn as a circle, doorways north, west and east open; teleporter posts in place",
+    "I-9": "plain column is a light circle, octagon wall gone and floor closed, stairs as before",
+    "H-10": "wide column drawn as a circle, L-shaped way open at both ends",
+    "I-10": "plain hall without a column, as in 3D; stairs north and west, walls join"
+   },
+   "summary": "All five open findings are fixed and nothing new is wrong. The layout is that of the game map, every hall and corridor can be reached, and teleporters, columns and doorways each have one drawing throughout the map."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/c2",
+   "box": [
+    1019,
+    891,
+    1029,
+    901
+   ],
+   "ids": [
+    "wall-ta46e2",
+    "wall-td0bf3",
+    "wall-t404e4",
+    "wall-t2ac73"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Centre columns are drawn in four halls and left out in eight like them",
+   "text": "The small rings wall-ta46e2 (1024, 896), wall-td0bf3 (768, 1024), wall-t404e4 (1152, 1152) and wall-t2ac73 (896, 1280) are columns. In 3D the halls at (896, 896), (1024, 1024) and (1024, 1152) have a column up to the ceiling in the same place, on a wider round base with more posts round it, and they have no ring; the decorator's handoff column-bases names eight such halls. So a player reads the four rings as something special, or as a small hole. The game map draws no column in any hall. Right: take out these four outlines and leave plain floor there, so that all twelve halls look alike. They are only just over the 9 square yalms of W-08, and nobody loses a way by it. Also in: F-8, I-9, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four outlines are out and the floor is closed there. All halls are plain floor in the middle.",
+     "changed": [
+      "wall-ta46e2",
+      "wall-td0bf3",
+      "wall-t404e4",
+      "wall-t2ac73",
+      "floor-2",
+      "floor-3",
+      "floor-4",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four octagon walls are gone and the floor is closed. All twelve halls with a centre column now show it as a light circle, drawn by the decorator as F003 asks, so none stands out."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All four platforms are now the high kind as the finding describes it for 74/5: a 20 by 20 px square, a circle of r 5 and four ink dots of r 3 at the corners. I followed the text, as 74/5 itself is not in my folder.",
+     "changed": [
+      "teleporter-nw-base",
+      "teleporter-nw-pad",
+      "teleporter-nw-post-1",
+      "teleporter-nw-post-2",
+      "teleporter-nw-post-3",
+      "teleporter-nw-post-4",
+      "teleporter-ne-base",
+      "teleporter-ne-pad",
+      "teleporter-ne-post-1",
+      "teleporter-ne-post-2",
+      "teleporter-ne-post-3",
+      "teleporter-ne-post-4",
+      "teleporter-sw-base",
+      "teleporter-sw-pad",
+      "teleporter-sw-post-1",
+      "teleporter-sw-post-2",
+      "teleporter-sw-post-3",
+      "teleporter-sw-post-4",
+      "teleporter-se-base",
+      "teleporter-se-pad",
+      "teleporter-se-post-1",
+      "teleporter-se-post-2",
+      "teleporter-se-post-3",
+      "teleporter-se-post-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four teleporters are the high kind as the text describes it: a 20 by 20 px square, a disc of r 5 and four dark posts of r 3 at the corners. In 3D the one at (1088, 1216) has a thick post at each corner."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    822,
+    950,
+    1098,
+    1226
+   ],
+   "ids": [
+    "teleporter-nw-base",
+    "teleporter-nw-pad",
+    "teleporter-ne-base",
+    "teleporter-ne-pad",
+    "teleporter-sw-base",
+    "teleporter-sw-pad",
+    "teleporter-se-base",
+    "teleporter-se-pad"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Platforms with the blue disc are drawn otherwise than on the other maps",
+   "text": "The four platforms at (832, 960), (1088, 960), (832, 1216), (1088, 1216) are octagons with a circle. The same platform is a square with a circle on 74/4, 74/5 and 74/6, two rings on 74/7, and not drawn on 74/2 and 74/3. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). All four here have posts: the 3D view shows a thick round post at each corner. Also in: I-8, G-10, I-10.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The eight wide columns are circles of r 6, the four plain ones circles of r 4, all rm-f-paper rm-s-decoration. The cartographer's octagons are gone from the drawing, so nothing is drawn twice.",
+     "changed": [
+      "column-896-896",
+      "column-896-1024",
+      "column-1024-1024",
+      "column-1152-1024",
+      "column-768-1152",
+      "column-896-1152",
+      "column-1024-1152",
+      "column-1024-1280",
+      "column-1024-896",
+      "column-768-1024",
+      "column-1152-1152",
+      "column-896-1280"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Eight circles of r 6 and four of r 4 stand at the places named, with paper inside. The four halls without one have no column in 3D."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    762,
+    890,
+    1158,
+    1286
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "Columns in the middle of the chambers are missing",
+   "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Here eight wide ones are missing, at (896, 896), (896, 1024), (1024, 1024), (1152, 1024), (768, 1152), (896, 1152), (1024, 1152), (1024, 1280). The four plain ones, at (1024, 896), (768, 1024), (1152, 1152), (896, 1280), are the cartographer's small octagons today; that role is asked to take them out, so draw them as circles of r 4. Also in: G-8, H-8, I-8, F-9, G-9, H-9, H-10.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four walls are out and the floor under them is closed. The handoff centre-columns gives the decorator the four spots.",
+     "changed": [
+      "wall-ta46e2",
+      "wall-td0bf3",
+      "wall-t404e4",
+      "wall-t2ac73",
+      "floor-2",
+      "floor-3",
+      "floor-4",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four walls are out and the floor under them is closed; light circles stand there instead."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    762,
+    890,
+    1158,
+    1286
+   ],
+   "ids": [
+    "wall-ta46e2",
+    "wall-td0bf3",
+    "wall-t404e4",
+    "wall-t2ac73"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Four columns are drawn as small dark octagon walls",
+   "text": "At (1024, 896), (768, 1024), (1152, 1152), (896, 1280) a plain column is a closed wall of 6 px, which reads as a black dot. 74/5 has the same column at (960, 896) as a light circle by the decorator (Z-01). Take out these four walls and close the floor under them; the decorator is asked to draw the columns. Also in: F-8, I-9, G-10.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The three doorways are now necks 5 px long and 9 px from line to line, like the one at (896, 1056), and open. The stubs wall-2 to wall-7 are gone; the necks are part of wall-1.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three doorways of the north corridor are short necks like the one at (896, 1056). They are open and join the corridor walls, and the stubs are gone."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    948,
+    857,
+    972,
+    999
+   ],
+   "ids": [
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Three doorways of the north corridor are gaps in one line",
+   "text": "At (960, 864), (960, 928) and (960, 992) the doorway is two stubs across the corridor, while every other doorway of this map is a short neck about 5 px long, as on 74/4, 74/5 and 74/6 (Z-01). The texture shows the same neck at these three. Draw them like the one at (896, 1056), and keep the openings. Also in: H-8.",
+   "status": "fixed"
+  }
+ ]
+}

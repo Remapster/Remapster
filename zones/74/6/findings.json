@@ -1,0 +1,110 @@
+{
+ "format": "remapster-findings/2",
+ "map": "74/6",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:12Z",
+   "reviewed": {
+    "decor.svg": "6b860688a000240254eebd9583779f72cc322ae1",
+    "drawing.svg": "b74ecd3d96095489a51ccec170cfa4743bec05a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d0997f6429aaa1ba7c1ef29b8ec2d89b8ce51333"
+   },
+   "coverage": {
+    "H-6": "north hall sits on the data, closed all round but for the narrow doorway to the south; the platform with its ring has its true place and size; the low posts round it need no line (W-05)",
+    "G-7": "west hall and its pillar sit on the data; the doorway east is narrow and open, the niches are rightly left out",
+    "H-7": "north corridor, great hall and its platform and pillars match heights and texture; no wall across a way; the drops the tool lists here are the feet of the small pillars along the walls, no ledges",
+    "G-8": "the short west corridor is closed at the sham door as on the game map; the corners join cleanly at 16x",
+    "H-8": "south half of the great hall: walls join, the four pillars stand clear, floor even; the listed drops are pillar feet here too, and the dark grille is level floor",
+    "I-7": "the short east corridor is closed at the sham door as on the game map; corners clean, nothing behind it",
+    "I-8": "east hall and its pillar sit on the data; the doorway west is narrow (R-06) and open, the walls beside it join"
+   },
+   "summary": "A small, closed set of halls that matches the data and the game map: one great hall, three square halls behind narrow doorways and two dead-end corridors. All ways are open, the walls join and the floor is even. No finding."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:21Z",
+   "reviewed": {
+    "decor.svg": "f6635a92de1fbaffc75f860a6aa3eb7850b1ddf3",
+    "drawing.svg": "b74ecd3d96095489a51ccec170cfa4743bec05a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "72adf3ba115b377a1fda69cd1d5bcd1fae61160e"
+   },
+   "coverage": {
+    "H-6": "the four posts stand on the corners of the platform where the heights have them, clear of the disc; hall and doorway unchanged and clean",
+    "G-7": "unchanged: west hall and pillar on the data, doorway east open",
+    "H-7": "the disc of platform-great has the lighter line and sits in the middle; pillars and walls unchanged, the listed drops are pillar feet",
+    "G-8": "unchanged: short west corridor closed as on the game map, corners join",
+    "H-8": "unchanged: south half of the great hall, four pillars clear, walls join, floor even",
+    "I-7": "unchanged: short east corridor closed as on the game map, nothing behind it",
+    "I-8": "unchanged: east hall and pillar on the data, doorway west narrow and open"
+   },
+   "summary": "The halls are as before: closed, true to the data and the game map, all ways open. The north platform now has its four corner posts and both discs the lighter line, so F001 is fixed. No new finding."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Four dots of r 3, rm-f-ink, stand at the corners of the north platform, at the places you gave. Both discs are now rm-f-paper rm-s-decoration with r 5. One correction: platform-great does have a post at each corner, at about (1017, 921), (1031, 921), (1031, 935) and (1017, 935), but they are slim, about 1.6 px wide against 4 to 5 px on the north platform. I left them out as too small to draw.",
+     "changed": [
+      "platform-north-post-1",
+      "platform-north-post-2",
+      "platform-north-post-3",
+      "platform-north-post-4",
+      "platform-north-disc",
+      "platform-great-disc"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "platform-north-post-1 to -4 stand at the corners, on the posts of the height map, and both discs are paper with the decoration line, r 5. Leaving out the posts of platform-great is right: the height map shows them only about 2 px wide."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    1014,
+    790,
+    1034,
+    938
+   ],
+   "ids": [
+    "platform-north",
+    "platform-north-disc",
+    "platform-great-disc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "North platform lacks its posts, and both discs have the dark line",
+   "text": "In the 3D view the platform at (1024, 800) has a thick round post at each corner, like the one in the middle of 74/5 (centre-hall.pillar-1 to -4) and two on 74/4; here it looks the same as platform-great, which has none. Add four dots of r 3, rm-f-ink, at (1016, 792), (1032, 792), (1032, 808) and (1016, 808). Both discs are rm-s-building with r 6; on 74/5 they are rm-f-paper rm-s-decoration with r 5. Also in: H-7.",
+   "status": "fixed"
+  }
+ ]
+}

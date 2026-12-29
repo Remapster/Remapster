@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "767c0815e403606246613c9f8f841b52385b506d",
+    "edges.geojson": "6f04049cbb9221b9a5ebcf98405c0544cabd7a7b",
+    "features.geojson": "a6ad64e59f3d04db94e7a12d81d08a2298b0c08f",
+    "frame.json": "660a825e14a560e12d045d9d7be5a25bf8bfdd9a",
+    "trim.json": "d2b582cf37026048b1fcdd52b9f17824755434d0",
+    "walkable.geojson": "d48a7c0863cf051971349423dc2937ca9805f06d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map shows only the outline of the cave: no water, landmark, gold building or name inside it. The brief lists no water, no room and no exit to another zone. All five ways are passages to other maps of this zone, and they get no label (E-04).",
+   "applies_to": {
+    "box": [
+     860,
+     924,
+     1206,
+     1188
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-plain",
+   "text": "The west and south ramps of the plateau have no stair lines on purpose: texture and 3D view show smooth slopes without steps (F-08).",
+   "applies_to": {
+    "box": [
+     968,
+     1024,
+     1072,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plateau-no-arrows",
+   "text": "The plateau's edge has no red one-way arrow (E-09). The data has a drop of about 3 to 4.5 yalm there, but nothing in this folder says whether players can jump down it, and both ramps lead up and down. If the editors want arrows, the north edge near 1010,1027 and the south-west edge near 1010,1072 are the places.",
+   "applies_to": {
+    "box": [
+     968,
+     1024,
+     1072,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plants-left-out",
+   "text": "The small cacti, grass tufts and grey stone patches on the cave floor are left out on purpose: the game map does not draw them, and an arena shows only the scenery the game map draws (T-06).",
+   "applies_to": {
+    "box": [
+     934,
+     960,
+     1206,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "767c0815e403606246613c9f8f841b52385b506d",
+    "edges.geojson": "6f04049cbb9221b9a5ebcf98405c0544cabd7a7b",
+    "features.geojson": "a6ad64e59f3d04db94e7a12d81d08a2298b0c08f",
+    "frame.json": "660a825e14a560e12d045d9d7be5a25bf8bfdd9a",
+    "trim.json": "d2b582cf37026048b1fcdd52b9f17824755434d0",
+    "walkable.geojson": "d48a7c0863cf051971349423dc2937ca9805f06d"
+   },
+   "outputs": {
+    "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

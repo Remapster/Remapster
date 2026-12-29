@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (tunnels 0.988; all floor 0.988); marked not floor, in none of these shares: 28.8 m.u.² of reached floor: tunnels.ops[1] 28.8 (the flank of the ice pillar in the east chamber: a cone of ice up to the ceiling, no bridge (piece P2)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+    "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+    "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ice-pillar",
+   "text": "The white cone is a pillar of ice from the floor to the ceiling. People walk round it. The brief lists its flank as piece P2, a bridge that crosses the floor: it is none, so draw no bar in floor-L1 and no line for it in walls-hidden. The game map does not draw the pillar.",
+   "applies_to": {
+    "box": [
+     317,
+     286,
+     324,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "The white hole in the floor is the core of a rock pillar, with no floor inside. The wall preview has no line round it, and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     307,
+     288,
+     311,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frozen-pool",
+   "text": "The pale blue sheet with a dark grid is ice, a frozen pool people walk on. It is floor, not water. The paler blue patches elsewhere are frost on the floor.",
+   "applies_to": {
+    "box": [
+     324,
+     282,
+     333,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-doorways",
+   "text": "The bright white pieces across the tunnels are doorways of ice, ten in all, cut 3 yalms over the floor. They are openings with floor running through, the small level 1 pieces on them are the ice itself and no bridges. Their flared ends stick out past the tunnel walls: do not follow them as walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ends",
+   "text": "Six ends of the floor are cuts in the data where the way goes on to another map, seen in the whole zone: west at (200,264) and (200,296), north at (272,256) and (304,271), east at (344,280), south at (320,304). The wall preview puts a line across all or part of the ends at (200,264), (304,271) and (320,304): leave those open. The game map closes all of these ends with a wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-ends",
+   "text": "The three thin tunnels in the north, ending at (192,215), (208,216) and (256,215), are real dead ends in rock, closed on the game map too. No way goes on there in the whole zone.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gap",
+   "text": "The wall preview leaves a gap in the south wall of this chamber, about x 260 to 266 at y 268. The wall is whole there in the picture.",
+   "applies_to": {
+    "box": [
+     259,
+     266,
+     268,
+     270
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only the rock ceiling, hanging icicles and the tops of the doorways and pillars. It removes no shape the game map draws.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+    "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+    "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+   },
+   "outputs": {
+    "trim.json": "cb15514219a36bf11dce92404e834de58144def1"
+   }
+  }
+ ]
+}

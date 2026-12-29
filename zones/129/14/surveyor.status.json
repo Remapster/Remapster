@@ -1,0 +1,162 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.987; all floor 0.983); marked not floor, in none of these shares: 22 m.u.² of reached floor: cave.ops[1] 12.3 (tops of five free-standing rock pillars in the chasms; nobody can reach them); cave.ops[2] 9.7 (tops of two standing rocks on the chamber floors (the balanced rock at 254.8 256.6, the rock at 257.6 302)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8b45a515004cb4506a05921e94c7ede8374c8c9f",
+    "frame.json": "83a764082856ca7103733a6415730d194438fadc",
+    "walkable.geojson": "3bbc1f1a3ef35487ce05c6446f8756d3618ba7ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasms",
+   "text": "Five chasms cut into the chambers: two in the narrow part of the south hall, two in its south wall, one at the southeast of the northeast chamber. Their bottoms lie at -16 or -24 yalm, the chamber floor at about 0. The walkable data runs the chamber floor and parts of the chasm bottoms together as one piece at level 0, so walkable.geojson shows no edge there. The edge is in the height map. The game map draws the chasms only as short cracks running out from the rim, not as floor.",
+   "applies_to": {
+    "box": [
+     235,
+     256,
+     278,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-ledges",
+   "text": "Beside the chasms in the south hall the ground steps down to shallow shelves, down to about -4 yalm. They are real ground, and the small loops in the wall lines there are their rims.",
+   "applies_to": {
+    "box": [
+     247,
+     291,
+     270,
+     312
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Five free-standing rock pillars stand in the chasms, at (264, 266.7), (245.2, 312), (263.2, 319), (269.7, 290.4) and (242.2, 301.7). Nobody can reach their tops, so they are marked as no floor. The walkable data still lists them as small round pieces of level 0. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     240,
+     264,
+     272,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "standing-rocks",
+   "text": "A balanced rock about 10 yalm high stands in the northeast chamber at (254.8, 256.6), and a rock column in the south hall at (257.6, 302). The cut takes off their upper parts, so the pictures show only their feet. Their tops are marked as no floor; the walkable data lists them as level 1. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     252,
+     255,
+     259,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-nook",
+   "text": "The third small piece of level 1, 3.6 square yalm at (234.2, 290.7), is a nook in the slope of the west wall and not a storey. The map has one storey.",
+   "applies_to": {
+    "box": [
+     233,
+     289,
+     235,
+     292
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-wall-gap",
+   "text": "The south side of the arched tunnel between the two north chambers has no wall line in its middle. The wall is there: follow the edge of the floor.",
+   "applies_to": {
+    "box": [
+     234,
+     247,
+     249,
+     253
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "four-passages",
+   "text": "The four tunnel ends are passages to other maps of the zone, open at the straight cut: (208, 264) to 129/9, (256, 232) to 129/10, (272, 280) to 129/10, (280, 320) to 129/15. The game map draws them as rounded closed ends.",
+   "applies_to": {
+    "box": [
+     208,
+     229,
+     283,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8b45a515004cb4506a05921e94c7ede8374c8c9f",
+    "frame.json": "83a764082856ca7103733a6415730d194438fadc",
+    "walkable.geojson": "3bbc1f1a3ef35487ce05c6446f8756d3618ba7ce"
+   },
+   "outputs": {
+    "trim.json": "46482f6b23585f052af3f32ac687ac175e8584ad"
+   }
+  }
+ ]
+}

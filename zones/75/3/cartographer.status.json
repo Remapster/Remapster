@@ -1,0 +1,351 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "432a24bd04416f70847185e65a24b74e95f8801c",
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "trim.json": "f569419e6783c5bc3e716dddda9de0344b6c2321",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "432a24bd04416f70847185e65a24b74e95f8801c",
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "trim.json": "f569419e6783c5bc3e716dddda9de0344b6c2321",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-island",
+   "text": "The map has no exit and no passage, so svgq.py reach finds the whole floor as one island. All of it hangs together through the openings; players come and go by teleporter.",
+   "applies_to": {
+    "box": [
+     768,
+     704,
+     1280,
+     1312
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-openings",
+   "text": "Every opening between a corridor and a chamber is 8 px, the width of the door (5 yalm), where the game map draws it as wide as the corridor (R-06 on the dungeon page). The openings that have no door in the brief have the same doorway in the data and the same width here.",
+   "applies_to": {
+    "box": [
+     768,
+     704,
+     1280,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "thin-door-walls",
+   "text": "The wall at a doorway is about 6 px thick in the data. It is drawn as one line: on the chamber's side where the way leads into a chamber, in the middle where it joins two corridors. So the doors _23n, _23o, _23m and _23p lie 3 px beside their opening, and svgq.py doors reports \"no line\" for these four. They are open.",
+   "applies_to": {
+    "box": [
+     768,
+     704,
+     1280,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blind-doors",
+   "text": "The short stubs past the chamber walls in the texture map are closed door shapes with nothing behind. The wall is closed there on purpose, as on the game map.",
+   "applies_to": {
+    "box": [
+     768,
+     704,
+     1280,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "columns-left-out",
+   "text": "The free-standing columns (about 6 px thick, in the middle of the four halls and of four chambers) have no line: they are under 9 square yalms, and the game map draws none. The same goes for the column feet along the walls, which are what svgq.py finish lists as drops.",
+   "applies_to": {
+    "box": [
+     768,
+     704,
+     1280,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "raised-beds",
+   "text": "Each of the four halls has four low three-cornered platforms with columns round its middle, about half a yalm above the floor. They have no line, as the game map draws none.",
+   "applies_to": {
+    "box": [
+     768,
+     704,
+     1280,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-north",
+   "text": "Stairs, left as plain floor: from the north hall (0 yalm, north) up to the middle chamber (4 yalm, south). The steps run from about y 886 to y 905.",
+   "applies_to": {
+    "box": [
+     1012,
+     886,
+     1036,
+     905
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south",
+   "text": "Stairs, left as plain floor: from the south hall (0 yalm, south) up to the middle chamber (4 yalm, north). The steps run from about y 1015 to y 1034.",
+   "applies_to": {
+    "box": [
+     1012,
+     1015,
+     1036,
+     1034
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-896-896",
+   "text": "A teleporter platform, about 1 yalm high with a blue disc (not water), stands in the middle of this chamber. Plain floor in the drawing; the chamber is a dead end without a landmark or label for it.",
+   "applies_to": {
+    "box": [
+     886,
+     886,
+     906,
+     906
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-1152-896",
+   "text": "A teleporter platform, about 1 yalm high with a blue disc (not water), stands in the middle of this chamber. Plain floor in the drawing; the chamber is a dead end without a landmark or label for it.",
+   "applies_to": {
+    "box": [
+     1142,
+     886,
+     1162,
+     906
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-832-1152",
+   "text": "A teleporter platform, about 1 yalm high with a blue disc (not water), stands in the middle of this chamber. Plain floor in the drawing; the chamber is a dead end without a landmark or label for it.",
+   "applies_to": {
+    "box": [
+     822,
+     1142,
+     842,
+     1162
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-1216-1152",
+   "text": "A teleporter platform, about 1 yalm high with a blue disc (not water), stands in the middle of this chamber. Plain floor in the drawing; the chamber is a dead end without a landmark or label for it.",
+   "applies_to": {
+    "box": [
+     1206,
+     1142,
+     1226,
+     1162
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-960-1280",
+   "text": "A teleporter platform, about 1 yalm high with a blue disc (not water), stands in the middle of this chamber. Plain floor in the drawing; the chamber is a dead end without a landmark or label for it.",
+   "applies_to": {
+    "box": [
+     950,
+     1270,
+     970,
+     1290
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-1088-1280",
+   "text": "A teleporter platform, about 1 yalm high with a blue disc (not water), stands in the middle of this chamber. Plain floor in the drawing; the chamber is a dead end without a landmark or label for it.",
+   "applies_to": {
+    "box": [
+     1078,
+     1270,
+     1098,
+     1290
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cross-walls",
+   "text": "The cross in the middle chamber is four high panel walls between five thin columns; a player walks round it. The game map does not draw it. The columns at its ends and its middle have no shape of their own.",
+   "applies_to": {
+    "box": [
+     1009,
+     945,
+     1039,
+     975
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "432a24bd04416f70847185e65a24b74e95f8801c",
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "trim.json": "f569419e6783c5bc3e716dddda9de0344b6c2321",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   },
+   "outputs": {
+    "drawing.svg": "5d0d1a30658938e86efa1e37790a0a40d8e8b19c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "432a24bd04416f70847185e65a24b74e95f8801c",
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "trim.json": "f569419e6783c5bc3e716dddda9de0344b6c2321",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   },
+   "outputs": {
+    "drawing.svg": "6f27d21f86af7157a809e483aa609670c0ddf0b6"
+   }
+  }
+ ]
+}

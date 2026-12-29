@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c2942237c597b5172e3c0f0b99fc159b4fc732af",
+    "features.geojson": "7f6986dd1d6c258e19cd18cabd7891030d366582",
+    "frame.json": "f3a42f4bf8f14c3f768765494cf7e489af1c965b",
+    "trim.json": "5bfcd248cc1616fb2b8f39d437875591742169ed",
+    "walkable.geojson": "18c27105f459da6cc516a4342e842647ef02d4e8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plateau-ways-up",
+   "text": "The raised floor in the big west chamber (about 4 yalms up) has a ledge all round with two openings, both slopes people walk up: on the east at (953, 1010) to (953, 1018), and on the south at (906, 1075) to (912, 1075). The surveyor's note leaves the north-east side open instead; the heights show a step of 2 to 4 yalms there, and the 3D view shows a sheer face, so it has a line. The game map draws nothing of this.",
+   "applies_to": {
+    "box": [
+     892,
+     976,
+     960,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-drop-line",
+   "text": "The line right across the tunnel is meant: a sheer drop of about 6 yalms, floor at 6 to 7 on the north side and 0 on the south side. By the heights people can only go down, north to south, so it needs the one-way sign. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     1104,
+     1124,
+     1134,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "clefts-as-pits",
+   "text": "The three clefts are drawn as pits, in their true outline: they drop 16 to 24 yalms below the chamber floor and have no way on. The game map draws them as thin cracks there. The wedged stone in each is left out. The outline of the middle one takes in two small hollows at its south lip, 2 and 4 yalms deep, at about (852, 1072) and (867, 1072).",
+   "applies_to": {
+    "box": [
+     770,
+     1000,
+     888,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cleft-east-as-pit",
+   "text": "Third cleft, drawn as a pit like the two in the west.",
+   "applies_to": {
+    "box": [
+     1220,
+     1028,
+     1280,
+     1092
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-tunnel-ends",
+   "text": "All ten tunnel ends are passages to other maps and are open; the game map closes them with a round end.",
+   "applies_to": {
+    "box": [
+     736,
+     800,
+     1312,
+     1324
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stones-left-out",
+   "text": "The rock pillars and single stones in the chambers, and the low frames across the tunnels at the doors, have no outline; svgq.py drops lists them. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     832,
+     832,
+     1280,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c2942237c597b5172e3c0f0b99fc159b4fc732af",
+    "features.geojson": "7f6986dd1d6c258e19cd18cabd7891030d366582",
+    "frame.json": "f3a42f4bf8f14c3f768765494cf7e489af1c965b",
+    "trim.json": "5bfcd248cc1616fb2b8f39d437875591742169ed",
+    "walkable.geojson": "18c27105f459da6cc516a4342e842647ef02d4e8"
+   },
+   "outputs": {
+    "drawing.svg": "43d9b09d2e3bd989e2ba27e56ebc65501f4f0e2e"
+   }
+  }
+ ]
+}

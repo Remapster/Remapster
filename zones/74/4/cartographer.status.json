@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "41497e80373d09c9b277a2e2e350314f3596a7a7",
+    "features.geojson": "f9ddb24790a5b9c34406bb2248779539e88cc040",
+    "frame.json": "95eaf19b301b9bb2c771f6b5974f27adfad06cb3",
+    "trim.json": "b031dbb77b9fcfb723c464cf33afc11931bdbe65",
+    "walkable.geojson": "b4f7ffd4b7c6206b14647ed5576b6dbcc41ee76e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-halves",
+   "meant": true,
+   "text": "North half (north and west halls) and south half (south and east halls) are separate: no way joins them on foot, and the game map draws them apart. There is no exit in the data. The two halves are one shape turned by half a turn, and are drawn so.",
+   "applies_to": {
+    "box": [
+     826,
+     762,
+     1222,
+     1286
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "street-not-interior",
+   "text": "The brief calls the south and east half floor behind a door (_22b). The game map draws it as street, and people walk through it to get on, so it is floor with walls (R-01), not interiors.",
+   "applies_to": {
+    "box": [
+     924,
+     960,
+     1216,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Fourteen doorways between chambers, corridors and halls are narrow, where the game map draws them as wide as the corridor: dungeon rule, a doorway has its true width. The frames are 6.4 px wide, about 4 px of it clear; drawn 8 px from line to line, which leaves 5 px of light between the 3 px walls. The short double lines beside them are the wall's thickness, 5 to 6 px.",
+   "applies_to": {
+    "box": [
+     920,
+     856,
+     1128,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights of stairs, left as plain floor: north about (1018,885) to (1030,907), going down northward from 0 to -4 yalms; south about (1018,1141) to (1030,1163), going up southward from 0 to 4 yalms. The treads run east to west.",
+   "applies_to": {
+    "box": [
+     1012,
+     866,
+     1036,
+     1182
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-platforms",
+   "text": "Platforms at (1024,960), (1088,896), (1024,1088) and (960,1152) are 0.5 to 1 yalm high and can be walked on, so they are plain floor with no ledge. Their blue tops are no water. Those at (1088,896) and (960,1152) are the teleporters, with four posts each.",
+   "applies_to": {
+    "box": [
+     928,
+     864,
+     1120,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the shut-door recesses in the chamber walls, such as at (1124,896) and (928,1152), 2 to 4 px deep with no floor behind; and the pillars, whose bases are the 1.4 to 1.6 yalm drops that svgq.py finish lists, each under 2 px wide.",
+   "applies_to": {
+    "box": [
+     826,
+     762,
+     1222,
+     1286
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "41497e80373d09c9b277a2e2e350314f3596a7a7",
+    "features.geojson": "f9ddb24790a5b9c34406bb2248779539e88cc040",
+    "frame.json": "95eaf19b301b9bb2c771f6b5974f27adfad06cb3",
+    "trim.json": "b031dbb77b9fcfb723c464cf33afc11931bdbe65",
+    "walkable.geojson": "b4f7ffd4b7c6206b14647ed5576b6dbcc41ee76e"
+   },
+   "outputs": {
+    "drawing.svg": "4d43d6d577fea2970d308d7746be9c780d2b4e41"
+   }
+  }
+ ]
+}

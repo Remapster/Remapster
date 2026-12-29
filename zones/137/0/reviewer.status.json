@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "5936057d4985d8aa4e762abbcbd6b7465dc4eadd",
+      "drawing.svg": "90cff3706e9f4bff887f768dfea84acbc71d9ccc",
+      "labels.json": "dea209e36b5d298e3fb0db9ca085ffeaac555324",
+      "map.svg": "bfc53bdea76e7567c2ebf90b85253a5c4f94e51d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-8/a4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "the ledge stands on the snow drift people walk over, not on the one that blocks"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "D-7/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the south crevice has a spur that is a pillar"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "E-8/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "the crevice at the southeast corner of the terraces is not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "I-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "two pale cliffs end blunt beside a tunnel"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+      "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+      "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+     },
+     "cartographer": {
+      "edges.geojson": "88a9145aefbc176752467480c5c882f9c504ff22",
+      "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+      "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+      "trim.json": "95d6a594a1e45bc025c8ea18d06239af160bbe11",
+      "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+     },
+     "decorator": {
+      "drawing.svg": "90cff3706e9f4bff887f768dfea84acbc71d9ccc",
+      "edges.geojson": "88a9145aefbc176752467480c5c882f9c504ff22",
+      "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+      "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+      "trim.json": "95d6a594a1e45bc025c8ea18d06239af160bbe11",
+      "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 4 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

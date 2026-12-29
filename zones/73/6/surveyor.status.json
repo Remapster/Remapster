@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (floor 0.999; all floor 0.999); marked not floor, in none of these shares: 188.7 m.u.² of reached floor: floor.ops[1] 188.7 (tops of door heads (4 yalms), of the four posts round the south teleporter (3 to 4), of cornices, walls and capitals (8 to 16): no stairs or ramp lead up, all real floor is under 2 yalms); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7fb230168eeab58b6a600cd7600254ad5b4c0eb6",
+    "frame.json": "a56a6667f00b8f5d023c9d496171000650692877",
+    "walkable.geojson": "377de50564e420c9b56918b28b2614d9232684e5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map has one storey, 0 to 1.9 yalms. The L1 and L2 pieces of the data and the brief (P1, P3, P5 to P8, said to cross the floor) are cornices, wall tops, capitals, door heads and post tops 3 to 16 yalms up. No stairs lead there: no bridge bars, no floor-L1, no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     215,
+     215,
+     297,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-doorways",
+   "text": "Three doorways join a corridor to a side chamber: west chamber at (232, 232) and east chamber at (280, 248), both open arches (ar_dr_open), and south chamber at (256, 272), the door _21f. The game map draws them as wide as the corridor; the true opening is much narrower. The previewed wall lines are ragged beside them.",
+   "applies_to": {
+    "box": [
+     230,
+     230,
+     282,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dummy-doors",
+   "text": "Eight shallow niches in the walls hold doors named ar_dr_dummy: the ends of the north-east corridor (280, 232) and south-west corridor (232, 248), the south chamber's west and east sides (248, 280) and (264, 280), the west chamber's north side (224, 224) and south side (224, 240), and the east chamber's north side (288, 240) and south side (288, 256). The data has no floor behind them and the game map closes the wall there: close the wall, no opening. The preview leaves the two corridor ends open.",
+   "applies_to": {
+    "box": [
+     215,
+     215,
+     297,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-platforms",
+   "text": "The round shapes in the hall and side chambers are column bases with a column on each. The squares with a blue disc at (256, 248) and (256, 280) are teleporter platforms about 1 yalm high or lower, not water. The dark ornate squares are floor pattern. The game map draws none of these.",
+   "applies_to": {
+    "box": [
+     240,
+     216,
+     272,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-lost",
+   "text": "The trim removes no shape the game map draws: only ceilings, upper walls and column tops.",
+   "applies_to": {
+    "box": [
+     215,
+     215,
+     297,
+     289
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7fb230168eeab58b6a600cd7600254ad5b4c0eb6",
+    "frame.json": "a56a6667f00b8f5d023c9d496171000650692877",
+    "walkable.geojson": "377de50564e420c9b56918b28b2614d9232684e5"
+   },
+   "outputs": {
+    "trim.json": "594ee5c5f5f36bbc209aa115dcbdbf9005224426"
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5d33950fb566ec4cc876fae0962026ba74d19f5e",
+    "edges.geojson": "0786c5f514db6be9a9f6fbc096c97657f24e2861",
+    "features.geojson": "b6e6761f57386e434b8ad475029388f842223879",
+    "frame.json": "b147fc9ffbd5014acf601f6e23f76c085b470a89",
+    "trim.json": "9aa26976da2d235c08e6725264dd4fa91f9f3316",
+    "walkable.geojson": "32a60102a92e2aa0cf471c65b830f30061f7e9e8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty-on-purpose",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the tunnels here: no water, no landmark, no name. The brief lists no exit, no water and no room. The floor is nearly level and shows no stairs.",
+   "applies_to": {
+    "box": [
+     784,
+     888,
+     1292,
+     1228
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "damp-patches-left-out",
+   "text": "The dark patches where the tunnels meet, near (806, 1058), (928, 1045), (992, 980), (1056, 1003) and (1184, 938), look like damp ground or a very shallow puddle in the one seen in 3D, at (928, 1045). People walk through them, the brief lists no water and the game map draws none, so no water is drawn.",
+   "applies_to": {
+    "box": [
+     784,
+     888,
+     1264,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5d33950fb566ec4cc876fae0962026ba74d19f5e",
+    "edges.geojson": "0786c5f514db6be9a9f6fbc096c97657f24e2861",
+    "features.geojson": "b6e6761f57386e434b8ad475029388f842223879",
+    "frame.json": "b147fc9ffbd5014acf601f6e23f76c085b470a89",
+    "trim.json": "9aa26976da2d235c08e6725264dd4fa91f9f3316",
+    "walkable.geojson": "32a60102a92e2aa0cf471c65b830f30061f7e9e8"
+   },
+   "outputs": {
+    "decor.svg": "4dc176099483a990caabfa4c391107737adcbf00",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

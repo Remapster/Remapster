@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "waterways", "why": "all halls, chambers and wooden walkways; no walkway lies over another, so one trim shows them all",
+   "target": [{"source": "main"}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "ceilings, vaults and door arches over the halls and corridors"},
+    {"op": "notfloor", "names": ["kiarch01", "kiarch02", "kiarch03", "kiarch04", "kiarch07"], "why": "timber posts and roof beams 5 to 16 yalms over the walkways: no way up, nobody walks there"},
+    {"op": "drop", "names": ["kiarch01", "kiarch02", "kiarch03", "kiarch04", "kiarch07"], "why": "the same timber posts and roof beams: they lie over the halls' floor as stars and crosses"},
+    {"op": "notfloor", "names": ["sizai01"], "why": "stacks of planks leaning at the sides of the middle hall, no floor"},
+    {"op": "drop", "names": ["sizai01"], "why": "the same stacks of planks: they hide the hall's floor along its west and east sides"}]}]}

@@ -1,0 +1,338 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.988; all floor 0.988); marked not floor, in none of these shares: 84.9 m.u.² of reached floor: cave.ops[2] 84.9 (the top and flanks of the same boulder are no floor; the ground round it at -20.5 stays); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-n",
+   "text": "A cliff across the whole way, about 9 yalms high (-1 to -10). High side south, low side north. The game map draws it as a line from wall to wall, but the traced walls give none: draw the ledge along the rock rim in the picture. From the rim one looks down on the low way, and nothing leads back up: it looks like a one-way drop. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     243,
+     232,
+     253,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-w-n",
+   "text": "A cliff across the whole way, about 9 yalms high (-1 to -10). High side south, low side north. The game map draws it as a line from wall to wall, but the traced walls give none: draw the ledge along the rock rim in the picture. From the rim one looks down on the low way, and nothing leads back up: it looks like a one-way drop. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     227,
+     247,
+     237,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-mid-n",
+   "text": "A cliff across the whole way, about 9 yalms high (-1 to -10). High side west, low side east. The game map draws it as a line from wall to wall, but the traced walls give none: draw the ledge along the rock rim in the picture. From the rim one looks down on the low way, and nothing leads back up: it looks like a one-way drop. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     258,
+     243,
+     263,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-mid-s",
+   "text": "A cliff across the whole way, about 9 yalms high (-1 to -10). High side west, low side east. The game map draws it as a line from wall to wall, but the traced walls give none: draw the ledge along the rock rim in the picture. From the rim one looks down on the low way, and nothing leads back up: it looks like a one-way drop. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     258,
+     259,
+     263,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-w-s",
+   "text": "A cliff across the whole way, about 9 yalms high (-1 to -10). High side east, low side west. The game map draws it as a line from wall to wall, but the traced walls give none: draw the ledge along the rock rim in the picture. From the rim one looks down on the low way, and nothing leads back up: it looks like a one-way drop. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     217,
+     259,
+     222,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-e",
+   "text": "A cliff across the whole way, about 9 yalms high (-1 to -10). High side south, low side north. The game map draws it as a line from wall to wall, but the traced walls give none: draw the ledge along the rock rim in the picture. From the rim one looks down on the low way, and nothing leads back up: it looks like a one-way drop. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     291,
+     280,
+     301,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-w",
+   "text": "A shallow pool lies across the way, its bed under a yalm lower than the sand. The data counts it as floor nobody walks, so the traced walls run along its edge and cut the way. It cuts off the way to the passage to 86/15. The game map draws open floor: let the floor and the side walls run on through it.",
+   "applies_to": {
+    "box": [
+     200,
+     262,
+     206,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-n",
+   "text": "A shallow pool lies across the way, its bed under a yalm lower than the sand. The data counts it as floor nobody walks, so the traced walls run along its edge and cut the way. It cuts off the short way north to (264, 222). The game map draws open floor: let the floor and the side walls run on through it.",
+   "applies_to": {
+    "box": [
+     265,
+     226,
+     270,
+     233
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-mid",
+   "text": "A shallow pool lies across the way, its bed under a yalm lower than the sand. The data counts it as floor nobody walks, so the traced walls run along its edge and cut the way. It lies on the way from the middle ways to the south. The game map draws open floor: let the floor and the side walls run on through it.",
+   "applies_to": {
+    "box": [
+     246,
+     274,
+     254,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-e",
+   "text": "A shallow pool lies across the way, its bed under a yalm lower than the sand. The data counts it as floor nobody walks, so the traced walls run along its edge and cut the way. It cuts off the way north to the passage to 86/12. The game map draws open floor: let the floor and the side walls run on through it.",
+   "applies_to": {
+    "box": [
+     306,
+     258,
+     312,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "green-pools-ne",
+   "text": "The dark hollow is a deep pool in a side cave, bed at about -30, behind the opening in the hall wall. Nobody reaches it. The game map shows it only as a green patch without an outline. The rings in it are parts of the scenery, not walls.",
+   "applies_to": {
+    "box": [
+     304,
+     192,
+     320,
+     208
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "green-pools-sw",
+   "text": "The same in the south hall, smaller: a pool under a low overhang, a green patch without an outline on the game map.",
+   "applies_to": {
+    "box": [
+     279,
+     320,
+     288,
+     329
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder",
+   "text": "Removed from the picture: a boulder up to 10 yalms high (its foot about 11 by 12 map units, running from south-west to north-east). It hid the sand, and the game map draws plain floor here. Players walk round it.",
+   "applies_to": {
+    "box": [
+     284.8,
+     190.9,
+     298.6,
+     203.3
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-holes",
+   "text": "The thin dark spikes in the walls of the two halls, and the short dark stubs at the four shallow pools, are holes and burrows in the rock. Nobody walks there and the game map does not draw them. Close the wall across them; the traced walls follow a few.",
+   "applies_to": {
+    "box": [
+     196,
+     180,
+     316,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trim removes no shape the game map draws, only the cave roof and the boulder.",
+   "applies_to": {
+    "box": [
+     190,
+     164,
+     332,
+     338
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pale-block",
+   "text": "The game map fills this block of rock with the pale floor colour, but the data has no floor in it: it is rock like the blocks beside it. Draw no floor.",
+   "applies_to": {
+    "box": [
+     217,
+     247,
+     228,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   },
+   "outputs": {
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13"
+   }
+  }
+ ]
+}

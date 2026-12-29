@@ -1,0 +1,11 @@
+trim: out/trim.json
+point | floors within 1 m.u.: h and status | top surface | cut here
+247 272 | visible -0.0 to 0.1 | h 0.00, 0:206 ar_lrm_st01 | 3.1 (ops[0])
+256 250 | visible 0.1 to 0.4 | h 0.00, 0:191 ar_lrm_jo01 | 3.1 (ops[0])
+247 256 | visible 0.5 to 8.1, bare 0.4 to 8.1 | nothing drawn | 5.1 (ops[0])
+232 306 | untargeted 5.0 to 14.0, visible -3.9 to 12.0, hidden -3.6 to -2.1 | h 2.38, 0:3150 ar_pole01_h | 2.0 (ops[0])
+256 288 | visible 0.1 | h 0.00, 0:194 ar_lrm_jo01 | 3.1 (ops[0])
+228 320 | visible -4.0 to -3.9 | h -4.30, 0:1994 ar_lrm_jo01_u | -1.0 (ops[0])
+215.5 224 | untargeted -12.0 to -1.9, visible -16.0 to -11.8, hidden -16.1 to -16.0, bare -16.0 | h -16.00, 0:122 ar_rm_yuka01 | -13.0 (ops[0])
+256 233 | untargeted 9.7 to 14.1, visible -0.0 to 4.2, bare 0.1 to 4.1, hidden 0.1 | h 0.00, 0:1510 ar_rm_yuka01_3 | 3.1 (ops[0])
+every surface over each point: scratch/probe.txt

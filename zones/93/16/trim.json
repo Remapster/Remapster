@@ -1,0 +1,12 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the whole map: the arena, the round chamber, the west tunnels and the side passages; no real floor lies over another",
+   "target": [{"source": "main"}],
+   "ops": [
+     {"op": "cut", "above": 3, "why": "the cave roof, the tops of the mine props and of the lift frames; the rock terraces along the arena's rim are floor and stay"},
+     {"op": "notfloor", "box": [213.5, 255.5, 245, 289], "h": [1.9, 11], "why": "tops of the mine props and planks and of the rock behind them, over the west tunnels; the tunnels' own floor ends under 1.9"},
+     {"op": "notfloor", "box": [253, 252.8, 258.2, 259.9], "h": [1.5, 11], "why": "beams, winch and bucket of the north-west lift frame; its deck and ramp are floor and stay"},
+     {"op": "notfloor", "box": [269.4, 270.1, 276.5, 275.3], "h": [1.5, 11], "why": "beams, winch and bucket of the south-east lift frame; its deck and ramp are floor and stay"},
+     {"op": "notfloor", "names": ["koya_a", "koya02", "yagura1"], "why": "roofs of two open sheds and the platform of a wooden watchtower on posts, with no way up"},
+     {"op": "drop", "names": ["koya_a", "koya02", "yagura1"], "why": "the two sheds and the watchtower hide the arena's floor; the game map draws none of them"},
+     {"op": "notfloor", "names": ["kn_dr_rock_h"], "why": "tops of the rock gates in the doors _klm, _kln and _klo"},
+     {"op": "drop", "names": ["kn_dr_rock_h"], "why": "the rock gates in the doors _klm, _kln and _klo: a door is an opening, and the tunnel's floor runs on under them"}]}]}

@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b46d085e3673c5a5898fd3a16bfab6682609c651",
+    "features.geojson": "513159c339e2b81a596bd3717440d9d8e969a608",
+    "frame.json": "2a83f44bf1a04af7462c61e0f3de2a9a9f00ef68",
+    "trim.json": "e6574827acc814aa6f328d1570e3a23b1a71637c",
+    "walkable.geojson": "88b536e9f0422201b21cc15aceb991355f5bb669"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-chasm-pit",
+   "text": "The chasm is drawn whole, as a pit, with its true shape. The game map draws only its jagged ends. The west part runs on through the rock, open to the hall by a tall crack. The rock pillar in it is left out: nobody can reach it.",
+   "applies_to": {
+    "box": [
+     872,
+     1078,
+     944,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-chasm-shelves",
+   "meant": true,
+   "text": "Two low rock shelves beside the west chasm, about 2 to 4 yalms under the hall floor. One ledge runs round both. People can only fall onto them; the spot shut off here is meant. No one-way arrow needed.",
+   "applies_to": {
+    "box": [
+     932,
+     1098,
+     956,
+     1134
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-chasm-pit",
+   "text": "The same kind of chasm, 16 yalms deep, drawn whole as a pit. The game map draws only its jagged ends. The pillar in it is left out.",
+   "applies_to": {
+    "box": [
+     1220,
+     964,
+     1284,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-pit",
+   "text": "A small pit about 4 yalms deep that the game map does not draw. The tunnel passes north of it.",
+   "applies_to": {
+    "box": [
+     1155,
+     914,
+     1176,
+     933
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-lips",
+   "text": "The two short lines across the tunnels are ledges, not closed walls: the hall's ramp ends about 5 to 6 yalms above the tunnel floor. People drop from west to east and seem unable to climb back, so each wants the one-way arrow (E-09), pointing east. The game map shows both as open floor.",
+   "applies_to": {
+    "box": [
+     1128,
+     1046,
+     1142,
+     1130
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "spiral-rock",
+   "text": "The spiral line is one ledge round a mound of rock up to 4 yalms high. Its way up begins at the open north end and turns inward. Both free ends of the line are meant. It is a mound, not a bridge, so the brief's P2 is part of floor-L0 and nothing is on walls-hidden. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     966,
+     1094,
+     1016,
+     1142
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-3l5",
+   "text": "svgq doors reports a wall through door _3l5. The tunnel is open there at its full width; the door's box is wider than the tunnel, so its side wall lies inside the box.",
+   "applies_to": {
+    "box": [
+     1078,
+     1168,
+     1098,
+     1198
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "No outline for the rock column in the eastern chamber (small, 10 yalms high, not on the game map) and none for smaller rocks. The big shells on the hall floor are decoration: the floor runs on under them.",
+   "applies_to": {
+    "box": [
+     1206,
+     1008,
+     1228,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b46d085e3673c5a5898fd3a16bfab6682609c651",
+    "features.geojson": "513159c339e2b81a596bd3717440d9d8e969a608",
+    "frame.json": "2a83f44bf1a04af7462c61e0f3de2a9a9f00ef68",
+    "trim.json": "e6574827acc814aa6f328d1570e3a23b1a71637c",
+    "walkable.geojson": "88b536e9f0422201b21cc15aceb991355f5bb669"
+   },
+   "outputs": {
+    "drawing.svg": "314be0d3e6ff8b46423359b9a9e950ab701f7460"
+   }
+  }
+ ]
+}

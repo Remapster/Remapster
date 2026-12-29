@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "470ce73fd11cbce7a57219c63a3afc5d33b8aaaf",
+    "edges.geojson": "b4d3d18d640fd09bd67355cf970945020508719f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "d6006161aefd96d9476a702f2f26e84913677dca",
+    "trim.json": "05de10bc0762f39f134ef990f9a7065401b43199",
+    "walkable.geojson": "6c82f77aa54a5b8d95fa33461b873fff06cb9246"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "401861e0712afffe8c2aac9d14f4fbe7586f9c61",
+    "edges.geojson": "b4d3d18d640fd09bd67355cf970945020508719f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "d6006161aefd96d9476a702f2f26e84913677dca",
+    "trim.json": "05de10bc0762f39f134ef990f9a7065401b43199",
+    "walkable.geojson": "6c82f77aa54a5b8d95fa33461b873fff06cb9246"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty-on-purpose",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only the outline of the caves and the arena, and prints no name but the title. The brief lists no water and no exit. The two passages get no name (E-04).",
+   "applies_to": {
+    "box": [
+     860,
+     924,
+     1204,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arena-ramps",
+   "text": "The ways into the arena climb about 3 yalm away from it on both sides. They are bare earth without treads in the texture and, on the west side, in the 3D view: ramps, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     960,
+     1040,
+     1152,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arena-posts",
+   "text": "A row of nine thin wooden posts with rope between them stands on the arena's deck, about x 1035 to 1077 at y 1040. The walkable floor runs on on both sides of it and the game map does not draw it, so it is left out (T-06). The hut and the watchtower in the west cave are left out for the same reason.",
+   "applies_to": {
+    "box": [
+     1033,
+     1036,
+     1079,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "470ce73fd11cbce7a57219c63a3afc5d33b8aaaf",
+    "edges.geojson": "b4d3d18d640fd09bd67355cf970945020508719f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "d6006161aefd96d9476a702f2f26e84913677dca",
+    "trim.json": "05de10bc0762f39f134ef990f9a7065401b43199",
+    "walkable.geojson": "6c82f77aa54a5b8d95fa33461b873fff06cb9246"
+   },
+   "outputs": {
+    "decor.svg": "f2205b6b4cecc4eb92b93b19432a81d76c95f7cc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

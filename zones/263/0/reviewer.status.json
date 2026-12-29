@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "34790bc35efb4db99cfcd7cfc339a7c1af9ad80f",
+      "drawing.svg": "d978c23e77354ae03bc51841403a710660920217",
+      "labels.json": "d2af5486e337931760eecca89c1bdb46969e895e",
+      "map.svg": "b03eeebe001c95fc25f1c35b36830da414f06994"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "E-9/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Slivers of floor colour between the root ring and the wall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c40e04f9f8afa74a228e04e3f1e234ac079221ad",
+      "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+      "walkable.geojson": "2f732a3f99c0c0653714f8c599fbb3cd6278ec86"
+     },
+     "cartographer": {
+      "edges.geojson": "de3fed8f3d05c33879ae287c61676c4986e8fa6f",
+      "features.geojson": "c40e04f9f8afa74a228e04e3f1e234ac079221ad",
+      "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+      "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae",
+      "walkable.geojson": "2f732a3f99c0c0653714f8c599fbb3cd6278ec86"
+     },
+     "decorator": {
+      "drawing.svg": "d978c23e77354ae03bc51841403a710660920217",
+      "edges.geojson": "de3fed8f3d05c33879ae287c61676c4986e8fa6f",
+      "features.geojson": "c40e04f9f8afa74a228e04e3f1e234ac079221ad",
+      "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+      "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae",
+      "walkable.geojson": "2f732a3f99c0c0653714f8c599fbb3cd6278ec86"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave floor, one storey, without its ceiling",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceiling over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:363",
+      "0:366",
+      "0:368"
+     ],
+     "why": "the rock slabs mg2_t_ed2 that stand across the three passages (86/1, 86/7, 86/3); their stumps read as a wall over the open way"
+    }
+   ]
+  }
+ ]
+}

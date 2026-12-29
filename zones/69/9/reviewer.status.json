@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "b4c72983fccc70658416f9b55f01f589fcab2817",
+      "drawing.svg": "d84cbc8718329dc9f1dbe832c0c193160bc1dc91",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c968e613f4440ebc54d23420f1d079fd6bd45ab0"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-9/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The tall rock joined to the east spur is drawn as floor"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-9/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The two sides of the way past to map 5 fade unevenly"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "b4c72983fccc70658416f9b55f01f589fcab2817",
+      "drawing.svg": "ac0258b1c24778097f8284930e9e91762f4338b9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a908da49b6fb5a9f41e9b9d08255ccfb56e4a324"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-9/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The two sides of the way past to map 5 fade unevenly"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+      "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+      "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+     },
+     "cartographer": {
+      "edges.geojson": "348336702a6ecdf416b527a178cffe6b46f3e4b2",
+      "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+      "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+      "trim.json": "cb15514219a36bf11dce92404e834de58144def1",
+      "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+     },
+     "decorator": {
+      "drawing.svg": "ac0258b1c24778097f8284930e9e91762f4338b9",
+      "edges.geojson": "348336702a6ecdf416b527a178cffe6b46f3e4b2",
+      "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+      "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+      "trim.json": "cb15514219a36bf11dce92404e834de58144def1",
+      "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

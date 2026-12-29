@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "064e3bc092c8ecbee9c1a9c0e36078c463dd1dbb",
+      "drawing.svg": "314be0d3e6ff8b46423359b9a9e950ab701f7460",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "55e44cd8920deb9e5e5a16114a651e42990ae1bb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-9/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The tunnel down to the east passage has the tone of the main floor"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "513159c339e2b81a596bd3717440d9d8e969a608",
+      "frame.json": "2a83f44bf1a04af7462c61e0f3de2a9a9f00ef68",
+      "walkable.geojson": "88b536e9f0422201b21cc15aceb991355f5bb669"
+     },
+     "cartographer": {
+      "edges.geojson": "b46d085e3673c5a5898fd3a16bfab6682609c651",
+      "features.geojson": "513159c339e2b81a596bd3717440d9d8e969a608",
+      "frame.json": "2a83f44bf1a04af7462c61e0f3de2a9a9f00ef68",
+      "trim.json": "e6574827acc814aa6f328d1570e3a23b1a71637c",
+      "walkable.geojson": "88b536e9f0422201b21cc15aceb991355f5bb669"
+     },
+     "decorator": {
+      "drawing.svg": "314be0d3e6ff8b46423359b9a9e950ab701f7460",
+      "edges.geojson": "b46d085e3673c5a5898fd3a16bfab6682609c651",
+      "features.geojson": "513159c339e2b81a596bd3717440d9d8e969a608",
+      "frame.json": "2a83f44bf1a04af7462c61e0f3de2a9a9f00ef68",
+      "trim.json": "e6574827acc814aa6f328d1570e3a23b1a71637c",
+      "walkable.geojson": "88b536e9f0422201b21cc15aceb991355f5bb669"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "ed7838bb322e5ccf8cefbce1c582f635e7852f50",
+      "drawing.svg": "a7c3619ddf3ef3f42e5f5e173dcfb7c6dc3a069a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e12111b6412d76a8e7776f857ec2860691dbf8d4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-7/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Five passages are drawn open where a pile of rock stands"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+      "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+      "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+     },
+     "cartographer": {
+      "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+      "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+      "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+      "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+      "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+     },
+     "decorator": {
+      "drawing.svg": "a7c3619ddf3ef3f42e5f5e173dcfb7c6dc3a069a",
+      "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+      "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+      "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+      "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+      "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "cb474539dda2964625132b3e9feb6e4ad02c08d6",
+      "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43",
+      "labels.json": "103ded1e9031899bd9623496c49269f5f82dd922",
+      "map.svg": "6fd7480272392ed496dcb2a68248e5b76b17e5d7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-7/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Five passages are drawn open where a pile of rock stands"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-7/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The lift's deck has the paper colour and reads as a hole in the floor"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+      "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+      "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+     },
+     "cartographer": {
+      "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+      "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+      "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+      "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+      "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+     },
+     "decorator": {
+      "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43",
+      "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+      "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+      "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+      "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+      "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

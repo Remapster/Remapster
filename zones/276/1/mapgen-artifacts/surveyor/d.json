@@ -1,0 +1,173 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and corridors, one storey of floor all over the map",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings over the halls and corridors"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_rf_*"
+     ],
+     "why": "feet of the roofs over halls and end rooms, left standing by the cut"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_dam*"
+     ],
+     "why": "huge stone blocks floating over and under the halls in the void; nobody walks on them and the game map leaves them out"
+    },
+    {
+     "op": "drop",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "h": [
+      0,
+      425
+     ],
+     "why": "ways and walls of map 276/0 far below; the lowest floor here is at 430"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me3_pil00_h"
+     ],
+     "why": "tops of the pillars in the corners of end rooms and halls"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_pil00_h"
+     ],
+     "why": "the pillars themselves, which hide the floor at their foot"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me3_is01_1_h",
+      "me3_is02_1_h"
+     ],
+     "why": "ornamental pedestals and the slabs hovering over them, in the corners of the halls"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_is01_1_h",
+      "me3_is02_1_h"
+     ],
+     "why": "the pedestals themselves, which hide the floor under them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me3_wal_comb_h"
+     ],
+     "why": "ledges on the frames of the four doors, up to 24 yalms over the corridor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_wal_comb_h",
+      "me3_dr_kkdr_h"
+     ],
+     "why": "frames and leaves of the four doors: they cross the corridor and stand out over the void beside it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      80,
+      388.5,
+      442,
+      415
+     ],
+     "h": [
+      425,
+      560
+     ],
+     "why": "undersides of three spires south of the end rooms; no floor there and the game map shows nothing"
+    },
+    {
+     "op": "drop",
+     "box": [
+      172,
+      273,
+      203,
+      309
+     ],
+     "h": [
+      425,
+      452
+     ],
+     "why": "a hall of map 276/0 and a wall, 30 yalms and more under the end room at (197, 286), whose floor is at 482"
+    },
+    {
+     "op": "drop",
+     "box": [
+      302,
+      199,
+      316,
+      213
+     ],
+     "h": [
+      415,
+      445
+     ],
+     "why": "an end room of map 276/0, 75 yalms under the corridor at (309, 206)"
+    },
+    {
+     "op": "drop",
+     "box": [
+      302,
+      359.5,
+      316,
+      373
+     ],
+     "h": [
+      425,
+      445
+     ],
+     "why": "an end room of map 276/0 at 430, under the broken bridge piece at (309, 358)"
+    },
+    {
+     "op": "cut",
+     "h": 474,
+     "box": [
+      364,
+      196,
+      415,
+      248
+     ],
+     "why": "roof and upper walls of the square east hall, which has no floor to cut from"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "me3_bs_r*"
+     ],
+     "h": [
+      460,
+      474
+     ],
+     "why": "foot of the walls of the square east hall, which the first cut takes away in the west and south"
+    }
+   ]
+  }
+ ]
+}

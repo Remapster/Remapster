@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the one storey of the mine: its halls and tunnels, without the rock over them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 2.5,
+     "why": "the ceilings of the cave and the timber frames that hold them, over halls and tunnels; the floor lies between -1.8 and 0.5"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kn_dr_rock_h"
+     ],
+     "why": "the rock doors that stand across five passages: the way goes on under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      196,
+      290,
+      316
+     ],
+     "h": [
+      2.5,
+      7
+     ],
+     "why": "tops of the timber frames, planks, the hut and lookout roofs and rock bulges on the walls, 3 yalms and more over the ground: nobody can reach them"
+    }
+   ]
+  }
+ ]
+}

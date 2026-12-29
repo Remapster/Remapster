@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the whole map: halls, chambers and corridors, which lie on one level of floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, cornices and door lintels over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      188,
+      180,
+      324,
+      340
+     ],
+     "h": [
+      7,
+      25
+     ],
+     "why": "tops of cornices, wall ledges, capitals and door lintels: the highest floor people walk on is at 5.9 yalm, and no way leads up"
+    }
+   ]
+  }
+ ]
+}

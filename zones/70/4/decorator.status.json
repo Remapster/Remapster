@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f",
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0acd0e1c3db0de3afd8e777325b53787c6ebc0bf",
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-exit-link",
+   "text": "Still open as F001: exits.json lists no exit, so the label exit.windurst-woods was added by hand from the game map's name and arrow. It has no link field, as no file in the sandbox gives the zone number.",
+   "applies_to": {
+    "box": [
+     917,
+     704,
+     1168,
+     970
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "texture-only-things",
+   "text": "Left out on purpose, as they show in the texture but not on the game map: the carpet before the counter, the low stepped octagon in the south-west alcove (0.4 yalm high, people can step onto it), and the three shuttered counter windows in the east wall.",
+   "applies_to": {
+    "box": [
+     960,
+     960,
+     1160,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f",
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   },
+   "outputs": {
+    "decor.svg": "49482aa62b5c750332f8155efcfe35085f9cdfa1",
+    "labels.json": "658606b5059beacb82c73da54d2f85ca9b0eed06"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0acd0e1c3db0de3afd8e777325b53787c6ebc0bf",
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   },
+   "outputs": {
+    "decor.svg": "367dcface7f05cc30fa65cebd5c5004306223d84",
+    "labels.json": "658606b5059beacb82c73da54d2f85ca9b0eed06"
+   }
+  }
+ ]
+}

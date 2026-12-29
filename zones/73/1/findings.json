@@ -1,0 +1,260 @@
+{
+ "format": "remapster-findings/2",
+ "map": "73/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:17Z",
+   "reviewed": {
+    "decor.svg": "99454b4ceda3f4fb7ce2f4715ff709625c9b8849",
+    "drawing.svg": "60ef26e209394f5793157f0be429f452f248dd36",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "56bd58ba9fa68b0dfd45f86cd088e4366b9e22b0"
+   },
+   "coverage": {
+    "F-7": "north-west hall and its two flights match the data and the game map; doorways open",
+    "G-7": "hall, corner corridor and the north half of the teleporter hall right; lint's loose ends at 861,955 and 861,965 are the two sides of the doorway",
+    "F-8": "hall and stairs right, no stray diamond drawn",
+    "G-8": "south wall of the teleporter hall closed, as the dummy door there asks; hall and corridors joined",
+    "H-7": "hall, two flights and the teleporter hall match the data; the stray diamond is rightly left out",
+    "I-7": "north-east hall and its two ways right, corners joined",
+    "H-8": "west wall of the teleporter hall closed as at the dummy door; the hall is open north, west and south and closed east, as in the data",
+    "I-8": "corner corridor and door _212 open at the hall; loose ends at 1083,989 and 1093,989 are the doorway sides",
+    "F-9": "hall and corner corridor to the teleporter hall right; loose ends at 827,1187 and 837,1187 are its doorway sides",
+    "G-9": "hall with ways north and south only, as on the game map; corridor walls meet it",
+    "F-10": "hall, flight and doorways right; teleporter hall closed to the south",
+    "G-10": "hall and flight right, no stray diamond; east wall of the teleporter hall closed at the dummy door; the darker tone of the south corridor begins on its lower flight",
+    "H-9": "hall with ways north, east and west, closed south; corner corridor to the teleporter hall right; its loose ends at 1059,1211 and 1059,1221 are the doorway sides",
+    "I-9": "hall and flight right, stray diamond left out; north wall of the teleporter hall closed at the dummy door",
+    "H-10": "hall, corner corridor and doors _210 and _211 open; the darker tone in the south corridor follows its low floor",
+    "I-10": "hall and its two flights right, corners joined",
+    "G-11": "west side of the south corridor, closed at the end as on the game map",
+    "H-11": "south corridor ends in a closed wall; no exit in the data, no floor past it"
+   },
+   "summary": "The map shows all halls, corridors and doorways of the data in the layout of the game map, with every wall joined and every hall reachable. Stairs are drawn where the texture has them, and the four dummy doors and the south end are closed. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:29Z",
+   "reviewed": {
+    "decor.svg": "812cda33ca596a2422346952dd9f6c8cf9cf0b8d",
+    "drawing.svg": "60ef26e209394f5793157f0be429f452f248dd36",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bfa21c823b6ddd1f82bb1bff1bc3b10dce2f37ca"
+   },
+   "coverage": {
+    "F-7": "both flights now as wide as their treads in the texture; hall and doorways unchanged and right",
+    "G-7": "flight at (832, 896) shortened and centred; north half of the platform square round its ring",
+    "F-8": "flights shortened and centred, hall right",
+    "G-8": "platform teleporter-c has its square base, clear of the walls and the doorway",
+    "H-7": "both flights shortened and centred; platform teleporter-b has its square base",
+    "I-7": "flights shortened and centred, hall and corridors unchanged",
+    "H-8": "stairs centred between the corridor walls; platform clear of the closed west wall",
+    "I-8": "platform square stands clear of the south doorway; corner corridor and hall unchanged",
+    "F-9": "flight shortened and centred; platform teleporter-d has its square base, clear of the north doorway",
+    "G-9": "both flights in this cell shortened and centred, hall unchanged",
+    "F-10": "both flights as wide as their treads; hall unchanged",
+    "G-10": "flights shortened and centred; platform clear of the closed east wall",
+    "H-9": "flight to I-9 shortened and centred; platform teleporter-a has its square base, clear of the west doorway",
+    "I-9": "both flights as wide as their treads; hall unchanged",
+    "H-10": "flights in the south corridor and to I-10 shortened and centred; doorways unchanged",
+    "I-10": "flights shortened and centred; platform clear of the walls",
+    "G-11": "unchanged: west side of the south corridor, closed at the end",
+    "H-11": "unchanged: closed south end, nothing past it"
+   },
+   "summary": "The four teleporter platforms now have a square base round their ring, and the lines of all 14 flights are as wide as the treads in the texture. Walls, floor and doorways are as before, and right. No new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the four platforms is now a square of 20 by 20 px round a ring of r=6, both rm-s-decoration with no fill, at the four places named.",
+     "changed": [
+      "teleporter-c-base",
+      "teleporter-c",
+      "teleporter-b-base",
+      "teleporter-b",
+      "teleporter-d-base",
+      "teleporter-d",
+      "teleporter-a-base",
+      "teleporter-a"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four platforms, at (832, 960), (1088, 960), (832, 1216) and (1088, 1216), are a 20 by 20 px square round a ring of r=6, without fill. The ring fits the disc in the texture, and the square is clear of walls and doorways."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    820,
+    948,
+    844,
+    972
+   ],
+   "ids": [
+    "teleporter-a",
+    "teleporter-b",
+    "teleporter-c",
+    "teleporter-d"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The teleporter platforms are a bare ring, unlike on the other maps",
+   "text": "One landmark has one drawing in a zone (Z-01). The four platforms here are the same thing in the game as on the other maps: a square stepped base with a blue disc. Here each is a ring alone. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Give each of the four its square base and the same ring, at (832, 960), (1088, 960), (832, 1216) and (1088, 1216). Also in: I-8, G-10, I-10.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All lines of the 14 flights are now 12 px long, centred in the corridor. Their number and spacing are as before.",
+     "changed": [
+      "stair-832-896-1",
+      "stair-832-896-2",
+      "stair-832-896-3",
+      "stair-832-896-4",
+      "stair-832-896-5",
+      "stair-832-1024-1",
+      "stair-832-1024-2",
+      "stair-832-1024-3",
+      "stair-832-1024-4",
+      "stair-832-1024-5",
+      "stair-768-960-1",
+      "stair-768-960-2",
+      "stair-768-960-3",
+      "stair-768-960-4",
+      "stair-768-960-5",
+      "stair-1088-896-1",
+      "stair-1088-896-2",
+      "stair-1088-896-3",
+      "stair-1088-896-4",
+      "stair-1088-896-5",
+      "stair-1024-960-1",
+      "stair-1024-960-2",
+      "stair-1024-960-3",
+      "stair-1024-960-4",
+      "stair-1024-960-5",
+      "stair-1152-960-1",
+      "stair-1152-960-2",
+      "stair-1152-960-3",
+      "stair-1152-960-4",
+      "stair-1152-960-5",
+      "stair-832-1280-1",
+      "stair-832-1280-2",
+      "stair-832-1280-3",
+      "stair-832-1280-4",
+      "stair-832-1280-5",
+      "stair-768-1216-1",
+      "stair-768-1216-2",
+      "stair-768-1216-3",
+      "stair-768-1216-4",
+      "stair-768-1216-5",
+      "stair-896-1216-1",
+      "stair-896-1216-2",
+      "stair-896-1216-3",
+      "stair-896-1216-4",
+      "stair-896-1216-5",
+      "stair-1088-1152-1",
+      "stair-1088-1152-2",
+      "stair-1088-1152-3",
+      "stair-1088-1152-4",
+      "stair-1088-1152-5",
+      "stair-1088-1280-1",
+      "stair-1088-1280-2",
+      "stair-1088-1280-3",
+      "stair-1088-1280-4",
+      "stair-1088-1280-5",
+      "stair-1152-1216-1",
+      "stair-1152-1216-2",
+      "stair-1152-1216-3",
+      "stair-1152-1216-4",
+      "stair-1152-1216-5",
+      "stair-960-1216-1",
+      "stair-960-1216-2",
+      "stair-960-1216-3",
+      "stair-960-1216-4",
+      "stair-960-1216-5",
+      "stair-960-1280-1",
+      "stair-960-1280-2",
+      "stair-960-1280-3",
+      "stair-960-1280-4",
+      "stair-960-1280-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The lines of all 14 flights are 12 px long, centred in their corridors, and match the treads in the texture."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    820,
+    884,
+    844,
+    908
+   ],
+   "ids": [
+    "stair-832-896-1",
+    "stair-832-896-2",
+    "stair-832-896-3",
+    "stair-832-896-4",
+    "stair-832-896-5"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
+   "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. The ids are those of the flight at (832, 896); the other flights of this map have the same length of line. Also in: H-8, I-7, F-8, G-8, F-10, G-10, I-9, I-10, H-10.",
+   "status": "fixed"
+  }
+ ]
+}

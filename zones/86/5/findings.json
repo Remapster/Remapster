@@ -1,0 +1,163 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/5",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:54Z",
+   "reviewed": {
+    "decor.svg": "e115380c0a94dc7c5277b2edcb076ccb24ab4a9b",
+    "drawing.svg": "02de9dd5553bc537674b6b4d58100fb029863667",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6cbdda16a30e4a3179a5097d359212a9855b6481"
+   },
+   "coverage": {
+    "G-7": "walls join and the passage to 86/4 is open; the small water across it is waded, no wall crosses it. The lighter floor from b2 on is one height step on the climb to -10 yalm, not a stray patch",
+    "H-7": "walls run past the high holes, as on the game map; the north flight lies where the texture has rock lines across the climb",
+    "G-8": "passage to 86/4 open; its lighter floor from c1 on is the same height step as in G-7. The west pool fills to its wall, with a thin edge at the floor",
+    "H-8": "walls clean; both middle flights match the rock lines across the climb in the texture. The unlined drops there are broken rock steps people walk past",
+    "I-8": "the east pool has its wall and thin edge and matches the data; the east-north flight matches the rock lines in the texture",
+    "G-9": "the wall runs on from the pool without a gap, past the high holes",
+    "H-9": "walls clean, the standing rock by the west wall is small and rightly left out; both flights lie across the climb",
+    "I-9": "outer wall clean past the high holes; the east-south flight lies across the climb",
+    "H-10": "passage to 86/11 open, its walls run on and fade"
+   },
+   "summary": "The cave has the shape of the data and the composition of the game map. All ways are open, the three passages run on and fade, and the three pools lie where the data has them. No finding."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:27Z",
+   "reviewed": {
+    "decor.svg": "77a8d7a3991036ac4ef229d0d3136c4dc2a832e1",
+    "drawing.svg": "484bfa8e77d1351ba4772680e48812fc9db5c7a6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5e164a24bbdbeba861a7f33bef329036bdec5471"
+   },
+   "coverage": {
+    "G-7": "the pond is gone, the way to 86/4 is plain floor from wall to wall with no gap or patch left; the lighter floor from b2 on is the height step on the climb",
+    "H-7": "unchanged; walls and the north flight are clean",
+    "G-8": "wall-1 round the flooded cave is pale and closed; the full walls meet it at both ends of the pool's edge. The passage to 86/4 is open",
+    "H-8": "wall-t6a56a now ends at the pool with no gap; the two middle flights are as before",
+    "I-8": "unchanged; the east pool keeps its full wall and thin edge, the flight is clean",
+    "H-9": "wall-t5c2c8 runs down the west side without a break; both flights as before",
+    "I-9": "unchanged; outer wall and flight are clean",
+    "G-9": "wall-t5c2c8 starts at the pool and runs on without a gap",
+    "H-10": "passage to 86/11 open; both walls join those of H-9 and fade out"
+   },
+   "summary": "Both findings of the zone review are fixed: the way to 86/4 is plain floor at full width, and the line round the flooded cave is pale."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The pond and its edge are out. The way to 86/4 is plain floor at its full width, as on the game map; the cartographer closed the gap in the floor. The west and the east pool stay.",
+     "changed": [
+      "pond-north-west",
+      "pond-north-west-edge"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "pond-north-west and its edge are gone, and the floor runs through at the full width of the way, as on the game map; the west and east pools stay"
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7/b2",
+   "box": [
+    868,
+    864,
+    884,
+    878
+   ],
+   "ids": [
+    "pond-north-west",
+    "pond-north-west-edge"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "A pond lies in the way to 86/4 that no other map has",
+   "text": "pond-north-west fills most of the narrow way between the hall and the northern passage to 86/4 (864,896), so the way looks blocked by water. The game map shows no green here; its green spots are pond-west and pond-east only. The brown pool on the floor in the texture is the same one that lies in the ways of 86/2, 86/6, 86/9, 86/10, 86/11, 86/12, 86/14, 86/15, 86/16, 86/17 and 86/18, and none of those maps draws it, nor does their game map. Right (S-01, Z-01): plain floor here, without this pond and its edge. The other two ponds stay.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-t6a56a is split where the floor meets the west pool, at (953,1062) and (935,1083). The part round the flooded cave is wall-1 with data-unreached=\"1\". The wall south of the pool is wall-t5c2c8, at full strength, and so is the nook of the east pool.",
+     "changed": [
+      "wall-t6a56a",
+      "wall-1",
+      "wall-t5c2c8"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the line round the flooded cave, wall-1, is pale; wall-t6a56a and wall-t5c2c8 beside the floor keep full strength and meet it without a gap"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    896,
+    1025,
+    954,
+    1085
+   ],
+   "ids": [
+    "wall-t6a56a"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The flooded cave has full wall lines, not pale ones",
+   "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the line round the cave of pond-west has its full strength. Right: split wall-t6a56a where the floor's edge meets the pond and mark only the part round the cave as unreached. The small nook of pond-east keeps its full wall, as on 86/14.",
+   "status": "fixed"
+  }
+ ]
+}

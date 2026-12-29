@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "648695bbb45b46907b28a5dc5ec0c2d3c40b89f0",
+    "edges.geojson": "6c841e45658f0eefe206acc0ef613faebb1df948",
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9fc280804ac8b2555171a5ea907a846e7518d1f7",
+    "edges.geojson": "6c841e45658f0eefe206acc0ef613faebb1df948",
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels-meant",
+   "text": "labels.json has no labels, on purpose. The game map prints no name but the title, and the brief lists no exits. There is no water, and no steps are seen in the texture or the heights.",
+   "applies_to": {
+    "box": [
+     780,
+     740,
+     1300,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "camp-trees-moved",
+   "text": "The five conifers (F005) stand 12 to 19 px from their trunks, to keep clear of ledges, bridges and the south rock hill. The trunks are at (958, 896), (1088, 896), (1007, 937), (895, 960) and (978, 1040). The game map has no trees.",
+   "applies_to": {
+    "box": [
+     878,
+     864,
+     1104,
+     1052
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-tank-left-out",
+   "text": "A tank on legs and jars stand in this cave. The game map does not draw them and nothing names them, so they are left out.",
+   "applies_to": {
+    "box": [
+     1096,
+     1032,
+     1140,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "648695bbb45b46907b28a5dc5ec0c2d3c40b89f0",
+    "edges.geojson": "6c841e45658f0eefe206acc0ef613faebb1df948",
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   },
+   "outputs": {
+    "decor.svg": "a148698ddeaf847fcc08382fdb45f0b799fdd2d6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9fc280804ac8b2555171a5ea907a846e7518d1f7",
+    "edges.geojson": "6c841e45658f0eefe206acc0ef613faebb1df948",
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   },
+   "outputs": {
+    "decor.svg": "978098193a25116790b611476341baa22e7c004e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 1.000; all floor 0.999); marked not floor, in none of these shares: 1011.5 m.u.² of reached floor: halls.ops[1] 875.5 (tops of the ceiling ribs, vault hubs, wall ledges and lintels, 5 yalms and more over the floor: nobody can get up there); halls.ops[3] 136 (tops of the crates, chests, boxes and barrels: goods, no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "466f4692d2df4b33a11881fc59e55e69786ab563",
+    "frame.json": "c25e86866a4ed01f4afabe9204659048738727f1",
+    "walkable.geojson": "a61c0bc3b66cd318407b2270865308a8e6e628e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "middle-gates",
+   "text": "At doors _p7n (1008, 936 px) and _p7o (1072, 1000 px) the picture shows about 4 map units of canal bottom between the ends of the walkway. The data has floor at 5.8 yalm straight across both, and the game map draws the way through. No mesh of the scene carries it, so no trim can show it; probably it belongs to the door. Draw the walkway through, as wide as on either side.",
+   "applies_to": {
+    "box": [
+     247,
+     231,
+     257,
+     237
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-gate-east",
+   "text": "Door _p7o: the same as middle-gates.",
+   "applies_to": {
+    "box": [
+     265,
+     245,
+     271,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-south",
+   "text": "Passage to 259/13: the planks stop at about v 338, but the data's floor goes on at 5.8 yalm to v 346, where this map's data is cut. The mesh of the missing piece is with the neighbouring map (seen with --of zone). Draw the floor to v 346 and leave it open.",
+   "applies_to": {
+    "box": [
+     249,
+     331,
+     255,
+     347
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-west",
+   "text": "Passage to 259/11: the walkway ends in a drawbridge before a round gate. The planks show from u 160, the data's floor starts at u 156. The deck near u 150 and the thin grey strips at u 154 to 158 are parts of the gate, not of this map's way: draw no walls from them.",
+   "applies_to": {
+    "box": [
+     143,
+     239,
+     169,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-southwest",
+   "text": "Passage to 259/4: as passage-west. The planks show from u 192, the data's floor starts at about u 188. The deck near u 183 and the thin grey strips at u 186 to 190 are parts of the gate.",
+   "applies_to": {
+    "box": [
+     175,
+     335,
+     201,
+     357
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "goods-platforms",
+   "text": "The hall in the south-east has low platforms along its edges, about 1 yalm over the floor, where crates and barrels stood. The platforms stay as floor. Beside them the previewed line of the hall's edge has gaps (north, west and east side): the edge runs on straight there, as on the game map, at about u 284 and 316, v 250.",
+   "applies_to": {
+    "box": [
+     283,
+     249,
+     317,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "canals",
+   "text": "The dark ground round the walkways is the bottom of the canals, at -5 yalm, about 11 yalms under the floor. The game map fills it green to the outer walls. The data flags only a few small pieces of it as water. The small squares in the wall lines by the halls' corners and along the canals' outer walls are remains of pillars and wall blocks cut by the trim.",
+   "applies_to": {
+    "box": [
+     156,
+     172,
+     332,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1-is-ceiling",
+   "text": "All of the data's level 1 (P13 to P20 in the brief and the small pieces) is ceiling: tops of beams, ribs, vault hubs, wall ledges and lintels, 5 yalms and more over the floor. None of it is a bridge and the game map draws none of it, so the trim removes it and marks it as no floor. Draw no floor-L1 bars for it, though the brief says these pieces cross the floor.",
+   "applies_to": {
+    "box": [
+     150,
+     180,
+     330,
+     355
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-goods",
+   "text": "Crates, chests and barrels in the halls and chambers are removed. The game map draws none of them. No shape the game map draws is removed by the trim.",
+   "applies_to": {
+    "box": [
+     179,
+     241,
+     317,
+     323
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "466f4692d2df4b33a11881fc59e55e69786ab563",
+    "frame.json": "c25e86866a4ed01f4afabe9204659048738727f1",
+    "walkable.geojson": "a61c0bc3b66cd318407b2270865308a8e6e628e7"
+   },
+   "outputs": {
+    "trim.json": "a06c02d6136b549f72fe292e36fb7347e4b3b9d8"
+   }
+  }
+ ]
+}

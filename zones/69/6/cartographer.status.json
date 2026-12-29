@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-big-cave",
+   "text": "ledge-te43a8 is a rock face of about 4 yalms across the big cave, high in the west (about 7.4), low in the east (about 3). The game map does not draw it. By the heights the way across is down only, west to east; no line is missing or closed by mistake.",
+   "applies_to": {
+    "box": [
+     1108,
+     990,
+     1120,
+     1058
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-east-tunnel",
+   "text": "ledge-1 is a second rock face, about 3.5 yalms, high in the east (about 7), low in the west (about 3.5). Neither the game map, the traced lines nor the brief has it; the height map and the 3D view show it. By the heights the way across is down only, east to west, from the passage to 69/4 into this map.",
+   "applies_to": {
+    "box": [
+     1314,
+     910,
+     1326,
+     946
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-columns",
+   "text": "wall-1 and wall-2 are the two solid ice columns that stand from floor to ceiling. The game map does not draw them. The outline runs where the flank gets steep, about 1.5 yalms up; the foot spreads a little wider. They are no holes and no pits, so they have no mark.",
+   "applies_to": {
+    "box": [
+     758,
+     883,
+     777,
+     903
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-column-big-cave",
+   "text": "The second ice column, wall-2: see ice-columns.",
+   "applies_to": {
+    "box": [
+     1153,
+     1027,
+     1171,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-mouths",
+   "text": "The game map closes all seven tunnel ends with a round line. They are passages to 69/2, 69/4 (two), 69/5 (two), 69/9 and 69/10, so they are open here, and the floor past them follows the real tunnels of the next map: the west one bends south, the south-east one widens into a small cave.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-doors",
+   "text": "The ice doors _1xf, _1xg, _1xh, _1xj and _1xl fill the tunnel from wall to wall, so the opening is the tunnel itself. svgq doors reports 'wall through' at each: these are the tunnel's two side walls, which run through the door's box. Nothing crosses the way.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "The two ramps in the bends are uneven rock shelves, with no step over 1 yalm along the middle of the way: plain floor, no ledge. They are natural, not built stairs.",
+   "applies_to": {
+    "box": [
+     920,
+     920,
+     960,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   },
+   "outputs": {
+    "drawing.svg": "4beecdf98bd8d7a52ede241b8d03211dde93e370"
+   }
+  }
+ ]
+}

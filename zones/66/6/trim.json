@@ -1,0 +1,130 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the three halls with their terraces and footbridges, and the tunnels between them; only the ground under the short footbridges lies below other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceilings of the tunnels, and the trees and high cliffs round the halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      194,
+      256,
+      238,
+      290
+     ],
+     "h": [
+      11,
+      20
+     ],
+     "why": "south-west hall: overgrown rock shelves in the cliff, about 8 yalm over the terrace (5 to 6), with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      228,
+      211,
+      270,
+      240
+     ],
+     "h": [
+      19,
+      29
+     ],
+     "why": "north hall: the same rock shelves, about 8 yalm over the terrace (14 to 15)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258,
+      243,
+      301,
+      272
+     ],
+     "h": [
+      5,
+      14
+     ],
+     "why": "east hall: the same rock shelves, about 8 yalm over the terrace (-1 to 0)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274,
+      227,
+      301,
+      243
+     ],
+     "h": [
+      5,
+      14
+     ],
+     "why": "east hall, north part: the same rock shelves"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      228,
+      243,
+      234.5,
+      248
+     ],
+     "h": [
+      4.5,
+      10
+     ],
+     "why": "the top of the hanging kettle in the tunnel and of the rock wall behind it"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1286",
+      "0:2726"
+     ],
+     "why": "the hanging kettle in the tunnel: furniture that hides the floor under it"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "e_coi",
+      "_w_rz_set2_coi1"
+     ],
+     "why": "the outer hillsides behind the halls and the bushes on them: no floor, and scraps of them were left between the north and the east hall"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "door_waku1"
+     ],
+     "why": "the lintels and beams of the four door frames, 3 to 9 yalm over the tunnel floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "door_waku1",
+      "ts_door_heisa"
+     ],
+     "why": "the four closed doors and their frames: they lie across the tunnels, and people pass there"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "fu_rz4tua"
+     ],
+     "why": "the thin dark rings at the joints and open ends of the tunnels: they drew bars across the passages"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.988; all floor 0.988); marked not floor, in none of these shares: 13.7 m.u.² of reached floor: cave.ops[1] 13.7 (tops of boulders and of the rock pillars in the chasms: nobody can get up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "af444d1c2e19f0d59e7eeb1694ebef5d9b9715c1",
+    "frame.json": "c20f419797ff72e69bde0e72ada7c5d18c19c7d5",
+    "walkable.geojson": "e271d019ba02e53e4a975f57209f12854d7ea632"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, cave, shows the whole map. It removes the rock ceiling more than 3 yalms over the floor and nothing else. No shape the game map draws is removed.",
+   "applies_to": {
+    "box": [
+     190,
+     195,
+     306,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-north",
+   "text": "A chasm, not a side cave: its bottom lies at -24 yalms, beside cave floor at about 0. The data counts parts of the bottom as floor, so the floor data runs on over it and the wall lines miss part of its lip. Take the lip from the pictures; the game map draws it as cracks in the cave wall. The pillar top in it is no floor.",
+   "applies_to": {
+    "box": [
+     260,
+     205,
+     278,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-middle",
+   "text": "A chasm like chasm-north: bottom at -24 yalms, partly counted as floor in the data, lip only partly traced. The pillar top in it is no floor.",
+   "applies_to": {
+    "box": [
+     250,
+     226,
+     270,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-east",
+   "text": "A chasm like chasm-north: bottom at -24 yalms. The data counts the bottom as floor as far as x 282, and the wall lines miss its lip on the cave side. It is no way out to the east. The pillar top in it is no floor.",
+   "applies_to": {
+    "box": [
+     273,
+     224,
+     302,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-southeast",
+   "text": "A chasm like chasm-north, with its bottom at -16 yalms where it meets the cave. The pillar in it rises to 8 yalms; its top is no floor.",
+   "applies_to": {
+    "box": [
+     273,
+     241,
+     287,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-south",
+   "text": "A chasm like chasm-north: bottom at -24 yalms, partly counted as floor in the data, lip only partly traced. The pillar top in it is no floor.",
+   "applies_to": {
+    "box": [
+     242,
+     266,
+     259,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-west-tunnel",
+   "text": "A drop of about 6 yalms across the whole tunnel at y 251: high floor (6.6) to the north, low floor (0.4) to the south. The wall lines have no line here and the game map does not show it. The lip overhangs, so a strip of low floor about 1.3 map units deep is hidden under it. By the heights it works one way only, from north to south.",
+   "applies_to": {
+    "box": [
+     245,
+     249,
+     250,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-east-tunnel",
+   "text": "The same drop the other way round, at y 260.5: high floor (7) to the south, low floor (-0.4) to the north. The wall lines have only a stub here and the game map does not show it. By the heights it works one way only, from south to north.",
+   "applies_to": {
+    "box": [
+     261,
+     258,
+     267,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ends",
+   "text": "Five passages end in a straight edge where the data was cut: (272, 200), (224, 216), (208, 248), (192, 264) and (304, 264). They stay open, though the game map closes them with a rounded wall. The two tunnel ends at (214, 278) and (293, 250) have no passage in the data and are closed.",
+   "applies_to": {
+    "box": [
+     190,
+     196,
+     306,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-east-tunnel",
+   "text": "This tunnel goes down from about 0 yalms at its south end to -20 at the passage in the east, without a drop.",
+   "applies_to": {
+    "box": [
+     280,
+     249,
+     304,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "af444d1c2e19f0d59e7eeb1694ebef5d9b9715c1",
+    "frame.json": "c20f419797ff72e69bde0e72ada7c5d18c19c7d5",
+    "walkable.geojson": "e271d019ba02e53e4a975f57209f12854d7ea632"
+   },
+   "outputs": {
+    "trim.json": "c045a709cbbf291ce897fbbe167b9ea7eed3c0d3"
+   }
+  }
+ ]
+}

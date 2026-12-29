@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bf3c8c3552fe8f40e0968ef3f5d777ee1a2e4758",
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aada144a0be539dc05e2f8bffc50c9fed9ed4683",
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "67e43a9f385e222058ab78a4fd80aa70a2c52323",
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "water-from-walls",
+   "text": "water.webp has the water of this map the wrong way round: it marks the empty ground outside the walls and leaves the channel beds out. The water here is drawn from the drawing's walls instead: everything between the outer walls and the walkway edges, as the game map draws it. A check against water.webp will report it as outside the water; that is meant.",
+   "applies_to": {
+    "box": [
+     1080,
+     704,
+     1792,
+     1416
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief gives no exit and no place name. The three passages lead to other maps of the zone and get no label.",
+   "applies_to": {
+    "box": [
+     1080,
+     704,
+     1792,
+     1416
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-not-stairs",
+   "text": "No stairs are drawn. The sloping walkways are plank ramps with an even slope, seen in the texture, the height map and in 3D in the west chamber; the planks are floor boards, not treads.",
+   "applies_to": {
+    "box": [
+     1080,
+     704,
+     1792,
+     1416
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-bars-on-wall",
+   "text": "decor-check reports the four gate bars (gate-north.w, gate-north.e, gate-east.n, gate-east.s) as fills on wall-1, wall-2, wall-10 and wall-11. This is meant: each bar stands on the end wall of the channel, as on the game map (F002). The way to 259/15 has no bar, as the game map draws only a thin line there.",
+   "applies_to": {
+    "box": [
+     1348,
+     704,
+     1452,
+     720
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bf3c8c3552fe8f40e0968ef3f5d777ee1a2e4758",
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   },
+   "outputs": {
+    "decor.svg": "6b74a3a1ad70c27f894a7ea1727ec5922d78e285",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aada144a0be539dc05e2f8bffc50c9fed9ed4683",
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   },
+   "outputs": {
+    "decor.svg": "10d8e8192bb955f564a2ac687c92efebd3c90d0d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

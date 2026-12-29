@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "forest", "why": "the forest floor: the paths, the grass banks between them and the covered ways; it is one storey",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "tree crowns, branches, roots and the roofs of the covered ways over the forest floor"},
+    {"op": "keep", "names": ["yok_wl_is01", "yok_wl_st01", "yok_wl_os02", "yok_wl_ro01", "yok_ro_co*", "yok_ro_ed01", "yok_ro_en*", "yok_ro_cr01", "yok_ro_st*", "yok_ro_tf*", "yok_fl01"], "why": "the ground itself, grass, rock banks and path floor, which the cut would tear open along the banks"},
+    {"op": "drop", "names": ["yok_ne01", "yok_ne02"], "why": "16 stilted roots of great trees; people walk between their legs"},
+    {"op": "notfloor", "names": ["yok_ne01", "yok_ne02", "yok_stb_tre2", "yok_bs_tr*"], "why": "tops of roots, trunks and fallen logs (levels 0 and 1 of the data show them as small floors)"}
+   ]}]}

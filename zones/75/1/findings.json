@@ -1,0 +1,81 @@
+{
+ "format": "remapster-findings/2",
+ "map": "75/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:44Z",
+   "reviewed": {
+    "decor.svg": "d88b9f1c123a8dc18ae403c3231d72ef8ffb4157",
+    "drawing.svg": "ec89eb8f2e25689a11256c18537d5d8b43275cb5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "64cc9774738108aa848ae58c6fca83960b015a5c"
+   },
+   "coverage": {
+    "F-7": "west corner of the corridor and half of the north-west chamber; walls join, doorway open; the cross screen here ends square, see the finding at H-7",
+    "G-7": "north-west hall and corridor, joint open at b3; walls join, pillars left out as small; the cross screen here ends square, see the finding at H-7",
+    "F-8": "chamber's south doorway open, stairs drawn, walls join; the cross screen here ends square, see the finding at H-7",
+    "G-8": "dead-end chamber open to the south only, false door north rightly closed; door _234 open",
+    "H-7": "north chamber: doorways west, east and south open; cross screen is real in 3D and rightly drawn, but its ends are cut square",
+    "I-7": "north-east hall and corridor, joint open at d2/d3, walls join; mirrors G-7",
+    "H-8": "corridor from the north chamber into the great hall, door _239 open, plinths as decoration",
+    "I-8": "east dead-end chamber open to the south only, walls join; mirrors G-8",
+    "J-7": "east bend of the corridor and the north-east chamber with its cross screen, north doorway open; its ends are cut square, see the finding at H-7",
+    "J-8": "south doorway _237 open, stairs and corridor joint clean; mirrors F-8",
+    "F-9": "west chamber of the row, openings to the next chamber and to the south stairs are clear",
+    "G-9": "middle and east chambers of the west row, all four openings clear; pillar left out as small",
+    "F-10": "stairs, joint and bend to the south-west dead-end chamber, its west doorway open",
+    "G-10": "corridor joints open, chamber closed east at the false door, corridor bend enters the next chamber",
+    "H-9": "great hall opens south to the teleporter chamber, door _23a open; plinths and landmark drawn plainly",
+    "I-9": "middle and west chambers of the east row, openings clear; mirrors G-9",
+    "H-10": "teleporter chamber closed south at the false door; both side chambers and the south chamber join well",
+    "I-10": "corridor joints and stairs clean, chamber closed west at the false door; mirrors G-10",
+    "J-9": "east row: door _238 and both openings south clear, partition walls join; mirrors F-9",
+    "J-10": "stairs, joint and bend into the south-east dead-end chamber, its east doorway open",
+    "G-11": "only the corridor corner at d1, walls join",
+    "H-11": "south chamber with doors _230, _231, _232 open; entry corridor closed at its south end as on the game map",
+    "I-11": "only the corridor corner at a1, walls join"
+   },
+   "summary": "The map matches the game map and the data: every chamber, corridor and stair is there, all doorways are open, and the walls join. One blemish for compose: the free ends of the three cross screens are cut off square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-7/c2",
+   "box": [
+    1009,
+    881,
+    1039,
+    911
+   ],
+   "ids": [
+    "wall-84",
+    "wall-85",
+    "wall-15",
+    "wall-16",
+    "wall-19",
+    "wall-20"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The free ends of the cross screens are cut off square",
+   "text": "wall-84 and wall-85 end in the open on all four sides, and map.svg has them as plain lines of full width with square ends. W-10 wants an open end to taper to a point. The lines are only 26 px long, shorter than the 28 px compose tapers, which may be why. Right: each free end runs to a short point, and the crossing keeps its full width. The screens themselves are right and stay. Also in: F-7, G-7, F-8, G-8 (wall-15, wall-16), I-7, J-7, I-8, J-8 (wall-19, wall-20).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

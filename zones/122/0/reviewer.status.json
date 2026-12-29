@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "29f12729e97a038011af1751eee2055f8cfbd44d",
+      "drawing.svg": "1bfa40823508216eae52d908db7559401a0db1df",
+      "labels.json": "bdb6107ede6240ba83b5d58556dad11406a30c4d",
+      "map.svg": "233af50ace217b8b87dd3234c67269b037171aa1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "B-7/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The covered way at the round junction runs on into the hall"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-4/b4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Dashes peep out beside the sides of the gate-arch"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "B-11/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The south edge of the land stops at the rim"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "B-8/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "In the halls the shadow of a drop lies on the walk, not at the drop's foot"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+      "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+      "walkable.geojson": "6e3d60040042acc42f038de957a5c8371e591593"
+     },
+     "cartographer": {
+      "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+      "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+      "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+      "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+      "walkable.geojson": "6e3d60040042acc42f038de957a5c8371e591593"
+     },
+     "decorator": {
+      "drawing.svg": "1bfa40823508216eae52d908db7559401a0db1df",
+      "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+      "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+      "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+      "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+      "walkable.geojson": "6e3d60040042acc42f038de957a5c8371e591593"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

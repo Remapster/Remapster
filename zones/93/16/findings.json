@@ -1,0 +1,273 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/16",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:50Z",
+   "reviewed": {
+    "decor.svg": "27637c5afd23d546ae85db356932ff8a8a2d9098",
+    "drawing.svg": "b194af30cc177a82529cb8a8ae63bf8455333ef6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a55ffed81b854fbf437b309b281da5a19a9894fb"
+   },
+   "coverage": {
+    "F-8": "only the faded, dashed end of the west passage; clean",
+    "G-8": "west tunnel, round chamber and its three openings follow the data, the way is open throughout",
+    "G-9": "the south-west tunnel keeps the data's width and is open at its end, dashed past the cut",
+    "H-8": "walls, both pillars and the opening to the round chamber are right; ledge-1 stands on a real drop and its free end is meant; the front of the lower north terrace has no line (finding). The other drops listed here are hoist parts, boulders and rock feet, no ledges",
+    "I-8": "north-east passage open, pillar wall-3 right; ledge-2 stands on a real drop and its free end is meant; the front of the lower east terrace has no line (finding). The strip at (1123,1064) is too close to the wall for a line of its own",
+    "H-9": "south wall closed along the rock, south passage open and dashed past the cut; the rubble heap is left out as on the game map",
+    "I-9": "only the arena's south-east corner, follows the data; the hoist deck is left as floor, as the game map shows none"
+   },
+   "summary": "The cave follows the data: one arena, the round chamber and its tunnels, with all four passages and the three door openings open. The upper terrace edges are drawn as ledges, but the equally steep fronts of the terraces below them have no line. Everything else is clean, and the game map has no name or landmark that is missing here."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T00:54Z",
+   "reviewed": {
+    "decor.svg": "27637c5afd23d546ae85db356932ff8a8a2d9098",
+    "drawing.svg": "4aa3c081c2742f8d68d11661d1dc34c8ebba899a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b70968d65c8089de918cfc115fc39cff9b4a38f2"
+   },
+   "coverage": {
+    "G-8": "unchanged: west tunnel and round chamber follow the data, the way is open",
+    "G-9": "unchanged: the south-west tunnel is open at its end, dashed past the cut",
+    "H-8": "ledge-3 now runs along the steep front of the lower north terrace, clear of ledge-1 and the pillar wall-2; its free ends are meant, as the flanks are gentler. The other drops listed are hoist parts, boulders and rock feet",
+    "H-9": "unchanged: the south wall is closed along the rock and the south passage open",
+    "I-8": "ledge-4 now runs along the steep front of the lower east terrace, clear of ledge-2 and the pillar wall-3; its north end is blunt where it should taper (low finding). The north-east passage is open",
+    "I-9": "unchanged: the arena's south-east corner follows the data"
+   },
+   "summary": "The cave follows the data, with all four passages and the three door openings open. The steep fronts of the two lower terraces now have their ledges, so every rock edge in the arena that needs a line has one, but for the spots left out for good reason. What is left is one blemish: the blunt north end of ledge-4."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:48Z",
+   "reviewed": {
+    "decor.svg": "27637c5afd23d546ae85db356932ff8a8a2d9098",
+    "drawing.svg": "02da317853553e4b291921177fccc606a1388453",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "719765c624055c7820296139860cd3937d05064a"
+   },
+   "coverage": {
+    "F-8": "the sides of the west passage are solid and fade out; clean",
+    "G-8": "west tunnel and round chamber follow the data; the passage floor-2 goes on without a seam, with solid sides",
+    "G-9": "the south-west tunnel is open, and floor-3 goes on with solid sides that fade out",
+    "H-8": "ledge-1 closes the north terrace from wall to wall and follows the drop to within about 2 px; ledge-3 is gone and the lower step has no line, as F003 asks. The place reach calls an island is this terrace: the edge is steep all along, so the reason in terrace-north holds. The drops listed are the lower step, hoist parts, boulders and rock feet",
+    "I-8": "ledge-2 closes the east terrace from wall to wall along the drop; ledge-4 is gone. The island reach names is this terrace, and the reason in terrace-east holds. The north-east passage has solid, fading sides",
+    "H-9": "the south passage floor-4 has solid sides that fade out; the south wall is unchanged",
+    "I-9": "the arena's south-east corner follows the data; clean"
+   },
+   "summary": "The cave follows the data, with all four passages and the three door openings open. Each upper terrace now has one ledge from wall to wall, and the sides of the four passages are solid and fade out, both as the zone review asked. Nothing is left to change."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/c2",
+   "box": [
+    1040,
+    995,
+    1056,
+    1005
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The steep fronts of the two lower terraces have no ledge",
+   "text": "W-05 asks for a line at every drop of about 1 yalm or more that people cannot walk up. ledge-1 and ledge-2 mark the upper terrace edges, but the fronts of the lower terraces under them have none. The handoff terrace-foot calls that slope mostly about 45 degrees. That holds for the flanks, not for the fronts: the north one falls from 1.4 to -0.8 yalm within 1 px (0.6 yalm) at (1050,1001) to (1050,1002), the east one from 1.4 to -0.8 within 1 px at (1110.5,1050) to (1109.5,1050), both over 70 degrees. That is as steep and as high as the drop at ledge-2 (3.6 to 1.5 within about 1 px at (1117,1048)), and it is the first face a player on the arena floor runs into. Right would be one short natural line along each front, ending in the open where the flank gets gentler: in the north roughly from (1043,999) by (1047,1000) and (1049,1002) to (1054,1002); in the east roughly from (1113,1043) by (1111,1047) and (1110,1050) to (1111,1054). Take the exact course from the heights. ledge-1 and ledge-2 stay as they are, and the gentle flanks stay without a line. Also in: I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: at the fronts the ground falls about 2.2 yalms within 1 px; my handoff was wrong to call that a slope of 45 degrees. ledge-3 (north) and ledge-4 (east) now run along the two fronts, on the course the heights give, and end in the open where the flanks get gentler. ledge-1 and ledge-2 are unchanged and the flanks have no line. ledge-4 starts at (1112,1044), 1 px beside your point, to keep clear of ledge-2. Handoff corrected.",
+     "changed": [
+      "ledge-3",
+      "ledge-4"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-3 and ledge-4 run along the steep fronts of the two lower terraces where the heights drop, keep clear of the other lines, and end where the flanks get gentler"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-8/a3",
+   "box": [
+    1108,
+    1041,
+    1115,
+    1048
+   ],
+   "ids": [
+    "ledge-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "The north end of ledge-4 is blunt",
+   "text": "W-10 asks that a line ending in the open tapers to a point. The south end of ledge-4 does, its north end at (1112,1044) stays at full width with a round end. It lies about 6 px from the corner of the pillar wall-3 at (1107,1041), and an end that near counts as meeting the other line, though a clear strip of floor lies between them. Right would be a tapered end there too. The course of ledge-4 is right and should not move for this.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-4 is no longer drawn (F003 took it out), so its blunt end is gone from this map"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-1 and ledge-2 run on to the wall at both ends; ledge-3 and ledge-4 are gone. Two things to know. This reverses F001, which the brief lists as settled: the fronts of the lower step do drop about 2.2 yalms, so they are left out for the zone's sake, not because they are low. And the ends of the upper edges are less steep than the middle, about 48 degrees near (1056,991) and (1120,1055), so the walkable floor counts them as walked; I could not check that in the game. I have not seen 93/14 or 93/18 and went by your words.",
+     "changed": [
+      "ledge-1",
+      "ledge-2",
+      "ledge-3",
+      "ledge-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 and ledge-2 now meet the wall at both ends and lie on the drop, also at their new ends, where the ground still falls 1.3 yalms or more at about 50 degrees or steeper; ledge-3 and ledge-4 are gone"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1030,
+    985,
+    1130,
+    1058
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The ledges of the terraces are loose pieces",
+   "text": "The halls of this zone are built from the same pieces: at the middle of a side, a rock terrace lies in the bulge of the wall, and its edge falls about 2.5 yalms to the ground in front, all along and at both ends (height map). 93/14 and 93/18 draw it as one ledge from wall to wall. Here ledge-1 and ledge-2 end in the open, and ledge-3 and ledge-4, pieces of the lower step in front, float in the hall. Right: ledge-1 and ledge-2 run on to the wall, as on 93/18, and the lower step is left out as it is there (Z-01).",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered is \"no\" on all four; their sides are solid and fade out. I had set \"yes\" because a gate stands across each way.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-4",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides of floor-2, floor-3, floor-4 and floor-5 are solid, go on from the walls without a gap and fade out at the open end"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    820,
+    982,
+    1192,
+    1188
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "All four passages are dashed, on the other side solid",
+   "text": "A passage that simply runs on through the cave has solid sides that fade out on most maps of this zone. Here all four are dashed, by data-covered=\"yes\". 93/13 and 93/17 draw the ways in the east and south solid from their side. The one in the west (floor-2) comes out into the open hall of 93/3, past the deck of 93/4, and 93/12 draws its two ways into that hall solid. Right: data-covered=\"no\" on the four (E-03, Z-01).",
+   "status": "fixed"
+  }
+ ]
+}

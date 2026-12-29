@@ -1,0 +1,205 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "bridge",
+   "why": "the upper way: the footbridge over the cavern and the top platform in the west, with the tunnels and the open cavern floor beside them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      261.4,
+      252.0,
+      265.0,
+      276.0
+     ],
+     "h": [
+      -1,
+      11.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      260.0,
+      249.0,
+      267.0,
+      252.5
+     ],
+     "h": [
+      -1,
+      11.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      248.0,
+      261.0,
+      253.6,
+      267.0
+     ],
+     "h": [
+      12,
+      19
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the rock roof of the cavern and the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      227,
+      256,
+      269
+     ],
+     "h": [
+      27,
+      32.5
+     ],
+     "why": "upper side of the rock roof, timber props, the hut's roof and the watchtower's top; the floor there is at 23 to 26"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246,
+      286,
+      267,
+      304.2
+     ],
+     "h": [
+      19.5,
+      23
+     ],
+     "why": "upper side of the rock roof and props of the south tunnels; the floor there is at 15 to 19"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      276.6,
+      252,
+      278.8,
+      276
+     ],
+     "h": [
+      3.8,
+      11.5
+     ],
+     "why": "tops of the three great gates and the lamps on them; the floor there is at 0"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1599"
+     ],
+     "why": "lookout on posts on the north-west deck, no way up"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1599",
+      "0:2740"
+     ],
+     "why": "two lookouts on posts that hide the floor under them; no way up, and the game map draws neither"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1841",
+      "0:3934",
+      "0:1837"
+     ],
+     "why": "the frames of the three east gates, over the floor of the doorways"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:443"
+     ],
+     "why": "the boulder in the mouth of the south-east tunnel, over the floor of the passage to map 93/4"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2773"
+     ],
+     "why": "the small tool shed in the north-west chamber, over floor; the game map does not draw it"
+    }
+   ]
+  },
+  {
+   "name": "ground",
+   "why": "the cavern floor under the footbridge and the covered way under the top platform",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      247.9,
+      260.5,
+      253.2,
+      267.0
+     ],
+     "h": [
+      15.5,
+      23
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the rock roof, the footbridge and the top platform"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1599",
+      "0:2740"
+     ],
+     "why": "two lookouts on posts that hide the floor under them; no way up, and the game map draws neither"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1841",
+      "0:3934",
+      "0:1837"
+     ],
+     "why": "the frames of the three east gates, over the floor of the doorways"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:443"
+     ],
+     "why": "the boulder in the mouth of the south-east tunnel, over the floor of the passage to map 93/4"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2773"
+     ],
+     "why": "the small tool shed in the north-west chamber, over floor; the game map does not draw it"
+    }
+   ]
+  }
+ ]
+}

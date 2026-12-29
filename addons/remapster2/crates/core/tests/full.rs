@@ -791,6 +791,80 @@ fn a_command_in_chat_closes_the_map_that_its_line_hides() {
     }
 }
 
+/// The game's main menu, at the upper right, over the map, its title and its buttons.
+const MENU: Rect = Rect { x: 1500.0, y: 0.0, w: 300.0, h: 600.0 };
+
+/// A pinned map with that menu over it.
+fn under_a_menu() -> Player {
+    let mut p = Player::new(SCREEN, 0.0, 0.0);
+    p.act(Action::TogglePin);
+    p.g.core.games_windows(Some(&[MENU]));
+    p.now.menu_open = true;
+    p.settle();
+    assert!(p.is_open());
+    p
+}
+
+#[test]
+fn a_menu_of_the_game_covers_the_pinned_map_only_where_it_is() {
+    let mut p = under_a_menu();
+    assert_eq!(p.hits.games, [MENU]);
+    p.now.menu_open = false;
+    p.settle();
+    assert_eq!(p.hits.games, [], "the map lies over everything again");
+    // The next menu is another one.
+    let next = Rect { x: 0.0, ..MENU };
+    p.g.core.games_windows(Some(&[next]));
+    p.now.menu_open = true;
+    p.settle();
+    assert_eq!(p.hits.games, [next]);
+}
+
+#[test]
+fn as_long_as_nobody_knows_where_the_menu_is_all_clicks_are_the_games() {
+    let mut p = under_a_menu();
+    p.g.core.games_windows(None);
+    p.settle();
+    let Rect { x, y, w, h } = p.window();
+    assert!([[x, y], [x + w, y + h], p.middle()].iter().all(|at| p.hits.covered(*at)));
+    p.now.menu_open = false;
+    p.settle();
+    assert!(!p.hits.covered(p.middle()));
+    // Nor before anybody has said anything.
+    let mut p = Player::new(SCREEN, 0.0, 0.0);
+    p.act(Action::TogglePin);
+    p.now.menu_open = true;
+    p.settle();
+    assert!(p.hits.covered(p.middle()));
+}
+
+#[test]
+fn nothing_lights_up_under_a_menu_of_the_game() {
+    let mut p = under_a_menu();
+    let dark = p.g.list.vertices.clone();
+    let mut with = |at| {
+        p.now.mouse = Some(at);
+        p.settle();
+        p.g.list.vertices.clone()
+    };
+    assert_eq!(with([1600.0, 500.0]), dark);
+    assert_ne!(with([1400.0, 500.0]), dark, "its cell is marked beside the map");
+}
+
+#[test]
+fn a_drag_goes_on_over_a_menu_of_the_game() {
+    let mut p = under_a_menu();
+    let (from, to) = ([1450.0, 500.0], [1600.0, 400.0]);
+    let before = p.units(from);
+    p.now.mouse = Some(from);
+    p.frame();
+    p.act(Action::Hold(Hold::Map, from));
+    p.now.mouse = Some(to);
+    p.frame();
+    let after = p.units(to);
+    assert!((0..2).all(|i| (before[i] - after[i]).abs() < 0.5), "{before:?} {after:?}");
+}
+
 /// The game has its menu open for as long as somebody lies there, up to an hour.
 #[test]
 fn a_fallen_player_can_open_the_map_with_the_key() {

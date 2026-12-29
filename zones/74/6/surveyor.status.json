@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.999; all floor 0.999); marked not floor, in none of these shares: 192.7 m.u.² of reached floor: halls.ops[0] 192.7 (cornices, wall tops, roof tops, door heads and the shoulders of the pillars, 3 to 18 yalm over the one floor (0 to 2 yalm); no stair or ramp leads up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map has one floor, 0 to 2 yalm high. All of levels 1 and 2 in the brief (P1 to P12 too, also those marked as crossing the floor) is cornices, wall tops and pillar shoulders that nobody walks on. The trim takes them out as not floor: draw no floor-L1, no bars and no walls-hidden for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sham-doors",
+   "text": "The two short corridors, east at (280, 232) and west at (232, 248), end at a sham door (mesh ar_dr_dummy_h) with nothing behind it on this map. The game map closes both. The trim cuts these doors away, so the wall lines are open there: close them.",
+   "applies_to": {
+    "box": [
+     231,
+     230,
+     281,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "room-niches",
+   "text": "The small bumps on the outer sides of the three square halls are niches about 1 map unit deep: sham doors at (248, 200), (264, 200), (224, 224), (224, 240), (288, 240) and (288, 256), and shallow recesses at (256, 192), (216, 232) and (296, 248). The game map draws plain straight walls there. No way leads on.",
+   "applies_to": {
+    "box": [
+     216,
+     191,
+     297,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "real-ways",
+   "text": "Three doorways join the square halls to the corridors: north at (256, 208), with the only door in the data (_22f), west at (232, 232) and east at (280, 248), both standing open. They are about 4 yalm (6 px) wide, much narrower than the corridors; the game map draws them as wide as the corridor.",
+   "applies_to": {
+    "box": [
+     230,
+     206,
+     282,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-objects",
+   "text": "On the floor: two blue platforms, at (256, 232) 0.5 yalm high and at (256, 200) 1 yalm high; large round pillars on low bases in the great hall and one in each of the west and east halls; a row of pillars along the walls of the great hall and corridors. The dark ornate squares are metal floor grilles, level with the floor, not pits. The game map draws none of these.",
+   "applies_to": {
+    "box": [
+     216,
+     192,
+     296,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   },
+   "outputs": {
+    "trim.json": "4a2be106f22310fd06f74a99d95e72444bfba62e"
+   }
+  }
+ ]
+}

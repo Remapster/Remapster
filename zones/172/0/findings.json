@@ -38,6 +38,45 @@
     "I-11": "junction open three ways, dead end in the east closed as in the texture"
    },
    "summary": "A clean, readable map: every way, chamber and dead end of the game map is there at its true place, and both exits, both doors, the bridge and the water work are right. Two small points are left, both for the editors: the canal's lines end blunt, and the data does not say for certain whether people can pass the rocks in the small loop."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T00:10Z",
+   "reviewed": {
+    "decor.svg": "16dcf98dfc9ca4e8a4dfe28d908719dcc21105fb",
+    "drawing.svg": "a143c0350617735c042a0da0ade2e90debd837fe",
+    "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db",
+    "map.svg": "5f06e2b02d1b3aa5ae6086c03335acff58d61c7e"
+   },
+   "coverage": {
+    "H-4": "canal with both banks at its true place, water fades out north; its four lines still end blunt at y 512 (F001)",
+    "H-5": "canal, banks and walls run through without a gap",
+    "E-7": "way past the exit runs on dashed under rock and fades; arrow starts at its end and points to Korroloka Tunnel",
+    "F-7": "tunnel at its true width, both walls whole, open at the exit",
+    "H-6": "water work with both arms and its parapet (the island reach reports, meant by water-work-upper-strip) as on the game map; joined to the hall, which has its true shape and an open door",
+    "G-7": "tunnel and its wide spot keep their shape, walls whole",
+    "H-7": "bridge open at both ends, water runs on under it, bank lines left out below; crossing and door _4s0 open; stone turns to rock at the way south",
+    "I-6": "four cells, each with its narrow doorway open to the corridor, as on the game map",
+    "I-7": "corridor straight and whole; way past the Bastok Mines exit goes on dashed under rock and fades",
+    "H-8": "canal runs through whole; bend of the tunnel and the chamber's northwest corner as in the data",
+    "I-8": "fork, dead end and the mouth into the great chamber open, walls joined",
+    "H-9": "canal fades out south, its lines end blunt at y 1152 as in the north (F001); chamber's west side and its way south clean",
+    "I-9": "great chamber open to all its ways; the small outline is the rock pillar, meant; sheds and low rock steps left out as on the game map, so the drops listed there need no line",
+    "J-8": "tunnel bends from the great chamber down to the small chamber, even width, walls joined",
+    "J-9": "small chamber closed all round; the fork to the two eastern ways is open",
+    "K-9": "both eastern ways follow the game map, dead end closed",
+    "J-10": "junction open three ways, south chamber closed all round",
+    "K-10": "end of the wide eastern way, closed as on the game map",
+    "H-10": "west way of the small loop ends closed at y 1332 and y 1340 with bare paper between, as the remark small-loop-rocks-closed asks; the rest of the loop and the west pocket are open and whole",
+    "I-10": "east side of the small loop and the bend from the great chamber, walls whole",
+    "H-11": "south stub of the closed way is joined to the tunnel; pond at the west end fills up to its walls, green as on the game map",
+    "I-11": "loop's way back and the eastern dead end open to each other, walls whole"
+   },
+   "remarks": {
+    "cartographer:small-loop-rocks-closed": "followed"
+   },
+   "summary": "The map is clean and readable: every way, chamber, dead end and exit of the game map is at its true place. The rocks in the small loop now close its west way, as the editors asked, and the rest of the loop still joins both sides. One low finding stays open for compose, the blunt ends of the canal's lines."
   }
  ],
  "findings": [
@@ -71,6 +110,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again at zoom 8 in the north and in the cell picture in the south: the two walls and the two bank lines still stop at full width with a round cap at y 512 and y 1152, while the water fades."
     }
    ]
   },
@@ -86,7 +132,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Can people pass the rocks in the small loop's west way?",
@@ -98,6 +144,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The editors had it tried in the game: people cannot pass. The way now ends closed at y 1332 and y 1340 with no floor between, and reach finds both ends by the rest of the loop."
     }
    ]
   }

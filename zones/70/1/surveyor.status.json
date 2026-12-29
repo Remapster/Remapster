@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.997; all floor 0.995); marked not floor, in none of these shares: 535.9 m.u.² of reached floor: halls.ops[1] 71.9 (cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; north-west stable); halls.ops[2] 71.9 (cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; south-west stable); halls.ops[3] 74.2 (cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; north-east stable); halls.ops[4] 75 (cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; south-east stable); halls.ops[5] 75.4 (cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; north stable); halls.ops[6] 41.7 (stove top, door lintels and cornices of the hub, whose floor is at 0); halls.ops[7] 32.6 (door lintels, cornices and column caps of the desk hall, whose floor is at 0); halls.ops[8] 49.6 (stall, column caps, lintels and shelves of the west race hall, whose floor is at -4); halls.ops[9] 43.6 (stall, column caps, lintels and shelves of the east race hall, whose floor is at -4); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "83b9d234d03c390f40d8391e19fe2a0b71be6820",
+    "frame.json": "dca86cb54dd6826193012871446cf490b0bff5fb",
+    "walkable.geojson": "714c76b7fe39ae36d18ebdfac8e6c8f60d2cc024"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-level",
+   "text": "The map has one level. All level 1 pieces of the brief, also those marked as crossing the floor, are cornices, beams, door lintels, column caps, the stall and the hub's stove. The trim marks them as no floor: draw no bar on floor-L1 and no dashed walls for them.",
+   "applies_to": {
+    "box": [
+     180,
+     186,
+     332,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "built-place",
+   "text": "The brief calls the type a battlefield with the look world, but this is all indoors and built: brick floor, straight walls. Only the strips in the south of the two race halls have a floor of earth.",
+   "applies_to": {
+    "box": [
+     180,
+     186,
+     332,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-sides",
+   "text": "The preview of the wall lines has none along the sides of the corridors where these are straight and have stairs, nor at some corridor mouths. The corridors have walls on both sides there; the picture shows their edges. Draw them.",
+   "applies_to": {
+    "box": [
+     180,
+     186,
+     332,
+     312
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-ends",
+   "text": "Five corridors end where the data ends: north (244,188), west (188,253) and (182,269), east (324,253) and (330,269). The preview closes them with a line. The game map lets the lines run out, open. The data has no exit there.",
+   "applies_to": {
+    "box": [
+     180,
+     186,
+     332,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "race-hall-strip",
+   "text": "The dark strip in the south of each race hall is floor of earth at the same height (-4) as the brick floor, open to it between the columns. The columns stand on low plinths, with a feed stall in the middle; the game map draws the columns as short strokes. The short black piece to the south (212 to 216 and 297 to 301, y 323 to 326) is an open gateway in the south wall that fades to black; leave the wall open there, as the game map does.",
+   "applies_to": {
+    "box": [
+     195,
+     306,
+     317,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hub-counter",
+   "text": "In the hub, the ring at (256,276) is a counter with a brick stove in its middle; the game map draws it as a square. The octagon at (256,268) and those in the five alcoves of the stables are low stone platforms of one or two steps, not holes. Those in the alcoves were looked at in 3D in one alcove; the others look the same from above.",
+   "applies_to": {
+    "box": [
+     249,
+     262,
+     263,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed: ceilings, roofs, vaults and hanging signs over the halls and corridors, and the upper parts of walls and columns. The game map draws none of them. Columns, counters and stove still show, cut at 3 yalm over the floor.",
+   "applies_to": {
+    "box": [
+     180,
+     186,
+     332,
+     326
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "83b9d234d03c390f40d8391e19fe2a0b71be6820",
+    "frame.json": "dca86cb54dd6826193012871446cf490b0bff5fb",
+    "walkable.geojson": "714c76b7fe39ae36d18ebdfac8e6c8f60d2cc024"
+   },
+   "outputs": {
+    "trim.json": "69d5299d9ad1f5366b2d1c24c87040d23d01327a"
+   }
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "24d013493135a3aa3d43fe203c1e77ac3b974e83",
+    "features.geojson": "100acbb02a4f720252c7058bbdc306677c2173d4",
+    "frame.json": "67c986af95cdde6b9c80d1bd143138a831057350",
+    "trim.json": "51d5fca6fb14084afd2616612d67f87d38085906",
+    "walkable.geojson": "470009f2bccf3acfda786333f23ac530ceddba75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channel-fill",
+   "text": "The ground between the deck edge (wall-1 to wall-4) and the outer stone wall (wall-5 to wall-8) is the channel bed, about 11 yalms below the decks. Nobody walks there, so it has no floor. The game map tints it green; the data has no water and the 3D view shows bare stone. I left it plain and gave it no pit mark. The decorator and the reviewer decide whether it gets the water colour of the game map. If it is to be a pit instead, wall-1 with wall-5, wall-2 with wall-6, wall-3 with wall-7 and wall-4 with wall-8 enclose it.",
+   "applies_to": {
+    "box": [
+     640,
+     720,
+     1352,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates",
+   "text": "The three passages (doors _77o, _77q, _77m) are round sluice gates. The deck is drawn whole and open up to the gate, with a short piece past it in context. The game map draws a thick bar across each; the bar is left out, as a passage is open.",
+   "applies_to": {
+    "box": [
+     604,
+     720,
+     1072,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-hall-ramps",
+   "text": "Four ways go down from the decks (5.8 yalm) to the south hall (1 yalm). They are plank ramps without steps, so no stairs there.",
+   "applies_to": {
+    "box": [
+     868,
+     1112,
+     1068,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drawbridges",
+   "text": "At doors _p7r and _p7s the texture shows the channel bed, as the drawbridge has no model. The floor runs straight through on purpose.",
+   "applies_to": {
+    "box": [
+     1084,
+     1008,
+     1172,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the stone pillars in the halls' corners, the wall blocks and buttresses of the channel, crates, barrels and timber on the decks, the ceiling beams, and the small notches at the arches between the chambers. Door _77w lies off this map.",
+   "applies_to": {
+    "box": [
+     640,
+     720,
+     1352,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "24d013493135a3aa3d43fe203c1e77ac3b974e83",
+    "features.geojson": "100acbb02a4f720252c7058bbdc306677c2173d4",
+    "frame.json": "67c986af95cdde6b9c80d1bd143138a831057350",
+    "trim.json": "51d5fca6fb14084afd2616612d67f87d38085906",
+    "walkable.geojson": "470009f2bccf3acfda786333f23ac530ceddba75"
+   },
+   "outputs": {
+    "drawing.svg": "ff2b99a67484df6554f406a8e90fd2c8c46ef74e"
+   }
+  }
+ ]
+}

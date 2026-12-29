@@ -1,0 +1,238 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.993; all floor 0.993); marked not floor, in none of these shares: 48.4 m.u.² of reached floor: cave.ops[1] 16.1 (tops of the mine props and planks and of the rock behind them, over the west tunnels; the tunnels' own floor ends under 1.9); cave.ops[2] 5.3 (beams, winch and bucket of the north-west lift frame; its deck and ramp are floor and stay); cave.ops[3] 4.6 (beams, winch and bucket of the south-east lift frame; its deck and ramp are floor and stay); cave.ops[4] 17.5 (roofs of two open sheds and the platform of a wooden watchtower on posts, with no way up); cave.ops[6] 4.9 (tops of the rock gates in the doors _klm, _kln and _klo); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The whole map is one cave floor. No walkable floor lies over another, so nothing belongs in floor-L1, floor-L2 or walls-hidden. The upper-level pieces the brief lists (P1, P6, P19, P20, P22, P43) are the roofs of two sheds and the beams of two lift frames; P1, listed as crossing the floor, is a shed roof and not a bridge.",
+   "applies_to": {
+    "box": [
+     213,
+     245,
+     289,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "natural-walls",
+   "text": "All walls are cave rock. The traced lines carry the class for built walls; they should be natural.",
+   "applies_to": {
+    "box": [
+     213,
+     245,
+     289,
+     289
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-passage-open",
+   "text": "The traced line runs across the west end of the tunnel, at px (856,1036) to (857,1024). That is the passage to map 93/3, a wooden gate, and must be open.",
+   "applies_to": {
+    "box": [
+     213,
+     255,
+     216,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-wall-gap",
+   "text": "The traced south wall of the arena has a gap from px (1012,1120) to (1032,1123). There is no opening: the rock wall runs on, along the floor's edge in the picture.",
+   "applies_to": {
+    "box": [
+     252,
+     279,
+     259,
+     282
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-gates",
+   "text": "The trim removes the rock gates in the doors _klm (between the round chamber and the arena), _kln and _klo. The floor runs on under them, so all three are openings. The gate at the south passage _klp is not in this map's data.",
+   "applies_to": {
+    "box": [
+     230,
+     246,
+     289,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The three white holes in the arena, near (260.5,252.3), (275.7,260.4) and (260.5,268.3), are rock pillars from floor to roof, not pits. They have no traced line, because holes that small are skipped. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     259,
+     251,
+     278,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces",
+   "text": "Rock terraces run along the arena's north and east rim, at about 1.4 and 3.6 to 4.6 yalms, over an arena floor of about -1. They are walkable in the data and belong to the floor. Their edges have no traced line; they show in the picture and the heights.",
+   "applies_to": {
+    "box": [
+     247,
+     245,
+     283,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lifts",
+   "text": "The two dark rectangles are wooden decks of mine hoists, each with a ramp, almost level with the arena floor: floor, not rooms or pits. Their tall frames are cut off. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     253,
+     252,
+     277,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "spoil-heap",
+   "text": "The dark round shape is a heap of rubble, about 4 yalms high, that stands on the floor. It hides 3.4 square map units of floor under it, on purpose. The small dark lumps elsewhere are loose boulders.",
+   "applies_to": {
+    "box": [
+     255,
+     271,
+     264,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-objects",
+   "text": "The trim removes no shape the game map draws. Removed besides the roof: two open sheds, near (271,252) and (275,268), a small watchtower on posts at (262,258), and the three rock gates.",
+   "applies_to": {
+    "box": [
+     213,
+     245,
+     289,
+     289
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "By eye the game map sits about 2 map units (8 px) further east and 2 further south than the data. The shapes are the same. Positions come from the data.",
+   "applies_to": {
+    "box": [
+     213,
+     245,
+     289,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   },
+   "outputs": {
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "adc0c2d4a79402d914b3321bc9fdbab265e87b40",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0db432541c6d3a4abd494fae7d07a1ff5893032e",
+    "trim.json": "839bf1dbe810200a0ecdc044d014bb1379636b55",
+    "walkable.geojson": "58e7ec32bfd46793377b8cc65f8bf636a660f714"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "Both ways out are left open: north at (1056, 960) to map 8, east at (1024, 1120) to map 14. The game map closes them with a line. In the 3D view a slab of rock stands across each; the brief lists them as doors (_2el, _2ev), so they are drawn as openings (E-01, R-07). features.geojson has no doors, so the door check says nothing about them.",
+   "applies_to": {
+    "box": [
+     1020,
+     924,
+     1076,
+     1150
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-beyond",
+   "text": "The floor past the passages is estimated from a top view of the whole zone, to about 3 px: the north way widens into a chamber of map 8, the east way bends south just past the drawn piece, which stops before the bend. Compare with maps 8 and 14 when they are drawn.",
+   "applies_to": {
+    "box": [
+     1020,
+     924,
+     1076,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-banks",
+   "text": "Known difference from W-05: low rock banks of about 1.1 to 1.7 yalm run in broken pieces along the outer wall and round both pillars, about 5 px from the wall. They have no ledge lines, so the drops check of svgq finish still lists them. I tried them in the preview: they doubled nearly every wall and hid the shape of the cave. The game map draws none, and the banks slope down to the floor in places. The reviewer decides whether W-05 asks for them all the same.",
+   "applies_to": {
+    "box": [
+     908,
+     972,
+     1076,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulders-in-wall",
+   "text": "At (1068, 1004) and (980, 1133) the wall goes round the front of a big boulder on the rim, where the game map runs straight. The boulders are about 6.5 yalm high; their tops count as floor in the data but are only rock, so they are left out of the floor.",
+   "applies_to": {
+    "box": [
+     970,
+     994,
+     1076,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The two closed outlines inside the cave are solid rock pillars, not holes or pits. They carry no mark on purpose.",
+   "applies_to": {
+    "box": [
+     944,
+     1008,
+     1040,
+     1104
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "adc0c2d4a79402d914b3321bc9fdbab265e87b40",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0db432541c6d3a4abd494fae7d07a1ff5893032e",
+    "trim.json": "839bf1dbe810200a0ecdc044d014bb1379636b55",
+    "walkable.geojson": "58e7ec32bfd46793377b8cc65f8bf636a660f714"
+   },
+   "outputs": {
+    "drawing.svg": "42e2acd523d9c9b2b5e9739e56fce00d33d1d6b9"
+   }
+  }
+ ]
+}

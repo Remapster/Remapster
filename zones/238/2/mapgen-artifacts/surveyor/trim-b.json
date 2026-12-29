@@ -1,0 +1,139 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the grove, the streets, the walkways on the lake and all ten rooms, without trees and roofs",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      305.5,
+      242,
+      335,
+      288
+     ],
+     "h": [
+      8.8,
+      13
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      152,
+      201,
+      162,
+      218
+     ],
+     "h": [
+      8.8,
+      13
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree canopy, the cloth roof over the way to Port Windurst, and the roofs over the streets and rooms"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:188",
+      "0:189",
+      "0:190",
+      "0:191",
+      "0:192"
+     ],
+     "h": [
+      6.5,
+      16
+     ],
+     "why": "roofs and eaves of the five grove houses, 3 yalms over the ground, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:196",
+      "0:197",
+      "0:198"
+     ],
+     "h": [
+      6.5,
+      12
+     ],
+     "why": "canopy roofs of the three huts on the lake, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:268",
+      "0:270",
+      "0:271",
+      "0:272"
+     ],
+     "h": [
+      14,
+      20
+     ],
+     "why": "roof of the two-storey house, over its upper room, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "wi_k_in0noh"
+     ],
+     "why": "tops of the hanging banners of the Rhinostery"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_win_k04l"
+     ],
+     "why": "bushes over the ground of the grove"
+    }
+   ]
+  },
+  {
+   "name": "terrace",
+   "why": "the roof terrace of the Rhinostery with its stairs, and the stairs and landing before the upper room of the two-storey house: floor over other floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "trees, the red tent on the terrace, and the roofs over the landing"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_win_k04l"
+     ],
+     "why": "bushes over the ground of the grove"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:181"
+     ],
+     "why": "the Rhinostery with its red tent, which stands on the terrace; cut open it shows a hole"
+    }
+   ]
+  }
+ ]
+}
