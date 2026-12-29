@@ -97,6 +97,23 @@
    "kind": "note",
    "text": "Do not look at the hand-drawn maps of Remapster, nor at the BG-Wiki pages on Attohwa Chasm, Abyssea - Attohwa and Parradamo Tor: they show such a map or a climbing map. Take nothing from a game server's scripts.",
    "why": "the coordinator's instruction for this run: the map comes from the game's data"
+  },
+  {
+   "id": "tor-fine-lines",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Only on Parradamo Tor, lines may stand on quarter px instead of whole px. The rest of the map keeps whole px and stays as it is. Take over the new floor of the Tor from 7/0, and trace it anew from the height map and walkable.geojson of this zone where the two differ: every ledge with its true width and run, smooth, no zigzag from the pixels of the data, a point only where the line turns. Its slopes differ from those of 7/0, so where they do, this zone's own heights count, not the lines of 7/0.",
+   "why": "Akaden, 2026-12-29, after climbing the Tor of 7/0 in the game with the addon: \"The climb was nice with the map. Not a perfect way to climb but definitely convenient. I'm wondering if the jagged lines that fine detail are a result of the round pixels? If so, we can add an exception to these lines.\" This map has the same Tor.",
+   "applies_to": {
+    "box": [
+     310.0,
+     253.5,
+     347.0,
+     297.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
