@@ -1,0 +1,5 @@
+s=open("scratch/mk.py").read()
+s=s.replace('[0,232,512,512]','[0,232,512,241],[0,241,265,245.5],[270.5,241,512,245.5],[0,245.5,512,512]')
+s=s.replace('json.dump(','ops.append({"op":"cut","h":8.5,"box":[265,241,270.5,245.5],"why":"ceiling over the shelf where the tunnel of exit z074 drops into the tunnel below"})\njson.dump(')
+s=s.replace('"ops":ops}','"ops":ops,"tracing":{"reach_yalm":4,"gap_yalm":8,"shortest_line_yalm":14,"city_shortest_line_yalm":8}}')
+open("scratch/mk.py","w").write(s)

@@ -1,0 +1,181 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (land 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, land, shows the whole map: both plains, the tunnels between them, and the chasm with its five bridges: (213,204) and (244,251) at 6 yalm, (213,220) and (253,284) at -14, (253,300) at -34. They are thin rock spans, plain floor with solid edges. The chasm under them is a pit, not a way.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels",
+   "text": "All narrow ways between the two plains and the chasm are tunnels under rock; the game map draws only mountains there. The trim removes their ceilings and the ridges above. The traced wall lines have gaps along the tunnel sides: take the sides from the edge of the floor in the picture.",
+   "applies_to": {
+    "box": [
+     192,
+     190,
+     282,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ridges-removed",
+   "text": "The game map draws mountains between the plains. The trim removes most of these ridges because the tunnels run under them; mountains are to be drawn as stencils. Thin brown strips left outside the floor are the feet of cut ridges, not ways.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-z074",
+   "text": "The tunnel from exit z074 (252,223.5) comes down to a small cave at (264,240) and ends at a shelf about 7 yalm over the tunnel that begins at (268,246). Seen in 3D it is a drop with no slope back up, so probably one way, from north to south. The data counts the upper tunnel as not reached, but the exit and a zone marker are in it: draw it as floor.",
+   "applies_to": {
+    "box": [
+     249,
+     213,
+     271,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-ends",
+   "text": "Past exits z072 (226,205) and z074 (252,223.5) the tunnel goes on to its real end in the picture, about (234,212) and (252,214). Past z070 (230.5,324) it shows to about (227,327), some 20 px; the data goes on to (227,330).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledges-overlap",
+   "text": "Along the chasm run narrow ledge ways at different heights. In three short pieces a lower ledge runs under or close below a higher one and does not show: at (215,216) on the east side (upper about 6, lower about -14 yalm), and at (250.5,288) and (254.5,288) on both sides (upper about -14, lower about -34). They are not joined there: a drop of about 20 yalm lies between.",
+   "applies_to": {
+    "box": [
+     210,
+     212,
+     257,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-bottom",
+   "text": "The cover lists floor at -40 yalm in the chasm. It is an invisible surface over the pit, whose drawn sides go down past -110 yalm; nobody walks there. The chasm is a deep drop, not floor. It is drawn in three pieces that stop at straight ends; the game map draws it as one line.",
+   "applies_to": {
+    "box": [
+     200,
+     184,
+     266,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "white-holes",
+   "text": "White spots inside the two plains are tall standing rocks cut off 3 yalm over the floor: they are obstacles, not pits. Large ones stand at (176,228), (168,243), (349,256) and (350,260). The green spots are the lower parts of tall plants. The black cracks are only a few px wide.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "parradamo-tor",
+   "text": "Parradamo Tor, the hill in the east plain, is kept whole. Its slopes are real floor with ledges, up to the top at about 26 yalm. White slivers round its foot are steep rock faces.",
+   "applies_to": {
+    "box": [
+     312,
+     256,
+     346,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1",
+   "text": "Level 1 is not a storey. Nearly all its 14 small pieces, about 30 square yalm each, are flat tops and flanks of standing rocks on the plains; the long one at (318,292.8) is a ledge at the foot of Parradamo Tor.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   },
+   "outputs": {
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145"
+   }
+  }
+ ]
+}
