@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7daea5c141dbc62d2238232f17cf70ca71d0c3c",
+    "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+    "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+    "trim.json": "6a3b00eba821e6bd5a25bb579d62272de7557a1c",
+    "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "Only three passages lie on the ways people walk: to 264/0 at (924,1044), to 264/1 at (988,980) and to 264/8 at (1180,980). The other rows of the brief's table lie on hilltops or banks where the data was cut (real-passages), so nothing is open there and reach reports them as having no floor. A thicket stands in each of the three ends; data-covered is no, as only leaves lie over the way.",
+   "applies_to": {
+    "box": [
+     856,
+     930,
+     1220,
+     1210
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hills-left-out",
+   "text": "The green hilltops between the ways are bare paper, not floor (hills-not-floor). The wall line is the foot of the bank. The game map shows trees there.",
+   "applies_to": {
+    "box": [
+     856,
+     944,
+     1184,
+     1208
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trunks-solid",
+   "text": "The bumps in the wall at (968,1080), (1034,1005), (1004,1156) and (1158,1115) are tree trunks that stand against the bank. The texture map shows ground inside them only because they are cut.",
+   "applies_to": {
+    "box": [
+     960,
+     990,
+     1166,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-trunk-way",
+   "text": "The narrow way at (1078,988) leads through a hollow trunk from west to east. Its two sides are drawn as part of the banks. A tree drawn here must leave the way clear.",
+   "applies_to": {
+    "box": [
+     1066,
+     972,
+     1100,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "thicket-pee",
+   "text": "Door _pee is a thicket across the narrow way. The floor runs through and the side walls go on beside it, so the doors report calls it a wall through; no wall crosses the way.",
+   "applies_to": {
+    "box": [
+     1010,
+     1068,
+     1030,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-shelf",
+   "text": "ledge-1 is the stone face of a low shelf, up to 4 yalms over the hollow north of it. The shelf is level with the floor at its east end, so the ledge ends open there.",
+   "applies_to": {
+    "box": [
+     1014,
+     1182,
+     1044,
+     1197
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-p123",
+   "text": "The upper-level piece P123 is a root on the bank, not a bridge, so it is left out.",
+   "applies_to": {
+    "box": [
+     998,
+     1183,
+     1018,
+     1193
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7daea5c141dbc62d2238232f17cf70ca71d0c3c",
+    "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+    "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+    "trim.json": "6a3b00eba821e6bd5a25bb579d62272de7557a1c",
+    "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+   },
+   "outputs": {
+    "drawing.svg": "78bdedb29549d69102c1ceedc0970c7b9c807025"
+   }
+  }
+ ]
+}

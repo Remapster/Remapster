@@ -1,0 +1,69 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/6",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:24Z",
+   "reviewed": {
+    "decor.svg": "f93110154c087ec438276939342ae0ab67ff88f6",
+    "drawing.svg": "cabdf773d7449aedf8a8f10398446291ede7c179",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c2e6a609cec00247aff713083d90301b027b0356"
+   },
+   "coverage": {
+    "F-7": "trees only, no data; the west way of G-7 fades out here, clear of trees",
+    "G-6": "north bank of the west way follows the height map, bay included; the wood is clear of the line",
+    "G-7": "west way open and as wide as its door; both banks sit on the upper edge",
+    "H-6": "north way open, its sides fade, trees clear of it; the hollow tree's crown closes over the bay",
+    "H-7": "junction and banks on the upper edge; the L-shaped rock at about (1016, 918) stands about 1 yalm over the path and rightly has no line",
+    "I-7": "the hollow tree's east leg meets the bank, the bay is open to the south; the rest is wood",
+    "G-8": "west pocket and the way south follow the banks; the door box of _pe2 only reaches into the banks, the way is open; the west side of the log lies as in the texture",
+    "H-8": "wall-3, the log's east side, stands too far east; the clearing's north edge is on the bank; _7b5 stands free in the clearing and needs no line",
+    "G-9": "west way to 264/0 open and as wide as its door, south bank joined",
+    "H-9": "clearing and the way south-east open, banks on the upper edge",
+    "I-9": "wood, clear of the bank line at its west edge",
+    "H-10": "lower clearing, the way south and the island's north side follow the banks; the door box of _pe4 only reaches into the banks, the way is open; the two thin poles are rightly left out",
+    "G-11": "wood only; the west way to 264/9 fades out at its edge, clear of trees",
+    "H-11": "west and south ways to 264/9 open, banks joined, trees clear of both",
+    "I-10": "loop path round the island open, both banks on the upper edge, the mound at the corner joined to the island",
+    "I-11": "loop path open down to the south way, mound joined to the island, trees clear of the lines"
+   },
+   "summary": "A clear map of forest paths: all five ways to the other maps are open, every part can be reached, and the banks follow the height map. The hollow tree and the wood read well. One blemish: the east side of the fallen log stands too far east."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/a3",
+   "box": [
+    955,
+    1020,
+    982,
+    1060
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east side of the fallen log stands about 6 px too far east",
+   "text": "The way through the log is drawn about 15 px wide from west to east, but seen from above it is about 6 px. In the height map the inner edge of the east side is at x 959.5 on y 1036, x 962 on y 1040, x 965.5 on y 1044 and x 966.5 on y 1048; wall-3 runs at about x 966 to 973 there, where the log's outer edge is (x 966 to 975). So the log's east half is drawn on the ground beside it. The west side, wall-2, is about right. Right looks like wall-3 moved some 4 to 6 px west, still joined to the bank at its north end, with a light gap left between the two sides so that the way reads as open. The log's shapes of the decorator (log-east, log-east-fill) use wall-3 as their inner side and must move with it. Also in: G-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

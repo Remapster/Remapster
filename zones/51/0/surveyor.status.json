@@ -1,0 +1,209 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (land 0.999, tunnels 0.994; all floor 0.999); marked not floor, in none of these shares: 2096.1 m.u.² of reached floor: land.ops[0] 2042 (the surface of the sea, in the data as flat floor at 6.2 yalms); land.ops[1] 54.1 (the tops of the ruin arches: nobody walks there, and the ground runs on under them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ways-in-the-ground",
+   "text": "The game map draws only the sunken ways and hollows. The data also counts most of the higher ground beside them as reached floor, so the land trim shows all of it as one sheet of the same colour. The height picture of the trim shows the ways best: they are darker (lower) bands, and their shapes match the game map. Their banks are the walls to draw. The wall lines along them are broken in many places; the height picture shows how they go on. Whether players can really get up on the high ground was not checked.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "straight-edges",
+   "text": "The outer edge of the ground is stepped in straight squares: that is where the data ends, no wall or shore. The game map draws a natural coast there, mostly outside the data.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sea",
+   "text": "The flat blue square is the surface of the sea, floor in the data but marked as not floor. Its square outer edge is only the end of the data, and the wall lines on it are to be left out. The shore on its east side is real.",
+   "applies_to": {
+    "box": [
+     124,
+     164,
+     172,
+     212
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels",
+   "text": "14 tunnels run down under the ground, 10 to Aydeewa Subterrane, 3 to Mamook and 1 to Halvung. Each starts in a round hollow in the open. The tunnels trim shows them, the land trim shows the ground over them; where a tunnel runs out past the edge of the ground it shows in both. The game map does not draw the tunnels openly, so they are covered ways.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The exits (zone lines) of the tunnels lie part of the way along them; the floor goes on for a stretch behind each. The brief has their places.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1",
+   "text": "Most upper-level pieces in the brief are not bridges: they are the ordinary ground over the tunnels, cut out in the tunnel's shape. P8 is the coast, which lies over the sheet of the sea. P54 is the top of a ruin arch. P45 is the raised floor inside the eastern watchtower.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "watchtowers",
+   "text": "Three watchtowers, which the game map draws. The trim cuts them above their raised floor: corner platforms, stairs and the inner floor show. The eastern one, at 404, 236, is the one with the door _1f0. A little ground under their platforms stays hidden.",
+   "applies_to": {
+    "box": [
+     401,
+     233,
+     407,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "signal-tower",
+   "text": "Judenah Signal Tower, which the game map draws, stands here. The cut takes all but its foot, since it hides the floor inside. It is a landmark to draw at this place.",
+   "applies_to": {
+    "box": [
+     350.5,
+     298.8,
+     353.8,
+     302.7
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ruin-arches",
+   "text": "Ruin arches stand at 8 places, such as 132,296 and 173,424 and 240,403. The cut takes their tops; the long pale shapes are what is left of them. The ground runs on under them. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "far-scenery",
+   "text": "Removed whole: the volcano over the sea in the north-west, the hills behind the edges, and the city far in the east. Nobody reaches them. Among them is the hill of Zfech Rise, which the game map draws as mountains: draw it as in the game map, about 200 to 270 across and 215 to 255 down.",
+   "applies_to": {
+    "box": [
+     200,
+     215,
+     270,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees",
+   "text": "All trees, bushes and grass are removed, since they hide the ground everywhere. The untrimmed view shows where they stand.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "islet",
+   "text": "The islet in the south-east (Hazklah Islet on the game map) is open land under the sky, not a room, though the brief lists its floor as a separate piece behind the door _1f2. That door and _1f1 (at 251, 408) are 1 by 0.5 yalm and stand at rocks in the 3D, so neither is the door of a room.",
+   "applies_to": {
+    "box": [
+     280,
+     384,
+     344,
+     448
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ponds",
+   "text": "Four small ponds, at 299,228 and 315,252 and 244,348 and 220,356. The brief is unsure whether they are water; the 3D has water there, one in each of four colours.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb"
+   }
+  }
+ ]
+}

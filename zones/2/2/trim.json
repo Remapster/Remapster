@@ -1,0 +1,123 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "landing",
+   "why": "the river banks, the North Landing, the rock tunnel and the way to San d'Oria",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_jag_w01_h",
+      "_jag_w02_h",
+      "_jag_w03_h",
+      "_jag_w04_h",
+      "_jag_w06_h",
+      "_jag_w07_h",
+      "_jag_w08_h",
+      "_jag_w08d_h",
+      "_jag_wk1",
+      "_jag_wk3",
+      "_jag_wk3_e",
+      "_jag_wk4"
+     ],
+     "why": "trees and bushes whose branches hang over the banks"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215,
+      183,
+      337,
+      297
+     ],
+     "h": [
+      20,
+      50
+     ],
+     "why": "cliff shelves and hilltops round the valley and the river; the ground people use lies under about 15 yalms, the shelves start at about 23, and steep rock slopes lie between"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257,
+      252,
+      260.3,
+      257.9
+     ],
+     "h": [
+      -0.1,
+      12
+     ],
+     "why": "west part of the ferry at the dock: the data has its decks, but nothing is drawn there; a ship at a quay is no floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      260.3,
+      252,
+      266.7,
+      261.5
+     ],
+     "h": [
+      -0.1,
+      12
+     ],
+     "why": "east part of the same ferry"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257,
+      257.9,
+      260.3,
+      260
+     ],
+     "h": [
+      4,
+      12
+     ],
+     "why": "upper deck of the same ferry where it reaches over the dock; the dock itself, at 2 yalms, stays"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      226,
+      232.8,
+      238,
+      246
+     ],
+     "why": "the hillside and rock roof over the tunnel between the San d'Oria valley and the landing"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      221.4,
+      211,
+      226.6,
+      221.2
+     ],
+     "why": "the gatehouse to Northern San d'Oria and the hill over its passage"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      256,
+      257.8,
+      260.6,
+      262.5
+     ],
+     "why": "the frame and shelf that stand over the end of the dock"
+    }
+   ]
+  }
+ ]
+}

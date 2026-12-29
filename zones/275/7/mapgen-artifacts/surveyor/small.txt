@@ -1,0 +1,52 @@
+trim: out/trim.json
+rooms, lowest visible share first (95% or less is FLAG; report only). Shares are of the room's reached floor; "trims" gives each trim's targeted / visible share.
+room | box u0 v0 u1 v1 | floor h | storeys | stacked | visible | trims | top hider | over floor | markers | doors
+
+walkable pieces above level 0 under 20 yalm² (notfloor candidates: carts, crates, canopy tops)
+id | level | h (yalm) | box u0 v0 u1 v1 | area (yalm²) | on mesh | already not floor
+walkable.1.463df933 | 1 | [187.49, 187.89] | [262.1, 245.0, 263.8, 246.7] | 17.6 | 0:3332 me1_enter02 | yes
+walkable.1.0fddd8df | 1 | [182.69, 183.29] | [295.3, 249.7, 296.7, 251.6] | 16.6 | 0:2823 me1_enter01 | 
+walkable.1.39dbce05 | 1 | [182.69, 183.29] | [295.3, 260.4, 296.7, 262.3] | 16.6 | 0:2827 me1_enter01 | 
+walkable.1.5a8eb91e | 1 | [192.69, 193.29] | [231.3, 212.4, 232.7, 214.3] | 16.6 | 0:2187 me1_enter01 | 
+walkable.1.a6d31811 | 1 | [212.69, 213.29] | [220.4, 287.3, 222.3, 288.7] | 16.6 | 0:2177 me1_enter01 | 
+walkable.1.b3c26660 | 1 | [202.69, 203.99] | [231.3, 275.6, 232.7, 277.5] | 16.6 | 0:3327 me1_enter01 | 
+walkable.1.48506e80 | 1 | [192.69, 193.29] | [236.4, 207.3, 238.3, 208.7] | 16.5 | 0:2185 me1_enter01 | 
+walkable.1.54989491 | 1 | [182.69, 183.29] | [300.4, 255.3, 302.3, 256.7] | 16.5 | 0:2825 me1_enter01 | 
+walkable.1.e79bcac3 | 1 | [192.69, 193.69] | [259.2, 242.5, 261.5, 244.8] | 16.5 | 0:3331 me1_enter01 | 
+walkable.1.1a2565d1 | 1 | [207.49, 207.89] | [209.2, 283.4, 211.6, 284.6] | 8.8 | 0:2182 me1_enter02 | yes
+walkable.1.2d651d4d | 1 | [177.49, 177.89] | [300.4, 251.4, 302.8, 252.6] | 8.8 | 0:2826 me1_enter02 | yes
+walkable.1.6520b02a | 1 | [207.49, 207.89] | [220.4, 283.4, 222.8, 284.6] | 8.8 | 0:2178 me1_enter02 | yes
+walkable.1.6738664a | 1 | [177.49, 177.89] | [300.4, 259.4, 302.8, 260.6] | 8.8 | 0:2826 me1_enter02 | yes
+walkable.1.9670a3cc | 1 | [187.49, 187.89] | [235.4, 201.2, 236.6, 203.6] | 8.8 | 0:2184 me1_enter02 | yes
+walkable.1.97669499 | 1 | [207.49, 207.89] | [220.4, 291.4, 222.8, 292.6] | 8.8 | 0:2178 me1_enter02 | yes
+walkable.1.a7cf81b9 | 1 | [187.49, 187.89] | [225.2, 211.4, 227.6, 212.6] | 8.8 | 0:2190 me1_enter02 | yes
+walkable.1.a8fc9f95 | 1 | [187.49, 187.89] | [235.4, 212.4, 236.6, 214.8] | 8.8 | 0:2188 me1_enter02 | yes
+walkable.1.adfb09f3 | 1 | [207.49, 207.89] | [209.2, 291.4, 211.6, 292.6] | 8.8 | 0:2182 me1_enter02 | yes
+walkable.1.b2edfa0b | 1 | [177.49, 177.89] | [299.4, 249.2, 300.6, 251.6] | 8.8 | 0:2824 me1_enter02 | yes
+walkable.1.b5085ff7 | 1 | [177.49, 177.89] | [299.4, 260.4, 300.6, 262.8] | 8.8 | 0:2828 me1_enter02 | yes
+walkable.1.b9183598 | 1 | [187.49, 187.89] | [236.4, 203.4, 238.8, 204.6] | 8.8 | 0:2186 me1_enter02 | yes
+walkable.1.c3c9ac50 | 1 | [187.49, 187.89] | [225.2, 203.4, 227.6, 204.6] | 8.8 | 0:2190 me1_enter02 | yes
+walkable.1.d85b8382 | 1 | [207.49, 207.89] | [219.4, 281.2, 220.6, 283.6] | 8.8 | 0:2176 me1_enter02 | yes
+walkable.1.dc49b236 | 1 | [187.49, 187.89] | [236.4, 211.4, 238.8, 212.6] | 8.8 | 0:2186 me1_enter02 | yes
+walkable.1.ed1b9697 | 1 | [207.49, 207.89] | [219.4, 292.4, 220.6, 294.8] | 8.8 | 0:2180 me1_enter02 | yes
+walkable.1.f76ec9df | 1 | [177.49, 177.89] | [289.2, 259.4, 291.6, 260.6] | 8.8 | 0:2830 me1_enter02 | yes
+walkable.1.fd818857 | 1 | [177.49, 177.89] | [289.2, 251.4, 291.6, 252.6] | 8.8 | 0:2830 me1_enter02 | yes
+walkable.1.0e8d6340 | 1 | [187.49, 187.89] | [227.4, 212.4, 228.6, 214.8] | 8.5 | 0:2188 me1_enter02 | yes
+walkable.1.165d8058 | 1 | [177.49, 177.89] | [291.4, 249.2, 292.6, 251.6] | 8.5 | 0:2824 me1_enter02 | yes
+walkable.1.328de6af | 1 | [187.49, 187.89] | [227.4, 201.2, 228.6, 203.6] | 8.5 | 0:2184 me1_enter02 | yes
+walkable.1.45c9b6dd | 1 | [207.49, 207.89] | [211.4, 281.2, 212.6, 283.6] | 8.5 | 0:2176 me1_enter02 | yes
+walkable.1.473fe73b | 1 | [187.49, 187.89] | [257.3, 240.2, 259.0, 241.9] | 8.5 | 0:3332 me1_enter02 | yes
+walkable.1.565a8c1b | 1 | [177.49, 177.89] | [291.4, 260.4, 292.6, 262.8] | 8.5 | 0:2828 me1_enter02 | yes
+walkable.1.99e686c4 | 1 | [207.49, 207.89] | [211.4, 292.4, 212.6, 294.8] | 8.5 | 0:2180 me1_enter02 | yes
+walkable.1.ae6297be | 1 | [194.99, 194.99] | [263.3, 276.1, 264.7, 276.8] | 3.1 | 0:3341 me1_wal_obj01 | yes
+walkable.1.dc56be54 | 1 | [197.89, 197.89] | [250.5, 273.6, 251.9, 274.3] | 3.1 | 0:3335 me1_wal_obj01 | yes
+
+Look at each before you mark it (a stair landing or a balcony is floor). An op to paste for `mg extract trim <map> add-op <trim>`, with the why filled in. A piece is only the part of a thing that lies over other floor; the rest may count as level 0, so widen the box to take it all. `names` or `ids` take the floor on the whole mesh, which may be a whole shop and not only its ornament: keep `h` with them.
+walkable.1.0fddd8df {"op": "notfloor", "box": [295.2, 249.6, 296.8, 251.7], "h": [182.49, 183.49], "why": ""}
+walkable.1.39dbce05 {"op": "notfloor", "box": [295.2, 260.3, 296.8, 262.4], "h": [182.49, 183.49], "why": ""}
+walkable.1.5a8eb91e {"op": "notfloor", "box": [231.2, 212.3, 232.8, 214.4], "h": [192.49, 193.49], "why": ""}
+walkable.1.a6d31811 {"op": "notfloor", "box": [220.3, 287.2, 222.4, 288.8], "h": [212.49, 213.49], "why": ""}
+walkable.1.b3c26660 {"op": "notfloor", "box": [231.2, 275.5, 232.8, 277.6], "h": [202.49, 204.19], "why": ""}
+walkable.1.48506e80 {"op": "notfloor", "box": [236.3, 207.2, 238.4, 208.8], "h": [192.49, 193.49], "why": ""}
+walkable.1.54989491 {"op": "notfloor", "box": [300.3, 255.2, 302.4, 256.8], "h": [182.49, 183.49], "why": ""}
+walkable.1.e79bcac3 {"op": "notfloor", "box": [259.1, 242.4, 261.6, 244.9], "h": [192.49, 193.89], "why": ""}

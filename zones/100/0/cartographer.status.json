@@ -54,11 +54,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "559f5095167a0567692e58826e2cb80580adf9b0",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "south-closed",
    "applies_to": {
     "box": [
      736,
@@ -67,6 +84,7 @@
      1660
     ]
    },
+   "id": "south-closed",
    "text": "The ground south of the hills is left out by the remark south-ground, though the data has walked floor there. One cliff line, wall-t7fb5b, closes the zone from G-11 to J-12 as on the game map. It runs along the north foot of the low hills and straight over the saddles between them, where the data has no rock. Nothing is drawn south of it: no hills, field walls or arches.",
    "for": [
     "decorator",
@@ -77,8 +95,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-strip",
-   "meant": true,
    "applies_to": {
     "box": [
      1036,
@@ -87,6 +103,8 @@
      1532
     ]
    },
+   "id": "south-strip",
+   "meant": true,
    "text": "The strip between the long field wall and the south cliff is closed on all sides, as on the game map. In the data players come in over the saddles in the south, which are left out by south-ground. So it is walked floor, not a part nobody reaches: its lines keep full strength.",
    "for": [
     "decorator",
@@ -183,13 +201,13 @@
     ]
    },
    "id": "small-ruins",
-   "text": "Ruined field walls under about 24 px in all are left out as small. The longer ones are drawn though the game map has only the long one.",
+   "text": "Ruined field walls of about 24 px or more in all are drawn, though the game map has only the long one. Shorter ones are left out as small. New in this run (F009): wall-t6740a and wall-tafe08.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-28"
   },
   {
    "applies_to": {
@@ -264,6 +282,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "arches-stay",
+   "applies_to": {
+    "box": [
+     968,
+     1096,
+     1144,
+     1332
+    ]
+   },
+   "text": "The three arches were checked for the ticket (#84) and stay (H-03): by the map's data people can walk onto each ridge from the ground around it. North ridge (ledge-4) over the saddle at (1010, 1120), and east ridge (ledge-3) over the saddle at (1102, 1152): the easiest way up is about 42 degrees, where the data's floor ends at 50. South ridge (ledge-5): the data has it as walked floor too, but the easiest way up is about 49 degrees, just under the limit. Nobody tried it in the game. If an editor finds there that it cannot be climbed, hill wall-t4cf82, ridge and rock wall-t4c712 become one closed outline with no floor inside.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tree-on-ruin",
+   "applies_to": {
+    "box": [
+     1080,
+     1302,
+     1096,
+     1324
+    ]
+   },
+   "text": "wall-t6740a is new here (F009). By the finding, tree.31 stands over it: move that tree a little.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -311,6 +367,22 @@
    },
    "outputs": {
     "drawing.svg": "5745522e43aac20d4130ce56db5376c8285c0f94"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "559f5095167a0567692e58826e2cb80580adf9b0",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   },
+   "outputs": {
+    "drawing.svg": "3949ce4ad2f570dce611f825e1571a2f07b28d1c"
    }
   }
  ]

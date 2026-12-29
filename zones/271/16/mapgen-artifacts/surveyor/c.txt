@@ -1,0 +1,32 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+cave | 1239.8 | 13.4 | 0.9834 | 0.0165 | 0.0001 | 0.0000 | 298.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 1226.4 m.u.² (bare 13.4 left out), visible in a layer 0.9834, in no trim's target 0.0000; by bake {'main': 0.9834}; unreached floor visible in a trim 0.9568
+
+cave: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:320 root_cuv1d_2 0.9 [216.7, 222.1, 222.6, 226.3] floor [-26.2, -19.8] surface [-23.7, -16.9]
+  0:1309 stc_cuv01d 0.8 [218.8, 223.1, 224.7, 230.8] floor [-28.5, -20.8] surface [-24.0, -17.8]
+  0:3887 root_cuv2_2 0.8 [221.2, 237.8, 226.3, 243.3] floor [-28.2, -26.3] surface [-25.1, -23.9]
+  0:3826 root_pla4_6 0.7 [272.1, 240.8, 274.9, 241.8] floor [-29.1, -27.7] surface [-26.0, -25.2]
+  0:3827 root_pla4_6 0.7 [237.2, 251.9, 238.2, 254.8] floor [-29.1, -27.7] surface [-26.1, -25.3]
+  0:3828 root_pla4_6 0.7 [256.2, 254.2, 259.1, 255.2] floor [-29.1, -27.7] surface [-26.0, -25.3]
+  0:3829 root_pla4_6 0.7 [267.1, 254.2, 269.8, 255.2] floor [-29.1, -27.7] surface [-26.1, -25.3]
+  0:3830 root_pla4_6 0.7 [288.2, 254.2, 291.1, 255.2] floor [-29.1, -27.7] surface [-26.0, -25.3]
+  0:3835 root_pla4_6 0.7 [271.8, 220.1, 272.6, 222.8] floor [-29.1, -28.0] surface [-26.1, -25.3]
+  0:3836 root_pla4_6 0.7 [251.1, 222.2, 253.8, 223.2] floor [-29.1, -27.7] surface [-26.1, -25.3]
+  0:3837 root_pla4_6 0.7 [255.8, 273.1, 256.8, 275.9] floor [-29.1, -27.7] surface [-26.0, -25.2]
+  0:3841 root_pla4_6 0.7 [287.8, 273.1, 288.8, 275.9] floor [-29.1, -27.7] surface [-26.0, -25.2]
+  0:3958 root_cor1_2 0.6 [240.4, 264.9, 245.1, 269.6] floor [-28.7, -26.0] surface [-25.8, -23.8]
+  0:4056 root_div3_9 0.5 [233.7, 245.2, 237.2, 247.8] floor [-29.0, -26.0] surface [-26.3, -23.3]
+  0:3984 root_end1_6 0.4 [291.1, 285.4, 292.1, 287.8] floor [-27.2, -26.2] surface [-24.9, -23.4]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  cave.ops[1] | box [225.5, 215, 297, 296] h [-26.0, -12] | 286.3 | tops of rock bulges and roots on the cave walls, well over the floor (-30, at most -27.2 in the middle of the way); nobody can stand there
+  cave.ops[2] | box [219, 231.5, 225.5, 296] h [-26.0, -12] | 10.3 | the same in the west chamber, south of the ramp
+  cave.ops[3] | box [219, 215, 225.5, 231.5] h [-23.5, -12] | 9.4 | the same on the walls of the west ramp's lower half, whose floor falls from -24 to -29 here
+  cave.ops[4] | box [214, 215, 219, 231.5] h [-19.4, -12] | 5.6 | the same on the walls at the top of the west ramp, whose floor is at -20 to -24 here
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

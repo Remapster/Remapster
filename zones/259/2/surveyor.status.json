@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 0.999; all floor 0.998); marked not floor, in none of these shares: 585.9 m.u.² of reached floor: waterways.ops[1] 585.9 (tops of ceiling beams, corridor arches, wall ledges and leaning planks, and the top of the west gate: 5 yalm or more over the walkways (which end at 8.3), nobody gets up there; the box leaves out the west stairway); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "45d0a6901638724a9b4605760594cc385a672f51",
+    "frame.json": "ff18856e3e6450e224a69d610df39a1af987fb78",
+    "walkable.geojson": "2a7fb0ed573cf5e0967ca6a53f2a71750cfd979e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "half-planked-ends",
+   "text": "The four passage ends (north 248,160; east 344,192, 344,256 and 344,320, map units) show planks only up to 8 map units before the data's edge. The walkable floor goes on to the edge at the same height (5.8 yalm) and width: the next planks and the round gate across the way are in the zone's data but not in this map's. The lower ground showing there is the canal bed at -5, not a hole. Draw the floor through to the edge and leave it open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-gate",
+   "applies_to": {
+    "box": [
+     240,
+     336,
+     256,
+     362
+    ]
+   },
+   "text": "South passage to 259/1: the floor runs on at 5.8 yalm to the data's edge at y 352, though the picture has no planks past y 348. The pale bar at y 352 is the closed round gate, and the plank square at y 356 to 360 lies at about -0.1 yalm, past the edge of this map: part of the gate mechanism, no floor of this map.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "missing-door-planks",
+   "text": "At three doors the walkway seems to break off for about 4 map units: 200,192 (_77r), 248,240 (_p72) and 264,256 (_p73). The walkable floor runs through at 5.8 yalm at full width; only the picture lacks the planks. Draw the way through.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-gate",
+   "applies_to": {
+    "box": [
+     192,
+     216,
+     204,
+     232
+    ]
+   },
+   "text": "The way at 190 to 202, 224 ends at a raised plank bridge before a closed gate. The passage to 259/0 the brief lists at 18.5 yalm (px 803,893) is only the top of that gate, no way; the one at 6 yalm (px 808,896) is the real one. The narrow floor pieces north and south of the way (y 219 to 222 and 226 to 229) are the slots of the gate, no side ways.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-stairs",
+   "applies_to": {
+    "box": [
+     135,
+     188,
+     144,
+     196
+    ]
+   },
+   "text": "The walkable floor ends at x 144, at the foot of a stairway that climbs west to 12.6 yalm at x 136. The game map draws it as a small box at the end of the way, and the trim keeps its steps. The brief lists no exit or passage there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "canal-water",
+   "text": "The game map fills the ground round every walkway green, as water. The data has no water surface: the pictures show the dry canal bed at -5 yalm, about 11 yalm under the walkways. It is not walkable. The outer wall lines are the canal's walls, the inner ones the edges of the walkways.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "This map has one level. Every level 1 piece in the brief (P2, P3, P4, P5, P13, P81 and the small ones) is the top of a ceiling beam, a corridor arch, a wall ledge, a leaning plank or the west gate, at 11 yalm or more. None is a bridge: draw nothing in floor-L1 for them, and no walls in walls-hidden.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "clutter",
+   "text": "Crates, barrels and leaning or fallen planks stand in the square chambers and the large hall, and make small inner wall lines there. The floor goes on under them. The small squares in the canals are wall brackets and four pillar feet at the corners of the large hall, no floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes ceilings, beams and arches only. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "45d0a6901638724a9b4605760594cc385a672f51",
+    "frame.json": "ff18856e3e6450e224a69d610df39a1af987fb78",
+    "walkable.geojson": "2a7fb0ed573cf5e0967ca6a53f2a71750cfd979e"
+   },
+   "outputs": {
+    "trim.json": "57a065f341263abbd3fef9de10ab7ccf2cdd93a3"
+   }
+  }
+ ]
+}

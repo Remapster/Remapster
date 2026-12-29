@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ff27f76d656db58967e74a5700a7d63d0af669ef",
+    "features.geojson": "466f4692d2df4b33a11881fc59e55e69786ab563",
+    "frame.json": "c25e86866a4ed01f4afabe9204659048738727f1",
+    "trim.json": "a06c02d6136b549f72fe292e36fb7347e4b3b9d8",
+    "walkable.geojson": "a61c0bc3b66cd318407b2270865308a8e6e628e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "canal-water",
+   "text": "The bare ground between the walkways' edges (group waterways) and the outer walls (group canals) is the canals. The game map fills all of it green; the data flags only small bits as water. The drawing has no floor there, so the decorator's water can fill it whole, up to both lines. It is one connected body: at each doorway the canal runs on through a strip about 7 px wide on both sides of the walkway.",
+   "applies_to": {
+    "box": [
+     624,
+     688,
+     1320,
+     1416
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates",
+   "text": "All three passages (259/11, 259/4, 259/13) end at a round stone gate, which the game map shows as a thick bar across the way: at about u 636 (v 952 to 1046), u 768 (v 1338 to 1428) and v 1376 (u 964 to 1052). The cartographer leaves the way open there and draws no bar; a landmark or sign for the gate is the decorator's choice. The floor past each gate is set as covered, so its sides are dashed.",
+   "applies_to": {
+    "box": [
+     592,
+     944,
+     1056,
+     1432
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "canal-ends",
+   "text": "The canals' ends at the three gates stand where the data's geometry ends (u 624, u 752, v 1384), 8 to 13 px past the game map's bars. This is on purpose: the data decides the place.",
+   "applies_to": {
+    "box": [
+     620,
+     964,
+     1044,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-gates-floor",
+   "text": "Doors _p7n and _p7o: the walkway is drawn straight through, as the surveyor asked. The pictures show canal bottom there, the data has floor.",
+   "applies_to": {
+    "box": [
+     988,
+     924,
+     1084,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "Not drawn on purpose: twelve pillars of 16 px in the canals by the halls' corners, and the small wall blocks along the outer walls. The game map has none of them and nobody walks there.",
+   "applies_to": {
+    "box": [
+     720,
+     736,
+     1320,
+     1416
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "goods-platforms-left-out",
+   "text": "The low platforms along the edges of the south-east hall rise 1.1 yalm, just over the climb, so the drops check lists them. They have no line: they are places for goods, and the game map draws none.",
+   "applies_to": {
+    "box": [
+     1135,
+     999,
+     1265,
+     1129
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ff27f76d656db58967e74a5700a7d63d0af669ef",
+    "features.geojson": "466f4692d2df4b33a11881fc59e55e69786ab563",
+    "frame.json": "c25e86866a4ed01f4afabe9204659048738727f1",
+    "trim.json": "a06c02d6136b549f72fe292e36fb7347e4b3b9d8",
+    "walkable.geojson": "a61c0bc3b66cd318407b2270865308a8e6e628e7"
+   },
+   "outputs": {
+    "drawing.svg": "3bfd48ab2cb1fb1951a89715752b781535285b36"
+   }
+  }
+ ]
+}

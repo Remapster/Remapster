@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5cff9e70bb989c00d7ce197dda903dec0a50f383",
+    "edges.geojson": "1cfa9ce608c231c3bc40b83f331cdce4865d0d89",
+    "features.geojson": "f9138ec9dfd9643e7b98969720c92dac780a36ed",
+    "frame.json": "fc986fc5a2f397e479adb79a1b46850c1c1b35f1",
+    "trim.json": "95aa075f3a3c7b49224be8470689ddc4c521bb06",
+    "walkable.geojson": "953a9919e9a7d5a65d369428d28739267a5d0576"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the outline of the cave here: no landmark, no water, no name but the title, which mapgen adds. The brief lists no water and no exit to another zone; the three passages lead to other maps of the zone and get no name (E-04). Tree roots along the walls are not drawn (L-09).",
+   "applies_to": {
+    "box": [
+     780,
+     720,
+     1250,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "northeast-ramp",
+   "text": "The northeast tunnel climbs about 22 yalms with no lines across it in the texture: a ramp, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     1104,
+     784,
+     1242,
+     896
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patches",
+   "text": "The dark patches in the texture, most of them in the south and the northeast tunnel, are read as stained ground: the height map shows no hole or step with their shape and there is no water data. They are left as plain floor.",
+   "applies_to": {
+    "box": [
+     950,
+     784,
+     1242,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5cff9e70bb989c00d7ce197dda903dec0a50f383",
+    "edges.geojson": "1cfa9ce608c231c3bc40b83f331cdce4865d0d89",
+    "features.geojson": "f9138ec9dfd9643e7b98969720c92dac780a36ed",
+    "frame.json": "fc986fc5a2f397e479adb79a1b46850c1c1b35f1",
+    "trim.json": "95aa075f3a3c7b49224be8470689ddc4c521bb06",
+    "walkable.geojson": "953a9919e9a7d5a65d369428d28739267a5d0576"
+   },
+   "outputs": {
+    "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

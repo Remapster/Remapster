@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "9e16c55def374a44eab8da5f527d06014fb9c271",
+      "drawing.svg": "78bdedb29549d69102c1ceedc0970c7b9c807025",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "2040f46e3d6ab39a46bde80d7c8e27bfd145dd40"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-8/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Can players climb to the hilltops? The reason for leaving them out does not hold"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The hills between the ways have too few trees"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+      "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+      "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+     },
+     "cartographer": {
+      "edges.geojson": "f7daea5c141dbc62d2238232f17cf70ca71d0c3c",
+      "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+      "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+      "trim.json": "6a3b00eba821e6bd5a25bb579d62272de7557a1c",
+      "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+     },
+     "decorator": {
+      "drawing.svg": "78bdedb29549d69102c1ceedc0970c7b9c807025",
+      "edges.geojson": "f7daea5c141dbc62d2238232f17cf70ca71d0c3c",
+      "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+      "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+      "trim.json": "6a3b00eba821e6bd5a25bb579d62272de7557a1c",
+      "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

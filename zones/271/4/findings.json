@@ -1,0 +1,40 @@
+{
+ "format": "remapster-findings/2",
+ "map": "271/4",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:42Z",
+   "reviewed": {
+    "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+    "drawing.svg": "5cff9e70bb989c00d7ce197dda903dec0a50f383",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b930e8022eb89f1e2e7f118e1bd8a306b576ce0e"
+   },
+   "coverage": {
+    "F-6": "way to 271/3 is open and fades out past the cut, walls go on without a seam",
+    "G-6": "tunnel, junction and the neck to the north chamber follow the data; walls join, nothing across the ways",
+    "F-7": "way to 271/8 is open, bends north past the cut and fades",
+    "G-7": "south side of the junction and the tunnel to the hall are clean, width as in the data",
+    "H-6": "east side of the north chamber is closed and round, as in the data and on the game map",
+    "I-6": "tunnel climbs north and turns east; one step to a lighter tone at the top is the height tone of the climb, not a patch",
+    "H-7": "north wall of the hall keeps its shallow waves, clean",
+    "I-7": "ramp up from the hall is open, both walls run through without a gap; no stairs in the texture",
+    "J-6": "tunnel ends closed; the zone's geometry has a rock end there too, though the game map stops it short and open",
+    "H-8": "tunnel leaves the hall open, also at door _pii, with no line across; south wall clean",
+    "I-8": "southeast corner of the hall joins; the small chamber is closed at the top and open to its tunnel",
+    "G-8": "rounded southwest corner of the hall, one unbroken wall",
+    "G-9": "only the west bulge of the tunnel wall touches the cell; it is in the data and on the game map",
+    "H-9": "junction, both tunnels and the rock nose between them are as in the data; all ways open",
+    "G-10": "way to 271/9 is open at the cut and fades out; walls go on without a seam",
+    "H-10": "both legs of the southern loop are open and as wide as in the data; the flagged drops of 1 to 1.7 yalm are bumps 3 px long at the walls, rightly without a line",
+    "I-9": "tunnel turns north to the small chamber, both walls whole, open",
+    "I-10": "pointed east end of the southern hall is closed, as in the data and on the game map"
+   },
+   "summary": "The cave is drawn whole: every tunnel and chamber of the data and the game map is there, all ways and the three passages are open, and the walls join. Nothing to fix was found."
+  }
+ ],
+ "findings": []
+}

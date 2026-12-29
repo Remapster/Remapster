@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          978,
+          870
+        ]
+      },
+      "id": "relief.revelation-rock",
+      "label": {
+        "align": "center",
+        "offset": [
+          -10,
+          -90
+        ],
+        "text": "Revelation Rock",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (978, 782)",
+      "type": "relief_name"
+    },
+    {
+      "anchor": {
+        "map": [
+          592,
+          1382
+        ]
+      },
+      "id": "region.scorchvale",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Scorchvale",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (638, 1375); one type smaller again than region, as the vale is only some 55 px high there and the cliffs would cross it",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          597,
+          1173
+        ]
+      },
+      "id": "water.the-oasis-of-hubol",
+      "label": {
+        "align": "center",
+        "offset": [
+          -273,
+          -143
+        ],
+        "text": "The Oasis\nof Hubol",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -182,
+            -125
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: position and line breaks from water-names.json, printed at (324, 1030); the leader too is the game map's, as the name stands 270 px from the pond",
+      "type": "water_name"
+    }
+  ],
+  "units": "px"
+}

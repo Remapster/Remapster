@@ -1,0 +1,119 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caverns",
+   "why": "the cave floor of the whole map: three caves, their tunnels and the dead end in the west",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "r"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "root_*",
+      "climbivy",
+      "tree_*",
+      "jtree_*",
+      "u_tre*",
+      "_utr*",
+      "_u_ne*"
+     ],
+     "why": "roots"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      200,
+      262,
+      268
+     ],
+     "h": [
+      -5.7,
+      5
+     ],
+     "why": "up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267,
+      232,
+      312,
+      301.9
+     ],
+     "h": [
+      -15.7,
+      -8
+     ],
+     "why": "east"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246,
+      273,
+      267,
+      307
+     ],
+     "h": [
+      -15.7,
+      -8
+     ],
+     "why": "south"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267,
+      301.9,
+      281,
+      307
+     ],
+     "h": [
+      -15.7,
+      -8
+     ],
+     "why": "se"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      251,
+      222.5,
+      261
+     ],
+     "h": [
+      -15.7,
+      5
+     ],
+     "why": "west"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      234,
+      272.3,
+      246,
+      292
+     ],
+     "h": [
+      -15.7,
+      5
+     ],
+     "why": "sw"
+    }
+   ]
+  }
+ ]
+}

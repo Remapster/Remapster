@@ -1,0 +1,106 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls, chambers and corridors, all one storey, without their ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "ceilings, door arches and wall brackets over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      207,
+      248,
+      223
+     ],
+     "h": [
+      -73,
+      -63
+     ],
+     "why": "wall brackets and arch tops 7 yalm and more over the chamber floor, nobody can reach them (floor at -80)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      239,
+      248,
+      255
+     ],
+     "h": [
+      -83,
+      -73
+     ],
+     "why": "wall brackets and arch tops 7 yalm and more over the chamber floor, nobody can reach them (floor at -90)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264,
+      255,
+      280,
+      303
+     ],
+     "h": [
+      -83,
+      -73
+     ],
+     "why": "wall brackets and arch tops 7 yalm and more over the chamber floor, nobody can reach them (floor at -90)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296,
+      255,
+      312,
+      303
+     ],
+     "h": [
+      -73,
+      -63
+     ],
+     "why": "wall brackets and arch tops 7 yalm and more over the chamber floor, nobody can reach them (floor at -80)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265,
+      209,
+      294,
+      237
+     ],
+     "h": [
+      -63,
+      -43
+     ],
+     "why": "northeast hall, floor at -70: wall brackets 8 yalm up, and a ledge 26 yalm up where nothing is drawn; nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      201,
+      273,
+      247,
+      302
+     ],
+     "h": [
+      -93,
+      -73
+     ],
+     "why": "south hall, floor at -100: wall brackets 8 yalm up, also over the door in its middle, and a ledge 26 yalm up where nothing is drawn; nobody can reach them"
+    }
+   ]
+  }
+ ]
+}

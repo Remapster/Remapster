@@ -1,0 +1,62 @@
+{
+ "format": "remapster-findings/2",
+ "map": "216/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:06Z",
+   "reviewed": {
+    "decor.svg": "30115dade63ac5cd4457414a82da184adc1ec096",
+    "drawing.svg": "0d867adc11eb770574b39eabcb79cbfa6be74501",
+    "labels.json": "c35cc7901f95547b0ef964ac7c8473f3fa7ae172",
+    "map.svg": "f7116fd773075987d23abba04d6bd8536b623dee"
+   },
+   "coverage": {
+    "S1": "Places 8 and 13: the way to the old exit ends at a wall at x 960, where the texture's floor ends. No dashes, floor, name or arrow behind it. The way is narrow at (949, 501), as on the original, but floor shows between its walls.",
+    "S2": "Place 3: the mouth is closed at y 896, where the floor ends, and the covered way behind it is gone. Place 6: the hut is out and the ground is plain; the texture and height map show no building there.",
+    "S3": "Places 1 and 14: the way is a closed cove now. wall-17 follows the foot of the rock on the height map, and the game map closes it too. Nothing is drawn behind it. The marker verdical_conflux_1 lies outside the cove, see the finding for data.",
+    "S4": "Places 4 and 15: the way ends at a wall at the old mouth, where the texture's floor ends. The covered way, name and arrow are gone.",
+    "S5": "Places 9, 11 and 12: nothing changed, rightly. The new ground is level with the floor round it on the height map, and the original drew nothing for the objects that are gone. Neither the texture nor the game map shows a new thing to draw.",
+    "S6": "Places 5 and 16: the way ends at a wall at y 1280, where the floor ends, and its walls join. The covered way, name and arrow are gone.",
+    "S7": "Place 7: the hut is out and the ground is plain, as in the texture. Place 10: the hut or camp object and the fence that are gone were never drawn, so nothing had to change.",
+    "S8": "Place 2: the lookout and its ladder are out, and the texture shows none. The shore follows the edge of the ground on the height map, so walls and floor stay rightly.",
+    "whole": "Beside the original only the listed places, the four exit names with their arrows, the title and the zone's colours differ. The game map and the texture show no other way, road, water or building that is new or gone. There are no exits, so no arrows to check. Lint, reach, doors and the decor check list only what the original has too. Drops: the tallest, at (777, 623), is the rock above the lake and the next, at (1425, 1520), the coast beside its drawn line; both places are drawn as on the original. Labels: only the box of Sea of Zafmlug meets wall-62, its letters stand clear of the coast."
+   },
+   "summary": "The map follows its original and changes only what the game changed: four ways and one tunnel end at a wall with nothing behind them, and two huts and the lookout are gone. The ways, water, landmarks and names are otherwise those of the original. The one finding is a marker position in the data, which lies on the bank beside its cove."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "K-7/d2",
+   "box": [
+    1430,
+    858,
+    1450,
+    884
+   ],
+   "ids": [
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The marker verdical_conflux_1 lies outside the cove",
+   "text": "The brief puts verdical_conflux_1 at (1440, 874) and asks for drawn floor under it. That spot is on the bank, about 4 px south of the cove's wall, at about 22.7 yalm by the cartographer's measure, while the cove's floor is at about 16. The wall is right: it follows the foot of the rock in the texture and the height map, so it should stay. Check the marker's position against the game; (1440, 864) would be on the cove's floor.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

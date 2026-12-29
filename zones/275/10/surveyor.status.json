@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.987; all floor 0.987); marked not floor, in none of these shares: 1216.6 m.u.² of reached floor: halls.ops[1] 210.7 (tops of the door frames and corner pillars, 3 to 8 yalms over the floor; nobody gets up there); halls.ops[2] 614.1 (top of the wall round the north and south halls, over their ceilings, 26 yalms up: roof, no way there); halls.ops[3] 307.3 (top of the wall round the middle hall, 26 yalms up: roof, no way there); halls.ops[4] 84.5 (ledge behind the north wall of the east hall, 20 yalms up: no way there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "middle-hall-partition",
+   "text": "A full wall with a door (_7m2) crosses the middle hall and parts it in two; the trim cuts it off 3 yalms up, so the picture shows it only faintly. The game map does not draw it. The data has it: draw the wall, open at the door.",
+   "applies_to": {
+    "box": [
+     249,
+     244,
+     277,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slab-ends",
+   "text": "The thin strips sticking out of the north, middle and south halls are the ends of low wall slabs, 1 yalm high, that run on through the wall. They are behind the wall, nobody gets there, and the game map draws none. The walkable data and the wall lines include them; I left them in the count. I suggest the hall wall runs straight past them. The strips: north hall NE and SW, south hall NE and SW, middle hall at all four corners and at both ends of its partition.",
+   "applies_to": {
+    "box": [
+     177,
+     178,
+     285,
+     333
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "red-cross",
+   "text": "The dark red cross in the middle of the east hall is a lit hollow up to 8 yalms deep under the floor. The data has walkable floor at -110 right across it, so it is plain floor with no hole or drop. The game map does not draw it. The cover lists it as floor no picture shows, because no floor surface is drawn there.",
+   "applies_to": {
+    "box": [
+     313,
+     242,
+     325,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-tops",
+   "text": "Level 1 is no upper storey. P1 to P5 are the tops of the hall walls, 26 yalms up, and P16 is a ledge 20 yalms up at the north corner of the east hall; the small pieces are tops of door frames and pillars. No way up was found and the game map draws none of them. They are marked as not floor: draw no floor-L1 bars and no dashed walls for them.",
+   "applies_to": {
+    "box": [
+     185,
+     178,
+     340,
+     335
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-hall-beams",
+   "text": "Two wall beams at the north corner of the east hall are dropped; no floor is under them and the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     306,
+     226,
+     332,
+     231
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   },
+   "outputs": {
+    "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951"
+   }
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: one floor, no way lies over another",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the cave's roof, and the walls where they lean in over the edge of the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "root_*"
+     ],
+     "why": "roots along the walls and over the way: people walk under or past them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "root_*"
+     ],
+     "why": "the roots along the walls and over the way: things one could stand on, not floor; the ground under them stays"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "sil_sai01"
+     ],
+     "why": "the cage of branches in the end chamber: its beams are no floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      206,
+      191,
+      288,
+      254.5
+     ],
+     "h": [
+      -25.2,
+      -15
+     ],
+     "why": "north half: shelves in the walls and the outer top of the roof, 2 yalms and more over the ground, which lies at -31 to -27; nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      255,
+      272,
+      288,
+      304
+     ],
+     "h": [
+      -16.2,
+      -8
+     ],
+     "why": "crossroads and its four tunnels: wall shelves and the outer top of the roof, 3 yalms and more over the ground at -20 to -19; nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.5,
+      273.5,
+      253,
+      286
+     ],
+     "h": [
+      -6,
+      4
+     ],
+     "why": "end chamber: wall shelves and the outer top of the roof, over the ground at -10; nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271,
+      308,
+      274.6,
+      314.4
+     ],
+     "h": [
+      -25,
+      -15
+     ],
+     "why": "south bend, a ramp, foot of it: outer top of the roof, 2 yalms and more over the ramp; counted as floor, it kept pieces of roof over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274.6,
+      308,
+      281.6,
+      314.4
+     ],
+     "h": [
+      -22.4,
+      -13
+     ],
+     "why": "south bend, a ramp, middle of it: outer top of the roof, 2 yalms and more over the ramp; counted as floor, it kept pieces of roof over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274.6,
+      304,
+      281.6,
+      308
+     ],
+     "h": [
+      -19.2,
+      -13
+     ],
+     "why": "south bend, a ramp, top of it: outer top of the roof, 2 yalms and more over the ramp; counted as floor, it kept pieces of roof over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244.6,
+      256.0,
+      251.0,
+      259.6
+     ],
+     "h": [
+      -25,
+      -15
+     ],
+     "why": "west bend, a ramp, foot of it: outer top of the roof, 2 yalms and more over the ramp; counted as floor, it kept pieces of roof over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244.6,
+      259.6,
+      251.0,
+      266.6
+     ],
+     "h": [
+      -22.4,
+      -13
+     ],
+     "why": "west bend, a ramp, middle of it: outer top of the roof, 2 yalms and more over the ramp; counted as floor, it kept pieces of roof over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.0,
+      259.6,
+      255.0,
+      266.6
+     ],
+     "h": [
+      -19.2,
+      -13
+     ],
+     "why": "west bend, a ramp, top of it: outer top of the roof, 2 yalms and more over the ramp; counted as floor, it kept pieces of roof over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.4,
+      292,
+      255,
+      298.4
+     ],
+     "h": [
+      -15,
+      -5
+     ],
+     "why": "south-west bend, a ramp, foot of it: outer top of the roof, 2 yalms and more over the ramp; counted as floor, it kept pieces of roof over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244.4,
+      292,
+      251.4,
+      298.4
+     ],
+     "h": [
+      -12.4,
+      -3
+     ],
+     "why": "south-west bend, a ramp, middle of it: outer top of the roof, 2 yalms and more over the ramp; counted as floor, it kept pieces of roof over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244.4,
+      288,
+      251.4,
+      292
+     ],
+     "h": [
+      -9.2,
+      -3
+     ],
+     "why": "south-west bend, a ramp, top of it: outer top of the roof, 2 yalms and more over the ramp; counted as floor, it kept pieces of roof over the way"
+    }
+   ]
+  }
+ ]
+}

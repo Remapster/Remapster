@@ -1,0 +1,207 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "2ba830482df19aacf8277b5fa5f206bd951ce4d9",
+      "drawing.svg": "38302c417202cb85423a84fa9f592bdd16c270e6",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6ce6ad5ffdc1e618b5d167b5bf8f5d08ad2ddcac"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-8/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The low platform reads as a solid block that fills the west hall"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-11/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two passages are dashed though nothing lies over them"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "G-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Three low steps in the great hall have lines"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "dcc98a68693156bcb796d58b4d9d4effeca6841f",
+      "drawing.svg": "01c5618fc56e59f50a95216f1c0ea4c6d86b8004",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "09316f28d77a35d5659bea0c755f162f1194defb"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+      "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+      "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+     },
+     "cartographer": {
+      "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+      "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+      "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+      "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+      "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+     },
+     "decorator": {
+      "drawing.svg": "01c5618fc56e59f50a95216f1c0ea4c6d86b8004",
+      "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+      "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+      "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+      "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+      "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "1c3a0dcdd5e6747201b4ba6986ba04333ac027cd",
+      "drawing.svg": "e5f716e1c5080545543de8a3b5ada26c857279f0",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7568e5464188443d64d3ebb0a20aab42db191e37"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+      "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+      "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+     },
+     "cartographer": {
+      "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+      "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+      "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+      "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+      "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+     },
+     "decorator": {
+      "drawing.svg": "e5f716e1c5080545543de8a3b5ada26c857279f0",
+      "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+      "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+      "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+      "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+      "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the floor of the tunnels and chambers, without the cave's ceiling and the roots",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      195,
+      236,
+      300,
+      320
+     ],
+     "h": [
+      -26.4,
+      10
+     ],
+     "why": "outside of the cave's rock ceiling and tops of the roots, over the lower tunnels, whose floor lies at -31 to -29"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      195,
+      185,
+      279,
+      236
+     ],
+     "h": [
+      -16.4,
+      10
+     ],
+     "why": "outside of the cave's rock ceiling and tops of the roots, over the upper chambers and tunnels, whose floor lies at -20"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279,
+      222.5,
+      300,
+      236
+     ],
+     "h": [
+      -26.4,
+      10
+     ],
+     "why": "outside of the cave's rock ceiling and tops of the roots, over the bend east of the ramp, whose floor lies at -30"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279,
+      207,
+      300,
+      222.5
+     ],
+     "h": [
+      -5.9,
+      10
+     ],
+     "why": "outside of the cave's rock ceiling and tops of the roots, over the end chamber, whose floor lies at -10"
+    },
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock ceiling, its low sides and the roots, which hang over the tunnels and chambers"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "root_*"
+     ],
+     "why": "roots along the walls and across the tunnels: no floor, and they hide it"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "level": 2
+    }
+   ]
+  }
+ ]
+}

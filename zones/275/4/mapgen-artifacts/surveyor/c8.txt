@@ -1,0 +1,46 @@
+trim: out/trim.json
+Floor no picture shows: 2 places of 20 m.u.² or more, 42.2 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+2 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 931,917 px (box [919, 905, 944, 930]): 21.1 m.u.², height 188, under it other floor at 178.8; the data says players reach it; marked as not floor
+  at 931,1059 px (box [919, 1046, 944, 1071]): 21.1 m.u.², height 188, under it other floor at 178.8; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 4705.6 | 48.4 | 0.9870 | 0.0128 | 0.0002 | 0.0000 | 332.4
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 4768.5 m.u.² (bare 48.4 left out), visible in a layer 0.9639, in no trim's target 0.0233; by bake {'main': 0.9639}; unreached floor visible in a trim 0.7902
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:3434 me1_pil01 7.4 [228.4, 253.3, 234.4, 259.9] floor [174.1, 178.7] surface [179.3, 183.2]
+  0:3433 me1_pil01 6.8 [228.4, 234.2, 234.4, 240.7] floor [174.1, 178.7] surface [179.3, 183.1]
+  0:1121 me1_ro_en11 2.5 [206.4, 237.2, 212.3, 256.6] floor [179.4, 181.0] surface [182.2, 184.4]
+  0:2029 me1_wl_st03b 1.7 [240.0, 226.2, 246.1, 232.2] floor [170.0, 170.3] surface [172.3, 174.8]
+  0:1124 me1_wl_st04 1.6 [231.0, 233.4, 235.0, 240.7] floor [173.7, 176.6] surface [176.1, 178.7]
+  0:1125 me1_wl_st04 1.6 [231.0, 253.3, 235.0, 260.4] floor [173.7, 176.6] surface [176.1, 178.7]
+  0:2215 me1_ro_u1 1.4 [262.4, 293.9, 265.6, 297.6] floor [156.4, 158.6] surface [159.9, 161.0]
+  0:2030 me1_wl_st03b 1.2 [240.0, 261.8, 246.0, 267.6] floor [170.0, 170.3] surface [172.3, 174.8]
+  0:2208 me1_enter02 1.1 [227.9, 288.6, 235.8, 290.4] floor [170.0, 172.5] surface [177.9, 177.9]
+  0:2354 me1_enter02 1.1 [243.9, 160.6, 251.8, 162.3] floor [160.0, 162.5] surface [167.9, 167.9]
+  0:2442 me1_enter02 1.1 [275.9, 160.6, 283.8, 162.3] floor [150.0, 152.5] surface [157.9, 157.9]
+  0:2198 me1_enter02 1.0 [225.8, 322.8, 227.3, 330.9] floor [170.0, 172.5] surface [177.9, 177.9]
+  0:2204 me1_enter02 1.0 [259.8, 331.6, 267.8, 333.1] floor [160.0, 162.5] surface [167.9, 167.9]
+  0:2286 me1_enter02 1.0 [243.8, 203.7, 251.8, 205.1] floor [160.0, 162.5] surface [167.9, 167.9]
+  0:2350 me1_enter02 1.0 [275.8, 203.7, 283.8, 205.1] floor [150.0, 152.5] surface [157.9, 157.9]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | names ["me1_enter01", "me1_enter02"] | 231.0 | lintel tops 12 yalms and wall brackets 7.5 yalms over the floor, at the doorways and in the corners of the octagonal halls; nobody gets up there
+  halls.ops[2] | box [239.8, 228.4, 242.4, 233.6] h [136, 141.2] | 9.3 | the end of a door frame 34 yalms under the great hall, no way leads there from this map
+  halls.ops[3] | names ["me1_pil01", "me1_wal_obj01", "me1_wal_obj02", "me1_wal_obj06", "me1_wal_obj08"] | 98.0 | the great hall: faces of the two big pillars and the ornaments on its walls, 5 yalms and more over the floor
+  halls.ops[4] | box [180.5, 243.5, 187.5, 250.5] h [195, 200.5] | 16.0 | top of the device that hangs over the middle of the west octagonal hall (mei1_startup)
+  halls.ops[5] | names ["me1_root_ne1", "me1_sceil02"] | 1.3 | the root that breaks through the northeast hall of the south ring, and the broken ceiling over it
+  halls.ops[6] | box [200, 220, 262, 276] h [186.5, 200] | 110.8 | the great hall: tops of the wall ledges beside the pillars, 8 yalms and more over the floor (hall floor 170 to 181)
+  halls.ops[7] | box [239.9, 225, 247, 233.5] h [175.8, 176.5] | 7.4 | the great hall: ledge on the slanted north wall, 6 yalms over the floor
+  halls.ops[8] | box [239.9, 260.5, 247, 269] h [175.8, 176.5] | 7.4 | the great hall: ledge on the slanted south wall, 6 yalms over the floor
+  halls.ops[9] | box [262, 294, 266, 299] h [185, 187] | 9.6 | the edge of the broken ceiling, 30 yalms over the northeast hall of the south ring
+  halls.ops[10] | box [231, 259, 234.5, 260.5] h [170.5, 175.95] | 3.7 | the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows
+  halls.ops[11] | box [234.5, 258.6, 237, 262.5] h [170.5, 175.95] | 2.7 | the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows
+  halls.ops[12] | box [237, 260, 239, 262.5] h [170.5, 175.95] | 2.1 | the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows
+  halls.ops[13] | box [231, 233.5, 234.5, 235] h [170.5, 175.95] | 3.7 | the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows
+  halls.ops[14] | box [234.5, 231.5, 237, 235.4] h [170.5, 175.95] | 2.7 | the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows
+  halls.ops[15] | box [237, 231.5, 239, 234] h [170.5, 175.95] | 2.1 | the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows
+passed (each layer and all floor at least 0.98): False
+cover run 8 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 8` brings it back); this text is in scratch/cover-history/008/cover.txt: read or grep it there rather than run cover again

@@ -1,0 +1,150 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the great hall, its corridors and the three round chambers: one floor, nothing walkable over it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, arches and door heads over the halls and corridors"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me1_enter02",
+      "me1_wal_obj01"
+     ],
+     "why": "stone brackets on the walls beside the doors and in the corners of the round chambers, 3.5 to 8 yalm up, and small corbels and plinths at the walls: they hide the floor along the wall"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me1_enter02",
+      "me1_wal_obj01"
+     ],
+     "why": "those brackets and corbels are wall ornament, no way up (F-05). Two me1_wal_obj01 at the west wall (230.4, 252.8 and 230.4, 259.2) are plinths under 1 map unit wide that stand on the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      226.5,
+      234,
+      271,
+      278
+     ],
+     "h": [
+      215.5,
+      216.5
+     ],
+     "why": "two strips on the outer side of the great hall ceiling, 26 yalm over its floor: roof nobody can reach, nothing drawn there (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      288,
+      248,
+      304,
+      264
+     ],
+     "h": [
+      182,
+      188.5
+     ],
+     "why": "east round chamber: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225,
+      200,
+      240,
+      216.2
+     ],
+     "h": [
+      192,
+      198.5
+     ],
+     "why": "north-west round chamber: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209,
+      281,
+      223.6,
+      295
+     ],
+     "h": [
+      212,
+      218.5
+     ],
+     "why": "south-west round chamber: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.5,
+      275,
+      234.5,
+      279
+     ],
+     "h": [
+      202,
+      207.5
+     ],
+     "why": "south door of the great hall: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.5,
+      232,
+      234.5,
+      236.5
+     ],
+     "h": [
+      202,
+      207.5
+     ],
+     "why": "north door of the great hall: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.5,
+      269.5,
+      271.5,
+      274.5
+     ],
+     "h": [
+      202,
+      207.5
+     ],
+     "why": "east door of the great hall: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258.5,
+      240,
+      264,
+      245.5
+     ],
+     "h": [
+      192,
+      198.5
+     ],
+     "why": "north-east door of the great hall: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)"
+    }
+   ]
+  }
+ ]
+}

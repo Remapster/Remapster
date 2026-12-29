@@ -1,0 +1,65 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the forest floor between the cliffs, with trees, rock tops and ruin roofs cut away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns, root arches and rock tops over the forest floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      215,
+      303,
+      325
+     ],
+     "h": [
+      3.0,
+      60
+     ],
+     "why": "grassy tops of the banks, 3 to 10 yalms over the ways behind steep rock, and trunks, stumps and roots over them: hilltops nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      303,
+      215,
+      320,
+      254
+     ],
+     "h": [
+      3.0,
+      60
+     ],
+     "why": "the same grassy bank tops in the north-east"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      303,
+      254,
+      320,
+      271
+     ],
+     "h": [
+      9,
+      60
+     ],
+     "why": "rock and roots over the hollow at the east end; its own floor, which climbs to about 7, stays"
+    }
+   ]
+  }
+ ]
+}

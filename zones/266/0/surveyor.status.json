@@ -17,12 +17,123 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (ravine 0.989, caves 1.000; all floor 0.989); marked not floor, in none of these shares: 6.3 m.u.² of reached floor: ravine.ops[3] 0 (closed hill in J-9 and J-10, top 20 yalms over the ways round it, no climbing place (H-03)); ravine.ops[4] 0 (west part of the same hill, in I-9; the ways below it and the cave under it lie lower than 17); ravine.ops[5] 0 (closed hill in D-10 with two rocks on it, 20 to 40 yalms over the ways round it, no climbing place (H-03)); ravine.ops[6] 0 (closed hill in K-11 and K-12, top 20 yalms over the ways round it, no climbing place (H-03)); ravine.ops[7] 0 (hill in L-11 and L-12 and the rim behind it, 20 yalms over the ways on its west, north and south, no climbing place (H-03)); ravine.ops[8] 0 (hill in L-9 and M-9: a rock shuts its top off from the level ground east of it (H-03)); ravine.ops[9] 0 (slopes and crater of the mountain in I-6 and I-7, a landmark nobody can climb; the ground round it is lower than 28); ravine.ops[10] 6.3 (tops of the closed rocks that stand on the ground in F-9, E-7, K-6 and K-10; nobody can climb them (H-03)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "c6124c57a85696d9fc9028f2390c7d1f7ccd56c9",
+    "walkable.geojson": "c2f1af1e412b5d07a4e0060129faa06c952fa3e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "caves-under-ground",
-   "text": "The caves trim shows floor that runs under other floor. Two caves people walk through: one behind and under the river, a horseshoe from G-9 to H-9, and one from the camp in I-10 up to J-10. The game map draws neither, so they are covered ways: floor with two dashed sides, open at both mouths. Take only these caves and the hollows from the caves trim, everything else from ravine.",
+   "id": "closed-hills",
+   "text": "Hills nobody can walk onto or climb (H-03, F-05; ticket #84). They are marked as not floor in the ravine trim. Each keeps its closed outline and has no floor inside: J-9 with its arm in I-9 and J-10 (box 293 271 330 322, top about 21, ways round it 0 to 9); D-10 (box 136 303 156 338, top about 40, ways 0 to 23); K-11 and K-12 (box 325 351 364 400, top about 40, ways 20); L-9 and M-9 (box 390 292 411 307, top about 60, ways 40). The hill in L-9 and M-9 is the one of F004: its top is level with the ground east of it, but a rock fills the whole width between them, so its east side is that rock's edge near x 411. Its floor goes, the line stays. The ways between the hills are floor and stay clear, dead ends too.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-by-the-rim",
+   "applies_to": {
+    "box": [
+     362,
+     351,
+     412,
+     409
+    ]
+   },
+   "text": "The high ground in L-11 and L-12 (top about 40, ways round it 20) is a hill too, and marked as not floor. It has cliffs on the west, north and south; in the east it runs into the rim outside the map (64 and higher). Its line follows the cliffs and the rim. The nook at box 364 371 392 384 on height 20 is a way people walk into: it stays floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "climbed-hills",
+   "text": "High ground that stays floor though the data calls it unreached: the data does not know climbing. A climbing marker stands at the foot and the cliff's ledge is at the top of each. D-8 to E-10 (box 104 256 172 306, height 40, climbed at 134 256 from 20); E-12 and F-12 (box 166 352 202 383, height 20, climbed at 166 364 from 0); the terrace in K-6 and K-7 (box 327 192 379 209 and the strip north of it at x 360 to 375, height 60, climbed at 345 212 from 40), and from it the basin in J-5 to K-6 (box 327 163 359 192, height 40, climbing marker at 360 182). People get there, so I would draw their lines at full strength, not pale.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "unreached-floor-stays",
+   "text": "Unreached ground that stays floor with pale lines (F-03), because it is no hill. The north plateau (box 235 165 327 257, height 20, with its spurs in G-8 and I-8) lies below the land west, north and east of it; the game map draws it. The two terraces north of it (box 250 142 297 178 and 313 145 327 160, height 40) are steps between it and the higher rim. The terraces along the lower river (box 234 368 249 408 and 263 368 278 408, height -40) lie at the bottom of the valley. The ledge in J-12 (box 312 386 327 399, height 0) lies 20 below the ground east of it. The round hollows in E-8 (box 154 243 166 256, height 0) and K-9 (box 346 291 358 303, height -20) are lower than the ground round them: not hills.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-end-k11",
+   "applies_to": {
+    "box": [
+     327,
+     340,
+     341,
+     351
+    ]
+   },
+   "text": "The west end of the way in K-11 is level with the rest of the way (height 21), but the data calls it unreached, as boulders lie across it at x 339. It is a dead end between two cliffs, no hill: floor, open to the way, with no wall across it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mountain",
+   "applies_to": {
+    "box": [
+     255,
+     182,
+     307,
+     236
+    ]
+   },
+   "text": "The slopes and the crater of the mountain in I-6 and I-7 are marked as not floor. The plateau round it stays floor. The game map draws a mountain here.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rim-outside",
+   "text": "The high rim along the outside of the map (60 to 87) and the ground behind it, also the hollow in G-12 (box 216 386 233 398), are land outside: unreached, not on the game map. Draw no floor there. I did not mark them as not floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
    "applies_to": {
     "box": [
      229,
@@ -31,13 +142,15 @@
      326
     ]
    },
+   "id": "caves-under-ground",
+   "text": "The caves trim shows floor that runs under other floor. Two caves people walk through: one behind and under the river, a horseshoe from G-9 to H-9, and one from the camp in I-10 up to J-10. The game map draws neither, so they are covered ways: floor with two dashed sides, open at both mouths. Take only these caves, the hollows and the cave to the home point (home-point-cave) from the caves trim, everything else from ravine.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2026-12-28"
   },
   {
    "id": "climbing-hollows",
@@ -50,8 +163,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-cave-south",
-   "text": "A cave goes from the basin in G-11 (height -38) down to F-11 (height -59). The data says no path reaches it and the game map does not draw it. The caves trim shows it, cut in steps because it slopes: straight breaks in it are cuts. The marker zone_to_2 stands at its low end, so an event may lead there.",
    "applies_to": {
     "box": [
      197,
@@ -60,6 +171,8 @@
      372
     ]
    },
+   "id": "closed-cave-south",
+   "text": "A cave goes from the basin in G-11 (height -38) down to F-11 (height -59). The data says no path reaches it and the game map does not draw it. The caves trim shows it, cut in steps because it slopes: straight breaks in it are cuts. The marker zone_to_2 stands at its low end, so an event may lead there.",
    "for": [
     "cartographer",
     "reviewer"
@@ -68,26 +181,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-cave-north",
-   "text": "A cave from G-7 to a small chamber in H-6, height 0 to 6, that no path reaches and the game map does not draw. The caves trim shows it.",
+   "id": "home-point-cave",
    "applies_to": {
     "box": [
-     213,
+     212,
      197,
-     254,
+     256,
      228
     ]
    },
+   "text": "This corrects the earlier note that the cave from G-7 to H-6 is closed. The home point stands in the open hollow at its east end (246 211, height 0, walls of 20 to the plateau), and a climbing marker (216 212) at its west end leads from the way in G-7 (height 20) down to its mouth beside the pit. So people use it: a covered way with two dashed sides, from the caves trim. The hollow is open to the sky and shows in ravine; the game map draws it as a closed oval. It is floor, not a hill.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2026-12-28"
   },
   {
-   "id": "rock-over-floor",
-   "text": "A closed, steep rock, 30 yalms high, stands in G-7 (box 220 221 236 238), and a smaller one in G-9 (box 204 278 212 286). The data has reached floor inside both, 235 square map units, since it seems to miss the rocks. Both stay in the picture: draw them as rocks standing on the floor, not as floor.",
    "applies_to": {
     "box": [
      204,
@@ -96,12 +208,14 @@
      286
     ]
    },
+   "id": "rock-over-floor",
+   "text": "A closed, steep rock, 30 yalms high, stands in G-7 (box 220 221 236 238), and a smaller one in G-9 (box 204 278 212 286). The data has reached floor inside both, 235 square map units, since it seems to miss the rocks. Both stay in the picture: draw them as rocks standing on the floor, not as floor. The rocks in F-9, E-7, K-6 and K-10 are the same kind; their tops are marked as not floor. The low rock in K-8 (box 329 237 339 249) is not marked: the data says people can walk on its lower slopes.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2026-12-28"
   },
   {
    "id": "hollow-rocks",
@@ -113,11 +227,11 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-tunnels",
-   "text": "The ways to Woh Gates (B-5, B-6) and Dho Gates (M-5, N-5) are tunnels in the data. Their roofs are cut away in ravine, so they look like open paths there.",
    "applies_to": {
     "feature": "z7e0 and z7e2"
    },
+   "id": "exit-tunnels",
+   "text": "The ways to Woh Gates (B-5, B-6) and Dho Gates (M-5, N-5) are tunnels in the data. Their roofs are cut away in ravine, so they look like open paths there.",
    "for": [
     "cartographer",
     "decorator",
@@ -149,6 +263,19 @@
    },
    "outputs": {
     "trim.json": "98b45f6922fb9726ad03d2f443de2a94f41dd5b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "c6124c57a85696d9fc9028f2390c7d1f7ccd56c9",
+    "walkable.geojson": "c2f1af1e412b5d07a4e0060129faa06c952fa3e9"
+   },
+   "outputs": {
+    "trim.json": "1bd2b1ccbd5cc9c4ae0e3879403c222b60ec1fe3"
    }
   }
  ]

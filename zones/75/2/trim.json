@@ -1,0 +1,10 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "every hall, chamber and corridor, with the ceilings off; no floor lies over other floor",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "ceilings and roofs over the halls, chambers and corridors"},
+     {"op": "notfloor", "box": [180, 180, 332, 364], "h": [4.6, 20], "why": "tops of ceilings, roofs and wall caps: the highest real floor lies at 4.0"},
+     {"op": "notfloor", "box": [199, 186, 249, 208], "h": [-3, 20], "why": "tops of the window arches and pillars and the roof rim of the west balcony; the floor there lies at -8 to -3.6"},
+     {"op": "notfloor", "box": [263, 186, 313, 208], "h": [-3, 20], "why": "the same on the east balcony"},
+     {"op": "notfloor", "names": ["ar_ts_pole01_h"], "why": "tops of the four posts round each teleporter"},
+     {"op": "notfloor", "names": ["ar_kaite00", "ar_kaite01", "ar_tou00", "ar_tou02"], "why": "rock spurs and towers outside the windows, a backdrop with no way to it; the game map does not draw them"},
+     {"op": "drop", "names": ["ar_kaite00", "ar_kaite01", "ar_tou00", "ar_tou02"], "why": "the same rock spurs and towers"}]}]}

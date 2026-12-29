@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1bc580284c680e4868c1ec4eba2b69667b60662d",
+    "features.geojson": "3f40cb6ca7360588a23d9e04692a3560d6b97aaf",
+    "frame.json": "04f8a3999609c2f901988a264ee30fcb7723ad0e",
+    "trim.json": "37133d9dccaaa33f2bb1a4500c57ffebeab6d07b",
+    "walkable.geojson": "da4a36c37fcb0ba30a01093fd38f43d1a456e815"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "east-pocket-apart",
+   "text": "The end cave and the tunnel east of it have rock between them, about 16 px or more. The game map draws their walls touching near (1244, 1056). The drawing follows the data: the end cave is reached only by the loop to the north.",
+   "applies_to": {
+    "box": [
+     1184,
+     1020,
+     1272,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces-left-out",
+   "text": "The pieces of level 1 in the brief are narrow terraces and root tops on the rock walls, no bridges. None is drawn, and there is no floor-L1. The drops the reports still list along the walls are these terraces and the slope at the foot of the rock.",
+   "applies_to": {
+    "box": [
+     840,
+     700,
+     1328,
+     1224
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "inner-doors-open",
+   "text": "The doors _pi5 (1020, 896) and _pi6 (1148, 1088) stand in the tunnels between the caves. In the 3D view each is a wall of rock as wide as the tunnel, shut. They are doors in the data and the game map draws the tunnels open, so both are openings here: no line across, no narrowing and no room behind.",
+   "applies_to": {
+    "box": [
+     1006,
+     880,
+     1162,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "way-ends-cut-short",
+   "text": "The five ways to the other maps go on 35 to 45 px past the passages, on the course the 3D view of the whole zone shows. The way to 271/3 turns north at about (1195, 913); its corner there is eased, so that the open end fades cleanly.",
+   "applies_to": {
+    "box": [
+     1180,
+     900,
+     1230,
+     945
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1bc580284c680e4868c1ec4eba2b69667b60662d",
+    "features.geojson": "3f40cb6ca7360588a23d9e04692a3560d6b97aaf",
+    "frame.json": "04f8a3999609c2f901988a264ee30fcb7723ad0e",
+    "trim.json": "37133d9dccaaa33f2bb1a4500c57ffebeab6d07b",
+    "walkable.geojson": "da4a36c37fcb0ba30a01093fd38f43d1a456e815"
+   },
+   "outputs": {
+    "drawing.svg": "6ae4c6e3815c776aa6bf197bc026ad6cd691b121"
+   }
+  }
+ ]
+}

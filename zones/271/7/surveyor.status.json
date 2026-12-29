@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cavern 0.998; all floor 0.998); marked not floor, in none of these shares: 393.2 m.u.² of reached floor: cavern.ops[1] 223.5 (tree roots along the cave walls and across the roof: nobody walks on them); cavern.ops[2] 225.6 (flanks and ledges of the rock wall, 3 yalms and more over the cave floor at -20 (west of the cliff)); cavern.ops[3] 98.9 (flanks and ledges of the rock wall, 3 yalms and more over the cave floor at -20 (the north-east caves)); cavern.ops[4] 23 (flanks and ledges of the rock wall, 3 yalms and more over the upper cave floor at -10 (east of the cliff)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ef5dcf84ef6f68ee5871b96e991e1336b8c594b8",
+    "frame.json": "bb16b061af1856f65414edd59740ab38843a4174",
+    "walkable.geojson": "ed788e6b0bc65eef6836cfb459be5f4ade626a0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cliff-with-ivy",
+   "text": "A cliff of about 10 yalms crosses the whole cave here, from north wall to south wall at about x 264: the floor west of it lies at -20, the floor east of it at -10. The wall lines have no line for it (five tracing settings tried, none gives one), and brief.md counts both sides as one floor of level 0. In the pictures it is only the thin white slit near x 264. It needs a line for the drop. In the middle of its face, at (264, 272), hangs a single strand from the top edge to the foot; its mesh is named climbivy, so it is probably the way up or down. Whether players climb it both ways is not in the data I have. The game map does not draw the cliff.",
+   "applies_to": {
+    "box": [
+     258,
+     266,
+     270,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-lines",
+   "text": "The wall lines run straight across two passages, where slivers of the rock beyond the data's edge were traced: to 271/2 at (216, 232) and to 271/8 at (304, 224). Both are open. The passages to 271/11 at (224, 304) and 271/12 at (280, 280) are open in the lines already.",
+   "applies_to": {
+    "box": [
+     212,
+     219,
+     306,
+     235
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The wall lines have four short gaps where the rock wall goes on: at about (281, 220), (274, 237), (287, 243) and (256, 267). No opening is there; the edge of the floor in the texture picture shows the wall.",
+   "applies_to": {
+    "box": [
+     252,
+     218,
+     290,
+     270
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-ledges",
+   "text": "At (214, 291) and (292, 220) a rock ledge juts out of the wall about 10 yalms above the floor, with grass and roots on it. It is part of the wall, not floor, so the wall line bends in round it. The game map draws a smooth wall at both spots.",
+   "applies_to": {
+    "box": [
+     211,
+     218,
+     296,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "upper-levels-not-floor",
+   "text": "The upper-level pieces P4 to P643 in brief.md, also those marked as crossing the floor, are tree roots, and flanks and ledges of the rock wall and roof. The trim counts them as not floor. There is no bridge and no second storey on this map.",
+   "applies_to": {
+    "box": [
+     205,
+     212,
+     310,
+     313
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-in-tunnel",
+   "text": "The door _pi7 of brief.md stands across the tunnel at (232, 264). The tunnel's floor goes on through it at the same height and the game map draws it open, so there is no room behind it.",
+   "applies_to": {
+    "box": [
+     228,
+     260,
+     237,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes the rock roof, hanging roots and wall bulges only. I found no shape on the game map that is gone from the trimmed picture.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ef5dcf84ef6f68ee5871b96e991e1336b8c594b8",
+    "frame.json": "bb16b061af1856f65414edd59740ab38843a4174",
+    "walkable.geojson": "ed788e6b0bc65eef6836cfb459be5f4ade626a0c"
+   },
+   "outputs": {
+    "trim.json": "9d71c979c13c29cda6ececedbdb497758d5f5487"
+   }
+  }
+ ]
+}

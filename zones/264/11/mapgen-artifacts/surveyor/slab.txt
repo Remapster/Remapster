@@ -1,0 +1,6 @@
+trim: out/trim.json
+meshes with triangles in [277.5, 307.5, 278.5, 308.5] (layer banks), highest first
+id | mesh | tris | in box | dropped | kept | above cut (in box) | mesh box u0 v0 u1 v1 | h in box
+0:2386 | yok_touboku02 | 243 | 3 | 0 | 0 | 2 | [272.8, 300.4, 280.0, 319.6] | 5.3 to 15.1
+0:2386 | yok_touboku02 | 58 | 2 | 0 | 0 | 2 | [273.3, 300.7, 279.8, 317.8] | 14.3 to 15.1
+also over the box by footprint, centred outside it (an op needs "overlap": true or a bigger box for these): 0:2386, 0:7351

@@ -1,0 +1,64 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole floor of the map: the north hall, the two side halls, the corridor with its stairs and the arena in the south",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      254.8,
+      295.8,
+      257.2,
+      301.2
+     ],
+     "h": [
+      4.5,
+      6.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls, and the upper ring that hangs over the arena's pit"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5173"
+     ],
+     "why": "the jetty from the north platform out over the pit: people walk on it, and the cut above the pit's bottom would take it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225,
+      232,
+      287,
+      318
+     ],
+     "h": [
+      7,
+      30
+     ],
+     "why": "cornices, wall tops, column tops and window arches: the highest walkway is the ring round the pit, at 6 yalms"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_ts_pole01_h"
+     ],
+     "why": "tops of the bollards round the basins, 3 yalms over the floor they stand on"
+    }
+   ]
+  }
+ ]
+}

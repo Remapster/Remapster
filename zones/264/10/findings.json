@@ -1,0 +1,67 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/10",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:51Z",
+   "reviewed": {
+    "decor.svg": "b67118826aa12345f5d160cba5407e57176492cd",
+    "drawing.svg": "730ba5d28642d9cd5fea20bc1ebfba5c3e5dbe70",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "db8b5c178c96d51a94eb2bfaeab5784bb6af2fb6"
+   },
+   "coverage": {
+    "F-7": "the west passage at (796,892) is open, 12 px wide as in the height map, and fades past the cut; wall lines at the foot of the bank",
+    "G-7": "both banks of the way follow the height map; the small bump of wall-td7e76 is rightly left out",
+    "F-8": "the bend and the narrow way south follow the banks; the wood stays clear of them",
+    "G-8": "junction, east bank and the mouth of the low hollow fit height and texture; the wood on the land between the ways is one lone tree, raised as a low finding",
+    "H-7": "only wood and the faded end of the passage at (1020,988); nothing missing",
+    "H-8": "the hook of the way round the bank and the open passage north at (1020,988) fit the height map; the bank by the main way too",
+    "F-9": "the pocket at the end of the west way has its true shape and is closed all round, as in the height map; the short stub wall-tabc3c is a step in the bank and rightly left out",
+    "G-9": "south edge of the low hollow and the open passage west at (924,1148) fit the height map; the passage fades past the cut",
+    "I-8": "both passages, north at (1148,1052) and east at (1180,1084), are open, as wide as the ways in the height map, and fade past the cut",
+    "H-9": "the way and its north pocket follow the banks; the step wall-t485c5 is under 2 yalms at the foot of the bank and needs no line of its own",
+    "I-9": "the bulge of the wall at (1132,1113) is the root against the bank, as the handoff says; the way south and its narrow mouth fit height and texture",
+    "J-9": "only wood; the data has no way here, and the bank north of the way is rightly bare of floor",
+    "I-10": "the south end of the narrow way and the west half of the clearing follow the foot of the banks in height and texture",
+    "J-10": "the clearing is closed all round, as in the height map; its waist at (1152,1270) is the root and trunk standing at the bank"
+   },
+   "summary": "The sunken ways, the low hollow and the clearing in the south-east have their true shape, and all five passages to the other maps are open. The walls follow the foot of the banks in the height map, and the pale gaps between the crowns on the game map fit the drawn ways. One blemish: the wood is almost bare on the land between the western ways."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-8/a3",
+   "box": [
+    838,
+    1026,
+    936,
+    1080
+   ],
+   "ids": [
+    "wood.weald"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The wood leaves one lone tree between the western ways",
+   "text": "The outline wood.weald covers the land between the west way, the junction and the low hollow, but the fill puts a single tree there, at about (861,1050), and none on the strip east of it. The game map draws a close group of crowns on this land (seen with --filter detail), and L-07 wants a wood's trees crowded. The lone tree reads as a landmark. Right would be a few more small trees where they fit clear of the walls. The outline itself is right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

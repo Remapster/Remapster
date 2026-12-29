@@ -1,0 +1,726 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole map: one level of open ground, with its bridges, camps and tunnels; the ground under the cliff rocks is in under-rocks",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      307.5,
+      265,
+      319,
+      279
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_go_ytr02_h",
+      "_go_ytr03_h",
+      "_go_ytr04_h",
+      "_go_ytr06_h",
+      "_go_ytr07_h",
+      "_go_yk_05_h",
+      "_bk_ha_st1",
+      "_drasu01"
+     ],
+     "why": "the trees of the woods, the tree clumps on the terraces (_bk_ha_st1) and the 14 nests in the crowns (_drasu01, 6 to 12 yalms over the ground): crowns over the floor; the ground under them is one open field"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      197,
+      384,
+      208,
+      390
+     ],
+     "why": "rock over a small dead-end cave (F-12, west of the south field): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      272,
+      176,
+      278,
+      187.5
+     ],
+     "why": "rock over a small dead-end cave (I-6, south of the north road): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      125,
+      402,
+      136,
+      408.5
+     ],
+     "why": "rock over a small dead-end cave (D-13, south-west of the hut): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      332.5,
+      224,
+      344,
+      230
+     ],
+     "why": "rock over a small dead-end cave (K-7, south of the north-east field): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      178,
+      157,
+      184,
+      168
+     ],
+     "why": "rock over a small dead-end cave (F-5, north-west corner of Witchfire Glen): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      344.5,
+      370,
+      354.5,
+      376.5
+     ],
+     "why": "rock over a small dead-end cave (K-12, east end of the south field): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      165,
+      306,
+      176,
+      312
+     ],
+     "why": "rock over a small dead-end cave (E-10, beside the stream): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      120,
+      264,
+      131.5,
+      270
+     ],
+     "why": "rock over a small dead-end cave (D-8, south of Skyrend): the data says its floor is walked on"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2753",
+      "0:5476"
+     ],
+     "why": "two loose rocks leaning over the neck of the way at the west end of Skyrend"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      60.5,
+      247.9,
+      72.3,
+      264.1
+     ],
+     "h": [
+      132.92,
+      149.02
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      199.9,
+      407.9,
+      212.2,
+      417.0
+     ],
+     "h": [
+      -48.08,
+      -8.28
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      167.9,
+      299.0,
+      184.1,
+      304.1
+     ],
+     "h": [
+      87.02,
+      112.22
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      353.7,
+      272.4,
+      363.8,
+      280.7
+     ],
+     "h": [
+      15.02,
+      39.72
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      353.2,
+      263.9,
+      363.2,
+      271.6
+     ],
+     "h": [
+      15.02,
+      39.72
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      218.5,
+      427.8,
+      224.1,
+      437.8
+     ],
+     "h": [
+      -41.08,
+      -19.98
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      76.5,
+      247.9,
+      82.6,
+      255.3
+     ],
+     "h": [
+      133.72,
+      156.72
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      147.7,
+      432.0,
+      154.3,
+      441.7
+     ],
+     "h": [
+      -31.98,
+      4.52
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      148.1,
+      271.9,
+      152.1,
+      286.7
+     ],
+     "h": [
+      159.02,
+      181.22
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      159.9,
+      279.9,
+      168.1,
+      284.9
+     ],
+     "h": [
+      130.92,
+      167.32
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      346.3,
+      265.0,
+      351.8,
+      273.6
+     ],
+     "h": [
+      15.02,
+      39.72
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      191.9,
+      325.0,
+      200.1,
+      328.1
+     ],
+     "h": [
+      64.02,
+      84.22
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      340.1,
+      167.9,
+      344.1,
+      176.1
+     ],
+     "h": [
+      -40.98,
+      -18.78
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      225.9,
+      412.2,
+      233.8,
+      416.3
+     ],
+     "h": [
+      -30.28,
+      -6.38
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      206.2,
+      431.7,
+      214.1,
+      435.7
+     ],
+     "h": [
+      -40.98,
+      -21.98
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      333.3,
+      266.5,
+      336.3,
+      272.4
+     ],
+     "h": [
+      15.02,
+      19.52
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      226.0,
+      423.2,
+      234.7,
+      433.9
+     ],
+     "h": [
+      -24.98,
+      -7.38
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      384.2,
+      175.9,
+      388.9,
+      184.1
+     ],
+     "h": [
+      -21.08,
+      6.92
+     ]
+    }
+   ]
+  },
+  {
+   "name": "under-rocks",
+   "why": "the ground under the cliff rocks at the edges of the map, which the data counts as floor; field shows the rocks themselves",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      60.5,
+      247.9,
+      72.3,
+      264.1
+     ],
+     "h": [
+      132.92,
+      149.02
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      199.9,
+      407.9,
+      212.2,
+      417.0
+     ],
+     "h": [
+      -48.08,
+      -8.28
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      167.9,
+      299.0,
+      184.1,
+      304.1
+     ],
+     "h": [
+      87.02,
+      112.22
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      353.7,
+      272.4,
+      363.8,
+      280.7
+     ],
+     "h": [
+      15.02,
+      39.72
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      353.2,
+      263.9,
+      363.2,
+      271.6
+     ],
+     "h": [
+      15.02,
+      39.72
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      218.5,
+      427.8,
+      224.1,
+      437.8
+     ],
+     "h": [
+      -41.08,
+      -19.98
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      76.5,
+      247.9,
+      82.6,
+      255.3
+     ],
+     "h": [
+      133.72,
+      156.72
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      147.7,
+      432.0,
+      154.3,
+      441.7
+     ],
+     "h": [
+      -31.98,
+      4.52
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      148.1,
+      271.9,
+      152.1,
+      286.7
+     ],
+     "h": [
+      159.02,
+      181.22
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      159.9,
+      279.9,
+      168.1,
+      284.9
+     ],
+     "h": [
+      130.92,
+      167.32
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      346.3,
+      265.0,
+      351.8,
+      273.6
+     ],
+     "h": [
+      15.02,
+      39.72
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      191.9,
+      325.0,
+      200.1,
+      328.1
+     ],
+     "h": [
+      64.02,
+      84.22
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      340.1,
+      167.9,
+      344.1,
+      176.1
+     ],
+     "h": [
+      -40.98,
+      -18.78
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      225.9,
+      412.2,
+      233.8,
+      416.3
+     ],
+     "h": [
+      -30.28,
+      -6.38
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      206.2,
+      431.7,
+      214.1,
+      435.7
+     ],
+     "h": [
+      -40.98,
+      -21.98
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      333.3,
+      266.5,
+      336.3,
+      272.4
+     ],
+     "h": [
+      15.02,
+      19.52
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      226.0,
+      423.2,
+      234.7,
+      433.9
+     ],
+     "h": [
+      -24.98,
+      -7.38
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      384.2,
+      175.9,
+      388.9,
+      184.1
+     ],
+     "h": [
+      -21.08,
+      6.92
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_go_ytr02_h",
+      "_go_ytr03_h",
+      "_go_ytr04_h",
+      "_go_ytr06_h",
+      "_go_ytr07_h",
+      "_go_yk_05_h",
+      "_bk_ha_st1",
+      "_drasu01"
+     ],
+     "why": "the trees of the woods, the tree clumps on the terraces (_bk_ha_st1) and the 14 nests in the crowns (_drasu01, 6 to 12 yalms over the ground): crowns over the floor; the ground under them is one open field"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2433",
+      "0:2465",
+      "0:2466",
+      "0:2512",
+      "0:2513",
+      "0:2514",
+      "0:2515",
+      "0:2533",
+      "0:2535",
+      "0:2551",
+      "0:2553",
+      "0:2619",
+      "0:2620",
+      "0:2622",
+      "0:2623",
+      "0:2624",
+      "0:2625",
+      "0:2626",
+      "0:2627",
+      "0:2628",
+      "0:2629",
+      "0:2644",
+      "0:2646",
+      "0:2647",
+      "0:2648",
+      "0:2649",
+      "0:2650",
+      "0:2651",
+      "0:2652",
+      "0:2653",
+      "0:2668",
+      "0:2669",
+      "0:2671",
+      "0:2673",
+      "0:2674",
+      "0:2682",
+      "0:2684",
+      "0:2685",
+      "0:2688",
+      "0:2699",
+      "0:2746",
+      "0:2749",
+      "0:2751",
+      "0:6781",
+      "0:8406",
+      "0:8409",
+      "0:11628",
+      "0:11629",
+      "0:11633",
+      "0:11649",
+      "0:11652"
+     ],
+     "why": "the cliff rocks (kabuse) that stand over this ground"
+    }
+   ],
+   "tracing": {
+    "city_shortest_line_yalm": 8,
+    "shortest_line_yalm": 40
+   }
+  }
+ ]
+}

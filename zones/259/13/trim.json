@@ -1,0 +1,88 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterways",
+   "why": "the one storey of the waterways: tunnels, chambers and the two halls, without their vaults",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults, ribs and tunnel roofs over the floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kiarch01",
+      "kiarch02",
+      "kiarch03",
+      "kiarch04",
+      "kiarch07"
+     ],
+     "h": [
+      8,
+      20
+     ],
+     "why": "roof beams and rafters 8 yalms and more over the planks, on posts; no way up"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1809",
+      "0:1810",
+      "0:1836"
+     ],
+     "why": "three stacks of timber leaning on the walls of the north hall: they hide the planks they stand on"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      290.2,
+      212.5,
+      294.9,
+      219.4
+     ],
+     "h": [
+      7.9,
+      9.1
+     ],
+     "why": "top of a stack of timber leaning on the wall of the north hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      290.2,
+      223.2,
+      294.2,
+      229.6
+     ],
+     "h": [
+      7.9,
+      9.1
+     ],
+     "why": "top of a stack of timber leaning on the wall of the north hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      319.9,
+      223.2,
+      323.8,
+      229.6
+     ],
+     "h": [
+      7.9,
+      9.1
+     ],
+     "why": "top of a stack of timber leaning on the wall of the north hall"
+    }
+   ]
+  }
+ ]
+}

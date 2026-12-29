@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (arena 0.985; all floor 0.984); marked not floor, in none of these shares: 188.5 m.u.² of reached floor: arena.ops[2] 177 (cornices, wall tops, column tops and window arches: the highest walkway is the ring round the pit, at 6 yalms); arena.ops[3] 16.1 (tops of the bollards round the basins, 3 yalms over the floor they stand on); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-edge",
+   "text": "The map ends at the row of window arches: the game map draws its southern curve there (about y 302 at the sides to y 310 in the middle), and the data has no floor beyond. The tiled terrace and the grey stone rim outside the arches show in the pictures and have wall lines of their own: scenery, not floor. The trim leaves them in because they hide nothing. The four small shapes traced along the curve are the feet of the arches' pillars.",
+   "applies_to": {
+    "box": [
+     232,
+     300,
+     280,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platform-drop",
+   "text": "The north half of the arena is a platform at 4 to 4.5 yalms. At y 295 it drops 4.5 yalms to the south floor (-0.5 to 0): a ledge across the whole width, except where the jetty leaves it. The preview has gaps in that line at x 246 and x 266; the ledge goes on there. I found no stairs or ramp down. The data counts the south floor as walkable, but it does not check whether people can get there, so I do not know if they can.",
+   "applies_to": {
+    "box": [
+     240,
+     293,
+     272,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pit-and-jetty",
+   "text": "In the middle of the arena stands a round wall with a flat top at 6 yalms, and inside it a pit whose bottom is at -6. A jetty at 5 yalms (x 255 to 257, y 293 to 300) runs from the platform over the ring and ends in the air over the pit; it is floor, on level 1. The ring, the pit and the south floor go on under it. The traced ring is ragged: it is a circle round (256, 300.6), radius about 4.8 outside and 3.5 inside, with four small round bulges. The game map draws none of this.",
+   "applies_to": {
+    "box": [
+     250,
+     292,
+     262,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blue-discs",
+   "text": "The five blue discs are flat pads on low bases, 0.5 to 1 yalm over the floor round them, not water: at (256, 248), (240, 264), (272, 264), (245.4, 290.6) and (266.6, 290.6). The posts at their corners are ornaments and no floor. The game map draws none of them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-doors",
+   "text": "Only these ways are open: the north hall to both side corridors (y 248) and to the stairs (x 256, y 256), the side corridors to the side halls (y 256), and the stairs to the arena corridor (x 256, y 272). The door shapes in the south walls of the two side halls (x 240 and x 272, y 272) lead nowhere on this map: the brief lists no door there and the game map closes the wall. The preview leaves gaps there; close them. The other wall niches of the three halls are closed too.",
+   "applies_to": {
+    "box": [
+     232,
+     240,
+     280,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "The middle corridor has one flight of stairs, about y 261 to 266.5, up from 0 in the north to 4 yalms in the south.",
+   "applies_to": {
+    "box": [
+     253,
+     257,
+     259,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "debris",
+   "text": "The curved brass pieces and broken column drums on the south floor are loose debris, no walls. The thin arcs at the sides near y 296 are remains of brackets on the walls, cut by the trim.",
+   "applies_to": {
+    "box": [
+     242,
+     295,
+     271,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes nothing the game map draws: only ceilings, the upper walls and cornices, and the upper ring that hangs over the pit.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   },
+   "outputs": {
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2"
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+trim: out/trim.json
+Floor no picture shows: 10 places of 20 m.u.² or more, 556.8 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+10 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1120,1216 px (box [1055, 1151, 1185, 1281]): 110.6 m.u.², height 15.1 to 21.7, under it other floor at 7.1; the data says players reach it; marked as not floor
+  at 1248,960 px (box [1183, 895, 1313, 1025]): 110.6 m.u.², height 10.2 to 16.9, under it other floor at 2.3; the data says players reach it; marked as not floor
+  at 800,896 px (box [768, 864, 832, 928]): 44.4 m.u.², height 15.2 to 16.2, under it other floor at 7.1; the data says players reach it; marked as not floor
+  at 800,1408 px (box [768, 1376, 832, 1440]): 44.4 m.u.², height 15.2 to 16.2, under it other floor at 7.1; the data says players reach it; marked as not floor
+  at 928,1024 px (box [896, 992, 960, 1056]): 44.4 m.u.², height 15.2 to 16.2, under it other floor at 7.1; the data says players reach it; marked as not floor
+  at 928,1280 px (box [896, 1248, 960, 1312]): 44.4 m.u.², height 15.2 to 16.2, under it other floor at 7.1; the data says players reach it; marked as not floor
+  at 1312,1152 px (box [1280, 1120, 1344, 1184]): 44.4 m.u.², height 15.2 to 16.2, under it other floor at 7.1; the data says players reach it; marked as not floor
+  at 1248,963 px (box [1208, 920, 1288, 1000]): 41.6 m.u.², height 10.2, under it other floor at 1; the data says players reach it; marked as not floor
+  at 1123,1216 px (box [1081, 1177, 1159, 1255]): 41.3 m.u.², height 15.1, under it other floor at 5.8; the data says players reach it; marked as not floor
+  at 1316,1174 px (box [1283, 1121, 1343, 1183]): 30.7 m.u.², height 13 to 13.5, under it other floor at 5.9; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+waterways | 5838.0 | 0.0 | 0.9992 | 0.0008 | 0.0001 | 0.0000 | 973.4
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 5838.6 m.u.² (bare 0.0 left out), visible in a layer 0.9991, in no trim's target 0.0001; by bake {'main': 0.9991}; unreached floor visible in a trim 0.9878
+
+waterways: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1496 obj03 0.8 [204.9, 217.3, 206.9, 218.1] floor [5.8, 5.8] surface [8.5, 8.5]
+  0:1497 obj03 0.8 [193.3, 216.5, 194.1, 218.5] floor [5.8, 5.8] surface [8.5, 8.5]
+  0:4963 daisuimon 0.4 [261.9, 196.5, 266.1, 197.1] floor [5.8, 5.8] surface [7.6, 8.0]
+  0:4971 daisuimon 0.4 [172.5, 349.9, 173.1, 354.1] floor [5.8, 5.8] surface [7.6, 8.0]
+  0:4975 daisuimon 0.4 [172.5, 221.9, 173.1, 226.1] floor [5.8, 5.8] surface [7.6, 8.0]
+  0:4963 daisuimon 0.3 [261.9, 196.1, 266.1, 196.3] floor [5.8, 5.8] surface [7.8, 7.9]
+  0:4971 daisuimon 0.3 [172.1, 349.9, 172.3, 354.1] floor [5.8, 5.8] surface [7.8, 7.9]
+  0:4975 daisuimon 0.3 [172.1, 221.9, 172.3, 226.1] floor [5.8, 5.8] surface [7.8, 7.9]
+  0:1553 sizai01 0.1 [321.9, 294.5, 322.1, 294.9] floor [5.9, 5.9] surface [8.0, 8.2]
+  0:1554 sizai01 0.1 [329.5, 294.7, 329.7, 295.1] floor [5.9, 5.9] surface [8.5, 8.7]
+  0:1566 mokuzai02 0.1 [321.1, 294.3, 322.1, 294.5] floor [5.9, 5.9] surface [8.6, 8.7]
+  0:1880 sizai01 0.1 [306.5, 254.7, 306.7, 255.1] floor [1.2, 1.2] surface [3.4, 3.7]
+  0:4090 sizai01 0.1 [326.5, 243.5, 326.9, 243.7] floor [1.2, 1.2] surface [3.4, 4.2]
+  0:4094 sizai01 0.1 [296.7, 243.3, 297.3, 243.5] floor [1.2, 1.2] surface [3.6, 4.0]
+  0:4095 sizai01 0.1 [296.9, 234.5, 297.3, 234.7] floor [1.2, 1.2] surface [3.7, 4.5]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  waterways.ops[1] | box [160, 185, 345, 370] h [8.0, 30] | 932.4 | tops of roof beams, timber frames, door arches, barricades and stacked crates; the real floors lie at 1.0 to 7.3 yalm
+passed (each layer and all floor at least 0.98): True
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again

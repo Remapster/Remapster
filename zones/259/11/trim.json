@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterways",
+   "why": "the walkways, chambers and halls of the waterways, ceilings off",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults, ribs and door arches over the walkways"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      145,
+      170,
+      360,
+      360
+     ],
+     "h": [
+      8.5,
+      18
+     ],
+     "why": "roof beams, rafters, posts and rails high over the floor; the walkways and platforms all lie between 1 and 7.5 yalms"
+    }
+   ]
+  }
+ ]
+}

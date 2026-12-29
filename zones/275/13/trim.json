@@ -1,0 +1,220 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "every hall and corridor of the map, ceilings taken off; no walkable floor lies over another",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      265,
+      206.5,
+      279
+     ],
+     "h": [
+      -76,
+      -50
+     ],
+     "why": "tops of door frames, wall ornaments, lamps, cornices and ceilings, 4 yalm and more over the floor of the octagon at F-9 (floor at -80)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      297,
+      206.5,
+      311
+     ],
+     "h": [
+      -76,
+      -50
+     ],
+     "why": "tops of door frames, wall ornaments, lamps, cornices and ceilings, 4 yalm and more over the floor of the octagon at F-10 (floor at -80)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      265,
+      238.5,
+      279
+     ],
+     "h": [
+      -86,
+      -60
+     ],
+     "why": "tops of door frames, wall ornaments, lamps, cornices and ceilings, 4 yalm and more over the floor of the octagon at G-9 (floor at -90)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      297,
+      238.5,
+      311
+     ],
+     "h": [
+      -86,
+      -60
+     ],
+     "why": "tops of door frames, wall ornaments, lamps, cornices and ceilings, 4 yalm and more over the floor of the octagon at G-10 (floor at -90)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      203,
+      300.5,
+      245
+     ],
+     "h": [
+      -106,
+      -70
+     ],
+     "why": "tops of door frames, wall ornaments, lamps, cornices and ceilings, 4 yalm and more over the floor of the hall at I-7 (floor at -110), with the back of its west wall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256.5,
+      266,
+      302.5,
+      294
+     ],
+     "h": [
+      -96,
+      -70
+     ],
+     "why": "tops of door frames, wall ornaments, lamps, cornices and ceilings, 4 yalm and more over the floor of the hall at I-9 (floor at -100), with the top of its dividing wall"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2474",
+      "0:2476",
+      "0:2478",
+      "0:2480",
+      "0:2586",
+      "0:2588",
+      "0:2590",
+      "0:2592",
+      "0:2594",
+      "0:2596",
+      "0:2598",
+      "0:2600",
+      "0:2749",
+      "0:2751",
+      "0:2753",
+      "0:2755",
+      "0:3749",
+      "0:3751",
+      "0:3753",
+      "0:4175",
+      "0:4177",
+      "0:4179",
+      "0:4181",
+      "0:4185",
+      "0:3058",
+      "0:3059",
+      "0:3094",
+      "0:3095",
+      "0:3096",
+      "0:3097",
+      "0:3098",
+      "0:3099",
+      "0:3141",
+      "0:3142",
+      "0:3769",
+      "0:3770",
+      "0:3771",
+      "0:4182",
+      "0:4183"
+     ],
+     "why": "ornaments and lamps that hang on the walls beside the doors, over the floor of the halls"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:3764"
+     ],
+     "why": "the same hanging lamp, over the red floor in the middle of the hall"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4950",
+      "0:4951",
+      "0:4952",
+      "0:4953"
+     ],
+     "why": "the four standing lamps in the hall at I-9; the floor goes on under them"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:4834",
+      "0:4835",
+      "0:4836",
+      "0:4837",
+      "0:4838",
+      "0:4839",
+      "0:4928",
+      "0:4929",
+      "0:4930",
+      "0:4931",
+      "0:4932",
+      "0:4933"
+     ],
+     "why": "sloped plinths of 1 yalm along the walls of the hall at I-9; their ends stick out behind the walls, where nobody gets"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4834",
+      "0:4835",
+      "0:4836",
+      "0:4837",
+      "0:4838",
+      "0:4839",
+      "0:4928",
+      "0:4929",
+      "0:4930",
+      "0:4931",
+      "0:4932",
+      "0:4933"
+     ],
+     "why": "the same plinths: their ends look like side ways outside the hall"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:3754",
+      "0:3755",
+      "0:4161",
+      "0:4166",
+      "0:4167",
+      "0:4168",
+      "0:4169",
+      "0:4170",
+      "0:4171",
+      "0:4172",
+      "0:4173"
+     ],
+     "why": "cornices high on the walls of both halls; two run on behind the west wall at I-7 and look like floor"
+    }
+   ]
+  }
+ ]
+}
