@@ -33,6 +33,19 @@
     "trim.json": "be31f135671888f3ebb43785a8280c7fccfade28",
     "walkable.geojson": "ccb6030914dcddf2c6127a40a471f0e6b00e9c01"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dbdb8f4c802732affc722f4139ab4114d383d066",
+    "edges.geojson": "ddfdebb62b16aa5b904a7619708731c34b46e240",
+    "features.geojson": "dfa9ada49320996d1a1fe06aabb67818278f5b04",
+    "frame.json": "6c39b3adae5709934d101068747197dd565986ba",
+    "trim.json": "be31f135671888f3ebb43785a8280c7fccfade28",
+    "walkable.geojson": "ccb6030914dcddf2c6127a40a471f0e6b00e9c01"
+   }
   }
  ],
  "handoff": [
@@ -91,14 +104,14 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledges-no-arrow",
-   "text": "Neither ledge in the north of the hall has a one-way arrow. The upper shelf is closed off by its ledge and nobody walks up there, so no way leads down from it. The lower step in front of it runs out as a slope in the west, by the cartographer's word, so people get up and down there and the drop is not a way that works in one direction only.",
+   "id": "shelf-no-arrow",
+   "text": "The ledge of the rock shelf in the north of the hall has no one-way arrow: it closes the shelf off and nobody walks up there, so no way leads down from it.",
    "applies_to": {
     "box": [
      1034,
      853,
      1068,
-     876
+     868
     ]
    },
    "for": [
