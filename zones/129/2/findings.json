@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "129/2",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -58,6 +58,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-9",
+   "box": [
+    914,
+    1110,
+    934,
+    1130
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Small rocks are outlined here and left out on the other maps",
+   "text": "The outlines at (924,1123) go round small standing rocks. The same rocks stand on nearly every map, for example at (986,863) on map 5, (1000,1057) on map 7, (906,1046) on map 10 and (1018,1022) on map 18, and only maps 2, 4 and 15 outline a few of them. Level of detail is to be the same on all maps (Z-01), and small free-standing things are left out (style guide, Walls). Right: take these outlines out and leave plain floor.",
+   "status": "open"
   }
  ]
 }
