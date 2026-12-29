@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.982; all floor 0.982); marked not floor, in none of these shares: 436.2 m.u.² of reached floor: halls.ops[1] 258.3 (lintel tops and the sheets of light in the doorways, 12 yalms over the floor, and wall brackets 7.5 yalms over it in the corners of the octagonal halls; nobody gets up there); halls.ops[2] 9.3 (the end of a door frame 34 yalms under the great hall, no way leads there from this map); halls.ops[3] 98 (the great hall: faces of the two big pillars and the ornaments on its walls, 5 yalms and more over the floor); halls.ops[4] 16 (top of the device that hangs over the middle of the west octagonal hall (mei1_startup)); halls.ops[5] 1.3 (the root that breaks through the northeast hall of the south ring, and the broken ceiling over it); halls.ops[6] 118.9 (the great hall: tops of the wall ledges beside the pillars and the insides of the pillars, 7 yalms and more over the floor there); halls.ops[7] 7.4 (the great hall: ledge on the slanted north wall, 6 yalms over the floor); halls.ops[8] 7.4 (the great hall: ledge on the slanted south wall, 6 yalms over the floor); halls.ops[9] 9.6 (the edge of the broken ceiling, 30 yalms over the northeast hall of the south ring); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, halls, shows the whole map: no walkable way crosses over another. The upper-level pieces the brief lists are lintels, sheets of light in the doorways, wall brackets, wall ledges, a hanging device, a broken ceiling and rubble. None of them is a bridge, also not P15, P52, P71 and P76, which the brief says cross the floor: do not draw them as bars.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The great hall has two big pillars on diamond-shaped bases, about 6 map units across, at (231.5, 237.4) and (231.5, 256.6). The trim cuts them off near the foot, so the picture shows floor inside the base: it is solid, nobody walks there. The game map does not draw them. The wall lines have a stray vertical line through the middle of each.",
+   "applies_to": {
+    "box": [
+     228,
+     234,
+     235.5,
+     260.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces",
+   "text": "The floor of the great hall falls from 181 yalms in the west to 170 in the east. Beside each pillar a terrace stays high, with levels at 178 and 176 yalms, and ends in a diagonal wall down to the slope. The slope's data goes on inside its base and counts as hidden floor; that is no way under it. The straight wall lines at v 233.5 and v 260.5 (u 230 to 238) are the edge of that hidden slope, not a wall. The wall lines miss parts of the diagonal edges; take them from the picture.",
+   "applies_to": {
+    "box": [
+     230,
+     226,
+     248,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-corners",
+   "text": "The wedges of floor at the west end of the hall's north and south walls (u 203 to 206) and those at u 224 to 229 seem to lie behind its slanted corner walls. The game map does not draw them. Judge the hall's outline by the slanted walls.",
+   "applies_to": {
+    "box": [
+     202,
+     225,
+     230,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-sides",
+   "text": "The corridor floors run on about 1 map unit under the side walls, so the picture shows them wider than people can walk. Some corridor walls are traced at the inner face, others at the outer edge of the floor.",
+   "applies_to": {
+    "box": [
+     176,
+     155,
+     300,
+     335
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-hall",
+   "text": "In the northeast hall of the south ring a large root comes up through a hole in the floor and goes out through the broken ceiling, with lifted slabs and rubble round it. The trim cuts the root 3 yalms over the floor. The black spot is the hole. The game map draws none of it.",
+   "applies_to": {
+    "box": [
+     261.5,
+     292.5,
+     267,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-device",
+   "text": "In the middle of the west octagonal hall stands a stepped, diamond-shaped platform about 1.5 yalms high, with a device hanging over it (mei1_startup). The trim removes the device and keeps the platform. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     179.5,
+     242.5,
+     188.5,
+     251.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-from-game-map",
+   "text": "The trim removes no shape that the game map draws: the game map shows only the outline of the halls and corridors.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   },
+   "outputs": {
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919"
+   }
+  }
+ ]
+}
