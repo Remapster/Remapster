@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "b5b18f1d7ab01912e63b031c490971e4b545c0b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "side-holes-left-out",
+   "text": "Two dark side holes in the rock, one northeast at floor level and one west above a step, are left out on purpose: they end after a few yalms and the game map draws neither. The wall runs across both mouths. The small walkable piece at (964, 1008) lies in the west hole and is left out with it.",
+   "applies_to": {
+    "box": [
+     958,
+     984,
+     1012,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-through-the-gap",
+   "text": "The walkable data has a gap here, flagged as water. The surveyor found dry, dark sand and the game map shows one open way, so the floor goes through without a break. Draw no water here.",
+   "applies_to": {
+    "box": [
+     968,
+     990,
+     1000,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-not-a-room",
+   "text": "The brief warns of floor behind doors _2e1 and _2e2. It is cave that people walk through, so it is floor with walls, not a room.",
+   "applies_to": {
+    "box": [
+     855,
+     960,
+     989,
+     1024
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "four-open-ends",
+   "text": "The game map rounds off the four ends. They are passages to 86/1 (north), 86/8 (southwest and south) and 86/7 (east), so they are open and a short way past each fades out.",
+   "applies_to": {
+    "box": [
+     845,
+     928,
+     1118,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder-and-rocks",
+   "text": "The boulder at the west wall and the low rocks in the floor have no line: the short drops of 1.1 to 1.2 yalm at them are single faces that people walk round, and the game map draws none.",
+   "applies_to": {
+    "box": [
+     895,
+     975,
+     1002,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "b5b18f1d7ab01912e63b031c490971e4b545c0b4"
+   },
+   "outputs": {
+    "drawing.svg": "069173e59231aed7e638ac2cf276fe930fbc65f8"
+   }
+  }
+ ]
+}
