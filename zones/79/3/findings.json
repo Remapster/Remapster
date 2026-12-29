@@ -253,6 +253,32 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All 16 lines have data-unreached=\"1\", and none runs over a wall any more. coast-141-1 and the edge of water.sea follow the new end of wall-141 at 1974,1757. Five short ends stop at 1978 so that compose keeps them as walls. Two small things remain: coast-141-1, 10 px long, is still drawn thinner than wall-141, and each join shows a darker dot about 3 px wide, where two half-opaque ends meet (handoff coast-join-dots).",
+     "changed": [
+      "coast-129-1",
+      "coast-129-2",
+      "coast-139-1",
+      "coast-139-2",
+      "coast-117-1",
+      "coast-117-2",
+      "coast-118-1",
+      "coast-118-2",
+      "coast-123-1",
+      "coast-123-2",
+      "coast-138-1",
+      "coast-138-2",
+      "coast-140-1",
+      "coast-140-2",
+      "coast-141-1",
+      "coast-141-2",
+      "water.sea"
+     ]
     }
    ]
   },
@@ -324,6 +350,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The edge is one soft bow from 985,1031 by 989,1040 to 983,1050, and the east side of water.pond is on the same curve. The edge is now on the decorations layer: under the floor, the floor's own corners cut its outer side and it stayed angular.",
+     "changed": [
+      "water.pond-edge",
+      "water.pond"
+     ]
     }
    ]
   }
