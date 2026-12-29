@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "394ff0f41d9c48dd756550b016e4e6ea128be6af",
+    "features.geojson": "8b45a515004cb4506a05921e94c7ede8374c8c9f",
+    "frame.json": "83a764082856ca7103733a6415730d194438fadc",
+    "trim.json": "46482f6b23585f052af3f32ac687ac175e8584ad",
+    "walkable.geojson": "3bbc1f1a3ef35487ce05c6446f8756d3618ba7ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasms",
+   "text": "The five chasms are pits (W-12): sheer drops of 16 to 24 yalm, the 3D view of the whole zone, looked at in the west and the south one, shows only a black bottom and no floor of another map. walkable.geojson counts parts of the bottoms as level 0, but nothing leads out of them. Each is drawn in true shape where it opens into the chamber, then closed to a point just past the narrow place in the wall, as the game map draws them as short cracks. The wide caverns behind the wall, down to y 1331, are left out on purpose; so are their rock pillars. The traced lines of those caverns are not drawn.",
+   "applies_to": {
+    "box": [
+     960,
+     1020,
+     1090,
+     1285
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-west",
+   "text": "A shelf 2 to 4 yalm below the hall floor, beside the chasm: its rim is a ledge. Two shelves with a narrow ridge between them are drawn as one.",
+   "applies_to": {
+    "box": [
+     998,
+     1170,
+     1018,
+     1206
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-east",
+   "text": "As shelf-west: two small shelves 2 to 4 yalm down, drawn as one with one rim.",
+   "applies_to": {
+    "box": [
+     1030,
+     1162,
+     1050,
+     1198
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-south",
+   "text": "A shelf about 4 yalm down on the north side of the south chasm, cut in two by the chasm's tip. People can drop onto it but not climb back.",
+   "applies_to": {
+    "box": [
+     1034,
+     1219,
+     1078,
+     1250
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "standing-rocks",
+   "text": "The balanced rock at (1019, 1026) and the rock column at (1030, 1208) are left as plain floor. The game map draws neither; the column is under 9 square yalms.",
+   "applies_to": {
+    "box": [
+     1012,
+     1020,
+     1034,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arches",
+   "text": "Rock arches stand over the tunnels at the doors (960, 992) and (928, 1088). The way is as wide there as the tunnel, so no line narrows it. svgq doors calls _ll3 'wall through' only because the tunnel's side wall touches the end of the door's box; the way is open.",
+   "applies_to": {
+    "box": [
+     916,
+     980,
+     970,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "394ff0f41d9c48dd756550b016e4e6ea128be6af",
+    "features.geojson": "8b45a515004cb4506a05921e94c7ede8374c8c9f",
+    "frame.json": "83a764082856ca7103733a6415730d194438fadc",
+    "trim.json": "46482f6b23585f052af3f32ac687ac175e8584ad",
+    "walkable.geojson": "3bbc1f1a3ef35487ce05c6446f8756d3618ba7ce"
+   },
+   "outputs": {
+    "drawing.svg": "1998661145558cabcab2370994ba3d1910126c29"
+   }
+  }
+ ]
+}
