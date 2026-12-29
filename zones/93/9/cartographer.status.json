@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "28b0e2989bff8915d0040c73bf77de49d4c9ce0b",
+    "features.geojson": "a486807be895ce0a6fb8ed28d24566e5602c7c95",
+    "frame.json": "eb544965c2865027cbd6412c8b29d4eba3d456e1",
+    "trim.json": "428c65cf0c09954a4ae44e92b3c7f2aee7c96ab7",
+    "walkable.geojson": "61ff6eed06515a52c87284e656a8fba3cd25c5ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "All three ends of the tunnels are passages to other maps of the zone (west to 93/8, east and south to 93/10) and are drawn open. The game map closes each with a rounded line, and rock piles stand in the ways in the data; the brief lists all three as passages.",
+   "applies_to": {
+    "box": [
+     928,
+     976,
+     1192,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-banks",
+   "text": "The ground in the two north corners of the hall rises about 2.5 yalms as a rocky slope. The data counts it as walkable and it has no drop, so it has no ledge line.",
+   "applies_to": {
+    "box": [
+     974,
+     912,
+     1076,
+     942
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "timber-left-out",
+   "text": "The timber frames along the tunnels, the thin fence and the small boards in the hall and the damp dark patches at the junctions are left out on purpose. The walls follow the rock behind the frames, so they lie up to a few px off the traced lines.",
+   "applies_to": {
+    "box": [
+     960,
+     912,
+     1152,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "28b0e2989bff8915d0040c73bf77de49d4c9ce0b",
+    "features.geojson": "a486807be895ce0a6fb8ed28d24566e5602c7c95",
+    "frame.json": "eb544965c2865027cbd6412c8b29d4eba3d456e1",
+    "trim.json": "428c65cf0c09954a4ae44e92b3c7f2aee7c96ab7",
+    "walkable.geojson": "61ff6eed06515a52c87284e656a8fba3cd25c5ee"
+   },
+   "outputs": {
+    "drawing.svg": "4c05e1d6ba4d00365f0c40810b7d013c8c5ab4db"
+   }
+  }
+ ]
+}
