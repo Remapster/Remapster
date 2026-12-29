@@ -1,0 +1,37 @@
+{
+ "format": "remapster-findings/2",
+ "map": "73/5",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:22Z",
+   "reviewed": {
+    "decor.svg": "278f81d393091df6610a22b36116bf5e86d73d64",
+    "drawing.svg": "c01ebf8b3f19bf431094b63e2463d6f7875157bb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "21900dbba2ca08ee97474a319ceb1c7af308c813"
+   },
+   "coverage": {
+    "G-6": "only the outer corner of the northwest corridor: closed, joins the hall",
+    "H-6": "north hall: closed to the north, both side doorways open, corridor walls meet it",
+    "G-7": "northwest hall, bent corridor and its narrow doorway at y 929: joined and open, as in the texture",
+    "H-7": "stair corridor with five treads where the steps are, doorways open at both ends; the halls beside it are closed as on the game map",
+    "I-6": "outer corner of the northeast corridor, closed",
+    "I-7": "northeast hall: one doorway to the corridor, closed to the east at the blind door (1120, 896), as on the game map",
+    "H-8": "central hall open west and east at _21d and _21e (doors calls them no line only because the wall line is 3 px beside); two separate walls to the north and south, as on the game map",
+    "I-8": "east great hall: closed but for the west and south ways; its round bases are low and left out, as on the game map",
+    "G-8": "west great hall: closed but for the north and east ways, the shape is true",
+    "G-9": "southwest hall: closed to the west at the blind door (928, 1152), as on the game map",
+    "H-9": "south stair corridor with five treads where the steps are, doorways open; raised hall closed to the north",
+    "G-10": "outer corner of the southwest corridor, closed",
+    "H-10": "south hall: closed to the south, both side doorways open, corridor walls meet it",
+    "I-9": "southeast hall, bent corridor and its narrow doorway at y 1119: joined and open; the column in the hall is rightly left out",
+    "I-10": "outer corner of the southeast corridor, closed"
+   },
+   "summary": "The map shows every hall, corridor, doorway and both flights of stairs of the game map in their true place, with simple straight walls that join. No fault found. It has no exits, names or water, as the data and the game map have none."
+  }
+ ],
+ "findings": []
+}
