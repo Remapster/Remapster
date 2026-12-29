@@ -13,3 +13,11 @@ There was no feedback and there were no findings.
 - The islet's exact place: the data has nothing there to check it against.
 - The inner ring in the pit on the game map is left out, as compose fills the pit.
 - The islet's line is thinner than that of the sunken land beside the big island: that is a wall of the floorplan, this is a decoration, and compose does not turn it into a wall.
+
+# Round r1
+
+There were no findings for me and no new feedback. The floorplan changed at the north valley (now two pieces), the big island's edge, the pit and the hills by the tunnel. None of it touches the decor, so `decor.svg` and `labels.json` are unchanged.
+
+- The gap between the two pieces of the north valley gets no one-way arrow: both floors stand at nearly the same height, about 0.6 and -0.3 yalms, and the cliff between them falls to open air.
+- The pit's box in the handoff follows its new outline.
+- What was unsure in r0 still is: the two zone markers without an exit, the islet's place and its thin line, and the pit's inner ring.
