@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "ab3c645b1da7c5a0264a7a29f4252cbebd93a050",
+      "drawing.svg": "129dd404195c05ad75f46ffee1b5f456fbadfb4f",
+      "labels.json": "43c3ec59e9ab41d8df4d4adf9ce94e56d07a6cfe",
+      "map.svg": "aef6c45d2f2d86d0f6c38472687f6fff97318897"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-8/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The exit to Port Jeuno is not in the data, so its label has no link"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "354476912639ad7c80a9e1db9d02893c08708b03",
+      "walkable.geojson": "2f61f314d77becccb672f5f0acfd1cb3d8bc52d3"
+     },
+     "cartographer": {
+      "edges.geojson": "e622ebcbfdc6bd707b10a8cd05ec1a75ea45f248",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "354476912639ad7c80a9e1db9d02893c08708b03",
+      "trim.json": "56b27ca8675a42bce55625196bc52678178490d3",
+      "walkable.geojson": "2f61f314d77becccb672f5f0acfd1cb3d8bc52d3"
+     },
+     "decorator": {
+      "drawing.svg": "129dd404195c05ad75f46ffee1b5f456fbadfb4f",
+      "edges.geojson": "e622ebcbfdc6bd707b10a8cd05ec1a75ea45f248",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "354476912639ad7c80a9e1db9d02893c08708b03",
+      "trim.json": "56b27ca8675a42bce55625196bc52678178490d3",
+      "walkable.geojson": "2f61f314d77becccb672f5f0acfd1cb3d8bc52d3"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
